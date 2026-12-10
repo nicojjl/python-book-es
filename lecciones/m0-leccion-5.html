@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 5. Leer un error — LibroInteractivo</title>
-  <meta name="description" content="Módulo 0 · Lección 5: Leer un error ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: M0-L4: Tu entorno Al terminar esta lección podrás: Identificar las..." />
+  <meta name="description" content="Módulo 0 · Lección 5: Leer un error ⚡ En 30 segundos En esta lección verás 1. Anatomía de una traza de error (traceback), 2. Los 5 errores más comunes de..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m0-leccion-5.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 5. Leer un error — LibroInteractivo" />
-  <meta property="og:description" content="Módulo 0 · Lección 5: Leer un error ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: M0-L4: Tu entorno Al terminar esta lección podrás: Identificar las..." />
+  <meta property="og:description" content="Módulo 0 · Lección 5: Leer un error ⚡ En 30 segundos En esta lección verás 1. Anatomía de una traza de error (traceback), 2. Los 5 errores más comunes de..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m0-leccion-5.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 5. Leer un error — LibroInteractivo" />
-  <meta name="twitter:description" content="Módulo 0 · Lección 5: Leer un error ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: M0-L4: Tu entorno Al terminar esta lección podrás: Identificar las..." />
+  <meta name="twitter:description" content="Módulo 0 · Lección 5: Leer un error ⚡ En 30 segundos En esta lección verás 1. Anatomía de una traza de error (traceback), 2. Los 5 errores más comunes de..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 5. Leer un error","description":"Módulo 0 · Lección 5: Leer un error ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: M0-L4: Tu entorno Al terminar esta lección podrás: Identificar las...","url":"https://nicojjl.github.io/python-book-es/lecciones/m0-leccion-5.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 5. Leer un error","description":"Módulo 0 · Lección 5: Leer un error ⚡ En 30 segundos En esta lección verás 1. Anatomía de una traza de error (traceback), 2. Los 5 errores más comunes de...","url":"https://nicojjl.github.io/python-book-es/lecciones/m0-leccion-5.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m0-leccion-5" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -36,6 +36,11 @@
     </noscript>
     
       <h1>Módulo 0 · Lección 5: Leer un error</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Anatomía de una traza de error (traceback), 2. Los 5 errores más comunes de principiante y 3. Método de depuración en 4 pasos.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -60,9 +65,7 @@
       <p>
         Todo mensaje de error en Python se lee mejor <strong>de abajo hacia arriba</strong>. En la <strong>última línea</strong> siempre aparecen dos piezas esenciales: el <strong>tipo de error</strong> (antes de los dos puntos, como <code>NameError</code>) y una <strong>explicación concreta</strong> en inglés breve (después de los dos puntos). Justo encima, Python indica el <strong>archivo</strong>, el <strong>número de línea</strong> y, en errores de escritura, un puntero <code>^</code> que marca la posición exacta donde se detuvo.
       </p>
-      <p>
-        Conviene distinguir además dos momentos en los que puede aparecer un fallo. Los errores de escritura y formato (como <code>SyntaxError</code> o <code>IndentationError</code>) ocurren <strong>antes de que el programa arranque</strong>, durante la revisión previa del intérprete, por lo que no verás ninguna línea impresa aunque la parte superior del archivo esté bien. En cambio, los errores en tiempo de ejecución (<em><span lang="en">runtime</span> errors</em>, como <code>NameError</code>, <code>TypeError</code> o <code>ZeroDivisionError</code>) aparecen <strong>mientras Python va ejecutando línea por línea</strong>: las líneas anteriores que estaban correctas sí alcanzan a imprimirse antes de que el programa se detenga.
-      </p>
+      <p>Conviene distinguir además dos momentos en los que puede aparecer un fallo. Los errores de escritura y formato (como <code>SyntaxError</code> o <code>IndentationError</code>) ocurren <strong>antes de que el programa arranque</strong>. Durante la revisión previa del intérprete, por lo que no verás ninguna línea impresa aunque la parte superior del archivo esté bien. En cambio, los errores en tiempo de ejecución (<em><span lang="en">runtime</span> errors</em>, como <code>NameError</code>. <code>TypeError</code> o <code>ZeroDivisionError</code>) aparecen <strong>mientras Python va ejecutando línea por línea</strong>: las líneas anteriores que estaban correctas sí alcanzan a imprimirse antes de que el programa se detenga.</p>
 
       <div class="code-playground" data-filename="codigo_sano.py">
         <textarea class="code-editor" spellcheck="false">print("Línea 1: todo en orden")
@@ -122,9 +125,7 @@ print("Línea 2: 4 + 6 =", 4 + 6)</textarea>
 
       <div class="callout">
         <div class="callout-title">🔍 Investiga y modifica</div>
-        <p>
-          Vuelve a los cinco playgrounds de la sección anterior, corrige cada error uno por uno (por ejemplo, cerrando la comilla en <code>err_syntax.py</code> o cambiando <code>+</code> por coma en <code>err_type.py</code>) y comprueba que todos terminan sin mensajes rojos. Si quieres ver el fallo original otra vez, pulsa <strong>Restablecer</strong>.
-        </p>
+        <p>Vuelve a los cinco playgrounds de la sección anterior, corrige cada error uno por uno (por ejemplo. Cerrando la comilla en <code>err_syntax.py</code> o cambiando <code>+</code> por coma en <code>err_type.py</code>) y comprueba que todos terminan sin mensajes rojos. Si quieres ver el fallo original otra vez, pulsa <strong>Restablecer</strong>.</p>
       </div>
 
       <div class="callout callout-trap">

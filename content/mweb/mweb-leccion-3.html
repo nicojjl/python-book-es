@@ -1,4 +1,9 @@
 <h1>Lección 3. Consumir una API: URLs, errores y transporte inyectable</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. El patrón de transporte inyectable, 2. Reintentos controlados solo ante fallos transitorios y 3. Trampas reales de clientes HTTP en Python.</p>
+</section>
+
 <section class="lesson-meta" aria-label="Metadatos de la lección">
   <div class="lesson-meta-row">
     <span class="lesson-meta-pill">⏱ Tiempo estimado: 35 min</span>
@@ -13,7 +18,7 @@
     </ul>
   </div>
 </section>
-<p class="lesson-hook">Si escribes una función que consulta tarifas de un colectivo rural o el catálogo de una feria agrícola llamando directamente a internet en cada línea, tus pruebas unitarias fallarán cada vez que se corte el Wi-Fi o cambie el servidor externo. La solución profesional consiste en recibir el <strong>transporte</strong> como parámetro: una función que simula el envío HTTP y permite probar éxito, errores <code>404</code>, caídas <code>500</code>, JSON roto y <em>timeouts</em> de manera 100 % determinista.</p>
+<p class="lesson-hook">Si escribes una función que consulta tarifas de un colectivo rural o el catálogo de una feria agrícola llamando directamente a internet en cada línea. Tus pruebas unitarias fallarán cada vez que se corte el Wi-Fi o cambie el servidor externo. La solución profesional consiste en recibir el <strong>transporte</strong> como parámetro: una función que simula el envío HTTP y permite probar éxito, errores <code>404</code>, caídas <code>500</code>, JSON roto y <em>timeouts</em> de manera 100 % determinista.</p>
 <h2>1. El patrón de transporte inyectable</h2>
 <p>Imagina que tu cliente llama a <code>transporte(metodo, url, cabeceras, cuerpo, timeout=2.0)</code> y espera recibir un diccionario <code>{"estado": int, "cuerpo": str}</code> (o una excepción como <code>TimeoutError</code> o <code>OSError</code>). Al separar el <em>qué pedir y cómo interpretar</em> del <em>cómo viajar por la red</em>, el mismo código funciona tanto con respuestas simuladas en el navegador como conectado a <code>urllib.request</code> en tu computador.</p>
 <p>Cuando diseñes funciones cliente, devuelve siempre una estructura predecible (por ejemplo un diccionario con clave booleana <code>"ok"</code>) en lugar de propagar excepciones crudas de red hacia la interfaz de usuario. Así quien llama a tu cliente puede mostrar un aviso amigable ante un corte temporal sin cerrar el programa.</p>
@@ -99,8 +104,8 @@ try:
 except KeyError as err:
     print("Error real KeyError por campo ausente en API:", type(err).__name__, "->", err)</textarea>
 </div>
-<p>Fíjate en lo limpio que resulta probar un cliente diseñado con transporte inyectable. En menos de un milisegundo puedes simular cinco escenarios distintos —respuesta <code>200</code> con datos completos, <code>200</code> con JSON truncado, <code>404</code> definitivo, caída temporal <code>503</code> seguida de recuperación y <code>TimeoutError</code>— sin levantar ningún servidor externo ni esperar segundos reales en la red.</p>
-<p>Cuando lleves este mismo código a producción en tu computador, solo tendrás que escribir una pequeña función adaptadora de cinco líneas que envuelva <code>urllib.request.urlopen</code> con <code>timeout</code> y traduzca <code>HTTPError</code> o <code>URLError</code> al mismo formato de diccionario o excepción esperada por tu cliente. Así mantienes intacta toda tu lógica de validación, manejo de errores y reintentos sin duplicar código en absoluto. Además, esta separación facilita probar cada escenario límite desde cualquier suite automática sin depender de servidores externos ni conexiones lentas. Además, te permite automatizar la validación completa de tu cliente dentro de cualquier sistema de integración continua con resultados reproducibles en cada ejecución sin depender de la disponibilidad de servidores externos.</p>
+<p>Fíjate en lo limpio que resulta probar un cliente diseñado con transporte inyectable. En menos de un milisegundo puedes simular cinco escenarios distintos —respuesta <code>200</code> con datos completos, <code>200</code> con JSON truncado, <code>404</code> definitivo. Caída temporal <code>503</code> seguida de recuperación y <code>TimeoutError</code>— sin levantar ningún servidor externo ni esperar segundos reales en la red.</p>
+<p>Al llevar este código a producción en tu computador, solo escribe un adaptador de cinco líneas con <code>urllib.request.urlopen</code> y <code>timeout</code>. Traduce <code>HTTPError</code> o <code>URLError</code> al formato de diccionario o excepción que espera tu cliente. Así mantienes intacta toda tu lógica de validación, manejo de errores y reintentos sin duplicar código en absoluto. Además, esta separación facilita probar cada escenario límite desde cualquier suite automática sin depender de servidores externos ni conexiones lentas. Además, te permite automatizar la validación completa de tu cliente dentro de cualquier sistema de integración continua con resultados reproducibles en cada ejecución sin depender de la disponibilidad de servidores externos.</p>
 <div class="callout callout-info">
   <strong>Ejecútalo en tu computador (Python 3.12.3, Linux/macOS/Windows, 2026-11-30):</strong> en un Python local con acceso a red puedes usar la biblioteca estándar así:<br>
   <code>python3 -c "import urllib.request; print(urllib.request.urlopen('https://httpbin.org/get', timeout=5).status)"</code> → imprime <code>200</code> (nota: la disponibilidad y datos de cualquier servicio externo pueden cambiar con el tiempo).

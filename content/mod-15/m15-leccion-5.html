@@ -1,5 +1,10 @@
 
       <h1>Módulo 15 · Lección 6: Git y GitHub (con simulador)</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Las tres áreas de Git y el flujo diario, 2. Proteger tu repositorio con .gitignore y 3. Accidentes reales: commit sin add y conflictos de fusión.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -122,7 +127,7 @@ print("¿Bloque 2 tiene conflicto?:", tiene_conflicto(resuelto))</textarea>
         <p>Salida real copiada de <code>git version 2.39.5</code> al fusionar:<br /><code>CONFLICT (content): Merge conflict in minibanco/cuentas.py / Automatic merge failed; fix conflicts and then commit the result.</code> Si haces <code>git add</code> sin borrar los marcadores, Python lanzará <code>SyntaxError</code> al intentar ejecutar el archivo.</p>
       </div>
 
-      <p>Una costumbre que marca una gran diferencia al trabajar en equipo son los <strong>commits atómicos y con mensajes descriptivos</strong>. En lugar de acumular cinco cambios distintos de tres días en un solo commit llamado <code>"cambios varios"</code>, agrupa cada unidad coherente en su propio commit siguiendo un prefijo claro (<code>feat:</code> para una nueva función, <code>fix:</code> para una corrección de bug, <code>test:</code> para nuevas pruebas). Si una semana después descubres una regresión, un historial limpio te permite identificar exactamente qué commit la introdujo y revertir solo ese cambio con seguridad sin deshacer el trabajo útil del resto del equipo. Antes de abrir un Pull Request hacia <code>main</code>, adquiere tres hábitos rápidos en tu terminal local. Ejecuta <code>git status</code> para confirmar que no estás subiendo archivos temporales ni secretos, revisa tus cambios línea por línea con <code>git diff</code> y corre toda la batería de pruebas automatizadas. Si trabajas con varias personas sobre la misma rama, actualiza tu copia con <code>git pull</code> antes de empezar una tarea nueva para reducir al mínimo la probabilidad de conflictos de fusión. Dominar este ciclo sencillo de ramas cortas, revisión con <code>git diff</code> y mensajes claros te prepara para colaborar en cualquier repositorio real de GitHub.</p>
+      <p>Una costumbre que marca una gran diferencia al trabajar en equipo son los <strong>commits atómicos y con mensajes descriptivos</strong>. En lugar de acumular cinco cambios distintos de tres días en un solo commit llamado <code>"cambios varios"</code>. Agrupa cada unidad coherente en su propio commit siguiendo un prefijo claro (<code>feat:</code> para una nueva función, <code>fix:</code> para una corrección de bug, <code>test:</code> para nuevas pruebas). Si una semana después descubres una regresión, un historial limpio te permite identificar exactamente qué commit la introdujo y revertir solo ese cambio con seguridad sin deshacer el trabajo útil del resto del equipo. Antes de abrir un Pull Request hacia <code>main</code>, adquiere tres hábitos rápidos en tu terminal local. Ejecuta <code>git status</code> para confirmar que no estás subiendo archivos temporales ni secretos, revisa tus cambios línea por línea con <code>git diff</code> y corre toda la batería de pruebas automatizadas. Si trabajas con varias personas sobre la misma rama, actualiza tu copia con <code>git pull</code> antes de empezar una tarea nueva para reducir al mínimo la probabilidad de conflictos de fusión. Dominar este ciclo sencillo de ramas cortas, revisión con <code>git diff</code> y mensajes claros te prepara para colaborar en cualquier repositorio real de GitHub.</p>
 
       <div class="callout">
         <div class="callout-title">🏦 Mini banco: paso 6</div>

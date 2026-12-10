@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 1. ¿Qué es una lista? — LibroInteractivo</title>
-  <meta name="description" content="Módulo 2 · Lección 1: ¿Qué es una lista? ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M1-L2 (Variables) y M1-L3 (Strings y f-strings ) Al terminar..." />
+  <meta name="description" content="Módulo 2 · Lección 1: ¿Qué es una lista? ⚡ En 30 segundos En esta lección verás 1. Qué es una lista y cómo la guarda Python, 2. Por qué los índices..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m2-leccion-1.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 1. ¿Qué es una lista? — LibroInteractivo" />
-  <meta property="og:description" content="Módulo 2 · Lección 1: ¿Qué es una lista? ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M1-L2 (Variables) y M1-L3 (Strings y f-strings ) Al terminar..." />
+  <meta property="og:description" content="Módulo 2 · Lección 1: ¿Qué es una lista? ⚡ En 30 segundos En esta lección verás 1. Qué es una lista y cómo la guarda Python, 2. Por qué los índices..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m2-leccion-1.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 1. ¿Qué es una lista? — LibroInteractivo" />
-  <meta name="twitter:description" content="Módulo 2 · Lección 1: ¿Qué es una lista? ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M1-L2 (Variables) y M1-L3 (Strings y f-strings ) Al terminar..." />
+  <meta name="twitter:description" content="Módulo 2 · Lección 1: ¿Qué es una lista? ⚡ En 30 segundos En esta lección verás 1. Qué es una lista y cómo la guarda Python, 2. Por qué los índices..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 1. ¿Qué es una lista?","description":"Módulo 2 · Lección 1: ¿Qué es una lista? ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M1-L2 (Variables) y M1-L3 (Strings y f-strings ) Al terminar...","url":"https://nicojjl.github.io/python-book-es/lecciones/m2-leccion-1.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 1. ¿Qué es una lista?","description":"Módulo 2 · Lección 1: ¿Qué es una lista? ⚡ En 30 segundos En esta lección verás 1. Qué es una lista y cómo la guarda Python, 2. Por qué los índices...","url":"https://nicojjl.github.io/python-book-es/lecciones/m2-leccion-1.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m2-leccion-1" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -36,6 +36,11 @@
     </noscript>
     
       <h1>Módulo 2 · Lección 1: ¿Qué es una lista?</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Qué es una lista y cómo la guarda Python, 2. Por qué los índices empiezan en 0 y cómo encadenar métodos y 3. Índices negativos y combinación con f-strings.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -144,7 +149,13 @@ print(aviso)</textarea>
         Cuando Python evalúa <code>paraderos[-1]</code>, suma internamente la longitud de la lista (<code>4 + (-1) = 3</code>) y salta en tiempo constante a la última casilla. Dentro de la <span lang="en">f-string</span> de la línea 5, primero se resuelven las expresiones entre llaves y después se ensambla el texto definitivo.
       </p>
 
-      <h2>4. Errores típicos al indexar: <code>IndexError</code> y <code>TypeError</code></h2>
+      
+<details class="checkpoint-box">
+  <summary>🔎 Punto de control: comprueba lo leído</summary>
+  <p><strong>Pregunta de recuperación:</strong> ¿Cuál es la regla principal de <em>3. Índices negativos y combinación con f-strings</em> y cuándo conviene aplicarla?</p>
+  <p class="checkpoint-ans">Resume en voz alta qué entrada recibe, qué condición o transformación aplica y qué resultado devuelve.</p>
+</details>
+<h2>4. Errores típicos al indexar: <code>IndexError</code> y <code>TypeError</code></h2>
       <p>
         Si pides una posición que no existe —por ejemplo <code>paraderos[4]</code> en una lista de 4 elementos cuyos índices positivos son <code>0, 1, 2, 3</code>— Python detiene la ejecución con <code>IndexError: list index out of range</code>. En cambio, si pasas un texto o un decimal dentro de los corchetes (como <code>paraderos["0"]</code>), lanza <code>TypeError: list indices must be integers or slices, not str</code>.
       </p>
@@ -181,9 +192,9 @@ print(estaciones[3])</textarea>
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">1. Dada <code>frutas = ["palta", "tuna", "higo", "uva"]</code>, ¿qué devuelve <code>frutas[-2]</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: 'uva' está en el índice -1 (el último elemento)."><input type="radio" name="qm2l1_1" value="a" /> <code>"uva"</code></label>
+            <label class="quiz-option" data-misconception="tipos-y-expresiones" data-feedback="Incorrecto: 'uva' está en el índice -1 (el último elemento)."><input type="radio" name="qm2l1_1" value="a" /> <code>"uva"</code></label>
             <label class="quiz-option" data-feedback="¡Correcto! -1 es el último ('uva') y -2 es el penúltimo ('higo')."><input type="radio" name="qm2l1_1" value="b" /> <code>"higo"</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: 'tuna' está en el índice positivo 1 o negativo -3."><input type="radio" name="qm2l1_1" value="c" /> <code>"tuna"</code></label>
+            <label class="quiz-option" data-misconception="tipos-y-expresiones" data-feedback="Incorrecto: 'tuna' está en el índice positivo 1 o negativo -3."><input type="radio" name="qm2l1_1" value="c" /> <code>"tuna"</code></label>
           </div>
                   <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>
@@ -191,8 +202,8 @@ print(estaciones[3])</textarea>
         <div class="quiz-question" data-answer="c">
           <div class="quiz-question-title">2. (Repaso M1) Si ejecutas <code>nombre = ciudades[0].title()</code> sobre <code>ciudades = ["valdivia", "arica"]</code>, ¿qué queda guardado en <code>ciudades[0]</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: los strings son inmutables, así que .title() nunca modifica la cadena original."><input type="radio" name="qm2l1_2" value="a" /> <code>"Valdivia"</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: .title() devuelve un nuevo string, no None."><input type="radio" name="qm2l1_2" value="b" /> <code>None</code></label>
+            <label class="quiz-option" data-misconception="confundir-tipo-str-y-numero" data-feedback="Incorrecto: los strings son inmutables, así que .title() nunca modifica la cadena original."><input type="radio" name="qm2l1_2" value="a" /> <code>"Valdivia"</code></label>
+            <label class="quiz-option" data-misconception="confundir-tipo-str-y-numero" data-feedback="Incorrecto: .title() devuelve un nuevo string, no None."><input type="radio" name="qm2l1_2" value="b" /> <code>None</code></label>
             <label class="quiz-option" data-feedback="¡Correcto! .title() crea un string nuevo para la variable nombre y deja 'valdivia' intacto en la lista."><input type="radio" name="qm2l1_2" value="c" /> <code>"valdivia"</code></label>
           </div>
                   <div class="quiz-feedback" role="status" aria-live="polite"></div>
@@ -202,8 +213,8 @@ print(estaciones[3])</textarea>
           <div class="quiz-question-title">3. Tienes <code>turnos = ["mañana", "tarde", "noche"]</code> y escribes <code>print(turnos[3])</code>. ¿Qué sucede?</div>
           <div class="quiz-options">
             <label class="quiz-option" data-feedback="¡Correcto! Los índices válidos son 0, 1 y 2; pedir el 3 lanza IndexError: list index out of range."><input type="radio" name="qm2l1_3" value="a" /> Lanza <code>IndexError: list index out of range</code>.</label>
-            <label class="quiz-option" data-feedback="Incorrecto: Python no da la vuelta al principio cuando superas el último índice."><input type="radio" name="qm2l1_3" value="b" /> Imprime <code>"mañana"</code> dando la vuelta.</label>
-            <label class="quiz-option" data-feedback="Incorrecto: TypeError ocurre cuando el índice no es entero (por ejemplo un string), no cuando está fuera de rango."><input type="radio" name="qm2l1_3" value="c" /> Lanza <code>TypeError</code>.</label>
+            <label class="quiz-option" data-misconception="tipos-y-expresiones" data-feedback="Incorrecto: Python no da la vuelta al principio cuando superas el último índice."><input type="radio" name="qm2l1_3" value="b" /> Imprime <code>"mañana"</code> dando la vuelta.</label>
+            <label class="quiz-option" data-misconception="confundir-tipo-str-y-numero" data-feedback="Incorrecto: TypeError ocurre cuando el índice no es entero (por ejemplo un string), no cuando está fuera de rango."><input type="radio" name="qm2l1_3" value="c" /> Lanza <code>TypeError</code>.</label>
           </div>
                   <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>

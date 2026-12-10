@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 2. Estructuras de datos lineales — LibroInteractivo</title>
-  <meta name="description" content="Módulo 16 · Lección 2: Estructuras de datos lineales ⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Big-O (M16-L1) y Protocolo contenedor (M13-L2) Al..." />
+  <meta name="description" content="Módulo 16 · Lección 2: Estructuras de datos lineales ⚡ En 30 segundos En esta lección verás 1. Pilas (LIFO) y Colas (FIFO) implementadas desde cero, 2...." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-2.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 2. Estructuras de datos lineales — LibroInteractivo" />
-  <meta property="og:description" content="Módulo 16 · Lección 2: Estructuras de datos lineales ⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Big-O (M16-L1) y Protocolo contenedor (M13-L2) Al..." />
+  <meta property="og:description" content="Módulo 16 · Lección 2: Estructuras de datos lineales ⚡ En 30 segundos En esta lección verás 1. Pilas (LIFO) y Colas (FIFO) implementadas desde cero, 2...." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-2.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 2. Estructuras de datos lineales — LibroInteractivo" />
-  <meta name="twitter:description" content="Módulo 16 · Lección 2: Estructuras de datos lineales ⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Big-O (M16-L1) y Protocolo contenedor (M13-L2) Al..." />
+  <meta name="twitter:description" content="Módulo 16 · Lección 2: Estructuras de datos lineales ⚡ En 30 segundos En esta lección verás 1. Pilas (LIFO) y Colas (FIFO) implementadas desde cero, 2...." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 2. Estructuras de datos lineales","description":"Módulo 16 · Lección 2: Estructuras de datos lineales ⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Big-O (M16-L1) y Protocolo contenedor (M13-L2) Al...","url":"https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 2. Estructuras de datos lineales","description":"Módulo 16 · Lección 2: Estructuras de datos lineales ⚡ En 30 segundos En esta lección verás 1. Pilas (LIFO) y Colas (FIFO) implementadas desde cero, 2....","url":"https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m16-leccion-2" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -36,6 +36,11 @@
     </noscript>
     
       <h1>Módulo 16 · Lección 2: Estructuras de datos lineales</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Pilas (LIFO) y Colas (FIFO) implementadas desde cero, 2. Lista enlazada simple completa (insertar, buscar, borrar y recorrer) y 3. Cuándo usar cada estructura lineal y trampas clásicas.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -52,7 +57,7 @@
         </div>
       </section>
 
-      <p class="lesson-hook">Piensa en dos escenas cotidianas en un consultorio de salud en Concepción: por un lado, los pacientes esperan su turno en una fila ordenada donde el primero en llegar es el primero en pasar (<strong>cola FIFO</strong>). Por otro, el botón «Deshacer» del sistema de fichas médicas revierte siempre la última acción registrada (<strong>pila LIFO</strong>). Las listas de Python son arreglos dinámicos excelentes para indexar en <code>O(1)</code>, pero lentos al insertar o borrar al principio (<code>O(n)</code>). Construir pilas, colas y <strong>listas enlazadas</strong> desde cero te enseña exactamente cómo funcionan estas piezas por dentro.</p>
+      <p class="lesson-hook">Piensa en dos escenas cotidianas en un consultorio de salud en Concepción: por un lado. Los pacientes esperan su turno en una fila ordenada donde el primero en llegar es el primero en pasar (<strong>cola FIFO</strong>). Por otro, el botón «Deshacer» del sistema de fichas médicas revierte siempre la última acción registrada (<strong>pila LIFO</strong>). Las listas de Python son arreglos dinámicos excelentes para indexar en <code>O(1)</code>, pero lentos al insertar o borrar al principio (<code>O(n)</code>). Construir pilas, colas y <strong>listas enlazadas</strong> desde cero te enseña exactamente cómo funcionan estas piezas por dentro.</p>
 
       <h2>1. Pilas (LIFO) y Colas (FIFO) implementadas desde cero</h2>
       <p><strong>Problema:</strong> atender turnos en orden de llegada sin pagar <code>O(n)</code> en cada extracción del frente. <strong>Idea:</strong> una pila apila y extrae por el extremo superior con <code>append</code> y <code>pop</code> (<code>O(1)</code>). Para una cola propia en <code>O(1)</code> sin usar <code>collections.deque</code>, mantenemos nodos enlazados con dos punteros —<code>frente</code> y <code>final</code>—: encolar añade al <code>final</code> y desencolar avanza <code>frente = frente.siguiente</code> en tiempo constante exacto.</p>
@@ -121,8 +126,8 @@ print("Quedan en espera:", len(cola))</textarea>
       <h3>Visualizador interactivo de pila, cola y lista enlazada</h3>
       <div id="m16-linear-viz" class="viz-card"></div>
 
-      <p>Elegir entre una lista contigua (<code>list</code> de Python) y una estructura enlazada depende del patrón dominante de acceso. Las listas de Python almacenan punteros contiguos en memoria: leer <code>datos[i]</code> toma tiempo constante O(1) porque la dirección se calcula con una sola suma, y <code>append()</code> al final es O(1) amortizado gracias al sobredimensionamiento geométrico interno. En cambio, insertar o borrar en la posición cero (<code>pop(0)</code>) obliga a desplazar todos los elementos restantes una casilla hacia la izquierda, lo que cuesta O(n) por operación y convierte un ciclo de <em>n</em> retiros en O(n²).</p>
-<p>Una lista enlazada invierte exactamente esos compromisos: mantener una referencia directa a la cabeza y a la cola permite encolar y desencolar en O(1) real sin mover un solo elemento en memoria, a cambio de perder el acceso directo por índice y consumir un poco más de RAM por cada nodo. Por su parte, las pilas (LIFO) resuelven de forma natural el historial de acciones reversibles, el recorrido de paréntesis anidados y la simulación explícita de recursión cuando quieres evitar desbordar la pila de llamadas del intérprete.</p>
+      <p>Elegir entre una lista contigua (<code>list</code> de Python) y una estructura enlazada depende del patrón dominante de acceso. Las listas de Python almacenan punteros contiguos en memoria: leer <code>datos[i]</code> toma tiempo constante O(1) porque la dirección se calcula con una sola suma. Y <code>append()</code> al final es O(1) amortizado gracias al sobredimensionamiento geométrico interno. En cambio, insertar o borrar en la posición cero (<code>pop(0)</code>) obliga a desplazar todos los elementos restantes una casilla hacia la izquierda. Lo que cuesta O(n) por operación y convierte un ciclo de <em>n</em> retiros en O(n²).</p>
+<p>Una lista enlazada invierte exactamente esos compromisos: mantener una referencia directa a la cabeza y a la cola permite encolar y desencolar en O(1) real sin mover un solo elemento en memoria. A cambio de perder el acceso directo por índice y consumir un poco más de RAM por cada nodo. Por su parte, las pilas (LIFO) resuelven de forma natural el historial de acciones reversibles. El recorrido de paréntesis anidados y la simulación explícita de recursión cuando quieres evitar desbordar la pila de llamadas del intérprete.</p>
 <p>Antes de escribir el código de una estructura lineal, dibuja siempre qué ocurre en tres estados límite. Estructura vacía (<code>cabeza is None</code>), estructura con un único nodo (donde cabeza y cola apuntan al mismo objeto) y vaciado del último elemento (donde debes limpiar ambas referencias para no dejar un puntero colgante). La inmensa mayoría de los errores en entrevistas y en producción aparecen justo en esas transiciones.</p>
 <h2>2. Lista enlazada simple completa (insertar, buscar, borrar y recorrer)</h2>
       <p><strong>Problema:</strong> insertar y eliminar elementos en los extremos o en medio sin mover bloques contiguos de memoria. <strong>Idea:</strong> cada <code>Nodo</code> guarda su <code>valor</code> y una referencia <code>siguiente</code> al próximo nodo. Insertar al inicio cuesta <code>O(1)</code> (solo apuntas <code>nuevo.siguiente = self.cabeza</code>), mientras que buscar o borrar por valor recorre la cadena en <code>O(n)</code>. Al borrar un nodo intermedio, reconectas <code>anterior.siguiente = actual.siguiente</code> para no perder el resto de la lista.</p>
@@ -194,7 +199,13 @@ le.insertar_inicio(5)
 print("Contenido:", le.a_lista(), "| ¿Está 30?:", le.buscar(30), "| ¿Está 20?:", le.buscar(20))</textarea>
       </div>
 
-      <h2>3. Cuándo usar cada estructura lineal y trampas clásicas</h2>
+      
+<details class="checkpoint-box">
+  <summary>🔎 Punto de control: comprueba lo leído</summary>
+  <p><strong>Pregunta de recuperación:</strong> ¿Cuál es la regla principal de <em>2. Lista enlazada simple completa (insertar, buscar, borrar y recorrer)</em> y cuándo conviene aplicarla?</p>
+  <p class="checkpoint-ans">Resume en voz alta qué entrada recibe, qué condición o transformación aplica y qué resultado devuelve.</p>
+</details>
+<h2>3. Cuándo usar cada estructura lineal y trampas clásicas</h2>
       <p>En Python real, <code>list</code> es la opción por defecto cuando necesitas acceso por índice <code>O(1)</code> o pilas rápidas; <code>collections.deque</code> implementa una cola doblemente enlazada en C optimizada para <code>O(1)</code> en ambos extremos. Finalmente, una lista enlazada propia es fundamental para entender referencias, cachés LRU y el encadenamiento de tablas hash que verás en la Lección 3.</p>
 
       <div class="code-playground" data-filename="error_pila_vacia.py" data-expected-error="IndexError">

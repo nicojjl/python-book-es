@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Resumen del Módulo 18 — LibroInteractivo</title>
-  <meta name="description" content="Resumen del Módulo 18 En este último módulo del libro construiste el criterio profesional para razonar sobre concurrencia, paralelismo y rendimiento en..." />
+  <meta name="description" content="Resumen del Módulo 18 ⚡ En 30 segundos En esta lección verás Tabla maestra: tipo de tarea → herramienta recomendada, Criterios finales de ingeniería..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m18-resumen.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Resumen del Módulo 18 — LibroInteractivo" />
-  <meta property="og:description" content="Resumen del Módulo 18 En este último módulo del libro construiste el criterio profesional para razonar sobre concurrencia, paralelismo y rendimiento en..." />
+  <meta property="og:description" content="Resumen del Módulo 18 ⚡ En 30 segundos En esta lección verás Tabla maestra: tipo de tarea → herramienta recomendada, Criterios finales de ingeniería..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m18-resumen.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Resumen del Módulo 18 — LibroInteractivo" />
-  <meta name="twitter:description" content="Resumen del Módulo 18 En este último módulo del libro construiste el criterio profesional para razonar sobre concurrencia, paralelismo y rendimiento en..." />
+  <meta name="twitter:description" content="Resumen del Módulo 18 ⚡ En 30 segundos En esta lección verás Tabla maestra: tipo de tarea → herramienta recomendada, Criterios finales de ingeniería..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Resumen del Módulo 18","description":"Resumen del Módulo 18 En este último módulo del libro construiste el criterio profesional para razonar sobre concurrencia, paralelismo y rendimiento en...","url":"https://nicojjl.github.io/python-book-es/lecciones/m18-resumen.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Resumen del Módulo 18","description":"Resumen del Módulo 18 ⚡ En 30 segundos En esta lección verás Tabla maestra: tipo de tarea → herramienta recomendada, Criterios finales de ingeniería...","url":"https://nicojjl.github.io/python-book-es/lecciones/m18-resumen.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m18-resumen" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -35,7 +35,12 @@
       <p><strong>Nota:</strong> Puedes leer esta página sin JavaScript. Actívalo para usar las actividades interactivas.</p>
     </noscript>
     <h1>Resumen del Módulo 18</h1>
-<p>En este último módulo del libro construiste el criterio profesional para razonar sobre concurrencia, paralelismo y rendimiento en Python 3.12. Cuándo el GIL importa y cuándo no, cómo evitar condiciones de carrera y deadlocks con <code>Lock</code> y colas, cómo escalar tareas <em>CPU-bound</em> con procesos y cómo manejar concurrencia masiva de E/S con <code>asyncio</code> de forma segura y determinista.</p>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás Tabla maestra: tipo de tarea → herramienta recomendada, Criterios finales de ingeniería antes de cerrar el libro y Insignias, hoja de trucos y quiz final.</p>
+</section>
+
+<p>En este último módulo del libro construiste el criterio profesional para razonar sobre concurrencia, paralelismo y rendimiento en Python 3.12. Cuándo el GIL importa y cuándo no, cómo evitar condiciones de carrera y deadlocks con <code>Lock</code> y colas. Cómo escalar tareas <em>CPU-bound</em> con procesos y cómo manejar concurrencia masiva de E/S con <code>asyncio</code> de forma segura y determinista.</p>
 <h2>Tabla maestra: tipo de tarea → herramienta recomendada</h2>
 <table class="summary-table">
   <thead><tr><th scope="col">Tipo de tarea</th><th scope="col">Herramienta recomendada</th><th scope="col">Por qué</th><th scope="col">En Pyodide 0.26.4</th></tr></thead>

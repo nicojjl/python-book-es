@@ -1,5 +1,10 @@
 
       <h1>Módulo 7 · Lección 1: Definir una función</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Una receta con nombre: definir con def y llamar, 2. Parámetros (huecos) frente a argumentos (valores) y 3. Alcance local frente a alcance global.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -17,12 +22,10 @@
         </div>
       </section>
 
-      <p class="lesson-hook">
-        En el cajero de kiosco del Módulo 6 viste lo cómodo que sería reutilizar un cálculo de descuento o un saludo en
+      <p class="lesson-hook">En el cajero de kiosco del Módulo 6 viste lo cómodo que sería reutilizar un cálculo de descuento o un saludo en
         distintos puntos del programa sin copiar y pegar las mismas cinco líneas cada vez. Si la tasa de impuesto cambia
         mañana y pegaste la fórmula en diez lugares, basta olvidar uno para cobrar mal. En esta lección aprenderás a
-        empaquetar tareas con nombre propio mediante <strong>funciones</strong> (<code>def</code>).
-      </p>
+        empaquetar tareas con nombre propio mediante <strong>funciones</strong> (<code>def</code>).</p>
 
       <h2>1. Una receta con nombre: definir con <code>def</code> y llamar</h2>
       <p>
@@ -123,12 +126,10 @@ saludar_cliente("mateo", "córdoba")</textarea>
         intentas reasignar una variable global dentro de una función con <code>+=</code> sin recibirla como parámetro,
         Python detiene el programa con <code>UnboundLocalError</code>.
       </p>
-      <p>
-        Esta separación entre alcance local y global es una ventaja enorme al depurar programas medianos: si dos funciones
-        distintas usan una variable auxiliar llamada <code>subtotal</code>, nunca chocan entre sí porque cada una vive en
+      <p>Esta separación entre alcance local y global es una ventaja enorme al depurar programas medianos: si dos funciones
+        distintas usan una variable auxiliar llamada <code>subtotal</code>. Nunca chocan entre sí porque cada una vive en
         su propio marco aislado. Para depurar una función, acostúmbrate a trazar en papel qué argumentos entran, qué valor
-        toma cada variable local línea a línea y qué ocurre al salir del marco.
-      </p>
+        toma cada variable local línea a línea y qué ocurre al salir del marco.</p>
 
       <div class="code-playground" data-filename="scope_demo.py">
         <textarea class="code-editor" spellcheck="false">moneda = "CLP"
@@ -181,13 +182,13 @@ print(secreto)</textarea>
 
         <div class="quiz-question" data-answer="b">
           <p class="quiz-prompt">1. En <code>def cobrar(monto):</code> y la llamada <code>cobrar(1500)</code>, ¿qué es <code>1500</code>?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: monto es el parámetro en la definición; 1500 es el valor concreto enviado en la llamada.">
+          <label class="quiz-option" data-misconception="uso-de-diccionarios-y-claves" data-feedback="Incorrecto: monto es el parámetro en la definición; 1500 es el valor concreto enviado en la llamada.">
             <input type="radio" name="q-m7-1-1" value="a" /> El parámetro
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! El argumento es el valor real que pasas al invocar la función.">
             <input type="radio" name="q-m7-1-1" value="b" /> El argumento
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: el docstring es el texto documental entre triples comillas al inicio de la función.">
+          <label class="quiz-option" data-misconception="confundir-tipo-str-y-numero" data-feedback="Incorrecto: el docstring es el texto documental entre triples comillas al inicio de la función.">
             <input type="radio" name="q-m7-1-1" value="c" /> El <span lang="en">docstring</span>
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
@@ -195,10 +196,10 @@ print(secreto)</textarea>
 
         <div class="quiz-question" data-answer="c">
           <p class="quiz-prompt">2. (Repaso M6) Si lees una cantidad con <code>input()</code> antes de pasarla a una función que multiplica precios, ¿qué conversión necesitas?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: .strip() devuelve str; multiplicar una cadena por un entero la repite como texto.">
+          <label class="quiz-option" data-misconception="confundir-tipo-str-y-numero" data-feedback="Incorrecto: .strip() devuelve str; multiplicar una cadena por un entero la repite como texto.">
             <input type="radio" name="q-m7-1-2" value="a" /> Solo <code>.strip()</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: str() mantiene el valor como texto.">
+          <label class="quiz-option" data-misconception="uso-de-diccionarios-y-claves" data-feedback="Incorrecto: str() mantiene el valor como texto.">
             <input type="radio" name="q-m7-1-2" value="b" /> <code>str()</code>
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! int() o float() convierte el texto de input() en un número operable.">
@@ -212,10 +213,10 @@ print(secreto)</textarea>
           <label class="quiz-option" data-feedback="¡Correcto! x es una variable local de f() y deja de existir al terminar la llamada.">
             <input type="radio" name="q-m7-1-3" value="a" /> Lanza <code>NameError</code> porque <code>x</code> es local
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: las variables locales no sobreviven fuera de la función.">
+          <label class="quiz-option" data-misconception="alcance-local-vs-global" data-feedback="Incorrecto: las variables locales no sobreviven fuera de la función.">
             <input type="radio" name="q-m7-1-3" value="b" /> Imprime <code>5</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: Python no imprime None por una variable inexistente; lanza NameError.">
+          <label class="quiz-option" data-misconception="uso-de-diccionarios-y-claves" data-feedback="Incorrecto: Python no imprime None por una variable inexistente; lanza NameError.">
             <input type="radio" name="q-m7-1-3" value="c" /> Imprime <code>None</code>
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>

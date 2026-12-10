@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 5. Contratos formales: ABC y Protocol — LibroInteractivo</title>
-  <meta name="description" content="Módulo 13 · Lección 5: Contratos formales: ABC y Protocol ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Herencia múltiple y MRO (M13-L4) y Propiedades..." />
+  <meta name="description" content="Módulo 13 · Lección 5: Contratos formales: ABC y Protocol ⚡ En 30 segundos En esta lección verás 1. Contratos estrictos con abc.ABC y @abstractmethod, 2...." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m13-l5.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 5. Contratos formales: ABC y Protocol — LibroInteractivo" />
-  <meta property="og:description" content="Módulo 13 · Lección 5: Contratos formales: ABC y Protocol ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Herencia múltiple y MRO (M13-L4) y Propiedades..." />
+  <meta property="og:description" content="Módulo 13 · Lección 5: Contratos formales: ABC y Protocol ⚡ En 30 segundos En esta lección verás 1. Contratos estrictos con abc.ABC y @abstractmethod, 2...." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m13-l5.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 5. Contratos formales: ABC y Protocol — LibroInteractivo" />
-  <meta name="twitter:description" content="Módulo 13 · Lección 5: Contratos formales: ABC y Protocol ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Herencia múltiple y MRO (M13-L4) y Propiedades..." />
+  <meta name="twitter:description" content="Módulo 13 · Lección 5: Contratos formales: ABC y Protocol ⚡ En 30 segundos En esta lección verás 1. Contratos estrictos con abc.ABC y @abstractmethod, 2...." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 5. Contratos formales: ABC y Protocol","description":"Módulo 13 · Lección 5: Contratos formales: ABC y Protocol ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Herencia múltiple y MRO (M13-L4) y Propiedades...","url":"https://nicojjl.github.io/python-book-es/lecciones/m13-l5.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 5. Contratos formales: ABC y Protocol","description":"Módulo 13 · Lección 5: Contratos formales: ABC y Protocol ⚡ En 30 segundos En esta lección verás 1. Contratos estrictos con abc.ABC y @abstractmethod, 2....","url":"https://nicojjl.github.io/python-book-es/lecciones/m13-l5.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m13-l5" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -36,6 +36,11 @@
     </noscript>
     
       <h1>Módulo 13 · Lección 5: Contratos formales: <code>ABC</code> y <code>Protocol</code></h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Contratos estrictos con abc.ABC y @abstractmethod, 2. Subtipado estructural con typing.Protocol y 3. Cuándo usar ABC, cuándo Protocol y cuándo ninguno.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -55,7 +60,7 @@
       <p class="lesson-hook">Supón que dos equipos de una fintech en Lima programan distintos tipos de cuentas: <code>CuentaAhorro</code> y <code>CuentaCorriente</code>. Si solo dejas una clase base con <code>def retirar(self, monto): pass</code> o <code>raise NotImplementedError</code>, nadie descubrirá que olvidó implementar <code>retirar()</code> hasta que un cliente real intente sacar dinero en producción. Python resuelve esto con dos herramientas complementarias: las <strong>clases base abstractas (<code>ABC</code>)</strong> para contratos exigidos por herencia, y los <strong>protocolos (<code>Protocol</code>)</strong> para contratos estructurales sin herencia obligatoria.</p>
 
       <h2>1. Contratos estrictos con <code>abc.ABC</code> y <code>@abstractmethod</code></h2>
-      <p>Antes de <code>abc</code>, la forma manual era escribir <code>raise NotImplementedError</code> dentro de la clase padre; el problema es que Python te dejaba instanciar la subclase incompleta sin quejarse. Al heredar de <code>abc.ABC</code> y decorar un método con <code>@abstractmethod</code>, Python verifica el contrato <strong>en el instante de instanciar</strong>: tanto intentar crear la clase abstracta directamente como crear una subclase que olvidó implementar algún método abstracto falla de inmediato con <code>TypeError</code>.</p>
+      <p>Antes de <code>abc</code>, la forma manual era escribir <code>raise NotImplementedError</code> dentro de la clase padre; el problema es que Python te dejaba instanciar la subclase incompleta sin quejarse. Al heredar de <code>abc.ABC</code> y decorar un método con <code>@abstractmethod</code>. Python verifica el contrato <strong>en el instante de instanciar</strong>: tanto intentar crear la clase abstracta directamente como crear una subclase que olvidó implementar algún método abstracto falla de inmediato con <code>TypeError</code>.</p>
 
       <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
@@ -126,7 +131,7 @@ CuentaIncompleta()</textarea>
       </div>
 
       <h2>2. Subtipado estructural con <code>typing.Protocol</code></h2>
-      <p>A veces quieres aceptar cualquier objeto que tenga un método <code>resumen() -&gt; str</code> (por ejemplo una cuenta, una tarjeta o un recibo creado por una librería externa que tú no puedes modificar para que herede de tu <code>ABC</code>). Ahí entra <code>typing.Protocol</code>: formaliza el <em><span lang="en">duck typing</span></em> declarando qué métodos y firmas debe tener un objeto <strong>sin exigir herencia</strong>. Si además decoras el protocolo con <code>@runtime_checkable</code>, puedes comprobarlo en ejecución con <code>isinstance(obj, Resumible)</code>.</p>
+      <p>A veces quieres aceptar cualquier objeto que tenga un método <code>resumen() -&gt. Str</code> (por ejemplo una cuenta, una tarjeta o un recibo creado por una librería externa que tú no puedes modificar para que herede de tu <code>ABC</code>). Ahí entra <code>typing.Protocol</code>: formaliza el <em><span lang="en">duck typing</span></em> declarando qué métodos y firmas debe tener un objeto <strong>sin exigir herencia</strong>. Si además decoras el protocolo con <code>@runtime_checkable</code>, puedes comprobarlo en ejecución con <code>isinstance(obj, Resumible)</code>.</p>
 
       <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
@@ -172,12 +177,12 @@ imprimir_resumen(b)</textarea>
 
       <div class="callout callout-trap">
         <div class="callout-title">⚠️ Trampa común: esperar que <code>@runtime_checkable</code> verifique tipos de argumentos</div>
-        <p>En tiempo de ejecución, <code>isinstance(obj, MiProtocolo)</code> comprueba únicamente que los nombres de métodos y atributos existan, <strong>no</strong> valida los tipos de sus parámetros ni de su retorno (eso lo hacen analizadores estáticos como mypy en el Módulo 15).</p>
+        <p>En tiempo de ejecución, <code>isinstance(obj, MiProtocolo)</code> comprueba únicamente que los nombres de métodos y atributos existan. <strong>no</strong> valida los tipos de sus parámetros ni de su retorno (eso lo hacen analizadores estáticos como mypy en el Módulo 15).</p>
       </div>
 
       <p>Comparemos cara a cara el modelo mental de ambos mecanismos. Una clase abstracta con <code>abc.ABC</code> representa un contrato <strong>nominal</strong>: «para ser aceptado aquí debes declarar explícitamente que heredas de <code>CuentaBase</code> e implementar cada <code>@abstractmethod</code>». Su enorme virtud es que permite compartir código común real —como atributos iniciales, validaciones compartidas o el método concreto <code>resumen()</code>— al mismo tiempo que prohíbe instanciar subclases incompletas desde el minuto cero.</p>
-      <p>Un <code>typing.Protocol</code> representa un contrato <strong>estructural</strong>: «no me importa de quién heredas ni en qué módulo te definieron; mientras tengas un método <code>resumen() -&gt; str</code>, puedes trabajar con mi función». Eso desacopla completamente los módulos de un proyecto grande: el módulo de reportes no necesita importar a las clases concretas de cuentas ni a las de boletas, solo declara un pequeño protocolo <code>Resumible</code> con los métodos mínimos que necesita invocar.</p>
-      <p>En diseño orientado a objetos moderno en Python, ambos conviven muy bien: defines un <code>ABC</code> dentro de tu propio núcleo de dominio (como <code>CuentaBase</code> en Mini Banco) cuando varias subclases comparten invariantes y comportamiento. Además, usas <code>Protocol</code> en las fronteras entre módulos o servicios para aceptar cualquier objeto compatible sin crear dependencias circulares. Recuerda también que puedes combinar <code>@property</code> y <code>@abstractmethod</code> poniendo <code>@property</code> arriba y <code>@abstractmethod</code> abajo para exigir una propiedad obligatoria en toda subclase. Así aseguras desde el diseño que tanto las cuentas actuales como cualquier tipo nuevo que se agregue en el futuro —por ejemplo una cuenta vista o un depósito a plazo— cumplan exactamente las mismas reglas antes de llegar a producción. Combinar contratos claros con mensajes de error tempranos reduce drásticamente el tiempo de depuración cuando varios programadores colaboran sobre el mismo paquete de software.</p>
+      <p>Un <code>typing.Protocol</code> representa un contrato <strong>estructural</strong>: «no me importa de quién heredas ni en qué módulo te definieron; mientras tengas un método <code>resumen() -&gt; str</code>, puedes trabajar con mi función». Eso desacopla completamente los módulos de un proyecto grande: el módulo de reportes no necesita importar a las clases concretas de cuentas ni a las de boletas. Solo declara un pequeño protocolo <code>Resumible</code> con los métodos mínimos que necesita invocar.</p>
+      <p>En diseño orientado a objetos moderno en Python, ambos conviven muy bien: defines un <code>ABC</code> dentro de tu propio núcleo de dominio (como <code>CuentaBase</code> en Mini Banco) cuando varias subclases comparten invariantes y comportamiento. Además, usas <code>Protocol</code> en las fronteras entre módulos o servicios para aceptar cualquier objeto compatible sin crear dependencias circulares. Recuerda también que puedes combinar <code>@property</code> y <code>@abstractmethod</code> poniendo <code>@property</code> arriba y <code>@abstractmethod</code> abajo para exigir una propiedad obligatoria en toda subclase. Así aseguras desde el diseño que tanto las cuentas actuales como cualquier tipo nuevo que se agregue en el futuro. (por ejemplo una cuenta vista o un depósito a plazo) cumplan exactamente las mismas reglas antes de llegar a producción. Combinar contratos claros con mensajes de error tempranos reduce drásticamente el tiempo de depuración cuando varios programadores colaboran sobre el mismo paquete de software.</p>
 
       <div class="callout">
         <div class="callout-title">🏦 Mini banco: paso 5</div>

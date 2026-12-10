@@ -1,5 +1,10 @@
 
       <h1>Módulo 5 · Lección 3: Recorrer un diccionario</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Vistas dinámicas y desempaquetado con .items(), 2. Ordenar reportes con sorted() y valores únicos con set() y 3. Error real: cambiar el tamaño del diccionario mientras iteras.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -49,8 +54,7 @@ for persona, comuna in comunas.items():
       </p>
 
       <h2>2. Ordenar reportes con <code>sorted()</code> y valores únicos con <code>set()</code></h2>
-      <p>
-        Para imprimir las claves en orden alfabético basta envolver el diccionario en <code>sorted(puntajes)</code> (que crea una lista temporal ordenada sin modificar el diccionario original). ¿Y si quieres ordenar por <strong>puntaje de mayor a menor</strong> sin usar sintaxis de módulos avanzados? Aprovecha las tuplas que ya dominas desde el Módulo 3: construye una lista auxiliar de pares <code>(puntos, equipo)</code> colocando el número en la posición <code>0</code> y aplícale <code>sorted(ranking, reverse=True)</code>, porque Python compara tuplas elemento a elemento desde la izquierda.</p>
+      <p>Para imprimir las claves en orden alfabético basta envolver el diccionario en <code>sorted(puntajes)</code> (que crea una lista temporal ordenada sin modificar el diccionario original). ¿Y si quieres ordenar por <strong>puntaje de mayor a menor</strong> sin usar sintaxis de módulos avanzados? Aprovecha las tuplas que ya dominas desde el Módulo 3: construye una lista auxiliar de pares <code>(puntos, equipo)</code> colocando el número en la posición <code>0</code> y aplícale <code>sorted(ranking, reverse=True)</code>. Porque Python compara tuplas elemento a elemento desde la izquierda.</p>
       <p>
         Del mismo modo, cuando quieras conocer qué valores distintos aparecen en un diccionario (por ejemplo, qué comunas o categorías distintas se registraron en una encuesta), envuelve <code>d.values()</code> en <code>set(...)</code> para descartar duplicados. Luego pásalo por <code>sorted(...)</code> para obtener una lista ordenada y siempre reproducible entre ejecuciones.
       </p>
@@ -116,9 +120,7 @@ for clave in cuentas:
 
       <div class="callout">
         <div class="callout-title">🔍 Investiga y modifica</div>
-        <p>
-          En <code>error_mutar_iterando.py</code>, cambia la línea 2 a <code>for clave in list(cuentas.keys()):</code> y agrega <code>print(cuentas)</code> al final. Al iterar sobre una instantánea en lista congelada, puedes borrar claves del diccionario sin provocar <code>RuntimeError</code>. Prueba también agregar una cuenta más con prefijo <code>"test_"</code> y otra cuenta real para confirmar que solo desaparecen las cuentas de prueba y que las vistas dinámicas reflejan el nuevo tamaño del diccionario al terminar el bucle. Usa además la demo interactiva de abajo para comparar de un vistazo qué entrega cada método de recorrido (<code>.items()</code>, <code>.keys()</code>, <code>sorted()</code> y <code>.values()</code>).
-        </p>
+        <p>En <code>error_mutar_iterando.py</code>, cambia la línea 2 a <code>for clave in list(cuentas.keys()):</code> y agrega <code>print(cuentas)</code> al final. Al iterar sobre una instantánea en lista congelada, puedes borrar claves del diccionario sin provocar <code>RuntimeError</code>. Prueba también agregar una cuenta más con prefijo <code>"test_"</code> y otra cuenta real para confirmar que solo desaparecen las cuentas de prueba y que las vistas dinámicas reflejan el nuevo tamaño del diccionario al terminar el bucle. Usa además la demo interactiva de abajo para comparar de un vistazo qué entrega cada método de recorrido (<code>.items()</code>, <code>.keys()</code>, <code>sorted()</code> y <code>.values()</code>).</p>
       </div>
 
       <div class="callout callout-trap">
@@ -130,9 +132,7 @@ for clave in cuentas:
 
       <div class="callout callout-trap">
         <div class="callout-title">⚠️ Trampa común 2: indexar una vista con <code>d.keys()[0]</code></div>
-        <p>
-          Las vistas de diccionario no soportan corchetes y lanzan <code>TypeError: 'dict_keys' object is not subscriptable</code>. Convierte primero a lista con <code>list(d.keys())[0]</code> si necesitas leer una posición concreta por índice. Ten presente además que iterar sobre <code>for clave in d:</code> es más rápido y legible que escribir <code>for clave in d.keys():</code> cuando solo necesitas consultar las claves del diccionario sin crear listas intermedias innecesarias en memoria.
-        </p>
+        <p>Las vistas de diccionario no soportan corchetes y lanzan <code>TypeError: 'dict_keys' object is not subscriptable</code>. Convierte primero a lista con <code>list(d.keys())[0]</code> si necesitas leer una posición concreta por índice. Ten presente además que iterar sobre <code>for clave in d:</code> es más rápido y legible que escribir <code>for clave in d.keys():</code> cuando solo necesitas consultar las claves del diccionario sin crear listas intermedias innecesarias en memoria.</p>
       </div>
 
       <h2>4. Comprueba lo que aprendiste</h2>
@@ -140,9 +140,9 @@ for clave in cuentas:
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">1. (Esta lección) ¿Cómo evitas <code>RuntimeError: dictionary changed size during iteration</code> si necesitas borrar claves dentro de un <code>for</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: .keys() devuelve una vista viva, así que sigue lanzando RuntimeError."><input type="radio" name="qm5l3_1" value="a" /> Iterando directamente sobre la vista viva <code>d.keys()</code>.</label>
+            <label class="quiz-option" data-misconception="uso-de-diccionarios-y-claves" data-feedback="Incorrecto: .keys() devuelve una vista viva, así que sigue lanzando RuntimeError."><input type="radio" name="qm5l3_1" value="a" /> Iterando directamente sobre la vista viva <code>d.keys()</code>.</label>
             <label class="quiz-option" data-feedback="¡Correcto! list(d.keys()) congela una copia de las claves antes de empezar el bucle."><input type="radio" name="qm5l3_1" value="b" /> Iterando sobre una copia: <code>for k in list(d):</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: .pop() también cambia el tamaño del diccionario durante la iteración."><input type="radio" name="qm5l3_1" value="c" /> Usando <code>d.pop(k)</code> en lugar de <code>del d[k]</code>.</label>
+            <label class="quiz-option" data-misconception="control-de-flujo-en-bucles" data-feedback="Incorrecto: .pop() también cambia el tamaño del diccionario durante la iteración."><input type="radio" name="qm5l3_1" value="c" /> Usando <code>d.pop(k)</code> en lugar de <code>del d[k]</code>.</label>
           </div>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>
@@ -151,8 +151,8 @@ for clave in cuentas:
           <div class="quiz-question-title">2. (Repaso M4) ¿Cuál forma es más limpia y pythónica para verificar si una clave NO está en <code>precios</code>?</div>
           <div class="quiz-options">
             <label class="quiz-option" data-feedback="¡Correcto! Buscar directamente en el diccionario revisa sus claves en O(1) y es más breve."><input type="radio" name="qm5l3_2" value="a" /> <code>if "uva" not in precios:</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: .values() busca en los valores (precios), no en las claves."><input type="radio" name="qm5l3_2" value="b" /> <code>if "uva" not in precios.values():</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: == None no verifica pertenencia y además viola PEP 8."><input type="radio" name="qm5l3_2" value="c" /> <code>if precios["uva"] == None:</code></label>
+            <label class="quiz-option" data-misconception="evaluacion-booleana-y-cortocircuito" data-feedback="Incorrecto: .values() busca en los valores (precios), no en las claves."><input type="radio" name="qm5l3_2" value="b" /> <code>if "uva" not in precios.values():</code></label>
+            <label class="quiz-option" data-misconception="confundir-asignacion-y-comparacion" data-feedback="Incorrecto: == None no verifica pertenencia y además viola PEP 8."><input type="radio" name="qm5l3_2" value="c" /> <code>if precios["uva"] == None:</code></label>
           </div>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>
@@ -160,8 +160,8 @@ for clave in cuentas:
         <div class="quiz-question" data-answer="c">
           <div class="quiz-question-title">3. (Aplicación) Si haces <code>for k, v in notas.items():</code>, ¿qué entrega <code>.items()</code> en cada vuelta?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: solo las claves las entrega .keys() o iterar directo sobre el dict."><input type="radio" name="qm5l3_3" value="a" /> Solo la clave.</label>
-            <label class="quiz-option" data-feedback="Incorrecto: solo los valores los entrega .values()."><input type="radio" name="qm5l3_3" value="b" /> Solo el valor.</label>
+            <label class="quiz-option" data-misconception="uso-de-diccionarios-y-claves" data-feedback="Incorrecto: solo las claves las entrega .keys() o iterar directo sobre el dict."><input type="radio" name="qm5l3_3" value="a" /> Solo la clave.</label>
+            <label class="quiz-option" data-misconception="uso-de-diccionarios-y-claves" data-feedback="Incorrecto: solo los valores los entrega .values()."><input type="radio" name="qm5l3_3" value="b" /> Solo el valor.</label>
             <label class="quiz-option" data-feedback="¡Correcto! Cada iteración entrega una tupla (clave, valor) que se desempaqueta en k y v."><input type="radio" name="qm5l3_3" value="c" /> Un par <code>(clave, valor)</code> que se desempaqueta en <code>k</code> y <code>v</code>.</label>
           </div>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>

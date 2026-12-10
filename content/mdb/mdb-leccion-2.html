@@ -1,4 +1,9 @@
 <h1>Lección 2. SELECT, filtros, orden y agregaciones</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Proyección explícita, WHERE y ORDER BY determinista, 2. Agregaciones con COUNT, SUM, GROUP BY y HAVING y 3. Trampas reales al consultar en SQLite.</p>
+</section>
+
 <section class="lesson-meta" aria-label="Metadatos de la lección">
   <div class="lesson-meta-row">
     <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
@@ -17,7 +22,7 @@
 <p>En esta lección aprenderás a escribir consultas declarativas limpias que delegan el filtrado, la ordenación y la agregación directamente al motor SQLite, evitando traer tablas enteras a Python para procesarlas con bucles y listas.</p>
 <p>Recuerda comprobar siempre qué columnas necesitas mostrar realmente antes de escribir la consulta, evitando arrastrar campos pesados o innecesarios desde la base.</p>
 <h2>1. Proyección explícita, <code>WHERE</code> y <code>ORDER BY</code> determinista</h2>
-<p>Indica siempre las columnas exactas que necesitas (<code>SELECT nombre, precio FROM ...</code>) en lugar de <code>SELECT *</code>: así tu código no se rompe si mañana la tabla añade una columna nueva de auditoría y transfieres menos datos. Para filtrar, utiliza <code>WHERE</code> con operadores (<code>=</code>, <code>&gt;=</code>, <code>BETWEEN</code>, <code>IN</code>, <code>LIKE</code>) y cierra siempre tus consultas de listado con un <code>ORDER BY</code> explícito (por ejemplo <code>ORDER BY precio ASC, id ASC</code>) para garantizar que el orden sea 100 % determinista entre ejecuciones.</p>
+<p>Indica siempre las columnas exactas que necesitas (<code>SELECT nombre. Precio FROM ...</code>) en lugar de <code>SELECT *</code>: así tu código no se rompe si mañana la tabla añade una columna nueva de auditoría y transfieres menos datos. Para filtrar, utiliza <code>WHERE</code> con operadores (<code>=</code>, <code>&gt;=</code>, <code>BETWEEN</code>, <code>IN</code>. <code>LIKE</code>) y cierra siempre tus consultas de listado con un <code>ORDER BY</code> explícito (por ejemplo <code>ORDER BY precio ASC. Id ASC</code>) para garantizar que el orden sea 100 % determinista entre ejecuciones.</p>
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
   <div class="predict-body">
@@ -51,8 +56,8 @@ con.close()</textarea>
 <div class="callout callout-tip">
   <strong>Desempates en <code>ORDER BY</code>:</strong> sin una segunda columna única en <code>ORDER BY</code> (como <code>nombre ASC</code> o <code>id ASC</code>), SQLite no promete un orden fijo entre filas empatadas.
 </div>
-<p>Cuando empiezas a consultar bases de datos reales, una tentación frecuente es traer todas las filas con <code>SELECT * FROM tabla</code> y luego escribir bucles <code>for</code>, condicionales <code>if</code> y llamadas a <code>sorted()</code> en Python para filtrar y ordenar. Aunque en tablas de diez filas parece inofensivo, en tablas de cien mil filas obliga a construir cientos de miles de tuplas u objetos en la memoria de Python solo para descartar el noventa por ciento inmediatamente después.</p>
-<p>El motor de SQLite está escrito en C y diseñado precisamente para filtrar, proyectar columnas y ordenar usando sus índices internos antes de entregar una sola fila a Python. Además, usar <code>LIMIT</code> junto con <code>ORDER BY</code> permite implementar paginación determinista (por ejemplo, mostrar de 20 en 20 productos ordenados por precio y desempate por <code>id</code>) manteniendo constante el consumo de memoria RAM sin importar cuánto crezca el inventario.</p>
+<p>Cuando empiezas a consultar bases de datos reales, una tentación frecuente es traer todas las filas con <code>SELECT * FROM tabla</code> y luego escribir bucles <code>for</code>. Condicionales <code>if</code> y llamadas a <code>sorted()</code> en Python para filtrar y ordenar. Aunque en tablas de diez filas parece inofensivo, en tablas de cien mil filas obliga a construir cientos de miles de tuplas u objetos en la memoria de Python solo para descartar el noventa por ciento inmediatamente después.</p>
+<p>El motor de SQLite está escrito en C y diseñado precisamente para filtrar, proyectar columnas y ordenar usando sus índices internos antes de entregar una sola fila a Python. Además, usar <code>LIMIT</code> junto con <code>ORDER BY</code> permite implementar paginación determinista (por ejemplo. Mostrar de 20 en 20 productos ordenados por precio y desempate por <code>id</code>) manteniendo constante el consumo de memoria RAM sin importar cuánto crezca el inventario.</p>
 <p>Acostúmbrate también a usar alias legibles con <code>AS</code> en columnas calculadas (como <code>SUM(monto) AS total_ventas</code>): cuando combines esto con <code>row_factory = sqlite3.Row</code>, podrás leer <code>fila["total_ventas"]</code> directamente en Python sin depender de posiciones numéricas frágiles.</p>
 <h2>2. Agregaciones con <code>COUNT</code>, <code>SUM</code>, <code>GROUP BY</code> y <code>HAVING</code></h2>
 <p>SQLite incluye funciones de agregación que resumen miles de filas en una sola operación: <code>COUNT(*)</code> cuenta filas, <code>SUM(col)</code> suma valores, <code>AVG(col)</code> calcula promedios, y <code>MIN</code>/<code>MAX</code> obtienen extremos. Al combinarlas con <code>GROUP BY categoria</code>, obtienes un resumen por cada grupo. Y recuerda la diferencia clave entre <code>WHERE</code> y <code>HAVING</code>: <code>WHERE</code> filtra <strong>filas individuales antes</strong> de agrupar; <code>HAVING</code> filtra <strong>grupos ya agregados después</strong> de ejecutar <code>GROUP BY</code>.</p>
@@ -78,9 +83,15 @@ resumen = con.execute("""
 print("Puestos >= 8000:", resumen)
 con.close()</textarea>
 </div>
-<p>Otra ventaja enorme de trabajar con <code>SELECT</code> declarativo es que puedes combinar múltiples filtros y cálculos en una sola lectura atómica sin preocuparte por el orden interno en que SQLite guarda las páginas en disco. Mientras recuerdes proyectar únicamente las columnas necesarias, proteger tus agregaciones con <code>COALESCE</code> cuando el resultado pueda estar vacío y cerrar la consulta con un <code>ORDER BY</code> determinista, tus reportes serán rápidos, claros y reproducibles tanto en el navegador como en cualquier servidor local.</p>
+<p>Otra ventaja enorme de trabajar con <code>SELECT</code> declarativo es que puedes combinar múltiples filtros y cálculos en una sola lectura atómica sin preocuparte por el orden interno en que SQLite guarda las páginas en disco. Mientras recuerdes proyectar únicamente las columnas necesarias, proteger tus agregaciones con <code>COALESCE</code> cuando el resultado pueda estar vacío y cerrar la consulta con un <code>ORDER BY</code> determinista. Tus reportes serán rápidos, claros y reproducibles tanto en el navegador como en cualquier servidor local.</p>
 <p>Cuando necesites buscar subcadenas parciales de texto, recuerda también que el operador <code>LIKE</code> en SQLite es insensible a mayúsculas para caracteres ASCII (<code>%cafe%</code>). En cambio, para búsquedas insensibles a tildes en español conviene guardar o normalizar una columna auxiliar en forma <code>NFC</code> sin marcas combinantes tal como aprendiste en el Módulo 17.</p>
-<p>Finalmente, si una consulta usa alias claros en cada cálculo agregado y proyecta únicamente los campos necesarios para la vista, el consumo de memoria se mantiene bajo incluso al consultar catálogos de miles de ítems en ferias regionales.</p>
+<p>Finalmente, si una consulta usa alias claros en cada cálculo agregado y proyecta únicamente los campos necesarios para la vista. El consumo de memoria se mantiene bajo incluso al consultar catálogos de miles de ítems en ferias regionales.</p>
+
+<details class="checkpoint-box">
+  <summary>🔎 Punto de control: comprueba lo leído</summary>
+  <p><strong>Pregunta de recuperación:</strong> ¿Cuál es la regla principal de <em>2. Agregaciones con COUNT, SUM, GROUP BY y HAVING</em> y cuándo conviene aplicarla?</p>
+  <p class="checkpoint-ans">Resume en voz alta qué entrada recibe, qué condición o transformación aplica y qué resultado devuelve.</p>
+</details>
 <h2>3. Trampas reales al consultar en SQLite</h2>
 <div class="callout callout-trap">
   <strong>Trampa 1 — <code>SUM()</code> sobre tabla vacía o filtro sin coincidencias devuelve <code>None</code>:</strong> en Python 3.12 / SQLite, <code>SELECT SUM(monto) FROM ventas WHERE monto > 999999</code> devuelve <code>(None,)</code> (no <code>(0,)</code>!). Usar <code>COALESCE(SUM(monto), 0)</code> garantiza recibir siempre un entero <code>0</code> y evita <code>TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'</code>.

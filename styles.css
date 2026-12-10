@@ -3015,6 +3015,42 @@ details[open] > *:not(summary) {
   }
 }
 
+/* Micro-pasos D6: barra de progreso intra-lección, En 30 segundos y punto de control */
+.lesson-scroll-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 0%;
+  background: var(--accent);
+  transition: width 0.1s linear;
+  pointer-events: none;
+}
+
+.tldr-box {
+  margin-bottom: 18px;
+}
+
+.checkpoint-box {
+  margin: 22px 0 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  background: var(--callout-bg);
+}
+
+.checkpoint-box > summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--accent-link);
+}
+
+.checkpoint-ans {
+  margin-top: 8px;
+  color: var(--fg-muted);
+}
+
 /* ==========================================================================
    Widgets interactivos del Módulo 2 (Listas)
    ========================================================================== */
@@ -3867,6 +3903,54 @@ legend.quiz-question-title {
   cursor: pointer;
   font-weight: 600;
   color: var(--accent-link);
+}
+
+/* D8: Misconception diagnostic badge & Leitner summary */
+.quiz-misconception-badge {
+  display: inline-block;
+  margin-left: 0.35rem;
+  font-size: 0.85em;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.leitner-misconceptions {
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+
+.leitner-misc-title {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+}
+
+.leitner-misc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.leitner-misc-item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.88rem;
+}
+
+.leitner-misc-name {
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.leitner-misc-meta {
+  color: var(--muted);
 }
 
 /* ==========================================================================

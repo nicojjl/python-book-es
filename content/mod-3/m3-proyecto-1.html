@@ -1,5 +1,10 @@
 
       <h1>Proyecto Integrador 1. Mini-libreta semanal de gastos</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Etapa 1 (Guiada): modelar y listar los gastos con tuplas y for, 2. Etapa 2 (Aplicada): estadísticas y top 3 sin destruir el orden original y 3. Etapa 3 (Reto): copia segura, mitades de semana y presupuesto fijo.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos del proyecto">
         <div class="lesson-meta-row">
@@ -17,9 +22,7 @@
         </div>
       </section>
 
-      <p class="lesson-hook">
-        Llegó el momento de unir todo lo que aprendiste desde el Módulo 0 hasta el Módulo 3 sin agregar ni un solo concepto nuevo. Vas a construir una <strong>mini-libreta semanal de gastos</strong> (feria, micro y almacén) dividida en tres etapas progresivas: primero una versión guiada, luego un panel de estadísticas y finalmente un cierre semanal completo con comparación por mitades.
-      </p>
+      <p class="lesson-hook">Llegó el momento de unir todo lo que aprendiste desde el Módulo 0 hasta el Módulo 3 sin agregar ni un solo concepto nuevo. Vas a construir una <strong>mini-libreta semanal de gastos</strong> (feria, micro y almacén) dividida en tres etapas progresivas: primero una versión guiada. Luego un panel de estadísticas y finalmente un cierre semanal completo con comparación por mitades.</p>
 
       <h2>1. Etapa 1 (Guiada): modelar y listar los gastos con tuplas y <code>for</code></h2>
       <p>
@@ -73,8 +76,7 @@ print("Top 2:", top_dos, "| Máximo:", max(montos))</textarea>
       <div class="exercise-judge" data-exercise-id="ej-m3-p1-2"></div>
 
       <h2>3. Etapa 3 (Reto): copia segura, mitades de semana y presupuesto fijo</h2>
-      <p>
-        En el cierre semanal necesitas conservar la lista base intacta creando una copia independiente con <code>[:]</code> (M3-L4), y agregar el gasto del domingo con <code>append()</code> (M2-L2). Después divides los montos en primera mitad (<code>[:3]</code>) y segunda mitad (<code>[3:]</code>) para comparar cuánto gastaste al inicio frente al cierre, y contrastar el total contra una tupla inmutable de metas <code>presupuesto = (15000, 10000)</code> (M3-L5).</p>
+      <p>En el cierre semanal necesitas conservar la lista base intacta creando una copia independiente con <code>[:]</code> (M3-L4), y agregar el gasto del domingo con <code>append()</code> (M2-L2). Después divides los montos en primera mitad (<code>[:3]</code>) y segunda mitad (<code>[3:]</code>) para comparar cuánto gastaste al inicio frente al cierre. Además, contrastar el total contra una tupla inmutable de metas <code>presupuesto = (15000, 10000)</code> (M3-L5).</p>
       <p>
         Fíjate en cómo cada pieza de este cierre resuelve un problema concreto sin recurrir todavía a condicionales ni diccionarios. La copia con <code>[:]</code> protege el registro original de cinco días, mientras los dos slices dividen la semana sin contar índices a mano. Finalmente, la resta <code>meta_semanal - total_semana</code> te entrega de inmediato el saldo positivo o negativo respecto a tu objetivo semanal. En el Módulo 4 usarás ese mismo saldo para imprimir alertas automáticas con <code>if</code> y <code>else</code>.
       </p>
@@ -114,9 +116,9 @@ print("Mitad 1:", primera_mitad, "| Mitad 2:", segunda_mitad)</textarea>
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">1. ¿Por qué guardamos cada gasto como tupla <code>(concepto, monto)</code> dentro de una lista?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: las tuplas no permiten append(); es la lista exterior la que crece."><input type="radio" name="qm3p1_1" value="a" /> Porque las tuplas permiten agregar más columnas con <code>append()</code>.</label>
+            <label class="quiz-option" data-misconception="ignorar-inmutabilidad" data-feedback="Incorrecto: las tuplas no permiten append(); es la lista exterior la que crece."><input type="radio" name="qm3p1_1" value="a" /> Porque las tuplas permiten agregar más columnas con <code>append()</code>.</label>
             <label class="quiz-option" data-feedback="¡Correcto! La lista permite agregar nuevos gastos y cada tupla protege su par fijo contra mutaciones accidentales."><input type="radio" name="qm3p1_1" value="b" /> Para poder agregar gastos a la lista protegiendo cada registro fijo como inmutable.</label>
-            <label class="quiz-option" data-feedback="Incorrecto: las listas también se pueden recorrer con for sin problema."><input type="radio" name="qm3p1_1" value="c" /> Porque un bucle <code>for</code> solo puede recorrer tuplas.</label>
+            <label class="quiz-option" data-misconception="ignorar-inmutabilidad" data-feedback="Incorrecto: las listas también se pueden recorrer con for sin problema."><input type="radio" name="qm3p1_1" value="c" /> Porque un bucle <code>for</code> solo puede recorrer tuplas.</label>
           </div>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>
@@ -125,8 +127,8 @@ print("Mitad 1:", primera_mitad, "| Mitad 2:", segunda_mitad)</textarea>
           <div class="quiz-question-title">2. (Repaso M2–M3) Quieres obtener los 3 mayores montos sin perder el orden cronológico de <code>montos</code>. ¿Qué expresión es correcta?</div>
           <div class="quiz-options">
             <label class="quiz-option" data-feedback="¡Correcto! sorted(..., reverse=True) crea una copia ordenada de mayor a menor y [:3] recorta los tres primeros."><input type="radio" name="qm3p1_2" value="a" /> <code>sorted(montos, reverse=True)[:3]</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: sort() muta montos permanentemente y devuelve None, así que None[:3] lanza TypeError."><input type="radio" name="qm3p1_2" value="b" /> <code>montos.sort(reverse=True)[:3]</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: reverse() solo invierte el orden actual sin ordenar por valor."><input type="radio" name="qm3p1_2" value="c" /> <code>montos.reverse()[:3]</code></label>
+            <label class="quiz-option" data-misconception="confundir-retorno-y-print" data-feedback="Incorrecto: sort() muta montos permanentemente y devuelve None, así que None[:3] lanza TypeError."><input type="radio" name="qm3p1_2" value="b" /> <code>montos.sort(reverse=True)[:3]</code></label>
+            <label class="quiz-option" data-misconception="propiedades-de-conjuntos" data-feedback="Incorrecto: reverse() solo invierte el orden actual sin ordenar por valor."><input type="radio" name="qm3p1_2" value="c" /> <code>montos.reverse()[:3]</code></label>
           </div>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>
@@ -134,8 +136,8 @@ print("Mitad 1:", primera_mitad, "| Mitad 2:", segunda_mitad)</textarea>
         <div class="quiz-question" data-answer="c">
           <div class="quiz-question-title">3. Si <code>montos</code> tiene 6 elementos, ¿qué índices toma <code>montos[3:]</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: los índices 0, 1 y 2 pertenecen a montos[:3]."><input type="radio" name="qm3p1_3" value="a" /> Los índices <code>0, 1, 2</code>.</label>
-            <label class="quiz-option" data-feedback="Incorrecto: 3 es el inicio incluido; no salta al 4."><input type="radio" name="qm3p1_3" value="b" /> Solo los índices <code>4, 5</code>.</label>
+            <label class="quiz-option" data-misconception="logica-condicional" data-feedback="Incorrecto: los índices 0, 1 y 2 pertenecen a montos[:3]."><input type="radio" name="qm3p1_3" value="a" /> Los índices <code>0, 1, 2</code>.</label>
+            <label class="quiz-option" data-misconception="logica-condicional" data-feedback="Incorrecto: 3 es el inicio incluido; no salta al 4."><input type="radio" name="qm3p1_3" value="b" /> Solo los índices <code>4, 5</code>.</label>
             <label class="quiz-option" data-feedback="¡Correcto! Empieza en el índice 3 y avanza hasta el final (índices 3, 4 y 5)."><input type="radio" name="qm3p1_3" value="c" /> Los índices <code>3, 4, 5</code> (la segunda mitad).</label>
           </div>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>

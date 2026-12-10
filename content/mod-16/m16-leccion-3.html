@@ -1,5 +1,10 @@
 
       <h1>Módulo 16 · Lección 4: Búsqueda y ordenamiento</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Búsqueda binaria a mano: O(log n) e invariante de límites, 2. Ordenamiento por inserción (O(n²)) frente a Merge Sort (O(n log n)) y 3. Estabilidad, Timsort y trampas de límites.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -19,7 +24,7 @@
       <p class="lesson-hook">Piensa en buscar el apellido «Morales» en una guía ordenada de 100 000 clientes de una cooperativa: nunca empiezas en la página 1 leyendo uno por uno (<code>O(n)</code>). Abres por la mitad, descartas toda una mitad de golpe y repites hasta llegar en menos de 17 pasos (<code>O(log n)</code>). Ese salto solo es posible si los datos están <strong>ordenados</strong>. En esta lección implementarás a mano la búsqueda binaria, el ordenamiento por inserción y Merge Sort, entendiendo sus trazas paso a paso y su costo real.</p>
 
       <h2>1. Búsqueda binaria a mano: <code>O(log n)</code> e invariante de límites</h2>
-      <p><strong>Problema:</strong> encontrar la posición de <code>objetivo</code> en una lista ordenada ascendentemente. <strong>Idea:</strong> mantén el intervalo cerrado <code>[izq, der]</code> donde todavía puede vivir el objetivo. Calcula <code>medio = (izq + der) // 2</code>: si <code>lista[medio] == objetivo</code> terminas; si es menor, descartas toda la mitad izquierda haciendo <code>izq = medio + 1</code>; si es mayor, haces <code>der = medio - 1</code>. Si el bucle termina (<code>izq &gt; der</code>), el elemento no existe y devuelves <code>-1</code>.</p>
+      <p><strong>Problema:</strong> encontrar la posición de <code>objetivo</code> en una lista ordenada ascendentemente. <strong>Idea:</strong> mantén el intervalo cerrado <code>[izq, der]</code> donde todavía puede vivir el objetivo. Calcula <code>medio = (izq + der) // 2</code>: si <code>lista[medio] == objetivo</code> terminas. Si es menor, descartas toda la mitad izquierda haciendo <code>izq = medio + 1</code>. Si es mayor, haces <code>der = medio - 1</code>. Si el bucle termina (<code>izq &gt; der</code>), el elemento no existe y devuelves <code>-1</code>.</p>
       <table>
         <thead>
           <tr><th scope="col">Paso</th><th scope="col"><code>izq</code></th><th scope="col"><code>der</code></th><th scope="col"><code>medio</code></th><th scope="col"><code>lista[medio]</code> vs <code>23</code></th></tr>
@@ -116,7 +121,7 @@ print("Original intacto:", orig)</textarea>
       <div id="m16-sort-anim" class="viz-card"></div>
 
       <p>La búsqueda binaria parece engañosamente simple en papel. Sin embargo, concentra dos trampas clásicas que aparecen una y otra vez en código real. Olvidar actualizar los extremos con <code>medio + 1</code> y <code>medio - 1</code> (lo que provoca bucles infinitos cuando quedan dos elementos) y confundir la condición de parada <code>izq &lt;= der</code> con <code>izq &lt; der</code>. Para verificar mentalmente cualquier variante de búsqueda binaria, define primero el <strong>invariante del intervalo</strong>: si el valor buscado existe en la lista ordenada, siempre está dentro de <code>[izq, der]</code>. Cada iteración debe descartar estrictamente al menos una posición, garantizando la terminación en a lo sumo ⌊log₂(n)⌋ + 1 pasos.</p>
-<p>En ordenamiento, conocer la diferencia entre algoritmos cuadráticos y algoritmos O(n log n) es solo la primera mitad del criterio técnico. <strong>Insertion Sort</strong> brilla cuando los datos ya están casi ordenados (por ejemplo, al insertar un nuevo movimiento bancario en una cartola histórica), alcanzando O(n) en el mejor caso con memoria auxiliar O(1) y preservando el orden relativo de elementos iguales (estabilidad). <strong>Merge Sort</strong>, en cambio, garantiza O(n log n) incluso en el peor caso —listas invertidas o con miles de duplicados— a cambio de reservar O(n) de memoria adicional durante la mezcla. Por esa combinación de fortalezas, el algoritmo interno de Python (Timsort) usa inserción directa para bloques pequeños y mezcla estable para combinarlos.</p>
+<p>En ordenamiento, conocer la diferencia entre algoritmos cuadráticos y algoritmos O(n log n) es solo la primera mitad del criterio técnico. <strong>Insertion Sort</strong> brilla cuando los datos ya están casi ordenados (por ejemplo, al insertar un nuevo movimiento bancario en una cartola histórica). Alcanzando O(n) en el mejor caso con memoria auxiliar O(1) y preservando el orden relativo de elementos iguales (estabilidad). <strong>Merge Sort</strong>, en cambio, garantiza O(n log n) incluso en el peor caso —listas invertidas o con miles de duplicados— a cambio de reservar O(n) de memoria adicional durante la mezcla. Por esa combinación de fortalezas, el algoritmo interno de Python (Timsort) usa inserción directa para bloques pequeños y mezcla estable para combinarlos.</p>
 <p>Al implementar ordenamientos propios en esta lección, evita apoyarte en <code>sorted()</code> o <code>.sort()</code>: el objetivo es dominar las comparaciones, los desplazamientos y el costo de fusión que hay debajo de esas funciones.</p>
 <h2>3. Estabilidad, Timsort y trampas de límites</h2>
       <p>Un algoritmo de ordenamiento es <strong>estable</strong> cuando dos elementos con la misma clave conservan su orden relativo original (clave en reportes financieros por fecha y luego por monto). El algoritmo nativo de Python, <strong>Timsort</strong>, combina Merge Sort con Inserción sobre bloques ya ordenados, siendo estable y <code>O(n log n)</code>. En los ejercicios de esta lección implementarás los algoritmos a mano; en proyectos reales usarás <code>sorted()</code> y el módulo estándar <code>bisect</code>.</p>
@@ -133,7 +138,7 @@ print("Ana sigue antes que Sofía (estable):", [p["cliente"] for p in ordenados]
 
       <div class="callout callout-trap">
         <div class="callout-title">⚠️ Trampa común: bucle infinito en búsqueda binaria</div>
-        <p>Si en un intervalo cerrado <code>while izq &lt;= der:</code> escribes <code>izq = medio</code> en lugar de <code>izq = medio + 1</code>, cuando <code>izq == der</code> y el elemento no coincide, <code>medio</code> vuelve a ser <code>izq</code> y el bucle gira para siempre. Avanza siempre <code>medio + 1</code> y retrocede <code>medio - 1</code>.</p>
+        <p>Si en un intervalo cerrado <code>while izq &lt;= der:</code> escribes <code>izq = medio</code> en lugar de <code>izq = medio + 1</code>. Cuando <code>izq == der</code> y el elemento no coincide, <code>medio</code> vuelve a ser <code>izq</code> y el bucle gira para siempre. Avanza siempre <code>medio + 1</code> y retrocede <code>medio - 1</code>.</p>
       </div>
 
       <div class="callout callout-trap">

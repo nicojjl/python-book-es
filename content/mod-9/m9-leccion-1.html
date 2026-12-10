@@ -1,5 +1,10 @@
 
       <h1>Módulo 9 · Lección 1: Leer desde un archivo</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Por qué with open(...) as f: es obligatorio frente a close() manual, 2. Lectura completa (.read()) frente a iteración línea por línea y 3. Rutas relativas, pathlib.Path y FileNotFoundError.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -122,22 +127,22 @@ print("Contenido:", ruta.read_text(encoding="utf-8").strip())</textarea>
         <h2>Comprueba lo aprendido</h2>
         <div class="quiz-question" data-answer="b">
           <p class="quiz-prompt">1. ¿Cuál es la ventaja principal de abrir un archivo con <code>with open(...) as f:</code>?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: with no comprime archivos; gestiona su apertura y cierre seguro."><input type="radio" name="m9l1q1" value="a" /> Comprime automáticamente el archivo antes de guardarlo en disco.</label>
+          <label class="quiz-option" data-misconception="lectura-y-escritura-de-archivos" data-feedback="Incorrecto: with no comprime archivos; gestiona su apertura y cierre seguro."><input type="radio" name="m9l1q1" value="a" /> Comprime automáticamente el archivo antes de guardarlo en disco.</label>
           <label class="quiz-option" data-feedback="¡Correcto! El gestor de contexto cierra el archivo automáticamente al salir del bloque, incluso si ocurre un error."><input type="radio" name="m9l1q1" value="b" /> Cierra el archivo al salir, incluso con error.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: el modo por defecto sigue siendo lectura ('r') y falla si no existe."><input type="radio" name="m9l1q1" value="c" /> Crea el archivo aunque no exista en modo lectura.</label>
+          <label class="quiz-option" data-misconception="lectura-y-escritura-de-archivos" data-feedback="Incorrecto: el modo por defecto sigue siendo lectura ('r') y falla si no existe."><input type="radio" name="m9l1q1" value="c" /> Crea el archivo aunque no exista en modo lectura.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>
         <div class="quiz-question" data-answer="a">
           <p class="quiz-prompt">2. (Repaso M8) Cuando escribes <code>ruta = Path("datos.txt")</code> y llamas a <code>ruta.exists()</code>, ¿qué es <code>exists</code>?</p>
           <label class="quiz-option" data-feedback="¡Correcto! Repaso de M8: Path es una clase, ruta es una instancia y exists() es un método de esa instancia."><input type="radio" name="m9l1q2" value="a" /> Un método de la instancia <code>Path</code>.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: una palabra reservada no se invoca con punto sobre un objeto."><input type="radio" name="m9l1q2" value="b" /> Una palabra reservada del lenguaje.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: exists() es un método que devuelve un booleano, no un diccionario."><input type="radio" name="m9l1q2" value="c" /> Un diccionario global del sistema operativo.</label>
+          <label class="quiz-option" data-misconception="manejo-de-excepciones-y-modulos" data-feedback="Incorrecto: una palabra reservada no se invoca con punto sobre un objeto."><input type="radio" name="m9l1q2" value="b" /> Una palabra reservada del lenguaje.</label>
+          <label class="quiz-option" data-misconception="alcance-local-vs-global" data-feedback="Incorrecto: exists() es un método que devuelve un booleano, no un diccionario."><input type="radio" name="m9l1q2" value="c" /> Un diccionario global del sistema operativo.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>
         <div class="quiz-question" data-answer="c">
           <p class="quiz-prompt">3. Necesitas contar cuántas líneas contienen la palabra <code>"ERROR"</code> en un archivo de registro de 4 GB. ¿Qué enfoque conviene usar?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: .read() cargaría los 4 GB completos en memoria RAM de una sola vez."><input type="radio" name="m9l1q3" value="a" /> Cargar todo con <code>f.read()</code>.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: .readlines() también carga todas las líneas en una lista en RAM."><input type="radio" name="m9l1q3" value="b" /> Cargar todas las líneas en memoria de una vez con <code>f.readlines()</code>.</label>
+          <label class="quiz-option" data-misconception="manejo-de-excepciones-y-modulos" data-feedback="Incorrecto: .read() cargaría los 4 GB completos en memoria RAM de una sola vez."><input type="radio" name="m9l1q3" value="a" /> Cargar todo con <code>f.read()</code>.</label>
+          <label class="quiz-option" data-misconception="lectura-y-escritura-de-archivos" data-feedback="Incorrecto: .readlines() también carga todas las líneas en una lista en RAM."><input type="radio" name="m9l1q3" value="b" /> Cargar todas las líneas en memoria de una vez con <code>f.readlines()</code>.</label>
           <label class="quiz-option" data-feedback="¡Correcto! Iterar con for linea in f: procesa una línea a la vez usando memoria constante O(1)."><input type="radio" name="m9l1q3" value="c" /> Iterar línea a línea con <code>for linea in f:</code>.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>

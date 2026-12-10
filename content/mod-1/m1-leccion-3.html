@@ -1,5 +1,10 @@
 
       <h1>Módulo 1 · Lección 3: Cadenas de texto (Strings)</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Inmutabilidad y métodos de limpieza, 2. Rebanado (slicing), split() y join() y 3. Normalización, f-strings y secuencias de escape.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -155,10 +160,10 @@ print(r"Raw string (sin escape): C:\nuevo\archivo.txt")</textarea>
           <label class="quiz-option" data-feedback="¡Correcto! Toma índices 0, 1 y 2 sin incluir el índice final 3.">
             <input type="radio" name="q-m1-3-1" value="a" /> <code>"Pyt"</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: en slicing el índice final es exclusivo (no incluye la posición 3).">
+          <label class="quiz-option" data-misconception="indice-base-uno-o-limite-exclusivo" data-feedback="Incorrecto: en slicing el índice final es exclusivo (no incluye la posición 3).">
             <input type="radio" name="q-m1-3-1" value="b" /> <code>"Pyth"</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: los índices comienzan en 0, por lo que incluye la 'P'.">
+          <label class="quiz-option" data-misconception="ejecucion-y-errores-basicos" data-feedback="Incorrecto: los índices comienzan en 0, por lo que incluye la 'P'.">
             <input type="radio" name="q-m1-3-1" value="c" /> <code>"yth"</code>
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
@@ -166,10 +171,10 @@ print(r"Raw string (sin escape): C:\nuevo\archivo.txt")</textarea>
 
         <div class="quiz-question" data-answer="c">
           <p class="quiz-prompt">2. (Repaso de M1-L2) Si haces <code>texto = "  hola  "</code> y luego <code>texto.strip()</code> sin reasignar, ¿qué imprime <code>repr(texto)</code>?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: strip() no modifica el objeto original en memoria.">
+          <label class="quiz-option" data-misconception="ejecucion-y-errores-basicos" data-feedback="Incorrecto: strip() no modifica el objeto original en memoria.">
             <input type="radio" name="q-m1-3-2" value="a" /> <code>'hola'</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: strip() es válido aunque no guardes su retorno; no lanza error.">
+          <label class="quiz-option" data-misconception="ejecucion-y-errores-basicos" data-feedback="Incorrecto: strip() es válido aunque no guardes su retorno; no lanza error.">
             <input type="radio" name="q-m1-3-2" value="b" /> Lanza <code>NameError</code>.
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! La etiqueta texto sigue apuntando al objeto original con espacios.">
@@ -180,13 +185,13 @@ print(r"Raw string (sin escape): C:\nuevo\archivo.txt")</textarea>
 
         <div class="quiz-question" data-answer="b">
           <p class="quiz-prompt">3. (Aplicación) Quieres quitar <code>"https://"</code> del inicio de una dirección web. ¿Qué método es el más preciso?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: lstrip() elimina cualquier carácter del conjunto, no el prefijo exacto.">
+          <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: lstrip() elimina cualquier carácter del conjunto, no el prefijo exacto.">
             <input type="radio" name="q-m1-3-3" value="a" /> <code>.lstrip("https://")</code>
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! removeprefix() elimina exactamente ese prefijo solo si aparece al inicio.">
             <input type="radio" name="q-m1-3-3" value="b" /> <code>.removeprefix("https://")</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: upper() solo convierte letras a mayúsculas.">
+          <label class="quiz-option" data-misconception="ejecucion-y-errores-basicos" data-feedback="Incorrecto: upper() solo convierte letras a mayúsculas.">
             <input type="radio" name="q-m1-3-3" value="c" /> <code>.upper()</code>
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>

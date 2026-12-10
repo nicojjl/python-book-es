@@ -129,6 +129,51 @@
     return next;
   }
 
+
+  function getMisconceptionsState() {
+    if (!PyBook || !PyBook.storage || !PyBook.storage.KEYS.MISCONCEPTIONS) {
+      return { version: 1, counts: {} };
+    }
+    const st = PyBook.storage.get(PyBook.storage.KEYS.MISCONCEPTIONS.key, { version: 1, counts: {} });
+    if (!st || typeof st !== "object" || !st.counts || typeof st.counts !== "object") {
+      return { version: 1, counts: {} };
+    }
+    return st;
+  }
+
+  function recordMisconception(tag, feedback, chapterId) {
+    if (!tag || !PyBook || !PyBook.storage || !PyBook.storage.KEYS.MISCONCEPTIONS) return null;
+    const key = String(tag).trim();
+    if (!key) return null;
+    const state = getMisconceptionsState();
+    const prev = state.counts[key] || { count: 0, label: "", lastChapter: "", lastSeen: 0 };
+    state.counts[key] = {
+      count: (Number(prev.count) || 0) + 1,
+      label: prev.label || key.replace(/[-_]+/g, " "),
+      sampleFeedback: feedback ? String(feedback).slice(0, 180) : (prev.sampleFeedback || ""),
+      lastChapter: chapterId ? String(chapterId) : (prev.lastChapter || ""),
+      lastSeen: Date.now()
+    };
+    PyBook.storage.set(PyBook.storage.KEYS.MISCONCEPTIONS.key, state);
+    return state;
+  }
+
+  function getTopMisconceptions(limit = 5) {
+    const state = getMisconceptionsState();
+    return Object.entries(state.counts || {})
+      .map(([tag, info]) => ({
+        tag,
+        count: Number(info?.count) || 0,
+        label: info?.label || tag.replace(/[-_]+/g, " "),
+        sampleFeedback: info?.sampleFeedback || "",
+        lastChapter: info?.lastChapter || "",
+        lastSeen: Number(info?.lastSeen) || 0
+      }))
+      .filter((item) => item.count > 0)
+      .sort((a, b) => (b.count - a.count) || (b.lastSeen - a.lastSeen))
+      .slice(0, limit);
+  }
+
   function getLeitnerBatch(limit = 10) {
     const evalMod = getEvalMod();
     const st = getLeitnerState();
@@ -154,17 +199,7 @@
       return createEvalStorageAdapter(storage);
     }
 
-    async function triggerProgressExport() {
-      if (!window.ReadBookEval && PyBook.ensureInglesProgressAssets) {
-        try {
-          const hasEnglishProgress = Object.keys(window.localStorage).some((key) =>
-            key.startsWith("readbook_") && !["readbook_theme_v1", "readbook_fov_v1"].includes(key)
-          );
-          if (hasEnglishProgress) await PyBook.ensureInglesProgressAssets();
-        } catch {
-          // Conserva la posibilidad de exportar el progreso de Python.
-        }
-      }
+    function triggerProgressExport() {
       const evalMod = getEvalMod();
       let jsonStr = "";
       if (evalMod && typeof evalMod.exportProgressSnapshot === "function") {
@@ -246,7 +281,7 @@
         for (const [key, value] of englishWrites) adapter.setItem(key, value);
       }
       if (res.ok && typeof PyBook.updateProgressUI === "function") {
-        PyBook.updateProgressUI({ refreshSidebar: true });
+        PyBook.updateProgressUI();
       }
       return res;
     }
@@ -527,7 +562,6 @@
     };
 
     const render = (opts = {}) => {
-      const { html } = PyBook;
       const st = getLeitnerState();
       const boxes = st.boxes || {};
       const entries = Object.values(boxes);
@@ -537,24 +571,44 @@
       const batch = getLeitnerBatch(10);
 
       const itemsHtml = batch.length
-        ? html`<ul class="leitner-list">${batch
+        ? `<ul class="leitner-list">${batch
             .map((id) => {
               const info = boxes[id] || { box: 1, hits: 0, misses: 0 };
               const target = resolveChapterHashForItem(id);
-              return html`<li class="leitner-item">
+              return `<li class="leitner-item">
                 <div class="leitner-item-info">
-                  <a href="#${target.hash.slice(1)}" class="leitner-item-link" data-leitner-nav="1">${target.label}</a>
+                  <a href="${escSvg(target.hash)}" class="leitner-item-link" data-leitner-nav="1">${escSvg(target.label)}</a>
                   <span class="leitner-item-meta">Caja ${info.box || 1} · Aciertos: ${info.hits || 0} · Fallos: ${info.misses || 0}</span>
                 </div>
                 <div class="leitner-item-actions">
-                  <button type="button" class="code-btn" data-leitner-ok="${id}" data-leitner-label="${target.label}" aria-label="Marcar como dominado">✓ Lo dominé</button>
-                  <button type="button" class="code-btn" data-leitner-miss="${id}" data-leitner-label="${target.label}" aria-label="Marcar para repasar">↺ Repasar</button>
+                  <button type="button" class="code-btn" data-leitner-ok="${escSvg(id)}" data-leitner-label="${escSvg(target.label)}" aria-label="Marcar como dominado">✓ Lo dominé</button>
+                  <button type="button" class="code-btn" data-leitner-miss="${escSvg(id)}" data-leitner-label="${escSvg(target.label)}" aria-label="Marcar para repasar">↺ Repasar</button>
                 </div>
               </li>`;
-            })}</ul>`
-        : html`<p class="leitner-empty">Aún no tienes tarjetas registradas. Responde mini-quizzes o resuelve ejercicios para llenar tus cajas de repaso espaciado automáticamente.</p>`;
+            })
+            .join("")}</ul>`
+        : `<p class="leitner-empty">Aún no tienes tarjetas registradas. Responde mini-quizzes o resuelve ejercicios para llenar tus cajas de repaso espaciado automáticamente.</p>`;
 
-      modal.innerHTML = html`
+      const topMisc = getTopMisconceptions(5);
+      const miscHtml = topMisc.length
+        ? `<section class="leitner-misconceptions" aria-label="Malentendidos más frecuentes">
+            <h3 class="leitner-misc-title">🔍 Malentendidos frecuentes detectados</h3>
+            <ul class="leitner-misc-list">${topMisc
+              .map((m) => {
+                const target = m.lastChapter ? resolveChapterHashForItem(m.lastChapter) : null;
+                const link = target
+                  ? `<a href="${escSvg(target.hash)}" class="leitner-item-link" data-leitner-nav="1">${escSvg(target.label)}</a>`
+                  : "";
+                return `<li class="leitner-misc-item">
+                  <span class="leitner-misc-name">${escSvg(m.label)}</span>
+                  <span class="leitner-misc-meta">${m.count} ${m.count === 1 ? "vez" : "veces"}${link ? " · Repasar en " + link : ""}</span>
+                </li>`;
+              })
+              .join("")}</ul>
+          </section>`
+        : "";
+
+      modal.innerHTML = `
         <div class="leitner-dialog">
           <div class="leitner-header">
             <h2 id="leitner-modal-title">🧠 Repaso espaciado (Leitner)</h2>
@@ -567,6 +621,7 @@
             <div class="leitner-box-stat"><strong>${c3}</strong>Caja 3 · Dominados</div>
           </div>
           ${itemsHtml}
+          ${miscHtml}
         </div>
       `;
 
@@ -678,7 +733,7 @@
         const file = importInput.files && importInput.files[0];
         if (!file) return;
         const reader = new FileReader();
-        reader.onload = async () => {
+        reader.onload = () => {
           const raw = String(reader.result || "");
           if (
             typeof window !== "undefined" &&
@@ -686,16 +741,6 @@
             !window.confirm("¿Reemplazar tu progreso actual con el respaldo JSON seleccionado?")
           ) {
             return;
-          }
-          if (!window.ReadBookEval && PyBook.ensureInglesProgressAssets) {
-            let containsEnglish = false;
-            try {
-              const snapshot = JSON.parse(raw);
-              containsEnglish = snapshot?.schema === "pybook_progress_export_v1" && Object.hasOwn(snapshot, "readbook");
-            } catch {
-              // El validador del respaldo informará si el JSON es inválido.
-            }
-            if (containsEnglish) await PyBook.ensureInglesProgressAssets().catch(() => {});
           }
           const res = ctrl.importProgressFromJson(raw);
           if (res.ok) {
@@ -794,6 +839,8 @@
     getLeitnerState,
     recordLeitner,
     getLeitnerBatch,
+    recordMisconception,
+    getTopMisconceptions,
     resolveChapterHashForItem,
     openLeitnerModal,
     buildCertificateSvg,

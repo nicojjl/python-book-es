@@ -1,5 +1,10 @@
 
       <h1>Módulo 5 · Lección 1: Un diccionario simple</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Pares clave-valor frente a índices numéricos, 2. Por qué buscar en un diccionario es instantáneo (O(1)) y 3. Qué tipos pueden ser claves y el error unhashable type.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -36,9 +41,7 @@ print("Cantidad de campos:", len(producto))</textarea>
 
       <p>
         En la línea 1 creamos un diccionario con tres pares en memoria: la clave <code>"nombre"</code> apunta al string <code>"Palta Hass"</code>, la clave <code>"precio"</code> al entero <code>3800</code> y <code>"kilos"</code> a <code>24</code>. Al leer <code>producto["nombre"]</code> o <code>producto["precio"]</code>, el código se documenta solo y sigue funcionando aunque mañana agregues nuevos campos al principio o al final. La función <code>len(producto)</code> devuelve la cantidad de pares clave-valor almacenados (<code>3</code>).</p>
-      <p>
-        En la práctica profesional, el diccionario es la estructura base para representar cualquier ficha con atributos nombrados: perfiles de usuarios, artículos de un inventario, configuraciones de una aplicación o respuestas en formato JSON provenientes de servicios web. Siempre que tus datos respondan a la pregunta "¿qué propiedad corresponde a esta etiqueta?", un diccionario supera en claridad y mantenibilidad a una lista de posiciones numéricas.
-      </p>
+      <p>En la práctica profesional, el diccionario es la estructura base para representar cualquier ficha con atributos nombrados: perfiles de usuarios. Artículos de un inventario, configuraciones de una aplicación o respuestas en formato JSON provenientes de servicios web. Siempre que tus datos respondan a la pregunta "¿qué propiedad corresponde a esta etiqueta?", un diccionario supera en claridad y mantenibilidad a una lista de posiciones numéricas.</p>
 
       <div class="interactive-widget" id="m5-dict-card">
         <div class="widget-title">Visualizador animado: el diccionario como tarjeta clave → valor</div>
@@ -92,9 +95,7 @@ print("Clave repetida:", duplicado)</textarea>
 print(ubicaciones)</textarea>
       </div>
 
-      <p>
-        Si una lista cambiara de contenido después de insertarse, su posición en la tabla hash cambiaría y el diccionario perdería el registro para siempre. Por la misma razón tampoco puedes usar otro diccionario ni un conjunto (<code>set</code>) como clave. Cuando necesites una clave compuesta por varios datos —como coordenadas de un tablero, pares <code>(año, mes)</code> o códigos de pasillo y puesto—, conviértela siempre en una tupla inmutable como <code>(1, 2)</code> cuyos elementos internos también sean inmutables.
-      </p>
+      <p>Si una lista cambiara de contenido después de insertarse, su posición en la tabla hash cambiaría y el diccionario perdería el registro para siempre. Por la misma razón tampoco puedes usar otro diccionario ni un conjunto (<code>set</code>) como clave. Cuando necesites una clave compuesta por varios datos —como coordenadas de un tablero, pares <code>(año, mes)</code> o códigos de pasillo y puesto—. Conviértela siempre en una tupla inmutable como <code>(1, 2)</code> cuyos elementos internos también sean inmutables.</p>
 
       <div class="callout callout-trap">
         <div class="callout-title">⚠️ Trampa común 1: repetir una clave sin darse cuenta</div>
@@ -105,9 +106,7 @@ print(ubicaciones)</textarea>
 
       <div class="callout callout-trap">
         <div class="callout-title">⚠️ Trampa común 2: <code>{}</code> crea un diccionario vacío, nunca un conjunto</div>
-        <p>
-          Escribir <code>registro = {}</code> siempre crea un <code>dict</code> vacío. Además, evita mezclar enteros y booleanos como claves en el mismo diccionario porque <code>1 == True</code> y <code>1.0</code> comparten exactamente el mismo hash y colisionan en la misma entrada, sobrescribiendo el valor anterior sin previo aviso.
-        </p>
+        <p>Escribir <code>registro = {}</code> siempre crea un <code>dict</code> vacío. Además, evita mezclar enteros y booleanos como claves en el mismo diccionario porque <code>1 == True</code> y <code>1.0</code> comparten exactamente el mismo hash y colisionan en la misma entrada, sobrescribiendo el valor anterior sin previo aviso.</p>
       </div>
 
       <h2>4. Comprueba lo que aprendiste</h2>
@@ -115,8 +114,8 @@ print(ubicaciones)</textarea>
         <div class="quiz-question" data-answer="c">
           <div class="quiz-question-title">1. (Esta lección) ¿Cuál de las siguientes claves provocará <code>TypeError: unhashable type: 'list'</code> en Python 3.12?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: los strings son inmutables y son el tipo de clave más común."><input type="radio" name="qm5l1_1" value="a" /> <code>"palta"</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: una tupla de enteros es inmutable y perfectamente válida como clave."><input type="radio" name="qm5l1_1" value="b" /> <code>(2, 5)</code></label>
+            <label class="quiz-option" data-misconception="confundir-tipo-str-y-numero" data-feedback="Incorrecto: los strings son inmutables y son el tipo de clave más común."><input type="radio" name="qm5l1_1" value="a" /> <code>"palta"</code></label>
+            <label class="quiz-option" data-misconception="ignorar-inmutabilidad" data-feedback="Incorrecto: una tupla de enteros es inmutable y perfectamente válida como clave."><input type="radio" name="qm5l1_1" value="b" /> <code>(2, 5)</code></label>
             <label class="quiz-option" data-feedback="¡Correcto! Las listas son mutables, así que no pueden calcular un hash estable para servir de clave."><input type="radio" name="qm5l1_1" value="c" /> <code>[2, 5]</code></label>
           </div>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
@@ -126,8 +125,8 @@ print(ubicaciones)</textarea>
           <div class="quiz-question-title">2. (Repaso M4) Si tienes un diccionario <code>datos = {}</code> vacío, ¿cómo evalúa Python <code>if datos:</code>?</div>
           <div class="quiz-options">
             <label class="quiz-option" data-feedback="¡Correcto! Igual que [] o '', un diccionario vacío {} es falsy."><input type="radio" name="qm5l1_2" value="a" /> Como <code>False</code> (<em>falsy</em>).</label>
-            <label class="quiz-option" data-feedback="Incorrecto: toda colección vacía en Python es falsy."><input type="radio" name="qm5l1_2" value="b" /> Como <code>True</code> (<em>truthy</em>).</label>
-            <label class="quiz-option" data-feedback="Incorrecto: evaluar un diccionario vacío en un if es completamente válido y pythónico."><input type="radio" name="qm5l1_2" value="c" /> Lanza <code>KeyError</code>.</label>
+            <label class="quiz-option" data-misconception="evaluacion-booleana-y-cortocircuito" data-feedback="Incorrecto: toda colección vacía en Python es falsy."><input type="radio" name="qm5l1_2" value="b" /> Como <code>True</code> (<em>truthy</em>).</label>
+            <label class="quiz-option" data-misconception="uso-de-diccionarios-y-claves" data-feedback="Incorrecto: evaluar un diccionario vacío en un if es completamente válido y pythónico."><input type="radio" name="qm5l1_2" value="c" /> Lanza <code>KeyError</code>.</label>
           </div>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>
@@ -135,9 +134,9 @@ print(ubicaciones)</textarea>
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">3. (Aplicación) ¿Qué valor tiene <code>d["a"]</code> tras ejecutar <code>d = {"a": 10, "b": 20, "a": 99}</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: la segunda definición de 'a' reemplaza el valor inicial 10."><input type="radio" name="qm5l1_3" value="a" /> <code>10</code></label>
+            <label class="quiz-option" data-misconception="uso-de-funciones-y-retorno" data-feedback="Incorrecto: la segunda definición de 'a' reemplaza el valor inicial 10."><input type="radio" name="qm5l1_3" value="a" /> <code>10</code></label>
             <label class="quiz-option" data-feedback="¡Correcto! Las claves son únicas y prevalece el último valor asignado (99)."><input type="radio" name="qm5l1_3" value="b" /> <code>99</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: Python no guarda ambos valores en una lista automáticamente."><input type="radio" name="qm5l1_3" value="c" /> <code>[10, 99]</code></label>
+            <label class="quiz-option" data-misconception="metodos-de-listas-in-place" data-feedback="Incorrecto: Python no guarda ambos valores en una lista automáticamente."><input type="radio" name="qm5l1_3" value="c" /> <code>[10, 99]</code></label>
           </div>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>

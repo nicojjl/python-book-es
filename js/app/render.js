@@ -7,6 +7,32 @@
   let renderAbortController = null;
   let delegationInitialized = false;
 
+  let scrollProgressBound = false;
+
+  function updateLessonScrollProgress() {
+    let bar = document.getElementById("lesson-scroll-progress");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "lesson-scroll-progress";
+      bar.className = "lesson-scroll-progress";
+      bar.setAttribute("aria-hidden", "true");
+      const topbar = document.querySelector(".topbar");
+      if (topbar) topbar.appendChild(bar);
+    }
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const pct = Math.min(100, Math.max(0, Math.round((window.scrollY / maxScroll) * 100)));
+    bar.style.width = `${pct}%`;
+  }
+
+  function ensureLessonScrollProgress() {
+    if (!scrollProgressBound) {
+      scrollProgressBound = true;
+      window.addEventListener("scroll", updateLessonScrollProgress, { passive: true });
+      window.addEventListener("resize", updateLessonScrollProgress, { passive: true });
+    }
+    updateLessonScrollProgress();
+  }
+
   function clearWidgetTimers() {
     if (typeof PyBook.clearWidgetTimers === "function") {
       PyBook.clearWidgetTimers();
@@ -52,6 +78,37 @@
     });
 
     article.addEventListener("click", (e) => {
+
+      const quizSubmit = e.target.closest(".quiz-submit-btn");
+      if (quizSubmit) {
+        const quizEl = quizSubmit.closest(".quiz-container");
+        if (quizEl) {
+          const activeChapter =
+            (typeof window !== "undefined" && window.location && window.location.hash
+              ? window.location.hash.replace(/^#/, "")
+              : "") || PyBook._ctx?.currentChapterId || "portada";
+          quizEl.querySelectorAll(".quiz-question").forEach((qEl) => {
+            const expected = qEl.dataset.answer;
+            const selected = qEl.querySelector("input[type='radio']:checked");
+            if (!selected || selected.value === expected) return;
+            const opt = selected.closest(".quiz-option");
+            const misc = opt?.dataset.misconception || selected.dataset.misconception || "";
+            if (!misc) return;
+            if (PyBook.backup && typeof PyBook.backup.recordMisconception === "function") {
+              PyBook.backup.recordMisconception(misc, opt?.dataset.feedback || "", activeChapter);
+            }
+            const fbEl = qEl.querySelector(".quiz-feedback");
+            if (fbEl && !fbEl.querySelector(".quiz-misconception-badge")) {
+              const badge = document.createElement("span");
+              badge.className = "quiz-misconception-badge";
+              badge.textContent = ` · Patrón: ${misc.replace(/[-_]+/g, " ")}`;
+              fbEl.appendChild(badge);
+            }
+          });
+        }
+        return;
+      }
+
       const revealBtn = e.target.closest(".predict-reveal-btn");
       if (revealBtn) {
         const box = revealBtn.closest(".predict-box");
@@ -397,6 +454,7 @@
       );
       PyBook.theme?.applyAdvancedCollapse?.(els.article);
       PyBook.progress.updateProgressUI();
+      ensureLessonScrollProgress();
       window.scrollTo({ top: 0, behavior: "auto" });
       PyBook.nav.closeMobileSidebar();
       PyBook.announce(meta.title);
@@ -624,6 +682,7 @@
     if (typeof PyBook.initQuiz === "function") PyBook.initQuiz();
     PyBook.theme?.applyAdvancedCollapse?.(els.article);
     PyBook.progress.updateProgressUI();
+    ensureLessonScrollProgress();
     PyBook.nav.closeMobileSidebar();
     const wasInitial = ctx.isInitialPageLoad;
     ctx.isInitialPageLoad = false;

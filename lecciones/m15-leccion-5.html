@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 6. Git y GitHub (con simulador) — LibroInteractivo</title>
-  <meta name="description" content="Módulo 15 · Lección 6: Git y GitHub (con simulador) ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Estructura de proyecto (M15-L2) y Pruebas estilo pytest..." />
+  <meta name="description" content="Módulo 15 · Lección 6: Git y GitHub (con simulador) ⚡ En 30 segundos En esta lección verás 1. Las tres áreas de Git y el flujo diario, 2. Proteger tu..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m15-leccion-5.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 6. Git y GitHub (con simulador) — LibroInteractivo" />
-  <meta property="og:description" content="Módulo 15 · Lección 6: Git y GitHub (con simulador) ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Estructura de proyecto (M15-L2) y Pruebas estilo pytest..." />
+  <meta property="og:description" content="Módulo 15 · Lección 6: Git y GitHub (con simulador) ⚡ En 30 segundos En esta lección verás 1. Las tres áreas de Git y el flujo diario, 2. Proteger tu..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m15-leccion-5.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 6. Git y GitHub (con simulador) — LibroInteractivo" />
-  <meta name="twitter:description" content="Módulo 15 · Lección 6: Git y GitHub (con simulador) ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Estructura de proyecto (M15-L2) y Pruebas estilo pytest..." />
+  <meta name="twitter:description" content="Módulo 15 · Lección 6: Git y GitHub (con simulador) ⚡ En 30 segundos En esta lección verás 1. Las tres áreas de Git y el flujo diario, 2. Proteger tu..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 6. Git y GitHub (con simulador)","description":"Módulo 15 · Lección 6: Git y GitHub (con simulador) ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Estructura de proyecto (M15-L2) y Pruebas estilo pytest...","url":"https://nicojjl.github.io/python-book-es/lecciones/m15-leccion-5.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 6. Git y GitHub (con simulador)","description":"Módulo 15 · Lección 6: Git y GitHub (con simulador) ⚡ En 30 segundos En esta lección verás 1. Las tres áreas de Git y el flujo diario, 2. Proteger tu...","url":"https://nicojjl.github.io/python-book-es/lecciones/m15-leccion-5.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m15-leccion-5" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -36,6 +36,11 @@
     </noscript>
     
       <h1>Módulo 15 · Lección 6: Git y GitHub (con simulador)</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Las tres áreas de Git y el flujo diario, 2. Proteger tu repositorio con .gitignore y 3. Accidentes reales: commit sin add y conflictos de fusión.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -158,7 +163,7 @@ print("¿Bloque 2 tiene conflicto?:", tiene_conflicto(resuelto))</textarea>
         <p>Salida real copiada de <code>git version 2.39.5</code> al fusionar:<br /><code>CONFLICT (content): Merge conflict in minibanco/cuentas.py / Automatic merge failed; fix conflicts and then commit the result.</code> Si haces <code>git add</code> sin borrar los marcadores, Python lanzará <code>SyntaxError</code> al intentar ejecutar el archivo.</p>
       </div>
 
-      <p>Una costumbre que marca una gran diferencia al trabajar en equipo son los <strong>commits atómicos y con mensajes descriptivos</strong>. En lugar de acumular cinco cambios distintos de tres días en un solo commit llamado <code>"cambios varios"</code>, agrupa cada unidad coherente en su propio commit siguiendo un prefijo claro (<code>feat:</code> para una nueva función, <code>fix:</code> para una corrección de bug, <code>test:</code> para nuevas pruebas). Si una semana después descubres una regresión, un historial limpio te permite identificar exactamente qué commit la introdujo y revertir solo ese cambio con seguridad sin deshacer el trabajo útil del resto del equipo. Antes de abrir un Pull Request hacia <code>main</code>, adquiere tres hábitos rápidos en tu terminal local. Ejecuta <code>git status</code> para confirmar que no estás subiendo archivos temporales ni secretos, revisa tus cambios línea por línea con <code>git diff</code> y corre toda la batería de pruebas automatizadas. Si trabajas con varias personas sobre la misma rama, actualiza tu copia con <code>git pull</code> antes de empezar una tarea nueva para reducir al mínimo la probabilidad de conflictos de fusión. Dominar este ciclo sencillo de ramas cortas, revisión con <code>git diff</code> y mensajes claros te prepara para colaborar en cualquier repositorio real de GitHub.</p>
+      <p>Una costumbre que marca una gran diferencia al trabajar en equipo son los <strong>commits atómicos y con mensajes descriptivos</strong>. En lugar de acumular cinco cambios distintos de tres días en un solo commit llamado <code>"cambios varios"</code>. Agrupa cada unidad coherente en su propio commit siguiendo un prefijo claro (<code>feat:</code> para una nueva función, <code>fix:</code> para una corrección de bug, <code>test:</code> para nuevas pruebas). Si una semana después descubres una regresión, un historial limpio te permite identificar exactamente qué commit la introdujo y revertir solo ese cambio con seguridad sin deshacer el trabajo útil del resto del equipo. Antes de abrir un Pull Request hacia <code>main</code>, adquiere tres hábitos rápidos en tu terminal local. Ejecuta <code>git status</code> para confirmar que no estás subiendo archivos temporales ni secretos, revisa tus cambios línea por línea con <code>git diff</code> y corre toda la batería de pruebas automatizadas. Si trabajas con varias personas sobre la misma rama, actualiza tu copia con <code>git pull</code> antes de empezar una tarea nueva para reducir al mínimo la probabilidad de conflictos de fusión. Dominar este ciclo sencillo de ramas cortas, revisión con <code>git diff</code> y mensajes claros te prepara para colaborar en cualquier repositorio real de GitHub.</p>
 
       <div class="callout">
         <div class="callout-title">🏦 Mini banco: paso 6</div>

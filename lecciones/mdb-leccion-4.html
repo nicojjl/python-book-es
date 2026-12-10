@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 4. Claves, restricciones y JOIN — LibroInteractivo</title>
-  <meta name="description" content="Lección 4. Claves, restricciones y JOIN ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Parámetros e inyección SQL (MDB-L3) Al terminar esta lección podrás:..." />
+  <meta name="description" content="Lección 4. Claves, restricciones y JOIN ⚡ En 30 segundos En esta lección verás 1. Restricciones (UNIQUE, CHECK, FOREIGN KEY) y PRAGMA, 2. Combinar tablas..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/mdb-leccion-4.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 4. Claves, restricciones y JOIN — LibroInteractivo" />
-  <meta property="og:description" content="Lección 4. Claves, restricciones y JOIN ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Parámetros e inyección SQL (MDB-L3) Al terminar esta lección podrás:..." />
+  <meta property="og:description" content="Lección 4. Claves, restricciones y JOIN ⚡ En 30 segundos En esta lección verás 1. Restricciones (UNIQUE, CHECK, FOREIGN KEY) y PRAGMA, 2. Combinar tablas..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/mdb-leccion-4.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 4. Claves, restricciones y JOIN — LibroInteractivo" />
-  <meta name="twitter:description" content="Lección 4. Claves, restricciones y JOIN ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Parámetros e inyección SQL (MDB-L3) Al terminar esta lección podrás:..." />
+  <meta name="twitter:description" content="Lección 4. Claves, restricciones y JOIN ⚡ En 30 segundos En esta lección verás 1. Restricciones (UNIQUE, CHECK, FOREIGN KEY) y PRAGMA, 2. Combinar tablas..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 4. Claves, restricciones y JOIN","description":"Lección 4. Claves, restricciones y JOIN ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Parámetros e inyección SQL (MDB-L3) Al terminar esta lección podrás:...","url":"https://nicojjl.github.io/python-book-es/lecciones/mdb-leccion-4.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 4. Claves, restricciones y JOIN","description":"Lección 4. Claves, restricciones y JOIN ⚡ En 30 segundos En esta lección verás 1. Restricciones (UNIQUE, CHECK, FOREIGN KEY) y PRAGMA, 2. Combinar tablas...","url":"https://nicojjl.github.io/python-book-es/lecciones/mdb-leccion-4.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#mdb-leccion-4" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -35,6 +35,11 @@
       <p><strong>Nota:</strong> Puedes leer esta página sin JavaScript. Actívalo para usar las actividades interactivas.</p>
     </noscript>
     <h1>Lección 4. Claves, restricciones y JOIN</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Restricciones (UNIQUE, CHECK, FOREIGN KEY) y PRAGMA, 2. Combinar tablas con INNER JOIN y LEFT JOIN y Comprueba lo aprendido.</p>
+</section>
+
 <section class="lesson-meta" aria-label="Metadatos de la lección">
   <div class="lesson-meta-row">
     <span class="lesson-meta-pill">⏱ Tiempo estimado: 35 min</span>
@@ -49,11 +54,11 @@
     </ul>
   </div>
 </section>
-<p class="lesson-hook">Si guardas el nombre y correo del socio repetidos dentro de cada una de sus cien boletas, cuando el socio cambie de correo tendrás que actualizar cien filas distintas (y si falla a la mitad, la base queda inconsistente). El diseño relacional divide los datos en tablas sin duplicación —por ejemplo, <code>socios</code> por un lado y <code>pedidos</code> por otro— conectadas por una <strong>clave foránea (<code>FOREIGN KEY</code>)</strong> y combinadas al consultar mediante <code>JOIN</code>.</p>
-<p>Un esquema bien diseñado convierte las reglas del negocio —saldos no negativos, identificadores únicos, referencias válidas entre socios y pedidos— en invariantes automáticas del motor relacional, evitando que cualquier error futuro en Python corrompa tus tablas.</p>
+<p class="lesson-hook">Si guardas el nombre y correo del socio repetidos dentro de cada una de sus cien boletas. Cuando el socio cambie de correo tendrás que actualizar cien filas distintas (y si falla a la mitad, la base queda inconsistente). El diseño relacional divide los datos en tablas sin duplicación —por ejemplo, <code>socios</code> por un lado y <code>pedidos</code> por otro— conectadas por una <strong>clave foránea (<code>FOREIGN KEY</code>)</strong> y combinadas al consultar mediante <code>JOIN</code>.</p>
+<p>Un esquema bien diseñado convierte las reglas del negocio. (saldos no negativos, identificadores únicos, referencias válidas entre socios y pedidos) en invariantes automáticas del motor relacional, evitando que cualquier error futuro en Python corrompa tus tablas.</p>
 <p>En esta lección combinarás restricciones declarativas con consultas <code>INNER JOIN</code> y <code>LEFT JOIN</code> para cruzar entidades normalizadas sin duplicar datos ni perder registros sin movimientos.</p>
 <p>En aplicaciones reales de cooperativas, inventarios o registros académicos, confiar únicamente en validaciones dentro de Python deja expuesta la base de datos si otro script o tarea batch escribe directamente en el archivo. Declarar restricciones en SQL convierte al propio motor en tu última línea de defensa.</p>
-<p>Asimismo, comprender cómo se comportan <code>INNER JOIN</code> y <code>LEFT JOIN</code> frente a filas sin correspondencia evita perder registros válidos o contar ocurrencias fantasma en tus reportes resumidos al agrupar pedidos, aportes de socios o categorías de productos sin ventas registradas durante el período consultado en la cooperativa.</p>
+<p>Asimismo, comprender cómo se comportan <code>INNER JOIN</code> y <code>LEFT JOIN</code> frente a filas sin correspondencia evita perder registros válidos o contar ocurrencias fantasma en tus reportes resumidos al agrupar pedidos. Aportes de socios o categorías de productos sin ventas registradas durante el período consultado en la cooperativa.</p>
 <h2>1. Restricciones (<code>UNIQUE</code>, <code>CHECK</code>, <code>FOREIGN KEY</code>) y <code>PRAGMA</code></h2>
 <p>Las restricciones permiten que la propia base de datos rechace datos inválidos sin importar qué función o script intente escribirlos. <code>NOT NULL</code> prohíbe nulos, <code>UNIQUE</code> impide duplicados (como dos cuentas con el mismo RUT), <code>CHECK (saldo &gt;= 0)</code> garantiza invariantes numéricas y <code>REFERENCES tabla(col)</code> exige que el padre exista.</p>
 <div class="callout callout-trap">
@@ -93,9 +98,9 @@ for etiqueta, sql, params in [
         print(f"{etiqueta:14s} -> {type(err).__name__}: {err}")
 con.close()</textarea>
 </div>
-<p>Diseñar bien un esquema relacional consiste en decidir qué datos pertenecen a la misma entidad y qué datos deben separarse en una tabla relacionada. Cuando un mismo cliente realiza veinte compras en una cooperativa, repetir su nombre completo, teléfono y comuna en cada una de las veinte filas de ventas desperdicia espacio y abre la puerta a inconsistencias cada vez que el cliente actualiza su teléfono. Si cambias diecinueve filas y olvidas una, tu base queda contradiciéndose a sí misma.</p>
+<p>Diseñar bien un esquema relacional consiste en decidir qué datos pertenecen a la misma entidad y qué datos deben separarse en una tabla relacionada. Cuando un mismo cliente realiza veinte compras en una cooperativa, repetir su nombre completo. Teléfono y comuna en cada una de las veinte filas de ventas desperdicia espacio y abre la puerta a inconsistencias cada vez que el cliente actualiza su teléfono. Si cambias diecinueve filas y olvidas una, tu base queda contradiciéndose a sí misma.</p>
 <p>Al separar <code>clientes</code> y <code>ventas</code>, cada venta guarda únicamente el identificador <code>cliente_id</code> apuntando a la clave primaria de <code>clientes</code>. Con <code>PRAGMA foreign_keys = ON</code> activo en cada conexión, SQLite impide registrar una venta para un <code>cliente_id</code> inexistente y también bloquea borrar un cliente que todavía tiene ventas asociadas (a menos que configures explícitamente una política como <code>ON DELETE CASCADE</code>). De ese modo, la integridad referencial deja de depender de la memoria de quien programa y pasa a ser garantizada por el propio motor.</p>
-<p>Al escribir consultas con <code>JOIN</code>, utiliza alias cortos y claros para cada tabla (como <code>s</code> para <code>socios</code> y <code>p</code> para <code>pedidos</code>) y califica siempre cada columna (<code>s.nombre</code>, <code>p.monto</code>) para evitar errores de ambigüedad cuando ambas tablas tienen una columna llamada <code>id</code>.</p>
+<p>Al escribir consultas con <code>JOIN</code>, utiliza alias cortos y claros para cada tabla (como <code>s</code> para <code>socios</code> y <code>p</code> para <code>pedidos</code>) y califica siempre cada columna (<code>s.nombre</code>. <code>p.monto</code>) para evitar errores de ambigüedad cuando ambas tablas tienen una columna llamada <code>id</code>.</p>
 <h2>2. Combinar tablas con <code>INNER JOIN</code> y <code>LEFT JOIN</code></h2>
 <p>Para reconstruir la vista completa en una consulta, <code>INNER JOIN</code> devuelve únicamente las filas que tienen coincidencia en ambas tablas (por ejemplo, socios que sí han hecho pedidos). En cambio, <code>LEFT JOIN</code> conserva <strong>todas</strong> las filas de la tabla izquierda aunque no tengan filas relacionadas en la derecha (mostrando <code>NULL</code>/<code>None</code> en las columnas derechas, ideal para listar socios con <code>0</code> pedidos usando <code>COUNT(p.id)</code>).</p>
 <div class="callout callout-trap">
@@ -148,6 +153,12 @@ con.close()</textarea>
   <strong>Mini banco: paso 4.</strong> Cuando combines tres o más tablas con <code>JOIN</code>, construye la consulta de forma incremental: primero verifica el cruce entre las dos primeras tablas con <code>ORDER BY</code> explícito, luego agrega el tercer <code>JOIN</code> y finalmente añade las agregaciones (<code>GROUP BY</code>, <code>COUNT</code>, <code>SUM</code>). Este enfoque paso a paso facilita detectar cualquier condición de cruce faltante antes de que multiplique filas por error. En Mini Banco v7 definiremos las tablas <code>cuentas</code> (<code>CHECK (saldo &gt;= 0)</code>) y <code>transacciones</code> (<code>FOREIGN KEY</code> hacia <code>cuentas</code> y <code>CHECK (monto &gt; 0)</code>) con <code>PRAGMA foreign_keys = ON</code>, de modo que la propia base impida transferencias hacia cuentas inexistentes o saldos negativos.
 </div>
 <section class="quiz-container" aria-label="Comprueba lo aprendido">
+
+<details class="checkpoint-box">
+  <summary>🔎 Punto de control: comprueba lo leído</summary>
+  <p><strong>Pregunta de recuperación:</strong> ¿Cuál es la regla principal de <em>2. Combinar tablas con INNER JOIN y LEFT JOIN</em> y cuándo conviene aplicarla?</p>
+  <p class="checkpoint-ans">Resume en voz alta qué entrada recibe, qué condición o transformación aplica y qué resultado devuelve.</p>
+</details>
 <h2>Comprueba lo aprendido</h2>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">1. ¿Qué debes ejecutar en cada nueva conexión SQLite para que se validen las claves foráneas (<code>FOREIGN KEY</code>)?</p>

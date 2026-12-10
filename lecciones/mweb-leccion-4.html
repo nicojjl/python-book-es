@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 4. Construir una API: enrutador mínimo y WSGI como función pura — LibroInteractivo</title>
-  <meta name="description" content="Lección 4. Construir una API: enrutador mínimo y WSGI como función pura ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Consumir una API (WEB-L3) Al terminar..." />
+  <meta name="description" content="Lección 4. Construir una API: enrutador mínimo y WSGI como función pura ⚡ En 30 segundos En esta lección verás 1. Enrutador con parámetros de ruta y..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/mweb-leccion-4.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 4. Construir una API: enrutador mínimo y WSGI como función pura — LibroInteractivo" />
-  <meta property="og:description" content="Lección 4. Construir una API: enrutador mínimo y WSGI como función pura ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Consumir una API (WEB-L3) Al terminar..." />
+  <meta property="og:description" content="Lección 4. Construir una API: enrutador mínimo y WSGI como función pura ⚡ En 30 segundos En esta lección verás 1. Enrutador con parámetros de ruta y..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/mweb-leccion-4.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 4. Construir una API: enrutador mínimo y WSGI como función pura — LibroInteractivo" />
-  <meta name="twitter:description" content="Lección 4. Construir una API: enrutador mínimo y WSGI como función pura ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Consumir una API (WEB-L3) Al terminar..." />
+  <meta name="twitter:description" content="Lección 4. Construir una API: enrutador mínimo y WSGI como función pura ⚡ En 30 segundos En esta lección verás 1. Enrutador con parámetros de ruta y..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 4. Construir una API: enrutador mínimo y WSGI como función pura","description":"Lección 4. Construir una API: enrutador mínimo y WSGI como función pura ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Consumir una API (WEB-L3) Al terminar...","url":"https://nicojjl.github.io/python-book-es/lecciones/mweb-leccion-4.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 4. Construir una API: enrutador mínimo y WSGI como función pura","description":"Lección 4. Construir una API: enrutador mínimo y WSGI como función pura ⚡ En 30 segundos En esta lección verás 1. Enrutador con parámetros de ruta y...","url":"https://nicojjl.github.io/python-book-es/lecciones/mweb-leccion-4.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#mweb-leccion-4" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -35,6 +35,11 @@
       <p><strong>Nota:</strong> Puedes leer esta página sin JavaScript. Actívalo para usar las actividades interactivas.</p>
     </noscript>
     <h1>Lección 4. Construir una API: enrutador mínimo y WSGI como función pura</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Enrutador con parámetros de ruta y validación, 2. La interfaz WSGI como función pura y 3. Trampas reales al construir APIs.</p>
+</section>
+
 <section class="lesson-meta" aria-label="Metadatos de la lección">
   <div class="lesson-meta-row">
     <span class="lesson-meta-pill">⏱ Tiempo estimado: 35 min</span>
@@ -135,7 +140,7 @@ print("Entrada -100 ->", retirar_seguro(saldo, -100))
 print("Sobregiro 9000 ->", retirar_seguro(saldo, 9000))</textarea>
 </div>
 <p>Observa cómo la función <code>retirar_seguro</code> del ejemplo anterior aplica el principio de validación temprana: rechaza montos negativos o no enteros con <code>422</code> y saldos insuficientes con <code>409</code>, devolviendo en ambos casos el saldo original sin alterarlo. Esta disciplina de no mutar el estado hasta haber superado todas las comprobaciones es la base de la confiabilidad en cualquier <span lang="en">backend</span>.</p>
-<p>Por otra parte, comprender WSGI te quita el misterio de encima. Cuando más adelante instales Flask o Django en tu computador, verás que por debajo siguen recibiendo un diccionario de entorno similar y devolviendo un estado, cabeceras y cuerpo en bytes UTF-8. Haber construido un enrutador puro y una app WSGI mínima te da criterio técnico para entender qué ocurre realmente detrás de cada decorador y cómo depurar cabeceras, rutas o códigos HTTP en cualquier proyecto web futuro. Recuerda además documentar qué códigos devuelve cada ruta y mantener tus funciones pequeñas y fáciles de leer para que cualquier miembro del equipo pueda extenderlas con nuevas rutas o reglas de validación sin romper las existentes ni introducir efectos secundarios inesperados en el repositorio compartido ni romper los contratos acordados con los clientes de tu API en producción.</p>
+<p>Por otra parte, comprender WSGI te quita el misterio de encima. Cuando más adelante instales Flask o Django en tu computador, verás que por debajo siguen recibiendo un diccionario de entorno similar y devolviendo un estado, cabeceras y cuerpo en bytes UTF-8. Haber construido un enrutador puro y una app WSGI mínima te da criterio técnico para entender qué ocurre realmente detrás de cada decorador y cómo depurar cabeceras. Rutas o códigos HTTP en cualquier proyecto web futuro. Documenta qué códigos devuelve cada ruta y mantén tus funciones pequeñas y legibles. Así cualquier integrante del equipo podrá agregar rutas o validaciones sin romper contratos ni efectos secundarios en producción.</p>
 <div class="callout callout-info">
   <strong>Ejecútalo en tu computador (Python 3.12.3, Linux/macOS/Windows, 2026-11-30):</strong> con <code>wsgiref.simple_server.make_server("127.0.0.1", 8000, app_wsgi).serve_forever()</code> puedes servir la misma función WSGI anterior en el puerto 8000 de tu máquina sin instalar nada externo.
 </div>

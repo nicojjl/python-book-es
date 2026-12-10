@@ -1,5 +1,10 @@
 
       <h1>Módulo 7 · Lección 7: Dar estilo a las funciones (PEP 8)</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Nombres en snake_case, docstrings y espaciado PEP 8, 2. Firmas largas y sangría colgante (≤ 79 caracteres) y 3. Responsabilidad única: funciones pequeñas que hacen una sola cosa.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -78,12 +83,10 @@ print(formatear_boleta("lucía", total))</textarea>
       </div>
 
       <h2>2. Firmas largas y sangría colgante (≤ 79 caracteres)</h2>
-      <p>
-        Cuando una función necesita cuatro o cinco parámetros con valores por defecto, escribirlos todos en una sola línea
+      <p>Cuando una función necesita cuatro o cinco parámetros con valores por defecto, escribirlos todos en una sola línea
         obliga a desplazar la pantalla hacia la derecha. PEP 8 recomienda mantener las líneas en un máximo de
-        <strong>79 caracteres</strong> y partir la firma en varias líneas con sangría colgante clara, dejando el cierre
-        de paréntesis <code>):</code> alineado antes del cuerpo de la función.
-      </p>
+        <strong>79 caracteres</strong> y partir la firma en varias líneas con sangría colgante clara. Dejando el cierre
+        de paréntesis <code>):</code> alineado antes del cuerpo de la función.</p>
 
       <p>
         Observa también la coma final después del último parámetro en el ejemplo de abajo. Es un detalle muy apreciado
@@ -140,14 +143,11 @@ def resumir_compra(subtotal, porcentaje=10):
 print(resumir_compra(8000, porcentaje=15))</textarea>
       </div>
 
-      <p>
-        Adoptar estas convenciones desde tus primeros proyectos convierte el estilo limpio en memoria muscular. Cuando
-        todas tus funciones respetan nombres descriptivos, límites de ancho de línea y separación visual uniforme, tu
-        atención deja de gastarse en descifrar la forma del texto y se concentra por completo en la lógica del problema.
-        Además, las funciones pequeñas de responsabilidad única son las más sencillas de probar: puedes verificar cada
-        cálculo con casos típicos, valores en el límite y casos inesperados sin tener que montar todo el sistema cada
-        vez.
-      </p>
+      <p>Adoptar estas convenciones desde tus primeros proyectos convierte el estilo limpio en memoria muscular. Cuando
+        todas tus funciones respetan nombres descriptivos, límites de ancho de línea y separación visual uniforme. Tu
+        atención deja de gastarse en descifrar la forma del texto y se concentra por completo en la lógica del problema. Además, las funciones pequeñas de responsabilidad única son las más sencillas de probar: puedes verificar cada
+        cálculo con casos típicos. Valores en el límite y casos inesperados sin tener que montar todo el sistema cada
+        vez.</p>
       <p>
         Antes de dar por terminada una función nueva, haz una revisión rápida de diez segundos. Comprueba si su nombre describe lo que devuelve y si sus parámetros son claros sin abreviaturas crípticas. Revisa también si incluye una frase breve de documentación y si podrías explicarle a otra persona qué hace sin usar la palabra
         <em>y</em> tres veces seguidas.
@@ -185,13 +185,13 @@ print(resumir_compra(8000, porcentaje=15))</textarea>
 
         <div class="quiz-question" data-answer="b">
           <p class="quiz-prompt">1. ¿Cuál de estas firmas cumple estrictamente las reglas de PEP 8?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: usa CamelCase y espacios alrededor de = en el parámetro por defecto.">
+          <label class="quiz-option" data-misconception="uso-de-diccionarios-y-claves" data-feedback="Incorrecto: usa CamelCase y espacios alrededor de = en el parámetro por defecto.">
             <input type="radio" name="q-m7-7-1" value="a" /> <code>def CalcularTotal(monto, iva = 0.19):</code>
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! Usa snake_case para el nombre y sin espacios alrededor de = en el valor por defecto.">
             <input type="radio" name="q-m7-7-1" value="b" /> <code>def calcular_total(monto, iva=0.19):</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: en Python las constantes van en MAYÚSCULAS, no los nombres de funciones.">
+          <label class="quiz-option" data-misconception="uso-de-diccionarios-y-claves" data-feedback="Incorrecto: en Python las constantes van en MAYÚSCULAS, no los nombres de funciones.">
             <input type="radio" name="q-m7-7-1" value="c" /> <code>def CALCULAR_TOTAL(monto, iva=0.19):</code>
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
@@ -199,10 +199,10 @@ print(resumir_compra(8000, porcentaje=15))</textarea>
 
         <div class="quiz-question" data-answer="c">
           <p class="quiz-prompt">2. (Repaso M6) ¿Qué riesgo existe al escribir <code>while True:</code> sin un <code>break</code> alcanzable?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: while True: es sintácticamente válido; no lanza SyntaxError.">
+          <label class="quiz-option" data-misconception="sintaxis-antes-de-ejecucion" data-feedback="Incorrecto: while True: es sintácticamente válido; no lanza SyntaxError.">
             <input type="radio" name="q-m7-7-2" value="a" /> Lanza <code>SyntaxError</code> antes de correr
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: un bucle sin salida no se detiene solo en 0 vueltas.">
+          <label class="quiz-option" data-misconception="control-de-flujo-en-bucles" data-feedback="Incorrecto: un bucle sin salida no se detiene solo en 0 vueltas.">
             <input type="radio" name="q-m7-7-2" value="b" /> Ejecuta el cuerpo exactamente una vez
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! Produce un bucle infinito que debe cortarse manualmente o por timeout.">
@@ -216,10 +216,10 @@ print(resumir_compra(8000, porcentaje=15))</textarea>
           <label class="quiz-option" data-feedback="¡Correcto! PEP 8 especifica exactamente dos líneas en blanco entre funciones top-level.">
             <input type="radio" name="q-m7-7-3" value="a" /> Dos líneas en blanco
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: una sola línea en blanco se usa para métodos dentro de una clase, no funciones top-level.">
+          <label class="quiz-option" data-misconception="poo-clase-vs-instancia" data-feedback="Incorrecto: una sola línea en blanco se usa para métodos dentro de una clase, no funciones top-level.">
             <input type="radio" name="q-m7-7-3" value="b" /> Ninguna línea en blanco
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: cinco líneas desperdician espacio vertical y rompen la convención.">
+          <label class="quiz-option" data-misconception="uso-de-diccionarios-y-claves" data-feedback="Incorrecto: cinco líneas desperdician espacio vertical y rompen la convención.">
             <input type="radio" name="q-m7-7-3" value="c" /> Cinco líneas en blanco
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>

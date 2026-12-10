@@ -1,5 +1,10 @@
 
       <h1>Módulo 15 · Lección 3: Depuración (<span lang="en">debugging</span>)</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Inspección rápida con f"{x=}" y trazado real con sys.settrace, 2. Depuración interactiva con breakpoint() y pdb (en tu computador) y 3. Aserciones (assert) para detectar estados imposibles.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -16,10 +21,10 @@
         </div>
       </section>
 
-      <p class="lesson-hook">Cambiar líneas al azar esperando que el error desaparezca es la forma más lenta de depurar. Piensa en la depuración como el trabajo de un detective en una ferretería con un error de inventario. Primero <strong>reproduces</strong> el fallo con el caso más pequeño posible, luego formulas una <strong>hipótesis</strong> sobre qué variable tiene un valor distinto al que crees, la <strong>compruebas</strong> inspeccionando el estado real y solo entonces corriges el código. Python incluye herramientas ligeras y potentes para observar cada paso sin adivinar.</p>
+      <p class="lesson-hook">Cambiar líneas al azar esperando que el error desaparezca es la forma más lenta de depurar. Piensa en la depuración como el trabajo de un detective en una ferretería con un error de inventario. Primero <strong>reproduces</strong> el fallo con el caso más pequeño posible, luego formulas una <strong>hipótesis</strong> sobre qué variable tiene un valor distinto al que crees. La <strong>compruebas</strong> inspeccionando el estado real y solo entonces corriges el código. Python incluye herramientas ligeras y potentes para observar cada paso sin adivinar.</p>
 
       <h2>1. Inspección rápida con <code>f"{x=}"</code> y trazado real con <code>sys.settrace</code></h2>
-      <p>Desde Python 3.8 puedes escribir <code>f"{precio=}"</code> dentro de cualquier <span lang="en">f-string</span>: imprime automáticamente tanto el nombre de la expresión como su valor (<code>precio=4500</code>), evitando mensajes ambiguos como <code>print(4500)</code>. Y cuando quieres ver la secuencia exacta de llamadas y retornos de una función recursiva o compleja sin modificar su interior, la biblioteca estándar ofrece <code>sys.settrace</code>, el mismo motor interno sobre el que está construido el depurador <code>pdb</code>.</p>
+      <p>Desde Python 3.8 puedes escribir <code>f"{precio=}"</code> dentro de cualquier <span lang="en">f-string</span>: imprime automáticamente tanto el nombre de la expresión como su valor (<code>precio=4500</code>), evitando mensajes ambiguos como <code>print(4500)</code>. Y cuando quieres ver la secuencia exacta de llamadas y retornos de una función recursiva o compleja sin modificar su interior. La biblioteca estándar ofrece <code>sys.settrace</code>, el mismo motor interno sobre el que está construido el depurador <code>pdb</code>.</p>
 
       <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>

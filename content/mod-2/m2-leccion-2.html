@@ -1,5 +1,10 @@
 
       <h1>Módulo 2 · Lección 2: Cambiar, agregar y eliminar elementos</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Reemplazar, agregar al final (append) e insertar (insert), 2. Construir una lista desde vacío [] y 3. Eliminar elementos: del, pop() y remove().</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -25,9 +30,7 @@
       <p>
         En la Lección 3 del Módulo 1 viste que un string no se puede modificar por partes. Con una lista ocurre lo contrario: escribir <code>feria[0] = "durazno"</code> reemplaza directamente la referencia guardada en la casilla <code>0</code> sin crear una lista nueva.
       </p>
-      <p>
-        Para agregar elementos nuevos existen dos métodos muy distintos en rendimiento. <code>append(valor)</code> agrega al final en <strong>tiempo constante amortizado <code>O(1)</code></strong> porque Python reserva algo de espacio extra al final del bloque. En cambio, <code>insert(i, valor)</code> coloca el dato en el índice <code>i</code> y debe desplazar una casilla a la derecha a todos los elementos que siguen, lo que cuesta <strong>tiempo lineal <code>O(n)</code></strong> si insertas al principio de una lista muy grande.
-      </p>
+      <p>Para agregar elementos nuevos existen dos métodos muy distintos en rendimiento. <code>append(valor)</code> agrega al final en <strong>tiempo constante amortizado <code>O(1)</code></strong> porque Python reserva algo de espacio extra al final del bloque. En cambio, <code>insert(i, valor)</code> coloca el dato en el índice <code>i</code> y debe desplazar una casilla a la derecha a todos los elementos que siguen. Lo que cuesta <strong>tiempo lineal <code>O(n)</code></strong> si insertas al principio de una lista muy grande.</p>
 
       <div class="code-playground" data-filename="carrito_feria.py">
         <textarea class="code-editor" spellcheck="false">feria = ["palta", "tomate", "lechuga"]
@@ -117,9 +120,7 @@ print("Pendientes:", pedidos)</textarea>
       </div>
 
       <h2>4. Cuando <code>remove()</code> no encuentra el valor: <code>ValueError</code></h2>
-      <p>
-        Mientras <code>del</code> y <code>pop()</code> fallan con <code>IndexError</code> si les pasas una posición inexistente, <code>remove(valor)</code> busca por contenido y detiene el programa con <code>ValueError: list.remove(x): x not in list</code> cuando el elemento no está en la lista.
-      </p>
+      <p>Mientras <code>del</code> y <code>pop()</code> fallan con <code>IndexError</code> si les pasas una posición inexistente. <code>remove(valor)</code> busca por contenido y detiene el programa con <code>ValueError: list.remove(x): x not in list</code> cuando el elemento no está en la lista.</p>
 
       <div class="code-playground" data-filename="error_remove_valor.py" data-expected-error="ValueError">
         <textarea class="code-editor" spellcheck="false">frutas = ["palta", "chirimoya"]
@@ -153,9 +154,9 @@ print(frutas)</textarea>
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">1. Necesitas quitar el último elemento de <code>pendientes</code> y mostrarlo en pantalla en un aviso. ¿Qué herramienta conviene usar?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: del borra el elemento sin devolverlo, así que no podrías guardarlo para mostrarlo."><input type="radio" name="qm2l2_1" value="a" /> <code>del pendientes[-1]</code></label>
+            <label class="quiz-option" data-misconception="tipos-y-expresiones" data-feedback="Incorrecto: del borra el elemento sin devolverlo, así que no podrías guardarlo para mostrarlo."><input type="radio" name="qm2l2_1" value="a" /> <code>del pendientes[-1]</code></label>
             <label class="quiz-option" data-feedback="¡Correcto! pop() elimina el último elemento y lo devuelve para asignarlo a una variable o imprimirlo."><input type="radio" name="qm2l2_1" value="b" /> <code>pendientes.pop()</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: remove() exige conocer el valor exacto y devuelve None."><input type="radio" name="qm2l2_1" value="c" /> <code>pendientes.remove(-1)</code></label>
+            <label class="quiz-option" data-misconception="confundir-retorno-y-print" data-feedback="Incorrecto: remove() exige conocer el valor exacto y devuelve None."><input type="radio" name="qm2l2_1" value="c" /> <code>pendientes.remove(-1)</code></label>
           </div>
                   <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>
@@ -164,8 +165,8 @@ print(frutas)</textarea>
           <div class="quiz-question-title">2. (Repaso M1) Si ejecutas <code>total = 1200 + 800</code> y luego <code>compras = ["pan"]; compras = compras.append("queso")</code>, ¿qué contiene ahora <code>compras</code>?</div>
           <div class="quiz-options">
             <label class="quiz-option" data-feedback="¡Correcto! append() muta la lista y devuelve None, sobrescribiendo la variable compras."><input type="radio" name="qm2l2_2" value="a" /> <code>None</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: esa sería la lista si hubieras llamado a compras.append('queso') sin reasignar compras = ..."><input type="radio" name="qm2l2_2" value="b" /> <code>["pan", "queso"]</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: la sintaxis es válida, no produce SyntaxError, pero sí un bug lógico al guardar None."><input type="radio" name="qm2l2_2" value="c" /> Lanza <code>SyntaxError</code>.</label>
+            <label class="quiz-option" data-misconception="metodos-de-listas-in-place" data-feedback="Incorrecto: esa sería la lista si hubieras llamado a compras.append('queso') sin reasignar compras = ..."><input type="radio" name="qm2l2_2" value="b" /> <code>["pan", "queso"]</code></label>
+            <label class="quiz-option" data-misconception="sintaxis-antes-de-ejecucion" data-feedback="Incorrecto: la sintaxis es válida, no produce SyntaxError, pero sí un bug lógico al guardar None."><input type="radio" name="qm2l2_2" value="c" /> Lanza <code>SyntaxError</code>.</label>
           </div>
                   <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>
@@ -173,8 +174,8 @@ print(frutas)</textarea>
         <div class="quiz-question" data-answer="c">
           <div class="quiz-question-title">3. Tienes <code>stock = ["sal", "azucar", "sal"]</code> y ejecutas <code>stock.remove("sal")</code>. ¿Cómo queda <code>stock</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: remove() solo elimina la primera coincidencia, no todas."><input type="radio" name="qm2l2_3" value="a" /> <code>["azucar"]</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: 'sal' sí existe en la lista, así que no lanza ValueError."><input type="radio" name="qm2l2_3" value="b" /> Lanza <code>ValueError</code>.</label>
+            <label class="quiz-option" data-misconception="metodos-de-listas-in-place" data-feedback="Incorrecto: remove() solo elimina la primera coincidencia, no todas."><input type="radio" name="qm2l2_3" value="a" /> <code>["azucar"]</code></label>
+            <label class="quiz-option" data-misconception="manejo-de-excepciones" data-feedback="Incorrecto: 'sal' sí existe en la lista, así que no lanza ValueError."><input type="radio" name="qm2l2_3" value="b" /> Lanza <code>ValueError</code>.</label>
             <label class="quiz-option" data-feedback="¡Correcto! Se elimina la primera 'sal' (índice 0) y queda ['azucar', 'sal']."><input type="radio" name="qm2l2_3" value="c" /> <code>["azucar", "sal"]</code></label>
           </div>
                   <div class="quiz-feedback" role="status" aria-live="polite"></div>

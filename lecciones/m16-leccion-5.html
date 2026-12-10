@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 6. Grafos (BFS y DFS) — LibroInteractivo</title>
-  <meta name="description" content="Módulo 16 · Lección 6: Grafos (BFS y DFS) ⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Árboles (M16-L5) y Pilas y colas (M16-L2) Al terminar esta lección..." />
+  <meta name="description" content="Módulo 16 · Lección 6: Grafos (BFS y DFS) ⚡ En 30 segundos En esta lección verás 1. Lista de adyacencia y BFS (camino más corto), 2. DFS (Búsqueda en..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-5.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 6. Grafos (BFS y DFS) — LibroInteractivo" />
-  <meta property="og:description" content="Módulo 16 · Lección 6: Grafos (BFS y DFS) ⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Árboles (M16-L5) y Pilas y colas (M16-L2) Al terminar esta lección..." />
+  <meta property="og:description" content="Módulo 16 · Lección 6: Grafos (BFS y DFS) ⚡ En 30 segundos En esta lección verás 1. Lista de adyacencia y BFS (camino más corto), 2. DFS (Búsqueda en..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-5.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 6. Grafos (BFS y DFS) — LibroInteractivo" />
-  <meta name="twitter:description" content="Módulo 16 · Lección 6: Grafos (BFS y DFS) ⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Árboles (M16-L5) y Pilas y colas (M16-L2) Al terminar esta lección..." />
+  <meta name="twitter:description" content="Módulo 16 · Lección 6: Grafos (BFS y DFS) ⚡ En 30 segundos En esta lección verás 1. Lista de adyacencia y BFS (camino más corto), 2. DFS (Búsqueda en..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 6. Grafos (BFS y DFS)","description":"Módulo 16 · Lección 6: Grafos (BFS y DFS) ⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Árboles (M16-L5) y Pilas y colas (M16-L2) Al terminar esta lección...","url":"https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-5.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 6. Grafos (BFS y DFS)","description":"Módulo 16 · Lección 6: Grafos (BFS y DFS) ⚡ En 30 segundos En esta lección verás 1. Lista de adyacencia y BFS (camino más corto), 2. DFS (Búsqueda en...","url":"https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-5.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m16-leccion-5" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -36,6 +36,11 @@
     </noscript>
     
       <h1>Módulo 16 · Lección 6: Grafos (BFS y DFS)</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Lista de adyacencia y BFS (camino más corto), 2. DFS (Búsqueda en Profundidad) y exploración de cuadrículas y 3. Trampas clásicas en grafos: ciclos y marcado tardío.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -151,7 +156,7 @@ print("Orden DFS desde Temuco:", dfs_alcanzables(rutas, "Temuco"))</textarea>
 <p>Una vez representado el grafo, la elección entre <strong>BFS</strong> (búsqueda en anchura) y <strong>DFS</strong> (búsqueda en profundidad) responde a preguntas distintas. BFS explora por capas concéntricas usando una cola FIFO, por lo que garantiza encontrar el camino con menor cantidad de saltos en grafos no ponderados. DFS explora cada rama hasta el fondo usando una pila o recursión, y sobresale al detectar ciclos, explorar componentes conexas y construir ordenamientos topológicos.</p>
 <p>En ambos recorridos existe una regla innegociable: registrar los nodos en un conjunto <code>visitados</code> en el momento exacto en que se encolan o se visitan. Omitir esa marca convierte cualquier ciclo benigno (como dos cuentas que se transfieren mutuamente) en un bucle infinito o en una explosión exponencial de trabajo repetido.</p>
 <h2>3. Trampas clásicas en grafos: ciclos y marcado tardío</h2>
-      <p>En grafos no dirigidos o con ciclos, olvidar el conjunto <code>visitados</code> provoca un bucle infinito (o <code>RecursionError</code> en DFS recursivo). Además, en BFS debes marcar <code>visitados.add(vecino)</code> <strong>en el momento en que lo encolas</strong>, no cuando lo sacas de la cola: marcarlo tarde permite que el mismo nodo entre muchas veces a la cola degradando el rendimiento.</p>
+      <p>En grafos no dirigidos o con ciclos, olvidar el conjunto <code>visitados</code> provoca un bucle infinito (o <code>RecursionError</code> en DFS recursivo). Además, en BFS debes marcar <code>visitados.add(vecino)</code> <strong>en el momento en que lo encolas</strong>. No cuando lo sacas de la cola: marcarlo tarde permite que el mismo nodo entre muchas veces a la cola degradando el rendimiento.</p>
 
       <div class="code-playground" data-filename="dfs_cuadricula_demo.py">
         <textarea class="code-editor" spellcheck="false">mapa = [

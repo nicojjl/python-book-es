@@ -1,5 +1,10 @@
 
       <h1>Módulo 10 · Lección 2: Probar una clase</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Aislamiento de estado con setUp(self), 2. Catálogo de aserciones expresivas en unittest y 3. Detectar contaminación de estado y errores de redondeo.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -156,19 +161,15 @@ print(f"Pruebas: {res.testsRun} | OK: {res.wasSuccessful()}")</textarea>
 assert total == 0.3, f"Igualdad estricta falló: obtuve {total!r}"</textarea>
       </div>
 
-      <p>
-        Cuando pruebas clases reales con estado interno —como una tarjeta de transporte, un carrito de compras o un
-        registro de asistencia— el aislamiento entre pruebas deja de ser un detalle menor y se convierte en la regla
+      <p>Cuando pruebas clases reales con estado interno. (como una tarjeta de transporte, un carrito de compras o un
+        registro de asistencia) el aislamiento entre pruebas deja de ser un detalle menor y se convierte en la regla
         número uno. Si dos pruebas comparten la misma instancia, una prueba que pasa sola puede fallar al ejecutarse junto con el resto. Peor aún, una prueba rota puede pasar por pura casualidad porque la prueba anterior dejó
-        un saldo favorable en memoria.
-      </p>
-      <p>
-        Definir un método <code>setUp(self)</code> pequeño y claro resuelve ese problema de raíz: describe en dos o tres
+        un saldo favorable en memoria.</p>
+      <p>Definir un método <code>setUp(self)</code> pequeño y claro resuelve ese problema de raíz: describe en dos o tres
         líneas el punto de partida exacto de cada escenario y garantiza que cada método <code>test_*</code> reciba una
-        instancia completamente independiente. Si un caso puntual necesita un estado distinto —por ejemplo una cuenta con
-        saldo cero o un carrito con diez productos— simplemente creas esa instancia local dentro de ese método de prueba
-        específico sin ensuciar las demás pruebas.
-      </p>
+        instancia completamente independiente. Si un caso puntual necesita un estado distinto. (por ejemplo una cuenta con
+        saldo cero o un carrito con diez productos) simplemente creas esa instancia local dentro de ese método de prueba
+        específico sin ensuciar las demás pruebas.</p>
       <p>
         También conviene probar tanto el valor devuelto por los métodos como el cambio real en los atributos de la
         instancia. En el ejemplo de <code>Cuenta</code>, verificar que <code>retirar(2000)</code> devuelve
@@ -211,10 +212,10 @@ assert total == 0.3, f"Igualdad estricta falló: obtuve {total!r}"</textarea>
           <label class="quiz-option" data-feedback="¡Correcto! Se ejecuta 4 veces, una justo antes de cada método de prueba para garantizar aislamiento.">
             <input type="radio" name="q-m10-2-1" value="a" /> 4 veces (una antes de cada prueba)
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: una sola vez corresponde a setUpClass; setUp corre antes de cada test.">
+          <label class="quiz-option" data-misconception="poo-clase-vs-instancia" data-feedback="Incorrecto: una sola vez corresponde a setUpClass; setUp corre antes de cada test.">
             <input type="radio" name="q-m10-2-1" value="b" /> Solo 1 vez al comienzo de toda la clase
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: unittest invoca setUp automáticamente sin que tú lo llames.">
+          <label class="quiz-option" data-misconception="pruebas-y-depuracion" data-feedback="Incorrecto: unittest invoca setUp automáticamente sin que tú lo llames.">
             <input type="radio" name="q-m10-2-1" value="c" /> 0 veces salvo que lo llames a mano
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
@@ -222,10 +223,10 @@ assert total == 0.3, f"Igualdad estricta falló: obtuve {total!r}"</textarea>
 
         <div class="quiz-question" data-answer="c">
           <p class="quiz-prompt">2. (Repaso M9) ¿Qué excepción lanza <code>open("inexistente.txt")</code> cuando el archivo no existe en disco?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: KeyError ocurre al buscar una clave ausente en un diccionario.">
+          <label class="quiz-option" data-misconception="uso-de-diccionarios-y-claves" data-feedback="Incorrecto: KeyError ocurre al buscar una clave ausente en un diccionario.">
             <input type="radio" name="q-m10-2-2" value="a" /> <code>KeyError</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: ValueError ocurre por valores inválidos como int('abc').">
+          <label class="quiz-option" data-misconception="manejo-de-excepciones" data-feedback="Incorrecto: ValueError ocurre por valores inválidos como int('abc').">
             <input type="radio" name="q-m10-2-2" value="b" /> <code>ValueError</code>
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! Intentar leer un archivo que no existe lanza FileNotFoundError.">
@@ -236,13 +237,13 @@ assert total == 0.3, f"Igualdad estricta falló: obtuve {total!r}"</textarea>
 
         <div class="quiz-question" data-answer="b">
           <p class="quiz-prompt">3. ¿Qué aserción conviene usar para comprobar que un promedio en <code>float</code> equivale a <code>5.3333333</code>?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: assertIn busca pertenencia en colecciones, no proximidad numérica.">
+          <label class="quiz-option" data-misconception="poo-clase-vs-instancia" data-feedback="Incorrecto: assertIn busca pertenencia en colecciones, no proximidad numérica.">
             <input type="radio" name="q-m10-2-3" value="a" /> <code>self.assertIn</code>
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! assertAlmostEqual tolera pequeñas diferencias de representación flotante.">
             <input type="radio" name="q-m10-2-3" value="b" /> <code>self.assertAlmostEqual</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: assertRaises verifica excepciones, no valores flotantes.">
+          <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: assertRaises verifica excepciones, no valores flotantes.">
             <input type="radio" name="q-m10-2-3" value="c" /> <code>self.assertRaises</code>
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>

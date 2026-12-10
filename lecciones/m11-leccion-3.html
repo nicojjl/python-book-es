@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 3. Funciones incorporadas y desempaquetado — LibroInteractivo</title>
-  <meta name="description" content="Módulo 11 · Lección 3: Funciones incorporadas y desempaquetado ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Funciones (M7-L1) y Comprensiones y conjuntos..." />
+  <meta name="description" content="Módulo 11 · Lección 3: Funciones incorporadas y desempaquetado ⚡ En 30 segundos En esta lección verás 1. Evaluar colecciones con any(), all() y..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m11-leccion-3.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 3. Funciones incorporadas y desempaquetado — LibroInteractivo" />
-  <meta property="og:description" content="Módulo 11 · Lección 3: Funciones incorporadas y desempaquetado ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Funciones (M7-L1) y Comprensiones y conjuntos..." />
+  <meta property="og:description" content="Módulo 11 · Lección 3: Funciones incorporadas y desempaquetado ⚡ En 30 segundos En esta lección verás 1. Evaluar colecciones con any(), all() y..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m11-leccion-3.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 3. Funciones incorporadas y desempaquetado — LibroInteractivo" />
-  <meta name="twitter:description" content="Módulo 11 · Lección 3: Funciones incorporadas y desempaquetado ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Funciones (M7-L1) y Comprensiones y conjuntos..." />
+  <meta name="twitter:description" content="Módulo 11 · Lección 3: Funciones incorporadas y desempaquetado ⚡ En 30 segundos En esta lección verás 1. Evaluar colecciones con any(), all() y..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 3. Funciones incorporadas y desempaquetado","description":"Módulo 11 · Lección 3: Funciones incorporadas y desempaquetado ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Funciones (M7-L1) y Comprensiones y conjuntos...","url":"https://nicojjl.github.io/python-book-es/lecciones/m11-leccion-3.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 3. Funciones incorporadas y desempaquetado","description":"Módulo 11 · Lección 3: Funciones incorporadas y desempaquetado ⚡ En 30 segundos En esta lección verás 1. Evaluar colecciones con any(), all() y...","url":"https://nicojjl.github.io/python-book-es/lecciones/m11-leccion-3.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m11-leccion-3" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -36,6 +36,11 @@
     </noscript>
     
       <h1>Módulo 11 · Lección 3: Funciones incorporadas y desempaquetado</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Evaluar colecciones con any(), all() y expresiones generadoras, 2. Desempaquetado con estrella (*) y fusión de diccionarios (|) y 3. Operador morsa (:=) y cuándo preferir comprensiones a map/filter.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -122,7 +127,7 @@ print("Config final:", config)</textarea>
         <p>En el playground anterior, reduce <code>registro</code> a solo dos elementos <code>["LIMA", "OK"]</code> y vuelve a ejecutarlo: comprobarás que <code>*valores</code> recibe una lista vacía <code>[]</code> sin lanzar error. Después cambia el orden a <code>local | base</code> para observar cómo prevalecen las claves del diccionario que aparece a la derecha del operador <code>|</code>.</p>
       </div>
 
-      <p>Una regla importante del desempaquetado extendido es que solo puede aparecer <strong>un</strong> objetivo con estrella por asignación: escribir <code>*a, *b = datos</code> produce un <code>SyntaxError</code> porque Python no puede adivinar dónde termina la primera lista y dónde empieza la segunda. Cuando trabajes con registros provenientes de archivos o tablas, combina el desempaquetado con nombres descriptivos como <code>cabecera, *filas, pie = lineas</code> para que el formato del archivo quede documentado en el propio código.</p>
+      <p>Una regla importante del desempaquetado extendido es que solo puede aparecer <strong>un</strong> objetivo con estrella por asignación: escribir <code>*a. *b = datos</code> produce un <code>SyntaxError</code> porque Python no puede adivinar dónde termina la primera lista y dónde empieza la segunda. Cuando trabajes con registros provenientes de archivos o tablas, combina el desempaquetado con nombres descriptivos como <code>cabecera, *filas, pie = lineas</code> para que el formato del archivo quede documentado en el propio código.</p>
 
       <h3>Laboratorio interactivo de desempaquetado</h3>
       <div class="interactive-widget" id="m11-unpack-lab">
@@ -147,7 +152,13 @@ print("Config final:", config)</textarea>
 print(a, b)</textarea>
       </div>
 
-      <h2>3. Operador morsa (<code>:=</code>) y cuándo preferir comprensiones a <code>map</code>/<code>filter</code></h2>
+      
+<details class="checkpoint-box">
+  <summary>🔎 Punto de control: comprueba lo leído</summary>
+  <p><strong>Pregunta de recuperación:</strong> ¿Cuál es la regla principal de <em>2. Desempaquetado con estrella (*) y fusión de diccionarios (|)</em> y cuándo conviene aplicarla?</p>
+  <p class="checkpoint-ans">Resume en voz alta qué entrada recibe, qué condición o transformación aplica y qué resultado devuelve.</p>
+</details>
+<h2>3. Operador morsa (<code>:=</code>) y cuándo preferir comprensiones a <code>map</code>/<code>filter</code></h2>
       <p>El operador morsa <code>:=</code> (introducido en Python 3.8) asigna un valor a una variable <strong>dentro de una expresión</strong>. Su uso más provechoso evita calcular dos veces una misma transformación dentro de un <code>if</code> o de una comprensión. En lugar de llamar a <code>raw.strip()</code> tanto en el filtro como en el resultado, escribes <code>len(limpia := raw.strip()) &gt;= 5</code> y reutilizas <code>limpia</code> enseguida. Úsalo solo cuando elimina repetición real y la línea sigue leyéndose sin esfuerzo.</p>
       <p>Respecto a <code>map(func, seq)</code> y <code>filter(func, seq)</code>, resultan muy limpios cuando pasas directamente una función ya existente como <code>str.strip</code> o <code>int</code>; si además necesitas filtrar o combinar operaciones, una comprensión suele ser más legible. Recuerda también el límite del operador morsa: úsalo cuando evita repetir una llamada o simplifica un bucle de lectura, pero nunca encadenes varios <code>:=</code> en la misma línea. En el desempaquetado con estrella, la convención <code>*_</code> comunica a cualquier lector que esos valores intermedios o sobrantes se ignoran de forma intencional y no por descuido.</p>
 

@@ -24,6 +24,7 @@
     EVAL_SOLVED: { key: "pybook_solved_v1", group: "progress", exportable: true },
     EVAL_HINTS: { key: "pybook_hints_v1", group: "hints", exportable: true },
     EVAL_LEITNER: { key: "pybook_leitner_v1", group: "progress", exportable: true },
+    MISCONCEPTIONS: { key: "pybook_misconceptions_v1", group: "progress", exportable: true },
     SCHEMA_VERSION: { key: "pybook_schema_version", group: "misc", exportable: false },
     BACKUP_META: { key: "pybook_backup_meta_v1", group: "misc", exportable: false },
   };

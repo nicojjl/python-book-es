@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 2. Introducción a los bucles while — LibroInteractivo</title>
-  <meta name="description" content="Módulo 6 · Lección 2: Introducción a los bucles while ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Función input() y Bucles for Al terminar esta lección..." />
+  <meta name="description" content="Módulo 6 · Lección 2: Introducción a los bucles while ⚡ En 30 segundos En esta lección verás 1. Condición de parada y contador en while, 2. Valor..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m6-leccion-2.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 2. Introducción a los bucles while — LibroInteractivo" />
-  <meta property="og:description" content="Módulo 6 · Lección 2: Introducción a los bucles while ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Función input() y Bucles for Al terminar esta lección..." />
+  <meta property="og:description" content="Módulo 6 · Lección 2: Introducción a los bucles while ⚡ En 30 segundos En esta lección verás 1. Condición de parada y contador en while, 2. Valor..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m6-leccion-2.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 2. Introducción a los bucles while — LibroInteractivo" />
-  <meta name="twitter:description" content="Módulo 6 · Lección 2: Introducción a los bucles while ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Función input() y Bucles for Al terminar esta lección..." />
+  <meta name="twitter:description" content="Módulo 6 · Lección 2: Introducción a los bucles while ⚡ En 30 segundos En esta lección verás 1. Condición de parada y contador en while, 2. Valor..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 2. Introducción a los bucles while","description":"Módulo 6 · Lección 2: Introducción a los bucles while ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Función input() y Bucles for Al terminar esta lección...","url":"https://nicojjl.github.io/python-book-es/lecciones/m6-leccion-2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 2. Introducción a los bucles while","description":"Módulo 6 · Lección 2: Introducción a los bucles while ⚡ En 30 segundos En esta lección verás 1. Condición de parada y contador en while, 2. Valor...","url":"https://nicojjl.github.io/python-book-es/lecciones/m6-leccion-2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m6-leccion-2" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -36,6 +36,11 @@
     </noscript>
     
       <h1>Módulo 6 · Lección 2: Introducción a los bucles while</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Condición de parada y contador en while, 2. Valor centinela para detener lecturas con input() y 3. Bandera booleana (activo = True) para varias salidas.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -67,11 +72,9 @@
         apenas da <code>False</code>, sale del bucle. Si la condición es falsa desde el inicio, el cuerpo se ejecuta
         <strong>cero veces</strong>.
       </p>
-      <p>
-        Para que un <code>while</code> con contador termine, necesita tres piezas claras: un valor inicial antes del
-        bucle, una condición de límite y una actualización (la <strong>condición de progreso</strong>) que acerque la
-        variable al límite en cada vuelta.
-      </p>
+      <p>Para que un <code>while</code> con contador termine, necesita tres piezas claras: un valor inicial antes del
+        bucle. Una condición de límite y una actualización (la <strong>condición de progreso</strong>) que acerque la
+        variable al límite en cada vuelta.</p>
 
       <details class="predict-box">
         <summary>🔮 Predice antes de ejecutar</summary>
@@ -130,20 +133,16 @@ while pedido != "fin":
 print("Comanda enviada a cocina.")</textarea>
       </div>
 
-      <p>
-        Fíjate en la diferencia de responsabilidad entre los dos patrones que acabas de practicar. En el contador de
+      <p>Fíjate en la diferencia de responsabilidad entre los dos patrones que acabas de practicar. En el contador de
         turnos sabías que querías atender cinco números consecutivos, así que el progreso dependía de sumar una unidad
         en cada vuelta. En el menú de la picada, en cambio, el ritmo de salida depende completamente de la persona que
-        está frente al teclado: puede pedir un solo plato, diez platos distintos o cerrar de inmediato sin pedir nada.
-      </p>
-      <p>
-        Esa flexibilidad es exactamente la razón por la que existe el patrón centinela. Al comprobar la palabra de cierre
+        está frente al teclado: puede pedir un solo plato. Diez platos distintos o cerrar de inmediato sin pedir nada.</p>
+      <p>Esa flexibilidad es exactamente la razón por la que existe el patrón centinela. Al comprobar la palabra de cierre
         después de leer y antes de imprimir la confirmación, evitas que la palabra de despedida aparezca como si fuera un
         plato más de la comanda. Además, filtrar cadenas vacías protege tu programa si el usuario presiona la tecla de
         confirmación por accidente sin escribir ningún texto. Antes de escribir cualquier bucle repetitivo, acostúmbrate
         a hacerte dos preguntas breves: cuál es el estado inicial antes de entrar a la primera vuelta y qué instrucción
-        concreta dentro del bloque acercará ese estado hacia la salida.
-      </p>
+        concreta dentro del bloque acercará ese estado hacia la salida.</p>
 
       <div class="callout">
         <div class="callout-title">🔍 Investiga y modifica</div>
@@ -261,10 +260,10 @@ while n &lt; 6:
 
         <div class="quiz-question" data-answer="c">
           <p class="quiz-prompt">1. Si <code>x = 10</code> antes de entrar a <code>while x &lt; 5:</code>, ¿cuántas veces se ejecuta el cuerpo?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: while evalúa la condición ANTES de la primera vuelta; si es falsa, no entra.">
+          <label class="quiz-option" data-misconception="control-de-flujo-en-bucles" data-feedback="Incorrecto: while evalúa la condición ANTES de la primera vuelta; si es falsa, no entra.">
             <input type="radio" name="q-m6-2-1" value="a" /> 1 vez
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: un bucle infinito solo ocurre si la condición permanece True; aquí ya parte en False.">
+          <label class="quiz-option" data-misconception="control-de-flujo-en-bucles" data-feedback="Incorrecto: un bucle infinito solo ocurre si la condición permanece True; aquí ya parte en False.">
             <input type="radio" name="q-m6-2-1" value="b" /> Infinitas veces
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! Como 10 &lt; 5 es False desde el inicio, el cuerpo nunca se ejecuta.">
@@ -278,10 +277,10 @@ while n &lt; 6:
           <label class="quiz-option" data-feedback="¡Correcto! diccionario.get(clave, defecto) evita KeyError cuando la clave falta.">
             <input type="radio" name="q-m6-2-2" value="a" /> <code>.get()</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: .pop() sin segundo argumento lanza KeyError y además elimina la clave.">
+          <label class="quiz-option" data-misconception="uso-de-diccionarios-y-claves" data-feedback="Incorrecto: .pop() sin segundo argumento lanza KeyError y además elimina la clave.">
             <input type="radio" name="q-m6-2-2" value="b" /> <code>.pop()</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: .keys() devuelve la vista de todas las claves, no un valor por defecto.">
+          <label class="quiz-option" data-misconception="uso-de-diccionarios-y-claves" data-feedback="Incorrecto: .keys() devuelve la vista de todas las claves, no un valor por defecto.">
             <input type="radio" name="q-m6-2-2" value="c" /> <code>.keys()</code>
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
@@ -289,13 +288,13 @@ while n &lt; 6:
 
         <div class="quiz-question" data-answer="b">
           <p class="quiz-prompt">3. Dentro de un <code>while</code>, quieres ignorar una entrada vacía y volver a pedir datos sin cerrar el programa. ¿Qué sentencia corresponde?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: break abandona el bucle por completo y dejaría de pedir entradas.">
+          <label class="quiz-option" data-misconception="control-de-flujo-en-bucles" data-feedback="Incorrecto: break abandona el bucle por completo y dejaría de pedir entradas.">
             <input type="radio" name="q-m6-2-3" value="a" /> <code>break</code>
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! continue omite el resto de la iteración actual y regresa al encabezado del while.">
             <input type="radio" name="q-m6-2-3" value="b" /> <code>continue</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: pass no salta el código restante de la vuelta; solo no hace nada.">
+          <label class="quiz-option" data-misconception="colecciones-e-indices" data-feedback="Incorrecto: pass no salta el código restante de la vuelta; solo no hace nada.">
             <input type="radio" name="q-m6-2-3" value="c" /> <code>pass</code>
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>

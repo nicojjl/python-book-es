@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 3. Depuración (debugging) — LibroInteractivo</title>
-  <meta name="description" content="Módulo 15 · Lección 3: Depuración ( debugging ) ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Lectura de tracebacks (M14-L1) y logging (M14-L4) Al..." />
+  <meta name="description" content="Módulo 15 · Lección 3: Depuración ( debugging ) ⚡ En 30 segundos En esta lección verás 1. Inspección rápida con f&quot;{x=}&quot; y trazado real con sys.settrace,..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m15-leccion-2.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 3. Depuración (debugging) — LibroInteractivo" />
-  <meta property="og:description" content="Módulo 15 · Lección 3: Depuración ( debugging ) ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Lectura de tracebacks (M14-L1) y logging (M14-L4) Al..." />
+  <meta property="og:description" content="Módulo 15 · Lección 3: Depuración ( debugging ) ⚡ En 30 segundos En esta lección verás 1. Inspección rápida con f&quot;{x=}&quot; y trazado real con sys.settrace,..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m15-leccion-2.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 3. Depuración (debugging) — LibroInteractivo" />
-  <meta name="twitter:description" content="Módulo 15 · Lección 3: Depuración ( debugging ) ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Lectura de tracebacks (M14-L1) y logging (M14-L4) Al..." />
+  <meta name="twitter:description" content="Módulo 15 · Lección 3: Depuración ( debugging ) ⚡ En 30 segundos En esta lección verás 1. Inspección rápida con f&quot;{x=}&quot; y trazado real con sys.settrace,..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 3. Depuración (debugging)","description":"Módulo 15 · Lección 3: Depuración ( debugging ) ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Lectura de tracebacks (M14-L1) y logging (M14-L4) Al...","url":"https://nicojjl.github.io/python-book-es/lecciones/m15-leccion-2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 3. Depuración (debugging)","description":"Módulo 15 · Lección 3: Depuración ( debugging ) ⚡ En 30 segundos En esta lección verás 1. Inspección rápida con f\"{x=}\" y trazado real con sys.settrace,...","url":"https://nicojjl.github.io/python-book-es/lecciones/m15-leccion-2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m15-leccion-2" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -36,6 +36,11 @@
     </noscript>
     
       <h1>Módulo 15 · Lección 3: Depuración (<span lang="en">debugging</span>)</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Inspección rápida con f"{x=}" y trazado real con sys.settrace, 2. Depuración interactiva con breakpoint() y pdb (en tu computador) y 3. Aserciones (assert) para detectar estados imposibles.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -52,10 +57,10 @@
         </div>
       </section>
 
-      <p class="lesson-hook">Cambiar líneas al azar esperando que el error desaparezca es la forma más lenta de depurar. Piensa en la depuración como el trabajo de un detective en una ferretería con un error de inventario. Primero <strong>reproduces</strong> el fallo con el caso más pequeño posible, luego formulas una <strong>hipótesis</strong> sobre qué variable tiene un valor distinto al que crees, la <strong>compruebas</strong> inspeccionando el estado real y solo entonces corriges el código. Python incluye herramientas ligeras y potentes para observar cada paso sin adivinar.</p>
+      <p class="lesson-hook">Cambiar líneas al azar esperando que el error desaparezca es la forma más lenta de depurar. Piensa en la depuración como el trabajo de un detective en una ferretería con un error de inventario. Primero <strong>reproduces</strong> el fallo con el caso más pequeño posible, luego formulas una <strong>hipótesis</strong> sobre qué variable tiene un valor distinto al que crees. La <strong>compruebas</strong> inspeccionando el estado real y solo entonces corriges el código. Python incluye herramientas ligeras y potentes para observar cada paso sin adivinar.</p>
 
       <h2>1. Inspección rápida con <code>f"{x=}"</code> y trazado real con <code>sys.settrace</code></h2>
-      <p>Desde Python 3.8 puedes escribir <code>f"{precio=}"</code> dentro de cualquier <span lang="en">f-string</span>: imprime automáticamente tanto el nombre de la expresión como su valor (<code>precio=4500</code>), evitando mensajes ambiguos como <code>print(4500)</code>. Y cuando quieres ver la secuencia exacta de llamadas y retornos de una función recursiva o compleja sin modificar su interior, la biblioteca estándar ofrece <code>sys.settrace</code>, el mismo motor interno sobre el que está construido el depurador <code>pdb</code>.</p>
+      <p>Desde Python 3.8 puedes escribir <code>f"{precio=}"</code> dentro de cualquier <span lang="en">f-string</span>: imprime automáticamente tanto el nombre de la expresión como su valor (<code>precio=4500</code>), evitando mensajes ambiguos como <code>print(4500)</code>. Y cuando quieres ver la secuencia exacta de llamadas y retornos de una función recursiva o compleja sin modificar su interior. La biblioteca estándar ofrece <code>sys.settrace</code>, el mismo motor interno sobre el que está construido el depurador <code>pdb</code>.</p>
 
       <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>

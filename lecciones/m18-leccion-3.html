@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 3. Pools de trabajadores y multiprocessing — LibroInteractivo</title>
-  <meta name="description" content="Módulo 18 · Lección 3: Pools de trabajadores y multiprocessing ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Hilos y Lock (M18-L2) Al terminar esta lección..." />
+  <meta name="description" content="Módulo 18 · Lección 3: Pools de trabajadores y multiprocessing ⚡ En 30 segundos En esta lección verás 1. Modelo map-reduce por lotes y..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m18-leccion-3.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 3. Pools de trabajadores y multiprocessing — LibroInteractivo" />
-  <meta property="og:description" content="Módulo 18 · Lección 3: Pools de trabajadores y multiprocessing ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Hilos y Lock (M18-L2) Al terminar esta lección..." />
+  <meta property="og:description" content="Módulo 18 · Lección 3: Pools de trabajadores y multiprocessing ⚡ En 30 segundos En esta lección verás 1. Modelo map-reduce por lotes y..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m18-leccion-3.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 3. Pools de trabajadores y multiprocessing — LibroInteractivo" />
-  <meta name="twitter:description" content="Módulo 18 · Lección 3: Pools de trabajadores y multiprocessing ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Hilos y Lock (M18-L2) Al terminar esta lección..." />
+  <meta name="twitter:description" content="Módulo 18 · Lección 3: Pools de trabajadores y multiprocessing ⚡ En 30 segundos En esta lección verás 1. Modelo map-reduce por lotes y..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 3. Pools de trabajadores y multiprocessing","description":"Módulo 18 · Lección 3: Pools de trabajadores y multiprocessing ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Hilos y Lock (M18-L2) Al terminar esta lección...","url":"https://nicojjl.github.io/python-book-es/lecciones/m18-leccion-3.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 3. Pools de trabajadores y multiprocessing","description":"Módulo 18 · Lección 3: Pools de trabajadores y multiprocessing ⚡ En 30 segundos En esta lección verás 1. Modelo map-reduce por lotes y...","url":"https://nicojjl.github.io/python-book-es/lecciones/m18-leccion-3.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m18-leccion-3" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -35,6 +35,11 @@
       <p><strong>Nota:</strong> Puedes leer esta página sin JavaScript. Actívalo para usar las actividades interactivas.</p>
     </noscript>
     <h1>Módulo 18 · Lección 3: Pools de trabajadores y multiprocessing</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Modelo map-reduce por lotes y concurrent.futures, 2. Memoria aislada y requisito de serialización (pickle) y 3. Cuándo usar ThreadPoolExecutor vs ProcessPoolExecutor.</p>
+</section>
+
 <section class="lesson-meta" aria-label="Metadatos de la lección">
   <div class="lesson-meta-row">
     <span class="lesson-meta-pill">⏱ Tiempo estimado: 35 min</span>
@@ -49,9 +54,9 @@
     </ul>
   </div>
 </section>
-<p class="lesson-hook">Cuando una empresa de telemetría en Antofagasta debe validar firmas hash o calcular promedios sobre millones de lecturas de sensores, usar hilos en Python choca contra el GIL. La solución estándar de Python es <code>multiprocessing</code> y la interfaz de alto nivel <code>concurrent.futures.ProcessPoolExecutor</code>: lanzar varios procesos independientes del sistema operativo, cada uno con su propio intérprete y su propia memoria, repartirles trozos de datos y recoger los resultados.</p>
+<p class="lesson-hook">Cuando una empresa de telemetría en Antofagasta debe validar firmas hash o calcular promedios sobre millones de lecturas de sensores, usar hilos en Python choca contra el GIL. La solución estándar de Python es <code>multiprocessing</code> y la interfaz de alto nivel <code>concurrent.futures.ProcessPoolExecutor</code>: lanzar varios procesos independientes del sistema operativo. Cada uno con su propio intérprete y su propia memoria, repartirles trozos de datos y recoger los resultados.</p>
 <h2>1. Modelo <em>map-reduce</em> por lotes y <code>concurrent.futures</code></h2>
-<p>Crear un proceso nuevo para cada elemento de una lista desperdicia más tiempo en iniciar el proceso que en calcular. El patrón correcto es <strong>particionar en lotes (<em>chunks</em>)</strong> según el número de trabajadores (<code>workers</code>), procesar cada lote de forma pura (sin depender de variables globales mutables) y combinar los resultados parciales en orden determinista. Como Pyodide 0.26.4 en el navegador no puede hacer <code>fork</code> ni lanzar procesos del SO, ejecutamos aquí el <strong>modelo determinista de pool por lotes</strong> usando la biblioteca estándar (rotulado como simulación cooperativa) y mostramos la sintaxis real de <code>ProcessPoolExecutor</code> para tu computador.</p>
+<p>Crear un proceso nuevo para cada elemento de una lista desperdicia más tiempo en iniciar el proceso que en calcular. El patrón correcto es <strong>particionar en lotes (<em>chunks</em>)</strong> según el número de trabajadores (<code>workers</code>), procesar cada lote de forma pura (sin depender de variables globales mutables) y combinar los resultados parciales en orden determinista. Como Pyodide 0.26.4 en el navegador no puede hacer <code>fork</code> ni lanzar procesos del SO. Ejecutamos aquí el <strong>modelo determinista de pool por lotes</strong> usando la biblioteca estándar (rotulado como simulación cooperativa) y mostramos la sintaxis real de <code>ProcessPoolExecutor</code> para tu computador.</p>
 <div id="m18-mp-sim" class="viz-card"></div>
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
@@ -82,8 +87,8 @@ print("Total combinado: ", sum(parciales))</textarea>
 <div class="callout callout-trap">
   <strong>Trampa 1 — Olvidar <code>if __name__ == "__main__":</code> en Windows o macOS:</strong> en CPython local, al usar el método de inicio <code>spawn</code>, cada proceso hijo vuelve a importar el módulo principal. Si lanzas <code>ProcessPoolExecutor</code> fuera de <code>if __name__ == "__main__":</code>, Python lanza <code>RuntimeError: An attempt has been made to start a new process before the current process has finished its bootstrapping phase</code>.
 </div>
-<p>Comprender el costo real de comunicación entre procesos es esencial para no empeorar el rendimiento al paralelizar. Cada vez que envías una lista de cien mil números a un proceso hijo mediante <code>ProcessPoolExecutor</code>, Python debe serializar esa estructura a bytes con <code>pickle</code>, copiarla a través de un canal del sistema operativo (tubería o memoria compartida) y reconstruirla en el otro extremo. Si la operación que realiza cada trabajador es trivial (por ejemplo, sumar 1 a cada número), el tiempo gastado en serializar supera con creces el ahorro del cálculo paralelo.</p>
-<p>Por eso la regla práctica para usar <code>multiprocessing</code> con éxito es maximizar la proporción entre <strong>cómputo local</strong> y <strong>datos transferidos</strong>: envía lotes suficientemente grandes (chunks) para que cada núcleo trabaje durante decenas o cientos de milisegundos seguidos y devuelve únicamente resúmenes compactos (como totales parciales, conteos o métricas agregadas) en lugar de devolver copias gigantes de la entrada original. Este diseño coincide además con el principio de funciones puras: al no depender de estado global mutable, el mismo código funciona tanto en un solo proceso como repartido en ocho núcleos sin introducir condiciones de carrera.</p>
+<p>Comprender el costo real de comunicación entre procesos es esencial para no empeorar el rendimiento al paralelizar. Cada vez que envías una lista de cien mil números a un proceso hijo mediante <code>ProcessPoolExecutor</code>, Python debe serializar esa estructura a bytes con <code>pickle</code>. Copiarla a través de un canal del sistema operativo (tubería o memoria compartida) y reconstruirla en el otro extremo. Si la operación que realiza cada trabajador es trivial (por ejemplo, sumar 1 a cada número), el tiempo gastado en serializar supera con creces el ahorro del cálculo paralelo.</p>
+<p>La regla práctica para usar <code>multiprocessing</code> es maximizar el <strong>cómputo local</strong> frente a los <strong>datos transferidos</strong>. Envía lotes grandes (chunks) para que cada núcleo trabaje varios milisegundos seguidos. Luego devuelve solo resúmenes compactos en lugar de copias gigantes de la entrada. Este diseño coincide además con el principio de funciones puras: al no depender de estado global mutable. El mismo código funciona tanto en un solo proceso como repartido en ocho núcleos sin introducir condiciones de carrera.</p>
 <h2>2. Memoria aislada y requisito de serialización (<code>pickle</code>)</h2>
 <p>A diferencia de los hilos, los procesos <strong>no comparten variables en memoria</strong>: si un proceso hijo modifica una lista global, el proceso padre nunca ve ese cambio. Toda entrada y salida que viaja entre padre e hijo debe ser serializable con <code>pickle</code>: funciones definidas en el nivel superior con <code>def</code>, enteros, cadenas, listas, diccionarios o <code>dataclass</code>. Las funciones <code>lambda</code> o cierres locales fallan al serializarse.</p>
 <div class="callout callout-trap">

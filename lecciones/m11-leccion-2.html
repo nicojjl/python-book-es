@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 2. Comprensiones y conjuntos — LibroInteractivo</title>
-  <meta name="description" content="Módulo 11 · Lección 2: Comprensiones y conjuntos ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Listas (M5-L1) , Diccionarios (M5-L4) y Lección 1 (M11-L1)..." />
+  <meta name="description" content="Módulo 11 · Lección 2: Comprensiones y conjuntos ⚡ En 30 segundos En esta lección verás 1. Comprensiones de listas: de bucle for a una expresión, 2...." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m11-leccion-2.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 2. Comprensiones y conjuntos — LibroInteractivo" />
-  <meta property="og:description" content="Módulo 11 · Lección 2: Comprensiones y conjuntos ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Listas (M5-L1) , Diccionarios (M5-L4) y Lección 1 (M11-L1)..." />
+  <meta property="og:description" content="Módulo 11 · Lección 2: Comprensiones y conjuntos ⚡ En 30 segundos En esta lección verás 1. Comprensiones de listas: de bucle for a una expresión, 2...." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m11-leccion-2.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 2. Comprensiones y conjuntos — LibroInteractivo" />
-  <meta name="twitter:description" content="Módulo 11 · Lección 2: Comprensiones y conjuntos ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Listas (M5-L1) , Diccionarios (M5-L4) y Lección 1 (M11-L1)..." />
+  <meta name="twitter:description" content="Módulo 11 · Lección 2: Comprensiones y conjuntos ⚡ En 30 segundos En esta lección verás 1. Comprensiones de listas: de bucle for a una expresión, 2...." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 2. Comprensiones y conjuntos","description":"Módulo 11 · Lección 2: Comprensiones y conjuntos ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Listas (M5-L1) , Diccionarios (M5-L4) y Lección 1 (M11-L1)...","url":"https://nicojjl.github.io/python-book-es/lecciones/m11-leccion-2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 2. Comprensiones y conjuntos","description":"Módulo 11 · Lección 2: Comprensiones y conjuntos ⚡ En 30 segundos En esta lección verás 1. Comprensiones de listas: de bucle for a una expresión, 2....","url":"https://nicojjl.github.io/python-book-es/lecciones/m11-leccion-2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m11-leccion-2" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -36,6 +36,11 @@
     </noscript>
     
       <h1>Módulo 11 · Lección 2: Comprensiones y conjuntos</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Comprensiones de listas: de bucle for a una expresión, 2. Comprensiones de diccionarios y límite de legibilidad y 3. Conjuntos (set), operaciones algebraicas y errores reales.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -115,12 +120,18 @@ print("Invertido (colisión de valor):", invertido)</textarea>
         <p>Las claves de un diccionario son únicas: al invertir <code>monedas</code>, <code>"UY"</code> sobrescribe en silencio a <code>"CL"</code> porque ambas tenían el valor <code>"peso"</code>. Evita también escribir <code>[print(x) for x in lista]</code>: crea una lista inútil llena de <code>None</code> solo para ejecutar un efecto secundario.</p>
       </div>
 
-      <p>También puedes combinar <code>zip()</code> con una comprensión de diccionario para emparejar encabezados y valores en una línea: <code>{clave: valor for clave, valor in zip(productos, precios, strict=True)}</code>. Si el resultado supera los 80 o 90 caracteres, pártelo en varias líneas indentadas o vuelve a un bucle clásico; el objetivo siempre es que otra persona del equipo comprenda el código en la primera lectura.</p>
+      <p>También puedes combinar <code>zip()</code> con una comprensión de diccionario para emparejar encabezados y valores en una línea: <code>{clave: valor for clave, valor in zip(productos, precios, strict=True)}</code>. Si el resultado supera los 80 o 90 caracteres, pártelo en varias líneas indentadas o vuelve a un bucle clásico. El objetivo siempre es que otra persona del equipo comprenda el código en la primera lectura.</p>
 
       <h3>Juego interactivo: elige la forma más pythónica</h3>
       <div id="m11-loop-game" class="viz-card"></div>
 
-      <h2>3. Conjuntos (<code>set</code>), operaciones algebraicas y errores reales</h2>
+      
+<details class="checkpoint-box">
+  <summary>🔎 Punto de control: comprueba lo leído</summary>
+  <p><strong>Pregunta de recuperación:</strong> ¿Cuál es la regla principal de <em>2. Comprensiones de diccionarios y límite de legibilidad</em> y cuándo conviene aplicarla?</p>
+  <p class="checkpoint-ans">Resume en voz alta qué entrada recibe, qué condición o transformación aplica y qué resultado devuelve.</p>
+</details>
+<h2>3. Conjuntos (<code>set</code>), operaciones algebraicas y errores reales</h2>
       <p>Un <code>set</code> almacena elementos únicos, sin índice numérico y con comprobación de pertenencia <code>x in conjunto</code> en tiempo promedio <strong>O(1)</strong> (en una lista, buscar recorre elemento por elemento en O(n)). Puedes crearlo con <code>set(lista)</code>, con literales <code>{"rojo", "azul"}</code> o con una <strong>comprensión de conjunto</strong> <code>{nombre[0] for nombre in nombres}</code>. Además soporta directamente los operadores de teoría de conjuntos: unión (<code>|</code>), intersección (<code>&amp;</code>), diferencia (<code>-</code>) y diferencia simétrica (<code>^</code>).</p>
 
       <details class="predict-box">
@@ -162,7 +173,7 @@ print(coordenadas)</textarea>
 
       <div class="callout">
         <div class="callout-title">🔍 Investiga y modifica</div>
-        <p>En el playground anterior, cambia las listas <code>[10, 20]</code> y <code>[30, 40]</code> por tuplas <code>(10, 20)</code> y <code>(30, 40)</code> y vuelve a ejecutarlo: como las tuplas de enteros son inmutables y hashables, Python construye el conjunto sin lanzar <code>TypeError</code>.</p>
+        <p>En el playground anterior, cambia las listas <code>[10, 20]</code> y <code>[30, 40]</code> por tuplas <code>(10, 20)</code> y <code>(30. 40)</code> y vuelve a ejecutarlo: como las tuplas de enteros son inmutables y hashables, Python construye el conjunto sin lanzar <code>TypeError</code>.</p>
       </div>
 
       <section class="quiz-container" aria-label="Comprueba lo aprendido">

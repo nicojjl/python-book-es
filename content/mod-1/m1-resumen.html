@@ -1,5 +1,10 @@
 
       <h1>Resumen del Módulo 1: Fundamentos de Python</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás Mapa de conceptos clave, Chuleta rápida de errores comunes del Módulo 1 y Autoevaluación del Módulo 1.</p>
+</section>
+
       <p>
         Completaste el primer módulo técnico del libro. Ahora comprendes cómo el intérprete de Python lee y ejecuta un archivo <code>.py</code> de arriba hacia abajo, por qué las variables funcionan como etiquetas adhesivas sobre objetos en memoria. También sabes trabajar con los tipos escalares esenciales (<code>str</code>, <code>int</code>, <code>float</code>, <code>bool</code> y <code>None</code>) escribiendo código claro y mantenible bajo PEP 8 y el Zen de Python.
       </p>
@@ -56,17 +61,17 @@
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">1. ¿Qué hace el intérprete al ejecutar <code>saludo.py</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: «Genera un archivo .exe independiente antes de correr» no responde a lo planteado en «¿Qué hace el intérprete al ejecutar saludo.py?». La respuesta correcta se apoya en «Compila el código a bytecode y lo ejecuta en la Máquina Virtual de Python» (revisa el Módulo 1)."><input type="radio" name="q1" value="a" /> Genera un archivo .exe independiente antes de correr.</label>
+            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Genera un archivo .exe independiente antes de correr» no responde a lo planteado en «¿Qué hace el intérprete al ejecutar saludo.py?». La respuesta correcta se apoya en «Compila el código a bytecode y lo ejecuta en la Máquina Virtual de Python» (revisa el Módulo 1)."><input type="radio" name="q1" value="a" /> Genera un archivo .exe independiente antes de correr.</label>
             <label class="quiz-option" data-feedback="¡Correcto! «Compila el código a bytecode y lo ejecuta en la Máquina Virtual de Python» es la respuesta exacta para: ¿Qué hace el intérprete al ejecutar saludo.py?"><input type="radio" name="q1" value="b" /> Compila el código a <span lang="en">bytecode</span> y lo ejecuta en la Máquina Virtual de Python.</label>
-            <label class="quiz-option" data-feedback="Incorrecto: «Ignora los errores de sintaxis hasta el final» no responde a lo planteado en «¿Qué hace el intérprete al ejecutar saludo.py?». La respuesta correcta se apoya en «Compila el código a bytecode y lo ejecuta en la Máquina Virtual de Python» (revisa el Módulo 1)."><input type="radio" name="q1" value="c" /> Ignora los errores de sintaxis hasta el final.</label>
+            <label class="quiz-option" data-misconception="sintaxis-antes-de-ejecucion" data-feedback="Incorrecto: «Ignora los errores de sintaxis hasta el final» no responde a lo planteado en «¿Qué hace el intérprete al ejecutar saludo.py?». La respuesta correcta se apoya en «Compila el código a bytecode y lo ejecuta en la Máquina Virtual de Python» (revisa el Módulo 1)."><input type="radio" name="q1" value="c" /> Ignora los errores de sintaxis hasta el final.</label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="c">
           <div class="quiz-question-title">2. ¿Cuál de estos nombres de variable es válido y sigue la convención de Python?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: «1_usuario» no responde a lo planteado en «¿Cuál de estos nombres de variable es válido y sigue la convención de Python?». La respuesta correcta se apoya en «nombre_usuario» (revisa el Módulo 1)."><input type="radio" name="q2" value="a" /> <code>1_usuario</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: «nombre usuario» no responde a lo planteado en «¿Cuál de estos nombres de variable es válido y sigue la convención de Python?». La respuesta correcta se apoya en «nombre_usuario» (revisa el Módulo 1)."><input type="radio" name="q2" value="b" /> <code>nombre usuario</code></label>
+            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «1_usuario» no responde a lo planteado en «¿Cuál de estos nombres de variable es válido y sigue la convención de Python?». La respuesta correcta se apoya en «nombre_usuario» (revisa el Módulo 1)."><input type="radio" name="q2" value="a" /> <code>1_usuario</code></label>
+            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «nombre usuario» no responde a lo planteado en «¿Cuál de estos nombres de variable es válido y sigue la convención de Python?». La respuesta correcta se apoya en «nombre_usuario» (revisa el Módulo 1)."><input type="radio" name="q2" value="b" /> <code>nombre usuario</code></label>
             <label class="quiz-option" data-feedback="¡Correcto! «nombre_usuario» es la respuesta exacta para: ¿Cuál de estos nombres de variable es válido y sigue la convención de Python?"><input type="radio" name="q2" value="c" /> <code>nombre_usuario</code></label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
@@ -75,25 +80,25 @@
           <div class="quiz-question-title">3. ¿Qué indica un <code>NameError</code> en un <span lang="en">traceback</span>?</div>
           <div class="quiz-options">
             <label class="quiz-option" data-feedback="¡Correcto! «Que se usó una variable no definida o mal escrita» es la respuesta exacta para: ¿Qué indica un NameError en un traceback?"><input type="radio" name="q3" value="a" /> Que se usó una variable no definida o mal escrita.</label>
-            <label class="quiz-option" data-feedback="Incorrecto: «Que falta cerrar un paréntesis» no responde a lo planteado en «¿Qué indica un NameError en un traceback?». La respuesta correcta se apoya en «Que se usó una variable no definida o mal escrita» (revisa el Módulo 1)."><input type="radio" name="q3" value="b" /> Que falta cerrar un paréntesis.</label>
-            <label class="quiz-option" data-feedback="Incorrecto: «Que se intentó dividir por cero» no responde a lo planteado en «¿Qué indica un NameError en un traceback?». La respuesta correcta se apoya en «Que se usó una variable no definida o mal escrita» (revisa el Módulo 1)."><input type="radio" name="q3" value="c" /> Que se intentó dividir por cero.</label>
+            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Que falta cerrar un paréntesis» no responde a lo planteado en «¿Qué indica un NameError en un traceback?». La respuesta correcta se apoya en «Que se usó una variable no definida o mal escrita» (revisa el Módulo 1)."><input type="radio" name="q3" value="b" /> Que falta cerrar un paréntesis.</label>
+            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Que se intentó dividir por cero» no responde a lo planteado en «¿Qué indica un NameError en un traceback?». La respuesta correcta se apoya en «Que se usó una variable no definida o mal escrita» (revisa el Módulo 1)."><input type="radio" name="q3" value="c" /> Que se intentó dividir por cero.</label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">4. ¿Qué devuelve <code>"ada lovelace".title()</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: «&quot;ADA LOVELACE&quot;» no responde a lo planteado en «¿Qué devuelve &quot;ada lovelace&quot;.title()?». La respuesta correcta se apoya en «&quot;Ada Lovelace&quot;» (revisa el Módulo 1)."><input type="radio" name="q4" value="a" /> <code>"ADA LOVELACE"</code></label>
+            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «&quot;ADA LOVELACE&quot;» no responde a lo planteado en «¿Qué devuelve &quot;ada lovelace&quot;.title()?». La respuesta correcta se apoya en «&quot;Ada Lovelace&quot;» (revisa el Módulo 1)."><input type="radio" name="q4" value="a" /> <code>"ADA LOVELACE"</code></label>
             <label class="quiz-option" data-feedback="¡Correcto! «&quot;Ada Lovelace&quot;» es la respuesta exacta para: ¿Qué devuelve &quot;ada lovelace&quot;.title()?"><input type="radio" name="q4" value="b" /> <code>"Ada Lovelace"</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: «&quot;ada lovelace&quot;» no responde a lo planteado en «¿Qué devuelve &quot;ada lovelace&quot;.title()?». La respuesta correcta se apoya en «&quot;Ada Lovelace&quot;» (revisa el Módulo 1)."><input type="radio" name="q4" value="c" /> <code>"ada lovelace"</code></label>
+            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «&quot;ada lovelace&quot;» no responde a lo planteado en «¿Qué devuelve &quot;ada lovelace&quot;.title()?». La respuesta correcta se apoya en «&quot;Ada Lovelace&quot;» (revisa el Módulo 1)."><input type="radio" name="q4" value="c" /> <code>"ada lovelace"</code></label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="c">
           <div class="quiz-question-title">5. ¿Qué método elimina espacios en blanco a ambos lados de una cadena?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: «lstrip()» no responde a lo planteado en «¿Qué método elimina espacios en blanco a ambos lados de una cadena?». La respuesta correcta se apoya en «strip()» (revisa el Módulo 1)."><input type="radio" name="q5" value="a" /> <code>lstrip()</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: «rstrip()» no responde a lo planteado en «¿Qué método elimina espacios en blanco a ambos lados de una cadena?». La respuesta correcta se apoya en «strip()» (revisa el Módulo 1)."><input type="radio" name="q5" value="b" /> <code>rstrip()</code></label>
+            <label class="quiz-option" data-misconception="confundir-tipo-str-y-numero" data-feedback="Incorrecto: «lstrip()» no responde a lo planteado en «¿Qué método elimina espacios en blanco a ambos lados de una cadena?». La respuesta correcta se apoya en «strip()» (revisa el Módulo 1)."><input type="radio" name="q5" value="a" /> <code>lstrip()</code></label>
+            <label class="quiz-option" data-misconception="confundir-tipo-str-y-numero" data-feedback="Incorrecto: «rstrip()» no responde a lo planteado en «¿Qué método elimina espacios en blanco a ambos lados de una cadena?». La respuesta correcta se apoya en «strip()» (revisa el Módulo 1)."><input type="radio" name="q5" value="b" /> <code>rstrip()</code></label>
             <label class="quiz-option" data-feedback="¡Correcto! «strip()» es la respuesta exacta para: ¿Qué método elimina espacios en blanco a ambos lados de una cadena?"><input type="radio" name="q5" value="c" /> <code>strip()</code></label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
@@ -102,25 +107,25 @@
           <div class="quiz-question-title">6. ¿Qué representa la secuencia <code>\n</code> dentro de un string?</div>
           <div class="quiz-options">
             <label class="quiz-option" data-feedback="¡Correcto! «Un salto de línea» es la respuesta exacta para: ¿Qué representa la secuencia \n dentro de un string?"><input type="radio" name="q6" value="a" /> Un salto de línea.</label>
-            <label class="quiz-option" data-feedback="Incorrecto: «Una tabulación» no responde a lo planteado en «¿Qué representa la secuencia \n dentro de un string?». La respuesta correcta se apoya en «Un salto de línea» (revisa el Módulo 1)."><input type="radio" name="q6" value="b" /> Una tabulación.</label>
-            <label class="quiz-option" data-feedback="Incorrecto: «Un comentario oculto» no responde a lo planteado en «¿Qué representa la secuencia \n dentro de un string?». La respuesta correcta se apoya en «Un salto de línea» (revisa el Módulo 1)."><input type="radio" name="q6" value="c" /> Un comentario oculto.</label>
+            <label class="quiz-option" data-misconception="confundir-tipo-str-y-numero" data-feedback="Incorrecto: «Una tabulación» no responde a lo planteado en «¿Qué representa la secuencia \n dentro de un string?». La respuesta correcta se apoya en «Un salto de línea» (revisa el Módulo 1)."><input type="radio" name="q6" value="b" /> Una tabulación.</label>
+            <label class="quiz-option" data-misconception="confundir-tipo-str-y-numero" data-feedback="Incorrecto: «Un comentario oculto» no responde a lo planteado en «¿Qué representa la secuencia \n dentro de un string?». La respuesta correcta se apoya en «Un salto de línea» (revisa el Módulo 1)."><input type="radio" name="q6" value="c" /> Un comentario oculto.</label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">7. ¿Cuál es el resultado de <code>3 ** 2</code> en Python?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: «6» no responde a lo planteado en «¿Cuál es el resultado de 3 ** 2 en Python?». La respuesta correcta se apoya en «9» (revisa el Módulo 1)."><input type="radio" name="q7" value="a" /> <code>6</code></label>
+            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «6» no responde a lo planteado en «¿Cuál es el resultado de 3 ** 2 en Python?». La respuesta correcta se apoya en «9» (revisa el Módulo 1)."><input type="radio" name="q7" value="a" /> <code>6</code></label>
             <label class="quiz-option" data-feedback="¡Correcto! «9» es la respuesta exacta para: ¿Cuál es el resultado de 3 ** 2 en Python?"><input type="radio" name="q7" value="b" /> <code>9</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: «1.5» no responde a lo planteado en «¿Cuál es el resultado de 3 ** 2 en Python?». La respuesta correcta se apoya en «9» (revisa el Módulo 1)."><input type="radio" name="q7" value="c" /> <code>1.5</code></label>
+            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «1.5» no responde a lo planteado en «¿Cuál es el resultado de 3 ** 2 en Python?». La respuesta correcta se apoya en «9» (revisa el Módulo 1)."><input type="radio" name="q7" value="c" /> <code>1.5</code></label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="c">
           <div class="quiz-question-title">8. ¿Cómo evitas un <code>TypeError</code> al concatenar texto con un número usando <code>+</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: «Usando int() sobre el texto» no responde a lo planteado en «¿Cómo evitas un TypeError al concatenar texto con un número usando +?». La respuesta correcta se apoya en «Convirtiendo el número con str() (o usando f-strings)» (revisa el Módulo 1)."><input type="radio" name="q8" value="a" /> Usando <code>int()</code> sobre el texto.</label>
-            <label class="quiz-option" data-feedback="Incorrecto: «Usando // en lugar de +» no responde a lo planteado en «¿Cómo evitas un TypeError al concatenar texto con un número usando +?». La respuesta correcta se apoya en «Convirtiendo el número con str() (o usando f-strings)» (revisa el Módulo 1)."><input type="radio" name="q8" value="b" /> Usando <code>//</code> en lugar de <code>+</code>.</label>
+            <label class="quiz-option" data-misconception="confundir-tipo-str-y-numero" data-feedback="Incorrecto: «Usando int() sobre el texto» no responde a lo planteado en «¿Cómo evitas un TypeError al concatenar texto con un número usando +?». La respuesta correcta se apoya en «Convirtiendo el número con str() (o usando f-strings)» (revisa el Módulo 1)."><input type="radio" name="q8" value="a" /> Usando <code>int()</code> sobre el texto.</label>
+            <label class="quiz-option" data-misconception="confundir-tipo-str-y-numero" data-feedback="Incorrecto: «Usando // en lugar de +» no responde a lo planteado en «¿Cómo evitas un TypeError al concatenar texto con un número usando +?». La respuesta correcta se apoya en «Convirtiendo el número con str() (o usando f-strings)» (revisa el Módulo 1)."><input type="radio" name="q8" value="b" /> Usando <code>//</code> en lugar de <code>+</code>.</label>
             <label class="quiz-option" data-feedback="¡Correcto! «Convirtiendo el número con str() (o usando f-strings)» es la respuesta exacta para: ¿Cómo evitas un TypeError al concatenar texto con un número usando +?"><input type="radio" name="q8" value="c" /> Convirtiendo el número con <code>str()</code> (o usando <span lang="en">f-strings</span>).</label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
@@ -129,17 +134,45 @@
           <div class="quiz-question-title">9. ¿Qué debe explicar principalmente un buen comentario con <code>#</code>?</div>
           <div class="quiz-options">
             <label class="quiz-option" data-feedback="¡Correcto! «El &quot;por qué&quot; detrás del código, no lo obvio» es la respuesta exacta para: ¿Qué debe explicar principalmente un buen comentario con #?"><input type="radio" name="q9" value="a" /> El "por qué" detrás del código, no lo obvio.</label>
-            <label class="quiz-option" data-feedback="Incorrecto: «Traducir palabra por palabra cada variable» no responde a lo planteado en «¿Qué debe explicar principalmente un buen comentario con #?». La respuesta correcta se apoya en «El &quot;por qué&quot; detrás del código, no lo obvio» (revisa el Módulo 1)."><input type="radio" name="q9" value="b" /> Traducir palabra por palabra cada variable.</label>
-            <label class="quiz-option" data-feedback="Incorrecto: «Sustituir los nombres descriptivos de variables» no responde a lo planteado en «¿Qué debe explicar principalmente un buen comentario con #?». La respuesta correcta se apoya en «El &quot;por qué&quot; detrás del código, no lo obvio» (revisa el Módulo 1)."><input type="radio" name="q9" value="c" /> Sustituir los nombres descriptivos de variables.</label>
+            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Traducir palabra por palabra cada variable» no responde a lo planteado en «¿Qué debe explicar principalmente un buen comentario con #?». La respuesta correcta se apoya en «El &quot;por qué&quot; detrás del código, no lo obvio» (revisa el Módulo 1)."><input type="radio" name="q9" value="b" /> Traducir palabra por palabra cada variable.</label>
+            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Sustituir los nombres descriptivos de variables» no responde a lo planteado en «¿Qué debe explicar principalmente un buen comentario con #?». La respuesta correcta se apoya en «El &quot;por qué&quot; detrás del código, no lo obvio» (revisa el Módulo 1)."><input type="radio" name="q9" value="c" /> Sustituir los nombres descriptivos de variables.</label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">10. ¿Qué instrucción muestra el Zen de Python?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: «print(zen)» no responde a lo planteado en «¿Qué instrucción muestra el Zen de Python?». La respuesta correcta se apoya en «import this» (revisa el Módulo 1)."><input type="radio" name="q10" value="a" /> <code>print(zen)</code></label>
+            <label class="quiz-option" data-misconception="confundir-retorno-y-print" data-feedback="Incorrecto: «print(zen)» no responde a lo planteado en «¿Qué instrucción muestra el Zen de Python?». La respuesta correcta se apoya en «import this» (revisa el Módulo 1)."><input type="radio" name="q10" value="a" /> <code>print(zen)</code></label>
             <label class="quiz-option" data-feedback="¡Correcto! «import this» es la respuesta exacta para: ¿Qué instrucción muestra el Zen de Python?"><input type="radio" name="q10" value="b" /> <code>import this</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: «help(&quot;python&quot;)» no responde a lo planteado en «¿Qué instrucción muestra el Zen de Python?». La respuesta correcta se apoya en «import this» (revisa el Módulo 1)."><input type="radio" name="q10" value="c" /> <code>help("python")</code></label>
+            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «help(&quot;python&quot;)» no responde a lo planteado en «¿Qué instrucción muestra el Zen de Python?». La respuesta correcta se apoya en «import this» (revisa el Módulo 1)."><input type="radio" name="q10" value="c" /> <code>help("python")</code></label>
+          </div><div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+
+        
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">11. (Diagnóstico) ¿Qué ocurre al ejecutar <code>print(Hola)</code> sin comillas si nunca definiste la variable <code>Hola</code>?</p>
+          <div class="quiz-options">
+            <label class="quiz-option" data-misconception="confundir-tipo-str-y-numero" data-feedback="Es tentador pensar que <code>print</code> convierte palabras sueltas en texto automáticamente, pero Python busca una variable llamada <code>Hola</code>."><input type="radio" name="q-d8-m1-1" value="a" /> Imprime la palabra Hola sin necesidad de comillas.</label>
+            <label class="quiz-option" data-feedback="¡Correcto! Sin comillas, Python interpreta <code>Hola</code> como identificador y lanza <code>NameError</code>."><input type="radio" name="q-d8-m1-1" value="b" /> Lanza un <code>NameError</code> porque busca una variable llamada <code>Hola</code>.</label>
+            <label class="quiz-option" data-misconception="sintaxis-antes-de-ejecucion" data-feedback="Parece un error de sintaxis, pero escribir un nombre sin comillas es sintácticamente válido si fuera una variable; falla al ejecutarse."><input type="radio" name="q-d8-m1-1" value="c" /> Lanza un <code>SyntaxError</code> antes de iniciar el programa.</label>
+          </div><div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">12. (Diagnóstico) En Python, ¿qué hace la línea <code>x = x + 1</code> cuando <code>x</code> vale <code>5</code>?</p>
+          <div class="quiz-options">
+            <label class="quiz-option" data-misconception="confundir-asignacion-y-comparacion" data-feedback="En matemáticas <code>x = x + 1</code> es imposible porque <code>=</code> expresa igualdad, pero en Python <code>=</code> asigna un valor nuevo."><input type="radio" name="q-d8-m1-2" value="a" /> Da error porque ningún número es igual a sí mismo más uno.</label>
+            <label class="quiz-option" data-misconception="confundir-asignacion-y-comparacion" data-feedback="Es fácil confundir <code>=</code> con <code>==</code>; el operador <code>=</code> nunca devuelve <code>False</code> ni compara valores."><input type="radio" name="q-d8-m1-2" value="b" /> Evalúa la igualdad y guarda <code>False</code> dentro de <code>x</code>.</label>
+            <label class="quiz-option" data-feedback="¡Correcto! Primero se evalúa el lado derecho (<code>5 + 1</code>) y luego <code>=</code> guarda <code>6</code> en <code>x</code>."><input type="radio" name="q-d8-m1-2" value="c" /> Calcula <code>5 + 1</code> primero y luego actualiza <code>x</code> a <code>6</code>.</label>
+          </div><div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">13. (Diagnóstico) Si un archivo tiene un <code>print("Inicio")</code> válido en la línea 1 y un paréntesis sin cerrar en la línea 3, ¿qué ves en pantalla?</p>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="¡Correcto! Python compila la sintaxis del archivo completo antes de ejecutar la primera línea."><input type="radio" name="q-d8-m1-3" value="a" /> Nada: Python detecta el <code>SyntaxError</code> antes de ejecutar la línea 1.</label>
+            <label class="quiz-option" data-misconception="sintaxis-antes-de-ejecucion" data-feedback="Es intuitivo imaginar una lectura línea por línea desde cero, pero el analizador sintáctico revisa todo el módulo antes de correrlo."><input type="radio" name="q-d8-m1-3" value="b" /> Imprime Inicio y luego se detiene al llegar a la línea 3.</label>
+            <label class="quiz-option" data-misconception="sintaxis-antes-de-ejecucion" data-feedback="El intérprete nunca completa paréntesis faltantes ni corrige sintaxis automáticamente por ti."><input type="radio" name="q-d8-m1-3" value="c" /> Cierra el paréntesis de forma automática e imprime todo normal.</label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 

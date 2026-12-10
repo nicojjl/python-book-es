@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 4. Trabajar con una parte de una lista (slices) — LibroInteractivo</title>
-  <meta name="description" content="Módulo 3 · Lección 4: Trabajar con una parte de una lista ( slices ) ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M3-L3 (range) y M2-L1 (Índices) Al..." />
+  <meta name="description" content="Módulo 3 · Lección 4: Trabajar con una parte de una lista ( slices ) ⚡ En 30 segundos En esta lección verás 1. El semi-intervalo [inicio:fin), extremos..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m3-leccion-4.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 4. Trabajar con una parte de una lista (slices) — LibroInteractivo" />
-  <meta property="og:description" content="Módulo 3 · Lección 4: Trabajar con una parte de una lista ( slices ) ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M3-L3 (range) y M2-L1 (Índices) Al..." />
+  <meta property="og:description" content="Módulo 3 · Lección 4: Trabajar con una parte de una lista ( slices ) ⚡ En 30 segundos En esta lección verás 1. El semi-intervalo [inicio:fin), extremos..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m3-leccion-4.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 4. Trabajar con una parte de una lista (slices) — LibroInteractivo" />
-  <meta name="twitter:description" content="Módulo 3 · Lección 4: Trabajar con una parte de una lista ( slices ) ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M3-L3 (range) y M2-L1 (Índices) Al..." />
+  <meta name="twitter:description" content="Módulo 3 · Lección 4: Trabajar con una parte de una lista ( slices ) ⚡ En 30 segundos En esta lección verás 1. El semi-intervalo [inicio:fin), extremos..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 4. Trabajar con una parte de una lista (slices)","description":"Módulo 3 · Lección 4: Trabajar con una parte de una lista ( slices ) ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M3-L3 (range) y M2-L1 (Índices) Al...","url":"https://nicojjl.github.io/python-book-es/lecciones/m3-leccion-4.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 4. Trabajar con una parte de una lista (slices)","description":"Módulo 3 · Lección 4: Trabajar con una parte de una lista ( slices ) ⚡ En 30 segundos En esta lección verás 1. El semi-intervalo [inicio:fin), extremos...","url":"https://nicojjl.github.io/python-book-es/lecciones/m3-leccion-4.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m3-leccion-4" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -36,6 +36,11 @@
     </noscript>
     
       <h1>Módulo 3 · Lección 4: Trabajar con una parte de una lista (<em>slices</em>)</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. El semi-intervalo [inicio:fin), extremos omitidos y paso, 2. Recorrer un segmento dentro de un bucle for y 3. Copiar una lista con [:] sin compartir cambios.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -74,8 +79,7 @@ print("Últimos 2 ([-2:]):", corredores[-2:])
 print("Invertida ([::-1]):", corredores[::-1])</textarea>
       </div>
 
-      <p>
-        Cada slice crea una <strong>lista nueva</strong> en memoria con las referencias seleccionadas, de modo que la lista <code>corredores</code> original mantiene sus cinco nombres en el mismo orden de partida. En la línea 3, <code>corredores[:3]</code> toma los índices <code>0</code>, <code>1</code> y <code>2</code>; en la línea 4, <code>corredores[2:]</code> arranca en el tercer puesto (índice <code>2</code>) y llega hasta el final sin importar cuántos corredores se agreguen después.</p>
+      <p>Cada slice crea una <strong>lista nueva</strong> en memoria con las referencias seleccionadas, de modo que la lista <code>corredores</code> original mantiene sus cinco nombres en el mismo orden de partida. En la línea 3, <code>corredores[:3]</code> toma los índices <code>0</code>, <code>1</code> y <code>2</code>. En la línea 4, <code>corredores[2:]</code> arranca en el tercer puesto (índice <code>2</code>) y llega hasta el final sin importar cuántos corredores se agreguen después.</p>
       <p>
         Las líneas 5 y 6 muestran cómo los índices negativos y el paso se combinan en expresiones muy expresivas. <code>corredores[-2:]</code> extrae siempre los dos últimos elementos aunque cambie el tamaño de la lista. Por su parte, <code>corredores[::-1]</code> recorre la lista de atrás hacia adelante devolviendo una copia invertida sin mutar el original (a diferencia de <code>corredores.reverse()</code>, que sí alteraba la lista original y devolvía <code>None</code>).
       </p>
@@ -122,12 +126,8 @@ for corredor in corredores[:3]:
       </div>
 
       <h2>3. Copiar una lista con <code>[:]</code> sin compartir cambios</h2>
-      <p>
-        Cuando escribes <code>b = a</code> con listas, ambas etiquetas apuntan exactamente a la misma lista en memoria: no se crea ningún contenedor nuevo, así que cualquier <code>b.append(...)</code> o <code>b.pop()</code> también modifica a <code>a</code> sin previo aviso. En cambio, un slice completo <code>b = a[:]</code> reserva una lista nueva independiente y copia las referencias de los elementos actuales para que puedas experimentar o agregar productos en una lista dejando intacta la original. Usa la demo interactiva de abajo para alternar entre asignación directa y copia con <code>[:]</code> y ver en vivo cómo reaccionan ambas cajas al pulsar <code>append</code>.
-      </p>
-      <p>
-        Si quieres profundizar en cómo funcionan las referencias en memoria, el operador <code>is</code> frente a <code>==</code> y la diferencia entre copia superficial y copia profunda (<code>deepcopy</code>), tienes una lección completa dedicada a ello en el <a href="#m5-leccion-4">Módulo 5 · Lección 4</a>.
-      </p>
+      <p>Cuando escribes <code>b = a</code> con listas, ambas etiquetas apuntan exactamente a la misma lista en memoria: no se crea ningún contenedor nuevo. Así que cualquier <code>b.append(...)</code> o <code>b.pop()</code> también modifica a <code>a</code> sin previo aviso. En cambio, un slice completo <code>b = a[:]</code> reserva una lista nueva independiente y copia las referencias de los elementos actuales para que puedas experimentar o agregar productos en una lista dejando intacta la original. Usa la demo interactiva de abajo para alternar entre asignación directa y copia con <code>[:]</code> y ver en vivo cómo reaccionan ambas cajas al pulsar <code>append</code>.</p>
+      <p>Si quieres profundizar en cómo funcionan las referencias en memoria, el operador <code>is</code> frente a <code>==</code> y la diferencia entre copia superficial y copia profunda (<code>deepcopy</code>). Tienes una lección completa dedicada a ello en el <a href="#m5-leccion-4">Módulo 5 · Lección 4</a>.</p>
 
       <div class="code-playground" data-filename="copia_con_slice.py">
         <textarea class="code-editor" spellcheck="false">lista_base = ["pan", "queso", "palta"]
@@ -172,9 +172,9 @@ print("Copia independiente:", copia_feria)</textarea>
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">1. (Esta lección) Dada <code>letras = ["a", "b", "c", "d", "e"]</code>, ¿qué devuelve <code>letras[1:4]</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: el índice 4 no se incluye porque el slice es semi-abierto [1:4)."><input type="radio" name="qm3l4_1" value="a" /> <code>["b", "c", "d", "e"]</code></label>
+            <label class="quiz-option" data-misconception="indice-base-uno-o-limite-exclusivo" data-feedback="Incorrecto: el índice 4 no se incluye porque el slice es semi-abierto [1:4)."><input type="radio" name="qm3l4_1" value="a" /> <code>["b", "c", "d", "e"]</code></label>
             <label class="quiz-option" data-feedback="¡Correcto! Toma los índices 1, 2 y 3 ('b', 'c', 'd') y se detiene antes del 4."><input type="radio" name="qm3l4_1" value="b" /> <code>["b", "c", "d"]</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: el índice 0 ('a') queda fuera porque el inicio es 1."><input type="radio" name="qm3l4_1" value="c" /> <code>["a", "b", "c"]</code></label>
+            <label class="quiz-option" data-misconception="logica-condicional" data-feedback="Incorrecto: el índice 0 ('a') queda fuera porque el inicio es 1."><input type="radio" name="qm3l4_1" value="c" /> <code>["a", "b", "c"]</code></label>
           </div>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>
@@ -182,8 +182,8 @@ print("Copia independiente:", copia_feria)</textarea>
         <div class="quiz-question" data-answer="c">
           <div class="quiz-question-title">2. (Repaso M2) ¿Qué ocurre si pides <code>letras[10]</code> frente a <code>letras[10:20]</code> en una lista de 5 elementos?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: un slice fuera de rango nunca lanza IndexError."><input type="radio" name="qm3l4_2" value="a" /> Ambos lanzan <code>IndexError: list index out of range</code>.</label>
-            <label class="quiz-option" data-feedback="Incorrecto: letras[10] sí lanza IndexError porque pide un único elemento inexistente."><input type="radio" name="qm3l4_2" value="b" /> Ambos devuelven <code>[]</code> sin error.</label>
+            <label class="quiz-option" data-misconception="indice-base-uno-o-limite-exclusivo" data-feedback="Incorrecto: un slice fuera de rango nunca lanza IndexError."><input type="radio" name="qm3l4_2" value="a" /> Ambos lanzan <code>IndexError: list index out of range</code>.</label>
+            <label class="quiz-option" data-misconception="logica-condicional" data-feedback="Incorrecto: letras[10] sí lanza IndexError porque pide un único elemento inexistente."><input type="radio" name="qm3l4_2" value="b" /> Ambos devuelven <code>[]</code> sin error.</label>
             <label class="quiz-option" data-feedback="¡Correcto! El índice directo falla con IndexError, mientras el slice devuelve [] de forma segura."><input type="radio" name="qm3l4_2" value="c" /> <code>letras[10]</code> lanza <code>IndexError</code> y <code>letras[10:20]</code> devuelve <code>[]</code>.</label>
           </div>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
@@ -193,8 +193,8 @@ print("Copia independiente:", copia_feria)</textarea>
           <div class="quiz-question-title">3. (Aplicación) Si haces <code>a = [1, 2]; b = a[:]; b.append(3)</code>, ¿qué contiene <code>a</code> al final?</div>
           <div class="quiz-options">
             <label class="quiz-option" data-feedback="¡Correcto! a[:] creó una lista independiente, así que modificar b no cambia a."><input type="radio" name="qm3l4_3" value="a" /> <code>[1, 2]</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: eso solo ocurriría si hubieras escrito b = a sin [:]."><input type="radio" name="qm3l4_3" value="b" /> <code>[1, 2, 3]</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: a[:] devuelve una lista nueva con los mismos elementos, nunca vacía."><input type="radio" name="qm3l4_3" value="c" /> <code>[]</code></label>
+            <label class="quiz-option" data-misconception="logica-condicional" data-feedback="Incorrecto: eso solo ocurriría si hubieras escrito b = a sin [:]."><input type="radio" name="qm3l4_3" value="b" /> <code>[1, 2, 3]</code></label>
+            <label class="quiz-option" data-misconception="metodos-de-listas-in-place" data-feedback="Incorrecto: a[:] devuelve una lista nueva con los mismos elementos, nunca vacía."><input type="radio" name="qm3l4_3" value="c" /> <code>[]</code></label>
           </div>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>

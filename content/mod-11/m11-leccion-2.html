@@ -1,5 +1,10 @@
 
       <h1>Módulo 11 · Lección 2: Comprensiones y conjuntos</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Comprensiones de listas: de bucle for a una expresión, 2. Comprensiones de diccionarios y límite de legibilidad y 3. Conjuntos (set), operaciones algebraicas y errores reales.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -79,12 +84,18 @@ print("Invertido (colisión de valor):", invertido)</textarea>
         <p>Las claves de un diccionario son únicas: al invertir <code>monedas</code>, <code>"UY"</code> sobrescribe en silencio a <code>"CL"</code> porque ambas tenían el valor <code>"peso"</code>. Evita también escribir <code>[print(x) for x in lista]</code>: crea una lista inútil llena de <code>None</code> solo para ejecutar un efecto secundario.</p>
       </div>
 
-      <p>También puedes combinar <code>zip()</code> con una comprensión de diccionario para emparejar encabezados y valores en una línea: <code>{clave: valor for clave, valor in zip(productos, precios, strict=True)}</code>. Si el resultado supera los 80 o 90 caracteres, pártelo en varias líneas indentadas o vuelve a un bucle clásico; el objetivo siempre es que otra persona del equipo comprenda el código en la primera lectura.</p>
+      <p>También puedes combinar <code>zip()</code> con una comprensión de diccionario para emparejar encabezados y valores en una línea: <code>{clave: valor for clave, valor in zip(productos, precios, strict=True)}</code>. Si el resultado supera los 80 o 90 caracteres, pártelo en varias líneas indentadas o vuelve a un bucle clásico. El objetivo siempre es que otra persona del equipo comprenda el código en la primera lectura.</p>
 
       <h3>Juego interactivo: elige la forma más pythónica</h3>
       <div id="m11-loop-game" class="viz-card"></div>
 
-      <h2>3. Conjuntos (<code>set</code>), operaciones algebraicas y errores reales</h2>
+      
+<details class="checkpoint-box">
+  <summary>🔎 Punto de control: comprueba lo leído</summary>
+  <p><strong>Pregunta de recuperación:</strong> ¿Cuál es la regla principal de <em>2. Comprensiones de diccionarios y límite de legibilidad</em> y cuándo conviene aplicarla?</p>
+  <p class="checkpoint-ans">Resume en voz alta qué entrada recibe, qué condición o transformación aplica y qué resultado devuelve.</p>
+</details>
+<h2>3. Conjuntos (<code>set</code>), operaciones algebraicas y errores reales</h2>
       <p>Un <code>set</code> almacena elementos únicos, sin índice numérico y con comprobación de pertenencia <code>x in conjunto</code> en tiempo promedio <strong>O(1)</strong> (en una lista, buscar recorre elemento por elemento en O(n)). Puedes crearlo con <code>set(lista)</code>, con literales <code>{"rojo", "azul"}</code> o con una <strong>comprensión de conjunto</strong> <code>{nombre[0] for nombre in nombres}</code>. Además soporta directamente los operadores de teoría de conjuntos: unión (<code>|</code>), intersección (<code>&amp;</code>), diferencia (<code>-</code>) y diferencia simétrica (<code>^</code>).</p>
 
       <details class="predict-box">
@@ -126,7 +137,7 @@ print(coordenadas)</textarea>
 
       <div class="callout">
         <div class="callout-title">🔍 Investiga y modifica</div>
-        <p>En el playground anterior, cambia las listas <code>[10, 20]</code> y <code>[30, 40]</code> por tuplas <code>(10, 20)</code> y <code>(30, 40)</code> y vuelve a ejecutarlo: como las tuplas de enteros son inmutables y hashables, Python construye el conjunto sin lanzar <code>TypeError</code>.</p>
+        <p>En el playground anterior, cambia las listas <code>[10, 20]</code> y <code>[30, 40]</code> por tuplas <code>(10, 20)</code> y <code>(30. 40)</code> y vuelve a ejecutarlo: como las tuplas de enteros son inmutables y hashables, Python construye el conjunto sin lanzar <code>TypeError</code>.</p>
       </div>
 
       <section class="quiz-container" aria-label="Comprueba lo aprendido">

@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 3. Decoradores — LibroInteractivo</title>
-  <meta name="description" content="Módulo 12 · Lección 3: Decoradores ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Alcance (LEGB) y closures y *args y **kwargs Al terminar esta lección..." />
+  <meta name="description" content="Módulo 12 · Lección 3: Decoradores ⚡ En 30 segundos En esta lección verás 1. Cómo funciona un decorador por dentro, 2. Decorador profesional con..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m12-leccion-3.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 3. Decoradores — LibroInteractivo" />
-  <meta property="og:description" content="Módulo 12 · Lección 3: Decoradores ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Alcance (LEGB) y closures y *args y **kwargs Al terminar esta lección..." />
+  <meta property="og:description" content="Módulo 12 · Lección 3: Decoradores ⚡ En 30 segundos En esta lección verás 1. Cómo funciona un decorador por dentro, 2. Decorador profesional con..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m12-leccion-3.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 3. Decoradores — LibroInteractivo" />
-  <meta name="twitter:description" content="Módulo 12 · Lección 3: Decoradores ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Alcance (LEGB) y closures y *args y **kwargs Al terminar esta lección..." />
+  <meta name="twitter:description" content="Módulo 12 · Lección 3: Decoradores ⚡ En 30 segundos En esta lección verás 1. Cómo funciona un decorador por dentro, 2. Decorador profesional con..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 3. Decoradores","description":"Módulo 12 · Lección 3: Decoradores ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Alcance (LEGB) y closures y *args y **kwargs Al terminar esta lección...","url":"https://nicojjl.github.io/python-book-es/lecciones/m12-leccion-3.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 3. Decoradores","description":"Módulo 12 · Lección 3: Decoradores ⚡ En 30 segundos En esta lección verás 1. Cómo funciona un decorador por dentro, 2. Decorador profesional con...","url":"https://nicojjl.github.io/python-book-es/lecciones/m12-leccion-3.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m12-leccion-3" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -36,6 +36,11 @@
     </noscript>
     
       <h1>Módulo 12 · Lección 3: Decoradores</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Cómo funciona un decorador por dentro, 2. Decorador profesional con @functools.wraps y 3. Decoradores con parámetros (fábricas de decoradores).</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -159,14 +164,12 @@ print(emitir_ticket("CAJA"))</textarea>
         parte de la fórmula matemática principal de cada función. Al extraerlas a un decorador reutilizable, el cuerpo de
         tus funciones de negocio queda limpio, enfocado en su objetivo único y mucho más fácil de leer y probar.
       </p>
-      <p>
-        Para dominar la escritura de decoradores sin memorizar recetas de memoria, visualiza siempre el momento exacto en
+      <p>Para dominar la escritura de decoradores sin memorizar recetas de memoria, visualiza siempre el momento exacto en
         que ocurre cada paso. Primero, cuando Python lee el archivo y encuentra la anotación con arroba encima de una
-        función, invoca al decorador una sola vez pasándole la función original y guarda la función envolvente devuelta
+        función. Invoca al decorador una sola vez pasándole la función original y guarda la función envolvente devuelta
         bajo el mismo nombre. Segundo, mucho después, cada vez que tu programa llama a esa función, en realidad está
         invocando a la envolvente, que recibe los argumentos genéricos, ejecuta la lógica previa, y llama a la función original. Luego captura su valor de retorno, ejecuta la lógica posterior y devuelve exactamente ese resultado al
-        llamador.
-      </p>
+        llamador.</p>
       <p>
         Asegurarte de copiar los metadatos de la función original hacia la envolvente es igualmente importante en proyectos reales. Permite que las herramientas de ayuda, los mensajes de prueba y los registros de errores
         muestren el nombre verdadero de tu función en lugar de un nombre genérico repetido por todo el programa. Cuando

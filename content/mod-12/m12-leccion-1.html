@@ -1,5 +1,10 @@
 
       <h1>Módulo 12 · Lección 1: Funciones como objetos</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Referenciar (f) frente a invocar (f()), 2. Tablas de despacho (dispatch tables) con diccionarios y 3. Funciones anónimas con lambda para ordenar y filtrar.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -62,12 +67,9 @@ print("Resultado:", transformar([100, 200, 300], fn))</textarea>
       </div>
 
       <h2>2. Tablas de despacho (<em>dispatch tables</em>) con diccionarios</h2>
-      <p>
-        Cuando un programa debe elegir entre varias operaciones según un comando de texto (como <code>"iva"</code>,
-        <code>"descuento"</code> o <code>"envio"</code>), guardar las funciones directamente como valores de un
-        diccionario reemplaza largas cadenas de <code>if-elif-else</code> por una búsqueda limpia en tiempo constante.
-        Agregar una operación nueva consiste simplemente en añadir una clave más al diccionario.
-      </p>
+      <p>Cuando un programa debe elegir entre varias operaciones según un comando de texto (como <code>"iva"</code>,
+        <code>"descuento"</code> o <code>"envio"</code>). Guardar las funciones directamente como valores de un
+        diccionario reemplaza largas cadenas de <code>if-elif-else</code> por una búsqueda limpia en tiempo constante. Agregar una operación nueva consiste simplemente en añadir una clave más al diccionario.</p>
 
       <div class="code-playground" data-filename="dispatch_table.py">
         <textarea class="code-editor" spellcheck="false">def sumar_iva(m):
@@ -116,12 +118,10 @@ print("Desde $1200:", [p["nombre"] for p in caros])</textarea>
 valor()</textarea>
       </div>
 
-      <p>
-        Comprender que una función es un objeto más te abre la puerta a escribir programas mucho más modulares y
-        extensibles. En una aplicación de punto de venta o un sistema de reportes, en lugar de modificar una función
+      <p>Comprender que una función es un objeto más te abre la puerta a escribir programas mucho más modulares y
+        extensibles. En una aplicación de punto de venta o un sistema de reportes. En lugar de modificar una función
         gigante llena de condicionales cada vez que aparece una nueva tarifa, una nueva comisión o un nuevo criterio de ordenamiento. En cambio, simplemente pasas una función nueva como argumento o la registras en tu tabla de despacho. El
-        código que recorre los datos permanece completamente intacto y libre de regresiones.
-      </p>
+        código que recorre los datos permanece completamente intacto y libre de regresiones.</p>
       <p>
         Al decidir entre una función anónima y una función tradicional, guíate por una regla sencilla de legibilidad. Cuando una expresión corta cabe cómodamente dentro de una llamada a ordenar o filtrar y su intención salta a la
         vista en medio segundo, la forma anónima ahorra ruido visual. Apenas necesites un nombre descriptivo, varias

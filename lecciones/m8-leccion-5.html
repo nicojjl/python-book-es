@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 5. La biblioteca estándar de Python — LibroInteractivo</title>
-  <meta name="description" content="Módulo 8 · Lección 5: La biblioteca estándar de Python ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Importar clases Al terminar esta lección podrás: Usar..." />
+  <meta name="description" content="Módulo 8 · Lección 5: La biblioteca estándar de Python ⚡ En 30 segundos En esta lección verás 1. Simulaciones y sorteos reproducibles con random, 2...." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m8-leccion-5.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 5. La biblioteca estándar de Python — LibroInteractivo" />
-  <meta property="og:description" content="Módulo 8 · Lección 5: La biblioteca estándar de Python ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Importar clases Al terminar esta lección podrás: Usar..." />
+  <meta property="og:description" content="Módulo 8 · Lección 5: La biblioteca estándar de Python ⚡ En 30 segundos En esta lección verás 1. Simulaciones y sorteos reproducibles con random, 2...." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m8-leccion-5.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 5. La biblioteca estándar de Python — LibroInteractivo" />
-  <meta name="twitter:description" content="Módulo 8 · Lección 5: La biblioteca estándar de Python ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Importar clases Al terminar esta lección podrás: Usar..." />
+  <meta name="twitter:description" content="Módulo 8 · Lección 5: La biblioteca estándar de Python ⚡ En 30 segundos En esta lección verás 1. Simulaciones y sorteos reproducibles con random, 2...." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 5. La biblioteca estándar de Python","description":"Módulo 8 · Lección 5: La biblioteca estándar de Python ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Importar clases Al terminar esta lección podrás: Usar...","url":"https://nicojjl.github.io/python-book-es/lecciones/m8-leccion-5.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 5. La biblioteca estándar de Python","description":"Módulo 8 · Lección 5: La biblioteca estándar de Python ⚡ En 30 segundos En esta lección verás 1. Simulaciones y sorteos reproducibles con random, 2....","url":"https://nicojjl.github.io/python-book-es/lecciones/m8-leccion-5.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m8-leccion-5" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -36,6 +36,11 @@
     </noscript>
     
       <h1>Módulo 8 · Lección 5: La biblioteca estándar de Python</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Simulaciones y sorteos reproducibles con random, 2. Fechas con datetime y conteos con collections.Counter y 3. Cómo leer la documentación oficial de la biblioteca estándar.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -53,19 +58,15 @@
         </div>
       </section>
 
-      <p class="lesson-hook">
-        Uno de los lemas más famosos de Python es <em>"baterías incluidas"</em>: antes de programar desde cero un
-        generador de sorteos, un contador de frecuencias o un cálculo de días entre fechas, vale la pena revisar la
+      <p class="lesson-hook">Uno de los lemas más famosos de Python es <em>"baterías incluidas"</em>: antes de programar desde cero un
+        generador de sorteos. Un contador de frecuencias o un cálculo de días entre fechas, vale la pena revisar la
         <strong>biblioteca estándar</strong>. En esta lección aprenderás a usar sus módulos más útiles y a consultar su
-        documentación oficial con criterio.
-      </p>
+        documentación oficial con criterio.</p>
 
       <h2>1. Simulaciones y sorteos reproducibles con <code>random</code></h2>
-      <p>
-        El módulo <code>random</code> ofrece funciones listas para generar números pseudoaleatorios y seleccionar
+      <p>El módulo <code>random</code> ofrece funciones listas para generar números pseudoaleatorios y seleccionar
         elementos al azar: <code>randint(a, b)</code> devuelve un entero incluyendo ambos extremos <code>a</code> y
-        <code>b</code>, mientras que <code>choice(secuencia)</code> elige un elemento al azar de una lista o tupla.
-      </p>
+        <code>b</code>. Mientras que <code>choice(secuencia)</code> elige un elemento al azar de una lista o tupla.</p>
       <p>
         Un detalle clave al probar programas con azar es la <strong>reproducibilidad</strong>: si fijas una semilla con
         <code>random.seed(42)</code> antes de sortear, obtendrás exactamente la misma secuencia cada vez que ejecutes el
@@ -138,19 +139,13 @@ print("Top 2 ventas:", conteo.most_common(2))</textarea>
         </tbody>
       </table>
 
-      <p>
-        Aprovechar la biblioteca estándar dentro de tus propias clases te ahorra cientos de líneas de código repetitivo y
+      <p>Aprovechar la biblioteca estándar dentro de tus propias clases te ahorra cientos de líneas de código repetitivo y
         reduce la probabilidad de cometer errores en casos borde como años bisiestos, ordenamientos de frecuencias o
         selecciones aleatorias. Por ejemplo, una clase <code>Dado</code> puede encapsular el número de caras y delegar el lanzamiento a <code>random.randint(1, self.caras)</code>. Una clase <code>Rifa</code> puede almacenar los participantes y sortear al ganador con <code>random.choice()</code>. Asimismo, un registro de ventas puede usar
-        <code>Counter</code> para entregar en una sola línea los productos más vendidos de la jornada.
-      </p>
-      <p>
-        Recuerda además el valor de separar la fuente de azar de la lógica de negocio cuando escribes programas serios.
-        Fijar una semilla en tus pruebas garantiza que cualquier error detectado hoy pueda reproducirse exactamente igual
-        mañana en cualquier computador. Antes de instalar paquetes externos o programar algoritmos complejos desde cero,
-        revisa siempre qué herramientas probadas ya vienen incluidas con Python y verifica en su documentación oficial si
-        los límites son inclusivos y qué excepciones pueden disparar con entradas vacías.
-      </p>
+        <code>Counter</code> para entregar en una sola línea los productos más vendidos de la jornada.</p>
+      <p>Recuerda además el valor de separar la fuente de azar de la lógica de negocio cuando escribes programas serios. Fijar una semilla en tus pruebas garantiza que cualquier error detectado hoy pueda reproducirse exactamente igual
+        mañana en cualquier computador. Antes de instalar paquetes externos o programar algoritmos complejos desde cero. Revisa siempre qué herramientas probadas ya vienen incluidas con Python y verifica en su documentación oficial si
+        los límites son inclusivos y qué excepciones pueden disparar con entradas vacías.</p>
 
       <div class="code-playground" data-filename="error_choice_vacio.py" data-expected-error="IndexError">
         <textarea class="code-editor" spellcheck="false">import random
@@ -203,10 +198,10 @@ print(random.choice(vacia))</textarea>
           <label class="quiz-option" data-feedback="¡Correcto! randint(a, b) incluye tanto el límite inferior a como el superior b.">
             <input type="radio" name="q-m8-5-1" value="a" /> <code>1, 2, 3</code> o <code>4</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: eso ocurre con range(1, 4), no con randint(1, 4).">
+          <label class="quiz-option" data-misconception="lectura-y-escritura-de-archivos" data-feedback="Incorrecto: eso ocurre con range(1, 4), no con randint(1, 4).">
             <input type="radio" name="q-m8-5-1" value="b" /> Solo <code>1, 2</code> o <code>3</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: randint siempre devuelve un entero (int), no decimales.">
+          <label class="quiz-option" data-misconception="lectura-y-escritura-de-archivos" data-feedback="Incorrecto: randint siempre devuelve un entero (int), no decimales.">
             <input type="radio" name="q-m8-5-1" value="c" /> Cualquier decimal entre <code>1.0</code> y <code>4.0</code>
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
@@ -214,10 +209,10 @@ print(random.choice(vacia))</textarea>
 
         <div class="quiz-question" data-answer="c">
           <p class="quiz-prompt">2. (Repaso M7) ¿Qué asteriscos usarías en una firma para recibir pares <code>clave=valor</code> arbitrarios como diccionario?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: un solo asterisco *args empaqueta argumentos posicionales en una tupla.">
+          <label class="quiz-option" data-misconception="ignorar-inmutabilidad" data-feedback="Incorrecto: un solo asterisco *args empaqueta argumentos posicionales en una tupla.">
             <input type="radio" name="q-m8-5-2" value="a" /> <code>*args</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: los corchetes no son sintaxis válida en la definición de parámetros.">
+          <label class="quiz-option" data-misconception="sintaxis-antes-de-ejecucion" data-feedback="Incorrecto: los corchetes no son sintaxis válida en la definición de parámetros.">
             <input type="radio" name="q-m8-5-2" value="b" /> <code>[kwargs]</code>
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! Doble asterisco **kwargs recoge argumentos con nombre adicionales en un diccionario.">
@@ -228,13 +223,13 @@ print(random.choice(vacia))</textarea>
 
         <div class="quiz-question" data-answer="b">
           <p class="quiz-prompt">3. ¿Para qué sirve llamar a <code>random.seed(42)</code> antes de ejecutar pruebas con <code>random</code>?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: random.seed() no hace más seguro el generador; para criptografía se usa secrets.">
+          <label class="quiz-option" data-misconception="lectura-y-escritura-de-archivos" data-feedback="Incorrecto: random.seed() no hace más seguro el generador; para criptografía se usa secrets.">
             <input type="radio" name="q-m8-5-3" value="a" /> Para encriptar contraseñas de usuarios
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! Fija el estado inicial para obtener resultados reproducibles y verificables.">
             <input type="radio" name="q-m8-5-3" value="b" /> Para que la secuencia pseudoaleatoria sea reproducible en cada ejecución
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: no limita el número máximo de llamadas.">
+          <label class="quiz-option" data-misconception="lectura-y-escritura-de-archivos" data-feedback="Incorrecto: no limita el número máximo de llamadas.">
             <input type="radio" name="q-m8-5-3" value="c" /> Para limitar el generador a 42 números como máximo
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>

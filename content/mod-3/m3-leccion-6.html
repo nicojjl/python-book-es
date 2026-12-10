@@ -1,5 +1,10 @@
 
       <h1>Módulo 3 · Lección 6: Dar estilo a tu código (PEP 8)</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Cuatro pilares de PEP 8: sangría, nombres, espacios y largo de línea, 2. Espacios permitidos, prohibidos y formato en proyectos reales y 3. Comprueba lo que aprendiste.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -58,9 +63,7 @@ for destino in destinos:
       </div>
 
       <h2>2. Espacios permitidos, prohibidos y formato en proyectos reales</h2>
-      <p>
-        PEP 8 pide exactamente un espacio a cada lado de operadores binarios y asignaciones (<code>total = 0</code>, <code>promedio = total / cantidad</code>), pero <strong>prohíbe</strong> espacios pegados por dentro de paréntesis, corchetes o antes de una coma. Escribe siempre <code>print(notas[0], total)</code>, nunca <code>print( notas[ 0 ] , total )</code>. Además, al pasar argumentos con nombre dentro de una llamada a función —como <code>sorted(precios, reverse=True)</code> o <code>print(a, b, sep=", ")</code>—, no se ponen espacios alrededor del signo <code>=</code> para distinguir visualmente un parámetro de una asignación de variable.
-      </p>
+      <p>PEP 8 pide exactamente un espacio a cada lado de operadores binarios y asignaciones (<code>total = 0</code>, <code>promedio = total / cantidad</code>). Pero <strong>prohíbe</strong> espacios pegados por dentro de paréntesis, corchetes o antes de una coma. Escribe siempre <code>print(notas[0], total)</code>, nunca <code>print( notas[ 0 ] , total )</code>. Además, al pasar argumentos con nombre dentro de una llamada a función —como <code>sorted(precios, reverse=True)</code> o <code>print(a, b, sep=". ")</code>—, no se ponen espacios alrededor del signo <code>=</code> para distinguir visualmente un parámetro de una asignación de variable.</p>
       <p>
         En equipos profesionales, herramientas automáticas como <strong><code>ruff</code></strong> y <strong><code>black</code></strong> revisan y formatean el código al guardar para que las revisiones se centren en la lógica y nunca en discusiones de espacios. <code>black</code> impone un formato uniforme (con líneas de hasta 88 caracteres) y <code>ruff</code> combina linting ultrarrápido y formateo para detectar variables sin usar, sangrías inconsistentes o malos hábitos en milisegundos.</p>
       <p>
@@ -127,9 +130,9 @@ for nombre in nombres:
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">1. (Esta lección) ¿Cuál de estas líneas respeta PEP 8?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: sobran espacios dentro de paréntesis y antes de la coma."><input type="radio" name="qm3l6_1" value="a" /> <code>print( total , promedio )</code></label>
+            <label class="quiz-option" data-misconception="confundir-retorno-y-print" data-feedback="Incorrecto: sobran espacios dentro de paréntesis y antes de la coma."><input type="radio" name="qm3l6_1" value="a" /> <code>print( total , promedio )</code></label>
             <label class="quiz-option" data-feedback="¡Correcto! Sin espacios pegados por dentro de paréntesis y con un espacio después de la coma."><input type="radio" name="qm3l6_1" value="b" /> <code>print(total, promedio)</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: falta el espacio después de la coma."><input type="radio" name="qm3l6_1" value="c" /> <code>print(total,promedio)</code></label>
+            <label class="quiz-option" data-misconception="confundir-retorno-y-print" data-feedback="Incorrecto: falta el espacio después de la coma."><input type="radio" name="qm3l6_1" value="c" /> <code>print(total,promedio)</code></label>
           </div>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>
@@ -138,8 +141,8 @@ for nombre in nombres:
           <div class="quiz-question-title">2. (Repaso M2) ¿Qué forma de llamar a <code>sorted()</code> en orden descendente sigue PEP 8?</div>
           <div class="quiz-options">
             <label class="quiz-option" data-feedback="¡Correcto! Los argumentos con nombre dentro de una llamada van sin espacios alrededor del =."><input type="radio" name="qm3l6_2" value="a" /> <code>sorted(precios, reverse=True)</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: PEP 8 evita espacios alrededor de = en parámetros con nombre."><input type="radio" name="qm3l6_2" value="b" /> <code>sorted(precios, reverse = True)</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: falta espacio tras la coma y sobran espacios dentro de paréntesis."><input type="radio" name="qm3l6_2" value="c" /> <code>sorted( precios,reverse=True )</code></label>
+            <label class="quiz-option" data-misconception="metodos-de-listas-in-place" data-feedback="Incorrecto: PEP 8 evita espacios alrededor de = en parámetros con nombre."><input type="radio" name="qm3l6_2" value="b" /> <code>sorted(precios, reverse = True)</code></label>
+            <label class="quiz-option" data-misconception="metodos-de-listas-in-place" data-feedback="Incorrecto: falta espacio tras la coma y sobran espacios dentro de paréntesis."><input type="radio" name="qm3l6_2" value="c" /> <code>sorted( precios,reverse=True )</code></label>
           </div>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>
@@ -147,8 +150,8 @@ for nombre in nombres:
         <div class="quiz-question" data-answer="c">
           <div class="quiz-question-title">3. (Aplicación) ¿Cuántos espacios por nivel de indentación y qué límite clásico de ancho recomienda PEP 8?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: 2 espacios no es el estándar de Python."><input type="radio" name="qm3l6_3" value="a" /> 2 espacios y 120 caracteres.</label>
-            <label class="quiz-option" data-feedback="Incorrecto: 8 espacios consume demasiado ancho horizontal."><input type="radio" name="qm3l6_3" value="b" /> 8 espacios y 60 caracteres.</label>
+            <label class="quiz-option" data-misconception="logica-condicional" data-feedback="Incorrecto: 2 espacios no es el estándar de Python."><input type="radio" name="qm3l6_3" value="a" /> 2 espacios y 120 caracteres.</label>
+            <label class="quiz-option" data-misconception="logica-condicional" data-feedback="Incorrecto: 8 espacios consume demasiado ancho horizontal."><input type="radio" name="qm3l6_3" value="b" /> 8 espacios y 60 caracteres.</label>
             <label class="quiz-option" data-feedback="¡Correcto! PEP 8 recomienda 4 espacios por nivel y un máximo clásico de 79 caracteres por línea."><input type="radio" name="qm3l6_3" value="c" /> 4 espacios y 79 caracteres.</label>
           </div>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>

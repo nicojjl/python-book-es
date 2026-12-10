@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 2. Evitar errores de indentación — LibroInteractivo</title>
-  <meta name="description" content="Módulo 3 · Lección 2: Evitar errores de indentación ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M3-L1 (Bucle for) y M1-L5 (Depuración) Al terminar..." />
+  <meta name="description" content="Módulo 3 · Lección 2: Evitar errores de indentación ⚡ En 30 segundos En esta lección verás 1. Errores que Python atrapa antes de ejecutar, 2. El error..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m3-leccion-2.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 2. Evitar errores de indentación — LibroInteractivo" />
-  <meta property="og:description" content="Módulo 3 · Lección 2: Evitar errores de indentación ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M3-L1 (Bucle for) y M1-L5 (Depuración) Al terminar..." />
+  <meta property="og:description" content="Módulo 3 · Lección 2: Evitar errores de indentación ⚡ En 30 segundos En esta lección verás 1. Errores que Python atrapa antes de ejecutar, 2. El error..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m3-leccion-2.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 2. Evitar errores de indentación — LibroInteractivo" />
-  <meta name="twitter:description" content="Módulo 3 · Lección 2: Evitar errores de indentación ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M3-L1 (Bucle for) y M1-L5 (Depuración) Al terminar..." />
+  <meta name="twitter:description" content="Módulo 3 · Lección 2: Evitar errores de indentación ⚡ En 30 segundos En esta lección verás 1. Errores que Python atrapa antes de ejecutar, 2. El error..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 2. Evitar errores de indentación","description":"Módulo 3 · Lección 2: Evitar errores de indentación ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M3-L1 (Bucle for) y M1-L5 (Depuración) Al terminar...","url":"https://nicojjl.github.io/python-book-es/lecciones/m3-leccion-2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 2. Evitar errores de indentación","description":"Módulo 3 · Lección 2: Evitar errores de indentación ⚡ En 30 segundos En esta lección verás 1. Errores que Python atrapa antes de ejecutar, 2. El error...","url":"https://nicojjl.github.io/python-book-es/lecciones/m3-leccion-2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m3-leccion-2" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -36,6 +36,11 @@
     </noscript>
     
       <h1>Módulo 3 · Lección 2: Evitar errores de indentación</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Errores que Python atrapa antes de ejecutar, 2. El error lógico silencioso: indentar de menos y 4. Comprueba lo que aprendiste.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -151,8 +156,8 @@ for precio in precios:
           <div class="quiz-question-title">1. (Esta lección) Si sumas una lista de 4 precios con un <code>for</code> y dejas <code>print(total)</code> indentado con 4 espacios, ¿qué ocurre?</div>
           <div class="quiz-options">
             <label class="quiz-option" data-feedback="¡Correcto! Como está dentro del bucle, imprime 4 líneas con los subtotales acumulados (error lógico)."><input type="radio" name="qm3l2_1" value="a" /> No falla, pero imprime 4 totales parciales en vez de uno solo al final.</label>
-            <label class="quiz-option" data-feedback="Incorrecto: la sintaxis es válida, así que Python no lanza IndentationError."><input type="radio" name="qm3l2_1" value="b" /> Lanza <code>IndentationError: unexpected indent</code>.</label>
-            <label class="quiz-option" data-feedback="Incorrecto: Python ejecuta el print en cada iteración mientras esté indentado."><input type="radio" name="qm3l2_1" value="c" /> Imprime solo el total final porque <code>print()</code> espera al cierre.</label>
+            <label class="quiz-option" data-misconception="sintaxis-antes-de-ejecucion" data-feedback="Incorrecto: la sintaxis es válida, así que Python no lanza IndentationError."><input type="radio" name="qm3l2_1" value="b" /> Lanza <code>IndentationError: unexpected indent</code>.</label>
+            <label class="quiz-option" data-misconception="confundir-retorno-y-print" data-feedback="Incorrecto: Python ejecuta el print en cada iteración mientras esté indentado."><input type="radio" name="qm3l2_1" value="c" /> Imprime solo el total final porque <code>print()</code> espera al cierre.</label>
           </div>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>
@@ -160,8 +165,8 @@ for precio in precios:
         <div class="quiz-question" data-answer="c">
           <div class="quiz-question-title">2. (Repaso M2) ¿Qué método ordena una lista de precios en su sitio devolviendo <code>None</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: sorted(precios) crea una lista nueva y deja intacta la original."><input type="radio" name="qm3l2_2" value="a" /> <code>sorted(precios)</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: reverse() solo invierte el orden actual sin ordenar de menor a mayor."><input type="radio" name="qm3l2_2" value="b" /> <code>precios.reverse()</code></label>
+            <label class="quiz-option" data-misconception="metodos-de-listas-in-place" data-feedback="Incorrecto: sorted(precios) crea una lista nueva y deja intacta la original."><input type="radio" name="qm3l2_2" value="a" /> <code>sorted(precios)</code></label>
+            <label class="quiz-option" data-misconception="propiedades-de-conjuntos" data-feedback="Incorrecto: reverse() solo invierte el orden actual sin ordenar de menor a mayor."><input type="radio" name="qm3l2_2" value="b" /> <code>precios.reverse()</code></label>
             <label class="quiz-option" data-feedback="¡Correcto! precios.sort() ordena permanentemente en memoria y devuelve None."><input type="radio" name="qm3l2_2" value="c" /> <code>precios.sort()</code></label>
           </div>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
@@ -170,9 +175,9 @@ for precio in precios:
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">3. (Aplicación) Escribes <code>for nota in notas</code> sin dos puntos al final. ¿Qué mensaje exacto arroja Python 3.12?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: el problema está en el encabezado mismo, antes de revisar la sangría."><input type="radio" name="qm3l2_3" value="a" /> <code>IndentationError: unexpected indent</code></label>
+            <label class="quiz-option" data-misconception="sintaxis-antes-de-ejecucion" data-feedback="Incorrecto: el problema está en el encabezado mismo, antes de revisar la sangría."><input type="radio" name="qm3l2_3" value="a" /> <code>IndentationError: unexpected indent</code></label>
             <label class="quiz-option" data-feedback="¡Correcto! Python indica exactamente que esperaba ':' al final del encabezado for."><input type="radio" name="qm3l2_3" value="b" /> <code>SyntaxError: expected ':'</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: NameError ocurre cuando usas una variable no definida."><input type="radio" name="qm3l2_3" value="c" /> <code>NameError</code></label>
+            <label class="quiz-option" data-misconception="logica-condicional" data-feedback="Incorrecto: NameError ocurre cuando usas una variable no definida."><input type="radio" name="qm3l2_3" value="c" /> <code>NameError</code></label>
           </div>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>

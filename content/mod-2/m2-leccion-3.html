@@ -1,5 +1,10 @@
 
       <h1>Módulo 2 · Lección 3: Organizar una lista</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Orden Unicode y criterio personalizado con key=, 2. sort() permanente frente a sorted() temporal y 3. Invertir con reverse(), medir con len() y listas mixtas.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -22,9 +27,7 @@
       </p>
 
       <h2>1. Orden Unicode y criterio personalizado con <code>key=</code></h2>
-      <p>
-        Cuando Python ordena textos, no usa el alfabeto español tradicional sino el código numérico <strong>Unicode / ASCII</strong> de cada carácter. En esa tabla todas las mayúsculas (<code>"A"</code> = 65 hasta <code>"Z"</code> = 90) van <strong>antes</strong> que todas las minúsculas (<code>"a"</code> = 97 hasta <code>"z"</code> = 122), por lo que <code>"Zoe"</code> aparece antes que <code>"ana"</code> si no indicas otro criterio.
-      </p>
+      <p>Cuando Python ordena textos, no usa el alfabeto español tradicional sino el código numérico <strong>Unicode / ASCII</strong> de cada carácter. En esa tabla todas las mayúsculas (<code>"A"</code> = 65 hasta <code>"Z"</code> = 90) van <strong>antes</strong> que todas las minúsculas (<code>"a"</code> = 97 hasta <code>"z"</code> = 122). Por lo que <code>"Zoe"</code> aparece antes que <code>"ana"</code> si no indicas otro criterio.</p>
       <p>
         Para ordenar sin distinguir mayúsculas de minúsculas, o para ordenar palabras por su cantidad de letras, pasas una función en el parámetro <code>key=</code> (por ejemplo <code>key=str.lower</code> o <code>key=len</code>). Python aplica esa función solo para comparar posiciones y conserva los textos originales sin modificarlos. Además, el algoritmo interno de Python (<em>Timsort</em>) es <strong>estable</strong>: si dos elementos empatan en la clave, mantienen el orden relativo que tenían antes.
       </p>
@@ -158,8 +161,8 @@ print(sorted(mezcla))</textarea>
           <div class="quiz-question-title">1. Necesitas mostrar una lista <code>precios</code> de menor a mayor en un resumen, pero conservando el orden original en <code>precios</code>. ¿Qué usas?</div>
           <div class="quiz-options">
             <label class="quiz-option" data-feedback="¡Correcto! sorted(precios) crea una lista nueva ordenada y deja la lista original sin cambios."><input type="radio" name="qm2l3_1" value="a" /> <code>sorted(precios)</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: precios.sort() modifica precios permanentemente y devuelve None."><input type="radio" name="qm2l3_1" value="b" /> <code>precios.sort()</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: reverse() invierte el orden actual, no ordena de menor a mayor, y además muta la lista."><input type="radio" name="qm2l3_1" value="c" /> <code>precios.reverse()</code></label>
+            <label class="quiz-option" data-misconception="confundir-retorno-y-print" data-feedback="Incorrecto: precios.sort() modifica precios permanentemente y devuelve None."><input type="radio" name="qm2l3_1" value="b" /> <code>precios.sort()</code></label>
+            <label class="quiz-option" data-misconception="metodos-de-listas-in-place" data-feedback="Incorrecto: reverse() invierte el orden actual, no ordena de menor a mayor, y además muta la lista."><input type="radio" name="qm2l3_1" value="c" /> <code>precios.reverse()</code></label>
           </div>
                   <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>
@@ -167,8 +170,8 @@ print(sorted(mezcla))</textarea>
         <div class="quiz-question" data-answer="c">
           <div class="quiz-question-title">2. (Repaso M1) ¿Qué devuelve <code>sorted(["10", "2", "9"])</code> sin parámetro <code>key=</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: eso ocurriría con enteros [10, 2, 9] o usando key=int, pero aquí son strings."><input type="radio" name="qm2l3_2" value="a" /> <code>["2", "9", "10"]</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: todos los elementos son strings, así que Python sí puede compararlos sin TypeError."><input type="radio" name="qm2l3_2" value="b" /> Lanza <code>TypeError</code>.</label>
+            <label class="quiz-option" data-misconception="confundir-tipo-str-y-numero" data-feedback="Incorrecto: eso ocurriría con enteros [10, 2, 9] o usando key=int, pero aquí son strings."><input type="radio" name="qm2l3_2" value="a" /> <code>["2", "9", "10"]</code></label>
+            <label class="quiz-option" data-misconception="confundir-tipo-str-y-numero" data-feedback="Incorrecto: todos los elementos son strings, así que Python sí puede compararlos sin TypeError."><input type="radio" name="qm2l3_2" value="b" /> Lanza <code>TypeError</code>.</label>
             <label class="quiz-option" data-feedback="¡Correcto! Como son strings, se comparan carácter por carácter y '1' es menor que '2'."><input type="radio" name="qm2l3_2" value="c" /> <code>["10", "2", "9"]</code></label>
           </div>
                   <div class="quiz-feedback" role="status" aria-live="polite"></div>
@@ -177,9 +180,9 @@ print(sorted(mezcla))</textarea>
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">3. Si <code>equipos = ["Ñublense", "Audax", "Cobresal"]</code> y ejecutas <code>equipos.reverse()</code>, ¿cómo queda <code>equipos</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: reverse() no ordena alfabéticamente; solo invierte las posiciones actuales."><input type="radio" name="qm2l3_3" value="a" /> <code>["Ñublense", "Cobresal", "Audax"]</code></label>
+            <label class="quiz-option" data-misconception="propiedades-de-conjuntos" data-feedback="Incorrecto: reverse() no ordena alfabéticamente; solo invierte las posiciones actuales."><input type="radio" name="qm2l3_3" value="a" /> <code>["Ñublense", "Cobresal", "Audax"]</code></label>
             <label class="quiz-option" data-feedback="¡Correcto! Da vuelta la lista tal cual estaba: Cobresal pasa al inicio y Ñublense al final."><input type="radio" name="qm2l3_3" value="b" /> <code>["Cobresal", "Audax", "Ñublense"]</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: reverse() muta la lista original; no la deja intacta."><input type="radio" name="qm2l3_3" value="c" /> Queda igual porque <code>reverse()</code> devuelve una copia.</label>
+            <label class="quiz-option" data-misconception="alias-o-referencia-compartida" data-feedback="Incorrecto: reverse() muta la lista original; no la deja intacta."><input type="radio" name="qm2l3_3" value="c" /> Queda igual porque <code>reverse()</code> devuelve una copia.</label>
           </div>
                   <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>

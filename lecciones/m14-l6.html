@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 6. Datos estructurados: json y datetime — LibroInteractivo</title>
-  <meta name="description" content="Módulo 14 · Lección 6: Datos estructurados: json y datetime ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: JSON básico (M9-L4) y Dataclasses (M13-L6) Al..." />
+  <meta name="description" content="Módulo 14 · Lección 6: Datos estructurados: json y datetime ⚡ En 30 segundos En esta lección verás 1. Fechas deterministas y aritmética con datetime y..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m14-l6.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 6. Datos estructurados: json y datetime — LibroInteractivo" />
-  <meta property="og:description" content="Módulo 14 · Lección 6: Datos estructurados: json y datetime ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: JSON básico (M9-L4) y Dataclasses (M13-L6) Al..." />
+  <meta property="og:description" content="Módulo 14 · Lección 6: Datos estructurados: json y datetime ⚡ En 30 segundos En esta lección verás 1. Fechas deterministas y aritmética con datetime y..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m14-l6.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 6. Datos estructurados: json y datetime — LibroInteractivo" />
-  <meta name="twitter:description" content="Módulo 14 · Lección 6: Datos estructurados: json y datetime ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: JSON básico (M9-L4) y Dataclasses (M13-L6) Al..." />
+  <meta name="twitter:description" content="Módulo 14 · Lección 6: Datos estructurados: json y datetime ⚡ En 30 segundos En esta lección verás 1. Fechas deterministas y aritmética con datetime y..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 6. Datos estructurados: json y datetime","description":"Módulo 14 · Lección 6: Datos estructurados: json y datetime ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: JSON básico (M9-L4) y Dataclasses (M13-L6) Al...","url":"https://nicojjl.github.io/python-book-es/lecciones/m14-l6.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 6. Datos estructurados: json y datetime","description":"Módulo 14 · Lección 6: Datos estructurados: json y datetime ⚡ En 30 segundos En esta lección verás 1. Fechas deterministas y aritmética con datetime y...","url":"https://nicojjl.github.io/python-book-es/lecciones/m14-l6.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m14-l6" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -36,6 +36,11 @@
     </noscript>
     
       <h1>Módulo 14 · Lección 6: Datos estructurados: <code>json</code> y <code>datetime</code></h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Fechas deterministas y aritmética con datetime y timedelta, 2. Serialización JSON con default= propio (y por qué evitar default=str) y 3. Errores reales al leer JSON: JSONDecodeError y KeyError.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -81,7 +86,7 @@ print("Instante ISO:", instante.isoformat())</textarea>
       </div>
 
       <h2>2. Serialización JSON con <code>default=</code> propio (y por qué evitar <code>default=str</code>)</h2>
-      <p>Si pasas un objeto <code>datetime</code> directamente a <code>json.dumps()</code>, Python 3.12 lanza <code>TypeError: Object of type datetime is not JSON serializable</code>. Muchos tutoriales rápidos sugieren el atajo <code>json.dumps(datos, default=str)</code>, pero ese truco es peligroso en producción: convierte silenciosamente <em>cualquier</em> objeto desconocido (incluso un error de programación o un archivo abierto) en una cadena fea e irrecuperable en lugar de avisarte.</p>
+      <p>Si pasas un objeto <code>datetime</code> directamente a <code>json.dumps()</code>, Python 3.12 lanza <code>TypeError: Object of type datetime is not JSON serializable</code>. Muchos tutoriales rápidos sugieren el atajo <code>json.dumps(datos, default=str)</code>. Pero ese truco es peligroso en producción: convierte silenciosamente <em>cualquier</em> objeto desconocido (incluso un error de programación o un archivo abierto) en una cadena fea e irrecuperable en lugar de avisarte.</p>
       <p>La solución profesional es escribir una función <code>default=</code> explícita que solo serialice los tipos que realmente autorizas (como <code>datetime</code>/<code>date</code> a ISO 8601 o <code>Decimal</code>/dataclasses) y lance <code>TypeError</code> para todo lo demás.</p>
 
       <div class="code-playground" data-filename="error_datetime_json.py" data-expected-error="TypeError">
@@ -133,7 +138,7 @@ print("Tipo recuperado:", type(cargado["fecha"]).__name__, "| Año:", cargado["f
       </div>
 
       <p>Veamos por qué elegir el formato estándar <strong>ISO 8601</strong> (<code>"2026-11-30"</code> o <code>"2026-11-30T14:30:00"</code>) resuelve dos problemas de una sola vez: primero, evita la ambigüedad internacional entre <code>05/06/2026</code> (¿5 de junio o 6 de mayo?). Segundo, las cadenas ISO 8601 ordenadas alfabéticamente coinciden exactamente con el orden cronológico real. En Python 3.11+, <code>datetime.fromisoformat()</code> acepta incluso sufijos de zona horaria UTC como <code>"Z"</code>, lo que facilita interoperar con APIs web modernas.</p>
-      <p>Cuando necesites persistir objetos compuestos —como una lista de dataclasses <code>Transaccion</code> junto con una fecha de cierre <code>datetime</code>—, tu función <code>default=</code> puede inspeccionar explícitamente cada tipo permitido. Devolver <code>obj.isoformat()</code> para <code>(datetime, date)</code>, devolver <code>asdict(obj)</code> si <code>is_dataclass(obj)</code> y lanzar <code>TypeError</code> para cualquier otro objeto no previsto. De ese modo, si por error intentas guardar un socket o una función dentro del diccionario, el programa falla inmediatamente durante las pruebas en lugar de corromper silenciosamente tu archivo JSON en producción. Un segundo detalle muy común al trabajar con fechas en sistemas financieros latinoamericanos son las <strong>zonas horarias</strong>: un objeto <code>datetime(2026, 11, 30, 14, 0)</code> sin zona horaria se llama <em>naive</em> (ingenuo). En cambio, uno con <code>timezone.utc</code> es <em>aware</em> (consciente de zona). En servidores que atienden usuarios de Santiago, Bogotá y Ciudad de México a la vez, la práctica estándar es almacenar siempre las marcas de tiempo en UTC (<code>timezone.utc</code>) en formato ISO 8601 y convertirlas a la hora local únicamente al mostrarlas en la interfaz.</p>
+      <p>Cuando necesites persistir objetos compuestos —como una lista de dataclasses <code>Transaccion</code> junto con una fecha de cierre <code>datetime</code>—, tu función <code>default=</code> puede inspeccionar explícitamente cada tipo permitido. Devolver <code>obj.isoformat()</code> para <code>(datetime, date)</code>, devolver <code>asdict(obj)</code> si <code>is_dataclass(obj)</code> y lanzar <code>TypeError</code> para cualquier otro objeto no previsto. De ese modo, si por error intentas guardar un socket o una función dentro del diccionario, el programa falla inmediatamente durante las pruebas en lugar de corromper silenciosamente tu archivo JSON en producción. Un segundo detalle muy común al trabajar con fechas en sistemas financieros latinoamericanos son las <strong>zonas horarias</strong>: un objeto <code>datetime(2026, 11, 30, 14, 0)</code> sin zona horaria se llama <em>naive</em> (ingenuo). En cambio, uno con <code>timezone.utc</code> es <em>aware</em> (consciente de zona). En servidores que atienden usuarios de Santiago, Bogotá y Ciudad de México a la vez. La práctica estándar es almacenar siempre las marcas de tiempo en UTC (<code>timezone.utc</code>) en formato ISO 8601 y convertirlas a la hora local únicamente al mostrarlas en la interfaz.</p>
       <p>Finalmente, cuando guardes cifras monetarias que admitan centavos en el futuro, recuerda que los números flotantes binarios (<code>0.1 + 0.2</code>) acumulan errores de redondeo. Por eso en Mini Banco usamos enteros en pesos chilenos o el tipo exacto <code>decimal.Decimal</code>, que también puedes serializar limpiamente en tu función <code>default=</code> explícita como cadena exacta en vez de flotante aproximado. Al combinar fechas ISO 8601 deterministas, serializadores <code>default=</code> estrictos y manejo explícito de <code>JSONDecodeError</code> y <code>KeyError</code>, tus capas de persistencia se vuelven predecibles, auditables y fáciles de mantener en equipo. Así evitas conversiones silenciosas y errores difíciles de reproducir entre distintos husos horarios o computadoras.</p>
 
       <div class="callout">

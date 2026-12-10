@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 6. Clases de datos (@dataclass) y __slots__ — LibroInteractivo</title>
-  <meta name="description" content="Módulo 13 · Lección 6: Clases de datos ( @dataclass ) y __slots__ ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Métodos especiales (M13-L1) y ABC y..." />
+  <meta name="description" content="Módulo 13 · Lección 6: Clases de datos ( @dataclass ) y __slots__ ⚡ En 30 segundos En esta lección verás 1. De clase manual a @dataclass, frozen=True y..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m13-leccion-4.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 6. Clases de datos (@dataclass) y __slots__ — LibroInteractivo" />
-  <meta property="og:description" content="Módulo 13 · Lección 6: Clases de datos ( @dataclass ) y __slots__ ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Métodos especiales (M13-L1) y ABC y..." />
+  <meta property="og:description" content="Módulo 13 · Lección 6: Clases de datos ( @dataclass ) y __slots__ ⚡ En 30 segundos En esta lección verás 1. De clase manual a @dataclass, frozen=True y..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m13-leccion-4.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 6. Clases de datos (@dataclass) y __slots__ — LibroInteractivo" />
-  <meta name="twitter:description" content="Módulo 13 · Lección 6: Clases de datos ( @dataclass ) y __slots__ ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Métodos especiales (M13-L1) y ABC y..." />
+  <meta name="twitter:description" content="Módulo 13 · Lección 6: Clases de datos ( @dataclass ) y __slots__ ⚡ En 30 segundos En esta lección verás 1. De clase manual a @dataclass, frozen=True y..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 6. Clases de datos (@dataclass) y __slots__","description":"Módulo 13 · Lección 6: Clases de datos ( @dataclass ) y __slots__ ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Métodos especiales (M13-L1) y ABC y...","url":"https://nicojjl.github.io/python-book-es/lecciones/m13-leccion-4.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 6. Clases de datos (@dataclass) y __slots__","description":"Módulo 13 · Lección 6: Clases de datos ( @dataclass ) y __slots__ ⚡ En 30 segundos En esta lección verás 1. De clase manual a @dataclass, frozen=True y...","url":"https://nicojjl.github.io/python-book-es/lecciones/m13-leccion-4.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m13-leccion-4" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -36,6 +36,11 @@
     </noscript>
     
       <h1>Módulo 13 · Lección 6: Clases de datos (<code>@dataclass</code>) y <code>__slots__</code></h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. De clase manual a @dataclass, frozen=True y default_factory, 2. Optimización y disciplina de atributos con __slots__ y 3. Cuándo NO usar @dataclass ni __slots__.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -146,8 +151,8 @@ item.descuento = 10</textarea>
         <p>A diferencia de una clase normal (donde ese error pasa silencioso), <code>@dataclass</code> te protege y lanza <code>ValueError: mutable default &lt;class 'list'&gt; for field items is not allowed: use default_factory</code> apenas defines la clase. Usa siempre <code>field(default_factory=list)</code>.</p>
       </div>
 
-      <p>Observa también cómo <code>@dataclass</code> se integra de maravilla con las funciones utilitarias del módulo <code>dataclasses</code>. Con <code>asdict(instancia)</code> conviertes un registro (incluso con dataclasses anidados dentro) en un diccionario puro listo para serializarse a JSON en el Módulo 14; con <code>astuple(instancia)</code> obtienes una tupla ordenada lista para filas CSV o bases de datos. Finalmente, con <code>replace(instancia, monto=20000)</code> derivas una nueva copia inmutable cambiando solo el campo indicado sin alterar el objeto original.</p>
-      <p>En cuanto a <code>__slots__</code>, conviene visualizar qué ocurre en memoria. Una instancia normal de Python necesita un diccionario interno <code>__dict__</code> que reserva varios cientos de bytes adicionales para poder añadir atributos arbitrarios en tiempo de ejecución. Si tu aplicación procesa un lote de medio millón de objetos <code>Transaccion</code> al cierre de mes, eliminar <code>__dict__</code> con <code>slots=True</code> reduce el consumo de RAM de forma drástica y acelera ligeramente el acceso a los atributos porque Python lee un desplazamiento fijo en memoria en vez de buscar claves en una tabla hash.</p>
+      <p>Observa también cómo <code>@dataclass</code> se integra de maravilla con las funciones utilitarias del módulo <code>dataclasses</code>. Con <code>asdict(instancia)</code> conviertes un registro (incluso con dataclasses anidados dentro) en un diccionario puro listo para serializarse a JSON en el Módulo 14. Con <code>astuple(instancia)</code> obtienes una tupla ordenada lista para filas CSV o bases de datos. Finalmente, con <code>replace(instancia, monto=20000)</code> derivas una nueva copia inmutable cambiando solo el campo indicado sin alterar el objeto original.</p>
+      <p>En cuanto a <code>__slots__</code>, conviene visualizar qué ocurre en memoria. Una instancia normal de Python necesita un diccionario interno <code>__dict__</code> que reserva varios cientos de bytes adicionales para poder añadir atributos arbitrarios en tiempo de ejecución. Si tu aplicación procesa un lote de medio millón de objetos <code>Transaccion</code> al cierre de mes. Eliminar <code>__dict__</code> con <code>slots=True</code> reduce el consumo de RAM de forma drástica y acelera ligeramente el acceso a los atributos porque Python lee un desplazamiento fijo en memoria en vez de buscar claves en una tabla hash.</p>
       <p>Finalmente, respeta una regla sencilla al combinar <code>@dataclass</code> con herencia y <code>frozen=True</code>: un dataclass congelado solo puede heredar de otro dataclass congelado, y uno mutable solo de uno mutable. Si intentas mezclar ambos, Python 3.12 te avisa inmediatamente con <code>TypeError: cannot inherit non-frozen dataclass from a frozen one</code>, evitando estados inconsistentes. Combinar <code>@dataclass(frozen=True, slots=True)</code> para objetos de valor pequeños con clases regulares y <code>@property</code> para entidades con estado mutable te da lo mejor de ambos mundos: modelos concisos, seguros y rápidos sin sacrificar claridad. Con <code>@dataclass</code> para los datos puros y <code>__slots__</code> donde el volumen realmente lo exige, tus clases quedan listas para escalar en memoria y mantenimiento en los módulos siguientes.</p>
 
       <div class="callout">

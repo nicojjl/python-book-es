@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 6. El Zen de Python — LibroInteractivo</title>
-  <meta name="description" content="Módulo 1 · Lección 6: El Zen de Python ⏱ Tiempo estimado: 20 min 📌 Prerrequisitos: M1-L5: Comentarios Al terminar esta lección podrás: Explicar los..." />
+  <meta name="description" content="Módulo 1 · Lección 6: El Zen de Python ⚡ En 30 segundos En esta lección verás 1. &quot;La legibilidad cuenta&quot; y &quot;explícito es mejor que implícito&quot;, 2. &quot;Simple..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m1-leccion-6.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 6. El Zen de Python — LibroInteractivo" />
-  <meta property="og:description" content="Módulo 1 · Lección 6: El Zen de Python ⏱ Tiempo estimado: 20 min 📌 Prerrequisitos: M1-L5: Comentarios Al terminar esta lección podrás: Explicar los..." />
+  <meta property="og:description" content="Módulo 1 · Lección 6: El Zen de Python ⚡ En 30 segundos En esta lección verás 1. &quot;La legibilidad cuenta&quot; y &quot;explícito es mejor que implícito&quot;, 2. &quot;Simple..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m1-leccion-6.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 6. El Zen de Python — LibroInteractivo" />
-  <meta name="twitter:description" content="Módulo 1 · Lección 6: El Zen de Python ⏱ Tiempo estimado: 20 min 📌 Prerrequisitos: M1-L5: Comentarios Al terminar esta lección podrás: Explicar los..." />
+  <meta name="twitter:description" content="Módulo 1 · Lección 6: El Zen de Python ⚡ En 30 segundos En esta lección verás 1. &quot;La legibilidad cuenta&quot; y &quot;explícito es mejor que implícito&quot;, 2. &quot;Simple..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 6. El Zen de Python","description":"Módulo 1 · Lección 6: El Zen de Python ⏱ Tiempo estimado: 20 min 📌 Prerrequisitos: M1-L5: Comentarios Al terminar esta lección podrás: Explicar los...","url":"https://nicojjl.github.io/python-book-es/lecciones/m1-leccion-6.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 6. El Zen de Python","description":"Módulo 1 · Lección 6: El Zen de Python ⚡ En 30 segundos En esta lección verás 1. \"La legibilidad cuenta\" y \"explícito es mejor que implícito\", 2. \"Simple...","url":"https://nicojjl.github.io/python-book-es/lecciones/m1-leccion-6.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m1-leccion-6" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -36,6 +36,11 @@
     </noscript>
     
       <h1>Módulo 1 · Lección 6: El Zen de Python</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. "La legibilidad cuenta" y "explícito es mejor que implícito", 2. "Simple es mejor que complejo" y 3. "Los espacios de nombres son una gran idea" y los 19 aforismos.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -52,14 +57,10 @@
         </div>
       </section>
 
-      <p class="lesson-hook">
-        Dos programas pueden producir exactamente la misma salida en pantalla y, sin embargo, uno se entiende en cinco segundos mientras el otro parece un acertijo escrito en clave. Como el código se lee muchas más veces de las que se escribe, la comunidad de Python resumió su filosofía de diseño en 19 aforismos conocidos como el <strong>Zen de Python</strong> (documento oficial <strong>PEP 20</strong>, redactado por Tim Peters). Esta lección te enseña a aplicar sus principios clave desde tu primer módulo.
-      </p>
+      <p class="lesson-hook">Dos programas pueden producir exactamente la misma salida en pantalla y, sin embargo, uno se entiende en cinco segundos mientras el otro parece un acertijo escrito en clave. Como el código se lee muchas más veces de las que se escribe, la comunidad de Python resumió su filosofía de diseño en 19 aforismos conocidos como el <strong>Zen de Python</strong> (documento oficial <strong>PEP 20</strong>, redactado por Tim Peters). Esta lección te enseña a aplicar sus principios clave desde tu primer módulo.</p>
 
       <h2>1. "La legibilidad cuenta" y "explícito es mejor que implícito"</h2>
-      <p>
-        Escribir nombres de una sola letra como <code>a</code>, <code>b</code> o <code>x</code> ahorra tres segundos al teclear, pero cuesta minutos cada vez que alguien (incluido tú mañana) intenta descifrar qué significan. En cambio, un código <strong>explícito</strong> expresa su intención con nombres claros en <code>snake_case</code> y unidades visibles. Cuando trabajas en equipo o retomas un proyecto universitario semanas antes de la entrega final, el verdadero costo del software no está en escribir la primera versión sino en leerla, entenderla y adaptarla sin introducir errores nuevos. Por eso el Zen de Python coloca la legibilidad por encima de los trucos ingeniosos.
-      </p>
+      <p>Escribir nombres de una sola letra como <code>a</code>, <code>b</code> o <code>x</code> ahorra tres segundos al teclear, pero cuesta minutos cada vez que alguien (incluido tú mañana) intenta descifrar qué significan. En cambio, un código <strong>explícito</strong> expresa su intención con nombres claros en <code>snake_case</code> y unidades visibles. Cuando trabajas en equipo o retomas un proyecto universitario semanas antes de la entrega final. El verdadero costo del software no está en escribir la primera versión sino en leerla, entenderla y adaptarla sin introducir errores nuevos. Por eso el Zen de Python coloca la legibilidad por encima de los trucos ingeniosos.</p>
       <p>
         Compara ambas versiones de un cálculo de boleta en el siguiente playground:
       </p>
@@ -110,9 +111,7 @@ print("Dominio destacado:", dominio.upper())</textarea>
       </div>
 
       <h2>3. "Los espacios de nombres son una gran idea" y los 19 aforismos</h2>
-      <p>
-        Organizar datos con nombres bien separados evita colisiones: en lugar de reutilizar una misma variable genérica <code>total</code> para tres conceptos distintos en el mismo archivo, dale a cada uno su propio nombre preciso (<code>total_pasajes</code>, <code>total_almuerzos</code>, <code>total_semanal</code>). En los módulos siguientes verás cómo las funciones, las clases y los módulos llevan esta misma idea de espacios de nombres mucho más lejos, aislando cada parte de un programa para que pueda crecer sin enredarse. Aplicar estos hábitos desde hoy hará que tu transición hacia estructuras de datos y proyectos grandes sea mucho más natural y ordenada.
-      </p>
+      <p>Organizar datos con nombres bien separados evita colisiones: en lugar de reutilizar una misma variable genérica <code>total</code> para tres conceptos distintos en el mismo archivo. Dale a cada uno su propio nombre preciso (<code>total_pasajes</code>, <code>total_almuerzos</code>, <code>total_semanal</code>). En los módulos siguientes verás cómo las funciones, las clases y los módulos llevan esta misma idea de espacios de nombres mucho más lejos. Aislando cada parte de un programa para que pueda crecer sin enredarse. Aplicar estos hábitos desde hoy hará que tu transición hacia estructuras de datos y proyectos grandes sea mucho más natural y ordenada.</p>
 
       <details class="predict-box">
         <summary>🔮 Predice antes de ejecutar</summary>
@@ -133,9 +132,7 @@ print(f"Resumen semanal -> Pasajes: ${total_pasajes:,} | Total: ${total_semanal:
 
       <details class="under-the-hood">
         <summary>🔧 Mira bajo el capó (opcional): el huevo de Pascua <code>import this</code></summary>
-        <p>
-          Python incluye los 19 aforismos completos del Zen como un "huevo de Pascua" integrado en la biblioteca estándar. Cuando aprendas a usar <code>import</code> más adelante, podrás ejecutar <code>import this</code> en cualquier consola de Python para leer el poema completo de Tim Peters (y verás además que está codificado en ROT13 dentro del propio módulo).
-        </p>
+        <p>Python incluye los 19 aforismos completos del Zen como un "huevo de Pascua" integrado en la biblioteca estándar. Cuando aprendas a usar <code>import</code> más adelante, podrás ejecutar <code>import this</code> en cualquier consola de Python para leer el poema completo de Tim Peters (y verás además que está codificado en ROT13 dentro del propio módulo).</p>
       </details>
 
       <div class="callout callout-trap">
@@ -147,9 +144,7 @@ print(f"Resumen semanal -> Pasajes: ${total_pasajes:,} | Total: ${total_semanal:
 
       <div class="callout callout-trap">
         <div class="callout-title">⚠️ Trampa común 2: reutilizar una variable genérica para significados distintos</div>
-        <p>
-          Usar <code>x</code> primero para el precio del pan, luego para la cantidad de personas y luego para el texto del saludo rompe la legibilidad y provoca errores silenciosos de lógica o <code>TypeError</code> al mezclar tipos sin darte cuenta.
-        </p>
+        <p>Usar <code>x</code> primero para el precio del pan, luego para la cantidad de personas y luego para el texto del saludo rompe la legibilidad y provoca errores silenciosos de lógica o <code>TypeError</code> al mezclar tipos sin darte cuenta.</p>
       </div>
 
       <section class="quiz-container" aria-label="Comprueba lo aprendido">
@@ -160,10 +155,10 @@ print(f"Resumen semanal -> Pasajes: ${total_pasajes:,} | Total: ${total_semanal:
           <label class="quiz-option" data-feedback="¡Correcto! La legibilidad y simplicidad siempre vencen al código críptico.">
             <input type="radio" name="q-m1-6-1" value="a" /> La que sea más legible, explícita y simple de mantener.
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: menos caracteres no implica mejor diseño si nadie entiende el código.">
+          <label class="quiz-option" data-misconception="ejecucion-y-errores-basicos" data-feedback="Incorrecto: menos caracteres no implica mejor diseño si nadie entiende el código.">
             <input type="radio" name="q-m1-6-1" value="b" /> La que quepa en una sola línea con nombres de una letra.
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: los comentarios no reemplazan nombres claros de variables.">
+          <label class="quiz-option" data-misconception="ejecucion-y-errores-basicos" data-feedback="Incorrecto: los comentarios no reemplazan nombres claros de variables.">
             <input type="radio" name="q-m1-6-1" value="c" /> La que tenga más líneas de comentarios aunque sus variables se llamen <code>a</code> y <code>b</code>.
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
@@ -171,10 +166,10 @@ print(f"Resumen semanal -> Pasajes: ${total_pasajes:,} | Total: ${total_semanal:
 
         <div class="quiz-question" data-answer="c">
           <p class="quiz-prompt">2. (Repaso de M1-L5) Si renombras <code>a = 4500</code> a <code>precio_entrada = 4500</code>, ¿sigues necesitando un comentario que diga <code># precio de la entrada</code>?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: repetir lo mismo que ya dice el nombre de la variable es redundante.">
+          <label class="quiz-option" data-misconception="ejecucion-y-errores-basicos" data-feedback="Incorrecto: repetir lo mismo que ya dice el nombre de la variable es redundante.">
             <input type="radio" name="q-m1-6-2" value="a" /> Sí, siempre hay que comentar cada asignación.
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: Python no exige comentarios en variables.">
+          <label class="quiz-option" data-misconception="sintaxis-antes-de-ejecucion" data-feedback="Incorrecto: Python no exige comentarios en variables.">
             <input type="radio" name="q-m1-6-2" value="b" /> Sí, de lo contrario Python lanza <code>SyntaxError</code>.
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! Un buen nombre explícito reemplaza comentarios redundantes.">
@@ -185,13 +180,13 @@ print(f"Resumen semanal -> Pasajes: ${total_pasajes:,} | Total: ${total_semanal:
 
         <div class="quiz-question" data-answer="b">
           <p class="quiz-prompt">3. (Aplicación) ¿Cuál de estas refactorizaciones aplica mejor "explícito es mejor que implícito"?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: p y k no indican qué representa cada número ni su unidad.">
+          <label class="quiz-option" data-misconception="ejecucion-y-errores-basicos" data-feedback="Incorrecto: p y k no indican qué representa cada número ni su unidad.">
             <input type="radio" name="q-m1-6-3" value="a" /> <code>t = 800 + 5 * 250</code>
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! Cada componente del costo tiene un nombre claro y verificable.">
             <input type="radio" name="q-m1-6-3" value="b" /> <code>tarifa_base = 800</code>, <code>km_recorridos = 5</code>, <code>costo_km = 250</code>, <code>total_viaje = tarifa_base + km_recorridos * costo_km</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: imprimir el número fijo 2050 oculta por completo cómo se calculó.">
+          <label class="quiz-option" data-misconception="confundir-retorno-y-print" data-feedback="Incorrecto: imprimir el número fijo 2050 oculta por completo cómo se calculó.">
             <input type="radio" name="q-m1-6-3" value="c" /> <code>print(2050)</code>
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>

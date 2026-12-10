@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 3. Excepciones — LibroInteractivo</title>
-  <meta name="description" content="Módulo 9 · Lección 3: Excepciones ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Escribir archivos (M9-L2) y Condicionales (M4-L1) Al terminar esta lección..." />
+  <meta name="description" content="Módulo 9 · Lección 3: Excepciones ⚡ En 30 segundos En esta lección verás 1. Flujo completo de try / except / else / finally, 2. Excepciones específicas..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m9-leccion-3.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 3. Excepciones — LibroInteractivo" />
-  <meta property="og:description" content="Módulo 9 · Lección 3: Excepciones ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Escribir archivos (M9-L2) y Condicionales (M4-L1) Al terminar esta lección..." />
+  <meta property="og:description" content="Módulo 9 · Lección 3: Excepciones ⚡ En 30 segundos En esta lección verás 1. Flujo completo de try / except / else / finally, 2. Excepciones específicas..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m9-leccion-3.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 3. Excepciones — LibroInteractivo" />
-  <meta name="twitter:description" content="Módulo 9 · Lección 3: Excepciones ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Escribir archivos (M9-L2) y Condicionales (M4-L1) Al terminar esta lección..." />
+  <meta name="twitter:description" content="Módulo 9 · Lección 3: Excepciones ⚡ En 30 segundos En esta lección verás 1. Flujo completo de try / except / else / finally, 2. Excepciones específicas..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 3. Excepciones","description":"Módulo 9 · Lección 3: Excepciones ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Escribir archivos (M9-L2) y Condicionales (M4-L1) Al terminar esta lección...","url":"https://nicojjl.github.io/python-book-es/lecciones/m9-leccion-3.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 3. Excepciones","description":"Módulo 9 · Lección 3: Excepciones ⚡ En 30 segundos En esta lección verás 1. Flujo completo de try / except / else / finally, 2. Excepciones específicas...","url":"https://nicojjl.github.io/python-book-es/lecciones/m9-leccion-3.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m9-leccion-3" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -36,6 +36,11 @@
     </noscript>
     
       <h1>Módulo 9 · Lección 3: Excepciones</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Flujo completo de try / except / else / finally, 2. Excepciones específicas frente al peligro de except: desnudo y 3. Múltiples archivos faltantes y cuándo fallar en silencio con pass.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -85,8 +90,8 @@ while True:
         print(f"Resultado: {resultado}")</textarea>
       </div>
 
-      <p>¿Por qué separar <code>try</code> y <code>else</code> en vez de meter todo dentro de <code>try</code>? Porque cuanto más corto es el bloque <code>try</code>, más seguro estás de qué línea exacta provocó la excepción que capturas. Si pusieras veinte líneas dentro de <code>try</code> con un <code>except ValueError:</code>, podrías atrapar por accidente un error de una función completamente distinta que ocurrió diez líneas después. La disciplina profesional consiste en poner en <code>try</code> únicamente la operación riesgosa (como convertir texto con <code>int()</code> o abrir un archivo), atender el fallo en <code>except</code>, continuar el flujo exitoso en <code>else</code> y liberar recursos compartidos en <code>finally</code>.</p>
-      <p>Además, puedes inspeccionar el mensaje exacto del error usando la cláusula <code>as</code>, por ejemplo <code>except ValueError as err:</code>, lo cual resulta muy útil para registrar detalles claros en un archivo de bitácora sin exponer un <span lang="en">traceback</span> crudo al usuario final.</p>
+      <p>¿Por qué separar <code>try</code> y <code>else</code> en vez de meter todo dentro de <code>try</code>? Porque cuanto más corto es el bloque <code>try</code>, más seguro estás de qué línea exacta provocó la excepción que capturas. Si pusieras veinte líneas dentro de <code>try</code> con un <code>except ValueError:</code>, podrías atrapar por accidente un error de una función completamente distinta que ocurrió diez líneas después. La disciplina profesional consiste en poner en <code>try</code> únicamente la operación riesgosa (como convertir texto con <code>int()</code> o abrir un archivo). Atender el fallo en <code>except</code>, continuar el flujo exitoso en <code>else</code> y liberar recursos compartidos en <code>finally</code>.</p>
+      <p>Además, puedes inspeccionar el mensaje exacto del error usando la cláusula <code>as</code>. Por ejemplo <code>except ValueError as err:</code>, lo cual resulta muy útil para registrar detalles claros en un archivo de bitácora sin exponer un <span lang="en">traceback</span> crudo al usuario final.</p>
 
       <h3>Diagrama interactivo del flujo <code>try / except / else / finally</code></h3>
       <div id="m9-try-flow" class="viz-card"></div>
@@ -182,22 +187,22 @@ for prueba in [1500, -200]:
         <h2>Comprueba lo aprendido</h2>
         <div class="quiz-question" data-answer="b">
           <p class="quiz-prompt">1. ¿Cuándo se ejecuta el bloque <code>else:</code> en una estructura <code>try / except / else</code>?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: quien se ejecuta siempre, ocurra error o no, es finally:."><input type="radio" name="m9l3q1" value="a" /> Siempre, ocurra o no una excepción.</label>
+          <label class="quiz-option" data-misconception="manejo-de-excepciones" data-feedback="Incorrecto: quien se ejecuta siempre, ocurra error o no, es finally:."><input type="radio" name="m9l3q1" value="a" /> Siempre, ocurra o no una excepción.</label>
           <label class="quiz-option" data-feedback="¡Correcto! El bloque else: solo corre cuando el bloque try termina sin lanzar ninguna excepción."><input type="radio" name="m9l3q1" value="b" /> Solo si <code>try</code> termina sin errores.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: cuando ocurre una excepción salta al bloque except:, no al else:."><input type="radio" name="m9l3q1" value="c" /> Solo cuando se captura un error en <code>except</code>.</label>
+          <label class="quiz-option" data-misconception="manejo-de-excepciones" data-feedback="Incorrecto: cuando ocurre una excepción salta al bloque except:, no al else:."><input type="radio" name="m9l3q1" value="c" /> Solo cuando se captura un error en <code>except</code>.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>
         <div class="quiz-question" data-answer="a">
           <p class="quiz-prompt">2. (Repaso M8) En Python, <code>FileNotFoundError</code> hereda de <code>OSError</code>, que a su vez hereda de <code>Exception</code>. ¿Qué concepto de POO describe esa relación?</p>
           <label class="quiz-option" data-feedback="¡Correcto! Repaso de M8: la jerarquía de excepciones de Python es un ejemplo real de herencia de clases."><input type="radio" name="m9l3q2" value="a" /> Herencia de clases.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: un bucle for es una estructura de control, no una relación entre clases."><input type="radio" name="m9l3q2" value="b" /> Iteración con bucle <code>for</code>.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: los módulos organizan archivos, mientras que esta relación es entre clases."><input type="radio" name="m9l3q2" value="c" /> Importación relativa.</label>
+          <label class="quiz-option" data-misconception="control-de-flujo-en-bucles" data-feedback="Incorrecto: un bucle for es una estructura de control, no una relación entre clases."><input type="radio" name="m9l3q2" value="b" /> Iteración con bucle <code>for</code>.</label>
+          <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: los módulos organizan archivos, mientras que esta relación es entre clases."><input type="radio" name="m9l3q2" value="c" /> Importación relativa.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>
         <div class="quiz-question" data-answer="c">
           <p class="quiz-prompt">3. ¿Por qué debes evitar escribir <code>except:</code> sin especificar el tipo de error?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: Python permite la sintaxis, pero oculta fallos graves durante el desarrollo."><input type="radio" name="m9l3q3" value="a" /> Porque produce un <code>SyntaxError</code> en Python 3.12.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: no vuelve más lento el bucle; el problema es que enmascara errores inesperados."><input type="radio" name="m9l3q3" value="b" /> Porque hace que el archivo se borre automáticamente.</label>
+          <label class="quiz-option" data-misconception="sintaxis-antes-de-ejecucion" data-feedback="Incorrecto: Python permite la sintaxis, pero oculta fallos graves durante el desarrollo."><input type="radio" name="m9l3q3" value="a" /> Porque produce un <code>SyntaxError</code> en Python 3.12.</label>
+          <label class="quiz-option" data-misconception="control-de-flujo-en-bucles" data-feedback="Incorrecto: no vuelve más lento el bucle; el problema es que enmascara errores inesperados."><input type="radio" name="m9l3q3" value="b" /> Porque hace que el archivo se borre automáticamente.</label>
           <label class="quiz-option" data-feedback="¡Correcto! Un except: desnudo oculta errores de programación como NameError o TypeError que deberían detectarse de inmediato."><input type="radio" name="m9l3q3" value="c" /> Porque oculta bugs imprevistos y dificulta depurar.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>

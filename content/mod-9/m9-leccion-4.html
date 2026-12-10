@@ -1,5 +1,10 @@
 
       <h1>Módulo 9 · Lección 4: Almacenar datos (JSON)</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Equivalencias Python ↔ JSON y dump/load frente a dumps/loads, 2. Error deliberado: archivo JSON corrupto (json.JSONDecodeError) y 3. Patrón cargar-o-crear y refactorización en funciones.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -64,7 +69,7 @@ print("Recuperado:", cargado)
 print("Tipo de anios:", type(cargado["anios"]).__name__)</textarea>
       </div>
 
-      <p>Aunque JSON nació en el mundo de JavaScript, hoy es el idioma común para intercambiar datos entre aplicaciones móviles, servidores web y scripts en Python. A diferencia de un archivo de texto libre donde tendrías que inventar separadores como comas o barras verticales (y rezar para que ningún nombre incluya ese símbolo), JSON escapa automáticamente comillas, saltos de línea y caracteres especiales. Eso sí, conviene tener presentes sus límites: JSON no soporta conjuntos (<code>set</code>), fechas nativas (<code>datetime</code>) ni comentarios dentro del archivo; para esos casos primero transformas los datos a listas o cadenas ISO antes de guardar.</p>
+      <p>Aunque JSON nació en el mundo de JavaScript, hoy es el idioma común para intercambiar datos entre aplicaciones móviles, servidores web y scripts en Python. A diferencia de un archivo de texto libre donde tendrías que inventar separadores como comas o barras verticales (y rezar para que ningún nombre incluya ese símbolo). JSON escapa automáticamente comillas, saltos de línea y caracteres especiales. Eso sí, conviene tener presentes sus límites: JSON no soporta conjuntos (<code>set</code>), fechas nativas (<code>datetime</code>) ni comentarios dentro del archivo; para esos casos primero transformas los datos a listas o cadenas ISO antes de guardar.</p>
       <p>Por otro lado, <code>json.dumps(obj, ensure_ascii=False, indent=2)</code> resulta ideal para imprimir en consola un diccionario anidado de manera ordenada durante la depuración. Por su parte, <code>json.loads(cadena)</code> te permite analizar respuestas JSON recibidas desde Internet sin necesidad de escribirlas primero en un archivo temporal.</p>
 
       <h3>Base de datos JSON interactiva</h3>
@@ -168,22 +173,22 @@ saludar_usuario()</textarea>
         <div class="quiz-question" data-answer="a">
           <p class="quiz-prompt">1. ¿Qué función del módulo <code>json</code> lee datos directamente desde un archivo abierto <code>f</code>?</p>
           <label class="quiz-option" data-feedback="¡Correcto! json.load(f) (sin 's') lee y decodifica desde un objeto archivo abierto."><input type="radio" name="m9l4q1" value="a" /> <code>json.load(f)</code></label>
-          <label class="quiz-option" data-feedback="Incorrecto: json.loads() (con 's') espera una cadena str, no un archivo abierto."><input type="radio" name="m9l4q1" value="b" /> <code>json.loads(f)</code></label>
-          <label class="quiz-option" data-feedback="Incorrecto: json.dump() sirve para escribir en un archivo, no para leer."><input type="radio" name="m9l4q1" value="c" /> <code>json.dump(f)</code></label>
+          <label class="quiz-option" data-misconception="confundir-tipo-str-y-numero" data-feedback="Incorrecto: json.loads() (con 's') espera una cadena str, no un archivo abierto."><input type="radio" name="m9l4q1" value="b" /> <code>json.loads(f)</code></label>
+          <label class="quiz-option" data-misconception="lectura-y-escritura-de-archivos" data-feedback="Incorrecto: json.dump() sirve para escribir en un archivo, no para leer."><input type="radio" name="m9l4q1" value="c" /> <code>json.dump(f)</code></label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>
         <div class="quiz-question" data-answer="c">
           <p class="quiz-prompt">2. (Repaso M8) Si tienes una instancia <code>libro = Libro("Rayuela", 1963)</code> y quieres guardarla en JSON, ¿qué estrategia limpia usas?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: json.dump(libro, f) lanza TypeError porque Libro no es serializable por defecto."><input type="radio" name="m9l4q2" value="a" /> Pasar <code>libro</code> directamente a <code>json.dump(libro, f)</code>.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: guardar el número de memoria no recupera los atributos del objeto."><input type="radio" name="m9l4q2" value="b" /> Guardar <code>id(libro)</code> en el archivo.</label>
+          <label class="quiz-option" data-misconception="manejo-de-excepciones-y-modulos" data-feedback="Incorrecto: json.dump(libro, f) lanza TypeError porque Libro no es serializable por defecto."><input type="radio" name="m9l4q2" value="a" /> Pasar <code>libro</code> directamente a <code>json.dump(libro, f)</code>.</label>
+          <label class="quiz-option" data-misconception="lectura-y-escritura-de-archivos" data-feedback="Incorrecto: guardar el número de memoria no recupera los atributos del objeto."><input type="radio" name="m9l4q2" value="b" /> Guardar <code>id(libro)</code> en el archivo.</label>
           <label class="quiz-option" data-feedback="¡Correcto! Repaso de M8: un método como a_diccionario() traduce los atributos de la instancia a tipos nativos serializables en JSON."><input type="radio" name="m9l4q2" value="c" /> Convertirlo a <code>dict</code> con un método propio.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>
         <div class="quiz-question" data-answer="b">
           <p class="quiz-prompt">3. ¿Qué par de excepciones conviene capturar al implementar una función <code>cargar_config(ruta)</code> que lee un archivo JSON?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: ZeroDivisionError no ocurre al leer un archivo JSON."><input type="radio" name="m9l4q3" value="a" /> <code>(ZeroDivisionError, IndexError)</code></label>
+          <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: ZeroDivisionError no ocurre al leer un archivo JSON."><input type="radio" name="m9l4q3" value="a" /> <code>(ZeroDivisionError, IndexError)</code></label>
           <label class="quiz-option" data-feedback="¡Correcto! Así manejas tanto el caso en que el archivo aún no existe como el caso en que contiene JSON dañado o vacío."><input type="radio" name="m9l4q3" value="b" /> <code>(FileNotFoundError, json.JSONDecodeError)</code></label>
-          <label class="quiz-option" data-feedback="Incorrecto: ImportError ocurre al importar módulos, no al decodificar un archivo JSON."><input type="radio" name="m9l4q3" value="c" /> <code>(ImportError, KeyError)</code></label>
+          <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: ImportError ocurre al importar módulos, no al decodificar un archivo JSON."><input type="radio" name="m9l4q3" value="c" /> <code>(ImportError, KeyError)</code></label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>
         <div class="quiz-footer">

@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 3. Buenas prácticas y TDD — LibroInteractivo</title>
-  <meta name="description" content="Módulo 10 · Lección 3: Buenas prácticas y TDD ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Probar una clase Al terminar esta lección podrás: Aplicar el..." />
+  <meta name="description" content="Módulo 10 · Lección 3: Buenas prácticas y TDD ⚡ En 30 segundos En esta lección verás 1. El patrón AAA y pruebas claras de una sola idea, 2. Desarrollo..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m10-leccion-3.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 3. Buenas prácticas y TDD — LibroInteractivo" />
-  <meta property="og:description" content="Módulo 10 · Lección 3: Buenas prácticas y TDD ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Probar una clase Al terminar esta lección podrás: Aplicar el..." />
+  <meta property="og:description" content="Módulo 10 · Lección 3: Buenas prácticas y TDD ⚡ En 30 segundos En esta lección verás 1. El patrón AAA y pruebas claras de una sola idea, 2. Desarrollo..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m10-leccion-3.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 3. Buenas prácticas y TDD — LibroInteractivo" />
-  <meta name="twitter:description" content="Módulo 10 · Lección 3: Buenas prácticas y TDD ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Probar una clase Al terminar esta lección podrás: Aplicar el..." />
+  <meta name="twitter:description" content="Módulo 10 · Lección 3: Buenas prácticas y TDD ⚡ En 30 segundos En esta lección verás 1. El patrón AAA y pruebas claras de una sola idea, 2. Desarrollo..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 3. Buenas prácticas y TDD","description":"Módulo 10 · Lección 3: Buenas prácticas y TDD ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Probar una clase Al terminar esta lección podrás: Aplicar el...","url":"https://nicojjl.github.io/python-book-es/lecciones/m10-leccion-3.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 3. Buenas prácticas y TDD","description":"Módulo 10 · Lección 3: Buenas prácticas y TDD ⚡ En 30 segundos En esta lección verás 1. El patrón AAA y pruebas claras de una sola idea, 2. Desarrollo...","url":"https://nicojjl.github.io/python-book-es/lecciones/m10-leccion-3.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m10-leccion-3" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -36,6 +36,11 @@
     </noscript>
     
       <h1>Módulo 10 · Lección 3: Buenas prácticas y TDD</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. El patrón AAA y pruebas claras de una sola idea, 2. Desarrollo guiado por pruebas (TDD): Rojo → Verde → Refactor y 3. Pruebas que cazan mutantes y errores de borde.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -53,22 +58,18 @@
         </div>
       </section>
 
-      <p class="lesson-hook">
-        ¿Cómo sabes si tus pruebas son buenas o solo decorativas? Imagina introducir a propósito un error pequeño en tu
+      <p class="lesson-hook">¿Cómo sabes si tus pruebas son buenas o solo decorativas? Imagina introducir a propósito un error pequeño en tu
         función —cambiar un <code>&gt;=</code> por <code>&gt;</code> o restar mal un porcentaje— y volver a correr la
         suite: si todas tus pruebas siguen en verde, esas pruebas tienen un punto ciego. En esta lección cerrarás el
-        Módulo 10 con las técnicas profesionales que hacen que una suite sea realmente confiable.
-      </p>
+        Módulo 10 con las técnicas profesionales que hacen que una suite sea realmente confiable.</p>
 
       <h2>1. El patrón AAA y pruebas claras de una sola idea</h2>
-      <p>
-        Una buena prueba se lee como una historia de tres líneas llamada patrón <strong>AAA</strong>: primero
-        <strong>Preparas</strong> los datos de entrada (<em>Arrange</em>), luego <strong>Ejecutas</strong> exactamente la
+      <p>Una buena prueba se lee como una historia de tres líneas llamada patrón <strong>AAA</strong>: primero
+        <strong>Preparas</strong> los datos de entrada (<em>Arrange</em>). Luego <strong>Ejecutas</strong> exactamente la
         operación que quieres evaluar (<em>Act</em>) y finalmente <strong>Verificas</strong> el resultado
         (<em>Assert</em>). Poner un nombre descriptivo a cada método —como
         <code>test_descuento_cero_mantiene_precio</code> en vez de <code>test_1</code>— convierte la lista de fallos en
-        un diagnóstico instantáneo.
-      </p>
+        un diagnóstico instantáneo.</p>
 
       <div class="code-playground">
         <textarea class="code-editor" data-file="normalizar.py" spellcheck="false">def normalizar_patente(texto):
@@ -158,13 +159,11 @@ print(f"Pruebas: {res.testsRun} | OK: {res.wasSuccessful()}")</textarea>
       </div>
 
       <h2>3. Pruebas que cazan mutantes y errores de borde</h2>
-      <p>
-        Cuando corriges un bug encontrado en producción, la regla de oro es escribir primero una <strong>prueba de
+      <p>Cuando corriges un bug encontrado en producción, la regla de oro es escribir primero una <strong>prueba de
         regresión</strong> que reproduzca el fallo antes de arreglar el código. Así ese mismo bug nunca volverá a
         colarse en el futuro. En los ejercicios de esta lección tus pruebas se ejecutarán tanto contra la función
         correcta como contra versiones defectuosas escondidas (<strong>mutantes</strong>): tus pruebas solo aprobarán si
-        pasan con la versión sana y fallan frente a cada mutante.
-      </p>
+        pasan con la versión sana y fallan frente a cada mutante.</p>
 
       <div class="code-playground" data-filename="mutante_ejemplo.py" data-expected-error="AssertionError">
         <textarea class="code-editor" spellcheck="false">def es_mayor_edad(edad):
@@ -214,10 +213,10 @@ assert es_mayor_edad(18) is True, "El borde 18 fue detectado por la prueba"</tex
 
         <div class="quiz-question" data-answer="c">
           <p class="quiz-prompt">1. En el ciclo TDD (Rojo → Verde → Refactor), ¿cuál es el propósito de la fase Roja?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: refactorizar ocurre al final, cuando ya tienes pruebas en verde protegiéndote.">
+          <label class="quiz-option" data-misconception="pruebas-y-depuracion" data-feedback="Incorrecto: refactorizar ocurre al final, cuando ya tienes pruebas en verde protegiéndote.">
             <input type="radio" name="q-m10-3-1" value="a" /> Limpiar y renombrar variables antes de escribir pruebas
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: borrar pruebas elimina tu red de seguridad.">
+          <label class="quiz-option" data-misconception="pruebas-y-depuracion" data-feedback="Incorrecto: borrar pruebas elimina tu red de seguridad.">
             <input type="radio" name="q-m10-3-1" value="b" /> Borrar las pruebas antiguas que tardan demasiado en ejecutarse
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! Confirmar que la nueva prueba falla antes de implementar la solución demuestra que realmente detecta el defecto.">
@@ -228,13 +227,13 @@ assert es_mayor_edad(18) is True, "El borde 18 fue detectado por la prueba"</tex
 
         <div class="quiz-question" data-answer="b">
           <p class="quiz-prompt">2. (Repaso M9) ¿Qué módulo de la biblioteca estándar permite guardar y leer diccionarios o listas en formato JSON?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: random sirve para sorteos y simulaciones, no para serializar JSON.">
+          <label class="quiz-option" data-misconception="pruebas-y-depuracion" data-feedback="Incorrecto: random sirve para sorteos y simulaciones, no para serializar JSON.">
             <input type="radio" name="q-m10-3-2" value="a" /> <code>random</code>
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! El módulo json ofrece json.dumps()/json.dump() y json.loads()/json.load().">
             <input type="radio" name="q-m10-3-2" value="b" /> <code>json</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: math contiene funciones matemáticas, no serialización JSON.">
+          <label class="quiz-option" data-misconception="pruebas-y-depuracion" data-feedback="Incorrecto: math contiene funciones matemáticas, no serialización JSON.">
             <input type="radio" name="q-m10-3-2" value="c" /> <code>math</code>
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
@@ -245,10 +244,10 @@ assert es_mayor_edad(18) is True, "El borde 18 fue detectado por la prueba"</tex
           <label class="quiz-option" data-feedback="¡Correcto! Un mutante sobreviviente revela un hueco o caso borde faltante en tus pruebas.">
             <input type="radio" name="q-m10-3-3" value="a" /> A tus pruebas les falta cubrir ese caso borde o comportamiento
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: que pasen contra código roto es mala señal, no buena.">
+          <label class="quiz-option" data-misconception="pruebas-y-depuracion" data-feedback="Incorrecto: que pasen contra código roto es mala señal, no buena.">
             <input type="radio" name="q-m10-3-3" value="b" /> Tu código original es inmune a cualquier error de lógica futuro
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: unittest funcionó bien; el problema es la falta de cobertura de las aserciones.">
+          <label class="quiz-option" data-misconception="pruebas-y-depuracion" data-feedback="Incorrecto: unittest funcionó bien; el problema es la falta de cobertura de las aserciones.">
             <input type="radio" name="q-m10-3-3" value="c" /> <code>unittest</code> está desactivado en Python 3.12
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>

@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 1. Concurrencia, paralelismo y el GIL — LibroInteractivo</title>
-  <meta name="description" content="Módulo 18 · Lección 1: Concurrencia, paralelismo y el GIL ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Mini Banco v5 (M17) Al terminar esta lección..." />
+  <meta name="description" content="Módulo 18 · Lección 1: Concurrencia, paralelismo y el GIL ⚡ En 30 segundos En esta lección verás 1. Modelo mental: la cocina, los cocineros y una sola..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m18-leccion-1.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 1. Concurrencia, paralelismo y el GIL — LibroInteractivo" />
-  <meta property="og:description" content="Módulo 18 · Lección 1: Concurrencia, paralelismo y el GIL ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Mini Banco v5 (M17) Al terminar esta lección..." />
+  <meta property="og:description" content="Módulo 18 · Lección 1: Concurrencia, paralelismo y el GIL ⚡ En 30 segundos En esta lección verás 1. Modelo mental: la cocina, los cocineros y una sola..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m18-leccion-1.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 1. Concurrencia, paralelismo y el GIL — LibroInteractivo" />
-  <meta name="twitter:description" content="Módulo 18 · Lección 1: Concurrencia, paralelismo y el GIL ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Mini Banco v5 (M17) Al terminar esta lección..." />
+  <meta name="twitter:description" content="Módulo 18 · Lección 1: Concurrencia, paralelismo y el GIL ⚡ En 30 segundos En esta lección verás 1. Modelo mental: la cocina, los cocineros y una sola..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 1. Concurrencia, paralelismo y el GIL","description":"Módulo 18 · Lección 1: Concurrencia, paralelismo y el GIL ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Mini Banco v5 (M17) Al terminar esta lección...","url":"https://nicojjl.github.io/python-book-es/lecciones/m18-leccion-1.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 1. Concurrencia, paralelismo y el GIL","description":"Módulo 18 · Lección 1: Concurrencia, paralelismo y el GIL ⚡ En 30 segundos En esta lección verás 1. Modelo mental: la cocina, los cocineros y una sola...","url":"https://nicojjl.github.io/python-book-es/lecciones/m18-leccion-1.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m18-leccion-1" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -35,6 +35,11 @@
       <p><strong>Nota:</strong> Puedes leer esta página sin JavaScript. Actívalo para usar las actividades interactivas.</p>
     </noscript>
     <h1>Módulo 18 · Lección 1: Concurrencia, paralelismo y el GIL</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Modelo mental: la cocina, los cocineros y una sola llave, 2. El GIL con evidencia determinista (sin tiempos de reloj) y 3. Cómo elegir herramienta: clasificador rápido.</p>
+</section>
+
 <section class="lesson-meta" aria-label="Metadatos de la lección">
   <div class="lesson-meta-row">
     <span class="lesson-meta-pill">⏱ Tiempo estimado: 35 min</span>

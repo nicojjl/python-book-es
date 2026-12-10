@@ -1,5 +1,10 @@
 
       <h1>Módulo 6 · Lección 3: while con listas y diccionarios</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Mover elementos de una cola con while lista: y .pop(), 2. Eliminar todas las apariciones con while valor in lista: y 3. Llenar un diccionario con input() y validación.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -170,13 +175,13 @@ for nombre, destino in respuestas.items():
 
         <div class="quiz-question" data-answer="b">
           <p class="quiz-prompt">1. ¿Por qué <code>while pendientes:</code> se detiene solo al usar <code>pendientes.pop()</code> dentro?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: .pop() no ejecuta break; simplemente reduce la lista hasta vaciarla.">
+          <label class="quiz-option" data-misconception="control-de-flujo-en-bucles" data-feedback="Incorrecto: .pop() no ejecuta break; simplemente reduce la lista hasta vaciarla.">
             <input type="radio" name="q-m6-3-1" value="a" /> Porque <code>.pop()</code> ejecuta un <code>break</code> automático
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! Cuando la lista queda vacía ([]), su valor booleano pasa a False y el while termina.">
             <input type="radio" name="q-m6-3-1" value="b" /> Porque al quedar vacía (<code>[]</code>), la lista se evalúa como <code>False</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: una lista vacía no lanza error al evaluarse en un while; solo termina el ciclo.">
+          <label class="quiz-option" data-misconception="control-de-flujo-en-bucles" data-feedback="Incorrecto: una lista vacía no lanza error al evaluarse en un while; solo termina el ciclo.">
             <input type="radio" name="q-m6-3-1" value="c" /> Porque Python detiene el bucle con un <code>IndexError</code> silencioso
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
@@ -187,10 +192,10 @@ for nombre, destino in respuestas.items():
           <label class="quiz-option" data-feedback="¡Correcto! Las claves de un diccionario son únicas: la segunda asignación sobrescribe el valor anterior.">
             <input type="radio" name="q-m6-3-2" value="a" /> La segunda respuesta sobrescribe a la primera
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: asignar una clave existente actualiza su valor sin lanzar KeyError.">
+          <label class="quiz-option" data-misconception="uso-de-diccionarios-y-claves" data-feedback="Incorrecto: asignar una clave existente actualiza su valor sin lanzar KeyError.">
             <input type="radio" name="q-m6-3-2" value="b" /> Python lanza un <code>KeyError</code> por clave duplicada
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: Python no crea listas automáticamente a menos que tú las inicialices explícitamente.">
+          <label class="quiz-option" data-misconception="metodos-de-listas-in-place" data-feedback="Incorrecto: Python no crea listas automáticamente a menos que tú las inicialices explícitamente.">
             <input type="radio" name="q-m6-3-2" value="c" /> Python guarda ambos destinos en una lista automáticamente
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
@@ -198,10 +203,10 @@ for nombre, destino in respuestas.items():
 
         <div class="quiz-question" data-answer="c">
           <p class="quiz-prompt">3. Quieres eliminar todas las ocurrencias de <code>"agotado"</code> en <code>stock</code> sin saltarte elementos seguidos. ¿Qué opción es correcta?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: .remove() una sola vez elimina únicamente la primera coincidencia.">
+          <label class="quiz-option" data-misconception="metodos-de-listas-in-place" data-feedback="Incorrecto: .remove() una sola vez elimina únicamente la primera coincidencia.">
             <input type="radio" name="q-m6-3-3" value="a" /> <code>stock.remove("agotado")</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: borrar directamente dentro de un for sobre la misma lista salta elementos adyacentes.">
+          <label class="quiz-option" data-misconception="alias-o-referencia-compartida" data-feedback="Incorrecto: borrar directamente dentro de un for sobre la misma lista salta elementos adyacentes.">
             <input type="radio" name="q-m6-3-3" value="b" /> <code>for x in stock: stock.remove("agotado")</code>
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! while 'agotado' in stock vuelve a comprobar en cada vuelta hasta borrar todos.">

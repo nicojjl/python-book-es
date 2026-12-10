@@ -1,5 +1,10 @@
 
       <h1>Módulo 7 · Lección 5: Número arbitrario de argumentos (*args / **kwargs)</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Empaquetar argumentos con *args (tupla) y **kwargs (diccionario), 2. Orden estricto de firma y parámetros solo por nombre y 3. Desempaquetar colecciones en la llamada (*lista y **dict).</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -84,11 +89,9 @@ print(crear_ficha("Camila", "Valparaíso", carrera="Informática", beca=True))</
         Todo parámetro escrito después de <code>*args</code> obliga al llamador a pasarlo explícitamente por nombre
         (por ejemplo <code>urgente=True</code>), evitando confusiones con los argumentos posicionales sobrantes.
       </p>
-      <p>
-        Esta disciplina hace tus funciones mucho más seguras en equipos grandes: si alguien intenta pasar una bandera
-        booleana sin escribir su nombre, queda atrapada en la tupla de <code>*args</code> y nunca activa por accidente
-        una opción crítica del sistema.
-      </p>
+      <p>Esta disciplina hace tus funciones mucho más seguras en equipos grandes: si alguien intenta pasar una bandera
+        booleana sin escribir su nombre. Queda atrapada en la tupla de <code>*args</code> y nunca activa por accidente
+        una opción crítica del sistema.</p>
 
       <p>
         Fíjate además en cómo se lee la llamada cuando combinas argumentos posicionales, tuplas variables y metadatos con nombre. El destino inicial queda siempre en la primera posición y las paradas intermedias se agrupan sean una o cinco. La bandera de urgencia obliga a escribir su nombre para evitar errores y los
@@ -105,13 +108,11 @@ registrar_envio("Santiago", "Rancagua", "Talca", urgente=True, peso_kg=4)</texta
       </div>
 
       <h2>3. Desempaquetar colecciones en la llamada (<code>*lista</code> y <code>**dict</code>)</h2>
-      <p>
-        Los mismos asteriscos funcionan en sentido contrario al invocar una función: escribir <code>f(*lista)</code>
-        desempaqueta cada elemento de una lista o tupla como argumento posicional individual, y escribir
+      <p>Los mismos asteriscos funcionan en sentido contrario al invocar una función: escribir <code>f(*lista)</code>
+        desempaqueta cada elemento de una lista o tupla como argumento posicional individual. Además, escribir
         <code>f(**diccionario)</code> desempaqueta cada par clave-valor como argumento con nombre. Esto resulta muy
         práctico cuando los datos ya vienen guardados en colecciones y quieres pasarlos a una función que espera
-        parámetros separados.
-      </p>
+        parámetros separados.</p>
 
       <div class="code-playground" data-filename="desempaquetar_llamada.py">
         <textarea class="code-editor" spellcheck="false">def calcular_total(precio, cantidad, descuento=0):
@@ -174,10 +175,10 @@ print("Total desempaquetado:", calcular_total(*datos_pos, **opciones))</textarea
           <label class="quiz-option" data-feedback="¡Correcto! *args siempre empaqueta los argumentos posicionales sobrantes en una tupla.">
             <input type="radio" name="q-m7-5-1" value="a" /> Una tupla (<code>tuple</code>)
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: *args crea una tupla inmutable, no una lista mutable.">
+          <label class="quiz-option" data-misconception="ignorar-inmutabilidad" data-feedback="Incorrecto: *args crea una tupla inmutable, no una lista mutable.">
             <input type="radio" name="q-m7-5-1" value="b" /> Una lista (<code>list</code>)
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: el diccionario corresponde a **kwargs (doble asterisco).">
+          <label class="quiz-option" data-misconception="uso-de-diccionarios-y-claves" data-feedback="Incorrecto: el diccionario corresponde a **kwargs (doble asterisco).">
             <input type="radio" name="q-m7-5-1" value="c" /> Un diccionario (<code>dict</code>)
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
@@ -185,10 +186,10 @@ print("Total desempaquetado:", calcular_total(*datos_pos, **opciones))</textarea
 
         <div class="quiz-question" data-answer="c">
           <p class="quiz-prompt">2. (Repaso M6) ¿Cuál es la regla de oro sobre el tipo que devuelve <code>input()</code>?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: input() nunca convierte automáticamente a entero.">
+          <label class="quiz-option" data-misconception="confundir-tipo-str-y-numero" data-feedback="Incorrecto: input() nunca convierte automáticamente a entero.">
             <input type="radio" name="q-m7-5-2" value="a" /> Devuelve <code>int</code> si el usuario escribe dígitos
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: devuelve None solo las funciones sin return, no input().">
+          <label class="quiz-option" data-misconception="confundir-retorno-y-print" data-feedback="Incorrecto: devuelve None solo las funciones sin return, no input().">
             <input type="radio" name="q-m7-5-2" value="b" /> Devuelve <code>None</code> si está vacío
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! input() devuelve siempre str sin importar qué teclee el usuario.">
@@ -199,13 +200,13 @@ print("Total desempaquetado:", calcular_total(*datos_pos, **opciones))</textarea
 
         <div class="quiz-question" data-answer="b">
           <p class="quiz-prompt">3. Si tienes <code>datos = {"precio": 2000, "cantidad": 4}</code>, ¿cómo lo pasas a <code>calcular_total(precio, cantidad)</code>?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: un solo asterisco desempaqueta solo las claves como argumentos posicionales.">
+          <label class="quiz-option" data-misconception="uso-de-diccionarios-y-claves" data-feedback="Incorrecto: un solo asterisco desempaqueta solo las claves como argumentos posicionales.">
             <input type="radio" name="q-m7-5-3" value="a" /> <code>calcular_total(*datos)</code>
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! Doble asterisco ** desempaqueta los pares clave=valor hacia los parámetros con nombre.">
             <input type="radio" name="q-m7-5-3" value="b" /> <code>calcular_total(**datos)</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: pasar el diccionario sin ** lo envía completo como primer argumento precio.">
+          <label class="quiz-option" data-misconception="uso-de-diccionarios-y-claves" data-feedback="Incorrecto: pasar el diccionario sin ** lo envía completo como primer argumento precio.">
             <input type="radio" name="q-m7-5-3" value="c" /> <code>calcular_total(datos)</code>
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>

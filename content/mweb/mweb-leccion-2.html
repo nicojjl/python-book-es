@@ -1,4 +1,9 @@
 <h1>Lección 2. JSON y el diseño de una API: recursos, rutas y códigos</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Recursos, rutas y verbos HTTP, 2. Códigos de estado coherentes: 400 vs 404 vs 409 vs 422 y 3. Trampas reales con JSON y códigos HTTP.</p>
+</section>
+
 <section class="lesson-meta" aria-label="Metadatos de la lección">
   <div class="lesson-meta-row">
     <span class="lesson-meta-pill">⏱ Tiempo estimado: 35 min</span>
@@ -16,7 +21,7 @@
 <p class="lesson-hook">Cuando dos programas distintos —por ejemplo, una aplicación móvil de reservas de un consultorio en Concepción y un servidor en Python— necesitan entenderse sin ambigüedad, acuerdan un contrato llamado <strong>API</strong>. El formato universal de mensajes para ese contrato es <strong>JSON</strong>, y su diseño gira en torno a <em>recursos</em> (sustantivos en la URL) y <em>acciones</em> (verbos HTTP). Un contrato bien diseñado hace obvio qué ruta llamar y cómo interpretar cada respuesta.</p>
 <h2>1. Recursos, rutas y verbos HTTP</h2>
 <p>Un buen diseño de API evita meter verbos en la URL como <code>/crearProducto</code> o <code>/borrarReserva</code>. En su lugar, la ruta nombra el recurso en plural (<code>/reservas</code> para la colección y <code>/reservas/R-12</code> para un elemento puntual) y el verbo HTTP indica la operación. <code>GET</code> lee sin efectos secundarios, <code>POST</code> crea un recurso nuevo devolviendo <code>201 Created</code>, <code>PUT</code> o <code>PATCH</code> actualiza y <code>DELETE</code> elimina.</p>
-<p>Al serializar respuestas JSON en Python, usar <code>json.dumps(datos, ensure_ascii=False, sort_keys=True)</code> conserva tildes y eñes legibles y garantiza que el orden de las claves sea siempre idéntico entre ejecuciones, facilitando tanto la depuración como las pruebas automatizadas. Además, devolver un diccionario uniforme como <code>{"error": "..."}</code> en fallos permite que cualquier cliente sepa exactamente dónde buscar el motivo del rechazo.</p>
+<p>Al serializar respuestas JSON en Python, usar <code>json.dumps(datos, ensure_ascii=False. Sort_keys=True)</code> conserva tildes y eñes legibles y garantiza que el orden de las claves sea siempre idéntico entre ejecuciones, facilitando tanto la depuración como las pruebas automatizadas. Además, devolver un diccionario uniforme como <code>{"error": "..."}</code> en fallos permite que cualquier cliente sepa exactamente dónde buscar el motivo del rechazo.</p>
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
   <div class="predict-body">
@@ -85,7 +90,7 @@ for texto in ('{malo', '{"nombre": "Café"}'):
         print("Error real KeyError por campo ausente:", type(err).__name__, "->", err)</textarea>
 </div>
 <p>Observa también el segundo caso del ejemplo anterior: cuando el texto sí es JSON válido (<code>{"nombre": "Café"}</code>), pero falta la clave <code>"precio"</code>, acceder directo con <code>obj["precio"]</code> dispara <code>KeyError</code>. Por eso una API bien diseñada comprueba explícitamente cada campo obligatorio antes de operar y devuelve <code>422 Unprocessable Entity</code> con un mensaje claro indicando qué campo faltó o qué regla de tipo fue incumplida. Así evitas que el servidor caiga con un error interno <code>500</code>.</p>
-<p>Además, documentar desde el principio qué estructura JSON espera cada ruta (por ejemplo <code>{"paciente": str, "hora": str}</code>) permite que tanto quien programa el cliente móvil como quien mantiene el servidor trabajen en paralelo con la certeza de que ambos hablan exactamente el mismo contrato de datos. Esto reduce errores de integración y facilitando el mantenimiento a largo plazo y evitando ambigüedades cuando nuevos desarrolladores se integran al equipo del proyecto y deben entender rápidamente cómo responde cada <span lang="en">endpoint</span> ante entradas válidas o inválidas.</p>
+<p>Además, documentar desde el principio qué estructura JSON espera cada ruta (por ejemplo <code>{"paciente": str. "hora": str}</code>) permite que tanto quien programa el cliente móvil como quien mantiene el servidor trabajen en paralelo con la certeza de que ambos hablan exactamente el mismo contrato de datos. Esto reduce errores de integración y facilitando el mantenimiento a largo plazo y evitando ambigüedades cuando nuevos desarrolladores se integran al equipo del proyecto y deben entender rápidamente cómo responde cada <span lang="en">endpoint</span> ante entradas válidas o inválidas.</p>
 <div class="callout callout-info">
   <strong>Ejecútalo en tu computador (Python 3.12.3, Linux/macOS/Windows, 2026-11-30):</strong> puedes validar cualquier archivo JSON desde la terminal con <code>python3 -m json.tool datos.json</code>; si el JSON es inválido imprime el mismo mensaje de <code>JSONDecodeError</code> con línea y columna.
 </div>

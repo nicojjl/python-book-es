@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Proyecto Mini Banco v3 — LibroInteractivo</title>
-  <meta name="description" content="Módulo 15 · Proyecto Mini Banco v3 ⏱ Tiempo estimado: 45 min 📌 Prerrequisitos: Mini Banco v2 (M14) y Módulo 15 completo Al completar Mini Banco v3..." />
+  <meta name="description" content="Módulo 15 · Proyecto Mini Banco v3 ⚡ En 30 segundos En esta lección verás 1. Etapa 1 (Guiada): Manifiesto pyproject.toml y verificación de paquete, 2...." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m15-proyecto-minibanco-v3.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Proyecto Mini Banco v3 — LibroInteractivo" />
-  <meta property="og:description" content="Módulo 15 · Proyecto Mini Banco v3 ⏱ Tiempo estimado: 45 min 📌 Prerrequisitos: Mini Banco v2 (M14) y Módulo 15 completo Al completar Mini Banco v3..." />
+  <meta property="og:description" content="Módulo 15 · Proyecto Mini Banco v3 ⚡ En 30 segundos En esta lección verás 1. Etapa 1 (Guiada): Manifiesto pyproject.toml y verificación de paquete, 2...." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m15-proyecto-minibanco-v3.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Proyecto Mini Banco v3 — LibroInteractivo" />
-  <meta name="twitter:description" content="Módulo 15 · Proyecto Mini Banco v3 ⏱ Tiempo estimado: 45 min 📌 Prerrequisitos: Mini Banco v2 (M14) y Módulo 15 completo Al completar Mini Banco v3..." />
+  <meta name="twitter:description" content="Módulo 15 · Proyecto Mini Banco v3 ⚡ En 30 segundos En esta lección verás 1. Etapa 1 (Guiada): Manifiesto pyproject.toml y verificación de paquete, 2...." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Proyecto Mini Banco v3","description":"Módulo 15 · Proyecto Mini Banco v3 ⏱ Tiempo estimado: 45 min 📌 Prerrequisitos: Mini Banco v2 (M14) y Módulo 15 completo Al completar Mini Banco v3...","url":"https://nicojjl.github.io/python-book-es/lecciones/m15-proyecto-minibanco-v3.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Proyecto Mini Banco v3","description":"Módulo 15 · Proyecto Mini Banco v3 ⚡ En 30 segundos En esta lección verás 1. Etapa 1 (Guiada): Manifiesto pyproject.toml y verificación de paquete, 2....","url":"https://nicojjl.github.io/python-book-es/lecciones/m15-proyecto-minibanco-v3.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m15-proyecto-minibanco-v3" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -36,6 +36,11 @@
     </noscript>
     
       <h1>Módulo 15 · Proyecto Mini Banco v3</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Etapa 1 (Guiada): Manifiesto pyproject.toml y verificación de paquete, 2. Etapa 2 (Aplicada): API pública de Mini Banco v2 completamente anotada y 3. Etapa 3 (Reto): Suite estilo pytest verificada contra mutantes.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos del proyecto">
         <div class="lesson-meta-row">
@@ -81,12 +86,12 @@ data = tomllib.loads(manifest)
 print(data["project"]["name"], data["project"]["version"], len(data["project"]["optional-dependencies"]["dev"]))</textarea>
       </div>
 
-      <p>Recuerda por qué empezamos por el manifiesto: <code>pyproject.toml</code> es la tarjeta de presentación oficial de cualquier paquete Python moderno. Verificarlo automáticamente con <code>tomllib</code> garantiza que el nombre del paquete, la versión semántica, la versión mínima de Python y las dependencias de desarrollo estén declaradas de forma válida y reproducible antes de compartir o publicar el repositorio.</p>
+      <p>Recuerda por qué empezamos por el manifiesto: <code>pyproject.toml</code> es la tarjeta de presentación oficial de cualquier paquete Python moderno. Verificarlo automáticamente con <code>tomllib</code> garantiza que el nombre del paquete, la versión semántica. La versión mínima de Python y las dependencias de desarrollo estén declaradas de forma válida y reproducible antes de compartir o publicar el repositorio.</p>
 
       <div class="exercise-mount" data-exercise-id="ej-m15-mb-1"></div>
 
       <h2>2. Etapa 2 (Aplicada): API pública de Mini Banco v2 completamente anotada</h2>
-      <p>Partiendo directamente de <code>CuentaBancaria(titular, saldo=0, moneda="CLP")</code> y <code>MiniBanco</code> de M14 (con <code>ErrorBanco</code>, <code>MontoInvalidoError</code> y <code>SaldoInsuficienteError</code>), añades anotaciones de tipo modernas en cada método público (<code>depositar(self, monto: int) -&gt; None</code>, <code>retirar(self, monto: int) -&gt; None</code>, <code>transferir(self, origen: str, destino: str, monto: int) -&gt; None</code>) sin usar <code>Any</code>, y lo comprobamos en ejecución con <code>typing.get_type_hints()</code>.</p>
+      <p>Partiendo directamente de <code>CuentaBancaria(titular, saldo=0, moneda="CLP")</code> y <code>MiniBanco</code> de M14 (con <code>ErrorBanco</code>, <code>MontoInvalidoError</code> y <code>SaldoInsuficienteError</code>), añades anotaciones de tipo modernas en cada método público (<code>depositar(self, monto: int) -&gt. None</code>, <code>retirar(self, monto: int) -&gt. None</code>, <code>transferir(self, origen: str, destino: str, monto: int) -&gt. None</code>) sin usar <code>Any</code>, y lo comprobamos en ejecución con <code>typing.get_type_hints()</code>.</p>
 
       <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
@@ -140,7 +145,7 @@ print("Prueba verificada: OK")</textarea>
 
       <div class="callout callout-trap">
         <div class="callout-title">⚠️ Trampa común: escribir pruebas que solo cubren el camino feliz</div>
-        <p>Si tu suite solo prueba depósitos positivos y nunca comprueba que un retiro excesivo lance <code>SaldoInsuficienteError</code> ni que un monto <code>&lt;= 0</code> lance <code>MontoInvalidoError</code>, un mutante que elimine las validaciones pasará todas las pruebas sin ser detectado.</p>
+        <p>Si tu suite solo prueba depósitos positivos y nunca comprueba que un retiro excesivo lance <code>SaldoInsuficienteError</code> ni que un monto <code>&lt;= 0</code> lance <code>MontoInvalidoError</code>. Un mutante que elimine las validaciones pasará todas las pruebas sin ser detectado.</p>
       </div>
 
       <p>Al completar esta tercera etapa tendrás una suite estilo <code>pytest</code> verdaderamente exigente. Tus funciones <code>test_*</code> ejercitan depósitos, retiros, transferencias atómicas y excepciones de dominio usando cuentas frescas en cada prueba, pasan al 100 % contra la implementación correcta y rechazan inmediatamente ambos mutantes defectuosos. Esa red de seguridad será esencial en el Módulo 16 cuando optimicemos la búsqueda y el ordenamiento de grandes historiales bancarios. Revisa también cómo las tres etapas se integran como un flujo real de ingeniería: el manifiesto <code>pyproject.toml</code> de la Etapa 1 declara las dependencias y versión del paquete. Las anotaciones de tipos de la Etapa 2 documentan el contrato público de <code>CuentaBancaria</code> y <code>MiniBanco</code> heredados de M14 sin cambiar un solo nombre. Finalmente, la suite de la Etapa 3 blinda esas reglas frente a regresiones verificando que ambos mutantes queden atrapados antes de cualquier fusión a <code>main</code>. Completa cada etapa en orden, revisa el checklist de autoevaluación y comprueba que tanto el manifiesto TOML como las firmas tipadas y las pruebas contra mutantes pasen sin advertencias. Con Mini Banco v3 listo como paquete tipado y probado, tienes la base sólida necesaria para optimizar algoritmos y estructuras de datos en el Módulo 16. Recuerda conservar todos los nombres públicos intactos para que el proyecto siga creciendo sin reescrituras.</p>

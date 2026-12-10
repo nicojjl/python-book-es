@@ -108,7 +108,7 @@ for (const d of fs.readdirSync(path.join(ROOT, "content"), { withFileTypes: true
   }
 }
 assert.equal(m1m12Gt40, 0, `Se esperaban 0 oraciones > 40 palabras en M1–M12, encontradas: ${m1m12Gt40}`);
-assert.ok(totalGt40 <= 90, `Oraciones > 40 palabras en todo el libro (${totalGt40}) supera el tope de 90`);
+assert.equal(totalGt40, 0, `Se esperaban 0 oraciones > 40 palabras en todo el libro, encontradas: ${totalGt40}`);
 console.log(`  ✅ Legibilidad protegida (0 oraciones > 40 palabras en M1–M12; ${totalGt40} en todo el libro)`);
 
 // 6. Transparencia en M18-L1

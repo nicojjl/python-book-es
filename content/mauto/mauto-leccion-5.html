@@ -1,4 +1,9 @@
 <h1>Lección 5. Scripts robustos, idempotencia y proyecto integrador</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Idempotencia y validación temprana (fail-fast), 2. Programación de tareas periódicas (solo lectura / referencia externa) y 3. Proyecto integrador de la ruta: organizador CLI completo.</p>
+</section>
+
 <section class="lesson-meta" aria-label="Metadatos de la lección">
   <div class="lesson-meta-row">
     <span class="lesson-meta-pill">⏱ Tiempo estimado: 40 min</span>
@@ -61,7 +66,7 @@ with tempfile.TemporaryDirectory() as tmp:
     print("Corrida 2 (idempotente):", organizar_carpeta(p))
     print("Carpeta ausente:", organizar_carpeta(p / "no_existe"))</textarea>
 </div>
-<p>Piensa en cómo se comporta un script robusto en una farmacia de Bogotá que cada noche clasifica comprobantes PDF, facturas XML y respaldos CSV en subcarpetas por extensión. Si el servidor se reinicia a mitad de la noche y el programador vuelve a lanzar el script diez minutos después, los comprobantes que ya estaban dentro de <code>pdf/</code> quedan intactos y solo se mueven los archivos nuevos que seguían pendientes en la carpeta raíz. Además, si por error ya existe un archivo con el mismo nombre en la carpeta destino, el script lo salta o lo reporta sin sobrescribir información contable.</p>
+<p>Piensa en cómo se comporta un script robusto en una farmacia de Bogotá que cada noche clasifica comprobantes PDF, facturas XML y respaldos CSV en subcarpetas por extensión. Si el servidor se reinicia a mitad de la noche y el programador vuelve a lanzar el script diez minutos después. Los comprobantes que ya estaban dentro de <code>pdf/</code> quedan intactos y solo se mueven los archivos nuevos que seguían pendientes en la carpeta raíz. Además, si por error ya existe un archivo con el mismo nombre en la carpeta destino, el script lo salta o lo reporta sin sobrescribir información contable.</p>
 <div class="callout callout-trap">
   <strong>Trampa 1 — Ocultar errores con <code>except Exception: pass</code>:</strong> silenciar excepciones devuelve código <code>0</code> incluso cuando falló el disco o faltó un argumento, haciendo imposible detectar fallos en ejecución automática. Registra el error y retorna un código distinto de <code>0</code>.
 </div>

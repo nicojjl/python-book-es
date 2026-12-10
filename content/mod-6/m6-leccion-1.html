@@ -1,5 +1,10 @@
 
       <h1>Módulo 6 · Lección 1: Cómo funciona la función input()</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Cómo pausa el programa y devuelve texto input(), 2. La regla de oro: input() siempre devuelve str y 3. Paridad, múltiplos y turnos con el operador módulo (%).</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -55,18 +60,13 @@ cliente = input(aviso).strip()
 print(f"¡Bienvenida al kiosco, {cliente.title()}!")</textarea>
       </div>
 
-      <p>
-        Observa cada paso que ocurre en memoria cuando corre este pequeño guion. Primero construimos el mensaje en dos
+      <p>Observa cada paso que ocurre en memoria cuando corre este pequeño guion. Primero construimos el mensaje en dos
         partes con el operador de asignación compuesta para que el código sea cómodo de leer y no supere el ancho de la
-        pantalla. El salto de línea separa la presentación de la pregunta final, y el espacio justo después del signo de
-        interrogación evita que el texto escrito por el usuario aparezca pegado al aviso en una consola real.
-      </p>
-      <p>
-        Cuando el usuario presiona la tecla de confirmación, Python crea una cadena nueva con exactamente los caracteres
-        tecleados, aplica el recorte de espacios en ambos extremos y guarda el texto limpio en la variable del cliente.
-        Esa disciplina de limpiar los datos en la frontera de entrada te ahorrará horas de depuración más adelante. Cuando una comparación falle en un programa real, muchas veces el culpable es un espacio invisible al final de
-        una palabra o una letra mayúscula inesperada.
-      </p>
+        pantalla. El salto de línea separa la presentación de la pregunta final. Además, el espacio justo después del signo de
+        interrogación evita que el texto escrito por el usuario aparezca pegado al aviso en una consola real.</p>
+      <p>Cuando el usuario presiona la tecla de confirmación, Python crea una cadena nueva con exactamente los caracteres
+        tecleados. Aplica el recorte de espacios en ambos extremos y guarda el texto limpio en la variable del cliente. Esa disciplina de limpiar los datos en la frontera de entrada te ahorrará horas de depuración más adelante. Cuando una comparación falle en un programa real, muchas veces el culpable es un espacio invisible al final de
+        una palabra o una letra mayúscula inesperada.</p>
 
       <div class="callout">
         <div class="callout-title">🔍 Investiga y modifica</div>
@@ -192,13 +192,13 @@ else:
 
         <div class="quiz-question" data-answer="b">
           <p class="quiz-prompt">1. Si ejecutas <code>a = input()</code> y <code>b = input()</code> e ingresas <code>7</code> y <code>2</code>, ¿qué imprime <code>print(a + b)</code>?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: input() devuelve texto (str), no enteros; sin int() no hay suma aritmética.">
+          <label class="quiz-option" data-misconception="confundir-tipo-str-y-numero" data-feedback="Incorrecto: input() devuelve texto (str), no enteros; sin int() no hay suma aritmética.">
             <input type="radio" name="q-m6-1-1" value="a" /> <code>9</code>
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! Como ambas entradas son str, el operador + las concatena en '72'.">
             <input type="radio" name="q-m6-1-1" value="b" /> <code>72</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: sumar dos str es válido en Python (concatenación); el TypeError solo ocurre al mezclar str con int.">
+          <label class="quiz-option" data-misconception="confundir-tipo-str-y-numero" data-feedback="Incorrecto: sumar dos str es válido en Python (concatenación); el TypeError solo ocurre al mezclar str con int.">
             <input type="radio" name="q-m6-1-1" value="c" /> Lanza un <code>TypeError</code>
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
@@ -206,10 +206,10 @@ else:
 
         <div class="quiz-question" data-answer="c">
           <p class="quiz-prompt">2. (Repaso M4) Si <code>monto = 15000</code>, ¿qué condición comprueba si califica para envío gratis (desde 15000 inclusive)?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: &gt; 15000 excluye el borde exacto 15000.">
+          <label class="quiz-option" data-misconception="colecciones-e-indices" data-feedback="Incorrecto: &gt; 15000 excluye el borde exacto 15000.">
             <input type="radio" name="q-m6-1-2" value="a" /> <code>monto &gt; 15000</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: == 15000 solo aceptaría compras de exactamente 15000 y rechazaría 20000.">
+          <label class="quiz-option" data-misconception="confundir-asignacion-y-comparacion" data-feedback="Incorrecto: == 15000 solo aceptaría compras de exactamente 15000 y rechazaría 20000.">
             <input type="radio" name="q-m6-1-2" value="b" /> <code>monto == 15000</code>
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! El operador &gt;= incluye tanto el límite 15000 como cualquier monto superior.">
@@ -223,10 +223,10 @@ else:
           <label class="quiz-option" data-feedback="¡Correcto! float() acepta tanto enteros como números con punto decimal.">
             <input type="radio" name="q-m6-1-3" value="a" /> <code>float(input("Precio: "))</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: int('4.50') lanza ValueError porque contiene un punto decimal.">
+          <label class="quiz-option" data-misconception="confundir-tipo-str-y-numero" data-feedback="Incorrecto: int('4.50') lanza ValueError porque contiene un punto decimal.">
             <input type="radio" name="q-m6-1-3" value="b" /> <code>int(input("Precio: "))</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: .strip() solo quita espacios; el resultado sigue siendo un str.">
+          <label class="quiz-option" data-misconception="confundir-tipo-str-y-numero" data-feedback="Incorrecto: .strip() solo quita espacios; el resultado sigue siendo un str.">
             <input type="radio" name="q-m6-1-3" value="c" /> <code>input("Precio: ").strip()</code>
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>

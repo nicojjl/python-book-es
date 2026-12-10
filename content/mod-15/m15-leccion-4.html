@@ -1,5 +1,10 @@
 
       <h1>Módulo 15 · Lección 5: pytest, el estándar actual</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Modelo mental real de pytest (con mini-ejecutor en biblioteca estándar), 2. Verificar excepciones, parametrización y fixtures y 3. Errores reales: AssertionError y pruebas que pasan por casualidad.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -19,7 +24,7 @@
       <p class="lesson-hook">En el Módulo 10 aprendiste a escribir pruebas unitarias con <code>unittest.TestCase</code>, creando una clase y memorizando <code>assertEqual</code>, <code>assertTrue</code> y <code>assertRaises</code>. Piensa en una prueba automatizada como un <strong>revisor incansable que verifica cada cambio antes de llegar a los usuarios</strong>. En la industria actual, la gran mayoría de los proyectos Python utilizan <strong><code>pytest</code></strong> porque elimina toda esa ceremonia: escribes funciones simples que empiezan por <code>test_</code> y usas el <code>assert</code> nativo de Python.</p>
 
       <h2>1. Modelo mental real de <code>pytest</code> (con mini-ejecutor en biblioteca estándar)</h2>
-      <p><strong>Aviso de entorno:</strong> <code>pytest</code> es un paquete externo que no viene instalado en Pyodide 0.26.4. Para que puedas experimentar su <strong>modelo mental real</strong> (descubrimiento automático de funciones <code>test_*</code>, evaluación de <code>assert</code> simples y reporte detallado de <code>AssertionError</code> con valor esperado frente a obtenido), aquí usamos un mini-ejecutor de 15 líneas en Python estándar. La diferencia con el <code>pytest</code> real en tu computador (<code>pip install pytest</code> y luego <code>pytest -v</code>) es que <code>pytest</code> real además reescribe el AST de cada <code>assert</code> para mostrar diferencias ricas sin escribir mensajes manuales, descubre archivos <code>test_*.py</code> en carpetas y gestiona plugins y <em>fixtures</em> por inyección automática.</p>
+      <p><strong>Aviso de entorno:</strong> <code>pytest</code> es un paquete externo que no viene instalado en Pyodide 0.26.4. Para que puedas experimentar su <strong>modelo mental real</strong> (descubrimiento automático de funciones <code>test_*</code>. Evaluación de <code>assert</code> simples y reporte detallado de <code>AssertionError</code> con valor esperado frente a obtenido), aquí usamos un mini-ejecutor de 15 líneas en Python estándar. La diferencia con el <code>pytest</code> real en tu computador (<code>pip install pytest</code> y luego <code>pytest -v</code>) es que <code>pytest</code> real además reescribe el AST de cada <code>assert</code> para mostrar diferencias ricas sin escribir mensajes manuales. Descubre archivos <code>test_*.py</code> en carpetas y gestiona plugins y <em>fixtures</em> por inyección automática.</p>
 
       <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
@@ -104,7 +109,7 @@ print("Parametrización y verificación de excepciones: OK")</textarea>
       </div>
 
       <h2>3. Errores reales: <code>AssertionError</code> y pruebas que pasan por casualidad</h2>
-      <p>Un peligro silencioso al escribir pruebas es crear una prueba que pasa incluso cuando el código está roto (por ejemplo, olvidar el <code>assert</code>, escribir <code>assert True</code> o probar solo el caso trivial <code>0 + 0 == 0</code>). Una buena suite de pruebas debe <strong>fallar</strong> cuando introduces un defecto deliberado (un <em>mutante</em>) en la función probada.</p>
+      <p>Un peligro silencioso al escribir pruebas es crear una prueba que pasa incluso cuando el código está roto (por ejemplo. Olvidar el <code>assert</code>, escribir <code>assert True</code> o probar solo el caso trivial <code>0 + 0 == 0</code>). Una buena suite de pruebas debe <strong>fallar</strong> cuando introduces un defecto deliberado (un <em>mutante</em>) en la función probada.</p>
 
       <div class="code-playground" data-filename="error_assertion_real.py" data-expected-error="AssertionError">
         <textarea class="code-editor" spellcheck="false">esperado = 9000

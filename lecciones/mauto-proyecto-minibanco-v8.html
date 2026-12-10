@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Proyecto: Mini Banco v8 — Interfaz CLI con argparse sobre JSON y SQLite — LibroInteractivo</title>
-  <meta name="description" content="Proyecto: Mini Banco v8 — Interfaz CLI con argparse sobre JSON y SQLite ⏱ Tiempo estimado: 50 min 📌 Prerrequisito: Mini Banco v7 (MDB) y Scripts..." />
+  <meta name="description" content="Proyecto: Mini Banco v8 — Interfaz CLI con argparse sobre JSON y SQLite ⚡ En 30 segundos En esta lección verás 1. Diseño de subcomandos y compatibilidad..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/mauto-proyecto-minibanco-v8.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Proyecto: Mini Banco v8 — Interfaz CLI con argparse sobre JSON y SQLite — LibroInteractivo" />
-  <meta property="og:description" content="Proyecto: Mini Banco v8 — Interfaz CLI con argparse sobre JSON y SQLite ⏱ Tiempo estimado: 50 min 📌 Prerrequisito: Mini Banco v7 (MDB) y Scripts..." />
+  <meta property="og:description" content="Proyecto: Mini Banco v8 — Interfaz CLI con argparse sobre JSON y SQLite ⚡ En 30 segundos En esta lección verás 1. Diseño de subcomandos y compatibilidad..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/mauto-proyecto-minibanco-v8.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Proyecto: Mini Banco v8 — Interfaz CLI con argparse sobre JSON y SQLite — LibroInteractivo" />
-  <meta name="twitter:description" content="Proyecto: Mini Banco v8 — Interfaz CLI con argparse sobre JSON y SQLite ⏱ Tiempo estimado: 50 min 📌 Prerrequisito: Mini Banco v7 (MDB) y Scripts..." />
+  <meta name="twitter:description" content="Proyecto: Mini Banco v8 — Interfaz CLI con argparse sobre JSON y SQLite ⚡ En 30 segundos En esta lección verás 1. Diseño de subcomandos y compatibilidad..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Proyecto: Mini Banco v8 — Interfaz CLI con argparse sobre JSON y SQLite","description":"Proyecto: Mini Banco v8 — Interfaz CLI con argparse sobre JSON y SQLite ⏱ Tiempo estimado: 50 min 📌 Prerrequisito: Mini Banco v7 (MDB) y Scripts...","url":"https://nicojjl.github.io/python-book-es/lecciones/mauto-proyecto-minibanco-v8.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Proyecto: Mini Banco v8 — Interfaz CLI con argparse sobre JSON y SQLite","description":"Proyecto: Mini Banco v8 — Interfaz CLI con argparse sobre JSON y SQLite ⚡ En 30 segundos En esta lección verás 1. Diseño de subcomandos y compatibilidad...","url":"https://nicojjl.github.io/python-book-es/lecciones/mauto-proyecto-minibanco-v8.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#mauto-proyecto-minibanco-v8" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -35,6 +35,11 @@
       <p><strong>Nota:</strong> Puedes leer esta página sin JavaScript. Actívalo para usar las actividades interactivas.</p>
     </noscript>
     <h1>Proyecto: Mini Banco v8 — Interfaz CLI con argparse sobre JSON y SQLite</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Diseño de subcomandos y compatibilidad v7 → v8, 2. Demostración integrada sobre repositorio en memoria y SQLite y 3. Exportación idempotente y pruebas de código de salida.</p>
+</section>
+
 <section class="lesson-meta" aria-label="Metadatos de la lección">
   <div class="lesson-meta-row">
     <span class="lesson-meta-pill">⏱ Tiempo estimado: 50 min</span>
@@ -65,8 +70,8 @@
     <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> <code>main</code> devuelve un código distinto de <code>0</code> (error de saldo insuficiente) y el saldo de <code>CL-01</code> permanece intacto en $5.000.</p>
   </div>
 </details>
-<p>¿Por qué insistimos en desacoplar la interfaz CLI (<code>argparse</code>) del motor de persistencia (<code>RepoMemoria</code> o <code>RepositorioSQLite</code>)? Porque en el mundo real los programas evolucionan por capas: hoy un script local guarda cuentas en un archivo JSON para pruebas rápidas, mañana migra a una base SQLite transaccional y pasado mañana puede exponerse como API web. Al mantener un contrato uniforme entre <code>main(argv=None, repo=None)</code> y el repositorio, ni un solo subcomando necesita saber si los datos viven en memoria, en un archivo JSON o en tablas SQL.</p>
-<p>Fíjate también en cómo el manejo de errores respeta las reglas de negocio de ambos mundos: cuando alguien intenta retirar más saldo del disponible o consultar una cuenta inexistente, el repositorio lanza <code>ValueError</code> o <code>KeyError</code> (o SQLite dispara <code>sqlite3.IntegrityError</code>). La CLI intercepta esas excepciones del dominio, imprime un mensaje limpio en <code>sys.stderr</code> y retorna código <code>1</code> sin dejar cambios parciales ni escribir mensajes de error en <code>stdout</code>.</p>
+<p>¿Por qué insistimos en desacoplar la interfaz CLI (<code>argparse</code>) del motor de persistencia (<code>RepoMemoria</code> o <code>RepositorioSQLite</code>)? Porque en el mundo real los programas evolucionan por capas: hoy un script local guarda cuentas en un archivo JSON para pruebas rápidas. Mañana migra a una base SQLite transaccional y pasado mañana puede exponerse como API web. Al mantener un contrato uniforme entre <code>main(argv=None, repo=None)</code> y el repositorio, ni un solo subcomando necesita saber si los datos viven en memoria, en un archivo JSON o en tablas SQL.</p>
+<p>Fíjate también en cómo el manejo de errores respeta las reglas de negocio de ambos mundos: cuando alguien intenta retirar más saldo del disponible o consultar una cuenta inexistente. El repositorio lanza <code>ValueError</code> o <code>KeyError</code> (o SQLite dispara <code>sqlite3.IntegrityError</code>). La CLI intercepta esas excepciones del dominio, imprime un mensaje limpio en <code>sys.stderr</code> y retorna código <code>1</code> sin dejar cambios parciales ni escribir mensajes de error en <code>stdout</code>.</p>
 <h2>2. Demostración integrada sobre repositorio en memoria y SQLite</h2>
 <div class="code-playground" data-filename="minibanco_v8_cli_demo.py">
   <textarea class="code-editor" spellcheck="false">import argparse
@@ -151,7 +156,7 @@ print("Saldo:    ", main(["saldo", "--cuenta", "CL-01"], repo))</textarea>
 </div>
 <p>En el ejemplo anterior ejecutamos <code>depositar</code>, un retiro fallido por sobregiro y una consulta de <code>saldo</code> sobre <code>RepoMemoria</code>. Si reemplazas ese objeto por una instancia de <code>RepositorioSQLite</code> (vista en la ruta de Bases de datos), el código de <code>main</code> funciona exactamente igual sin cambiar ni una coma. El depósito suma en la transacción SQLite, el retiro excesivo es rechazado por la restricción <code>CHECK (saldo >= 0)</code> dejando el saldo intacto, y la consulta final refleja el saldo exacto.</p>
 <h2>3. Exportación idempotente y pruebas de código de salida</h2>
-<p>Al exportar cuentas a CSV con <code>exportar --salida ruta.csv</code>, sobrescribir el archivo de reporte con los mismos datos ordenados por <code>id</code> garantiza que ejecutar el comando dos veces produzca exactamente el mismo archivo byte por byte (idempotencia).</p>
+<p>Al exportar cuentas a CSV con <code>exportar --salida ruta.csv</code>. Sobrescribir el archivo de reporte con los mismos datos ordenados por <code>id</code> garantiza que ejecutar el comando dos veces produzca exactamente el mismo archivo byte por byte (idempotencia).</p>
 <div class="code-playground" data-filename="minibanco_v8_exportar_idempotente.py">
   <textarea class="code-editor" spellcheck="false">import csv
 from pathlib import Path

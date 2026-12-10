@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 1. Representación y comparaciones — LibroInteractivo</title>
-  <meta name="description" content="Módulo 13 · Lección 1: Representación y comparaciones ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Clases y métodos (M8-L2) y Proyecto Integrador 4: Mini..." />
+  <meta name="description" content="Módulo 13 · Lección 1: Representación y comparaciones ⚡ En 30 segundos En esta lección verás 1. Representación legible: __repr__ frente a __str__, 2...." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m13-leccion-1.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 1. Representación y comparaciones — LibroInteractivo" />
-  <meta property="og:description" content="Módulo 13 · Lección 1: Representación y comparaciones ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Clases y métodos (M8-L2) y Proyecto Integrador 4: Mini..." />
+  <meta property="og:description" content="Módulo 13 · Lección 1: Representación y comparaciones ⚡ En 30 segundos En esta lección verás 1. Representación legible: __repr__ frente a __str__, 2...." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m13-leccion-1.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 1. Representación y comparaciones — LibroInteractivo" />
-  <meta name="twitter:description" content="Módulo 13 · Lección 1: Representación y comparaciones ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Clases y métodos (M8-L2) y Proyecto Integrador 4: Mini..." />
+  <meta name="twitter:description" content="Módulo 13 · Lección 1: Representación y comparaciones ⚡ En 30 segundos En esta lección verás 1. Representación legible: __repr__ frente a __str__, 2...." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 1. Representación y comparaciones","description":"Módulo 13 · Lección 1: Representación y comparaciones ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Clases y métodos (M8-L2) y Proyecto Integrador 4: Mini...","url":"https://nicojjl.github.io/python-book-es/lecciones/m13-leccion-1.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 1. Representación y comparaciones","description":"Módulo 13 · Lección 1: Representación y comparaciones ⚡ En 30 segundos En esta lección verás 1. Representación legible: __repr__ frente a __str__, 2....","url":"https://nicojjl.github.io/python-book-es/lecciones/m13-leccion-1.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m13-leccion-1" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -36,6 +36,11 @@
     </noscript>
     
       <h1>Módulo 13 · Lección 1: Representación y comparaciones</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Representación legible: __repr__ frente a __str__, 2. Comparaciones de valor: __eq__, __lt__ y NotImplemented y 3. Comparación por defecto y cuándo sí implementar __hash__.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -90,7 +95,7 @@ print("Dentro de una lista (usa __repr__):", [pago])</textarea>
       </div>
 
       <h2>2. Comparaciones de valor: <code>__eq__</code>, <code>__lt__</code> y <code>NotImplemented</code></h2>
-      <p>Sin <code>__eq__</code>, dos instancias creadas por separado —como <code>Dinero(5000, "CLP")</code> y <code>Dinero(5000, "CLP")</code>— no se consideran iguales porque ocupan lugares distintos en memoria. Al implementar <code>__eq__(self, otro)</code> decides qué significa igualdad de valor. Si <code>otro</code> no es una instancia compatible, el patrón profesional es <code>return NotImplemented</code> (nunca <code>raise NotImplementedError</code>): eso avisa a Python que consulte al otro operando y, si ninguno sabe compararse, devuelva <code>False</code> en <code>==</code> o lance <code>TypeError</code> limpio en <code>&lt;</code>.</p>
+      <p>Sin <code>__eq__</code>, dos instancias creadas por separado —como <code>Dinero(5000, "CLP")</code> y <code>Dinero(5000, "CLP")</code>— no se consideran iguales porque ocupan lugares distintos en memoria. Al implementar <code>__eq__(self, otro)</code> decides qué significa igualdad de valor. Si <code>otro</code> no es una instancia compatible, el patrón profesional es <code>return NotImplemented</code> (nunca <code>raise NotImplementedError</code>): eso avisa a Python que consulte al otro operando y. Si ninguno sabe compararse, devuelva <code>False</code> en <code>==</code> o lance <code>TypeError</code> limpio en <code>&lt;</code>.</p>
       <p>Para ordenar objetos con <code>sorted()</code> basta definir <code>__eq__</code> y <code>__lt__</code> (menor que). Si quieres los seis operadores (<code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>==</code>, <code>!=</code>) sin repetir código, decora tu clase con <code>@functools.total_ordering</code>.</p>
 
       <details class="predict-box">
@@ -136,7 +141,7 @@ print("Ordenados:", sorted([c, a, d]))</textarea>
       </div>
 
       <p>Piensa en el modelo mental detrás de las comparaciones en Python: cuando escribes <code>a == b</code>, Python intenta primero <code>a.__eq__(b)</code>. Si ese método devuelve <code>NotImplemented</code>, Python da la vuelta a la operación e intenta <code>b.__eq__(a)</code>. Solo si ambos responden <code>NotImplemented</code>, Python recurre a comparar identidad (<code>a is b</code>). Con <code>a &lt; b</code> ocurre el mismo mecanismo reflejado: si <code>a.__lt__(b)</code> devuelve <code>NotImplemented</code>, Python intenta <code>b.__gt__(a)</code> antes de lanzar un <code>TypeError</code> limpio.</p>
-      <p>En la práctica profesional de equipos que mantienen sistemas financieros, escribir un buen <code>__repr__</code> ahorra horas de depuración. Cuando una prueba unitaria de <code>unittest</code> falla con <code>AssertionError</code> o cuando inspeccionas una lista de cien transacciones en la consola, ver <code>Dinero(15000, 'CLP') != Dinero(1500, 'CLP')</code> te señala el error en dos segundos. En cambio, el formato por defecto de dirección de memoria te obliga a abrir un depurador paso a paso. Y recuerda: si tu clase representa un valor que nunca debería cambiar después de crearse —como una fracción matemática simplificada o un monto con moneda—, conviene dejarla inmutable y definir <code>__hash__</code> devolviendo <code>hash((self.monto, self.moneda))</code> para poder usarla como clave de diccionario o dentro de un conjunto sin sorpresas. Con esta base sólida, tus objetos ya participan de forma natural en listas ordenadas, tablas de búsqueda, reportes legibles y pruebas unitarias expresivas, dejando atrás para siempre las salidas crípticas de direcciones de memoria. Recuerda también que en Python el operador <code>!=</code> se deriva automáticamente de <code>__eq__</code>, por lo que nunca necesitas escribir <code>__ne__</code> manualmente salvo en casos muy excepcionales. Adoptar <code>__repr__</code>, <code>__str__</code> y comparaciones por valor desde el inicio vuelve cualquier clase mucho más fácil de depurar, probar y reutilizar en el resto del libro.</p>
+      <p>En la práctica profesional de equipos que mantienen sistemas financieros, escribir un buen <code>__repr__</code> ahorra horas de depuración. Cuando una prueba unitaria de <code>unittest</code> falla con <code>AssertionError</code> o cuando inspeccionas una lista de cien transacciones en la consola, ver <code>Dinero(15000, 'CLP') != Dinero(1500, 'CLP')</code> te señala el error en dos segundos. En cambio, el formato por defecto de dirección de memoria te obliga a abrir un depurador paso a paso. Y recuerda: si tu clase representa un valor que nunca debería cambiar después de crearse —como una fracción matemática simplificada o un monto con moneda—. Conviene dejarla inmutable y definir <code>__hash__</code> devolviendo <code>hash((self.monto, self.moneda))</code> para poder usarla como clave de diccionario o dentro de un conjunto sin sorpresas. Con esta base sólida, tus objetos ya participan de forma natural en listas ordenadas, tablas de búsqueda, reportes legibles y pruebas unitarias expresivas, dejando atrás para siempre las salidas crípticas de direcciones de memoria. Recuerda también que en Python el operador <code>!=</code> se deriva automáticamente de <code>__eq__</code>, por lo que nunca necesitas escribir <code>__ne__</code> manualmente salvo en casos muy excepcionales. Adoptar <code>__repr__</code>, <code>__str__</code> y comparaciones por valor desde el inicio vuelve cualquier clase mucho más fácil de depurar, probar y reutilizar en el resto del libro.</p>
 
       <h3>Visualizador interactivo de métodos especiales</h3>
       <div id="m13-vector-demo" class="viz-card"></div>
@@ -157,7 +162,13 @@ print("Ordenados:", sorted([c, a, d]))</textarea>
 conjunto = {Dinero(1000)}</textarea>
       </div>
 
-      <h2>3. Comparación por defecto y cuándo sí implementar <code>__hash__</code></h2>
+      
+<details class="checkpoint-box">
+  <summary>🔎 Punto de control: comprueba lo leído</summary>
+  <p><strong>Pregunta de recuperación:</strong> ¿Cuál es la regla principal de <em>2. Comparaciones de valor: __eq__, __lt__ y NotImplemented</em> y cuándo conviene aplicarla?</p>
+  <p class="checkpoint-ans">Resume en voz alta qué entrada recibe, qué condición o transformación aplica y qué resultado devuelve.</p>
+</details>
+<h2>3. Comparación por defecto y cuándo sí implementar <code>__hash__</code></h2>
       <p>Observa también qué ocurre cuando intentas comparar con <code>&lt;</code> dos instancias de una clase que no definió <code>__lt__</code>: Python 3.12 detiene el programa con <code>TypeError: '&lt;' not supported between instances of 'Punto' and 'Punto'</code>. Solo debes definir <code>__hash__</code> en objetos <strong>inmutables</strong> (cuyos atributos no cambien tras la creación); si un objeto cambiara después de entrar en un <code>set</code>, quedaría perdido en la tabla hash.</p>
 
       <div class="callout callout-trap">

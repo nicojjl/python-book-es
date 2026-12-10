@@ -1,8 +1,11 @@
 
       <h1>Resumen del Módulo 5 — Diccionarios y Anidamiento</h1>
-      <p>
-        En este módulo incorporaste una de las estructuras más versátiles de Python: el <strong>diccionario</strong> (<code>dict</code>). Aprendiste a asociar claves inmutables (<em>hashables</em>) con valores de cualquier tipo para consultar datos en tiempo promedio constante <code>O(1)</code>, a evitar <code>KeyError</code> mediante <code>.get(clave, default)</code> y <code>.pop(clave, default)</code>, y a fusionar configuraciones sin mutar los originales con el operador <code>|</code>.
-      </p>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás Insignias del Módulo 5, Hoja de trucos (Cheat Sheet) del Módulo 5 y Mini quiz final (10 preguntas).</p>
+</section>
+
+      <p>En este módulo incorporaste una de las estructuras más versátiles de Python: el <strong>diccionario</strong> (<code>dict</code>). Aprendiste a asociar claves inmutables (<em>hashables</em>) con valores de cualquier tipo para consultar datos en tiempo promedio constante <code>O(1)</code>, a evitar <code>KeyError</code> mediante <code>.get(clave, default)</code> y <code>.pop(clave, default)</code>. Además, a fusionar configuraciones sin mutar los originales con el operador <code>|</code>.</p>
       <p>
         También dominaste el recorrido de vistas dinámicas (<code>.items()</code>, <code>.keys()</code>, <code>.values()</code>), el ordenamiento de reportes por clave o por valor mediante tuplas <code>(valor, clave)</code>. También incorporaste la deduplicación determinista con <code>sorted(set(d.values()))</code> y la prevención de <code>RuntimeError: dictionary changed size during iteration</code> congelando las claves con <code>list(d.keys())</code>.
       </p>
@@ -59,17 +62,17 @@
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">1. ¿Qué símbolos delimitan un diccionario en Python?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: «Corchetes [] con pares separados por comas» no responde a lo planteado en «¿Qué símbolos delimitan un diccionario en Python?». La respuesta correcta se apoya en «Llaves {} con pares clave: valor» (revisa el Módulo 5)."><input type="radio" name="m5q1" value="a" /> Corchetes <code>[]</code> con pares separados por comas.</label>
+            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Corchetes [] con pares separados por comas» no responde a lo planteado en «¿Qué símbolos delimitan un diccionario en Python?». La respuesta correcta se apoya en «Llaves {} con pares clave: valor» (revisa el Módulo 5)."><input type="radio" name="m5q1" value="a" /> Corchetes <code>[]</code> con pares separados por comas.</label>
             <label class="quiz-option" data-feedback="¡Correcto! «Llaves {} con pares clave: valor» es la respuesta exacta para: ¿Qué símbolos delimitan un diccionario en Python?"><input type="radio" name="m5q1" value="b" /> Llaves <code>{}</code> con pares <code>clave: valor</code>.</label>
-            <label class="quiz-option" data-feedback="Incorrecto: «Paréntesis () con pares clave y valor» no responde a lo planteado en «¿Qué símbolos delimitan un diccionario en Python?». La respuesta correcta se apoya en «Llaves {} con pares clave: valor» (revisa el Módulo 5)."><input type="radio" name="m5q1" value="c" /> Paréntesis <code>()</code> con pares clave y valor.</label>
+            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Paréntesis () con pares clave y valor» no responde a lo planteado en «¿Qué símbolos delimitan un diccionario en Python?». La respuesta correcta se apoya en «Llaves {} con pares clave: valor» (revisa el Módulo 5)."><input type="radio" name="m5q1" value="c" /> Paréntesis <code>()</code> con pares clave y valor.</label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="c">
           <div class="quiz-question-title">2. ¿Qué error ocurre si intentas leer <code>d["clave_inexistente"]</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: «IndexError» no responde a lo planteado en «¿Qué error ocurre si intentas leer d[&quot;clave_inexistente&quot;]?». La respuesta correcta se apoya en «KeyError» (revisa el Módulo 5)."><input type="radio" name="m5q2" value="a" /> <code>IndexError</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: «ValueError» no responde a lo planteado en «¿Qué error ocurre si intentas leer d[&quot;clave_inexistente&quot;]?». La respuesta correcta se apoya en «KeyError» (revisa el Módulo 5)."><input type="radio" name="m5q2" value="b" /> <code>ValueError</code></label>
+            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «IndexError» no responde a lo planteado en «¿Qué error ocurre si intentas leer d[&quot;clave_inexistente&quot;]?». La respuesta correcta se apoya en «KeyError» (revisa el Módulo 5)."><input type="radio" name="m5q2" value="a" /> <code>IndexError</code></label>
+            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «ValueError» no responde a lo planteado en «¿Qué error ocurre si intentas leer d[&quot;clave_inexistente&quot;]?». La respuesta correcta se apoya en «KeyError» (revisa el Módulo 5)."><input type="radio" name="m5q2" value="b" /> <code>ValueError</code></label>
             <label class="quiz-option" data-feedback="¡Correcto! «KeyError» es la respuesta exacta para: ¿Qué error ocurre si intentas leer d[&quot;clave_inexistente&quot;]?"><input type="radio" name="m5q2" value="c" /> <code>KeyError</code></label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
@@ -78,25 +81,25 @@
           <div class="quiz-question-title">3. ¿Para qué sirve <code>d.get("puntos", 0)</code>?</div>
           <div class="quiz-options">
             <label class="quiz-option" data-feedback="¡Correcto! «Devuelve el valor de &quot;puntos&quot; o 0 si la clave no existe» es la respuesta exacta para: ¿Para qué sirve d.get(&quot;puntos&quot;, 0)?"><input type="radio" name="m5q3" value="a" /> Devuelve el valor de <code>"puntos"</code> o <code>0</code> si la clave no existe.</label>
-            <label class="quiz-option" data-feedback="Incorrecto: «Elimina la clave &quot;puntos&quot; y devuelve 0 si ya no existía» no responde a lo planteado en «¿Para qué sirve d.get(&quot;puntos&quot;, 0)?». La respuesta correcta se apoya en «Devuelve el valor de &quot;puntos&quot; o 0 si la clave no existe» (revisa el Módulo 5)."><input type="radio" name="m5q3" value="b" /> Elimina la clave <code>"puntos"</code> y devuelve <code>0</code> si ya no existía.</label>
-            <label class="quiz-option" data-feedback="Incorrecto: «Ordena el diccionario por sus valores de menor a mayor» no responde a lo planteado en «¿Para qué sirve d.get(&quot;puntos&quot;, 0)?». La respuesta correcta se apoya en «Devuelve el valor de &quot;puntos&quot; o 0 si la clave no existe» (revisa el Módulo 5)."><input type="radio" name="m5q3" value="c" /> Ordena el diccionario por sus valores de menor a mayor.</label>
+            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Elimina la clave &quot;puntos&quot; y devuelve 0 si ya no existía» no responde a lo planteado en «¿Para qué sirve d.get(&quot;puntos&quot;, 0)?». La respuesta correcta se apoya en «Devuelve el valor de &quot;puntos&quot; o 0 si la clave no existe» (revisa el Módulo 5)."><input type="radio" name="m5q3" value="b" /> Elimina la clave <code>"puntos"</code> y devuelve <code>0</code> si ya no existía.</label>
+            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Ordena el diccionario por sus valores de menor a mayor» no responde a lo planteado en «¿Para qué sirve d.get(&quot;puntos&quot;, 0)?». La respuesta correcta se apoya en «Devuelve el valor de &quot;puntos&quot; o 0 si la clave no existe» (revisa el Módulo 5)."><input type="radio" name="m5q3" value="c" /> Ordena el diccionario por sus valores de menor a mayor.</label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">4. ¿Cómo eliminas permanentemente una clave de un diccionario?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: «d.remove(&quot;clave&quot;)» no responde a lo planteado en «¿Cómo eliminas permanentemente una clave de un diccionario?». La respuesta correcta se apoya en «del d[&quot;clave&quot;]» (revisa el Módulo 5)."><input type="radio" name="m5q4" value="a" /> <code>d.remove("clave")</code></label>
+            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «d.remove(&quot;clave&quot;)» no responde a lo planteado en «¿Cómo eliminas permanentemente una clave de un diccionario?». La respuesta correcta se apoya en «del d[&quot;clave&quot;]» (revisa el Módulo 5)."><input type="radio" name="m5q4" value="a" /> <code>d.remove("clave")</code></label>
             <label class="quiz-option" data-feedback="¡Correcto! «del d[&quot;clave&quot;]» es la respuesta exacta para: ¿Cómo eliminas permanentemente una clave de un diccionario?"><input type="radio" name="m5q4" value="b" /> <code>del d["clave"]</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: «d[&quot;clave&quot;] = del» no responde a lo planteado en «¿Cómo eliminas permanentemente una clave de un diccionario?». La respuesta correcta se apoya en «del d[&quot;clave&quot;]» (revisa el Módulo 5)."><input type="radio" name="m5q4" value="c" /> <code>d["clave"] = del</code></label>
+            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «d[&quot;clave&quot;] = del» no responde a lo planteado en «¿Cómo eliminas permanentemente una clave de un diccionario?». La respuesta correcta se apoya en «del d[&quot;clave&quot;]» (revisa el Módulo 5)."><input type="radio" name="m5q4" value="c" /> <code>d["clave"] = del</code></label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="c">
           <div class="quiz-question-title">5. ¿Qué método recorre tanto las claves como los valores al mismo tiempo?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: «d.keys()» no responde a lo planteado en «¿Qué método recorre tanto las claves como los valores al mismo tiempo?». La respuesta correcta se apoya en «d.items()» (revisa el Módulo 5)."><input type="radio" name="m5q5" value="a" /> <code>d.keys()</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: «d.values()» no responde a lo planteado en «¿Qué método recorre tanto las claves como los valores al mismo tiempo?». La respuesta correcta se apoya en «d.items()» (revisa el Módulo 5)."><input type="radio" name="m5q5" value="b" /> <code>d.values()</code></label>
+            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «d.keys()» no responde a lo planteado en «¿Qué método recorre tanto las claves como los valores al mismo tiempo?». La respuesta correcta se apoya en «d.items()» (revisa el Módulo 5)."><input type="radio" name="m5q5" value="a" /> <code>d.keys()</code></label>
+            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «d.values()» no responde a lo planteado en «¿Qué método recorre tanto las claves como los valores al mismo tiempo?». La respuesta correcta se apoya en «d.items()» (revisa el Módulo 5)."><input type="radio" name="m5q5" value="b" /> <code>d.values()</code></label>
             <label class="quiz-option" data-feedback="¡Correcto! «d.items()» es la respuesta exacta para: ¿Qué método recorre tanto las claves como los valores al mismo tiempo?"><input type="radio" name="m5q5" value="c" /> <code>d.items()</code></label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
@@ -105,25 +108,25 @@
           <div class="quiz-question-title">6. Si haces <code>for x in diccionario:</code>, ¿qué recibe <code>x</code>?</div>
           <div class="quiz-options">
             <label class="quiz-option" data-feedback="¡Correcto! «Cada clave del diccionario (equivale a .keys())» es la respuesta exacta para: Si haces for x in diccionario:, ¿qué recibe x?"><input type="radio" name="m5q6" value="a" /> Cada clave del diccionario (equivale a <code>.keys()</code>).</label>
-            <label class="quiz-option" data-feedback="Incorrecto: «Cada valor asociado a las claves (equivale a .values())» no responde a lo planteado en «Si haces for x in diccionario:, ¿qué recibe x?». La respuesta correcta se apoya en «Cada clave del diccionario (equivale a .keys())» (revisa el Módulo 5)."><input type="radio" name="m5q6" value="b" /> Cada valor asociado a las claves (equivale a <code>.values()</code>).</label>
-            <label class="quiz-option" data-feedback="Incorrecto: «Un número de índice» no responde a lo planteado en «Si haces for x in diccionario:, ¿qué recibe x?». La respuesta correcta se apoya en «Cada clave del diccionario (equivale a .keys())» (revisa el Módulo 5)."><input type="radio" name="m5q6" value="c" /> Un número de índice.</label>
+            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Cada valor asociado a las claves (equivale a .values())» no responde a lo planteado en «Si haces for x in diccionario:, ¿qué recibe x?». La respuesta correcta se apoya en «Cada clave del diccionario (equivale a .keys())» (revisa el Módulo 5)."><input type="radio" name="m5q6" value="b" /> Cada valor asociado a las claves (equivale a <code>.values()</code>).</label>
+            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Un número de índice» no responde a lo planteado en «Si haces for x in diccionario:, ¿qué recibe x?». La respuesta correcta se apoya en «Cada clave del diccionario (equivale a .keys())» (revisa el Módulo 5)."><input type="radio" name="m5q6" value="c" /> Un número de índice.</label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">7. ¿Cómo recorres las claves en orden alfabético?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: «for k in d.sort():» no responde a lo planteado en «¿Cómo recorres las claves en orden alfabético?». La respuesta correcta se apoya en «for k in sorted(d.keys()):» (revisa el Módulo 5)."><input type="radio" name="m5q7" value="a" /> <code>for k in d.sort():</code></label>
+            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «for k in d.sort():» no responde a lo planteado en «¿Cómo recorres las claves en orden alfabético?». La respuesta correcta se apoya en «for k in sorted(d.keys()):» (revisa el Módulo 5)."><input type="radio" name="m5q7" value="a" /> <code>for k in d.sort():</code></label>
             <label class="quiz-option" data-feedback="¡Correcto! «for k in sorted(d.keys()):» es la respuesta exacta para: ¿Cómo recorres las claves en orden alfabético?"><input type="radio" name="m5q7" value="b" /> <code>for k in sorted(d.keys()):</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: «for k in d.reverse():» no responde a lo planteado en «¿Cómo recorres las claves en orden alfabético?». La respuesta correcta se apoya en «for k in sorted(d.keys()):» (revisa el Módulo 5)."><input type="radio" name="m5q7" value="c" /> <code>for k in d.reverse():</code></label>
+            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «for k in d.reverse():» no responde a lo planteado en «¿Cómo recorres las claves en orden alfabético?». La respuesta correcta se apoya en «for k in sorted(d.keys()):» (revisa el Módulo 5)."><input type="radio" name="m5q7" value="c" /> <code>for k in d.reverse():</code></label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="c">
           <div class="quiz-question-title">8. ¿Qué función elimina valores duplicados al recorrer <code>d.values()</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: «list()» no responde a lo planteado en «¿Qué función elimina valores duplicados al recorrer d.values()?». La respuesta correcta se apoya en «set()» (revisa el Módulo 5)."><input type="radio" name="m5q8" value="a" /> <code>list()</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: «tuple()» no responde a lo planteado en «¿Qué función elimina valores duplicados al recorrer d.values()?». La respuesta correcta se apoya en «set()» (revisa el Módulo 5)."><input type="radio" name="m5q8" value="b" /> <code>tuple()</code></label>
+            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «list()» no responde a lo planteado en «¿Qué función elimina valores duplicados al recorrer d.values()?». La respuesta correcta se apoya en «set()» (revisa el Módulo 5)."><input type="radio" name="m5q8" value="a" /> <code>list()</code></label>
+            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «tuple()» no responde a lo planteado en «¿Qué función elimina valores duplicados al recorrer d.values()?». La respuesta correcta se apoya en «set()» (revisa el Módulo 5)."><input type="radio" name="m5q8" value="b" /> <code>tuple()</code></label>
             <label class="quiz-option" data-feedback="¡Correcto! «set()» es la respuesta exacta para: ¿Qué función elimina valores duplicados al recorrer d.values()?"><input type="radio" name="m5q8" value="c" /> <code>set()</code></label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
@@ -132,17 +135,45 @@
           <div class="quiz-question-title">9. ¿Qué estructura representa mejor "una persona con varios lugares favoritos"?</div>
           <div class="quiz-options">
             <label class="quiz-option" data-feedback="¡Correcto! «Una lista dentro de un diccionario ({&quot;ana&quot;: [&quot;valdivia&quot;, &quot;chiloé&quot;]})» es la respuesta exacta para: ¿Qué estructura representa mejor &quot;una persona con varios lugares favoritos&quot;?"><input type="radio" name="m5q9" value="a" /> Una lista dentro de un diccionario (<code>{"ana": ["valdivia", "chiloé"]}</code>).</label>
-            <label class="quiz-option" data-feedback="Incorrecto: «Una tupla vacía por cada persona ((&quot;ana&quot;, ())) sin admitir cambios» no responde a lo planteado en «¿Qué estructura representa mejor &quot;una persona con varios lugares favoritos&quot;?». La respuesta correcta se apoya en «Una lista dentro de un diccionario ({&quot;ana&quot;: [&quot;valdivia&quot;, &quot;chiloé&quot;]})» (revisa el Módulo 5)."><input type="radio" name="m5q9" value="b" /> Una tupla vacía por cada persona (<code>("ana", ())</code>) sin admitir cambios.</label>
-            <label class="quiz-option" data-feedback="Incorrecto: «Un contador entero con el total de destinos» no responde a lo planteado en «¿Qué estructura representa mejor &quot;una persona con varios lugares favoritos&quot;?». La respuesta correcta se apoya en «Una lista dentro de un diccionario ({&quot;ana&quot;: [&quot;valdivia&quot;, &quot;chiloé&quot;]})» (revisa el Módulo 5)."><input type="radio" name="m5q9" value="c" /> Un contador entero con el total de destinos.</label>
+            <label class="quiz-option" data-misconception="ignorar-inmutabilidad" data-feedback="Incorrecto: «Una tupla vacía por cada persona ((&quot;ana&quot;, ())) sin admitir cambios» no responde a lo planteado en «¿Qué estructura representa mejor &quot;una persona con varios lugares favoritos&quot;?». La respuesta correcta se apoya en «Una lista dentro de un diccionario ({&quot;ana&quot;: [&quot;valdivia&quot;, &quot;chiloé&quot;]})» (revisa el Módulo 5)."><input type="radio" name="m5q9" value="b" /> Una tupla vacía por cada persona (<code>("ana", ())</code>) sin admitir cambios.</label>
+            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: «Un contador entero con el total de destinos» no responde a lo planteado en «¿Qué estructura representa mejor &quot;una persona con varios lugares favoritos&quot;?». La respuesta correcta se apoya en «Una lista dentro de un diccionario ({&quot;ana&quot;: [&quot;valdivia&quot;, &quot;chiloé&quot;]})» (revisa el Módulo 5)."><input type="radio" name="m5q9" value="c" /> Un contador entero con el total de destinos.</label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">10. ¿Qué herramienta clona de forma independiente un diccionario con listas anidadas adentro?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: «copia = original» no responde a lo planteado en «¿Qué herramienta clona de forma independiente un diccionario con listas anidadas adentro?». La respuesta correcta se apoya en «copy.deepcopy(original)» (revisa el Módulo 5)."><input type="radio" name="m5q10" value="a" /> <code>copia = original</code></label>
+            <label class="quiz-option" data-misconception="alias-o-referencia-compartida" data-feedback="Incorrecto: «copia = original» no responde a lo planteado en «¿Qué herramienta clona de forma independiente un diccionario con listas anidadas adentro?». La respuesta correcta se apoya en «copy.deepcopy(original)» (revisa el Módulo 5)."><input type="radio" name="m5q10" value="a" /> <code>copia = original</code></label>
             <label class="quiz-option" data-feedback="¡Correcto! «copy.deepcopy(original)» es la respuesta exacta para: ¿Qué herramienta clona de forma independiente un diccionario con listas anidadas adentro?"><input type="radio" name="m5q10" value="b" /> <code>copy.deepcopy(original)</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: «original.copy()» no responde a lo planteado en «¿Qué herramienta clona de forma independiente un diccionario con listas anidadas adentro?». La respuesta correcta se apoya en «copy.deepcopy(original)» (revisa el Módulo 5)."><input type="radio" name="m5q10" value="c" /> <code>original.copy()</code></label>
+            <label class="quiz-option" data-misconception="alias-o-referencia-compartida" data-feedback="Incorrecto: «original.copy()» no responde a lo planteado en «¿Qué herramienta clona de forma independiente un diccionario con listas anidadas adentro?». La respuesta correcta se apoya en «copy.deepcopy(original)» (revisa el Módulo 5)."><input type="radio" name="m5q10" value="c" /> <code>original.copy()</code></label>
+          </div><div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+
+        
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">11. (Diagnóstico) Si defines <code>def doble(n): print(n * 2)</code> sin <code>return</code>, ¿qué guarda <code>res = doble(4)</code>?</p>
+          <div class="quiz-options">
+            <label class="quiz-option" data-misconception="confundir-retorno-y-print" data-feedback="Es muy común creer que lo mostrado por <code>print</code> queda devuelto, pero <code>print</code> solo escribe en pantalla."><input type="radio" name="q-d8-m5-1" value="a" /> Guarda el número <code>8</code> dentro de la variable <code>res</code>.</label>
+            <label class="quiz-option" data-feedback="¡Correcto! Toda función que termina sin ejecutar un <code>return</code> devuelve <code>None</code> automáticamente."><input type="radio" name="q-d8-m5-1" value="b" /> Muestra <code>8</code> en pantalla y guarda <code>None</code> en <code>res</code>.</label>
+            <label class="quiz-option" data-misconception="confundir-retorno-y-print" data-feedback="Omitir <code>return</code> es totalmente válido en Python (por ejemplo en procedimientos); no produce error."><input type="radio" name="q-d8-m5-1" value="c" /> Lanza un <code>SyntaxError</code> porque toda función exige <code>return</code>.</label>
+          </div><div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">12. (Diagnóstico) ¿Qué ocurre si defines <code>def agregar(x, lista=[]): lista.append(x); return lista</code> y la llamas dos veces seguidas sin pasar <code>lista</code>?</p>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="¡Correcto! El valor por defecto <code>[]</code> se crea una sola vez al definir la función y se comparte entre llamadas."><input type="radio" name="q-d8-m5-2" value="a" /> La segunda llamada conserva lo agregado en la primera llamada.</label>
+            <label class="quiz-option" data-misconception="argumento-por-defecto-mutable" data-feedback="Es natural pensar que <code>lista=[]</code> crea una lista nueva en cada llamada, pero Python evalúa los valores por defecto al definir el <code>def</code>."><input type="radio" name="q-d8-m5-2" value="b" /> Cada llamada recibe siempre una lista vacía independiente.</label>
+            <label class="quiz-option" data-misconception="argumento-por-defecto-mutable" data-feedback="Python permite argumentos por defecto mutables sin error, aunque suele ser fuente de bugs si no usas <code>None</code>."><input type="radio" name="q-d8-m5-2" value="c" /> Lanza un <code>TypeError</code> porque no acepta listas por defecto.</label>
+          </div><div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">13. (Diagnóstico) Si tienes <code>total = 10</code> fuera y dentro de una función haces <code>total = 20</code> (sin <code>global</code>), ¿qué vale <code>total</code> fuera tras llamar a la función?</p>
+          <div class="quiz-options">
+            <label class="quiz-option" data-misconception="alcance-local-vs-global" data-feedback="Es tentador creer que reasignar el mismo nombre modifica la variable global, pero asignar dentro crea una variable local nueva."><input type="radio" name="q-d8-m5-3" value="a" /> Cambia a <code>20</code> porque comparten exactamente el mismo nombre.</label>
+            <label class="quiz-option" data-misconception="alcance-local-vs-global" data-feedback="Solo falla con <code>UnboundLocalError</code> si intentas leer <code>total</code> antes de asignarle dentro, no al asignarle directamente."><input type="radio" name="q-d8-m5-3" value="b" /> Lanza un <code>UnboundLocalError</code> al momento de definirla.</label>
+            <label class="quiz-option" data-feedback="¡Correcto! La asignación dentro de la función crea una variable local y deja intacta la variable global."><input type="radio" name="q-d8-m5-3" value="c" /> Sigue valiendo <code>10</code> porque dentro se creó una variable local.</label>
           </div><div class="quiz-feedback" aria-live="polite"></div>
         </div>
 

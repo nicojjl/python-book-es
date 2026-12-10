@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Proyecto: Mini Banco v5 — Ingesta de texto y reportes — LibroInteractivo</title>
-  <meta name="description" content="Proyecto: Mini Banco v5 — Ingesta de texto y reportes ⏱ Tiempo estimado: 45 min 📌 Prerrequisito: Mini Banco v4 (M16) y Proyecto Texto (M17-L5) Al..." />
+  <meta name="description" content="Proyecto: Mini Banco v5 — Ingesta de texto y reportes ⚡ En 30 segundos En esta lección verás 1. Qué hereda de Mini Banco v4 y qué añade v5, 2...." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m17-proyecto-minibanco-v5.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Proyecto: Mini Banco v5 — Ingesta de texto y reportes — LibroInteractivo" />
-  <meta property="og:description" content="Proyecto: Mini Banco v5 — Ingesta de texto y reportes ⏱ Tiempo estimado: 45 min 📌 Prerrequisito: Mini Banco v4 (M16) y Proyecto Texto (M17-L5) Al..." />
+  <meta property="og:description" content="Proyecto: Mini Banco v5 — Ingesta de texto y reportes ⚡ En 30 segundos En esta lección verás 1. Qué hereda de Mini Banco v4 y qué añade v5, 2...." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m17-proyecto-minibanco-v5.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Proyecto: Mini Banco v5 — Ingesta de texto y reportes — LibroInteractivo" />
-  <meta name="twitter:description" content="Proyecto: Mini Banco v5 — Ingesta de texto y reportes ⏱ Tiempo estimado: 45 min 📌 Prerrequisito: Mini Banco v4 (M16) y Proyecto Texto (M17-L5) Al..." />
+  <meta name="twitter:description" content="Proyecto: Mini Banco v5 — Ingesta de texto y reportes ⚡ En 30 segundos En esta lección verás 1. Qué hereda de Mini Banco v4 y qué añade v5, 2...." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Proyecto: Mini Banco v5 — Ingesta de texto y reportes","description":"Proyecto: Mini Banco v5 — Ingesta de texto y reportes ⏱ Tiempo estimado: 45 min 📌 Prerrequisito: Mini Banco v4 (M16) y Proyecto Texto (M17-L5) Al...","url":"https://nicojjl.github.io/python-book-es/lecciones/m17-proyecto-minibanco-v5.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Proyecto: Mini Banco v5 — Ingesta de texto y reportes","description":"Proyecto: Mini Banco v5 — Ingesta de texto y reportes ⚡ En 30 segundos En esta lección verás 1. Qué hereda de Mini Banco v4 y qué añade v5, 2....","url":"https://nicojjl.github.io/python-book-es/lecciones/m17-proyecto-minibanco-v5.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m17-proyecto-minibanco-v5" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -35,6 +35,11 @@
       <p><strong>Nota:</strong> Puedes leer esta página sin JavaScript. Actívalo para usar las actividades interactivas.</p>
     </noscript>
     <h1>Proyecto: Mini Banco v5 — Ingesta de texto y reportes</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Qué hereda de Mini Banco v4 y qué añade v5, 2. Demostración integrada sobre Mini Banco v4 y 3. Validación de casos borde en extractos reales.</p>
+</section>
+
 <section class="lesson-meta" aria-label="Metadatos de la lección">
   <div class="lesson-meta-row">
     <span class="lesson-meta-pill">⏱ Tiempo estimado: 45 min</span>
@@ -60,7 +65,7 @@
   <li><strong>Etapa 3 (Reporte tabular formateado):</strong> produce una cartola profesional alineada con <span lang="en">f-strings</span> (<code>:&lt;</code>, <code>:&gt;</code>, <code>:,d</code>) y glosas recortadas con <code>textwrap.shorten</code> para que ninguna columna se desborde.</li>
 </ul>
 
-<p>Esta evolución refleja un escenario muy frecuente en ingeniería de software real: el núcleo del negocio ya funciona y tiene pruebas sólidas (tu <code>IndiceCuentas</code> y las invariantes de Mini Banco v1–v4). Sin embargo, aparece un nuevo canal de entrada externo que no puedes controlar —en este caso, extractos de texto enviados por corresponsales o cajas vecinas—. Reescribir el núcleo desde cero introduciría regresiones innecesarias; en cambio, construir una <strong>capa adaptadora de texto</strong> delante de <code>IndiceCuentas</code> aísla toda la complejidad de Unicode, expresiones regulares y limpieza de glosas en funciones pequeñas, puras y fáciles de probar.</p>
+<p>Esta evolución refleja un escenario muy frecuente en ingeniería de software real: el núcleo del negocio ya funciona y tiene pruebas sólidas (tu <code>IndiceCuentas</code> y las invariantes de Mini Banco v1–v4). Sin embargo, aparece un nuevo canal de entrada externo que no puedes controlar —en este caso, extractos de texto enviados por corresponsales o cajas vecinas—. Reescribir el núcleo desde cero introduciría regresiones innecesarias. En cambio, construir una <strong>capa adaptadora de texto</strong> delante de <code>IndiceCuentas</code> aísla toda la complejidad de Unicode. Expresiones regulares y limpieza de glosas en funciones pequeñas, puras y fáciles de probar.</p>
 <p>Observa cómo cada pieza del Módulo 17 cumple un rol específico dentro de esta capa adaptadora: la normalización <code>NFC</code> evita que una glosa con tilde descompuesta desalinee el reporte o rompa una búsqueda por texto. El patrón compilado con <code>re.VERBOSE</code> y grupos con nombre valida fecha, tipo de operación, formato de cuenta, monto entero positivo y glosa no vacía en un solo paso verificable. El manejo explícito de errores por fila separa rechazos de formato de rechazos de negocio (como cuenta inexistente o saldo insuficiente). Finalmente, el formateador final con <span lang="en">f-strings</span> y <code>textwrap.shorten</code> entrega una cartola legible tanto para auditoría humana como para pruebas automatizadas.</p>
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
@@ -71,7 +76,7 @@
   </div>
 </details>
 <h2>2. Demostración integrada sobre Mini Banco v4</h2>
-<p>Ejecuta este playground para observar cómo Mini Banco v5 importa un extracto con tildes descompuestas (NFD) y una línea mal formada, aplica los movimientos válidos sobre <code>IndiceCuentas</code> de M16 y genera el reporte final sin caerse.</p>
+<p>Ejecuta este playground para observar cómo Mini Banco v5 importa un extracto con tildes descompuestas (NFD) y una línea mal formada. Aplica los movimientos válidos sobre <code>IndiceCuentas</code> de M16 y genera el reporte final sin caerse.</p>
 <div class="code-playground" data-filename="minibanco_v5_demo.py">
   <textarea class="code-editor" spellcheck="false">import re
 import textwrap

@@ -1,5 +1,10 @@
 
       <h1>Módulo 3 · Lección 1: Recorrer una lista con un bucle <code>for</code></h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. El bucle for y la convención singular/plural, 2. Múltiples instrucciones dentro y fuera del bucle y 3. Qué ocurre si intentas recorrer algo no iterable.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -132,9 +137,9 @@ for numero in cantidad:
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">1. (Esta lección) ¿Qué ocurre con la variable <code>fruta</code> después de terminar <code>for fruta in ["palta", "uva"]:</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: en Python el bucle for no borra su variable de iteración al terminar."><input type="radio" name="qm3l1_1" value="a" /> Se elimina de la memoria y usarla lanza <code>NameError</code>.</label>
+            <label class="quiz-option" data-misconception="control-de-flujo-en-bucles" data-feedback="Incorrecto: en Python el bucle for no borra su variable de iteración al terminar."><input type="radio" name="qm3l1_1" value="a" /> Se elimina de la memoria y usarla lanza <code>NameError</code>.</label>
             <label class="quiz-option" data-feedback="¡Correcto! La variable sigue existiendo con el último valor recorrido ('uva')."><input type="radio" name="qm3l1_1" value="b" /> Conserva el último valor recorrido (<code>"uva"</code>).</label>
-            <label class="quiz-option" data-feedback="Incorrecto: guarda un solo elemento ('uva'), no la lista completa."><input type="radio" name="qm3l1_1" value="c" /> Pasa a guardar la lista completa <code>["palta", "uva"]</code>.</label>
+            <label class="quiz-option" data-misconception="metodos-de-listas-in-place" data-feedback="Incorrecto: guarda un solo elemento ('uva'), no la lista completa."><input type="radio" name="qm3l1_1" value="c" /> Pasa a guardar la lista completa <code>["palta", "uva"]</code>.</label>
           </div>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>
@@ -143,8 +148,8 @@ for numero in cantidad:
           <div class="quiz-question-title">2. (Repaso M2) Si dentro de un bucle haces <code>lista.append(valor)</code> sobre otra lista nueva, ¿qué devuelve <code>append()</code>?</div>
           <div class="quiz-options">
             <label class="quiz-option" data-feedback="¡Correcto! append() muta la lista en sitio y siempre devuelve None."><input type="radio" name="qm3l1_2" value="a" /> <code>None</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: append() no devuelve la lista; reasignar su retorno sobrescribiría tu variable con None."><input type="radio" name="qm3l1_2" value="b" /> La lista actualizada.</label>
-            <label class="quiz-option" data-feedback="Incorrecto: para obtener el largo de la lista debes llamar a len(lista)."><input type="radio" name="qm3l1_2" value="c" /> El nuevo largo de la lista.</label>
+            <label class="quiz-option" data-misconception="metodos-de-listas-in-place" data-feedback="Incorrecto: append() no devuelve la lista; reasignar su retorno sobrescribiría tu variable con None."><input type="radio" name="qm3l1_2" value="b" /> La lista actualizada.</label>
+            <label class="quiz-option" data-misconception="metodos-de-listas-in-place" data-feedback="Incorrecto: para obtener el largo de la lista debes llamar a len(lista)."><input type="radio" name="qm3l1_2" value="c" /> El nuevo largo de la lista.</label>
           </div>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>
@@ -152,8 +157,8 @@ for numero in cantidad:
         <div class="quiz-question" data-answer="c">
           <div class="quiz-question-title">3. (Aplicación) Un programa ejecuta <code>for x in 10: print(x)</code>. ¿Qué error exacto muestra Python 3.12?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: la sintaxis del for es válida, el fallo ocurre al intentar iterar un entero."><input type="radio" name="qm3l1_3" value="a" /> <code>SyntaxError</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: IndexError solo ocurre al indexar fuera de rango con corchetes."><input type="radio" name="qm3l1_3" value="b" /> <code>IndexError: list index out of range</code></label>
+            <label class="quiz-option" data-misconception="sintaxis-antes-de-ejecucion" data-feedback="Incorrecto: la sintaxis del for es válida, el fallo ocurre al intentar iterar un entero."><input type="radio" name="qm3l1_3" value="a" /> <code>SyntaxError</code></label>
+            <label class="quiz-option" data-misconception="logica-condicional" data-feedback="Incorrecto: IndexError solo ocurre al indexar fuera de rango con corchetes."><input type="radio" name="qm3l1_3" value="b" /> <code>IndexError: list index out of range</code></label>
             <label class="quiz-option" data-feedback="¡Correcto! Un entero no implementa el protocolo iterador, así que Python lanza TypeError: 'int' object is not iterable."><input type="radio" name="qm3l1_3" value="c" /> <code>TypeError: 'int' object is not iterable</code></label>
           </div>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>

@@ -1,5 +1,10 @@
 
       <h1>Módulo 2 · Lección 4: Evitar errores de índice (IndexError)</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Anatomía del IndexError: desfase por uno y listas vacías, 2. Comprobar límites con len() sin adivinar y 3. Lectura segura con subrangos (slicing) y vista previa de defensa.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -97,9 +102,7 @@ print("Subrango en vacía [0:1]:", [][0:1])</textarea>
 
       <details class="under-the-hood">
         <summary>🔎 Adelanto opcional: cómo protegerás accesos en módulos siguientes</summary>
-        <p>
-          En el <a href="#m4-leccion-1">Módulo 4 · Lección 1 (Sentencias <code>if</code>)</a> aprenderás a tomar decisiones según si una lista tiene elementos (<code>if pedidos:</code>), y en el <a href="#m9-leccion-3">Módulo 9 · Lección 3 (Excepciones)</a> verás cómo capturar un <code>IndexError</code> con <code>try / except</code>. No necesitas memorizar esa sintaxis todavía; aquí la dejamos solo como referencia visual:
-        </p>
+        <p>En el <a href="#m4-leccion-1">Módulo 4 · Lección 1 (Sentencias <code>if</code>)</a> aprenderás a tomar decisiones según si una lista tiene elementos (<code>if pedidos:</code>). Además, en el <a href="#m9-leccion-3">Módulo 9 · Lección 3 (Excepciones)</a> verás cómo capturar un <code>IndexError</code> con <code>try / except</code>. No necesitas memorizar esa sintaxis todavía; aquí la dejamos solo como referencia visual:</p>
         <pre><code># Vista previa (Módulo 4): comprobar antes de indexar
 if pedidos:
     print(pedidos[-1])
@@ -148,9 +151,9 @@ except IndexError:
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">1. Tienes <code>dias = ["lunes", "martes", "miércoles", "jueves"]</code>. ¿Cuál es el rango exacto de índices válidos?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: los índices positivos nunca llegan hasta len(dias) (4); terminan en 3."><input type="radio" name="qm2l4_1" value="a" /> De <code>-4</code> a <code>4</code>.</label>
+            <label class="quiz-option" data-misconception="tipos-y-expresiones" data-feedback="Incorrecto: los índices positivos nunca llegan hasta len(dias) (4); terminan en 3."><input type="radio" name="qm2l4_1" value="a" /> De <code>-4</code> a <code>4</code>.</label>
             <label class="quiz-option" data-feedback="¡Correcto! Con 4 elementos, los positivos van de 0 a 3 y los negativos de -4 a -1."><input type="radio" name="qm2l4_1" value="b" /> Positivos <code>0..3</code> y negativos <code>-4..-1</code>.</label>
-            <label class="quiz-option" data-feedback="Incorrecto: el índice 0 existe siempre que la lista tenga al menos un elemento."><input type="radio" name="qm2l4_1" value="c" /> Positivos <code>1..4</code> y negativos <code>-4..-1</code>.</label>
+            <label class="quiz-option" data-misconception="metodos-de-listas-in-place" data-feedback="Incorrecto: el índice 0 existe siempre que la lista tenga al menos un elemento."><input type="radio" name="qm2l4_1" value="c" /> Positivos <code>1..4</code> y negativos <code>-4..-1</code>.</label>
           </div>
                   <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>
@@ -159,8 +162,8 @@ except IndexError:
           <div class="quiz-question-title">2. (Repaso M1) Cuando aparece un traceback en rojo con <code>IndexError: list index out of range</code>, ¿qué parte conviene leer primero?</div>
           <div class="quiz-options">
             <label class="quiz-option" data-feedback="¡Correcto! La última línea indica el tipo y causa del error, y justo arriba aparece el número de línea exacto."><input type="radio" name="qm2l4_2" value="a" /> La última línea (tipo y mensaje) y luego el número de línea señalado arriba.</label>
-            <label class="quiz-option" data-feedback="Incorrecto: borrar la lista entera no te ayuda a entender qué índice quedó fuera de rango."><input type="radio" name="qm2l4_2" value="b" /> Reemplazar toda la lista por un string vacío.</label>
-            <label class="quiz-option" data-feedback="Incorrecto: la primera línea suele ser solo el encabezado 'Traceback (most recent call last):'."><input type="radio" name="qm2l4_2" value="c" /> Solo la primera línea del mensaje.</label>
+            <label class="quiz-option" data-misconception="confundir-tipo-str-y-numero" data-feedback="Incorrecto: borrar la lista entera no te ayuda a entender qué índice quedó fuera de rango."><input type="radio" name="qm2l4_2" value="b" /> Reemplazar toda la lista por un string vacío.</label>
+            <label class="quiz-option" data-misconception="tipos-y-expresiones" data-feedback="Incorrecto: la primera línea suele ser solo el encabezado 'Traceback (most recent call last):'."><input type="radio" name="qm2l4_2" value="c" /> Solo la primera línea del mensaje.</label>
           </div>
                   <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>
@@ -168,8 +171,8 @@ except IndexError:
         <div class="quiz-question" data-answer="c">
           <div class="quiz-question-title">3. Si ejecutas <code>notas = [6.0, 5.5]</code> y luego <code>print(notas[5:8])</code>, ¿qué imprime Python?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: la indexación directa notas[5] lanza IndexError, pero un subrango con slicing no."><input type="radio" name="qm2l4_3" value="a" /> Lanza <code>IndexError</code>.</label>
-            <label class="quiz-option" data-feedback="Incorrecto: el slicing de una lista siempre devuelve otra lista, nunca None."><input type="radio" name="qm2l4_3" value="b" /> <code>None</code></label>
+            <label class="quiz-option" data-misconception="tipos-y-expresiones" data-feedback="Incorrecto: la indexación directa notas[5] lanza IndexError, pero un subrango con slicing no."><input type="radio" name="qm2l4_3" value="a" /> Lanza <code>IndexError</code>.</label>
+            <label class="quiz-option" data-misconception="metodos-de-listas-in-place" data-feedback="Incorrecto: el slicing de una lista siempre devuelve otra lista, nunca None."><input type="radio" name="qm2l4_3" value="b" /> <code>None</code></label>
             <label class="quiz-option" data-feedback="¡Correcto! El slicing recorta los extremos a los límites existentes y devuelve una lista vacía []."><input type="radio" name="qm2l4_3" value="c" /> <code>[]</code></label>
           </div>
                   <div class="quiz-feedback" role="status" aria-live="polite"></div>

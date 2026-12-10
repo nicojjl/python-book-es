@@ -1,5 +1,10 @@
 
       <h1>Módulo 1 · Lección 1: Qué pasa cuando ejecutas saludo.py</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Qué es un programa y qué hace el intérprete, 2. Tu primer programa y la ejecución paso a paso y 3. De un saludo a un comprobante cotidiano.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -25,9 +30,7 @@
       <p>
         Un <strong>programa</strong> es simplemente una lista ordenada de instrucciones escritas en un archivo de texto plano llamado <strong>código fuente</strong> (<em>source code</em>). Por convención, los archivos de Python terminan en <code>.py</code> para que tanto tu editor como otras personas reconozcan de inmediato qué lenguaje contienen.
       </p>
-      <p>
-        Tu computador no entiende Python de forma directa. Por eso existe el <strong>intérprete de Python</strong> (en su versión oficial, CPython): un programa intermedio que lee tu archivo de texto, revisa que la escritura respete las reglas del lenguaje y ejecuta cada orden en tu nombre. En este libro, ese intérprete corre dentro de tu propio navegador gracias a Pyodide, así que no necesitas instalar nada para practicar.
-      </p>
+      <p>Tu computador no entiende Python de forma directa. Por eso existe el <strong>intérprete de Python</strong> (en su versión oficial, CPython): un programa intermedio que lee tu archivo de texto. Revisa que la escritura respete las reglas del lenguaje y ejecuta cada orden en tu nombre. En este libro, ese intérprete corre dentro de tu propio navegador gracias a Pyodide, así que no necesitas instalar nada para practicar.</p>
       <p>
         Observa las tres etapas que recorre tu archivo <code>.py</code> al pulsar <strong>Ejecutar</strong>:
       </p>
@@ -131,9 +134,7 @@ print("Gracias por su visita")</textarea>
 
       <details class="under-the-hood">
         <summary>🔧 Mira bajo el capó (opcional): <span lang="en">bytecode</span> y la PVM</summary>
-        <p>
-          Por dentro, CPython combina compilación e interpretación: primero traduce tu archivo <code>.py</code> a un formato compacto llamado <strong>código de bytes</strong> (<em><span lang="en">bytecode</span></em>) que a veces guarda en la carpeta <code>__pycache__</code> con extensión <code>.pyc</code> para arrancar más rápido. Después, una máquina virtual llamada <strong>PVM</strong> (<em>Python Virtual Machine</em>) ejecuta ese código de bytes instrucción por instrucción. Si tienes curiosidad, puedes inspeccionarlo con el módulo estándar <code>dis</code>:
-        </p>
+        <p>Por dentro, CPython combina compilación e interpretación: primero traduce tu archivo <code>.py</code> a un formato compacto llamado <strong>código de bytes</strong> (<em><span lang="en">bytecode</span></em>) que a veces guarda en la carpeta <code>__pycache__</code> con extensión <code>.pyc</code> para arrancar más rápido. Después, una máquina virtual llamada <strong>PVM</strong> (<em>Python Virtual Machine</em>) ejecuta ese código de bytes instrucción por instrucción. Si tienes curiosidad, puedes inspeccionarlo con el módulo estándar <code>dis</code>:</p>
         <div class="code-playground" data-filename="inspeccionar_bytecode.py">
           <textarea class="code-editor" spellcheck="false">import dis
 import sys
@@ -187,13 +188,13 @@ SyntaxError: '(' was never closed</code></pre>
 
         <div class="quiz-question" data-answer="b">
           <p class="quiz-prompt">1. (Esta lección) Si tu archivo tiene un <code>print("Hola")</code> correcto en la línea 1 y un paréntesis sin cerrar en la línea 2, ¿qué hace Python?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: Python revisa la sintaxis de todo el archivo antes de ejecutar la primera línea.">
+          <label class="quiz-option" data-misconception="sintaxis-antes-de-ejecucion" data-feedback="Incorrecto: Python revisa la sintaxis de todo el archivo antes de ejecutar la primera línea.">
             <input type="radio" name="q-m1-1-1" value="a" /> Imprime "Hola" y luego muestra el error de la línea 2.
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! La revisión de sintaxis ocurre antes de ejecutar cualquier instrucción.">
             <input type="radio" name="q-m1-1-1" value="b" /> No imprime nada y reporta un <code>SyntaxError</code> señalando la línea 2.
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: Python nunca ignora errores de sintaxis ni cierra paréntesis por su cuenta.">
+          <label class="quiz-option" data-misconception="sintaxis-antes-de-ejecucion" data-feedback="Incorrecto: Python nunca ignora errores de sintaxis ni cierra paréntesis por su cuenta.">
             <input type="radio" name="q-m1-1-1" value="c" /> Cierra el paréntesis automáticamente y termina el programa.
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
@@ -204,10 +205,10 @@ SyntaxError: '(' was never closed</code></pre>
           <label class="quiz-option" data-feedback="¡Correcto! Pyodide ejecuta Python 3 directamente dentro de tu navegador.">
             <input type="radio" name="q-m1-1-2" value="a" /> Nada: el intérprete de Python corre directamente en el navegador.
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: aunque puedes instalar Python en local para proyectos propios, este libro funciona sin instalar nada.">
+          <label class="quiz-option" data-misconception="alcance-local-vs-global" data-feedback="Incorrecto: aunque puedes instalar Python en local para proyectos propios, este libro funciona sin instalar nada.">
             <input type="radio" name="q-m1-1-2" value="b" /> Debes instalar Python y un servidor local antes de probar cualquier código.
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: el código se ejecuta localmente en tu navegador, sin enviar tus ejercicios a un servidor externo.">
+          <label class="quiz-option" data-misconception="alcance-local-vs-global" data-feedback="Incorrecto: el código se ejecuta localmente en tu navegador, sin enviar tus ejercicios a un servidor externo.">
             <input type="radio" name="q-m1-1-2" value="c" /> Una cuenta en un servidor remoto para compilar cada ejercicio.
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
@@ -215,10 +216,10 @@ SyntaxError: '(' was never closed</code></pre>
 
         <div class="quiz-question" data-answer="c">
           <p class="quiz-prompt">3. (Aplicación) Al ejecutar un script aparece <code>NameError: name 'prnit' is not defined</code>. ¿Cuál es la causa más probable?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: olvidar una comilla produce SyntaxError, no NameError.">
+          <label class="quiz-option" data-misconception="sintaxis-antes-de-ejecucion" data-feedback="Incorrecto: olvidar una comilla produce SyntaxError, no NameError.">
             <input type="radio" name="q-m1-1-3" value="a" /> Faltó cerrar una comilla al final del texto.
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: la extensión .py no cambia los nombres de las funciones integradas.">
+          <label class="quiz-option" data-misconception="lectura-y-escritura-de-archivos" data-feedback="Incorrecto: la extensión .py no cambia los nombres de las funciones integradas.">
             <input type="radio" name="q-m1-1-3" value="b" /> El archivo no se guardó con extensión <code>.py</code>.
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! Hay un error de tipeo en el nombre de la función (debe ser print).">

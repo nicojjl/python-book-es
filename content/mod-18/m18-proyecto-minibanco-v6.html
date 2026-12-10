@@ -1,4 +1,9 @@
 <h1>Proyecto: Mini Banco v6 — Lotes concurrentes y cierre del libro</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Continuidad M13 → M18: qué hereda v6 sin reescribir, 2. Demostración integrada M16 + M17 + M18 y 3. Verificación de invariantes tras lotes concurrentes.</p>
+</section>
+
 <section class="lesson-meta" aria-label="Metadatos de la lección">
   <div class="lesson-meta-row">
     <span class="lesson-meta-pill">⏱ Tiempo estimado: 50 min</span>
@@ -29,7 +34,7 @@
     <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Se aprueba solo <code>1</code> cargo (saldo final <code>$3.000</code>) y el segundo se rechaza porque <code>asyncio.Lock</code> evita la condición de carrera.</p>
   </div>
 </details>
-<p>Detente un momento a observar todo el camino recorrido en la serie <strong>Mini Banco</strong> desde el Módulo 13 hasta aquí: en M13 diseñaste el modelo de dominio orientado a objetos y sus protocolos. En M14 blindaste los errores de negocio, recursos y serialización. En M15 organizaste pruebas automatizadas y estructura profesional; en M16 reemplazaste búsquedas lineales por <code>IndiceCuentas</code> O(1), búsqueda binaria O(log n), colas FIFO, heaps y grafos antifraude; en M17 incorporaste normalización Unicode, expresiones regulares tolerantes a líneas corruptas y cartolas formateadas. Finalmente, ahora en M18 añades concurrencia segura con <code>asyncio</code>, semáforos y candados.</p>
+<p>Detente un momento a observar todo el camino recorrido en la serie <strong>Mini Banco</strong> desde el Módulo 13 hasta aquí: en M13 diseñaste el modelo de dominio orientado a objetos y sus protocolos. En M14 blindaste los errores de negocio, recursos y serialización. En M15 organizaste pruebas automatizadas y estructura profesional. En M16 reemplazaste búsquedas lineales por <code>IndiceCuentas</code> O(1), búsqueda binaria O(log n), colas FIFO, heaps y grafos antifraude. En M17 incorporaste normalización Unicode, expresiones regulares tolerantes a líneas corruptas y cartolas formateadas. Finalmente, ahora en M18 añades concurrencia segura con <code>asyncio</code>, semáforos y candados.</p>
 <p>Esta arquitectura por capas explica por qué los sistemas bien diseñados escalan sin reescribirse desde cero: cada versión añadió una responsabilidad acotada sin romper las garantías anteriores. En las tres etapas evaluadas de cierre comprobarás en la práctica que la cadena completa M13 → M18 funciona de punta a punta de forma determinista y sin condiciones de carrera.</p>
 <h2>2. Demostración integrada M16 + M17 + M18</h2>
 <div class="code-playground" data-filename="minibanco_v6_integrado.py">

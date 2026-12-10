@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 1. Complejidad (Big-O) — LibroInteractivo</title>
-  <meta name="description" content="Módulo 16 · Lección 1: Complejidad (Big-O) ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Bucles (M6-L1) y Mini Banco v3 (M15) Al terminar esta lección..." />
+  <meta name="description" content="Módulo 16 · Lección 1: Complejidad (Big-O) ⚡ En 30 segundos En esta lección verás 1. Método para calcular Big-O contando operaciones, 2. Costos ocultos..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-1.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 1. Complejidad (Big-O) — LibroInteractivo" />
-  <meta property="og:description" content="Módulo 16 · Lección 1: Complejidad (Big-O) ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Bucles (M6-L1) y Mini Banco v3 (M15) Al terminar esta lección..." />
+  <meta property="og:description" content="Módulo 16 · Lección 1: Complejidad (Big-O) ⚡ En 30 segundos En esta lección verás 1. Método para calcular Big-O contando operaciones, 2. Costos ocultos..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-1.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 1. Complejidad (Big-O) — LibroInteractivo" />
-  <meta name="twitter:description" content="Módulo 16 · Lección 1: Complejidad (Big-O) ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Bucles (M6-L1) y Mini Banco v3 (M15) Al terminar esta lección..." />
+  <meta name="twitter:description" content="Módulo 16 · Lección 1: Complejidad (Big-O) ⚡ En 30 segundos En esta lección verás 1. Método para calcular Big-O contando operaciones, 2. Costos ocultos..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 1. Complejidad (Big-O)","description":"Módulo 16 · Lección 1: Complejidad (Big-O) ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Bucles (M6-L1) y Mini Banco v3 (M15) Al terminar esta lección...","url":"https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-1.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 1. Complejidad (Big-O)","description":"Módulo 16 · Lección 1: Complejidad (Big-O) ⚡ En 30 segundos En esta lección verás 1. Método para calcular Big-O contando operaciones, 2. Costos ocultos...","url":"https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-1.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m16-leccion-1" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -36,6 +36,11 @@
     </noscript>
     
       <h1>Módulo 16 · Lección 1: Complejidad (Big-O)</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Método para calcular Big-O contando operaciones, 2. Costos ocultos en estructuras cotidianas de Python y 3. Complejidad espacial y trampa de mutar mientras iteras.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">

@@ -1,5 +1,10 @@
 
       <h1>Módulo 8 · Lección 3: Herencia</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Heredar con super().__init__() y sobrescribir métodos, 2. Composición: instancias como atributos ("tiene un") y Comprueba lo aprendido.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -187,10 +192,10 @@ print(a.nombre)</textarea>
           <label class="quiz-option" data-feedback="¡Correcto! super().__init__(...) ejecuta el constructor de la clase padre sobre la misma instancia.">
             <input type="radio" name="q-m8-3-1" value="a" /> Llamar a <code>super().__init__(...)</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: cuando la hija define __init__, reemplaza al del padre salvo que llame a super().">
+          <label class="quiz-option" data-misconception="poo-clase-vs-instancia" data-feedback="Incorrecto: cuando la hija define __init__, reemplaza al del padre salvo que llame a super().">
             <input type="radio" name="q-m8-3-1" value="b" /> Nada, Python ejecuta ambos constructores solos
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: del no inicializa atributos heredados.">
+          <label class="quiz-option" data-misconception="poo-clase-vs-instancia" data-feedback="Incorrecto: del no inicializa atributos heredados.">
             <input type="radio" name="q-m8-3-1" value="c" /> Usar <code>del self</code> al principio
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
@@ -198,10 +203,10 @@ print(a.nombre)</textarea>
 
         <div class="quiz-question" data-answer="c">
           <p class="quiz-prompt">2. (Repaso M7) ¿Qué sucede si pasas una lista a un método sin copiarla y el método llama a <code>.pop()</code>?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: Python pasa una referencia al mismo objeto lista, no una copia.">
+          <label class="quiz-option" data-misconception="alias-o-referencia-compartida" data-feedback="Incorrecto: Python pasa una referencia al mismo objeto lista, no una copia.">
             <input type="radio" name="q-m8-3-2" value="a" /> La lista original afuera queda intacta
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: mutar una lista recibida es completamente válido y no lanza TypeError.">
+          <label class="quiz-option" data-misconception="metodos-de-listas-in-place" data-feedback="Incorrecto: mutar una lista recibida es completamente válido y no lanza TypeError.">
             <input type="radio" name="q-m8-3-2" value="b" /> Lanza <code>TypeError</code>
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! La lista original también pierde el elemento porque ambas referencias apuntan al mismo objeto.">
@@ -212,13 +217,13 @@ print(a.nombre)</textarea>
 
         <div class="quiz-question" data-answer="b">
           <p class="quiz-prompt">3. Quieres modelar que una <code>Cafeteria</code> tiene una <code>MaquinaCafe</code>. ¿Qué diseño encaja mejor?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: una cafetería no es una máquina de café; forzar herencia ensucia la jerarquía.">
+          <label class="quiz-option" data-misconception="poo-clase-vs-instancia" data-feedback="Incorrecto: una cafetería no es una máquina de café; forzar herencia ensucia la jerarquía.">
             <input type="radio" name="q-m8-3-3" value="a" /> Herencia: <code>class Cafeteria(MaquinaCafe):</code>
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! Es una relación 'tiene un', ideal para composición (self.maquina = MaquinaCafe()).">
             <input type="radio" name="q-m8-3-3" value="b" /> Composición: guardar una instancia de <code>MaquinaCafe</code> como atributo
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: las variables globales rompen el aislamiento entre distintas cafeterías.">
+          <label class="quiz-option" data-misconception="alcance-local-vs-global" data-feedback="Incorrecto: las variables globales rompen el aislamiento entre distintas cafeterías.">
             <input type="radio" name="q-m8-3-3" value="c" /> Usar variables globales fuera de toda clase
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>

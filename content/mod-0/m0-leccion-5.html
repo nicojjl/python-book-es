@@ -1,5 +1,10 @@
 
       <h1>Módulo 0 · Lección 5: Leer un error</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Anatomía de una traza de error (traceback), 2. Los 5 errores más comunes de principiante y 3. Método de depuración en 4 pasos.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -24,9 +29,7 @@
       <p>
         Todo mensaje de error en Python se lee mejor <strong>de abajo hacia arriba</strong>. En la <strong>última línea</strong> siempre aparecen dos piezas esenciales: el <strong>tipo de error</strong> (antes de los dos puntos, como <code>NameError</code>) y una <strong>explicación concreta</strong> en inglés breve (después de los dos puntos). Justo encima, Python indica el <strong>archivo</strong>, el <strong>número de línea</strong> y, en errores de escritura, un puntero <code>^</code> que marca la posición exacta donde se detuvo.
       </p>
-      <p>
-        Conviene distinguir además dos momentos en los que puede aparecer un fallo. Los errores de escritura y formato (como <code>SyntaxError</code> o <code>IndentationError</code>) ocurren <strong>antes de que el programa arranque</strong>, durante la revisión previa del intérprete, por lo que no verás ninguna línea impresa aunque la parte superior del archivo esté bien. En cambio, los errores en tiempo de ejecución (<em><span lang="en">runtime</span> errors</em>, como <code>NameError</code>, <code>TypeError</code> o <code>ZeroDivisionError</code>) aparecen <strong>mientras Python va ejecutando línea por línea</strong>: las líneas anteriores que estaban correctas sí alcanzan a imprimirse antes de que el programa se detenga.
-      </p>
+      <p>Conviene distinguir además dos momentos en los que puede aparecer un fallo. Los errores de escritura y formato (como <code>SyntaxError</code> o <code>IndentationError</code>) ocurren <strong>antes de que el programa arranque</strong>. Durante la revisión previa del intérprete, por lo que no verás ninguna línea impresa aunque la parte superior del archivo esté bien. En cambio, los errores en tiempo de ejecución (<em><span lang="en">runtime</span> errors</em>, como <code>NameError</code>. <code>TypeError</code> o <code>ZeroDivisionError</code>) aparecen <strong>mientras Python va ejecutando línea por línea</strong>: las líneas anteriores que estaban correctas sí alcanzan a imprimirse antes de que el programa se detenga.</p>
 
       <div class="code-playground" data-filename="codigo_sano.py">
         <textarea class="code-editor" spellcheck="false">print("Línea 1: todo en orden")
@@ -86,9 +89,7 @@ print("Línea 2: 4 + 6 =", 4 + 6)</textarea>
 
       <div class="callout">
         <div class="callout-title">🔍 Investiga y modifica</div>
-        <p>
-          Vuelve a los cinco playgrounds de la sección anterior, corrige cada error uno por uno (por ejemplo, cerrando la comilla en <code>err_syntax.py</code> o cambiando <code>+</code> por coma en <code>err_type.py</code>) y comprueba que todos terminan sin mensajes rojos. Si quieres ver el fallo original otra vez, pulsa <strong>Restablecer</strong>.
-        </p>
+        <p>Vuelve a los cinco playgrounds de la sección anterior, corrige cada error uno por uno (por ejemplo. Cerrando la comilla en <code>err_syntax.py</code> o cambiando <code>+</code> por coma en <code>err_type.py</code>) y comprueba que todos terminan sin mensajes rojos. Si quieres ver el fallo original otra vez, pulsa <strong>Restablecer</strong>.</p>
       </div>
 
       <div class="callout callout-trap">

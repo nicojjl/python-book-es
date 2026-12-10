@@ -1,5 +1,10 @@
 
       <h1>Módulo 9 · Lección 2: Escribir en un archivo</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Modos de apertura: "w" (sobrescribir), "a" (añadir) y "x" (exclusivo), 2. Protección contra sobrescritura con modo "x" y 3. Escribir múltiples líneas con writelines() y persistencia en VFS.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -54,7 +59,7 @@ with open("feria.txt", encoding="utf-8") as f:
     print(f.read().rstrip())</textarea>
       </div>
 
-      <p>Cuando abres un archivo con <code>"w"</code> o <code>"a"</code>, Python escribe primero en un búfer de memoria por eficiencia y vuelca los datos al disco al cerrar el archivo. Esa es otra razón clave para usar siempre <code>with open(...) as f:</code>: al terminar el bloque indentado, Python vacía el búfer automáticamente y garantiza que los últimos caracteres realmente quedaron guardados. Si olvidas cerrar el archivo manualmente, tus datos pueden quedar truncados a mitad de línea. En el entorno interactivo de este libro, todos los archivos que creas viven en el <strong>sistema de archivos virtual (VFS)</strong> del navegador, por lo que puedes experimentar libremente sin riesgo de borrar documentos reales de tu computadora. Aprovecha el laboratorio inferior para alternar entre los modos y observar en vivo cuándo el archivo conserva su historial y cuándo se reinicia desde cero.</p>
+      <p>Cuando abres un archivo con <code>"w"</code> o <code>"a"</code>, Python escribe primero en un búfer de memoria por eficiencia y vuelca los datos al disco al cerrar el archivo. Esa es otra razón clave para usar siempre <code>with open(...) as f:</code>: al terminar el bloque indentado, Python vacía el búfer automáticamente y garantiza que los últimos caracteres realmente quedaron guardados. Si olvidas cerrar el archivo manualmente, tus datos pueden quedar truncados a mitad de línea. En el entorno interactivo de este libro, todos los archivos que creas viven en el <strong>sistema de archivos virtual (VFS)</strong> del navegador. Por lo que puedes experimentar libremente sin riesgo de borrar documentos reales de tu computadora. Aprovecha el laboratorio inferior para alternar entre los modos y observar en vivo cuándo el archivo conserva su historial y cuándo se reinicia desde cero.</p>
 
       <h3>Laboratorio interactivo de modos de archivo</h3>
       <div class="interactive-widget" id="m9-file-modes-lab">
@@ -78,7 +83,7 @@ with open("feria.txt", encoding="utf-8") as f:
       </div>
 
       <h2>2. Protección contra sobrescritura con modo <code>"x"</code></h2>
-      <p>Cuando generas un comprobante único, una factura o un respaldo diario con fecha, sobrescribir un archivo ya existente sería un error grave. El modo <code>"x"</code> actúa como un seguro automático: si el archivo no existe, lo crea y te deja escribir; si ya existe, Python 3.12 interrumpe la operación con <code>FileExistsError</code> antes de tocar un solo byte del archivo original.</p>
+      <p>Cuando generas un comprobante único, una factura o un respaldo diario con fecha, sobrescribir un archivo ya existente sería un error grave. El modo <code>"x"</code> actúa como un seguro automático: si el archivo no existe, lo crea y te deja escribir. Si ya existe, Python 3.12 interrumpe la operación con <code>FileExistsError</code> antes de tocar un solo byte del archivo original.</p>
 
       <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
@@ -137,23 +142,23 @@ for c in lineas:
         <h2>Comprueba lo aprendido</h2>
         <div class="quiz-question" data-answer="b">
           <p class="quiz-prompt">1. ¿Qué ocurre si abres un archivo existente que contiene 50 líneas con <code>open("notas.txt", "w")</code>?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: para conservar las 50 líneas y escribir al final debes usar el modo 'a'."><input type="radio" name="m9l2q1" value="a" /> Conserva las 50 líneas y añade al final.</label>
+          <label class="quiz-option" data-misconception="lectura-y-escritura-de-archivos" data-feedback="Incorrecto: para conservar las 50 líneas y escribir al final debes usar el modo 'a'."><input type="radio" name="m9l2q1" value="a" /> Conserva las 50 líneas y añade al final.</label>
           <label class="quiz-option" data-feedback="¡Correcto! El modo 'w' vacía el archivo existente inmediatamente antes de escribir."><input type="radio" name="m9l2q1" value="b" /> Sobrescribe el archivo desde cero.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: quien lanza FileExistsError cuando el archivo ya existe es el modo 'x'."><input type="radio" name="m9l2q1" value="c" /> Lanza <code>FileExistsError</code>.</label>
+          <label class="quiz-option" data-misconception="lectura-y-escritura-de-archivos" data-feedback="Incorrecto: quien lanza FileExistsError cuando el archivo ya existe es el modo 'x'."><input type="radio" name="m9l2q1" value="c" /> Lanza <code>FileExistsError</code>.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>
         <div class="quiz-question" data-answer="c">
           <p class="quiz-prompt">2. (Repaso M8) Si una clase <code>RegistroVisitas</code> tiene un método <code>guardar(self, nombre)</code> que escribe en disco, ¿qué referencia representa <code>self</code>?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: self no es el archivo; el archivo se abre dentro del método con with open(...)."><input type="radio" name="m9l2q2" value="a" /> El archivo abierto en el disco.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: el nombre recibido viene en el segundo parámetro nombre."><input type="radio" name="m9l2q2" value="b" /> El texto completo del visitante que se guardará en el archivo.</label>
+          <label class="quiz-option" data-misconception="lectura-y-escritura-de-archivos" data-feedback="Incorrecto: self no es el archivo; el archivo se abre dentro del método con with open(...)."><input type="radio" name="m9l2q2" value="a" /> El archivo abierto en el disco.</label>
+          <label class="quiz-option" data-misconception="lectura-y-escritura-de-archivos" data-feedback="Incorrecto: el nombre recibido viene en el segundo parámetro nombre."><input type="radio" name="m9l2q2" value="b" /> El texto completo del visitante que se guardará en el archivo.</label>
           <label class="quiz-option" data-feedback="¡Correcto! Repaso de M8: self siempre apunta a la instancia concreta de la clase sobre la que se invoca el método."><input type="radio" name="m9l2q2" value="c" /> La instancia actual de <code>RegistroVisitas</code>.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>
         <div class="quiz-question" data-answer="a">
           <p class="quiz-prompt">3. Quieres escribir <code>["Ana", "Luis"]</code> en dos líneas separadas usando <code>f.writelines(...)</code>. ¿Qué debes asegurarte de incluir?</p>
           <label class="quiz-option" data-feedback="¡Correcto! writelines() no añade saltos de línea automáticamente; cada elemento debe terminar en \n."><input type="radio" name="m9l2q3" value="a" /> Un salto de línea <code>\n</code> al final de cada cadena.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: usar modo 'r' impediría escribir (UnsupportedOperation)."><input type="radio" name="m9l2q3" value="b" /> Abrir el archivo en modo <code>"r"</code>.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: no necesitas cerrar el archivo manualmente si usas with."><input type="radio" name="m9l2q3" value="c" /> Llamar a <code>f.close()</code> entre cada nombre.</label>
+          <label class="quiz-option" data-misconception="lectura-y-escritura-de-archivos" data-feedback="Incorrecto: usar modo 'r' impediría escribir (UnsupportedOperation)."><input type="radio" name="m9l2q3" value="b" /> Abrir el archivo en modo <code>"r"</code>.</label>
+          <label class="quiz-option" data-misconception="lectura-y-escritura-de-archivos" data-feedback="Incorrecto: no necesitas cerrar el archivo manualmente si usas with."><input type="radio" name="m9l2q3" value="c" /> Llamar a <code>f.close()</code> entre cada nombre.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>
         <div class="quiz-footer">

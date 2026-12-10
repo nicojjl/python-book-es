@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 5. Seguridad básica en APIs: tokens, secretos y validación — LibroInteractivo</title>
-  <meta name="description" content="Lección 5. Seguridad básica en APIs: tokens, secretos y validación ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Construir una API (WEB-L4) y Variables de..." />
+  <meta name="description" content="Lección 5. Seguridad básica en APIs: tokens, secretos y validación ⚡ En 30 segundos En esta lección verás 1. Nunca confiar en la entrada y secretos fuera..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/mweb-leccion-5.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 5. Seguridad básica en APIs: tokens, secretos y validación — LibroInteractivo" />
-  <meta property="og:description" content="Lección 5. Seguridad básica en APIs: tokens, secretos y validación ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Construir una API (WEB-L4) y Variables de..." />
+  <meta property="og:description" content="Lección 5. Seguridad básica en APIs: tokens, secretos y validación ⚡ En 30 segundos En esta lección verás 1. Nunca confiar en la entrada y secretos fuera..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/mweb-leccion-5.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 5. Seguridad básica en APIs: tokens, secretos y validación — LibroInteractivo" />
-  <meta name="twitter:description" content="Lección 5. Seguridad básica en APIs: tokens, secretos y validación ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Construir una API (WEB-L4) y Variables de..." />
+  <meta name="twitter:description" content="Lección 5. Seguridad básica en APIs: tokens, secretos y validación ⚡ En 30 segundos En esta lección verás 1. Nunca confiar en la entrada y secretos fuera..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 5. Seguridad básica en APIs: tokens, secretos y validación","description":"Lección 5. Seguridad básica en APIs: tokens, secretos y validación ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Construir una API (WEB-L4) y Variables de...","url":"https://nicojjl.github.io/python-book-es/lecciones/mweb-leccion-5.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 5. Seguridad básica en APIs: tokens, secretos y validación","description":"Lección 5. Seguridad básica en APIs: tokens, secretos y validación ⚡ En 30 segundos En esta lección verás 1. Nunca confiar en la entrada y secretos fuera...","url":"https://nicojjl.github.io/python-book-es/lecciones/mweb-leccion-5.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#mweb-leccion-5" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -35,6 +35,11 @@
       <p><strong>Nota:</strong> Puedes leer esta página sin JavaScript. Actívalo para usar las actividades interactivas.</p>
     </noscript>
     <h1>Lección 5. Seguridad básica en APIs: tokens, secretos y validación</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Nunca confiar en la entrada y secretos fuera del código, 2. Inyección en rutas y parámetros de archivo y 3. Trampas reales de seguridad en APIs.</p>
+</section>
+
 <section class="lesson-meta" aria-label="Metadatos de la lección">
   <div class="lesson-meta-row">
     <span class="lesson-meta-pill">⏱ Tiempo estimado: 35 min</span>
@@ -120,7 +125,7 @@ except json.decoder.JSONDecodeError as err:
     print("json.loads rechaza codigo Python:", type(err).__name__)</textarea>
 </div>
 <p>En el ejemplo anterior queda claro por qué <code>json.loads()</code> es una barrera de seguridad indispensable. Mientras <code>eval()</code> ejecutaría cualquier expresión Python oculta dentro de la cadena recibida, <code>json.loads()</code> únicamente reconoce tipos pasivos de datos (objetos, listas, cadenas, números, booleanos y <code>null</code>) y rechaza de inmediato cualquier código ejecutable lanzando <code>JSONDecodeError</code>.</p>
-<p>Combina siempre esa defensa con cuatro hábitos constantes en tus proyectos web. Autentica antes de enrutar, limita el tamaño máximo del cuerpo entrante para evitar consumo excesivo de memoria, valida todo identificador de ruta contra una lista blanca de caracteres permitidos y nunca devuelvas detalles internos de excepciones ni tokens esperados en las respuestas de error. Con estas prácticas simples, tu API protege la integridad de los datos incluso frente a clientes maliciosos o peticiones defectuosas enviadas por error desde aplicaciones externas. Nunca olvides que la validación de entrada, el uso exclusivo de <code>json.loads()</code> y el resguardo de secretos en variables de entorno son obligatorios desde el primer día de desarrollo, no un adorno opcional para el final del proyecto. Al aplicar estas cuatro barreras de forma sistemática, reduces drásticamente la superficie de ataque de cualquier servicio web que publiques. Así mantienes a salvo los datos de tus usuarios frente a entradas malintencionadas o descuidos frecuentes al construir formularios y peticiones HTTP desde clientes externos.</p>
+<p>Combina siempre esa defensa con cuatro hábitos constantes en tus proyectos web. Autentica antes de enrutar, limita el tamaño máximo del cuerpo entrante para evitar consumo excesivo de memoria. Valida todo identificador de ruta contra una lista blanca de caracteres permitidos y nunca devuelvas detalles internos de excepciones ni tokens esperados en las respuestas de error. Con estas prácticas simples, tu API protege la integridad de los datos incluso frente a clientes maliciosos o peticiones defectuosas enviadas por error desde aplicaciones externas. Nunca olvides que la validación de entrada, el uso exclusivo de <code>json.loads()</code> y el resguardo de secretos en variables de entorno son obligatorios desde el primer día de desarrollo, no un adorno opcional para el final del proyecto. Al aplicar estas cuatro barreras de forma sistemática, reduces drásticamente la superficie de ataque de cualquier servicio web que publiques. Así mantienes a salvo los datos de tus usuarios frente a entradas malintencionadas o descuidos frecuentes al construir formularios y peticiones HTTP desde clientes externos.</p>
 <div class="callout callout-info">
   <strong>Ejecútalo en tu computador (Python 3.12.3, Linux/macOS/Windows, 2026-11-30):</strong> en producción real, define el token en la terminal con <code>export API_TOKEN="mi-secreto-largo"</code> (Linux/macOS) o <code>$env:API_TOKEN="mi-secreto-largo"</code> (PowerShell) y léelo con <code>os.environ["API_TOKEN"]</code>.
 </div>

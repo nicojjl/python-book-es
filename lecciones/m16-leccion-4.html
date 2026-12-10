@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 5. Árboles y BST completo — LibroInteractivo</title>
-  <meta name="description" content="Módulo 16 · Lección 5: Árboles y BST completo ⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Búsqueda y ordenamiento (M16-L4) y Recursión (M12-L5) Al..." />
+  <meta name="description" content="Módulo 16 · Lección 5: Árboles y BST completo ⚡ En 30 segundos En esta lección verás 1. Inserción y búsqueda en un BST desde cero, 2. Los tres recorridos..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-4.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 5. Árboles y BST completo — LibroInteractivo" />
-  <meta property="og:description" content="Módulo 16 · Lección 5: Árboles y BST completo ⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Búsqueda y ordenamiento (M16-L4) y Recursión (M12-L5) Al..." />
+  <meta property="og:description" content="Módulo 16 · Lección 5: Árboles y BST completo ⚡ En 30 segundos En esta lección verás 1. Inserción y búsqueda en un BST desde cero, 2. Los tres recorridos..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-4.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 5. Árboles y BST completo — LibroInteractivo" />
-  <meta name="twitter:description" content="Módulo 16 · Lección 5: Árboles y BST completo ⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Búsqueda y ordenamiento (M16-L4) y Recursión (M12-L5) Al..." />
+  <meta name="twitter:description" content="Módulo 16 · Lección 5: Árboles y BST completo ⚡ En 30 segundos En esta lección verás 1. Inserción y búsqueda en un BST desde cero, 2. Los tres recorridos..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 5. Árboles y BST completo","description":"Módulo 16 · Lección 5: Árboles y BST completo ⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Búsqueda y ordenamiento (M16-L4) y Recursión (M12-L5) Al...","url":"https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-4.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 5. Árboles y BST completo","description":"Módulo 16 · Lección 5: Árboles y BST completo ⚡ En 30 segundos En esta lección verás 1. Inserción y búsqueda en un BST desde cero, 2. Los tres recorridos...","url":"https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-4.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m16-leccion-4" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -36,6 +36,11 @@
     </noscript>
     
       <h1>Módulo 16 · Lección 5: Árboles y BST completo</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Inserción y búsqueda en un BST desde cero, 2. Los tres recorridos en profundidad y recorrido por niveles y 3. Árbol degenerado y la trampa de la recursión sin caso base.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -133,8 +138,8 @@ print("¿Está 40?:", arbol.buscar(40), "| ¿Está 99?:", arbol.buscar(99))</tex
       <h3>Visualizador interactivo de BST</h3>
       <div id="m16-bst-viz" class="viz-card"></div>
 
-      <p>Un árbol binario de búsqueda (BST) mantiene una invariante elegante en cada nodo: todas las claves del subárbol izquierdo son estrictamente menores que la clave del nodo actual, y todas las del subárbol derecho son mayores. Gracias a esa regla, el recorrido <strong>in-order</strong> (izquierda, raíz, derecha) visita las claves exactamente en orden ascendente. En cambio, <strong>pre-order</strong> resulta ideal para serializar la estructura y <strong>post-order</strong> permite calcular métricas agregadas desde las hojas hacia arriba, como la altura del árbol o el peso total de una jerarquía.</p>
-<p>Sin embargo, el rendimiento de un BST depende por completo de su altura <em>h</em>. Si los datos llegan bien distribuidos, el árbol permanece aproximadamente balanceado con altura cercana a log₂(n) y las búsquedas e inserciones toman O(log n). Pero si insertas claves ya ordenadas —por ejemplo, números de boleta correlativos o marcas de tiempo crecientes—, cada nodo nuevo cae siempre a la derecha y el árbol degenera en una lista enlazada de altura <em>n</em>, degradando todas las operaciones a O(n). Por eso las bases de datos y sistemas de índices en producción emplean variantes autobalanceadas (como árboles AVL, Rojo-Negro o B-Trees) que rotan nodos para mantener la altura logarítmica.</p>
+      <p>Un árbol binario de búsqueda (BST) mantiene una invariante elegante en cada nodo: todas las claves del subárbol izquierdo son estrictamente menores que la clave del nodo actual. Además, todas las del subárbol derecho son mayores. Gracias a esa regla, el recorrido <strong>in-order</strong> (izquierda, raíz, derecha) visita las claves exactamente en orden ascendente. En cambio, <strong>pre-order</strong> resulta ideal para serializar la estructura y <strong>post-order</strong> permite calcular métricas agregadas desde las hojas hacia arriba, como la altura del árbol o el peso total de una jerarquía.</p>
+<p>Sin embargo, el rendimiento de un BST depende por completo de su altura <em>h</em>. Si los datos llegan bien distribuidos, el árbol permanece aproximadamente balanceado con altura cercana a log₂(n) y las búsquedas e inserciones toman O(log n). Pero si insertas claves ya ordenadas —por ejemplo, números de boleta correlativos o marcas de tiempo crecientes—. Cada nodo nuevo cae siempre a la derecha y el árbol degenera en una lista enlazada de altura <em>n</em>, degradando todas las operaciones a O(n). Por eso las bases de datos y sistemas de índices en producción emplean variantes autobalanceadas (como árboles AVL, Rojo-Negro o B-Trees) que rotan nodos para mantener la altura logarítmica.</p>
 <p>Otro error frecuente al validar un BST consiste en comprobar únicamente que cada hijo izquierdo sea menor que su padre directo y cada hijo derecho sea mayor. Esa verificación local falla cuando un nieto viola el límite de un ancestro superior; la validación correcta propaga siempre un rango permitido <code>(minimo, maximo)</code> al descender recursivamente por cada rama.</p>
 <h2>2. Los tres recorridos en profundidad y recorrido por niveles</h2>
       <p>Existen cuatro formas clásicas de visitar todos los nodos en tiempo <code>O(n)</code>:</p>
@@ -187,7 +192,7 @@ print("Niveles   :", por_niveles(raiz))</textarea>
       </div>
 
       <h2>3. Árbol degenerado y la trampa de la recursión sin caso base</h2>
-      <p>Si insertas claves ya ordenadas (<code>1, 2, 3, 4, 5...</code>) en un BST simple sin autobalanceo, cada nodo nuevo cae siempre a la derecha y el árbol degenera en una lista enlazada de altura <code>n</code>, haciendo que la búsqueda baje a <code>O(n)</code>. En bases de datos reales se usan árboles autobalanceados (AVL, Rojo-Negro o B-Trees) que mantienen altura <code>O(log n)</code>. Y al escribir recorridos recursivos, olvidar el caso base <code>if nodo is None: return ...</code> provoca un <code>RecursionError</code> inmediato.</p>
+      <p>Si insertas claves ya ordenadas (<code>1, 2, 3, 4, 5...</code>) en un BST simple sin autobalanceo. Cada nodo nuevo cae siempre a la derecha y el árbol degenera en una lista enlazada de altura <code>n</code>, haciendo que la búsqueda baje a <code>O(n)</code>. En bases de datos reales se usan árboles autobalanceados (AVL, Rojo-Negro o B-Trees) que mantienen altura <code>O(log n)</code>. Y al escribir recorridos recursivos, olvidar el caso base <code>if nodo is None: return ...</code> provoca un <code>RecursionError</code> inmediato.</p>
 
       <div class="code-playground" data-filename="error_recursion_sin_base.py" data-expected-error="RecursionError">
         <textarea class="code-editor" spellcheck="false">def contar_sin_base(n):

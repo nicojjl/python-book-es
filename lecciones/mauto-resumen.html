@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Resumen de la Ruta: Automatización — LibroInteractivo</title>
-  <meta name="description" content="Resumen de la Ruta: Automatización en Python En esta ruta opcional aprendiste a transformar scripts puntuales en herramientas de línea de comandos..." />
+  <meta name="description" content="Resumen de la Ruta: Automatización en Python ⚡ En 30 segundos En esta lección verás Tabla maestra: tarea de automatización → herramienta de la biblioteca..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/mauto-resumen.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Resumen de la Ruta: Automatización — LibroInteractivo" />
-  <meta property="og:description" content="Resumen de la Ruta: Automatización en Python En esta ruta opcional aprendiste a transformar scripts puntuales en herramientas de línea de comandos..." />
+  <meta property="og:description" content="Resumen de la Ruta: Automatización en Python ⚡ En 30 segundos En esta lección verás Tabla maestra: tarea de automatización → herramienta de la biblioteca..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/mauto-resumen.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Resumen de la Ruta: Automatización — LibroInteractivo" />
-  <meta name="twitter:description" content="Resumen de la Ruta: Automatización en Python En esta ruta opcional aprendiste a transformar scripts puntuales en herramientas de línea de comandos..." />
+  <meta name="twitter:description" content="Resumen de la Ruta: Automatización en Python ⚡ En 30 segundos En esta lección verás Tabla maestra: tarea de automatización → herramienta de la biblioteca..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Resumen de la Ruta: Automatización","description":"Resumen de la Ruta: Automatización en Python En esta ruta opcional aprendiste a transformar scripts puntuales en herramientas de línea de comandos...","url":"https://nicojjl.github.io/python-book-es/lecciones/mauto-resumen.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Resumen de la Ruta: Automatización","description":"Resumen de la Ruta: Automatización en Python ⚡ En 30 segundos En esta lección verás Tabla maestra: tarea de automatización → herramienta de la biblioteca...","url":"https://nicojjl.github.io/python-book-es/lecciones/mauto-resumen.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#mauto-resumen" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -35,6 +35,11 @@
       <p><strong>Nota:</strong> Puedes leer esta página sin JavaScript. Actívalo para usar las actividades interactivas.</p>
     </noscript>
     <h1>Resumen de la Ruta: Automatización en Python</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás Tabla maestra: tarea de automatización → herramienta de la biblioteca estándar, Lista de verificación antes de pasar a Mini Banco v8 y Patrones clave de diseño para scripts confiables.</p>
+</section>
+
 <p>En esta ruta opcional aprendiste a transformar scripts puntuales en herramientas de línea de comandos confiables, probables e idempotentes usando únicamente la biblioteca estándar de Python 3.12.</p>
 <h2>Tabla maestra: tarea de automatización → herramienta de la biblioteca estándar</h2>
 <table class="summary-table">
@@ -52,8 +57,8 @@
   </tbody>
 </table>
 <h2>Lista de verificación antes de pasar a Mini Banco v8</h2>
-<p>Antes de construir la CLI final de Mini Banco v8, verifica que tus funciones sigan estas cuatro reglas. Nunca uses rutas absolutas ni <code>os.getcwd()</code> implícito, acepta siempre una lista de argumentos opcional <code>argv=None</code> para poder probar cada subcomando sin tocar <code>sys.argv</code> global, devuelve códigos de salida distintos de cero ante errores del dominio y asegúrate de que correr la exportación o la organización dos veces seguidas sea completamente idempotente.</p>
-<p>Recuerda también separar con claridad los mensajes de error (hacia <code>sys.stderr</code>) de los datos estructurados (hacia <code>sys.stdout</code> o archivo), de modo que cualquier otro programa o flujo automatizado pueda consumir la salida sin fallos de parseo.</p>
+<p>Antes de construir la CLI final de Mini Banco v8, verifica que tus funciones sigan estas cuatro reglas. Nunca uses rutas absolutas ni <code>os.getcwd()</code> implícito, acepta siempre una lista de argumentos opcional <code>argv=None</code> para poder probar cada subcomando sin tocar <code>sys.argv</code> global. Devuelve códigos de salida distintos de cero ante errores del dominio y asegúrate de que correr la exportación o la organización dos veces seguidas sea completamente idempotente.</p>
+<p>Recuerda también separar con claridad los mensajes de error (hacia <code>sys.stderr</code>) de los datos estructurados (hacia <code>sys.stdout</code> o archivo). De modo que cualquier otro programa o flujo automatizado pueda consumir la salida sin fallos de parseo.</p>
 <h2>Patrones clave de diseño para scripts confiables</h2>
 <ul>
   <li><strong>Punto de entrada testeable:</strong> define siempre <code>def main(argv=None):</code> devolviendo un entero (<code>0</code> en éxito, distinto de <code>0</code> en error) y llama a <code>raise SystemExit(main())</code> dentro de <code>if __name__ == "__main__":</code>.</li>

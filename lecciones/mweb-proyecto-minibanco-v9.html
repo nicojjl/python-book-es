@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Proyecto: Mini Banco v9 — API HTTP conceptual sobre JSON y SQLite — LibroInteractivo</title>
-  <meta name="description" content="Proyecto: Mini Banco v9 — API HTTP conceptual sobre JSON y SQLite ⏱ Tiempo estimado: 50 min 📌 Prerrequisito: Mini Banco v8 (AUTO) , Mini Banco v7 (MDB)..." />
+  <meta name="description" content="Proyecto: Mini Banco v9 — API HTTP conceptual sobre JSON y SQLite ⚡ En 30 segundos En esta lección verás 1. Contrato de rutas, códigos HTTP y..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/mweb-proyecto-minibanco-v9.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Proyecto: Mini Banco v9 — API HTTP conceptual sobre JSON y SQLite — LibroInteractivo" />
-  <meta property="og:description" content="Proyecto: Mini Banco v9 — API HTTP conceptual sobre JSON y SQLite ⏱ Tiempo estimado: 50 min 📌 Prerrequisito: Mini Banco v8 (AUTO) , Mini Banco v7 (MDB)..." />
+  <meta property="og:description" content="Proyecto: Mini Banco v9 — API HTTP conceptual sobre JSON y SQLite ⚡ En 30 segundos En esta lección verás 1. Contrato de rutas, códigos HTTP y..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/mweb-proyecto-minibanco-v9.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Proyecto: Mini Banco v9 — API HTTP conceptual sobre JSON y SQLite — LibroInteractivo" />
-  <meta name="twitter:description" content="Proyecto: Mini Banco v9 — API HTTP conceptual sobre JSON y SQLite ⏱ Tiempo estimado: 50 min 📌 Prerrequisito: Mini Banco v8 (AUTO) , Mini Banco v7 (MDB)..." />
+  <meta name="twitter:description" content="Proyecto: Mini Banco v9 — API HTTP conceptual sobre JSON y SQLite ⚡ En 30 segundos En esta lección verás 1. Contrato de rutas, códigos HTTP y..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Proyecto: Mini Banco v9 — API HTTP conceptual sobre JSON y SQLite","description":"Proyecto: Mini Banco v9 — API HTTP conceptual sobre JSON y SQLite ⏱ Tiempo estimado: 50 min 📌 Prerrequisito: Mini Banco v8 (AUTO) , Mini Banco v7 (MDB)...","url":"https://nicojjl.github.io/python-book-es/lecciones/mweb-proyecto-minibanco-v9.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Proyecto: Mini Banco v9 — API HTTP conceptual sobre JSON y SQLite","description":"Proyecto: Mini Banco v9 — API HTTP conceptual sobre JSON y SQLite ⚡ En 30 segundos En esta lección verás 1. Contrato de rutas, códigos HTTP y...","url":"https://nicojjl.github.io/python-book-es/lecciones/mweb-proyecto-minibanco-v9.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#mweb-proyecto-minibanco-v9" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -35,6 +35,11 @@
       <p><strong>Nota:</strong> Puedes leer esta página sin JavaScript. Actívalo para usar las actividades interactivas.</p>
     </noscript>
     <h1>Proyecto: Mini Banco v9 — API HTTP conceptual sobre JSON y SQLite</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Contrato de rutas, códigos HTTP y compatibilidad v7/v8 → v9, 2. Demostración integrada sobre repositorio en memoria y SQLite y 3. Atomicidad en transferencias y respuesta 409 vs 422.</p>
+</section>
+
 <section class="lesson-meta" aria-label="Metadatos de la lección">
   <div class="lesson-meta-row">
     <span class="lesson-meta-pill">⏱ Tiempo estimado: 50 min</span>
@@ -184,7 +189,7 @@ except sqlite3.IntegrityError:
 con.close()</textarea>
 </div>
 <p>En el fragmento de arriba puedes ver cómo SQLite garantiza la atomicidad en una sola línea. Cuando la actualización intenta dejar un saldo negativo y viola la restricción <code>CHECK(saldo &gt;= 0)</code>, la excepción <code>sqlite3.IntegrityError</code> activa el rollback automático del bloque <code>with con:</code>. Al capturar ese fallo en <code>manejar()</code>, nuestra API responde limpiamente <code>409 Conflict</code> con la certeza de que la base de datos quedó intacta.</p>
-<p>De igual modo, en las tres etapas siguientes irás construyendo la API paso a paso: primero el despachador de cuentas y depósitos con autenticación conceptual <code>401</code>. Luego el endpoint de transferencias con validación estricta de tipos y manejo de conflictos <code>409</code> frente a errores de esquema <code>422</code>. Finalmente, finalmente la verificación cruzada demostrando que tanto el repositorio en memoria/JSON como el repositorio SQLite producen exactamente las mismas respuestas JSON y códigos de estado HTTP. De este modo cierras el recorrido completo de Mini Banco desde variables y listas hasta persistencia SQL, CLI profesional y API web verificable sin dependencias externas. Cuando decidas llevar este sistema a un servidor real en tu computador, solo tendrás que conectar la función <code>manejar</code> a un servidor WSGI o traducir sus tres rutas a un framework como Flask o FastAPI, conservando intactas todas tus pruebas y reglas de negocio. Así compruebas en la práctica cómo una arquitectura limpia separa claramente la capa de transporte HTTP, la validación de contratos JSON y el motor de persistencia intercambiable entre memoria y SQLite. Así logras un código fácil de mantener, auditar y evolucionar en equipo sin sacrificar claridad ni cobertura de pruebas automatizadas sobre ambos motores de almacenamiento disponibles en todo el libro con una sola interfaz limpia y verificable.</p>
+<p>De igual modo, en las tres etapas siguientes irás construyendo la API paso a paso: primero el despachador de cuentas y depósitos con autenticación conceptual <code>401</code>. Luego el endpoint de transferencias con validación estricta de tipos y manejo de conflictos <code>409</code> frente a errores de esquema <code>422</code>. Finalmente, finalmente la verificación cruzada demostrando que tanto el repositorio en memoria/JSON como el repositorio SQLite producen exactamente las mismas respuestas JSON y códigos de estado HTTP. De este modo cierras el recorrido completo de Mini Banco desde variables y listas hasta persistencia SQL, CLI profesional y API web verificable sin dependencias externas. Cuando decidas llevar este sistema a un servidor real en tu computador. Solo tendrás que conectar la función <code>manejar</code> a un servidor WSGI o traducir sus tres rutas a un framework como Flask o FastAPI. Conservando intactas todas tus pruebas y reglas de negocio. Así compruebas en la práctica cómo una arquitectura limpia separa claramente la capa de transporte HTTP, la validación de contratos JSON y el motor de persistencia intercambiable entre memoria y SQLite. Así logras un código fácil de mantener, auditar y evolucionar en equipo sin sacrificar claridad ni cobertura de pruebas automatizadas sobre ambos motores de almacenamiento disponibles en todo el libro con una sola interfaz limpia y verificable.</p>
 <h2>Etapas del proyecto Mini Banco v9</h2>
 <div class="exercise-mount" data-exercise-id="ej-mweb-mb-1"></div>
 <div class="exercise-mount" data-exercise-id="ej-mweb-mb-2"></div>

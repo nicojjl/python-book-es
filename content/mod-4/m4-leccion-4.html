@@ -1,5 +1,10 @@
 
       <h1>Módulo 4 · Lección 4: Usar sentencias <code>if</code> con listas</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Interceptar casos especiales dentro de un bucle for, 2. Verificar listas vacías con if lista: y 3. Cruzar dos listas con in y proteger índices por cortocircuito.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -17,9 +22,7 @@
         </div>
       </section>
 
-      <p class="lesson-hook">
-        En una feria o un almacén las decisiones rara vez se toman sobre un dato suelto: se toman sobre pedidos enteros. Hay que detectar cuando el carrito llega vacío antes de cobrar, avisar si un producto específico se agotó sin cancelar el resto de la compra y validar la lista del cliente contra el catálogo real del local. Al unir <code>for</code>, <code>if</code> e <code>in</code> resuelves estos escenarios con muy pocas líneas.
-      </p>
+      <p class="lesson-hook">En una feria o un almacén las decisiones rara vez se toman sobre un dato suelto: se toman sobre pedidos enteros. Hay que detectar cuando el carrito llega vacío antes de cobrar. Avisar si un producto específico se agotó sin cancelar el resto de la compra y validar la lista del cliente contra el catálogo real del local. Al unir <code>for</code>, <code>if</code> e <code>in</code> resuelves estos escenarios con muy pocas líneas.</p>
 
       <h2>1. Interceptar casos especiales dentro de un bucle <code>for</code></h2>
       <p>
@@ -141,8 +144,8 @@ if pedidos[0] == "palta":
           <div class="quiz-question-title">1. (Esta lección) ¿Cuál es la forma más segura y pythónica de revisar si el primer elemento de <code>cola</code> es <code>"urgente"</code> aunque <code>cola</code> pueda venir vacía?</div>
           <div class="quiz-options">
             <label class="quiz-option" data-feedback="¡Correcto! Si cola está vacía, el cortocircuito detiene el and antes de leer cola[0]."><input type="radio" name="qm4l4_1" value="a" /> <code>if cola and cola[0] == "urgente":</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: al evaluar cola[0] primero, lanzará IndexError si cola está vacía."><input type="radio" name="qm4l4_1" value="b" /> <code>if cola[0] == "urgente" and cola:</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: si cola está vacía, cola[0] lanza IndexError: list index out of range."><input type="radio" name="qm4l4_1" value="c" /> <code>if cola[0] == "urgente":</code></label>
+            <label class="quiz-option" data-misconception="evaluacion-booleana-y-cortocircuito" data-feedback="Incorrecto: al evaluar cola[0] primero, lanzará IndexError si cola está vacía."><input type="radio" name="qm4l4_1" value="b" /> <code>if cola[0] == "urgente" and cola:</code></label>
+            <label class="quiz-option" data-misconception="control-de-flujo-en-bucles" data-feedback="Incorrecto: si cola está vacía, cola[0] lanza IndexError: list index out of range."><input type="radio" name="qm4l4_1" value="c" /> <code>if cola[0] == "urgente":</code></label>
           </div>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>
@@ -150,8 +153,8 @@ if pedidos[0] == "palta":
         <div class="quiz-question" data-answer="c">
           <div class="quiz-question-title">2. (Repaso M3) ¿Por qué conviene guardar <code>disponibles</code> como tupla en <code>disponibles = ("palta", "tomate")</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: el operador in funciona tanto en listas como en tuplas."><input type="radio" name="qm4l4_2" value="a" /> Porque el operador <code>in</code> solo existe en tuplas.</label>
-            <label class="quiz-option" data-feedback="Incorrecto: las tuplas no convierten strings a minúsculas automáticamente."><input type="radio" name="qm4l4_2" value="b" /> Porque una tupla ignora mayúsculas y minúsculas al buscar con <code>in</code>.</label>
+            <label class="quiz-option" data-misconception="ignorar-inmutabilidad" data-feedback="Incorrecto: el operador in funciona tanto en listas como en tuplas."><input type="radio" name="qm4l4_2" value="a" /> Porque el operador <code>in</code> solo existe en tuplas.</label>
+            <label class="quiz-option" data-misconception="confundir-tipo-str-y-numero" data-feedback="Incorrecto: las tuplas no convierten strings a minúsculas automáticamente."><input type="radio" name="qm4l4_2" value="b" /> Porque una tupla ignora mayúsculas y minúsculas al buscar con <code>in</code>.</label>
             <label class="quiz-option" data-feedback="¡Correcto! Protege el catálogo fijo contra modificaciones accidentales mientras recorres los pedidos."><input type="radio" name="qm4l4_2" value="c" /> Porque el catálogo es fijo e inmutable.</label>
           </div>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
@@ -160,9 +163,9 @@ if pedidos[0] == "palta":
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">3. (Aplicación) Si <code>pendientes = []</code>, ¿cómo evalúa Python <code>if not pendientes:</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: [] es falsy, por lo que not [] se convierte en True."><input type="radio" name="qm4l4_3" value="a" /> Como <code>False</code>.</label>
+            <label class="quiz-option" data-misconception="evaluacion-booleana-y-cortocircuito" data-feedback="Incorrecto: [] es falsy, por lo que not [] se convierte en True."><input type="radio" name="qm4l4_3" value="a" /> Como <code>False</code>.</label>
             <label class="quiz-option" data-feedback="¡Correcto! Una lista vacía es falsy y not la invierte a True, entrando al bloque."><input type="radio" name="qm4l4_3" value="b" /> Como <code>True</code>.</label>
-            <label class="quiz-option" data-feedback="Incorrecto: no lanza ningún error; es el patrón estándar para detectar listas vacías."><input type="radio" name="qm4l4_3" value="c" /> Lanza <code>ValueError</code>.</label>
+            <label class="quiz-option" data-misconception="manejo-de-excepciones" data-feedback="Incorrecto: no lanza ningún error; es el patrón estándar para detectar listas vacías."><input type="radio" name="qm4l4_3" value="c" /> Lanza <code>ValueError</code>.</label>
           </div>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>

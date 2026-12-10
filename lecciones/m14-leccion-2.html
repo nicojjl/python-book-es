@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 3. Administradores de contexto — LibroInteractivo</title>
-  <meta name="description" content="Módulo 14 · Lección 3: Administradores de contexto ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: with open (M9-L1) y Generadores con yield (M12-L4) Al..." />
+  <meta name="description" content="Módulo 14 · Lección 3: Administradores de contexto ⚡ En 30 segundos En esta lección verás 1. Cómo funciona with por dentro: __enter__ y __exit__, 2. La..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m14-leccion-2.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 3. Administradores de contexto — LibroInteractivo" />
-  <meta property="og:description" content="Módulo 14 · Lección 3: Administradores de contexto ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: with open (M9-L1) y Generadores con yield (M12-L4) Al..." />
+  <meta property="og:description" content="Módulo 14 · Lección 3: Administradores de contexto ⚡ En 30 segundos En esta lección verás 1. Cómo funciona with por dentro: __enter__ y __exit__, 2. La..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m14-leccion-2.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 3. Administradores de contexto — LibroInteractivo" />
-  <meta name="twitter:description" content="Módulo 14 · Lección 3: Administradores de contexto ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: with open (M9-L1) y Generadores con yield (M12-L4) Al..." />
+  <meta name="twitter:description" content="Módulo 14 · Lección 3: Administradores de contexto ⚡ En 30 segundos En esta lección verás 1. Cómo funciona with por dentro: __enter__ y __exit__, 2. La..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 3. Administradores de contexto","description":"Módulo 14 · Lección 3: Administradores de contexto ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: with open (M9-L1) y Generadores con yield (M12-L4) Al...","url":"https://nicojjl.github.io/python-book-es/lecciones/m14-leccion-2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 3. Administradores de contexto","description":"Módulo 14 · Lección 3: Administradores de contexto ⚡ En 30 segundos En esta lección verás 1. Cómo funciona with por dentro: __enter__ y __exit__, 2. La...","url":"https://nicojjl.github.io/python-book-es/lecciones/m14-leccion-2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m14-leccion-2" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -36,6 +36,11 @@
     </noscript>
     
       <h1>Módulo 14 · Lección 3: Administradores de contexto</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Cómo funciona with por dentro: __enter__ y __exit__, 2. La forma concisa: @contextlib.contextmanager y 3. Utilidades de contextlib y cuándo suprimir errores.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -52,7 +57,7 @@
         </div>
       </section>
 
-      <p class="lesson-hook">Desde el Módulo 9 sabes que abrir un archivo con <code>with open(...) as f:</code> garantiza su cierre pase lo que pase. Pero <code>with</code> no es exclusivo de los archivos: piensa en un <code>with</code> como una <strong>promesa garantizada de configuración y limpieza</strong>. Cada vez que una tarea tiene un «antes» y un «después» obligatorio —abrir y cerrar una conexión, cambiar temporalmente de carpeta, medir una operación o revertir el saldo de una cuenta si falla un paso intermedio—, puedes encapsular esa promesa en tu propio administrador de contexto.</p>
+      <p class="lesson-hook">Desde el Módulo 9 sabes que abrir un archivo con <code>with open(...) as f:</code> garantiza su cierre pase lo que pase. Pero <code>with</code> no es exclusivo de los archivos: piensa en un <code>with</code> como una <strong>promesa garantizada de configuración y limpieza</strong>. Cada vez que una tarea tiene un «antes» y un «después» obligatorio —abrir y cerrar una conexión, cambiar temporalmente de carpeta. Medir una operación o revertir el saldo de una cuenta si falla un paso intermedio—, puedes encapsular esa promesa en tu propio administrador de contexto.</p>
 
       <h2>1. Cómo funciona <code>with</code> por dentro: <code>__enter__</code> y <code>__exit__</code></h2>
       <p>En la forma manual, cada persona que usa tu recurso tiene que recordar envolver su código en <code>try / finally</code>. Si creas una clase que implemente dos métodos especiales, Python automatiza esa garantía para siempre:</p>
@@ -142,7 +147,7 @@ print("Programa continuó sin error:", datos)</textarea>
 
       <div class="callout callout-trap">
         <div class="callout-title">⚠️ Trampa común: olvidar <code>try / finally</code> alrededor de <code>yield</code> en <code>@contextmanager</code></div>
-        <p>Si escribes la limpieza directamente después de <code>yield</code> sin <code>finally</code> y el cuerpo del <code>with</code> lanza un error, Python abandona el generador en el <code>yield</code> y la limpieza jamás corre, dejando carpetas cambiadas o recursos abiertos.</p>
+        <p>Si escribes la limpieza directamente después de <code>yield</code> sin <code>finally</code> y el cuerpo del <code>with</code> lanza un error. Python abandona el generador en el <code>yield</code> y la limpieza jamás corre, dejando carpetas cambiadas o recursos abiertos.</p>
       </div>
 
       <div class="callout callout-trap">
@@ -150,8 +155,8 @@ print("Programa continuó sin error:", datos)</textarea>
         <p>Devolver <code>True</code> desde <code>__exit__</code> le dice a Python que <em>suprima por completo</em> cualquier excepción ocurrida dentro del bloque <code>with</code>. Salvo que estés construyendo un supresor deliberado como <code>contextlib.suppress</code>, devuelve siempre <code>False</code> (o nada) en <code>__exit__</code>.</p>
       </div>
 
-      <p>¿Cuándo elegir una clase con <code>__enter__</code>/<code>__exit__</code> frente a una función decorada con <code>@contextlib.contextmanager</code>? Si el gestor necesita mantener varios atributos de estado, métodos auxiliares o ser reutilizado con distintas configuraciones (como un cliente de base de datos o una transacción con múltiples pasos de auditoría), la clase ofrece una estructura más clara y fácil de extender. Si solo necesitas envolver una preparación y una limpieza breves en menos de quince líneas (como medir un bloque, redirigir temporalmente la salida o cambiar un parámetro de configuración y restaurarlo), <code>@contextmanager</code> elimina código repetitivo sin sacrificar seguridad.</p>
-      <p>En ambos casos, el beneficio arquitectónico es idéntico: sacas la responsabilidad de acordarse de limpiar del código que <em>usa</em> el recurso y la encapsulas una sola vez en el objeto que <em>administra</em> el recurso. También conviene conocer <code>contextlib.ExitStack</code> para cuando el número de recursos que debes abrir en un <code>with</code> solo se conoce en tiempo de ejecución (por ejemplo, abrir una lista variable de archivos CSV de distintas sucursales y asegurar que todos se cierren en orden inverso al salir). Gracias al protocolo <code>__enter__</code> / <code>__exit__</code>, toda herramienta del ecosistema de Python —archivos, bloqueos de concurrencia, transacciones de bases de datos y conexiones HTTP— comparte exactamente la misma sintaxis limpia y predecible. Dominar <code>with</code> y <code>contextlib</code> te ahorra fugas de recursos difíciles de diagnosticar.</p>
+      <p>¿Cuándo elegir una clase con <code>__enter__</code>/<code>__exit__</code> frente a una función decorada con <code>@contextlib.contextmanager</code>? Usa una clase cuando el gestor necesite mantener varios atributos de estado o métodos auxiliares. También conviene si vas a reutilizarlo con distintas configuraciones, como un cliente de base de datos. Si solo necesitas envolver una preparación y una limpieza breves en menos de quince líneas (como medir un bloque. Redirigir temporalmente la salida o cambiar un parámetro de configuración y restaurarlo), <code>@contextmanager</code> elimina código repetitivo sin sacrificar seguridad.</p>
+      <p>En ambos casos, el beneficio arquitectónico es idéntico: sacas la responsabilidad de acordarse de limpiar del código que <em>usa</em> el recurso y la encapsulas una sola vez en el objeto que <em>administra</em> el recurso. También conviene conocer <code>contextlib.ExitStack</code> para cuando el número de recursos que debes abrir en un <code>with</code> solo se conoce en tiempo de ejecución (por ejemplo. Abrir una lista variable de archivos CSV de distintas sucursales y asegurar que todos se cierren en orden inverso al salir). Gracias al protocolo <code>__enter__</code> / <code>__exit__</code>, toda herramienta del ecosistema de Python —archivos, bloqueos de concurrencia, transacciones de bases de datos y conexiones HTTP— comparte exactamente la misma sintaxis limpia y predecible. Dominar <code>with</code> y <code>contextlib</code> te ahorra fugas de recursos difíciles de diagnosticar.</p>
 
       <div class="callout">
         <div class="callout-title">🏦 Mini banco: paso 3</div>

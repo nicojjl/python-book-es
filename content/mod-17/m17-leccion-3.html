@@ -1,4 +1,9 @@
 <h1>Módulo 17 · Lección 5: Proyecto: Analizador de texto original</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Enunciado, objetivos y criterios de aceptación, 2. Paso 1: Normalización, tokenización y frecuencias deterministas y 3. Paso 2: Extracción de entidades y reporte alineado.</p>
+</section>
+
 <section class="lesson-meta" aria-label="Metadatos de la lección">
   <div class="lesson-meta-row">
     <span class="lesson-meta-pill">⏱ Tiempo estimado: 40 min</span>
@@ -14,10 +19,10 @@
   </div>
 </section>
 
-<p class="lesson-hook">En lugar de depender de archivos externos que fallan fuera del navegador, en esta lección construirás desde cero un <strong>analizador de texto completo y portable</strong> sobre una crónica original breve: <em>Crónica de la Feria del Libro de Valparaíso</em>. Combinarás normalización Unicode (<code>NFC</code> + <code>casefold()</code>), tokenización con expresiones regulares, conteo determinista de frecuencias y salida tabular formateada con <span lang="en">f-strings</span>.</p>
+<p class="lesson-hook">En lugar de depender de archivos externos que fallan fuera del navegador. En esta lección construirás desde cero un <strong>analizador de texto completo y portable</strong> sobre una crónica original breve: <em>Crónica de la Feria del Libro de Valparaíso</em>. Combinarás normalización Unicode (<code>NFC</code> + <code>casefold()</code>), tokenización con expresiones regulares, conteo determinista de frecuencias y salida tabular formateada con <span lang="en">f-strings</span>.</p>
 
 <h2>1. Enunciado, objetivos y criterios de aceptación</h2>
-<p>El texto de práctica está incrustado como constante en Python para que cada bloque se ejecute de forma idéntica en el navegador (Pyodide), en el validador automático y en cualquier instalación local de Python 3.12, sin depender de <code>alicia.txt</code> ni de archivos ausentes.</p>
+<p>El texto de práctica está incrustado como constante en Python para que cada bloque se ejecute de forma idéntica en el navegador (Pyodide). En el validador automático y en cualquier instalación local de Python 3.12, sin depender de <code>alicia.txt</code> ni de archivos ausentes.</p>
 <ul>
   <li><strong>Objetivo 1 (Limpieza Unicode):</strong> normalizar el texto a <code>NFC</code> antes de tokenizar para que palabras con tildes o eñes (como <code>Valparaíso</code> o <code>reseña</code>) nunca se cuenten dos veces.</li>
   <li><strong>Objetivo 2 (Tokenización y métricas):</strong> separar oraciones, contar palabras reales mediante <code>re.findall(r"[a-zA-ZáéíóúüñÁÉÍÓÚÜÑ]+", texto)</code>, calcular longitud media y detectar menciones estructuradas (fechas, horarios y precios).</li>
@@ -25,9 +30,9 @@
   <li><strong>Criterios de aceptación:</strong> (a) funciona con texto vacío sin lanzar <code>ZeroDivisionError</code>; (b) ignora signos de puntuación y diferencias de mayúsculas; (c) dos ejecuciones consecutivas producen exactamente la misma salida carácter por carácter.</li>
 </ul>
 
-<p>Un error muy común al abordar proyectos de análisis de texto es mezclar todas las tareas dentro de una única función gigante: limpiar tildes, contar palabras, extraer fechas y formatear el reporte en un solo bloque de ochenta líneas. Esa mezcla dificulta escribir pruebas unitarias y vuelve riesgoso cualquier cambio pequeño. En este proyecto aplicarás la misma arquitectura en tubería (<em>pipeline</em>) que usan los sistemas reales de procesamiento de lenguaje. Primero una etapa pura de normalización Unicode (<code>NFC</code> + <code>casefold()</code>), segundo una etapa de tokenización y extracción estructurada con expresiones regulares compiladas, tercero una etapa de agregación determinista sobre diccionarios y cuarto una capa separada de presentación tabular.</p>
+<p>Un error muy común al abordar proyectos de análisis de texto es mezclar todas las tareas dentro de una única función gigante: limpiar tildes. Contar palabras, extraer fechas y formatear el reporte en un solo bloque de ochenta líneas. Esa mezcla dificulta escribir pruebas unitarias y vuelve riesgoso cualquier cambio pequeño. En este proyecto aplicarás la misma arquitectura en tubería (<em>pipeline</em>) que usan los sistemas reales de procesamiento de lenguaje. Primero una etapa pura de normalización Unicode (<code>NFC</code> + <code>casefold()</code>), segundo una etapa de tokenización y extracción estructurada con expresiones regulares compiladas. Tercero una etapa de agregación determinista sobre diccionarios y cuarto una capa separada de presentación tabular.</p>
 <p>Separar cálculo y presentación tiene además una ventaja inmediata para las pruebas automáticas. Tus funciones de análisis devuelven estructuras de datos limpias (diccionarios, listas de tuplas ordenadas, promedios redondeados) que puedes verificar con aserciones exactas independientemente del ancho de pantalla o del formato visual del reporte. Y al probar con entradas adversas —cadena vacía, texto compuesto solo de signos de puntuación, palabras repetidas con distintas mayúsculas o tildes codificadas en NFD— confirmas que ninguna etapa asume datos «perfectos».</p>
-<p>Presta especial atención al determinismo en el ranking de frecuencias: cuando dos palabras aparecen exactamente la misma cantidad de veces (por ejemplo, tres ocurrencias cada una), ordenar solo por <code>-conteo</code> puede dejar el desempate atado al orden de primera aparición. Usar la clave <code>(-conteo, palabra)</code> garantiza que el resultado sea 100 % reproducible en cualquier corrida.</p>
+<p>Presta especial atención al determinismo en el ranking de frecuencias: cuando dos palabras aparecen exactamente la misma cantidad de veces (por ejemplo. Tres ocurrencias cada una), ordenar solo por <code>-conteo</code> puede dejar el desempate atado al orden de primera aparición. Usar la clave <code>(-conteo, palabra)</code> garantiza que el resultado sea 100 % reproducible en cualquier corrida.</p>
 <h2>2. Paso 1: Normalización, tokenización y frecuencias deterministas</h2>
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>

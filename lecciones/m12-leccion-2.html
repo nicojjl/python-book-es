@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 2. Alcance (LEGB) y closures — LibroInteractivo</title>
-  <meta name="description" content="Módulo 12 · Lección 2: Alcance (LEGB) y closures ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Funciones como objetos Al terminar esta lección podrás:..." />
+  <meta name="description" content="Módulo 12 · Lección 2: Alcance (LEGB) y closures ⚡ En 30 segundos En esta lección verás 1. La regla LEGB: en qué orden busca Python un nombre, 2...." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m12-leccion-2.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 2. Alcance (LEGB) y closures — LibroInteractivo" />
-  <meta property="og:description" content="Módulo 12 · Lección 2: Alcance (LEGB) y closures ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Funciones como objetos Al terminar esta lección podrás:..." />
+  <meta property="og:description" content="Módulo 12 · Lección 2: Alcance (LEGB) y closures ⚡ En 30 segundos En esta lección verás 1. La regla LEGB: en qué orden busca Python un nombre, 2...." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m12-leccion-2.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 2. Alcance (LEGB) y closures — LibroInteractivo" />
-  <meta name="twitter:description" content="Módulo 12 · Lección 2: Alcance (LEGB) y closures ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Funciones como objetos Al terminar esta lección podrás:..." />
+  <meta name="twitter:description" content="Módulo 12 · Lección 2: Alcance (LEGB) y closures ⚡ En 30 segundos En esta lección verás 1. La regla LEGB: en qué orden busca Python un nombre, 2...." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 2. Alcance (LEGB) y closures","description":"Módulo 12 · Lección 2: Alcance (LEGB) y closures ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Funciones como objetos Al terminar esta lección podrás:...","url":"https://nicojjl.github.io/python-book-es/lecciones/m12-leccion-2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 2. Alcance (LEGB) y closures","description":"Módulo 12 · Lección 2: Alcance (LEGB) y closures ⚡ En 30 segundos En esta lección verás 1. La regla LEGB: en qué orden busca Python un nombre, 2....","url":"https://nicojjl.github.io/python-book-es/lecciones/m12-leccion-2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m12-leccion-2" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -36,6 +36,11 @@
     </noscript>
     
       <h1>Módulo 12 · Lección 2: Alcance (LEGB) y closures</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. La regla LEGB: en qué orden busca Python un nombre, 2. Closures y la palabra clave nonlocal y 3. La trampa de late binding en bucles y UnboundLocalError.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -141,23 +146,17 @@ print("Con k=i:", [f(10) for f in sumadores])</textarea>
 externa()</textarea>
       </div>
 
-      <p>
-        La regla de resolución de nombres en cuatro niveles explica casi todos los misterios de alcance que aparecen al
+      <p>La regla de resolución de nombres en cuatro niveles explica casi todos los misterios de alcance que aparecen al
         crecer un programa en Python. Cuando una función pequeña vive dentro de otra función, puede leer sin esfuerzo
-        toda la configuración recibida por su función envolvente —como una tasa de descuento, un prefijo de boleta o un límite máximo— con total claridad. Así no contamina el espacio global del archivo ni obligar a crear una clase completa cuando solo
-        necesitas un comportamiento sencillo con estado privado.
-      </p>
-      <p>
-        Un punto práctico fundamental es recordar la diferencia entre leer y reasignar una variable envolvente. Mientras
+        toda la configuración recibida por su función envolvente. (como una tasa de descuento, un prefijo de boleta o un límite máximo) con total claridad. Así no contamina el espacio global del archivo ni obligar a crear una clase completa cuando solo
+        necesitas un comportamiento sencillo con estado privado.</p>
+      <p>Un punto práctico fundamental es recordar la diferencia entre leer y reasignar una variable envolvente. Mientras
         solo consultes su valor o llames a métodos de un contenedor, Python encuentra la variable automáticamente en el
         ámbito envolvente. En cambio, en cuanto escribes una asignación o una suma compuesta dentro de la función
-        interna, el compilador asume que quieres crear una variable local nueva a menos que declares explícitamente que
+        interna. El compilador asume que quieres crear una variable local nueva a menos que declares explícitamente que
         pertenece al ámbito envolvente. Esa protección evita modificar variables externas por accidente cuando reutilizas
-        nombres comunes como contador o total.
-      </p>
-      <p>
-        Por último, el fenómeno de captura tardía en bucles suele sorprender incluso a programadores con experiencia. Recuerda que las funciones creadas en un bucle comparten la misma referencia de la variable de iteración. Fijar su valor mediante un parámetro por defecto evita bugs sutiles en callbacks, tablas de botones y fábricas de validadores. Cada vez que una función interna recuerde estado privado sin ensuciar el espacio global, comprobarás lo limpio que resulta encapsular configuraciones pequeñas en closures bien nombrados y fáciles de probar. Antes de crear una clase completa para guardar un solo número o parámetro de configuración, pregúntate siempre si un <span lang="en">closure</span> limpio resuelve el problema en la mitad de líneas y con el mismo nivel de aislamiento.
-      </p>
+        nombres comunes como contador o total.</p>
+      <p>Por último, el fenómeno de captura tardía en bucles suele sorprender incluso a programadores con experiencia. Recuerda que las funciones creadas en un bucle comparten la misma referencia de la variable de iteración. Fijar su valor mediante un parámetro por defecto evita bugs sutiles en callbacks, tablas de botones y fábricas de validadores. Cada vez que una función interna recuerde estado privado sin ensuciar el espacio global, comprobarás lo limpio que resulta encapsular configuraciones pequeñas en closures bien nombrados y fáciles de probar. Antes de crear una clase completa para guardar un solo número o parámetro de configuración. Pregúntate siempre si un <span lang="en">closure</span> limpio resuelve el problema en la mitad de líneas y con el mismo nivel de aislamiento.</p>
 
       <div class="callout">
         <div class="callout-title">🔍 Investiga y modifica</div>

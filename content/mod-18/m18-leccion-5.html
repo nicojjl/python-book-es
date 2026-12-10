@@ -1,4 +1,9 @@
 <h1>Módulo 18 · Lección 6: Medir rendimiento y Proyecto Final del Libro</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Medir antes de optimizar: conteo de operaciones y cProfile, 2. Perfilado real con cProfile de la biblioteca estándar y 3. Proyecto Final del Libro: Monitor y Analizador Concurrente de Sucursales.</p>
+</section>
+
 <section class="lesson-meta" aria-label="Metadatos de la lección">
   <div class="lesson-meta-row">
     <span class="lesson-meta-pill">⏱ Tiempo estimado: 45 min</span>
@@ -73,8 +78,8 @@ stats = pstats.Stats(perfil, stream=buf).sort_stats("calls")
 stats.print_stats(3)
 print("Total:", total, "| Llamadas registradas:", stats.total_calls)</textarea>
 </div>
-<p>Cuando interpretes la salida de <code>cProfile</code> en tu computador, fija tu atención en dos columnas clave. <strong><code>Tottime</code></strong> (el tiempo propio dentro de esa función excluyendo subllamadas, ideal para detectar bucles internos costosos) y <strong><code>cumtime</code></strong> (el tiempo acumulado incluyendo todo lo que llamó debajo, ideal para descubrir qué ruta de alto nivel dispara el problema). Muchas veces la función más lenta no es un algoritmo complejo, sino una pequeña función auxiliar llamada doscientas mil veces desde un bucle externo que podía evitarse con un diccionario de caché o un conjunto <code>set</code>.</p>
-<p>Antes de dar por válida cualquier optimización, aplica siempre una disciplina de tres pasos: primero escribe o ejecuta una prueba de corrección que fije la salida exacta esperada; segundo mide el costo actual (en operaciones o llamadas). Finalmente, tercero aplica el cambio más simple y vuelve a verificar que los resultados sigan siendo idénticos carácter por carácter. Optimizar rompiendo casos borde nunca es una mejora.</p>
+<p>Cuando interpretes la salida de <code>cProfile</code> en tu computador, fija tu atención en dos columnas clave. <strong><code>Tottime</code></strong> (el tiempo propio dentro de esa función excluyendo subllamadas. Ideal para detectar bucles internos costosos) y <strong><code>cumtime</code></strong> (el tiempo acumulado incluyendo todo lo que llamó debajo, ideal para descubrir qué ruta de alto nivel dispara el problema). Muchas veces la función más lenta no es un algoritmo complejo. Sino una pequeña función auxiliar llamada doscientas mil veces desde un bucle externo que podía evitarse con un diccionario de caché o un conjunto <code>set</code>.</p>
+<p>Antes de dar por válida cualquier optimización, aplica siempre una disciplina de tres pasos: primero escribe o ejecuta una prueba de corrección que fije la salida exacta esperada. Segundo mide el costo actual (en operaciones o llamadas). Finalmente, tercero aplica el cambio más simple y vuelve a verificar que los resultados sigan siendo idénticos carácter por carácter. Optimizar rompiendo casos borde nunca es una mejora.</p>
 <h2>3. Proyecto Final del Libro: Monitor y Analizador Concurrente de Sucursales</h2>
 <p>Este proyecto (especificado en detalle en <code>docs/PROYECTO_FINAL.md</code>) integra todo tu recorrido desde el Módulo 1 hasta el Módulo 18. Limpieza Unicode y regex con grupos con nombre (M17), estructuras O(1) y ordenamiento determinista (M16), manejo explícito de errores y contratos (M14–M15), y recolección concurrente con <code>asyncio.gather</code> y <code>Semaphore</code> (M18).</p>
 <ul>

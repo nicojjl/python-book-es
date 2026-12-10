@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Proyecto: Mini Banco v6 — Lotes concurrentes y cierre del libro — LibroInteractivo</title>
-  <meta name="description" content="Proyecto: Mini Banco v6 — Lotes concurrentes y cierre del libro ⏱ Tiempo estimado: 50 min 📌 Prerrequisito: Mini Banco v5 (M17) y Proyecto Final (M18-L6)..." />
+  <meta name="description" content="Proyecto: Mini Banco v6 — Lotes concurrentes y cierre del libro ⚡ En 30 segundos En esta lección verás 1. Continuidad M13 → M18: qué hereda v6 sin..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m18-proyecto-minibanco-v6.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Proyecto: Mini Banco v6 — Lotes concurrentes y cierre del libro — LibroInteractivo" />
-  <meta property="og:description" content="Proyecto: Mini Banco v6 — Lotes concurrentes y cierre del libro ⏱ Tiempo estimado: 50 min 📌 Prerrequisito: Mini Banco v5 (M17) y Proyecto Final (M18-L6)..." />
+  <meta property="og:description" content="Proyecto: Mini Banco v6 — Lotes concurrentes y cierre del libro ⚡ En 30 segundos En esta lección verás 1. Continuidad M13 → M18: qué hereda v6 sin..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m18-proyecto-minibanco-v6.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Proyecto: Mini Banco v6 — Lotes concurrentes y cierre del libro — LibroInteractivo" />
-  <meta name="twitter:description" content="Proyecto: Mini Banco v6 — Lotes concurrentes y cierre del libro ⏱ Tiempo estimado: 50 min 📌 Prerrequisito: Mini Banco v5 (M17) y Proyecto Final (M18-L6)..." />
+  <meta name="twitter:description" content="Proyecto: Mini Banco v6 — Lotes concurrentes y cierre del libro ⚡ En 30 segundos En esta lección verás 1. Continuidad M13 → M18: qué hereda v6 sin..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Proyecto: Mini Banco v6 — Lotes concurrentes y cierre del libro","description":"Proyecto: Mini Banco v6 — Lotes concurrentes y cierre del libro ⏱ Tiempo estimado: 50 min 📌 Prerrequisito: Mini Banco v5 (M17) y Proyecto Final (M18-L6)...","url":"https://nicojjl.github.io/python-book-es/lecciones/m18-proyecto-minibanco-v6.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Proyecto: Mini Banco v6 — Lotes concurrentes y cierre del libro","description":"Proyecto: Mini Banco v6 — Lotes concurrentes y cierre del libro ⚡ En 30 segundos En esta lección verás 1. Continuidad M13 → M18: qué hereda v6 sin...","url":"https://nicojjl.github.io/python-book-es/lecciones/m18-proyecto-minibanco-v6.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m18-proyecto-minibanco-v6" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -35,6 +35,11 @@
       <p><strong>Nota:</strong> Puedes leer esta página sin JavaScript. Actívalo para usar las actividades interactivas.</p>
     </noscript>
     <h1>Proyecto: Mini Banco v6 — Lotes concurrentes y cierre del libro</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Continuidad M13 → M18: qué hereda v6 sin reescribir, 2. Demostración integrada M16 + M17 + M18 y 3. Verificación de invariantes tras lotes concurrentes.</p>
+</section>
+
 <section class="lesson-meta" aria-label="Metadatos de la lección">
   <div class="lesson-meta-row">
     <span class="lesson-meta-pill">⏱ Tiempo estimado: 50 min</span>
@@ -65,7 +70,7 @@
     <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Se aprueba solo <code>1</code> cargo (saldo final <code>$3.000</code>) y el segundo se rechaza porque <code>asyncio.Lock</code> evita la condición de carrera.</p>
   </div>
 </details>
-<p>Detente un momento a observar todo el camino recorrido en la serie <strong>Mini Banco</strong> desde el Módulo 13 hasta aquí: en M13 diseñaste el modelo de dominio orientado a objetos y sus protocolos. En M14 blindaste los errores de negocio, recursos y serialización. En M15 organizaste pruebas automatizadas y estructura profesional; en M16 reemplazaste búsquedas lineales por <code>IndiceCuentas</code> O(1), búsqueda binaria O(log n), colas FIFO, heaps y grafos antifraude; en M17 incorporaste normalización Unicode, expresiones regulares tolerantes a líneas corruptas y cartolas formateadas. Finalmente, ahora en M18 añades concurrencia segura con <code>asyncio</code>, semáforos y candados.</p>
+<p>Detente un momento a observar todo el camino recorrido en la serie <strong>Mini Banco</strong> desde el Módulo 13 hasta aquí: en M13 diseñaste el modelo de dominio orientado a objetos y sus protocolos. En M14 blindaste los errores de negocio, recursos y serialización. En M15 organizaste pruebas automatizadas y estructura profesional. En M16 reemplazaste búsquedas lineales por <code>IndiceCuentas</code> O(1), búsqueda binaria O(log n), colas FIFO, heaps y grafos antifraude. En M17 incorporaste normalización Unicode, expresiones regulares tolerantes a líneas corruptas y cartolas formateadas. Finalmente, ahora en M18 añades concurrencia segura con <code>asyncio</code>, semáforos y candados.</p>
 <p>Esta arquitectura por capas explica por qué los sistemas bien diseñados escalan sin reescribirse desde cero: cada versión añadió una responsabilidad acotada sin romper las garantías anteriores. En las tres etapas evaluadas de cierre comprobarás en la práctica que la cadena completa M13 → M18 funciona de punta a punta de forma determinista y sin condiciones de carrera.</p>
 <h2>2. Demostración integrada M16 + M17 + M18</h2>
 <div class="code-playground" data-filename="minibanco_v6_integrado.py">

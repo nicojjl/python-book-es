@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 5. Recursividad — LibroInteractivo</title>
-  <meta name="description" content="Módulo 12 · Lección 5: Recursividad ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Decoradores y Pila de llamadas Al terminar esta lección podrás: Diseñar..." />
+  <meta name="description" content="Módulo 12 · Lección 5: Recursividad ⚡ En 30 segundos En esta lección verás 1. Caso base y paso recursivo, 2. Memoización con @lru_cache y estructuras..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m12-leccion-5.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 5. Recursividad — LibroInteractivo" />
-  <meta property="og:description" content="Módulo 12 · Lección 5: Recursividad ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Decoradores y Pila de llamadas Al terminar esta lección podrás: Diseñar..." />
+  <meta property="og:description" content="Módulo 12 · Lección 5: Recursividad ⚡ En 30 segundos En esta lección verás 1. Caso base y paso recursivo, 2. Memoización con @lru_cache y estructuras..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m12-leccion-5.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 5. Recursividad — LibroInteractivo" />
-  <meta name="twitter:description" content="Módulo 12 · Lección 5: Recursividad ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Decoradores y Pila de llamadas Al terminar esta lección podrás: Diseñar..." />
+  <meta name="twitter:description" content="Módulo 12 · Lección 5: Recursividad ⚡ En 30 segundos En esta lección verás 1. Caso base y paso recursivo, 2. Memoización con @lru_cache y estructuras..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 5. Recursividad","description":"Módulo 12 · Lección 5: Recursividad ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Decoradores y Pila de llamadas Al terminar esta lección podrás: Diseñar...","url":"https://nicojjl.github.io/python-book-es/lecciones/m12-leccion-5.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 5. Recursividad","description":"Módulo 12 · Lección 5: Recursividad ⚡ En 30 segundos En esta lección verás 1. Caso base y paso recursivo, 2. Memoización con @lru_cache y estructuras...","url":"https://nicojjl.github.io/python-book-es/lecciones/m12-leccion-5.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m12-leccion-5" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -36,6 +36,11 @@
     </noscript>
     
       <h1>Módulo 12 · Lección 5: Recursividad</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Caso base y paso recursivo, 2. Memoización con @lru_cache y estructuras anidadas y 3. Límite de pila y error RecursionError.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -151,10 +156,8 @@ contar_sin_fin(1)</textarea>
         desconocida —como carpetas dentro de carpetas, categorías con subcategorías, expresiones aritméticas o lotes de transferencias anidadas— el enfoque cambia. La recursividad elimina la necesidad de administrar pilas manuales y deja el código
         mucho más legible.
       </p>
-      <p>
-        Finalmente, cuando un problema recursivo repite exactamente los mismos subproblemas una y otra vez, combinar la
-        recursividad con memoización mediante caché automática te ofrece lo mejor de ambos mundos. Obtienes la claridad de la definición recursiva junto con la velocidad de recordar resultados ya calculados. Antes de elegir recursividad en un problema nuevo, dibuja dos o tres niveles del árbol de llamadas en papel. Si ves una estructura naturalmente jerárquica o una recurrencia con subproblemas repetidos que puedes memorizar, la solución recursiva será elegante y segura. En cambio, si el dibujo muestra una sola línea recta sin ramificaciones de miles de pasos, un bucle iterativo directo evitará el costo de apilar marcos y el riesgo de alcanzar el límite máximo de recursión.
-      </p>
+      <p>Finalmente, cuando un problema recursivo repite exactamente los mismos subproblemas una y otra vez, combinar la
+        recursividad con memoización mediante caché automática te ofrece lo mejor de ambos mundos. Obtienes la claridad de la definición recursiva junto con la velocidad de recordar resultados ya calculados. Antes de elegir recursividad en un problema nuevo, dibuja dos o tres niveles del árbol de llamadas en papel. Si ves una estructura naturalmente jerárquica o una recurrencia con subproblemas repetidos que puedes memorizar, la solución recursiva será elegante y segura. En cambio, si el dibujo muestra una sola línea recta sin ramificaciones de miles de pasos. Un bucle iterativo directo evitará el costo de apilar marcos y el riesgo de alcanzar el límite máximo de recursión.</p>
 
       <div class="callout">
         <div class="callout-title">🔍 Investiga y modifica</div>

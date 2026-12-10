@@ -1,5 +1,10 @@
 
       <h1>Módulo 8 · Lección 1: Crear y usar una clase</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. El molde y las piezas: clase frente a instancia, 2. ¿Qué es exactamente __init__ y por qué existe self? y 3. Errores reales al definir y usar clases.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -181,13 +186,13 @@ p.ladrar()</textarea>
 
         <div class="quiz-question" data-answer="b">
           <p class="quiz-prompt">1. En una clase Python, ¿qué representa el parámetro <code>self</code> dentro de <code>__init__</code> y los métodos?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: self no es una palabra reservada fija del lenguaje ni un número; apunta al objeto actual.">
+          <label class="quiz-option" data-misconception="lectura-y-escritura-de-archivos" data-feedback="Incorrecto: self no es una palabra reservada fija del lenguaje ni un número; apunta al objeto actual.">
             <input type="radio" name="q-m8-1-1" value="a" /> El nombre del archivo <code>.py</code> actual
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! self referencia a la instancia concreta sobre la cual se invocó el método.">
             <input type="radio" name="q-m8-1-1" value="b" /> La instancia concreta que está ejecutando el método
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: no es una copia de todas las instancias creadas.">
+          <label class="quiz-option" data-misconception="alias-o-referencia-compartida" data-feedback="Incorrecto: no es una copia de todas las instancias creadas.">
             <input type="radio" name="q-m8-1-1" value="c" /> Una lista global con todos los objetos de la clase
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
@@ -198,10 +203,10 @@ p.ladrar()</textarea>
           <label class="quiz-option" data-feedback="¡Correcto! Toda función o método sin return devuelve implícitamente None.">
             <input type="radio" name="q-m8-1-2" value="a" /> <code>None</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: no devuelve self automáticamente salvo que tú escribas return self.">
+          <label class="quiz-option" data-misconception="poo-clase-vs-instancia" data-feedback="Incorrecto: no devuelve self automáticamente salvo que tú escribas return self.">
             <input type="radio" name="q-m8-1-2" value="b" /> <code>self</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: no lanza error; simplemente entrega None.">
+          <label class="quiz-option" data-misconception="lectura-y-escritura-de-archivos" data-feedback="Incorrecto: no lanza error; simplemente entrega None.">
             <input type="radio" name="q-m8-1-2" value="c" /> Lanza <code>AttributeError</code>
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
@@ -209,10 +214,10 @@ p.ladrar()</textarea>
 
         <div class="quiz-question" data-answer="c">
           <p class="quiz-prompt">3. Escribes <code>def saludar():</code> dentro de <code>class Cliente:</code> y llamas a <code>c.saludar()</code>. ¿Qué error aparece?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: SyntaxError ocurre al escribir mal la gramática, no al omitir self.">
+          <label class="quiz-option" data-misconception="sintaxis-antes-de-ejecucion" data-feedback="Incorrecto: SyntaxError ocurre al escribir mal la gramática, no al omitir self.">
             <input type="radio" name="q-m8-1-3" value="a" /> <code>SyntaxError</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: el método sí existe como atributo, así que no es AttributeError.">
+          <label class="quiz-option" data-misconception="poo-clase-vs-instancia" data-feedback="Incorrecto: el método sí existe como atributo, así que no es AttributeError.">
             <input type="radio" name="q-m8-1-3" value="b" /> <code>AttributeError</code>
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! Python pasa la instancia c automáticamente y lanza TypeError porque el método declara 0 parámetros.">

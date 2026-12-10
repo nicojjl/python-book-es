@@ -1,5 +1,10 @@
 
       <h1>Módulo 16 · Lección 7: Recursión, programación dinámica y patrones</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Programación Dinámica: memoización manual frente a fuerza bruta, 2. Patrón Dos Punteros y Ventana Deslizante (O(n)) y 3. Tabulación DP iterativa y algoritmo de Kadane.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -16,7 +21,7 @@
         </div>
       </section>
 
-      <p class="lesson-hook">Muchos problemas que a primera vista parecen exigir fuerza bruta <code>O(2^n)</code> o <code>O(n²)</code> —como calcular formas de subir una escalera, hallar la mejor racha de ventas en una semana o detectar pares que suman un monto exacto— esconden una estructura repetitiva. En esta lección aprenderás las tres herramientas más poderosas para bajar esa complejidad a <code>O(n)</code>: <strong>Programación Dinámica (DP)</strong>, <strong>Dos Punteros</strong> y <strong>Ventana Deslizante</strong>.</p>
+      <p class="lesson-hook">Muchos problemas que a primera vista parecen exigir fuerza bruta <code>O(2^n)</code> o <code>O(n²)</code>. (como calcular formas de subir una escalera, hallar la mejor racha de ventas en una semana o detectar pares que suman un monto exacto) esconden una estructura repetitiva. En esta lección aprenderás las tres herramientas más poderosas para bajar esa complejidad a <code>O(n)</code>: <strong>Programación Dinámica (DP)</strong>, <strong>Dos Punteros</strong> y <strong>Ventana Deslizante</strong>.</p>
 
       <p>Dominar la transición desde una recurrencia recursiva hacia una solución con memoización o tabulación marca la diferencia entre soluciones que colapsan con treinta elementos y algoritmos capaces de procesar decenas de miles de estados en milisegundos. A lo largo de esta lección compararás siempre el conteo exacto de llamadas antes y después de memorizar.</p>
 <h2>1. Programación Dinámica: memoización manual frente a fuerza bruta</h2>
@@ -69,7 +74,7 @@ print(f"Memo(20)   ={r2} en {llamadas_memo} llamadas")</textarea>
 
       <h2>2. Patrón Dos Punteros y Ventana Deslizante (<code>O(n)</code>)</h2>
       <p><strong>Dos Punteros (<em>Two Pointers</em>):</strong> sobre una secuencia ordenada, colocas un puntero al inicio (<code>izq = 0</code>) y otro al final (<code>der = len(xs) - 1</code>). Si la suma actual es menor que el objetivo avanzas <code>izq += 1</code>; si es mayor retrocedes <code>der -= 1</code>. Cada paso descarta toda una fila de combinaciones en <code>O(n)</code> total y espacio <code>O(1)</code>.</p>
-      <p><strong>Ventana Deslizante (<em>Sliding Window</em>):</strong> para calcular la suma máxima de <code>k</code> días consecutivos de ventas, en vez de volver a sumar <code>k</code> elementos en cada posición (<code>O(n * k)</code>), mantienes la suma actual de la ventana y en cada paso sumas el elemento que entra y restas el que sale en <code>O(1)</code> por paso (<code>O(n)</code> total).</p>
+      <p><strong>Ventana Deslizante (<em>Sliding Window</em>):</strong> para calcular la suma máxima de <code>k</code> días consecutivos de ventas, en vez de volver a sumar <code>k</code> elementos en cada posición (<code>O(n * k)</code>). Mantienes la suma actual de la ventana y en cada paso sumas el elemento que entra y restas el que sale en <code>O(1)</code> por paso (<code>O(n)</code> total).</p>
 
       <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
@@ -110,7 +115,7 @@ print("Par que suma 14:", par_ordenado([2, 4, 6, 8, 11], 14))</textarea>
       </div>
 
       <p>Para reconocer cuándo un problema admite <strong>programación dinámica</strong> (DP), busca dos propiedades estructurales. <strong>Subestructura óptima</strong> (la solución óptima del problema completo se construye combinando soluciones óptimas de subproblemas más pequeños) y <strong>subproblemas superpuestos</strong> (una recursión ingenua recalcula una y otra vez exactamente los mismos estados). Cuando solo existe la primera propiedad, como en Merge Sort, basta dividir y conquistar; cuando aparecen ambas, guardar resultados intermedios transforma un árbol exponencial O(2ⁿ) en un cálculo polinomial O(n) o O(n·W).</p>
-<p>Existen dos caminos equivalentes para implementar DP y conviene dominar ambos. El enfoque <strong>top-down con memoización</strong> conserva la claridad natural de la recurrencia recursiva y almacena cada estado ya resuelto en un diccionario explícito <code>memo</code>, evitando repetir ramas. El enfoque <strong>bottom-up con tabulación</strong> llena una tabla iterativamente desde los casos base hasta el objetivo, elimina por completo el riesgo de <code>RecursionError</code> en entradas grandes y muchas veces permite reducir el consumo de memoria a dos o tres variables locales.</p>
+<p>Existen dos caminos equivalentes para implementar DP y conviene dominar ambos. El enfoque <strong>top-down con memoización</strong> conserva la claridad natural de la recurrencia recursiva y almacena cada estado ya resuelto en un diccionario explícito <code>memo</code>, evitando repetir ramas. El enfoque <strong>bottom-up con tabulación</strong> llena una tabla iterativamente desde los casos base hasta el objetivo. Elimina por completo el riesgo de <code>RecursionError</code> en entradas grandes y muchas veces permite reducir el consumo de memoria a dos o tres variables locales.</p>
 <p>Por último, los patrones de <strong>dos punteros</strong> y <strong>ventana deslizante</strong> atacan un patrón distinto: recorrer secuencias contiguas sin anidar dos bucles sobre los mismos índices. Cada puntero avanza a lo sumo <em>n</em> veces en toda la ejecución, convirtiendo búsquedas cuadráticas de subarreglos o pares en recorridos limpios de tiempo lineal O(n).</p>
 <h2>3. Tabulación DP iterativa y algoritmo de Kadane</h2>
       <p>La tabulación iterativa construye la tabla <code>dp</code> desde el caso base hacia arriba con un simple bucle <code>for</code>, evitando la sobrecarga de llamadas recursivas. Un ejemplo famoso es el <strong>algoritmo de Kadane</strong> para la ganancia máxima de un subarreglo contiguo: en cada posición decides en <code>O(1)</code> si te conviene extender la racha anterior (<code>actual + x</code>) o empezar una racha nueva desde <code>x</code>.</p>

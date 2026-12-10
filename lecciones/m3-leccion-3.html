@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 3. Crear listas numéricas — LibroInteractivo</title>
-  <meta name="description" content="Módulo 3 · Lección 3: Crear listas numéricas ⏱ Tiempo estimado: 25–30 min 📌 Prerrequisitos: M3-L1 (Bucle for) y M1-L4 (Números) Al terminar esta lección..." />
+  <meta name="description" content="Módulo 3 · Lección 3: Crear listas numéricas ⚡ En 30 segundos En esta lección verás 1. Cómo funciona range() y su semi-intervalo [inicio, fin), 2...." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m3-leccion-3.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 3. Crear listas numéricas — LibroInteractivo" />
-  <meta property="og:description" content="Módulo 3 · Lección 3: Crear listas numéricas ⏱ Tiempo estimado: 25–30 min 📌 Prerrequisitos: M3-L1 (Bucle for) y M1-L4 (Números) Al terminar esta lección..." />
+  <meta property="og:description" content="Módulo 3 · Lección 3: Crear listas numéricas ⚡ En 30 segundos En esta lección verás 1. Cómo funciona range() y su semi-intervalo [inicio, fin), 2...." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m3-leccion-3.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 3. Crear listas numéricas — LibroInteractivo" />
-  <meta name="twitter:description" content="Módulo 3 · Lección 3: Crear listas numéricas ⏱ Tiempo estimado: 25–30 min 📌 Prerrequisitos: M3-L1 (Bucle for) y M1-L4 (Números) Al terminar esta lección..." />
+  <meta name="twitter:description" content="Módulo 3 · Lección 3: Crear listas numéricas ⚡ En 30 segundos En esta lección verás 1. Cómo funciona range() y su semi-intervalo [inicio, fin), 2...." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 3. Crear listas numéricas","description":"Módulo 3 · Lección 3: Crear listas numéricas ⏱ Tiempo estimado: 25–30 min 📌 Prerrequisitos: M3-L1 (Bucle for) y M1-L4 (Números) Al terminar esta lección...","url":"https://nicojjl.github.io/python-book-es/lecciones/m3-leccion-3.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 3. Crear listas numéricas","description":"Módulo 3 · Lección 3: Crear listas numéricas ⚡ En 30 segundos En esta lección verás 1. Cómo funciona range() y su semi-intervalo [inicio, fin), 2....","url":"https://nicojjl.github.io/python-book-es/lecciones/m3-leccion-3.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m3-leccion-3" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -36,6 +36,11 @@
     </noscript>
     
       <h1>Módulo 3 · Lección 3: Crear listas numéricas</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Cómo funciona range() y su semi-intervalo [inicio, fin), 2. Construir listas transformadas y calcular estadísticas y 3. Errores reales de range() y listas vacías.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -140,9 +145,7 @@ print("Suma de cuadrados:", sum(cuadrados))</textarea>
 
       <div class="callout">
         <div class="callout-title">🔍 Investiga y modifica</div>
-        <p>
-          Cambia <code>valor ** 2</code> por <code>valor ** 3</code> en <code>cuadrados_bucle.py</code> y amplía el rango a <code>range(1, 8)</code>. Antes de pulsar ejecutar, predice cuántos elementos tendrá la lista resultante y cuál será el último cubo; luego comprueba el resultado y verifica cuánto vale la suma total con <code>sum()</code> y cuál es el valor máximo con <code>max()</code>.
-        </p>
+        <p>Cambia <code>valor ** 2</code> por <code>valor ** 3</code> en <code>cuadrados_bucle.py</code> y amplía el rango a <code>range(1, 8)</code>. Antes de pulsar ejecutar, predice cuántos elementos tendrá la lista resultante y cuál será el último cubo. Luego comprueba el resultado y verifica cuánto vale la suma total con <code>sum()</code> y cuál es el valor máximo con <code>max()</code>.</p>
       </div>
 
       <details class="under-the-hood">
@@ -165,7 +168,13 @@ print("Suma de cuadrados:", sum(cuadrados))</textarea>
         </div>
       </details>
 
-      <h2>3. Errores reales de <code>range()</code> y listas vacías</h2>
+      
+<details class="checkpoint-box">
+  <summary>🔎 Punto de control: comprueba lo leído</summary>
+  <p><strong>Pregunta de recuperación:</strong> ¿Cuál es la regla principal de <em>2. Construir listas transformadas y calcular estadísticas</em> y cuándo conviene aplicarla?</p>
+  <p class="checkpoint-ans">Resume en voz alta qué entrada recibe, qué condición o transformación aplica y qué resultado devuelve.</p>
+</details>
+<h2>3. Errores reales de <code>range()</code> y listas vacías</h2>
       <p>
         <code>range()</code> exige exclusivamente enteros y prohíbe un paso igual a cero. Si pasas <code>0</code> como tercer argumento, Python 3.12 detiene la ejecución con <code>ValueError: range() arg 3 must not be zero</code> porque la secuencia jamás se acercaría al límite superior. Si en cambio pasas un número decimal como <code>range(0, 1, 0.5)</code>, lanza <code>TypeError: 'float' object cannot be interpreted as an integer</code>. Cuando necesites avanzar en incrementos decimales (como medio grado o diez centavos), genera enteros con <code>range()</code> y divide dentro del bucle. Por ejemplo, usa <code>n / 2</code> o <code>n / 10</code>. Así conservas un bucle exacto, predecible y libre de errores de redondeo acumulados al iterar.
       </p>
@@ -193,8 +202,8 @@ print("Suma de cuadrados:", sum(cuadrados))</textarea>
         <div class="quiz-question" data-answer="c">
           <div class="quiz-question-title">1. (Esta lección) ¿Qué lista produce <code>list(range(2, 10, 3))</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: el paso es 3, no 2."><input type="radio" name="qm3l3_1" value="a" /> <code>[2, 4, 6, 8]</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: 10 no se alcanza ni está incluido; después de 8 vendría 11."><input type="radio" name="qm3l3_1" value="b" /> <code>[2, 5, 8, 10]</code></label>
+            <label class="quiz-option" data-misconception="logica-condicional" data-feedback="Incorrecto: el paso es 3, no 2."><input type="radio" name="qm3l3_1" value="a" /> <code>[2, 4, 6, 8]</code></label>
+            <label class="quiz-option" data-misconception="logica-condicional" data-feedback="Incorrecto: 10 no se alcanza ni está incluido; después de 8 vendría 11."><input type="radio" name="qm3l3_1" value="b" /> <code>[2, 5, 8, 10]</code></label>
             <label class="quiz-option" data-feedback="¡Correcto! Empieza en 2, suma 3 (5), suma 3 (8) y se detiene antes de 10."><input type="radio" name="qm3l3_1" value="c" /> <code>[2, 5, 8]</code></label>
           </div>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
@@ -204,8 +213,8 @@ print("Suma de cuadrados:", sum(cuadrados))</textarea>
           <div class="quiz-question-title">2. (Repaso M2) Si tienes <code>precios = [500, 1200, 800]</code> y quieres saber cuántos elementos hay sin contarlos a mano, ¿qué función usas?</div>
           <div class="quiz-options">
             <label class="quiz-option" data-feedback="¡Correcto! len(precios) devuelve 3 en tiempo constante O(1)."><input type="radio" name="qm3l3_2" value="a" /> <code>len(precios)</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: sum(precios) devuelve la suma (2500), no la cantidad de elementos."><input type="radio" name="qm3l3_2" value="b" /> <code>sum(precios)</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: max(precios) devuelve el mayor número (1200), no el total de elementos."><input type="radio" name="qm3l3_2" value="c" /> <code>max(precios)</code></label>
+            <label class="quiz-option" data-misconception="logica-condicional" data-feedback="Incorrecto: sum(precios) devuelve la suma (2500), no la cantidad de elementos."><input type="radio" name="qm3l3_2" value="b" /> <code>sum(precios)</code></label>
+            <label class="quiz-option" data-misconception="logica-condicional" data-feedback="Incorrecto: max(precios) devuelve el mayor número (1200), no el total de elementos."><input type="radio" name="qm3l3_2" value="c" /> <code>max(precios)</code></label>
           </div>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>
@@ -213,9 +222,9 @@ print("Suma de cuadrados:", sum(cuadrados))</textarea>
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">3. (Aplicación) ¿Qué ocurre al ejecutar <code>list(range(1, 5, 0))</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: Python rechaza explícitamente el paso cero antes de iterar."><input type="radio" name="qm3l3_3" value="a" /> Devuelve una lista vacía <code>[]</code>.</label>
+            <label class="quiz-option" data-misconception="metodos-de-listas-in-place" data-feedback="Incorrecto: Python rechaza explícitamente el paso cero antes de iterar."><input type="radio" name="qm3l3_3" value="a" /> Devuelve una lista vacía <code>[]</code>.</label>
             <label class="quiz-option" data-feedback="¡Correcto! Un paso 0 jamás avanzaría hacia el final, por lo que Python lanza ValueError: range() arg 3 must not be zero."><input type="radio" name="qm3l3_3" value="b" /> Lanza <code>ValueError: range() arg 3 must not be zero</code>.</label>
-            <label class="quiz-option" data-feedback="Incorrecto: TypeError ocurre cuando pasas un float como 0.5, no el entero 0."><input type="radio" name="qm3l3_3" value="c" /> Lanza <code>TypeError</code>.</label>
+            <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: TypeError ocurre cuando pasas un float como 0.5, no el entero 0."><input type="radio" name="qm3l3_3" value="c" /> Lanza <code>TypeError</code>.</label>
           </div>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>

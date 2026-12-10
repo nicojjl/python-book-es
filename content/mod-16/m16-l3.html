@@ -1,5 +1,10 @@
 
       <h1>Módulo 16 · Lección 3: Tablas hash, conjuntos y heaps</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Tabla hash desde cero con encadenamiento (colisiones), 2. Frecuencias en O(n) con Counter y colas de prioridad con heapq y 3. Trampas comunes con tablas hash y heaps.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -16,7 +21,7 @@
         </div>
       </section>
 
-      <p class="lesson-hook">¿Cómo logra un diccionario de Python encontrar la cuenta de «Camila» entre un millón de clientes en prácticamente el mismo tiempo que entre diez? El secreto no es la magia, sino una estructura llamada <strong>tabla hash</strong>: transforma la clave en un número entero mediante una función hash y usa el resto de la división (<code>indice = hash_clave % capacidad</code>) para saltar directamente a una cubeta (<em>bucket</em>) de un arreglo interno. En esta lección construirás una tabla hash real con manejo de colisiones y aprenderás además a usar <strong>heaps</strong> (colas de prioridad) con <code>heapq</code>.</p>
+      <p class="lesson-hook">¿Cómo logra un diccionario de Python encontrar la cuenta de «Camila» entre un millón de clientes en prácticamente el mismo tiempo que entre diez? El secreto es una estructura llamada <strong>tabla hash</strong>. Transforma la clave en un entero mediante una función hash y usa <code>indice = hash_clave % capacidad</code> para saltar directo a una cubeta (<em>bucket</em>) interna. En esta lección construirás una tabla hash real con manejo de colisiones y aprenderás además a usar <strong>heaps</strong> (colas de prioridad) con <code>heapq</code>.</p>
 
       <h2>1. Tabla hash desde cero con encadenamiento (colisiones)</h2>
       <p><strong>Problema:</strong> almacenar pares clave-valor con búsqueda promedio <code>O(1)</code> aunque dos claves distintas caigan en la misma cubeta (una <strong>colisión</strong>). <strong>Idea:</strong> cada posición del arreglo interno guarda una pequeña lista de pares <code>[clave, valor]</code> (<em>encadenamiento</em>). Para calcular la cubeta de forma determinista usamos una función hash sencilla basada en la suma de códigos de caracteres módulo la capacidad. Mientras el <strong>factor de carga</strong> (<code>n / capacidad</code>) se mantenga bajo (idealmente menor a <code>0.75</code>), cada cubeta tiene en promedio menos de un elemento y la búsqueda cuesta <code>O(1)</code>. Si todas las claves colisionaran en una sola cubeta, el peor caso se degradaría a <code>O(n)</code>.</p>
@@ -77,7 +82,7 @@ print("Saldo Ana:", tabla.obtener("Ana"), "| Total claves:", len(tabla))</textar
       </div>
 
       <h2>2. Frecuencias en <code>O(n)</code> con <code>Counter</code> y colas de prioridad con <code>heapq</code></h2>
-      <p>Contar cuántas veces aparece cada palabra usando <code>lista.count(p)</code> dentro de un bucle cuesta <code>O(n²)</code>; con una tabla hash —o directamente con <code>collections.Counter</code>— recorres los datos una sola vez en <code>O(n)</code>. Por otro lado, cuando necesitas extraer siempre el elemento de <strong>menor prioridad</strong> (por ejemplo, la urgencia médica más grave o la transferencia de mayor prioridad) sin reordenar toda la lista cada vez (<code>O(n log n)</code>), usas un <strong>montículo binario (<em>min-heap</em>)</strong> mediante el módulo estándar <code>heapq</code>. <code>heappush</code> y <code>heappop</code> cuestan solo <code>O(log n)</code> y consultar el mínimo <code>heap[0]</code> cuesta <code>O(1)</code>.</p>
+      <p>Contar cuántas veces aparece cada palabra usando <code>lista.count(p)</code> dentro de un bucle cuesta <code>O(n²)</code>; con una tabla hash —o directamente con <code>collections.Counter</code>— recorres los datos una sola vez en <code>O(n)</code>. Por otro lado, cuando necesitas extraer siempre el elemento de <strong>menor prioridad</strong> (por ejemplo. La urgencia médica más grave o la transferencia de mayor prioridad) sin reordenar toda la lista cada vez (<code>O(n log n)</code>). Usas un <strong>montículo binario (<em>min-heap</em>)</strong> mediante el módulo estándar <code>heapq</code>. <code>heappush</code> y <code>heappop</code> cuestan solo <code>O(log n)</code> y consultar el mínimo <code>heap[0]</code> cuesta <code>O(1)</code>.</p>
 
       <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
@@ -105,8 +110,14 @@ print("Orden de atención (min-heap):", orden)</textarea>
       </div>
 
       <p>El secreto del rendimiento casi instantáneo de una tabla hash reside en la interacción entre dos decisiones de diseño. Una función hash que distribuya las claves de forma uniforme entre las cubetas y un <strong>factor de carga</strong> acotado (cantidad de claves dividida por el número de cubetas). Cuando el factor de carga supera un umbral razonable —habitualmente alrededor de 0,7—, las cadenas de colisiones empiezan a crecer y el acceso se degrada desde O(1) promedio hacia O(n). La solución estándar consiste en <em>redimensionar y rehashear</em>: crear un arreglo del doble de capacidad y reubicar cada par clave-valor. Aunque esa operación puntual cuesta O(n), ocurre con tanta poca frecuencia que el costo promedio por inserción sigue siendo O(1) amortizado.</p>
-<p>Los montículos binarios (<em>heaps</em>) cubren el otro gran problema diario de ingeniería: extraer repetidamente el elemento más urgente sin reordenar toda la colección cada vez. A diferencia de un arreglo ordenado —donde insertar cuesta O(n)— o de una lista sin orden —donde buscar el mínimo cuesta O(n)—, un min-heap mantiene solo la invariante local de que cada padre es menor o igual que sus hijos. Esa relajación basta para garantizar que el mínimo siempre esté en el índice cero en O(1), mientras que insertar o extraer el mínimo cuesta apenas O(log n) comparaciones subiendo o bajando por la altura del árbol implícito.</p>
-<p>En Python, el módulo estándar <code>heapq</code> implementa un min-heap sobre listas normales. Si necesitas priorizar valores máximos (como el monto más alto en una alerta antifraude), el patrón idiomático consiste en insertar tuplas con la prioridad negada, cuidando siempre de incluir un desempate determinista para evitar comparar diccionarios u objetos no ordenables.</p>
+<p>Los montículos binarios (<em>heaps</em>) cubren el otro gran problema diario de ingeniería: extraer repetidamente el elemento más urgente sin reordenar toda la colección cada vez. A diferencia de un arreglo ordenado. (donde insertar cuesta O(n)) o de una lista sin orden —donde buscar el mínimo cuesta O(n)—. Un min-heap mantiene solo la invariante local de que cada padre es menor o igual que sus hijos. Esa relajación basta para garantizar que el mínimo siempre esté en el índice cero en O(1). Mientras que insertar o extraer el mínimo cuesta apenas O(log n) comparaciones subiendo o bajando por la altura del árbol implícito.</p>
+<p>En Python, el módulo estándar <code>heapq</code> implementa un min-heap sobre listas normales. Si necesitas priorizar valores máximos (como el monto más alto en una alerta antifraude), el patrón idiomático consiste en insertar tuplas con la prioridad negada. Cuidando siempre de incluir un desempate determinista para evitar comparar diccionarios u objetos no ordenables.</p>
+
+<details class="checkpoint-box">
+  <summary>🔎 Punto de control: comprueba lo leído</summary>
+  <p><strong>Pregunta de recuperación:</strong> ¿Cuál es la regla principal de <em>2. Frecuencias en O(n) con Counter y colas de prioridad con heapq</em> y cuándo conviene aplicarla?</p>
+  <p class="checkpoint-ans">Resume en voz alta qué entrada recibe, qué condición o transformación aplica y qué resultado devuelve.</p>
+</details>
 <h2>3. Trampas comunes con tablas hash y heaps</h2>
       <p>Recuerda dos errores clásicos: intentar usar una lista mutable como clave de diccionario lanza <code>TypeError: unhashable type: 'list'</code>, y acceder a una clave inexistente con corchetes lanza <code>KeyError</code>. En <code>heapq</code>, si quieres un <em>max-heap</em> (sacar el mayor primero), la convención idiomática de Python consiste en insertar el valor numérico con signo negativo (<code>-prioridad</code>) y negar al extraer.</p>
 

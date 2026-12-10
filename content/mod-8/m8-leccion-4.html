@@ -1,5 +1,10 @@
 
       <h1>Módulo 8 · Lección 4: Importar clases</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Importar una o varias clases desde un módulo propio, 2. Importar un módulo dentro de otro módulo y 3. Comparativa rápida de estrategias de importación de clases.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -31,12 +36,10 @@
         Esta sintaxis deja el código de <code>main.py</code> breve y expresivo, mientras toda la lógica detallada de
         implementación permanece encapsulada en <code>flota.py</code>.
       </p>
-      <p>
-        También puedes importar el módulo completo (<code>import flota</code>) y crear instancias escribiendo
+      <p>También puedes importar el módulo completo (<code>import flota</code>) y crear instancias escribiendo
         <code>flota.Vehiculo(...)</code>. Esa segunda forma resulta muy valiosa en proyectos grandes donde conviven
-        varios módulos y quieres saber al primer vistazo de qué archivo proviene cada clase, evitando colisiones si dos
-        módulos distintos definen una clase con el mismo nombre.
-      </p>
+        varios módulos y quieres saber al primer vistazo de qué archivo proviene cada clase. Evitando colisiones si dos
+        módulos distintos definen una clase con el mismo nombre.</p>
 
       <details class="predict-box">
         <summary>🔮 Predice antes de ejecutar</summary>
@@ -177,13 +180,13 @@ print(v2.describir())</textarea>
 
         <div class="quiz-question" data-answer="b">
           <p class="quiz-prompt">1. Tienes <code>class Cafeteria:</code> en <code>locales.py</code> y escribes <code>import locales</code> en <code>main.py</code>. ¿Cómo creas una instancia?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: al usar import locales, Cafeteria vive bajo el prefijo locales.">
+          <label class="quiz-option" data-misconception="alcance-local-vs-global" data-feedback="Incorrecto: al usar import locales, Cafeteria vive bajo el prefijo locales.">
             <input type="radio" name="q-m8-4-1" value="a" /> <code>Cafeteria("Sur")</code>
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! Debes calificar la clase con el nombre del módulo: locales.Cafeteria('Sur').">
             <input type="radio" name="q-m8-4-1" value="b" /> <code>locales.Cafeteria("Sur")</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: los módulos no se llaman como funciones.">
+          <label class="quiz-option" data-misconception="alcance-local-vs-global" data-feedback="Incorrecto: los módulos no se llaman como funciones.">
             <input type="radio" name="q-m8-4-1" value="c" /> <code>locales("Sur")</code>
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
@@ -194,10 +197,10 @@ print(v2.describir())</textarea>
           <label class="quiz-option" data-feedback="¡Correcto! El bloque if __name__ == '__main__': solo corre cuando ejecutas ese archivo directamente.">
             <input type="radio" name="q-m8-4-2" value="a" /> <code>if __name__ == "__main__":</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: pass no evita que corran las líneas siguientes.">
+          <label class="quiz-option" data-misconception="lectura-y-escritura-de-archivos" data-feedback="Incorrecto: pass no evita que corran las líneas siguientes.">
             <input type="radio" name="q-m8-4-2" value="b" /> <code>pass</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: break solo funciona dentro de bucles.">
+          <label class="quiz-option" data-misconception="control-de-flujo-en-bucles" data-feedback="Incorrecto: break solo funciona dentro de bucles.">
             <input type="radio" name="q-m8-4-2" value="c" /> <code>break</code>
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
@@ -205,10 +208,10 @@ print(v2.describir())</textarea>
 
         <div class="quiz-question" data-answer="c">
           <p class="quiz-prompt">3. ¿Qué error lanza Python si intentas importar un módulo cuyo archivo no existe?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: AttributeError ocurre al acceder a un atributo inexistente en un objeto ya creado.">
+          <label class="quiz-option" data-misconception="poo-clase-vs-instancia" data-feedback="Incorrecto: AttributeError ocurre al acceder a un atributo inexistente en un objeto ya creado.">
             <input type="radio" name="q-m8-4-3" value="a" /> <code>AttributeError</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: TypeError ocurre por tipos incompatibles o cantidad errónea de argumentos.">
+          <label class="quiz-option" data-misconception="lectura-y-escritura-de-archivos" data-feedback="Incorrecto: TypeError ocurre por tipos incompatibles o cantidad errónea de argumentos.">
             <input type="radio" name="q-m8-4-3" value="b" /> <code>TypeError</code>
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! Python lanza ModuleNotFoundError indicando el nombre del módulo faltante.">

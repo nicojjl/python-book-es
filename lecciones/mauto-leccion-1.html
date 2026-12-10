@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 1. Del script al programa reutilizable — LibroInteractivo</title>
-  <meta name="description" content="Lección 1. Del script al programa reutilizable ⏱ Tiempo estimado: 30 min 📌 Prerrequisito: Funciones (M7) , Archivos (M9) y Errores y pathlib (M14) Al..." />
+  <meta name="description" content="Lección 1. Del script al programa reutilizable ⚡ En 30 segundos En esta lección verás 1. Modelo mental: receta, ingredientes y señal de término, 2...." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/mauto-leccion-1.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 1. Del script al programa reutilizable — LibroInteractivo" />
-  <meta property="og:description" content="Lección 1. Del script al programa reutilizable ⏱ Tiempo estimado: 30 min 📌 Prerrequisito: Funciones (M7) , Archivos (M9) y Errores y pathlib (M14) Al..." />
+  <meta property="og:description" content="Lección 1. Del script al programa reutilizable ⚡ En 30 segundos En esta lección verás 1. Modelo mental: receta, ingredientes y señal de término, 2...." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/mauto-leccion-1.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 1. Del script al programa reutilizable — LibroInteractivo" />
-  <meta name="twitter:description" content="Lección 1. Del script al programa reutilizable ⏱ Tiempo estimado: 30 min 📌 Prerrequisito: Funciones (M7) , Archivos (M9) y Errores y pathlib (M14) Al..." />
+  <meta name="twitter:description" content="Lección 1. Del script al programa reutilizable ⚡ En 30 segundos En esta lección verás 1. Modelo mental: receta, ingredientes y señal de término, 2...." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 1. Del script al programa reutilizable","description":"Lección 1. Del script al programa reutilizable ⏱ Tiempo estimado: 30 min 📌 Prerrequisito: Funciones (M7) , Archivos (M9) y Errores y pathlib (M14) Al...","url":"https://nicojjl.github.io/python-book-es/lecciones/mauto-leccion-1.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 1. Del script al programa reutilizable","description":"Lección 1. Del script al programa reutilizable ⚡ En 30 segundos En esta lección verás 1. Modelo mental: receta, ingredientes y señal de término, 2....","url":"https://nicojjl.github.io/python-book-es/lecciones/mauto-leccion-1.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#mauto-leccion-1" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -35,6 +35,11 @@
       <p><strong>Nota:</strong> Puedes leer esta página sin JavaScript. Actívalo para usar las actividades interactivas.</p>
     </noscript>
     <h1>Lección 1. Del script al programa reutilizable</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Modelo mental: receta, ingredientes y señal de término, 2. Códigos de salida y configuración con os.environ y 3. Trampas clásicas al escribir scripts de consola.</p>
+</section>
+
 <section class="lesson-meta" aria-label="Metadatos de la lección">
   <div class="lesson-meta-row">
     <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
@@ -49,9 +54,9 @@
     </ul>
   </div>
 </section>
-<p class="lesson-hook">Imagina que escribiste un pequeño script para limpiar las ventas de una feria en Quito y guardarlo como CSV. Al principio lo corres tú a mano, pero la semana siguiente otra persona del equipo quiere importar una de tus funciones desde otro archivo —y de pronto tu script empieza a borrar y escribir archivos apenas lo importan—. Convertir un borrador rápido en una herramienta de automatización confiable empieza separando la lógica reutilizable del punto de entrada de la línea de comandos.</p>
+<p class="lesson-hook">Imagina que escribiste un pequeño script para limpiar las ventas de una feria en Quito y guardarlo como CSV. Al principio lo corres tú a mano. Pero la semana siguiente otra persona del equipo quiere importar una de tus funciones desde otro archivo —y de pronto tu script empieza a borrar y escribir archivos apenas lo importan—. Convertir un borrador rápido en una herramienta de automatización confiable empieza separando la lógica reutilizable del punto de entrada de la línea de comandos.</p>
 <h2>1. Modelo mental: receta, ingredientes y señal de término</h2>
-<p>Piensa en un script profesional como una <strong>receta que otra persona (o un programador de tareas nocturno) ejecutará sin que tú estés presente</strong>: los argumentos de entrada (<code>argv</code>) son los datos que le entregas al llegar. La función <code>main(argv=None)</code> orquesta el trabajo y devuelve un <strong>código de salida entero</strong> (<code>0</code> significa «todo salió bien»; cualquier entero distinto de <code>0</code>, como <code>1</code> o <code>2</code>, le avisa al sistema operativo o a otro script que algo falló).</p>
+<p>Piensa en un script profesional como una <strong>receta que otra persona (o un programador de tareas nocturno) ejecutará sin que tú estés presente</strong>: los argumentos de entrada (<code>argv</code>) son los datos que le entregas al llegar. La función <code>main(argv=None)</code> orquesta el trabajo y devuelve un <strong>código de salida entero</strong> (<code>0</code> significa «todo salió bien». Cualquier entero distinto de <code>0</code>, como <code>1</code> o <code>2</code>, le avisa al sistema operativo o a otro script que algo falló).</p>
 <p>Proteger la ejecución automática con <code>if __name__ == "__main__":</code> evita que importar tu archivo como módulo dispare acciones indeseadas. Cuando Python ejecuta el archivo directamente, la variable especial <code>__name__</code> vale <code>"__main__"</code>; cuando otro módulo lo importa con <code>import mi_script</code>, <code>__name__</code> toma el nombre del módulo y ese bloque no se ejecuta.</p>
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
@@ -83,9 +88,9 @@ if __name__ == "__main__":
 <div class="callout callout-tip">
   <strong>Regla de diseño para pruebas:</strong> hacer que <code>main(argv=None)</code> devuelva un entero (<code>0</code> o <code>1</code>) en lugar de llamar a <code>sys.exit()</code> en cada línea hace mucho más fácil probar tu script desde Python y desde pruebas unitarias sin matar el proceso.
 </div>
-<p>Fíjate en la firma <code>def main(argv=None):</code> del ejemplo anterior: si alguien llama a <code>main(["Feria Valdivia"])</code> desde una prueba automatizada o desde otro script, el programa usa exactamente esa lista sin tocar <code>sys.argv</code> global. Si en cambio alguien ejecuta el archivo desde la terminal, <code>argv</code> vale <code>None</code> y la expresión <code>sys.argv[1:] if argv is None else argv</code> toma los argumentos reales que escribió el usuario después del nombre del script. Ese pequeño patrón convierte un archivo rígido en una pieza modular que puedes probar en milisegundos, reutilizar en paquetes más grandes y encadenar con otras herramientas sin duplicar lógica ni depender de entradas por teclado con <code>input()</code>.</p>
+<p>Fíjate en la firma <code>def main(argv=None):</code> del ejemplo anterior: si alguien llama a <code>main(["Feria Valdivia"])</code> desde una prueba automatizada o desde otro script, el programa usa exactamente esa lista sin tocar <code>sys.argv</code> global. Si en cambio alguien ejecuta el archivo desde la terminal, <code>argv</code> vale <code>None</code> y la expresión <code>sys.argv[1:] if argv is None else argv</code> toma los argumentos reales que escribió el usuario después del nombre del script. Ese pequeño patrón convierte un archivo rígido en una pieza modular que puedes probar en milisegundos. Reutilizar en paquetes más grandes y encadenar con otras herramientas sin duplicar lógica ni depender de entradas por teclado con <code>input()</code>.</p>
 <h2>2. Códigos de salida y configuración con <code>os.environ</code></h2>
-<p>En automatización, imprimir un texto bonito no basta: si tu script falla al procesar un archivo ausente y termina con código <code>0</code>, cualquier flujo encadenado pensará que todo estuvo correcto y seguirá adelante con datos incompletos. Al devolver o lanzar <code>sys.exit(1)</code> (o <code>raise SystemExit(1)</code>), señalizas explícitamente el fallo. Por otro lado, para parámetros de entorno como el modo de ejecución o la carpeta de salida, <code>os.environ.get("FERIA_MODO", "produccion")</code> lee variables de entorno con un valor por defecto seguro.</p>
+<p>En automatización, imprimir un texto bonito no basta: si tu script falla al procesar un archivo ausente y termina con código <code>0</code>. Cualquier flujo encadenado pensará que todo estuvo correcto y seguirá adelante con datos incompletos. Al devolver o lanzar <code>sys.exit(1)</code> (o <code>raise SystemExit(1)</code>), señalizas explícitamente el fallo. Por otro lado, para parámetros de entorno como el modo de ejecución o la carpeta de salida, <code>os.environ.get("FERIA_MODO", "produccion")</code> lee variables de entorno con un valor por defecto seguro.</p>
 <p>Cuando necesites probar cómo responde el intérprete ante un código de salida distinto de cero sin detener el resto de un programa de pruebas, puedes capturar <code>SystemExit</code> y leer su atributo <code>err.code</code>.</p>
 <div class="code-playground" data-filename="codigos_salida_environ.py">
   <textarea class="code-editor" spellcheck="false">import os
@@ -104,7 +109,7 @@ try:
 except SystemExit as err:
     print("SystemExit capturado con codigo:", err.code)</textarea>
 </div>
-<p>Además de <code>MODO_FERIA</code>, en proyectos reales usarás variables de entorno para rutas de carpetas, niveles de registro o claves de servicios externos que jamás deben quedar escritas dentro del código fuente ni subirse a un repositorio Git. Cuando un compañero clona tu script en su computador, le basta definir la variable en su terminal antes de ejecutarlo, mientras tu código conserva un valor por defecto inofensivo para desarrollo local. Si una variable obligatoria falta en producción, la regla de oro es fallar de inmediato al iniciar <code>main()</code> imprimiendo un mensaje claro en <code>sys.stderr</code> y devolviendo un código de salida distinto de cero.</p>
+<p>Además de <code>MODO_FERIA</code>, en proyectos reales usarás variables de entorno para rutas de carpetas. Niveles de registro o claves de servicios externos que jamás deben quedar escritas dentro del código fuente ni subirse a un repositorio Git. Cuando un compañero clona tu script en su computador, le basta definir la variable en su terminal antes de ejecutarlo, mientras tu código conserva un valor por defecto inofensivo para desarrollo local. Si una variable obligatoria falta en producción, la regla de oro es fallar de inmediato al iniciar <code>main()</code> imprimiendo un mensaje claro en <code>sys.stderr</code> y devolviendo un código de salida distinto de cero.</p>
 <h2>3. Trampas clásicas al escribir scripts de consola</h2>
 <div class="callout callout-trap">
   <strong>Trampa 1 — Acceder a <code>sys.argv[1]</code> sin comprobar su longitud:</strong> si el usuario ejecuta tu script sin pasar argumentos y lees directo <code>sys.argv[1]</code>, Python 3.12 falla con <code>IndexError: list index out of range</code> en vez de mostrar un mensaje útil de ayuda y salir con código <code>1</code> o <code>2</code>.

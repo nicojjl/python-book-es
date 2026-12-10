@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 2. Trabajar con clases e instancias — LibroInteractivo</title>
-  <meta name="description" content="Módulo 8 · Lección 2: Trabajar con clases e instancias ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Crear y usar una clase Al terminar esta lección..." />
+  <meta name="description" content="Módulo 8 · Lección 2: Trabajar con clases e instancias ⚡ En 30 segundos En esta lección verás 1. Atributos con valor inicial y métodos que validan..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m8-leccion-2.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 2. Trabajar con clases e instancias — LibroInteractivo" />
-  <meta property="og:description" content="Módulo 8 · Lección 2: Trabajar con clases e instancias ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Crear y usar una clase Al terminar esta lección..." />
+  <meta property="og:description" content="Módulo 8 · Lección 2: Trabajar con clases e instancias ⚡ En 30 segundos En esta lección verás 1. Atributos con valor inicial y métodos que validan..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m8-leccion-2.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 2. Trabajar con clases e instancias — LibroInteractivo" />
-  <meta name="twitter:description" content="Módulo 8 · Lección 2: Trabajar con clases e instancias ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Crear y usar una clase Al terminar esta lección..." />
+  <meta name="twitter:description" content="Módulo 8 · Lección 2: Trabajar con clases e instancias ⚡ En 30 segundos En esta lección verás 1. Atributos con valor inicial y métodos que validan..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 2. Trabajar con clases e instancias","description":"Módulo 8 · Lección 2: Trabajar con clases e instancias ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Crear y usar una clase Al terminar esta lección...","url":"https://nicojjl.github.io/python-book-es/lecciones/m8-leccion-2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 2. Trabajar con clases e instancias","description":"Módulo 8 · Lección 2: Trabajar con clases e instancias ⚡ En 30 segundos En esta lección verás 1. Atributos con valor inicial y métodos que validan...","url":"https://nicojjl.github.io/python-book-es/lecciones/m8-leccion-2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m8-leccion-2" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -36,6 +36,11 @@
     </noscript>
     
       <h1>Módulo 8 · Lección 2: Trabajar con clases e instancias</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Atributos con valor inicial y métodos que validan cambios, 2. Atributos de instancia frente a atributos de clase y 3. Métodos especiales útiles: __str__ para imprimir limpio.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -68,11 +73,9 @@
         <code>actualizar_kilometraje(nuevo_km)</code> e <code>incrementar_kilometraje(km)</code> que rechazan retrocesos
         o valores negativos.
       </p>
-      <p>
-        Este principio se conoce como <strong>encapsulamiento de reglas</strong>: la propia clase cuida que su estado
-        permanezca siempre coherente, sin depender de que cada parte del programa recuerde repetir el mismo
-        <code>if</code> antes de tocar un atributo.
-      </p>
+      <p>Este principio se conoce como <strong>encapsulamiento de reglas</strong>: la propia clase cuida que su estado
+        permanezca siempre coherente. Sin depender de que cada parte del programa recuerde repetir el mismo
+        <code>if</code> antes de tocar un atributo.</p>
 
       <details class="predict-box">
         <summary>🔮 Predice antes de ejecutar</summary>
@@ -185,13 +188,10 @@ t = TarjetaTransporte("Sofía", 4200)
 print(t)</textarea>
       </div>
 
-      <p>
-        Pensar en los métodos como guardianes del estado cambia por completo la manera en que diseñas programas medianos.
-        En lugar de repartir validaciones repetidas por todo tu archivo principal cada vez que un usuario recarga una
-        tarjeta o registra un viaje en bus, concentras la regla una sola vez dentro del método de la clase. Si mañana la
+      <p>Pensar en los métodos como guardianes del estado cambia por completo la manera en que diseñas programas medianos. En lugar de repartir validaciones repetidas por todo tu archivo principal cada vez que un usuario recarga una
+        tarjeta o registra un viaje en bus. Concentras la regla una sola vez dentro del método de la clase. Si mañana la
         empresa decide prohibir recargas mayores a un límite diario o exigir un mínimo de saldo, editas un único método y
-        todas las instancias del sistema heredan la regla nueva al instante.
-      </p>
+        todas las instancias del sistema heredan la regla nueva al instante.</p>
       <p>
         También conviene distinguir bien cuándo un dato merece ser atributo de clase y cuándo pertenece a la instancia.
         Pregúntate siempre si ese valor puede variar de un objeto a otro o si podría modificarse en plena ejecución. Una
@@ -236,10 +236,10 @@ print(t)</textarea>
 
         <div class="quiz-question" data-answer="c">
           <p class="quiz-prompt">1. ¿Dónde debes inicializar una lista propia de cada instancia (por ejemplo el historial de compras de un cliente)?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: fuera de __init__ se vuelve atributo de clase compartido por todos los clientes.">
+          <label class="quiz-option" data-misconception="poo-clase-vs-instancia" data-feedback="Incorrecto: fuera de __init__ se vuelve atributo de clase compartido por todos los clientes.">
             <input type="radio" name="q-m8-2-1" value="a" /> Directamente en el cuerpo de la clase como <code>historial = []</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: como valor por defecto mutable en __init__ también se comparte entre instancias.">
+          <label class="quiz-option" data-misconception="argumento-por-defecto-mutable" data-feedback="Incorrecto: como valor por defecto mutable en __init__ también se comparte entre instancias.">
             <input type="radio" name="q-m8-2-1" value="b" /> Como valor por defecto <code>def __init__(self, historial=[]):</code>
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! Asignar self.historial = [] dentro de __init__ crea una lista nueva e independiente para cada instancia.">
@@ -250,13 +250,13 @@ print(t)</textarea>
 
         <div class="quiz-question" data-answer="b">
           <p class="quiz-prompt">2. (Repaso M7) ¿Qué patrón evita el bug del valor por defecto mutable cuando un parámetro opcional recibe una lista?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: pasar lista=[] en la firma crea una única lista compartida.">
+          <label class="quiz-option" data-misconception="metodos-de-listas-in-place" data-feedback="Incorrecto: pasar lista=[] en la firma crea una única lista compartida.">
             <input type="radio" name="q-m8-2-2" value="a" /> Usar <code>lista=[]</code> directamente en la firma
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! Usar lista=None e inicializar [] dentro si es None garantiza aislamiento entre llamadas.">
             <input type="radio" name="q-m8-2-2" value="b" /> Usar <code>lista=None</code> y crear <code>[]</code> dentro si es <code>None</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: usar *args cambia la firma a tupla de argumentos variables.">
+          <label class="quiz-option" data-misconception="ignorar-inmutabilidad" data-feedback="Incorrecto: usar *args cambia la firma a tupla de argumentos variables.">
             <input type="radio" name="q-m8-2-2" value="c" /> Reemplazarlo siempre por <code>*args</code>
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
@@ -267,10 +267,10 @@ print(t)</textarea>
           <label class="quiz-option" data-feedback="¡Correcto! Un método permite validar reglas como rechazar retrocesos o montos negativos en un solo lugar.">
             <input type="radio" name="q-m8-2-3" value="a" /> Porque el método puede validar reglas y rechazar valores inválidos
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: Python permite asignar atributos directamente, aunque saltarse la validación sea riesgoso.">
+          <label class="quiz-option" data-misconception="poo-clase-vs-instancia" data-feedback="Incorrecto: Python permite asignar atributos directamente, aunque saltarse la validación sea riesgoso.">
             <input type="radio" name="q-m8-2-3" value="b" /> Porque Python prohíbe modificar atributos con el operador <code>=</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: los atributos de instancia no desaparecen al asignarlos.">
+          <label class="quiz-option" data-misconception="poo-clase-vs-instancia" data-feedback="Incorrecto: los atributos de instancia no desaparecen al asignarlos.">
             <input type="radio" name="q-m8-2-3" value="c" /> Porque asignar un atributo directo borra la instancia
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>

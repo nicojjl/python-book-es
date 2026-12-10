@@ -1,5 +1,10 @@
 
       <h1>Módulo 7 · Lección 4: Pasar una lista a una función</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Modificar una lista compartida dentro de una función, 2. Proteger el original enviando una copia (lista[:]) y 3. Funciones puras frente a funciones mutadoras.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -25,12 +30,10 @@
       </p>
 
       <h2>1. Modificar una lista compartida dentro de una función</h2>
-      <p>
-        Cuando pasas una lista a una función que usa <code>while lista:</code> y <code>.pop()</code> para mover tareas de
-        una cola de pendientes a una lista de completados, la modificación es permanente y visible desde afuera apenas
+      <p>Cuando pasas una lista a una función que usa <code>while lista:</code> y <code>.pop()</code> para mover tareas de
+        una cola de pendientes a una lista de completados. La modificación es permanente y visible desde afuera apenas
         termina la llamada. Esto resulta eficiente porque evita duplicar datos grandes cuando realmente quieres consumir la
-        cola original y actualizar su estado en el programa principal.
-      </p>
+        cola original y actualizar su estado en el programa principal.</p>
       <p>
         Fíjate en la diferencia respecto a los números o cadenas inmutables: si recibes un entero y lo reasignas adentro,
         la variable original afuera no cambia. Pero si recibes una lista mutable y llamas a métodos como <code>.pop()</code>,
@@ -107,11 +110,9 @@ print("Despachados:", listos)</textarea>
         proyectos reales, preferir funciones puras hace el código más predecible y fácil de probar porque cada llamada
         depende solo de sus entradas y no deja efectos colaterales escondidos.
       </p>
-      <p>
-        Una buena regla práctica al nombrar tus funciones es reflejar su intención: si modifica la lista recibida, usa un
-        verbo de acción claro (<code>vaciar_cola</code>, <code>ordenar_en_sitio</code>); si devuelve una lista nueva sin
-        tocar el original, nómbrala según el resultado (<code>aplicar_iva</code>, <code>filtrar_aprobados</code>).
-      </p>
+      <p>Una buena regla práctica al nombrar tus funciones es reflejar su intención: si modifica la lista recibida, usa un
+        verbo de acción claro (<code>vaciar_cola</code>, <code>ordenar_en_sitio</code>). Si devuelve una lista nueva sin
+        tocar el original, nómbrala según el resultado (<code>aplicar_iva</code>, <code>filtrar_aprobados</code>).</p>
 
       <div class="code-playground" data-filename="pure_vs_mutating.py">
         <textarea class="code-editor" spellcheck="false">def aplicar_iva_puro(precios):
@@ -134,12 +135,9 @@ print("Con IVA:", finales)</textarea>
         calculando precios con impuesto, filtrando notas aprobadas o normalizando nombres para un reporte, devolver una
         lista nueva sin tocar la original evita sorpresas desagradables en el resto del programa.
       </p>
-      <p>
-        Cuando te encuentres con una función escrita por otra persona y tengas dudas sobre si alterará tu lista, una
-        estrategia defensiva rápida consiste en pasar una copia en la llamada o revisar su <span lang="en">docstring</span> antes de invocarla.
-        Acostumbrarte a documentar explícitamente si una función muta sus argumentos te evitará bugs sutiles en proyectos
-        colaborativos.
-      </p>
+      <p>Cuando te encuentres con una función escrita por otra persona y tengas dudas sobre si alterará tu lista. Una
+        estrategia defensiva rápida consiste en pasar una copia en la llamada o revisar su <span lang="en">docstring</span> antes de invocarla. Acostumbrarte a documentar explícitamente si una función muta sus argumentos te evitará bugs sutiles en proyectos
+        colaborativos.</p>
 
       <div class="callout">
         <div class="callout-title">🔍 Investiga y modifica</div>
@@ -175,13 +173,13 @@ print("Con IVA:", finales)</textarea>
 
         <div class="quiz-question" data-answer="b">
           <p class="quiz-prompt">1. Si llamas a <code>vaciar(cola[:])</code> donde <code>vaciar</code> usa <code>.pop()</code>, ¿cómo queda <code>cola</code> al terminar?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: cola[:] envió una copia independiente, así que .pop() no toca el original.">
+          <label class="quiz-option" data-misconception="alias-o-referencia-compartida" data-feedback="Incorrecto: cola[:] envió una copia independiente, así que .pop() no toca el original.">
             <input type="radio" name="q-m7-4-1" value="a" /> Vacía (<code>[]</code>) porque <code>pop()</code> vació también la lista original
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! El slicing [:] crea una copia superficial y protege la lista original.">
             <input type="radio" name="q-m7-4-1" value="b" /> Intacta con todos sus elementos originales
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: el slicing [:] es sintaxis válida sobre cualquier lista.">
+          <label class="quiz-option" data-misconception="indice-base-uno-o-limite-exclusivo" data-feedback="Incorrecto: el slicing [:] es sintaxis válida sobre cualquier lista.">
             <input type="radio" name="q-m7-4-1" value="c" /> Lanza <code>TypeError</code> al intentar copiar una lista con rebanado
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
@@ -189,10 +187,10 @@ print("Con IVA:", finales)</textarea>
 
         <div class="quiz-question" data-answer="c">
           <p class="quiz-prompt">2. (Repaso M6) ¿Cuál es la forma segura de vaciar una lista de elementos pendientes uno por uno en un bucle?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: borrar con .pop() mientras recorres directamente con for salta elementos.">
+          <label class="quiz-option" data-misconception="mutar-lista-en-iteracion" data-feedback="Incorrecto: borrar con .pop() mientras recorres directamente con for salta elementos.">
             <input type="radio" name="q-m7-4-2" value="a" /> <code>for x in pendientes: pendientes.pop()</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: leer pendientes[0] sin sacar elementos produce un bucle infinito.">
+          <label class="quiz-option" data-misconception="confundir-retorno-y-print" data-feedback="Incorrecto: leer pendientes[0] sin sacar elementos produce un bucle infinito.">
             <input type="radio" name="q-m7-4-2" value="b" /> <code>while pendientes: print(pendientes[0])</code>
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! while pendientes: con .pop() reduce la lista hasta vaciarla sin desfasar índices.">
@@ -206,10 +204,10 @@ print("Con IVA:", finales)</textarea>
           <label class="quiz-option" data-feedback="¡Correcto! .append() muta la lista in-place y siempre devuelve None.">
             <input type="radio" name="q-m7-4-3" value="a" /> <code>None</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: .append() no devuelve la lista modificada.">
+          <label class="quiz-option" data-misconception="metodos-de-listas-in-place" data-feedback="Incorrecto: .append() no devuelve la lista modificada.">
             <input type="radio" name="q-m7-4-3" value="b" /> La lista con <code>99</code> al final
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: .append() no devuelve el elemento agregado.">
+          <label class="quiz-option" data-misconception="metodos-de-listas-in-place" data-feedback="Incorrecto: .append() no devuelve el elemento agregado.">
             <input type="radio" name="q-m7-4-3" value="c" /> El entero <code>99</code>
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>

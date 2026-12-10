@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 4. Números — LibroInteractivo</title>
-  <meta name="description" content="Módulo 1 · Lección 4: Números ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: M1-L3: Cadenas de texto (Strings) Al terminar esta lección podrás: Distinguir..." />
+  <meta name="description" content="Módulo 1 · Lección 4: Números ⚡ En 30 segundos En esta lección verás 1. Enteros (int) y operadores aritméticos, 2. Decimales (float) y precisión binaria..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m1-leccion-4.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 4. Números — LibroInteractivo" />
-  <meta property="og:description" content="Módulo 1 · Lección 4: Números ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: M1-L3: Cadenas de texto (Strings) Al terminar esta lección podrás: Distinguir..." />
+  <meta property="og:description" content="Módulo 1 · Lección 4: Números ⚡ En 30 segundos En esta lección verás 1. Enteros (int) y operadores aritméticos, 2. Decimales (float) y precisión binaria..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m1-leccion-4.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 4. Números — LibroInteractivo" />
-  <meta name="twitter:description" content="Módulo 1 · Lección 4: Números ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: M1-L3: Cadenas de texto (Strings) Al terminar esta lección podrás: Distinguir..." />
+  <meta name="twitter:description" content="Módulo 1 · Lección 4: Números ⚡ En 30 segundos En esta lección verás 1. Enteros (int) y operadores aritméticos, 2. Decimales (float) y precisión binaria..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 4. Números","description":"Módulo 1 · Lección 4: Números ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: M1-L3: Cadenas de texto (Strings) Al terminar esta lección podrás: Distinguir...","url":"https://nicojjl.github.io/python-book-es/lecciones/m1-leccion-4.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 4. Números","description":"Módulo 1 · Lección 4: Números ⚡ En 30 segundos En esta lección verás 1. Enteros (int) y operadores aritméticos, 2. Decimales (float) y precisión binaria...","url":"https://nicojjl.github.io/python-book-es/lecciones/m1-leccion-4.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m1-leccion-4" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -36,6 +36,11 @@
     </noscript>
     
       <h1>Módulo 1 · Lección 4: Números</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Enteros (int) y operadores aritméticos, 2. Decimales (float) y precisión binaria y 3. Conversiones explícitas, bool y None.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -53,20 +58,14 @@
         </div>
       </section>
 
-      <p class="lesson-hook">
-        Al repartir 23 empanadas entre 4 personas en una reunión familiar, no basta con saber que toca <code>5.75</code> por persona: necesitas saber cuántas empanadas enteras recibe cada uno (<code>5</code>) y cuántas sobran en la bandeja (<code>3</code>). Además, en un sistema de boletas o temperaturas tendrás que convertir precios que llegan como texto a números reales para poder sumarlos. En esta lección dominarás los tipos numéricos y los operadores de Python.
-      </p>
+      <p class="lesson-hook">Al repartir 23 empanadas entre 4 personas en una reunión familiar. No basta con saber que toca <code>5.75</code> por persona: necesitas saber cuántas empanadas enteras recibe cada uno (<code>5</code>) y cuántas sobran en la bandeja (<code>3</code>). Además, en un sistema de boletas o temperaturas tendrás que convertir precios que llegan como texto a números reales para poder sumarlos. En esta lección dominarás los tipos numéricos y los operadores de Python.</p>
 
       <h2>1. Enteros (<code>int</code>) y operadores aritméticos</h2>
       <p>
         En Python, los números sin parte decimal son de tipo <code>int</code> (<em>integer</em>) y pueden ser tan grandes como permita tu memoria. Para mejorar la legibilidad de cifras grandes, puedes separar miles con guiones bajos: <code>1_250_000</code> vale exactamente lo mismo que <code>1250000</code>.
       </p>
-      <p>
-        Python incluye siete operadores aritméticos clave: suma (<code>+</code>), resta (<code>-</code>), multiplicación (<code>*</code>), potencia (<code>**</code>), división decimal (<code>/</code>, que siempre devuelve <code>float</code>), <strong>división entera</strong> (<code>//</code>, devuelve solo el cociente entero) y <strong>módulo</strong> (<code>%</code>, devuelve el resto de la división). La precedencia sigue las reglas matemáticas habituales (paréntesis, potencias, multiplicaciones/divisiones, sumas/restas). Sin embargo, en lugar de obligar a quien lee tu código a recordar reglas de prioridad complejas, conviene agregar paréntesis explícitos cuando combinas varios operadores en la misma expresión, como <code>(precio_base + envio) * 1.19</code>.
-      </p>
-      <p>
-        La pareja de operadores <code>//</code> y <code>%</code> aparece en muchísimos problemas cotidianos: convertir segundos totales en minutos y segundos restantes, repartir cuotas o productos por caja, o comprobar si un número es par (<code>numero % 2 == 0</code>). Cada vez que necesites separar la parte entera del sobrante, recuerda que <code>dividendo == (dividendo // divisor) * divisor + (dividendo % divisor)</code> siempre se cumple.
-      </p>
+      <p>Python incluye siete operadores aritméticos clave: suma (<code>+</code>), resta (<code>-</code>), multiplicación (<code>*</code>), potencia (<code>**</code>), división decimal (<code>/</code>. Que siempre devuelve <code>float</code>), <strong>división entera</strong> (<code>//</code>, devuelve solo el cociente entero) y <strong>módulo</strong> (<code>%</code>, devuelve el resto de la división). La precedencia sigue las reglas matemáticas habituales (paréntesis, potencias, multiplicaciones/divisiones, sumas/restas). Sin embargo, en lugar de obligar a quien lee tu código a recordar reglas de prioridad complejas, conviene agregar paréntesis explícitos cuando combinas varios operadores en la misma expresión, como <code>(precio_base + envio) * 1.19</code>.</p>
+      <p>La pareja de operadores <code>//</code> y <code>%</code> aparece en muchísimos problemas cotidianos: convertir segundos totales en minutos y segundos restantes. Repartir cuotas o productos por caja, o comprobar si un número es par (<code>numero % 2 == 0</code>). Cada vez que necesites separar la parte entera del sobrante, recuerda que <code>dividendo == (dividendo // divisor) * divisor + (dividendo % divisor)</code> siempre se cumple.</p>
 
       <details class="predict-box">
         <summary>🔮 Predice antes de ejecutar</summary>
@@ -122,9 +121,7 @@ print(f"Formateada en boleta: ${suma_binaria:.2f}")</textarea>
 
       <details class="under-the-hood">
         <summary>🔧 Mira bajo el capó (opcional): finanzas exactas con <code>Decimal</code></summary>
-        <p>
-          Cuando desarrolles sistemas bancarios o contables donde cada centavo importa, la biblioteca estándar ofrece el tipo <code>Decimal</code> (del módulo <code>decimal</code>, que verás al aprender <code>import</code>), el cual realiza aritmética exacta en base 10 sin errores de redondeo binario.
-        </p>
+        <p>Cuando desarrolles sistemas bancarios o contables donde cada centavo importa, la biblioteca estándar ofrece el tipo <code>Decimal</code> (del módulo <code>decimal</code>. Que verás al aprender <code>import</code>), el cual realiza aritmética exacta en base 10 sin errores de redondeo binario.</p>
       </details>
 
       <h2>3. Conversiones explícitas, <code>bool</code> y <code>None</code></h2>
@@ -149,9 +146,7 @@ print("Convertidos con int():", int(precio_a) + int(precio_b))
 print("Decimal desde texto:", float("19.5") * 2)</textarea>
       </div>
 
-      <p>
-        Además de números y texto, Python tiene otros dos valores básicos que usarás constantemente: los <strong>booleanos</strong> (<code>True</code> y <code>False</code>, tipo <code>bool</code>, que representan verdadero o falso) y <code>None</code> (tipo <code>NoneType</code>), que indica la ausencia intencional de un valor. Es fundamental no confundir <code>None</code> con el número <code>0</code> ni con una cadena vacía <code>""</code>. Un saldo de <code>0</code> significa que la cuenta existe y tiene cero pesos, mientras que <code>None</code> significa que el dato todavía no fue asignado o no aplica en ese caso.
-      </p>
+      <p>Además de números y texto, Python tiene otros dos valores básicos que usarás constantemente: los <strong>booleanos</strong> (<code>True</code> y <code>False</code>. Tipo <code>bool</code>, que representan verdadero o falso) y <code>None</code> (tipo <code>NoneType</code>), que indica la ausencia intencional de un valor. Es fundamental no confundir <code>None</code> con el número <code>0</code> ni con una cadena vacía <code>""</code>. Un saldo de <code>0</code> significa que la cuenta existe y tiene cero pesos, mientras que <code>None</code> significa que el dato todavía no fue asignado o no aplica en ese caso.</p>
       <p>
         De manera similar, las conversiones explícitas con <code>int()</code>, <code>float()</code> y <code>str()</code> siguen la filosofía de Python de no adivinar tipos por detrás. Si un usuario escribe <code>"42"</code> en un formulario, Python lo mantiene como texto hasta que tú decidas convertirlo a entero con <code>int("42")</code>, evitando sorpresas silenciosas al mezclar precios, códigos postales o números de teléfono. Además, siempre puedes comprobar qué tipo tiene cualquier valor usando <code>type(valor)</code> antes de operar con él.
       </p>
@@ -183,17 +178,23 @@ print("¿10 es mayor que 3?", 10 > 3)</textarea>
       </div>
 
       <section class="quiz-container" aria-label="Comprueba lo aprendido">
-        <h2>Comprueba lo aprendido</h2>
+        
+<details class="checkpoint-box">
+  <summary>🔎 Punto de control: comprueba lo leído</summary>
+  <p><strong>Pregunta de recuperación:</strong> ¿Cuál es la regla principal de <em>3. Conversiones explícitas, bool y None</em> y cuándo conviene aplicarla?</p>
+  <p class="checkpoint-ans">Resume en voz alta qué entrada recibe, qué condición o transformación aplica y qué resultado devuelve.</p>
+</details>
+<h2>Comprueba lo aprendido</h2>
 
         <div class="quiz-question" data-answer="b">
           <p class="quiz-prompt">1. (Esta lección) ¿Qué devuelve <code>17 % 5</code> en Python?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: 3 es el cociente entero (17 // 5), no el resto.">
+          <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: 3 es el cociente entero (17 // 5), no el resto.">
             <input type="radio" name="q-m1-4-1" value="a" /> <code>3</code>
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! 5 cabe 3 veces en 17 (15) y sobran 2.">
             <input type="radio" name="q-m1-4-1" value="b" /> <code>2</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: 3.4 es el resultado de la división decimal (17 / 5).">
+          <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: 3.4 es el resultado de la división decimal (17 / 5).">
             <input type="radio" name="q-m1-4-1" value="c" /> <code>3.4</code>
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
@@ -201,10 +202,10 @@ print("¿10 es mayor que 3?", 10 > 3)</textarea>
 
         <div class="quiz-question" data-answer="c">
           <p class="quiz-prompt">2. (Repaso de M1-L3) Si tienes <code>total = 1500.5</code>, ¿cómo lo muestras con exactamente dos decimales en una <em><span lang="en">f-string</span></em>?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: sin el especificador :.2f solo mostrará 1500.5.">
+          <label class="quiz-option" data-misconception="ejecucion-y-errores-basicos" data-feedback="Incorrecto: sin el especificador :.2f solo mostrará 1500.5.">
             <input type="radio" name="q-m1-4-2" value="a" /> <code>f"{total}"</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: falta la letra f antes de las comillas.">
+          <label class="quiz-option" data-misconception="confundir-tipo-str-y-numero" data-feedback="Incorrecto: falta la letra f antes de las comillas.">
             <input type="radio" name="q-m1-4-2" value="b" /> <code>"{total:.2f}"</code>
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! El especificador :.2f formatea exactamente dos decimales (1500.50).">
@@ -218,10 +219,10 @@ print("¿10 es mayor que 3?", 10 > 3)</textarea>
           <label class="quiz-option" data-feedback="¡Correcto! Las cadenas se concatenan y los enteros se suman aritméticamente.">
             <input type="radio" name="q-m1-4-3" value="a" /> <code>"5025"</code> y <code>75</code>, respectivamente.
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: Python no convierte cadenas a números automáticamente al usar +.">
+          <label class="quiz-option" data-misconception="confundir-tipo-str-y-numero" data-feedback="Incorrecto: Python no convierte cadenas a números automáticamente al usar +.">
             <input type="radio" name="q-m1-4-3" value="b" /> Ambos devuelven <code>75</code>.
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: sumar dos str es válido (concatenación); no lanza TypeError.">
+          <label class="quiz-option" data-misconception="confundir-tipo-str-y-numero" data-feedback="Incorrecto: sumar dos str es válido (concatenación); no lanza TypeError.">
             <input type="radio" name="q-m1-4-3" value="c" /> El primero lanza <code>TypeError</code>.
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>

@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 3. Automatizar archivos: pathlib, shutil y --dry-run — LibroInteractivo</title>
-  <meta name="description" content="Lección 3. Automatizar archivos: pathlib, shutil y --dry-run ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: argparse (AUTO-L2) y pathlib (M14) Al terminar..." />
+  <meta name="description" content="Lección 3. Automatizar archivos: pathlib, shutil y --dry-run ⚡ En 30 segundos En esta lección verás 1. Recorrer carpetas de forma portable y determinista..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/mauto-leccion-3.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 3. Automatizar archivos: pathlib, shutil y --dry-run — LibroInteractivo" />
-  <meta property="og:description" content="Lección 3. Automatizar archivos: pathlib, shutil y --dry-run ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: argparse (AUTO-L2) y pathlib (M14) Al terminar..." />
+  <meta property="og:description" content="Lección 3. Automatizar archivos: pathlib, shutil y --dry-run ⚡ En 30 segundos En esta lección verás 1. Recorrer carpetas de forma portable y determinista..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/mauto-leccion-3.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 3. Automatizar archivos: pathlib, shutil y --dry-run — LibroInteractivo" />
-  <meta name="twitter:description" content="Lección 3. Automatizar archivos: pathlib, shutil y --dry-run ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: argparse (AUTO-L2) y pathlib (M14) Al terminar..." />
+  <meta name="twitter:description" content="Lección 3. Automatizar archivos: pathlib, shutil y --dry-run ⚡ En 30 segundos En esta lección verás 1. Recorrer carpetas de forma portable y determinista..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 3. Automatizar archivos: pathlib, shutil y --dry-run","description":"Lección 3. Automatizar archivos: pathlib, shutil y --dry-run ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: argparse (AUTO-L2) y pathlib (M14) Al terminar...","url":"https://nicojjl.github.io/python-book-es/lecciones/mauto-leccion-3.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 3. Automatizar archivos: pathlib, shutil y --dry-run","description":"Lección 3. Automatizar archivos: pathlib, shutil y --dry-run ⚡ En 30 segundos En esta lección verás 1. Recorrer carpetas de forma portable y determinista...","url":"https://nicojjl.github.io/python-book-es/lecciones/mauto-leccion-3.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#mauto-leccion-3" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -35,6 +35,11 @@
       <p><strong>Nota:</strong> Puedes leer esta página sin JavaScript. Actívalo para usar las actividades interactivas.</p>
     </noscript>
     <h1>Lección 3. Automatizar archivos: pathlib, shutil y --dry-run</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Recorrer carpetas de forma portable y determinista (sorted()), 2. Copiar, mover y la regla obligatoria de --dry-run y 3. Trampas reales con archivos y rutas.</p>
+</section>
+
 <section class="lesson-meta" aria-label="Metadatos de la lección">
   <div class="lesson-meta-row">
     <span class="lesson-meta-pill">⏱ Tiempo estimado: 35 min</span>
@@ -51,7 +56,7 @@
 </section>
 <p class="lesson-hook">Tienes una carpeta con trescientas fotos y boletas mezcladas llamadas <code>IMG_01.jpg</code>, <code>boleta_luz.pdf</code> y <code>resumen.csv</code>. Un pequeño error al escribir un bucle que renombra o mueve archivos puede sobrescribir veinte documentos en medio segundo sin papelera de reciclaje. Por eso los scripts profesionales de archivos combinan la claridad orientada a objetos de <code>pathlib</code>, las operaciones seguras de <code>shutil</code> y una regla innegociable: probar primero con <strong><code>--dry-run</code></strong>.</p>
 <h2>1. Recorrer carpetas de forma portable y determinista (<code>sorted()</code>)</h2>
-<p>Evita concatenar rutas con <code>carpeta + "/" + archivo</code> o usar rutas absolutas fijas de tu computador como <code>C:\Users\...</code> o <code>/home/usuario/...</code>: usa rutas relativas sobre <code>pathlib.Path</code> con el operador <code>/</code> (<code>base / "imagenes" / nombre</code>). Además, el sistema de archivos no garantiza el orden en que <code>iterdir()</code> o <code>os.walk()</code> devuelven los nombres: envuelve siempre tus listados con <code>sorted(..., key=lambda p: p.name)</code> para que tus scripts produzcan exactamente la misma salida en cualquier sistema operativo.</p>
+<p>Evita concatenar rutas con <code>carpeta + "/" + archivo</code> o usar rutas absolutas fijas de tu computador como <code>C:\Users\...</code> o <code>/home/usuario/...</code>: usa rutas relativas sobre <code>pathlib.Path</code> con el operador <code>/</code> (<code>base / "imagenes" / nombre</code>). Además, el sistema de archivos no garantiza el orden en que <code>iterdir()</code> o <code>os.walk()</code> devuelven los nombres: envuelve siempre tus listados con <code>sorted(.... Key=lambda p: p.name)</code> para que tus scripts produzcan exactamente la misma salida en cualquier sistema operativo.</p>
 <p>Recuerda que dentro del navegador todas las operaciones de archivos ocurren dentro de una carpeta temporal aislada del <strong>VFS</strong> (nunca tocan el disco real de tu computador).</p>
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
@@ -82,7 +87,7 @@ with tempfile.TemporaryDirectory() as tmp:
 <p>Además de <code>glob()</code> y <code>rglob()</code>, la biblioteca estándar ofrece <code>os.walk(base)</code> cuando necesitas recorrer árboles profundos controlando qué subcarpetas podar sobre la marcha (por ejemplo, saltarte una carpeta <code>respaldos</code> modificando la lista <code>dirs[:]</code>). En todos los casos, ordena tanto los nombres de directorios como los de archivos con <code>sorted()</code> antes de procesarlos. También recuerda comprobar siempre <code>item.is_file()</code> antes de leer o mover un elemento, porque <code>iterdir()</code> devuelve tanto archivos como subcarpetas; intentar abrir una carpeta como si fuera un archivo de texto lanzará <code>IsADirectoryError</code>.</p>
 <h2>2. Copiar, mover y la regla obligatoria de <code>--dry-run</code></h2>
 <p><code>shutil.copy2(origen, destino)</code> copia un archivo preservando sus metadatos (fechas de modificación), mientras <code>shutil.move(origen, destino)</code> lo mueve incluso entre distintos discos. Antes de ejecutar un cambio real, el patrón profesional añade una bandera <code>dry_run=True</code> (activada con <code>--dry-run</code>). Cuando está activa, el script crea únicamente la lista de acciones planificadas e imprime qué haría <strong>sin crear carpetas ni mover ni un solo archivo</strong>.</p>
-<p>Separar la fase de <strong>planificación</strong> (calcular el par origen-destino y verificar colisiones) de la fase de <strong>ejecución</strong> (crear directorios con <code>mkdir(parents=True, exist_ok=True)</code> y llamar a <code>shutil.move</code>) hace que tu código sea mucho más fácil de auditar. Cuando el usuario activa <code>--dry-run</code>, el script recorre exactamente la misma lógica de decisión y devuelve la lista de movimientos propuestos, pero omite las escrituras en el sistema de archivos. Así puedes revisar con calma que ninguna boleta ni fotografía vaya a parar a una carpeta equivocada antes de aplicar los cambios reales.</p>
+<p>Separar la fase de <strong>planificación</strong> (calcular el par origen-destino y verificar colisiones) de la fase de <strong>ejecución</strong> (crear directorios con <code>mkdir(parents=True. Exist_ok=True)</code> y llamar a <code>shutil.move</code>) hace que tu código sea mucho más fácil de auditar. Cuando el usuario activa <code>--dry-run</code>, el script recorre exactamente la misma lógica de decisión y devuelve la lista de movimientos propuestos, pero omite las escrituras en el sistema de archivos. Así puedes revisar con calma que ninguna boleta ni fotografía vaya a parar a una carpeta equivocada antes de aplicar los cambios reales.</p>
 <div class="code-playground" data-filename="organizar_con_dry_run.py">
   <textarea class="code-editor" spellcheck="false">from pathlib import Path
 import shutil

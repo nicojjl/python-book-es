@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 4. Registro profesional con logging — LibroInteractivo</title>
-  <meta name="description" content="Módulo 14 · Lección 4: Registro profesional con logging ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Excepciones propias (M14-L2) y Administradores de..." />
+  <meta name="description" content="Módulo 14 · Lección 4: Registro profesional con logging ⚡ En 30 segundos En esta lección verás 1. Los cinco niveles de severidad y el umbral por defecto..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m14-leccion-3.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 4. Registro profesional con logging — LibroInteractivo" />
-  <meta property="og:description" content="Módulo 14 · Lección 4: Registro profesional con logging ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Excepciones propias (M14-L2) y Administradores de..." />
+  <meta property="og:description" content="Módulo 14 · Lección 4: Registro profesional con logging ⚡ En 30 segundos En esta lección verás 1. Los cinco niveles de severidad y el umbral por defecto..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m14-leccion-3.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 4. Registro profesional con logging — LibroInteractivo" />
-  <meta name="twitter:description" content="Módulo 14 · Lección 4: Registro profesional con logging ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Excepciones propias (M14-L2) y Administradores de..." />
+  <meta name="twitter:description" content="Módulo 14 · Lección 4: Registro profesional con logging ⚡ En 30 segundos En esta lección verás 1. Los cinco niveles de severidad y el umbral por defecto..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 4. Registro profesional con logging","description":"Módulo 14 · Lección 4: Registro profesional con logging ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Excepciones propias (M14-L2) y Administradores de...","url":"https://nicojjl.github.io/python-book-es/lecciones/m14-leccion-3.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 4. Registro profesional con logging","description":"Módulo 14 · Lección 4: Registro profesional con logging ⚡ En 30 segundos En esta lección verás 1. Los cinco niveles de severidad y el umbral por defecto...","url":"https://nicojjl.github.io/python-book-es/lecciones/m14-leccion-3.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m14-leccion-3" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -36,6 +36,11 @@
     </noscript>
     
       <h1>Módulo 14 · Lección 4: Registro profesional con <code>logging</code></h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Los cinco niveles de severidad y el umbral por defecto (WARNING), 2. Loggers por módulo y formateo perezoso (%s) y 3. Registrar excepciones con logger.exception() y seguridad.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -52,10 +57,10 @@
         </div>
       </section>
 
-      <p class="lesson-hook">Cuando un script crece de treinta líneas a un servicio real —como el motor de transferencias de una cooperativa—, llenar el código de llamadas a <code>print("pasó por aquí")</code> se vuelve insostenible. No puedes apagar los mensajes de depuración sin borrarlos, no distingues un aviso menor de un fallo grave y no puedes redirigir la salida a un archivo rotativo. El módulo estándar <strong><code>logging</code></strong> resuelve todo esto con un modelo mental sencillo: tu código emite eventos con un <em>nivel de severidad</em>, y la configuración decide en un solo lugar qué niveles mostrar y hacia dónde enviarlos.</p>
+      <p class="lesson-hook">Cuando un script crece de treinta líneas a un servicio real —como el motor de transferencias de una cooperativa—, llenar el código de llamadas a <code>print("pasó por aquí")</code> se vuelve insostenible. No puedes apagar los mensajes de depuración sin borrarlos, no distingues un aviso menor de un fallo grave y no puedes redirigir la salida a un archivo rotativo. El módulo estándar <strong><code>logging</code></strong> resuelve todo esto con un modelo mental sencillo: tu código emite eventos con un <em>nivel de severidad</em>. Además, la configuración decide en un solo lugar qué niveles mostrar y hacia dónde enviarlos.</p>
 
       <h2>1. Los cinco niveles de severidad y el umbral por defecto (<code>WARNING</code>)</h2>
-      <p>En orden creciente de gravedad, Python define cinco niveles. <code>DEBUG</code> (10, diagnóstico detallado), <code>INFO</code> (20, hitos normales como un depósito exitoso), <code>WARNING</code> (30, situación inusual pero recuperable como un intento rechazado), <code>ERROR</code> (40, fallo en una operación) y <code>CRITICAL</code> (50, fallo grave que impide continuar). Por defecto, el umbral inicial es <code>WARNING</code>: si llamas a <code>logging.info(...)</code> sin configurar el nivel a <code>logging.INFO</code>, el mensaje se descarta silenciosamente.</p>
+      <p>En orden creciente de gravedad, Python define cinco niveles. <code>DEBUG</code> (10, diagnóstico detallado), <code>INFO</code> (20, hitos normales como un depósito exitoso), <code>WARNING</code> (30. Situación inusual pero recuperable como un intento rechazado), <code>ERROR</code> (40, fallo en una operación) y <code>CRITICAL</code> (50, fallo grave que impide continuar). Por defecto, el umbral inicial es <code>WARNING</code>: si llamas a <code>logging.info(...)</code> sin configurar el nivel a <code>logging.INFO</code>, el mensaje se descarta silenciosamente.</p>
       <p>Nota importante para pruebas y este entorno interactivo: tanto en el navegador (Pyodide) como en el validador, <code>stdout</code> y <code>stderr</code> se capturan juntos. Para evitar marcas de tiempo cambiantes (<code>asctime</code>) y asegurar salidas 100 % deterministas y reproducibles, configuramos el formato explícito sin hora (por ejemplo <code>"%(levelname)s:%(name)s:%(message)s"</code>) y pasamos <code>force=True</code> al reconfigurar en sesiones interactivas.</p>
 
       <details class="predict-box">

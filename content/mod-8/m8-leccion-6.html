@@ -1,5 +1,10 @@
 
       <h1>Módulo 8 · Lección 6: Dar estilo a las clases (PEP 8)</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. PascalCase para clases y snake_case para todo lo demás, 2. Espaciado vertical y orden de importaciones y 3. Clases cohesivas y métodos cortos.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -66,23 +71,19 @@ print(mi_libro.describir())</textarea>
       <div id="m8-pep8-game" class="viz-card"></div>
 
       <h2>2. Espaciado vertical y orden de importaciones</h2>
-      <p>
-        Dentro de una clase, los métodos se separan con <strong>una sola línea en blanco</strong>; entre dos clases
+      <p>Dentro de una clase, los métodos se separan con <strong>una sola línea en blanco</strong>. Entre dos clases
         distintas (o entre una clase y el código principal al nivel superior del módulo) se dejan <strong>dos líneas en
         blanco</strong>. Esta jerarquía visual permite escanear un archivo largo en segundos y reconocer dónde termina
-        una clase y comienza la siguiente.
-      </p>
+        una clase y comienza la siguiente.</p>
       <p>
         En cuanto a las importaciones al inicio del archivo, PEP 8 establece un orden fijo separado por una línea en blanco. Primero van los módulos de la <strong>biblioteca estándar</strong> (como <code>datetime</code> o
         <code>random</code>), luego bibliotecas de terceros (si las hubiera) y al final tus <strong>módulos
         propios</strong>.
       </p>
 
-      <p>
-        Separar visualmente las importaciones estándar de tus archivos locales también ayuda a quien revisa tu código a
+      <p>Separar visualmente las importaciones estándar de tus archivos locales también ayuda a quien revisa tu código a
         identificar al instante qué piezas vienen incluidas con Python y qué archivos deberá abrir dentro del proyecto
-        para entender una clase personalizada. Esto ahorra tiempo valioso en revisiones de código y mantenimiento futuro.
-      </p>
+        para entender una clase personalizada. Esto ahorra tiempo valioso en revisiones de código y mantenimiento futuro.</p>
 
       <div class="code-playground" data-filename="orden_imports_clases.py">
         <textarea class="code-editor" spellcheck="false">from datetime import date
@@ -146,12 +147,10 @@ cli = Cliente("Mateo", dir_cli)
 print(cli.ficha())</textarea>
       </div>
 
-      <p>
-        Fíjate en cómo la separación entre <code>Direccion</code> y <code>Cliente</code> hace que cada clase sea corta,
+      <p>Fíjate en cómo la separación entre <code>Direccion</code> y <code>Cliente</code> hace que cada clase sea corta,
         clara y fácil de leer de principio a fin sin desplazarte por varias pantallas. Si el día de mañana una tienda
-        necesita almacenar dos direcciones distintas para el mismo cliente —por ejemplo una dirección de domicilio y otra
-        de trabajo— puedes reutilizar la misma clase <code>Direccion</code> sin duplicar campos ni métodos de formato.
-      </p>
+        necesita almacenar dos direcciones distintas para el mismo cliente. (por ejemplo una dirección de domicilio y otra
+        de trabajo) puedes reutilizar la misma clase <code>Direccion</code> sin duplicar campos ni métodos de formato.</p>
       <p>
         Antes de cerrar cualquier archivo con clases nuevas, haz una pasada rápida de calidad con cuatro preguntas concretas. Revisa que todas las clases estén en <code>PascalCase</code> con <span lang="en">docstring</span> y los métodos, atributos e instancias en <code>snake_case</code>. Verifica también que dejaste una línea en blanco entre métodos y dos entre clases; y las
         importaciones estándar aparecen separadas arriba de tus módulos locales. Convertir esa lista breve en rutina
@@ -189,13 +188,13 @@ print(cli.ficha())</textarea>
 
         <div class="quiz-question" data-answer="b">
           <p class="quiz-prompt">1. ¿Cuál combinación cumple exactamente las convenciones de nombres de PEP 8?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: las clases van en PascalCase y los módulos en snake_case.">
+          <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: las clases van en PascalCase y los módulos en snake_case.">
             <input type="radio" name="q-m8-6-1" value="a" /> Clase <code>bus_urbano</code>, módulo <code>FlotaBuses.py</code>
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! Clases en PascalCase; módulos, atributos, métodos e instancias en snake_case.">
             <input type="radio" name="q-m8-6-1" value="b" /> <code>BusUrbano</code>, <code>flota_buses.py</code>, <code>calcular_tarifa()</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: los métodos no se escriben en PascalCase.">
+          <label class="quiz-option" data-misconception="poo-clase-vs-instancia" data-feedback="Incorrecto: los métodos no se escriben en PascalCase.">
             <input type="radio" name="q-m8-6-1" value="c" /> Clase <code>BusUrbano</code>, método <code>CalcularTarifa()</code>
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
@@ -206,10 +205,10 @@ print(cli.ficha())</textarea>
           <label class="quiz-option" data-feedback="¡Correcto! En parámetros por defecto y argumentos con nombre no van espacios alrededor de =.">
             <input type="radio" name="q-m8-6-2" value="a" /> No, se escribe <code>monto=1000</code> sin espacios
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: los espacios alrededor de = se usan en asignaciones, no en valores por defecto.">
+          <label class="quiz-option" data-misconception="lectura-y-escritura-de-archivos" data-feedback="Incorrecto: los espacios alrededor de = se usan en asignaciones, no en valores por defecto.">
             <input type="radio" name="q-m8-6-2" value="b" /> Sí, <code>monto = 1000</code> es obligatorio
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: el espaciado es convención de estilo PEP 8, no afecta la ejecución.">
+          <label class="quiz-option" data-misconception="confundir-tipo-str-y-numero" data-feedback="Incorrecto: el espaciado es convención de estilo PEP 8, no afecta la ejecución.">
             <input type="radio" name="q-m8-6-2" value="c" /> Solo si el valor es un string
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
@@ -217,10 +216,10 @@ print(cli.ficha())</textarea>
 
         <div class="quiz-question" data-answer="c">
           <p class="quiz-prompt">3. ¿Cuántas líneas en blanco recomienda PEP 8 entre métodos dentro de una clase y entre dos clases distintas?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: dejar cero líneas pega visualmente todos los métodos.">
+          <label class="quiz-option" data-misconception="poo-clase-vs-instancia" data-feedback="Incorrecto: dejar cero líneas pega visualmente todos los métodos.">
             <input type="radio" name="q-m8-6-3" value="a" /> 0 entre métodos y 1 entre clases
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: entre métodos es 1 línea en blanco, no 2.">
+          <label class="quiz-option" data-misconception="poo-clase-vs-instancia" data-feedback="Incorrecto: entre métodos es 1 línea en blanco, no 2.">
             <input type="radio" name="q-m8-6-3" value="b" /> 2 entre métodos y 1 entre clases
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! 1 línea en blanco entre métodos de una misma clase y 2 líneas en blanco entre clases.">

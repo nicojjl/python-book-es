@@ -1,5 +1,10 @@
 
       <h1>Módulo 16 · Lección 5: Árboles y BST completo</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Inserción y búsqueda en un BST desde cero, 2. Los tres recorridos en profundidad y recorrido por niveles y 3. Árbol degenerado y la trampa de la recursión sin caso base.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -97,8 +102,8 @@ print("¿Está 40?:", arbol.buscar(40), "| ¿Está 99?:", arbol.buscar(99))</tex
       <h3>Visualizador interactivo de BST</h3>
       <div id="m16-bst-viz" class="viz-card"></div>
 
-      <p>Un árbol binario de búsqueda (BST) mantiene una invariante elegante en cada nodo: todas las claves del subárbol izquierdo son estrictamente menores que la clave del nodo actual, y todas las del subárbol derecho son mayores. Gracias a esa regla, el recorrido <strong>in-order</strong> (izquierda, raíz, derecha) visita las claves exactamente en orden ascendente. En cambio, <strong>pre-order</strong> resulta ideal para serializar la estructura y <strong>post-order</strong> permite calcular métricas agregadas desde las hojas hacia arriba, como la altura del árbol o el peso total de una jerarquía.</p>
-<p>Sin embargo, el rendimiento de un BST depende por completo de su altura <em>h</em>. Si los datos llegan bien distribuidos, el árbol permanece aproximadamente balanceado con altura cercana a log₂(n) y las búsquedas e inserciones toman O(log n). Pero si insertas claves ya ordenadas —por ejemplo, números de boleta correlativos o marcas de tiempo crecientes—, cada nodo nuevo cae siempre a la derecha y el árbol degenera en una lista enlazada de altura <em>n</em>, degradando todas las operaciones a O(n). Por eso las bases de datos y sistemas de índices en producción emplean variantes autobalanceadas (como árboles AVL, Rojo-Negro o B-Trees) que rotan nodos para mantener la altura logarítmica.</p>
+      <p>Un árbol binario de búsqueda (BST) mantiene una invariante elegante en cada nodo: todas las claves del subárbol izquierdo son estrictamente menores que la clave del nodo actual. Además, todas las del subárbol derecho son mayores. Gracias a esa regla, el recorrido <strong>in-order</strong> (izquierda, raíz, derecha) visita las claves exactamente en orden ascendente. En cambio, <strong>pre-order</strong> resulta ideal para serializar la estructura y <strong>post-order</strong> permite calcular métricas agregadas desde las hojas hacia arriba, como la altura del árbol o el peso total de una jerarquía.</p>
+<p>Sin embargo, el rendimiento de un BST depende por completo de su altura <em>h</em>. Si los datos llegan bien distribuidos, el árbol permanece aproximadamente balanceado con altura cercana a log₂(n) y las búsquedas e inserciones toman O(log n). Pero si insertas claves ya ordenadas —por ejemplo, números de boleta correlativos o marcas de tiempo crecientes—. Cada nodo nuevo cae siempre a la derecha y el árbol degenera en una lista enlazada de altura <em>n</em>, degradando todas las operaciones a O(n). Por eso las bases de datos y sistemas de índices en producción emplean variantes autobalanceadas (como árboles AVL, Rojo-Negro o B-Trees) que rotan nodos para mantener la altura logarítmica.</p>
 <p>Otro error frecuente al validar un BST consiste en comprobar únicamente que cada hijo izquierdo sea menor que su padre directo y cada hijo derecho sea mayor. Esa verificación local falla cuando un nieto viola el límite de un ancestro superior; la validación correcta propaga siempre un rango permitido <code>(minimo, maximo)</code> al descender recursivamente por cada rama.</p>
 <h2>2. Los tres recorridos en profundidad y recorrido por niveles</h2>
       <p>Existen cuatro formas clásicas de visitar todos los nodos en tiempo <code>O(n)</code>:</p>
@@ -151,7 +156,7 @@ print("Niveles   :", por_niveles(raiz))</textarea>
       </div>
 
       <h2>3. Árbol degenerado y la trampa de la recursión sin caso base</h2>
-      <p>Si insertas claves ya ordenadas (<code>1, 2, 3, 4, 5...</code>) en un BST simple sin autobalanceo, cada nodo nuevo cae siempre a la derecha y el árbol degenera en una lista enlazada de altura <code>n</code>, haciendo que la búsqueda baje a <code>O(n)</code>. En bases de datos reales se usan árboles autobalanceados (AVL, Rojo-Negro o B-Trees) que mantienen altura <code>O(log n)</code>. Y al escribir recorridos recursivos, olvidar el caso base <code>if nodo is None: return ...</code> provoca un <code>RecursionError</code> inmediato.</p>
+      <p>Si insertas claves ya ordenadas (<code>1, 2, 3, 4, 5...</code>) en un BST simple sin autobalanceo. Cada nodo nuevo cae siempre a la derecha y el árbol degenera en una lista enlazada de altura <code>n</code>, haciendo que la búsqueda baje a <code>O(n)</code>. En bases de datos reales se usan árboles autobalanceados (AVL, Rojo-Negro o B-Trees) que mantienen altura <code>O(log n)</code>. Y al escribir recorridos recursivos, olvidar el caso base <code>if nodo is None: return ...</code> provoca un <code>RecursionError</code> inmediato.</p>
 
       <div class="code-playground" data-filename="error_recursion_sin_base.py" data-expected-error="RecursionError">
         <textarea class="code-editor" spellcheck="false">def contar_sin_base(n):

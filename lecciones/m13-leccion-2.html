@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 3. Propiedades y tipos de métodos — LibroInteractivo</title>
-  <meta name="description" content="Módulo 13 · Lección 3: Propiedades y tipos de métodos ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Contenedores y operadores (M13-L2) y Decoradores..." />
+  <meta name="description" content="Módulo 13 · Lección 3: Propiedades y tipos de métodos ⚡ En 30 segundos En esta lección verás 1. Encapsulación pythónica con @property y setters, 2...." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m13-leccion-2.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 3. Propiedades y tipos de métodos — LibroInteractivo" />
-  <meta property="og:description" content="Módulo 13 · Lección 3: Propiedades y tipos de métodos ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Contenedores y operadores (M13-L2) y Decoradores..." />
+  <meta property="og:description" content="Módulo 13 · Lección 3: Propiedades y tipos de métodos ⚡ En 30 segundos En esta lección verás 1. Encapsulación pythónica con @property y setters, 2...." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m13-leccion-2.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 3. Propiedades y tipos de métodos — LibroInteractivo" />
-  <meta name="twitter:description" content="Módulo 13 · Lección 3: Propiedades y tipos de métodos ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Contenedores y operadores (M13-L2) y Decoradores..." />
+  <meta name="twitter:description" content="Módulo 13 · Lección 3: Propiedades y tipos de métodos ⚡ En 30 segundos En esta lección verás 1. Encapsulación pythónica con @property y setters, 2...." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 3. Propiedades y tipos de métodos","description":"Módulo 13 · Lección 3: Propiedades y tipos de métodos ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Contenedores y operadores (M13-L2) y Decoradores...","url":"https://nicojjl.github.io/python-book-es/lecciones/m13-leccion-2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 3. Propiedades y tipos de métodos","description":"Módulo 13 · Lección 3: Propiedades y tipos de métodos ⚡ En 30 segundos En esta lección verás 1. Encapsulación pythónica con @property y setters, 2....","url":"https://nicojjl.github.io/python-book-es/lecciones/m13-leccion-2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m13-leccion-2" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -36,6 +36,11 @@
     </noscript>
     
       <h1>Módulo 13 · Lección 3: Propiedades y tipos de métodos</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Encapsulación pythónica con @property y setters, 2. Métodos de instancia, @classmethod y @staticmethod y 3. Convenciones de visibilidad: _interno frente a __privado.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -168,8 +173,8 @@ print("¿-5 válido?:", Cuenta.es_monto_valido(-5))</textarea>
       </div>
 
       <p>Una gran ventaja arquitectónica de <code>@property</code> es el <strong>diseño evolutivo</strong>. En una feria local o en un prototipo rápido puedes empezar con un atributo sencillo <code>self.precio = precio</code>. Cuando el sistema crece y necesitas impedir precios negativos o calcular el precio con IVA incluido al vuelo, reemplazas el atributo por un <code>@property</code> con su <code>@precio.setter</code>. Todas las líneas del proyecto que leían <code>producto.precio</code> o asignaban <code>producto.precio = 3500</code> siguen funcionando sin tocar ni una sola llamada externa.</p>
-      <p>También es frecuente confundir cuándo elegir <code>@classmethod</code> frente a <code>@staticmethod</code>. Pregúntate simplemente si el método necesita conocer la clase (<code>cls</code>) para construir instancias o leer atributos de clase compartidos. Si la respuesta es sí —por ejemplo, construir una <code>Fecha</code> a partir de una cadena ISO <code>"2026-11-30"</code> o levantar una <code>CuentaBancaria</code> desde un diccionario JSON—, usa siempre <code>@classmethod</code>. Si la función no necesita ni la instancia ni la clase, sino que es una regla de validación pura (como verificar que una tasa esté entre 0 y 100 o que un monto sea positivo), usa <code>@staticmethod</code> o una función de módulo normal.</p>
-      <p>Por último, sobre visibilidad: el <em>name mangling</em> con doble guion bajo (<code>__secreto</code>) no es un mecanismo de seguridad criptográfica, sino una herramienta para evitar que una subclase sobrescriba por accidente un atributo interno crítico de la clase base. Para el 95 % de los casos cotidianos, un solo guion bajo (<code>_saldo</code>) más <code>@property</code> es la forma más limpia y pythónica. Además, una propiedad no tiene por qué respaldarse siempre en un atributo guardado: puedes crear propiedades <strong>calculadas</strong> como <code>temperatura.fahrenheit</code> o <code>rectangulo.area</code> que se recalculan al vuelo a partir del estado interno. Así garantizas que nunca queden desactualizadas cuando cambia el valor base. Así eliminas estados duplicados y evitas desincronizaciones sutiles entre atributos relacionados dentro del mismo objeto.</p>
+      <p>También es frecuente confundir cuándo elegir <code>@classmethod</code> frente a <code>@staticmethod</code>. Pregúntate simplemente si el método necesita conocer la clase (<code>cls</code>) para construir instancias o leer atributos de clase compartidos. Si la respuesta es sí —por ejemplo, construir una <code>Fecha</code> a partir de una cadena ISO <code>"2026-11-30"</code> o levantar una <code>CuentaBancaria</code> desde un diccionario JSON—, usa siempre <code>@classmethod</code>. Si la función no necesita ni la instancia ni la clase. Sino que es una regla de validación pura (como verificar que una tasa esté entre 0 y 100 o que un monto sea positivo). Usa <code>@staticmethod</code> o una función de módulo normal.</p>
+      <p>Por último, sobre visibilidad: el <em>name mangling</em> con doble guion bajo (<code>__secreto</code>) no es un mecanismo de seguridad criptográfica. Sino una herramienta para evitar que una subclase sobrescriba por accidente un atributo interno crítico de la clase base. Para el 95 % de los casos cotidianos, un solo guion bajo (<code>_saldo</code>) más <code>@property</code> es la forma más limpia y pythónica. Además, una propiedad no tiene por qué respaldarse siempre en un atributo guardado: puedes crear propiedades <strong>calculadas</strong> como <code>temperatura.fahrenheit</code> o <code>rectangulo.area</code> que se recalculan al vuelo a partir del estado interno. Así garantizas que nunca queden desactualizadas cuando cambia el valor base. Así eliminas estados duplicados y evitas desincronizaciones sutiles entre atributos relacionados dentro del mismo objeto.</p>
 
       <div class="callout">
         <div class="callout-title">🏦 Mini banco: paso 3</div>

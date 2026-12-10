@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 1. Datos tabulares y lectura CSV con la biblioteca estándar — LibroInteractivo</title>
-  <meta name="description" content="Lección 1. Datos tabulares y lectura CSV con la biblioteca estándar ⏱ Tiempo estimado: 30 min 📌 Prerrequisito: Diccionarios (M5) , Archivos (M9) y CSV y..." />
+  <meta name="description" content="Lección 1. Datos tabulares y lectura CSV con la biblioteca estándar ⚡ En 30 segundos En esta lección verás 1. Modelo mental: la tabla como hoja de..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/mdatos-leccion-1.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 1. Datos tabulares y lectura CSV con la biblioteca estándar — LibroInteractivo" />
-  <meta property="og:description" content="Lección 1. Datos tabulares y lectura CSV con la biblioteca estándar ⏱ Tiempo estimado: 30 min 📌 Prerrequisito: Diccionarios (M5) , Archivos (M9) y CSV y..." />
+  <meta property="og:description" content="Lección 1. Datos tabulares y lectura CSV con la biblioteca estándar ⚡ En 30 segundos En esta lección verás 1. Modelo mental: la tabla como hoja de..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/mdatos-leccion-1.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 1. Datos tabulares y lectura CSV con la biblioteca estándar — LibroInteractivo" />
-  <meta name="twitter:description" content="Lección 1. Datos tabulares y lectura CSV con la biblioteca estándar ⏱ Tiempo estimado: 30 min 📌 Prerrequisito: Diccionarios (M5) , Archivos (M9) y CSV y..." />
+  <meta name="twitter:description" content="Lección 1. Datos tabulares y lectura CSV con la biblioteca estándar ⚡ En 30 segundos En esta lección verás 1. Modelo mental: la tabla como hoja de..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 1. Datos tabulares y lectura CSV con la biblioteca estándar","description":"Lección 1. Datos tabulares y lectura CSV con la biblioteca estándar ⏱ Tiempo estimado: 30 min 📌 Prerrequisito: Diccionarios (M5) , Archivos (M9) y CSV y...","url":"https://nicojjl.github.io/python-book-es/lecciones/mdatos-leccion-1.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 1. Datos tabulares y lectura CSV con la biblioteca estándar","description":"Lección 1. Datos tabulares y lectura CSV con la biblioteca estándar ⚡ En 30 segundos En esta lección verás 1. Modelo mental: la tabla como hoja de...","url":"https://nicojjl.github.io/python-book-es/lecciones/mdatos-leccion-1.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#mdatos-leccion-1" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -35,6 +35,11 @@
       <p><strong>Nota:</strong> Puedes leer esta página sin JavaScript. Actívalo para usar las actividades interactivas.</p>
     </noscript>
     <h1>Lección 1. Datos tabulares y lectura CSV con la biblioteca estándar</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Modelo mental: la tabla como hoja de cálculo, 2. Tipos explícitos y la trampa binaria de float y 3. Trampas reales al leer archivos CSV.</p>
+</section>
+
 <section class="lesson-meta" aria-label="Metadatos de la lección">
   <div class="lesson-meta-row">
     <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
@@ -116,7 +121,7 @@ except ValueError as err:
     print("Error real float(''):", type(err).__name__, "->", err)</textarea>
 </div>
 <p>Fíjate en cómo la demostración de arriba expone ambos errores reales: al dividir con <code>split(",")</code>, el nombre entre comillas se parte en dos columnas artificiales (<code>"Miel</code> y <code>500g"</code>), desplazando el resto de la fila. Finalmente, al intentar convertir una celda vacía con <code>float("")</code>, Python lanza <code>ValueError</code>. Usar <code>csv.DictReader</code> junto con comprobaciones explícitas de cadenas vacías evita ambos problemas desde la primera línea.</p>
-<p>Además, recuerda que los archivos CSV pueden venir con espacios alrededor de los números o con separadores distintos según la configuración regional de una planilla. Inspeccionar siempre las primeras filas antes de sumar o promediar te ahorrará horas de depuración silenciosa en cualquier proyecto de análisis de datos. Recuerda también usar <code>fractions.Fraction</code> cuando trabajes con proporciones exactas (por ejemplo un tercio más un sexto) y <code>math.floor</code> o <code>math.ceil</code> cuando necesites redondear cantidades discretas de inventario o empaques sin perder precisión en los totales previos. En conjunto, dominar <code>csv.DictReader</code>, validar cadenas vacías, elegir <code>Decimal</code> para dinero y validar fechas con <code>datetime.date.fromisoformat</code> sienta la base de cualquier tubería de datos confiable en Python estándar, incluso antes de pensar en librerías externas. Con estos fundamentos claros, cualquier tabla pequeña o mediana que recibas de una feria, un taller o un municipio queda lista para limpiarse, resumirse y auditarse paso a paso con total precisión y reproducibilidad en cualquier entorno Python sin depender de paquetes externos ni configuraciones complejas. Así mantienes el código limpio, legible y portable en cualquier sistema.</p>
+<p>Además, recuerda que los archivos CSV pueden venir con espacios alrededor de los números o con separadores distintos según la configuración regional de una planilla. Inspeccionar siempre las primeras filas antes de sumar o promediar te ahorrará horas de depuración silenciosa en cualquier proyecto de análisis de datos. Recuerda también usar <code>fractions.Fraction</code> cuando trabajes con proporciones exactas (por ejemplo un tercio más un sexto) y <code>math.floor</code> o <code>math.ceil</code> cuando necesites redondear cantidades discretas de inventario o empaques sin perder precisión en los totales previos. En conjunto, dominar <code>csv.DictReader</code>, validar cadenas vacías, elegir <code>Decimal</code> para dinero y validar fechas con <code>datetime.date.fromisoformat</code> sienta la base de cualquier tubería de datos confiable en Python estándar, incluso antes de pensar en librerías externas. Con estos fundamentos claros, cualquier tabla pequeña o mediana que recibas de una feria, un taller o un municipio queda lista para limpiarse. Resumirse y auditarse paso a paso con total precisión y reproducibilidad en cualquier entorno Python sin depender de paquetes externos ni configuraciones complejas. Así mantienes el código limpio, legible y portable en cualquier sistema.</p>
 <div class="callout callout-info">
   <strong>Mini banco: paso 1.</strong> En <a href="#mweb-proyecto-minibanco-v9">Mini Banco v9</a> exportamos y consultamos saldos enteros; en <strong>Mini Banco v10</strong> leeremos el historial de transacciones CSV con <code>csv.DictReader</code> y usaremos <code>Decimal</code> para mantener centavos exactos en los reportes.
 </div>

@@ -1,5 +1,10 @@
 
       <h1>Módulo 1 · Lección 5: Comentarios</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Cómo ignora Python los comentarios (#), 2. Explicar el "porqué" en lugar de repetir el "qué" y 3. Cadenas de documentación y comentarios de bloque.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -16,9 +21,7 @@
         </div>
       </section>
 
-      <p class="lesson-hook">
-        Imagina abrir dentro de tres meses un programa que escribiste hoy y encontrarte con la línea <code>precio = base * 1.19 + 450</code> sin ninguna explicación. ¿De dónde salió ese <code>450</code>? ¿Es envío, comisión o un error? Los <strong>comentarios</strong> (<em>comments</em>) son notas escritas en español para tu yo del futuro y tus compañeros de equipo; Python las ignora al ejecutar, pero para los humanos marcan la diferencia entre un código mantenible y un rompecabezas imposible.
-      </p>
+      <p class="lesson-hook">Imagina abrir dentro de tres meses un programa que escribiste hoy y encontrarte con la línea <code>precio = base * 1.19 + 450</code> sin ninguna explicación. ¿De dónde salió ese <code>450</code>? ¿Es envío, comisión o un error? Los <strong>comentarios</strong> (<em>comments</em>) son notas escritas en español para tu yo del futuro y tus compañeros de equipo. Python las ignora al ejecutar, pero para los humanos marcan la diferencia entre un código mantenible y un rompecabezas imposible.</p>
 
       <h2>1. Cómo ignora Python los comentarios (<code>#</code>)</h2>
       <p>
@@ -116,13 +119,13 @@ print(f"Gasto diario: ${gasto_diario}")</textarea>
 
         <div class="quiz-question" data-answer="b">
           <p class="quiz-prompt">1. (Esta lección) ¿Cuál de estos comentarios aporta verdadero valor al lector?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: repite literalmente lo que ya dice la sintaxis de Python.">
+          <label class="quiz-option" data-misconception="sintaxis-antes-de-ejecucion" data-feedback="Incorrecto: repite literalmente lo que ya dice la sintaxis de Python.">
             <input type="radio" name="q-m1-5-1" value="a" /> <code># asigna 500 a costo</code> encima de <code>costo = 500</code>.
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! Explica el porqué de la regla de negocio que el código solo no revela.">
             <input type="radio" name="q-m1-5-1" value="b" /> <code># Tarifa rebajada escolar vigente en horario punta</code> encima de <code>TARIFA = 250</code>.
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: traducir print() al español en cada línea solo agrega ruido visual.">
+          <label class="quiz-option" data-misconception="confundir-retorno-y-print" data-feedback="Incorrecto: traducir print() al español en cada línea solo agrega ruido visual.">
             <input type="radio" name="q-m1-5-1" value="c" /> <code># imprime el total</code> encima de <code>print(total)</code>.
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
@@ -133,10 +136,10 @@ print(f"Gasto diario: ${gasto_diario}")</textarea>
           <label class="quiz-option" data-feedback="¡Correcto! // realiza división entera (int) y el comentario se ignora.">
             <input type="radio" name="q-m1-5-2" value="a" /> <code>int</code> (<code>3000</code>).
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: // devuelve int cuando ambos operandos son enteros; / es el que devuelve float.">
+          <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: // devuelve int cuando ambos operandos son enteros; / es el que devuelve float.">
             <input type="radio" name="q-m1-5-2" value="b" /> <code>float</code> (<code>3000.0</code>).
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: el comentario no convierte la línea en texto.">
+          <label class="quiz-option" data-misconception="ejecucion-y-errores-basicos" data-feedback="Incorrecto: el comentario no convierte la línea en texto.">
             <input type="radio" name="q-m1-5-2" value="c" /> <code>str</code>.
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
@@ -144,10 +147,10 @@ print(f"Gasto diario: ${gasto_diario}")</textarea>
 
         <div class="quiz-question" data-answer="c">
           <p class="quiz-prompt">3. (Aplicación) ¿Qué imprime <code>print("Ticket #10") # imprimir ticket</code>?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: el primer # está dentro de comillas, así que forma parte del texto.">
+          <label class="quiz-option" data-misconception="confundir-tipo-str-y-numero" data-feedback="Incorrecto: el primer # está dentro de comillas, así que forma parte del texto.">
             <input type="radio" name="q-m1-5-3" value="a" /> <code>Ticket </code> (se corta en el primer <code>#</code>).
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: el segundo # está fuera de comillas y Python lo ignora.">
+          <label class="quiz-option" data-misconception="confundir-tipo-str-y-numero" data-feedback="Incorrecto: el segundo # está fuera de comillas y Python lo ignora.">
             <input type="radio" name="q-m1-5-3" value="b" /> <code>Ticket #10 # imprimir ticket</code>.
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! Solo se ignora lo que sigue al # fuera de comillas.">

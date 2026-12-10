@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 6. Guardar funciones en módulos — LibroInteractivo</title>
-  <meta name="description" content="Módulo 7 · Lección 6: Guardar funciones en módulos ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Argumentos arbitrarios Al terminar esta lección podrás:..." />
+  <meta name="description" content="Módulo 7 · Lección 6: Guardar funciones en módulos ⚡ En 30 segundos En esta lección verás 1. Crear un módulo propio y las formas de importarlo, 2. Alias..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m7-leccion-6.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 6. Guardar funciones en módulos — LibroInteractivo" />
-  <meta property="og:description" content="Módulo 7 · Lección 6: Guardar funciones en módulos ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Argumentos arbitrarios Al terminar esta lección podrás:..." />
+  <meta property="og:description" content="Módulo 7 · Lección 6: Guardar funciones en módulos ⚡ En 30 segundos En esta lección verás 1. Crear un módulo propio y las formas de importarlo, 2. Alias..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m7-leccion-6.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 6. Guardar funciones en módulos — LibroInteractivo" />
-  <meta name="twitter:description" content="Módulo 7 · Lección 6: Guardar funciones en módulos ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Argumentos arbitrarios Al terminar esta lección podrás:..." />
+  <meta name="twitter:description" content="Módulo 7 · Lección 6: Guardar funciones en módulos ⚡ En 30 segundos En esta lección verás 1. Crear un módulo propio y las formas de importarlo, 2. Alias..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 6. Guardar funciones en módulos","description":"Módulo 7 · Lección 6: Guardar funciones en módulos ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Argumentos arbitrarios Al terminar esta lección podrás:...","url":"https://nicojjl.github.io/python-book-es/lecciones/m7-leccion-6.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 6. Guardar funciones en módulos","description":"Módulo 7 · Lección 6: Guardar funciones en módulos ⚡ En 30 segundos En esta lección verás 1. Crear un módulo propio y las formas de importarlo, 2. Alias...","url":"https://nicojjl.github.io/python-book-es/lecciones/m7-leccion-6.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m7-leccion-6" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -36,6 +36,11 @@
     </noscript>
     
       <h1>Módulo 7 · Lección 6: Guardar funciones en módulos</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Crear un módulo propio y las formas de importarlo, 2. Alias de módulo y leer documentación oficial con help() y 3. El guardia if __name__ == "__main__":.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -53,12 +58,9 @@
         </div>
       </section>
 
-      <p class="lesson-hook">
-        Cuando un proyecto crece y acumula veinte funciones de cálculo, formato y validación dentro de un solo archivo,
-        encontrar un fallo se vuelve lento y reutilizar una función en otro programa te obliga a copiar y pegar. La
+      <p class="lesson-hook">Cuando un proyecto crece y acumula veinte funciones de cálculo, formato y validación dentro de un solo archivo. Encontrar un fallo se vuelve lento y reutilizar una función en otro programa te obliga a copiar y pegar. La
         solución profesional en Python es guardar grupos de funciones afines en archivos <code>.py</code> separados
-        llamados <strong>módulos</strong> e importarlos donde los necesites.
-      </p>
+        llamados <strong>módulos</strong> e importarlos donde los necesites.</p>
 
       <h2>1. Crear un módulo propio y las formas de importarlo</h2>
       <p>
@@ -153,21 +155,17 @@ if __name__ == "__main__":
 print("Total boleta:", formatear_peso(4500))</textarea>
       </div>
 
-      <p>
-        Organizar un proyecto en módulos también te prepara para leer y aprovechar la biblioteca estándar de Python con
+      <p>Organizar un proyecto en módulos también te prepara para leer y aprovechar la biblioteca estándar de Python con
         autonomía. Cada módulo oficial —desde matemáticas y estadística hasta fechas, rutas de archivos o formatos de
         datos— sigue exactamente las mismas reglas que tus archivos locales. Define funciones bien nombradas, incluye
         docstrings claros y agrupa herramientas afines bajo un espacio de nombres ordenado. Antes de programar desde cero
-        una operación matemática o un cálculo de promedio, tómate un minuto para explorar qué ofrece la biblioteca
-        estándar usando la función de ayuda interactiva o consultando la documentación oficial en español.
-      </p>
-      <p>
-        Cuando elijas entre importar el módulo completo o traer una sola función por nombre, prioriza siempre la claridad
+        una operación matemática o un cálculo de promedio. Tómate un minuto para explorar qué ofrece la biblioteca
+        estándar usando la función de ayuda interactiva o consultando la documentación oficial en español.</p>
+      <p>Cuando elijas entre importar el módulo completo o traer una sola función por nombre, prioriza siempre la claridad
         de lectura. En archivos grandes con varias dependencias, escribir el prefijo del módulo delante de cada llamada
         deja rastro inmediato de dónde viene cada función y evita que dos módulos distintos con una función llamada
         <code>calcular</code> se pisen entre sí. Reservar los alias cortos para nombres largos o repetidos te dará el
-        equilibrio ideal entre concisión y legibilidad.
-      </p>
+        equilibrio ideal entre concisión y legibilidad.</p>
 
       <div class="callout">
         <div class="callout-title">🔍 Investiga y modifica</div>
@@ -202,13 +200,13 @@ print("Total boleta:", formatear_peso(4500))</textarea>
 
         <div class="quiz-question" data-answer="b">
           <p class="quiz-prompt">1. ¿Para qué sirve el bloque <code>if __name__ == "__main__":</code> dentro de un módulo?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: las funciones del módulo se importan igual con o sin ese bloque.">
+          <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: las funciones del módulo se importan igual con o sin ese bloque.">
             <input type="radio" name="q-m7-6-1" value="a" /> Es obligatorio para poder usar <code>import</code>
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! Permite ejecutar pruebas solo al correr el archivo directamente, sin dispararlas al importarlo.">
             <input type="radio" name="q-m7-6-1" value="b" /> Evita ejecutar las pruebas locales cuando otro archivo importa el módulo
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: no cambia el rendimiento de las funciones importadas.">
+          <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: no cambia el rendimiento de las funciones importadas.">
             <input type="radio" name="q-m7-6-1" value="c" /> Acelera la carga del módulo evitando compilar las funciones hasta que se llamen
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
@@ -219,10 +217,10 @@ print("Total boleta:", formatear_peso(4500))</textarea>
           <label class="quiz-option" data-feedback="¡Correcto! int() lanza ValueError cuando el texto no representa un entero válido.">
             <input type="radio" name="q-m7-6-2" value="a" /> <code>ValueError</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: NameError ocurre cuando usas una variable no definida.">
+          <label class="quiz-option" data-misconception="uso-de-diccionarios-y-claves" data-feedback="Incorrecto: NameError ocurre cuando usas una variable no definida.">
             <input type="radio" name="q-m7-6-2" value="b" /> <code>NameError</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: KeyError ocurre al buscar una clave inexistente en un diccionario.">
+          <label class="quiz-option" data-misconception="uso-de-diccionarios-y-claves" data-feedback="Incorrecto: KeyError ocurre al buscar una clave inexistente en un diccionario.">
             <input type="radio" name="q-m7-6-2" value="c" /> <code>KeyError</code>
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
@@ -230,10 +228,10 @@ print("Total boleta:", formatear_peso(4500))</textarea>
 
         <div class="quiz-question" data-answer="c">
           <p class="quiz-prompt">3. Escribes <code>from boletas import calcular_iva as iva</code>. ¿Cómo debes llamar a la función en tu código?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: boletas no fue importado como nombre de módulo en este archivo.">
+          <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: boletas no fue importado como nombre de módulo en este archivo.">
             <input type="radio" name="q-m7-6-3" value="a" /> <code>boletas.calcular_iva(1000)</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: al asignar el alias 'iva', el nombre original calcular_iva no se enlaza localmente.">
+          <label class="quiz-option" data-misconception="alias-o-referencia-compartida" data-feedback="Incorrecto: al asignar el alias 'iva', el nombre original calcular_iva no se enlaza localmente.">
             <input type="radio" name="q-m7-6-3" value="b" /> <code>calcular_iva(1000)</code>
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! Se invoca directamente mediante el alias corto iva(1000).">

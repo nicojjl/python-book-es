@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Proyecto: Mini Banco v7 — Persistencia SQLite y repositorio intercambiable — LibroInteractivo</title>
-  <meta name="description" content="Proyecto: Mini Banco v7 — Persistencia SQLite y repositorio intercambiable ⏱ Tiempo estimado: 50 min 📌 Prerrequisito: Mini Banco v6 (M18) y..." />
+  <meta name="description" content="Proyecto: Mini Banco v7 — Persistencia SQLite y repositorio intercambiable ⚡ En 30 segundos En esta lección verás 1. Contrato común intercambiable (JSON..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/mdb-proyecto-minibanco-v7.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Proyecto: Mini Banco v7 — Persistencia SQLite y repositorio intercambiable — LibroInteractivo" />
-  <meta property="og:description" content="Proyecto: Mini Banco v7 — Persistencia SQLite y repositorio intercambiable ⏱ Tiempo estimado: 50 min 📌 Prerrequisito: Mini Banco v6 (M18) y..." />
+  <meta property="og:description" content="Proyecto: Mini Banco v7 — Persistencia SQLite y repositorio intercambiable ⚡ En 30 segundos En esta lección verás 1. Contrato común intercambiable (JSON..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/mdb-proyecto-minibanco-v7.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Proyecto: Mini Banco v7 — Persistencia SQLite y repositorio intercambiable — LibroInteractivo" />
-  <meta name="twitter:description" content="Proyecto: Mini Banco v7 — Persistencia SQLite y repositorio intercambiable ⏱ Tiempo estimado: 50 min 📌 Prerrequisito: Mini Banco v6 (M18) y..." />
+  <meta name="twitter:description" content="Proyecto: Mini Banco v7 — Persistencia SQLite y repositorio intercambiable ⚡ En 30 segundos En esta lección verás 1. Contrato común intercambiable (JSON..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Proyecto: Mini Banco v7 — Persistencia SQLite y repositorio intercambiable","description":"Proyecto: Mini Banco v7 — Persistencia SQLite y repositorio intercambiable ⏱ Tiempo estimado: 50 min 📌 Prerrequisito: Mini Banco v6 (M18) y...","url":"https://nicojjl.github.io/python-book-es/lecciones/mdb-proyecto-minibanco-v7.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Proyecto: Mini Banco v7 — Persistencia SQLite y repositorio intercambiable","description":"Proyecto: Mini Banco v7 — Persistencia SQLite y repositorio intercambiable ⚡ En 30 segundos En esta lección verás 1. Contrato común intercambiable (JSON...","url":"https://nicojjl.github.io/python-book-es/lecciones/mdb-proyecto-minibanco-v7.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#mdb-proyecto-minibanco-v7" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -35,6 +35,11 @@
       <p><strong>Nota:</strong> Puedes leer esta página sin JavaScript. Actívalo para usar las actividades interactivas.</p>
     </noscript>
     <h1>Proyecto: Mini Banco v7 — Persistencia SQLite y repositorio intercambiable</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Contrato común intercambiable (JSON / SQLite), 2. Demostración integrada de transferencia atómica y 3. Intercambiabilidad entre repositorio en memoria y SQLite.</p>
+</section>
+
 <section class="lesson-meta" aria-label="Metadatos de la lección">
   <div class="lesson-meta-row">
     <span class="lesson-meta-pill">⏱ Tiempo estimado: 50 min</span>
@@ -51,7 +56,7 @@
 </section>
 <p class="lesson-hook">En Mini Banco v1–v6 guardaste las cuentas y movimientos en memoria o en JSON. Eso cumplió su objetivo hasta el Módulo 18, pero al escalar o ante un fallo a mitad de una transferencia entre dos cuentas, mantener archivos JSON sincronizados sin corrupción se vuelve frágil. En esta versión <strong>v7</strong> reemplazarás la capa de almacenamiento por <strong>SQLite</strong> conservando intactos los nombres públicos y las invariantes de negocio para que ambos repositorios (JSON y SQLite) sigan siendo intercambiables.</p>
 <p>Este proyecto integrador de cierre demuestra cómo una arquitectura limpia permite evolucionar desde listas y JSON hacia persistencia relacional en SQLite manteniendo intactos los nombres públicos, las validaciones y todas las invariantes de negocio.</p>
-<p>Al respetar la misma firma de métodos públicos y devolver diccionarios estándar desde <code>RepositorioSQLite</code>, cualquier módulo de negocio o suite de pruebas puede alternar entre almacenamiento en memoria/JSON y base de datos SQLite sin cambiar una sola línea en la capa superior ni en las pruebas unitarias existentes.</p>
+<p>Al respetar la misma firma de métodos públicos y devolver diccionarios estándar desde <code>RepositorioSQLite</code>. Cualquier módulo de negocio o suite de pruebas puede alternar entre almacenamiento en memoria/JSON y base de datos SQLite sin cambiar una sola línea en la capa superior ni en las pruebas unitarias existentes.</p>
 <h2>1. Contrato común intercambiable (JSON / SQLite)</h2>
 <p>Partiendo de la interfaz de <code>IndiceCuentas</code> (M16–M18), definimos un contrato común con tres operaciones claras: <code>registrar_cuenta(cuenta_id, titular, saldo_inicial)</code>, <code>obtener_cuenta(cuenta_id)</code> y <code>transferir(origen_id, destino_id, monto, glosa)</code>. Así, tanto una prueba rápida en memoria como <code>RepositorioSQLite(":memory:")</code> o <code>RepositorioSQLite("minibanco.db")</code> responden igual ante los mismos casos.</p>
 <ul>
@@ -67,7 +72,7 @@
     <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> <code>CL-01</code> conserva $10.000, <code>CL-02</code> conserva $2.000 y quedan <code>0</code> filas nuevas en <code>transacciones</code> gracias al <code>ROLLBACK</code>.</p>
   </div>
 </details>
-<p>Separar la lógica de negocio de la tecnología de almacenamiento mediante un contrato común (lo que en ingeniería se conoce como el <strong>patrón Repositorio</strong>) es una de las decisiones arquitectónicas más rentables que puedes aplicar. Gracias a esta separación, puedes ejecutar tus pruebas unitarias rápidas en memoria o en JSON durante el desarrollo diario, y conectar exactamente las mismas reglas de negocio a <code>RepositorioSQLite</code> en producción sin duplicar validaciones ni reescribir los casos de uso.</p>
+<p>Separar la lógica de negocio de la tecnología de almacenamiento mediante un contrato común (lo que en ingeniería se conoce como el <strong>patrón Repositorio</strong>) es una de las decisiones arquitectónicas más rentables que puedes aplicar. Gracias a esta separación, puedes ejecutar tus pruebas unitarias rápidas en memoria o en JSON durante el desarrollo diario. Además, conectar exactamente las mismas reglas de negocio a <code>RepositorioSQLite</code> en producción sin duplicar validaciones ni reescribir los casos de uso.</p>
 <p>Además, al respaldar ese repositorio con las restricciones nativas de SQLite (<code>PRIMARY KEY</code>, <code>CHECK (saldo &gt;= 0)</code>, <code>CHECK (monto &gt; 0)</code> y <code>FOREIGN KEY</code>), obtienes una doble barrera de seguridad. Tanto tu código Python como el motor de base de datos impiden que una transferencia deje dinero negativo o movimientos apuntando a cuentas inexistentes.</p>
 <h2>2. Demostración integrada de transferencia atómica</h2>
 <div class="code-playground" data-filename="minibanco_v7_demo.py">

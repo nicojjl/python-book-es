@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 2. Variables — LibroInteractivo</title>
-  <meta name="description" content="Módulo 1 · Lección 2: Variables ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M1-L1: Qué pasa cuando ejecutas saludo.py Al terminar esta lección..." />
+  <meta name="description" content="Módulo 1 · Lección 2: Variables ⚡ En 30 segundos En esta lección verás 1. El modelo de objetos: etiquetas, no cajas, 2. Reglas de nombrado, snake_case y..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m1-leccion-2.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 2. Variables — LibroInteractivo" />
-  <meta property="og:description" content="Módulo 1 · Lección 2: Variables ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M1-L1: Qué pasa cuando ejecutas saludo.py Al terminar esta lección..." />
+  <meta property="og:description" content="Módulo 1 · Lección 2: Variables ⚡ En 30 segundos En esta lección verás 1. El modelo de objetos: etiquetas, no cajas, 2. Reglas de nombrado, snake_case y..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m1-leccion-2.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 2. Variables — LibroInteractivo" />
-  <meta name="twitter:description" content="Módulo 1 · Lección 2: Variables ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M1-L1: Qué pasa cuando ejecutas saludo.py Al terminar esta lección..." />
+  <meta name="twitter:description" content="Módulo 1 · Lección 2: Variables ⚡ En 30 segundos En esta lección verás 1. El modelo de objetos: etiquetas, no cajas, 2. Reglas de nombrado, snake_case y..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 2. Variables","description":"Módulo 1 · Lección 2: Variables ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M1-L1: Qué pasa cuando ejecutas saludo.py Al terminar esta lección...","url":"https://nicojjl.github.io/python-book-es/lecciones/m1-leccion-2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 2. Variables","description":"Módulo 1 · Lección 2: Variables ⚡ En 30 segundos En esta lección verás 1. El modelo de objetos: etiquetas, no cajas, 2. Reglas de nombrado, snake_case y...","url":"https://nicojjl.github.io/python-book-es/lecciones/m1-leccion-2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m1-leccion-2" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -36,6 +36,11 @@
     </noscript>
     
       <h1>Módulo 1 · Lección 2: Variables</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. El modelo de objetos: etiquetas, no cajas, 2. Reglas de nombrado, snake_case y asignación múltiple y 3. Tipado dinámico y cómo leer un NameError.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -189,13 +194,13 @@ print(mesage)</textarea>
 
         <div class="quiz-question" data-answer="b">
           <p class="quiz-prompt">1. (Esta lección) Si ejecutas <code>a = 500</code>, luego <code>b = a</code> y después <code>a = 900</code>, ¿qué valor tiene <code>b</code>?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: reasignar a solo mueve la etiqueta a; no modifica el objeto al que apunta b.">
+          <label class="quiz-option" data-misconception="ejecucion-y-errores-basicos" data-feedback="Incorrecto: reasignar a solo mueve la etiqueta a; no modifica el objeto al que apunta b.">
             <input type="radio" name="q-m1-2-1" value="a" /> <code>900</code>, porque <code>b</code> siempre sigue a <code>a</code>.
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! b sigue apuntando al objeto 500 mientras a pasó a apuntar a 900.">
             <input type="radio" name="q-m1-2-1" value="b" /> <code>500</code>, porque <code>b</code> sigue apuntando al objeto original.
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: ambas variables son válidas y no se produce ningún error.">
+          <label class="quiz-option" data-misconception="ejecucion-y-errores-basicos" data-feedback="Incorrecto: ambas variables son válidas y no se produce ningún error.">
             <input type="radio" name="q-m1-2-1" value="c" /> Produce un <code>NameError</code>.
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
@@ -206,10 +211,10 @@ print(mesage)</textarea>
           <label class="quiz-option" data-feedback="¡Correcto! La revisión de sintaxis detiene el archivo completo antes de ejecutar la línea 1.">
             <input type="radio" name="q-m1-2-2" value="a" /> Nada: lanza <code>SyntaxError</code> antes de ejecutar la línea 1.
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: SyntaxError impide que comience la ejecución.">
+          <label class="quiz-option" data-misconception="sintaxis-antes-de-ejecucion" data-feedback="Incorrecto: SyntaxError impide que comience la ejecución.">
             <input type="radio" name="q-m1-2-2" value="b" /> Ejecuta la línea 1 y falla recién al llegar a la línea 2.
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: un paréntesis sin cerrar es SyntaxError, no NameError.">
+          <label class="quiz-option" data-misconception="sintaxis-antes-de-ejecucion" data-feedback="Incorrecto: un paréntesis sin cerrar es SyntaxError, no NameError.">
             <input type="radio" name="q-m1-2-2" value="c" /> Lanza <code>NameError</code> en la línea 1.
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
@@ -217,10 +222,10 @@ print(mesage)</textarea>
 
         <div class="quiz-question" data-answer="c">
           <p class="quiz-prompt">3. (Aplicación) ¿Cuál de estos nombres cumple PEP 8 y es válido en Python para guardar el precio del pan?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: los nombres de variables no pueden empezar con un dígito.">
+          <label class="quiz-option" data-misconception="ejecucion-y-errores-basicos" data-feedback="Incorrecto: los nombres de variables no pueden empezar con un dígito.">
             <input type="radio" name="q-m1-2-3" value="a" /> <code>1_precio_pan</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: el guion medio se interpreta como resta, no como parte del nombre.">
+          <label class="quiz-option" data-misconception="ejecucion-y-errores-basicos" data-feedback="Incorrecto: el guion medio se interpreta como resta, no como parte del nombre.">
             <input type="radio" name="q-m1-2-3" value="b" /> <code>precio-pan</code>
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! Usa minúsculas y guion bajo (snake_case) sin tildes ni espacios.">

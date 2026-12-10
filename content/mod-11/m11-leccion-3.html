@@ -1,5 +1,10 @@
 
       <h1>Módulo 11 · Lección 3: Funciones incorporadas y desempaquetado</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Evaluar colecciones con any(), all() y expresiones generadoras, 2. Desempaquetado con estrella (*) y fusión de diccionarios (|) y 3. Operador morsa (:=) y cuándo preferir comprensiones a map/filter.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -86,7 +91,7 @@ print("Config final:", config)</textarea>
         <p>En el playground anterior, reduce <code>registro</code> a solo dos elementos <code>["LIMA", "OK"]</code> y vuelve a ejecutarlo: comprobarás que <code>*valores</code> recibe una lista vacía <code>[]</code> sin lanzar error. Después cambia el orden a <code>local | base</code> para observar cómo prevalecen las claves del diccionario que aparece a la derecha del operador <code>|</code>.</p>
       </div>
 
-      <p>Una regla importante del desempaquetado extendido es que solo puede aparecer <strong>un</strong> objetivo con estrella por asignación: escribir <code>*a, *b = datos</code> produce un <code>SyntaxError</code> porque Python no puede adivinar dónde termina la primera lista y dónde empieza la segunda. Cuando trabajes con registros provenientes de archivos o tablas, combina el desempaquetado con nombres descriptivos como <code>cabecera, *filas, pie = lineas</code> para que el formato del archivo quede documentado en el propio código.</p>
+      <p>Una regla importante del desempaquetado extendido es que solo puede aparecer <strong>un</strong> objetivo con estrella por asignación: escribir <code>*a. *b = datos</code> produce un <code>SyntaxError</code> porque Python no puede adivinar dónde termina la primera lista y dónde empieza la segunda. Cuando trabajes con registros provenientes de archivos o tablas, combina el desempaquetado con nombres descriptivos como <code>cabecera, *filas, pie = lineas</code> para que el formato del archivo quede documentado en el propio código.</p>
 
       <h3>Laboratorio interactivo de desempaquetado</h3>
       <div class="interactive-widget" id="m11-unpack-lab">
@@ -111,7 +116,13 @@ print("Config final:", config)</textarea>
 print(a, b)</textarea>
       </div>
 
-      <h2>3. Operador morsa (<code>:=</code>) y cuándo preferir comprensiones a <code>map</code>/<code>filter</code></h2>
+      
+<details class="checkpoint-box">
+  <summary>🔎 Punto de control: comprueba lo leído</summary>
+  <p><strong>Pregunta de recuperación:</strong> ¿Cuál es la regla principal de <em>2. Desempaquetado con estrella (*) y fusión de diccionarios (|)</em> y cuándo conviene aplicarla?</p>
+  <p class="checkpoint-ans">Resume en voz alta qué entrada recibe, qué condición o transformación aplica y qué resultado devuelve.</p>
+</details>
+<h2>3. Operador morsa (<code>:=</code>) y cuándo preferir comprensiones a <code>map</code>/<code>filter</code></h2>
       <p>El operador morsa <code>:=</code> (introducido en Python 3.8) asigna un valor a una variable <strong>dentro de una expresión</strong>. Su uso más provechoso evita calcular dos veces una misma transformación dentro de un <code>if</code> o de una comprensión. En lugar de llamar a <code>raw.strip()</code> tanto en el filtro como en el resultado, escribes <code>len(limpia := raw.strip()) &gt;= 5</code> y reutilizas <code>limpia</code> enseguida. Úsalo solo cuando elimina repetición real y la línea sigue leyéndose sin esfuerzo.</p>
       <p>Respecto a <code>map(func, seq)</code> y <code>filter(func, seq)</code>, resultan muy limpios cuando pasas directamente una función ya existente como <code>str.strip</code> o <code>int</code>; si además necesitas filtrar o combinar operaciones, una comprensión suele ser más legible. Recuerda también el límite del operador morsa: úsalo cuando evita repetir una llamada o simplifica un bucle de lectura, pero nunca encadenes varios <code>:=</code> en la misma línea. En el desempaquetado con estrella, la convención <code>*_</code> comunica a cualquier lector que esos valores intermedios o sobrantes se ignoran de forma intencional y no por descuido.</p>
 

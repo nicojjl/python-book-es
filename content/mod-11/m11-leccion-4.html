@@ -1,5 +1,10 @@
 
       <h1>Módulo 11 · Lección 4: match / case (Python 3.10+)</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Patrones de secuencias y captura de variables, 2. Patrones de diccionarios y guardas (if) y 3. Constantes con punto y la trampa de la captura de nombres.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -58,7 +63,7 @@ print(interpretar(("ayuda",)))</textarea>
       </div>
 
       <h2>2. Patrones de diccionarios y guardas (<code>if</code>)</h2>
-      <p>Los patrones de diccionarios comprueban que existan determinadas claves con valores o moldes compatibles e ignoran cualquier clave adicional presente en el diccionario (como <code>"moneda"</code> o <code>"hora"</code>). Eso encaja muy bien con mensajes JSON recibidos desde APIs o formularios. Además, puedes añadir una <strong>guarda</strong> <code>if condicion</code> después del patrón: Python primero verifica que la forma coincida, liga las variables capturadas y solo entra a la rama si la guarda resulta verdadera; si es falsa, continúa probando los casos siguientes.</p>
+      <p>Los patrones de diccionarios comprueban que existan determinadas claves con valores o moldes compatibles e ignoran cualquier clave adicional presente en el diccionario (como <code>"moneda"</code> o <code>"hora"</code>). Eso encaja muy bien con mensajes JSON recibidos desde APIs o formularios. Además, puedes añadir una <strong>guarda</strong> <code>if condicion</code> después del patrón: Python primero verifica que la forma coincida. Liga las variables capturadas y solo entra a la rama si la guarda resulta verdadera. Si es falsa, continúa probando los casos siguientes.</p>
 
       <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
@@ -96,7 +101,13 @@ print(procesar_evento({"tipo": "aviso", "texto": "Andén 4 habilitado"}))</texta
       <h3>Simulador interactivo de <code>match / case</code></h3>
       <div id="m11-match-demo" class="viz-card"></div>
 
-      <h2>3. Constantes con punto y la trampa de la captura de nombres</h2>
+      
+<details class="checkpoint-box">
+  <summary>🔎 Punto de control: comprueba lo leído</summary>
+  <p><strong>Pregunta de recuperación:</strong> ¿Cuál es la regla principal de <em>2. Patrones de diccionarios y guardas (if)</em> y cuándo conviene aplicarla?</p>
+  <p class="checkpoint-ans">Resume en voz alta qué entrada recibe, qué condición o transformación aplica y qué resultado devuelve.</p>
+</details>
+<h2>3. Constantes con punto y la trampa de la captura de nombres</h2>
       <p>Esta es la sutileza que más sorprende a quien viene de <code>switch</code> en otros lenguajes. En <code>match / case</code>, un identificador simple sin punto —como <code>case OK:</code>— <strong>NO</strong> compara contra la variable <code>OK</code>, sino que actúa como patrón de captura que coincide con cualquier valor y sobrescribe <code>OK</code>. Para comparar por valor contra una constante debes usar un <strong>nombre con punto</strong>, como un atributo de una enumeración <code>Enum</code> (por ejemplo <code>Estado.OK</code>).</p>
 
       <details class="predict-box">

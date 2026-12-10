@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 5. Transacciones, índices y proyecto integrador — LibroInteractivo</title>
-  <meta name="description" content="Lección 5. Transacciones, índices y proyecto integrador ⏱ Tiempo estimado: 40 min 📌 Prerrequisito: Claves y JOIN (MDB-L4) Al terminar esta lección..." />
+  <meta name="description" content="Lección 5. Transacciones, índices y proyecto integrador ⚡ En 30 segundos En esta lección verás 1. Transacciones atómicas: «todo o nada», 2. Índices y..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/mdb-leccion-5.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 5. Transacciones, índices y proyecto integrador — LibroInteractivo" />
-  <meta property="og:description" content="Lección 5. Transacciones, índices y proyecto integrador ⏱ Tiempo estimado: 40 min 📌 Prerrequisito: Claves y JOIN (MDB-L4) Al terminar esta lección..." />
+  <meta property="og:description" content="Lección 5. Transacciones, índices y proyecto integrador ⚡ En 30 segundos En esta lección verás 1. Transacciones atómicas: «todo o nada», 2. Índices y..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/mdb-leccion-5.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 5. Transacciones, índices y proyecto integrador — LibroInteractivo" />
-  <meta name="twitter:description" content="Lección 5. Transacciones, índices y proyecto integrador ⏱ Tiempo estimado: 40 min 📌 Prerrequisito: Claves y JOIN (MDB-L4) Al terminar esta lección..." />
+  <meta name="twitter:description" content="Lección 5. Transacciones, índices y proyecto integrador ⚡ En 30 segundos En esta lección verás 1. Transacciones atómicas: «todo o nada», 2. Índices y..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 5. Transacciones, índices y proyecto integrador","description":"Lección 5. Transacciones, índices y proyecto integrador ⏱ Tiempo estimado: 40 min 📌 Prerrequisito: Claves y JOIN (MDB-L4) Al terminar esta lección...","url":"https://nicojjl.github.io/python-book-es/lecciones/mdb-leccion-5.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 5. Transacciones, índices y proyecto integrador","description":"Lección 5. Transacciones, índices y proyecto integrador ⚡ En 30 segundos En esta lección verás 1. Transacciones atómicas: «todo o nada», 2. Índices y...","url":"https://nicojjl.github.io/python-book-es/lecciones/mdb-leccion-5.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#mdb-leccion-5" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -35,6 +35,11 @@
       <p><strong>Nota:</strong> Puedes leer esta página sin JavaScript. Actívalo para usar las actividades interactivas.</p>
     </noscript>
     <h1>Lección 5. Transacciones, índices y proyecto integrador</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Transacciones atómicas: «todo o nada», 2. Índices y diagnóstico con EXPLAIN QUERY PLAN y 3. Proyecto integrador de la ruta: registro de ventas con stock atómico.</p>
+</section>
+
 <section class="lesson-meta" aria-label="Metadatos de la lección">
   <div class="lesson-meta-row">
     <span class="lesson-meta-pill">⏱ Tiempo estimado: 40 min</span>
@@ -83,7 +88,7 @@ con.close()</textarea>
 <div class="callout callout-trap">
   <strong>Trampa 1 — Hacer <code>commit()</code> intermedio dentro de una operación compuesta:</strong> si ejecutas <code>con.commit()</code> justo después de descontar de A y antes de acreditar en B, ya confirmaste el descuento y un fallo posterior no podrá revertirlo.
 </div>
-<p>En sistemas financieros y de inventario, una operación de negocio casi nunca consiste en una sola escritura aislada. Vender un producto implica descontar el stock y registrar la venta; transferir dinero implica restar en origen, sumar en destino y dejar un asiento en la bitácora; cerrar un pedido implica marcar la orden como pagada y reservar el despacho. Si cualquiera de esos pasos falla —por saldo insuficiente, clave foránea inválida o corte de luz— y los pasos previos ya quedaron grabados, la base de datos queda en un estado roto que cuesta horas reparar manualmente.</p>
+<p>En sistemas financieros y de inventario, una operación de negocio casi nunca consiste en una sola escritura aislada. Vender un producto implica descontar el stock y registrar la venta. Transferir dinero implica restar en origen, sumar en destino y dejar un asiento en la bitácora. Cerrar un pedido implica marcar la orden como pagada y reservar el despacho. Si cualquiera de esos pasos falla. (por saldo insuficiente, clave foránea inválida o corte de luz) y los pasos previos ya quedaron grabados. La base de datos queda en un estado roto que cuesta horas reparar manualmente.</p>
 <p>Las transacciones SQLite resuelven este problema de raíz cumpliendo el principio de <strong>atomicidad</strong>: todas las sentencias dentro de una transacción se confirman juntas con <code>commit()</code> o se revierten juntas con <code>rollback()</code>. En Python, el patrón idiomático <code>with con:</code> inicia y cierra la transacción automáticamente sin riesgo de olvidar un <code>rollback()</code> dentro de un bloque <code>except</code>.</p>
 <h2>2. Índices y diagnóstico con <code>EXPLAIN QUERY PLAN</code></h2>
 <p>Por defecto, filtrar por una columna sin índice obliga a SQLite a hacer un <code>SCAN</code> completo fila por fila (O(n)). Al crear un índice con <code>CREATE INDEX idx_nombre ON tabla(columna)</code>, SQLite mantiene una estructura ordenada aparte y cambia el plan de ejecución a <code>SEARCH ... USING INDEX</code> (O(log n)). Puedes comprobarlo de forma 100 % determinista (sin medir segundos) usando <code>EXPLAIN QUERY PLAN</code>.</p>
@@ -105,7 +110,13 @@ print("Sin indice:", plan_sin)
 print("Con indice:", plan_con)
 con.close()</textarea>
 </div>
-<p>Aprender a leer la salida de <code>EXPLAIN QUERY PLAN</code> es una habilidad práctica de enorme valor porque te permite comprobar en un instante si tu consulta está recorriendo toda la tabla fila por fila (<code>SCAN</code>) o si está aprovechando un índice (<code>SEARCH ... USING INDEX</code>) sin necesidad de cronometrar tiempos ni llenar la base con millones de registros de prueba. Esta verificación determinista encaja directamente con la disciplina de pruebas y complejidad algorítmica que practicaste en los módulos anteriores.</p>
+<p>Leer <code>EXPLAIN QUERY PLAN</code> es una habilidad muy práctica. Te permite comprobar al instante si tu consulta recorre toda la tabla (<code>SCAN</code>) o si aprovecha un índice (<code>SEARCH ... USING INDEX</code>), sin medir tiempos ni llenar la base con millones de registros. Esta verificación determinista encaja directamente con la disciplina de pruebas y complejidad algorítmica que practicaste en los módulos anteriores.</p>
+
+<details class="checkpoint-box">
+  <summary>🔎 Punto de control: comprueba lo leído</summary>
+  <p><strong>Pregunta de recuperación:</strong> ¿Cuál es la regla principal de <em>2. Índices y diagnóstico con EXPLAIN QUERY PLAN</em> y cuándo conviene aplicarla?</p>
+  <p class="checkpoint-ans">Resume en voz alta qué entrada recibe, qué condición o transformación aplica y qué resultado devuelve.</p>
+</details>
 <h2>3. Proyecto integrador de la ruta: registro de ventas con stock atómico</h2>
 <p>En este proyecto aplicas todo el ciclo relacional: esquema con restricciones <code>CHECK</code> y <code>FOREIGN KEY</code>, índice sobre el producto vendido, actualización atómica de stock y registro de la venta dentro de una sola transacción.</p>
 <div class="code-playground" data-filename="proyecto_feria_atomico.py">

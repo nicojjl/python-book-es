@@ -1,4 +1,9 @@
 <h1>Módulo 17 · Lección 3: Expresiones regulares I: patrones y búsqueda</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Modelo mental: una plantilla que se desliza sobre el texto, 2. search vs match vs fullmatch y findall vs finditer y 3. Trampas clásicas con salida real en Python 3.12.</p>
+</section>
+
 <section class="lesson-meta" aria-label="Metadatos de la lección">
   <div class="lesson-meta-row">
     <span class="lesson-meta-pill">⏱ Tiempo estimado: 35 min</span>
@@ -14,7 +19,7 @@
   </div>
 </section>
 
-<p class="lesson-hook">Cuando necesitas extraer todos los correos de una planilla de inscritos, validar si un número de teléfono chileno o una patente vehicular cumple el formato oficial, o localizar fechas dentro de un texto libre, encadenar decenas de <code>.split()</code> e <code>if</code> se vuelve frágil e ilegible. Las <strong>expresiones regulares (regex)</strong> son un lenguaje compacto para describir patrones de texto. En Python se usan mediante el módulo estándar <code>re</code> y conviene aprenderlas paso a paso con un modelo mental claro.</p>
+<p class="lesson-hook">Cuando necesitas extraer todos los correos de una planilla de inscritos, validar si un número de teléfono chileno o una patente vehicular cumple el formato oficial. O localizar fechas dentro de un texto libre, encadenar decenas de <code>.split()</code> e <code>if</code> se vuelve frágil e ilegible. Las <strong>expresiones regulares (regex)</strong> son un lenguaje compacto para describir patrones de texto. En Python se usan mediante el módulo estándar <code>re</code> y conviene aprenderlas paso a paso con un modelo mental claro.</p>
 
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
@@ -45,9 +50,9 @@ for m in re.finditer(patron, texto):
 
 <div id="m17-regex-tester" class="viz-card"></div>
 
-<p>Cuando diseñes tu primera expresión regular para un caso real —por ejemplo, validar códigos de boleta, números de pedido o correos de asistentes a una feria tecnológica—, evita escribir un patrón enorme de una sola vez. Construye el patrón por piezas pequeñas y pruébalo siempre contra <strong>dos listas separadas</strong>: una lista de ejemplos válidos que <em>deben</em> coincidir y una lista de ejemplos mal formados que <em>no deben</em> coincidir (cadenas vacías, caracteres sobrantes al inicio o al final, dígitos de más o de menos, espacios perdidos). Un patrón demasiado permisivo como <code>r".+@.+"</code> pasa todas las pruebas positivas, pero deja pasar textos rotos como <code>"@@@ sin dominio"</code>.</p>
-<p>Otra distinción clave para escribir patrones mantenibles es entender cuándo usar el carácter comodín punto (<code>.</code>) y cuándo usar una clase explícita. El punto coincide con prácticamente cualquier carácter salvo el salto de línea, lo que suele ser demasiado amplio cuando en realidad solo quieres aceptar dígitos (<code>\d</code>), letras específicas (<code>[A-Z]</code>) o caracteres permitidos en un identificador (<code>[A-Za-z0-9_-]</code>). Cuanto más precisa sea tu clase de caracteres, menos falsos positivos aparecerán en producción y más rápido trabajará el motor de expresiones regulares.</p>
-<p>Si vas a reutilizar el mismo patrón dentro de un bucle sobre miles de registros, compílalo una sola vez fuera del bucle con <code>patron = re.compile(r"...")</code>. Además de evitar búsquedas repetidas en la caché interna del módulo <code>re</code>, un objeto compilado lleva un nombre descriptivo en tu código (como <code>PATRON_CORREO</code> o <code>PATRON_PATENTE</code>) que documenta su propósito para cualquier persona que lea el archivo meses después.</p>
+<p>Cuando diseñes tu primera expresión regular para un caso real —por ejemplo, validar códigos de boleta. Números de pedido o correos de asistentes a una feria tecnológica—, evita escribir un patrón enorme de una sola vez. Construye el patrón por piezas pequeñas y pruébalo siempre contra <strong>dos listas separadas</strong>: una lista de ejemplos válidos que <em>deben</em> coincidir y una lista de ejemplos mal formados que <em>no deben</em> coincidir (cadenas vacías. Caracteres sobrantes al inicio o al final, dígitos de más o de menos, espacios perdidos). Un patrón demasiado permisivo como <code>r".+@.+"</code> pasa todas las pruebas positivas, pero deja pasar textos rotos como <code>"@@@ sin dominio"</code>.</p>
+<p>Otra distinción clave para escribir patrones mantenibles es entender cuándo usar el carácter comodín punto (<code>.</code>) y cuándo usar una clase explícita. El punto coincide con prácticamente cualquier carácter salvo el salto de línea, lo que suele ser demasiado amplio cuando en realidad solo quieres aceptar dígitos (<code>\d</code>). Letras específicas (<code>[A-Z]</code>) o caracteres permitidos en un identificador (<code>[A-Za-z0-9_-]</code>). Cuanto más precisa sea tu clase de caracteres, menos falsos positivos aparecerán en producción y más rápido trabajará el motor de expresiones regulares.</p>
+<p>Si vas a reutilizar el mismo patrón dentro de un bucle sobre miles de registros, compílalo una sola vez fuera del bucle con <code>patron = re.compile(r"...")</code>. Además de evitar búsquedas repetidas en la caché interna del módulo <code>re</code>. Un objeto compilado lleva un nombre descriptivo en tu código (como <code>PATRON_CORREO</code> o <code>PATRON_PATENTE</code>) que documenta su propósito para cualquier persona que lea el archivo meses después.</p>
 <h2>2. <code>search</code> vs <code>match</code> vs <code>fullmatch</code> y <code>findall</code> vs <code>finditer</code></h2>
 <p>Elegir la función equivocada de <code>re</code> es la causa más común de falsos positivos y falsos negativos:</p>
 <ul>

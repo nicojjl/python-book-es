@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Proyecto Integrador 3: Bitácora de Gastos — LibroInteractivo</title>
-  <meta name="description" content="Módulo 9 · Proyecto Integrador 3: Bitácora de Gastos ⏱ Tiempo estimado: 45 min 📌 Prerrequisitos: Funciones (M7) , Clases (M8) y Archivos, Excepciones y..." />
+  <meta name="description" content="Módulo 9 · Proyecto Integrador 3: Bitácora de Gastos ⚡ En 30 segundos En esta lección verás 1. Etapa 1 (Guiada): Persistencia segura en JSON, 2. Etapa 2..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m9-proyecto-3.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Proyecto Integrador 3: Bitácora de Gastos — LibroInteractivo" />
-  <meta property="og:description" content="Módulo 9 · Proyecto Integrador 3: Bitácora de Gastos ⏱ Tiempo estimado: 45 min 📌 Prerrequisitos: Funciones (M7) , Clases (M8) y Archivos, Excepciones y..." />
+  <meta property="og:description" content="Módulo 9 · Proyecto Integrador 3: Bitácora de Gastos ⚡ En 30 segundos En esta lección verás 1. Etapa 1 (Guiada): Persistencia segura en JSON, 2. Etapa 2..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m9-proyecto-3.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Proyecto Integrador 3: Bitácora de Gastos — LibroInteractivo" />
-  <meta name="twitter:description" content="Módulo 9 · Proyecto Integrador 3: Bitácora de Gastos ⏱ Tiempo estimado: 45 min 📌 Prerrequisitos: Funciones (M7) , Clases (M8) y Archivos, Excepciones y..." />
+  <meta name="twitter:description" content="Módulo 9 · Proyecto Integrador 3: Bitácora de Gastos ⚡ En 30 segundos En esta lección verás 1. Etapa 1 (Guiada): Persistencia segura en JSON, 2. Etapa 2..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Proyecto Integrador 3: Bitácora de Gastos","description":"Módulo 9 · Proyecto Integrador 3: Bitácora de Gastos ⏱ Tiempo estimado: 45 min 📌 Prerrequisitos: Funciones (M7) , Clases (M8) y Archivos, Excepciones y...","url":"https://nicojjl.github.io/python-book-es/lecciones/m9-proyecto-3.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Proyecto Integrador 3: Bitácora de Gastos","description":"Módulo 9 · Proyecto Integrador 3: Bitácora de Gastos ⚡ En 30 segundos En esta lección verás 1. Etapa 1 (Guiada): Persistencia segura en JSON, 2. Etapa 2...","url":"https://nicojjl.github.io/python-book-es/lecciones/m9-proyecto-3.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m9-proyecto-3" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -36,6 +36,11 @@
     </noscript>
     
       <h1>Módulo 9 · Proyecto Integrador 3: Bitácora de Gastos</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Etapa 1 (Guiada): Persistencia segura en JSON, 2. Etapa 2 (Aplicada): Clase BitacoraViaje que colabora con persistencia y 3. Etapa 3 (Reto): Exportador resiliente a texto plano.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos del proyecto">
         <div class="lesson-meta-row">
@@ -90,7 +95,7 @@ print("Inexistente:", cargar_demo("vacio.json"))</textarea>
         <p>Si el archivo existe pero está vacío (0 bytes), <code>open()</code> no falla y <code>json.load()</code> lanza <code>json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)</code>. Captura siempre ambas excepciones en una tupla.</p>
       </div>
 
-      <p>Fíjate en la arquitectura colaborativa que estamos construyendo: en lugar de escribir un único script monolítico de cien líneas donde la lectura de disco, las validaciones y el formato de texto aparecen mezclados, separamos el proyecto en <strong>tres responsabilidades independientes</strong>. Esta capa de persistencia en la Etapa 1 será reutilizada tal cual tanto por la clase de negocio de la Etapa 2 como por el exportador de reportes de la Etapa 3. Si el día de mañana decides cambiar la ruta del archivo o añadir copias de respaldo, solo modificas estas dos funciones sin romper el resto del sistema.</p>
+      <p>Fíjate en la arquitectura colaborativa que estamos construyendo: en lugar de escribir un único script monolítico de cien líneas donde la lectura de disco. Las validaciones y el formato de texto aparecen mezclados, separamos el proyecto en <strong>tres responsabilidades independientes</strong>. Esta capa de persistencia en la Etapa 1 será reutilizada tal cual tanto por la clase de negocio de la Etapa 2 como por el exportador de reportes de la Etapa 3. Si el día de mañana decides cambiar la ruta del archivo o añadir copias de respaldo, solo modificas estas dos funciones sin romper el resto del sistema.</p>
 
       <div class="exercise-mount" data-exercise-id="ej-m9-p3-1"></div>
 
@@ -124,7 +129,7 @@ print("Totales:", totales)</textarea>
       <div class="exercise-mount" data-exercise-id="ej-m9-p3-2"></div>
 
       <h2>3. Etapa 3 (Reto): Exportador resiliente a texto plano</h2>
-      <p>En el cierre del viaje necesitas entregar un archivo <code>resumen.txt</code> con el formato <code>categoria: $subtotal</code> ordenado alfabéticamente por categoría y una última línea <code>TOTAL: $gran_total</code>. Como distintos compañeros pudieron editar el JSON a mano, algún registro podría llegar sin la clave <code>"monto"</code> o con texto en vez de un número positivo. Tu función <code>exportar_resumen(ruta_json, ruta_txt)</code> debe validar cada entrada dentro de un bloque <code>try / except</code>, omitir los registros corruptos sin detener el lote, escribir el archivo de texto y devolver la cantidad de registros válidos procesados.</p>
+      <p>En el cierre del viaje necesitas entregar un archivo <code>resumen.txt</code> con el formato <code>categoria: $subtotal</code> ordenado alfabéticamente por categoría y una última línea <code>TOTAL: $gran_total</code>. Como distintos compañeros pudieron editar el JSON a mano, algún registro podría llegar sin la clave <code>"monto"</code> o con texto en vez de un número positivo. Tu función <code>exportar_resumen(ruta_json, ruta_txt)</code> debe validar cada entrada dentro de un bloque <code>try / except</code>. Omitir los registros corruptos sin detener el lote, escribir el archivo de texto y devolver la cantidad de registros válidos procesados.</p>
 
       <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
@@ -160,22 +165,22 @@ with open("resumen_demo.txt", encoding="utf-8") as f:
         <h2>Comprueba lo aprendido</h2>
         <div class="quiz-question" data-answer="b">
           <p class="quiz-prompt">1. ¿Por qué conviene separar <code>cargar_gastos</code> y <code>guardar_gastos</code> de la clase <code>BitacoraViaje</code>?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: las funciones colaboran con la clase; no sustituyen los métodos de negocio."><input type="radio" name="m9p3q1" value="a" /> Porque las clases no pueden abrir archivos en Python.</label>
+          <label class="quiz-option" data-misconception="lectura-y-escritura-de-archivos" data-feedback="Incorrecto: las funciones colaboran con la clase; no sustituyen los métodos de negocio."><input type="radio" name="m9p3q1" value="a" /> Porque las clases no pueden abrir archivos en Python.</label>
           <label class="quiz-option" data-feedback="¡Correcto! Separar persistencia y lógica facilita reutilizar cargar_gastos en exportar_resumen y probar cada pieza por separado."><input type="radio" name="m9p3q1" value="b" /> Para reutilizar lectura y escritura segura.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: json.dump funciona igual dentro de funciones o métodos."><input type="radio" name="m9p3q1" value="c" /> Porque <code>json.dump</code> solo funciona fuera de clases.</label>
+          <label class="quiz-option" data-misconception="poo-clase-vs-instancia" data-feedback="Incorrecto: json.dump funciona igual dentro de funciones o métodos."><input type="radio" name="m9p3q1" value="c" /> Porque <code>json.dump</code> solo funciona fuera de clases.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>
         <div class="quiz-question" data-answer="a">
           <p class="quiz-prompt">2. (Repaso M8) Al crear una segunda instancia <code>b2 = BitacoraViaje(ruta)</code>, ¿qué método especial ejecuta automáticamente la carga inicial desde el archivo?</p>
           <label class="quiz-option" data-feedback="¡Correcto! Repaso de M8: __init__(self, ruta) inicializa el estado de cada instancia nueva leyendo el archivo JSON."><input type="radio" name="m9p3q2" value="a" /> <code>__init__(self, ruta)</code></label>
-          <label class="quiz-option" data-feedback="Incorrecto: __str__ solo devuelve una representación en texto de la instancia."><input type="radio" name="m9p3q2" value="b" /> <code>__str__(self)</code></label>
-          <label class="quiz-option" data-feedback="Incorrecto: __len__ solo devuelve la cantidad de elementos cuando se llama a len()."><input type="radio" name="m9p3q2" value="c" /> <code>__len__(self)</code></label>
+          <label class="quiz-option" data-misconception="poo-clase-vs-instancia" data-feedback="Incorrecto: __str__ solo devuelve una representación en texto de la instancia."><input type="radio" name="m9p3q2" value="b" /> <code>__str__(self)</code></label>
+          <label class="quiz-option" data-misconception="poo-clase-vs-instancia" data-feedback="Incorrecto: __len__ solo devuelve la cantidad de elementos cuando se llama a len()."><input type="radio" name="m9p3q2" value="c" /> <code>__len__(self)</code></label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>
         <div class="quiz-question" data-answer="c">
           <p class="quiz-prompt">3. En <code>exportar_resumen</code>, ¿por qué ordenamos las claves con <code>sorted(totales)</code> antes de escribir <code>resumen.txt</code>?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: un diccionario ya mantiene orden de inserción, pero ese orden depende de qué gasto se registró primero."><input type="radio" name="m9p3q3" value="a" /> Porque los diccionarios lanzan error si se iteran sin <code>sorted()</code>.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: sorted() no convierte montos a texto."><input type="radio" name="m9p3q3" value="b" /> Porque <code>writelines()</code> exige listas ordenadas.</label>
+          <label class="quiz-option" data-misconception="uso-de-diccionarios-y-claves" data-feedback="Incorrecto: un diccionario ya mantiene orden de inserción, pero ese orden depende de qué gasto se registró primero."><input type="radio" name="m9p3q3" value="a" /> Porque los diccionarios lanzan error si se iteran sin <code>sorted()</code>.</label>
+          <label class="quiz-option" data-misconception="metodos-de-listas-in-place" data-feedback="Incorrecto: sorted() no convierte montos a texto."><input type="radio" name="m9p3q3" value="b" /> Porque <code>writelines()</code> exige listas ordenadas.</label>
           <label class="quiz-option" data-feedback="¡Correcto! Ordenar alfabéticamente garantiza un reporte determinista y fácil de comparar sin importar el orden de carga."><input type="radio" name="m9p3q3" value="c" /> Para producir un reporte alfabético predecible y reproducible.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>

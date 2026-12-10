@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 1. ¿Qué es programar? — LibroInteractivo</title>
-  <meta name="description" content="Módulo 0 · Lección 1: ¿Qué es programar? ⏱ Tiempo estimado: 20 min 📌 Prerrequisitos: Bienvenida y Hoja de Ruta (cero experiencia previa) Al terminar..." />
+  <meta name="description" content="Módulo 0 · Lección 1: ¿Qué es programar? ⚡ En 30 segundos En esta lección verás 1. El computador como ejecutor literal, 2. Instrucciones, orden y..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m0-leccion-1.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 1. ¿Qué es programar? — LibroInteractivo" />
-  <meta property="og:description" content="Módulo 0 · Lección 1: ¿Qué es programar? ⏱ Tiempo estimado: 20 min 📌 Prerrequisitos: Bienvenida y Hoja de Ruta (cero experiencia previa) Al terminar..." />
+  <meta property="og:description" content="Módulo 0 · Lección 1: ¿Qué es programar? ⚡ En 30 segundos En esta lección verás 1. El computador como ejecutor literal, 2. Instrucciones, orden y..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m0-leccion-1.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 1. ¿Qué es programar? — LibroInteractivo" />
-  <meta name="twitter:description" content="Módulo 0 · Lección 1: ¿Qué es programar? ⏱ Tiempo estimado: 20 min 📌 Prerrequisitos: Bienvenida y Hoja de Ruta (cero experiencia previa) Al terminar..." />
+  <meta name="twitter:description" content="Módulo 0 · Lección 1: ¿Qué es programar? ⚡ En 30 segundos En esta lección verás 1. El computador como ejecutor literal, 2. Instrucciones, orden y..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 1. ¿Qué es programar?","description":"Módulo 0 · Lección 1: ¿Qué es programar? ⏱ Tiempo estimado: 20 min 📌 Prerrequisitos: Bienvenida y Hoja de Ruta (cero experiencia previa) Al terminar...","url":"https://nicojjl.github.io/python-book-es/lecciones/m0-leccion-1.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 1. ¿Qué es programar?","description":"Módulo 0 · Lección 1: ¿Qué es programar? ⚡ En 30 segundos En esta lección verás 1. El computador como ejecutor literal, 2. Instrucciones, orden y...","url":"https://nicojjl.github.io/python-book-es/lecciones/m0-leccion-1.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m0-leccion-1" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -36,6 +36,11 @@
     </noscript>
     
       <h1>Módulo 0 · Lección 1: ¿Qué es programar?</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. El computador como ejecutor literal, 2. Instrucciones, orden y programas y 3. Qué se puede construir hoy con Python.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -58,9 +63,7 @@
       </p>
 
       <h2>1. El computador como ejecutor literal</h2>
-      <p>
-        En el día a día, los humanos llenamos vacíos con sentido común. Si una receta dice "agrega una pizca de sal y hierve el agua para el té", tú sabes que primero llenas el hervidor con agua potable y que no metes la mano en el agua hirviendo. Un computador, en cambio, no tiene sentido común ni contexto: es un <strong>ejecutor literal</strong>. Solo hace exactamente lo que le indicas, ni un paso más ni un paso menos.
-      </p>
+      <p>En el día a día, los humanos llenamos vacíos con sentido común. Si una receta dice "agrega una pizca de sal y hierve el agua para el té". Tú sabes que primero llenas el hervidor con agua potable y que no metes la mano en el agua hirviendo. Un computador, en cambio, no tiene sentido común ni contexto: es un <strong>ejecutor literal</strong>. Solo hace exactamente lo que le indicas, ni un paso más ni un paso menos.</p>
       <p>
         Por eso <strong>programar</strong> consiste en escribir una secuencia precisa de instrucciones llamadas <strong>programa</strong> (<em>program</em>) en un idioma diseñado para evitar malentendidos: un <strong>lenguaje de programación</strong> (<em>programming language</em>). A diferencia del español, donde una frase puede tener doble sentido, en Python cada instrucción tiene un significado único y exacto.
       </p>
@@ -121,9 +124,7 @@ print("Bajar en: Avenida Alemania")</textarea>
       </div>
 
       <h2>3. Qué se puede construir hoy con Python</h2>
-      <p>
-        Aprender a imprimir texto es el primer peldaño, pero Python es uno de los lenguajes más utilizados en el mundo real por su claridad. Hoy se emplea en cuatro grandes áreas: <strong>automatización de tareas</strong> (renombrar cientos de archivos, generar reportes y boletas), <strong>análisis de datos e inteligencia artificial</strong> (limpiar tablas, entrenar modelos y graficar resultados), <strong>desarrollo web</strong> (servidores y aplicaciones completas) y <strong>ciencia e ingeniería</strong> (simulaciones físicas, estadísticas y control de instrumentos).
-      </p>
+      <p>Aprender a imprimir texto es el primer peldaño, pero Python es uno de los lenguajes más utilizados en el mundo real por su claridad. Hoy se emplea en cuatro grandes áreas: <strong>automatización de tareas</strong> (renombrar cientos de archivos, generar reportes y boletas), <strong>análisis de datos e inteligencia artificial</strong> (limpiar tablas. Entrenar modelos y graficar resultados), <strong>desarrollo web</strong> (servidores y aplicaciones completas) y <strong>ciencia e ingeniería</strong> (simulaciones físicas, estadísticas y control de instrumentos).</p>
 
       <div class="code-playground" data-filename="resumen_python.py">
         <textarea class="code-editor" spellcheck="false">print("Áreas donde brilla Python:")

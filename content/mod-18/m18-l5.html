@@ -1,4 +1,9 @@
 <h1>Módulo 18 · Lección 5: Programación asíncrona II: tareas, semáforos, colas y cancelación</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Límite de concurrencia con asyncio.Semaphore, 2. Productor y consumidor con asyncio.Queue y 3. Tiempos de espera con asyncio.wait_for y cancelación limpia.</p>
+</section>
+
 <section class="lesson-meta" aria-label="Metadatos de la lección">
   <div class="lesson-meta-row">
     <span class="lesson-meta-pill">⏱ Tiempo estimado: 35 min</span>
@@ -46,7 +51,7 @@ async def main():
 asyncio.run(main())</textarea>
 </div>
 <p>Elegir bien el valor de <code>limite</code> en <code>asyncio.Semaphore(limite)</code> es una decisión de ingeniería de tráfico. Si el límite es 1, el semáforo se comporta exactamente igual que un <code>asyncio.Lock</code> y serializa todas las llamadas. Si es demasiado alto (por ejemplo 500), puedes agotar los descriptores de archivos locales o disparar errores HTTP 429 (<em>Too Many Requests</em>) en el servidor remoto. En servicios web reales, valores moderados entre 5 y 20 suelen ofrecer el mejor equilibrio entre velocidad y estabilidad, y conviene exponer ese límite como parámetro configurable para ajustarlo sin tocar la lógica.</p>
-<p>Además de controlar la concurrencia con semáforos, las aplicaciones reales necesitan separar la velocidad a la que llegan eventos de la velocidad a la que se procesan. Si un productor genera tareas en ráfagas (por ejemplo, notificaciones de pago durante un evento masivo), pasar un argumento <code>maxsize</code> a <code>asyncio.Queue(maxsize=50)</code> introduce <strong>contrapresión (<em>backpressure</em>)</strong>: cuando la cola se llena, <code>await cola.put(item)</code> pausa automáticamente al productor hasta que los consumidores liberen espacio, evitando que la memoria RAM crezca sin control.</p>
+<p>Además de controlar la concurrencia con semáforos, las aplicaciones reales necesitan separar la velocidad a la que llegan eventos de la velocidad a la que se procesan. Si un productor genera tareas en ráfagas (por ejemplo, notificaciones de pago durante un evento masivo), pasar un argumento <code>maxsize</code> a <code>asyncio.Queue(maxsize=50)</code> introduce <strong>contrapresión (<em>backpressure</em>)</strong>: cuando la cola se llena. <code>await cola.put(item)</code> pausa automáticamente al productor hasta que los consumidores liberen espacio, evitando que la memoria RAM crezca sin control.</p>
 <p>Por último, al diseñar flujos con múltiples consumidores leyendo de una misma <code>asyncio.Queue</code>, recuerda enviar tantos centinelas <code>None</code> como consumidores activos existan. Además, asegúrate de capturar excepciones dentro del ciclo del consumidor para que un solo registro defectuoso no mate al trabajador y deje elementos huérfanos en la cola.</p>
 <h2>2. Productor y consumidor con <code>asyncio.Queue</code></h2>
 <p>El patrón productor-consumidor desacopla quién genera trabajo de quién lo procesa mediante <code>asyncio.Queue</code>. El productor inserta elementos con <code>await cola.put(item)</code> y al terminar envía un <strong>valor centinela</strong> (como <code>None</code>) por cada consumidor para que termine limpiamente. Cada consumidor lee con <code>await cola.get()</code> y confirma cada ítem con <code>cola.task_done()</code>.</p>

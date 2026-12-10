@@ -1,5 +1,10 @@
 
       <h1>Módulo 4 · Lección 5: Dar estilo a tus sentencias <code>if</code></h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Espaciado PEP 8 y comparaciones encadenadas, 2. Evitar == True, == False y usar is None y 3. Aplanar anidamiento excesivo con and y paréntesis.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -36,8 +41,7 @@ if 15 <= temperatura <= 24:
     print("Clima templado en Valparaíso.")</textarea>
       </div>
 
-      <p>
-        Leer <code>4.0 &lt;= nota &lt;= 7.0</code> de izquierda a derecha muestra de inmediato ambos límites sin repetir la variable ni arriesgarse a invertir un signo por error. Internamente, Python traduce esa expresión encadenada a <code>(4.0 &lt;= nota) and (nota &lt;= 7.0)</code>, con la ventaja extra de que si en medio hubiera un cálculo o una llamada a función, la evaluaría una sola vez.</p>
+      <p>Leer <code>4.0 &lt;= nota &lt;= 7.0</code> de izquierda a derecha muestra de inmediato ambos límites sin repetir la variable ni arriesgarse a invertir un signo por error. Internamente, Python traduce esa expresión encadenada a <code>(4.0 &lt;= nota) and (nota &lt;= 7.0)</code>. Con la ventaja extra de que si en medio hubiera un cálculo o una llamada a función, la evaluaría una sola vez.</p>
       <p>
         Esta misma regla funciona con cualquier combinación de comparaciones en cadena (como <code>0 &lt; monto &lt;= 50000</code> o <code>12 &lt;= temp &lt; 22</code>) y también con igualdades múltiples (<code>a == b == c</code>). Mantener un espacio uniforme alrededor de cada operador hace que el ojo identifique de inmediato dónde empieza y termina cada límite numérico.
       </p>
@@ -123,9 +127,7 @@ elif edad < 18:
 
       <div class="callout callout-trap">
         <div class="callout-title">⚠️ Trampa común 1: usar <code>is</code> para comparar números o textos</div>
-        <p>
-          <code>is</code> comprueba identidad de objeto en memoria, no igualdad de valor (lo veremos a fondo en el <a href="#m5-leccion-4">Módulo 5 · Lección 4</a>). Reserva <code>is</code> solo para <code>None</code> y usa siempre <code>==</code> para números, strings y listas. Aunque CPython a veces reutiliza enteros pequeños en memoria, depender de ese detalle provoca bugs difíciles de rastrear cuando cambias el tamaño de los números o construyes cadenas dinámicamente durante la ejecución de un programa real.
-        </p>
+        <p><code>is</code> comprueba identidad de objeto en memoria, no igualdad de valor (lo veremos a fondo en el <a href="#m5-leccion-4">Módulo 5 · Lección 4</a>). Reserva <code>is</code> solo para <code>None</code> y usa siempre <code>==</code> para números, strings y listas. Aunque CPython a veces reutiliza enteros pequeños en memoria. Depender de ese detalle provoca bugs difíciles de rastrear cuando cambias el tamaño de los números o construyes cadenas dinámicamente durante la ejecución de un programa real.</p>
       </div>
 
       <div class="callout callout-trap">
@@ -140,9 +142,9 @@ elif edad < 18:
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">1. (Esta lección) ¿Cuál de estas líneas sigue correctamente PEP 8?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: comparar con == None viola PEP 8; debe usarse is None."><input type="radio" name="qm4l5_1" value="a" /> <code>if cupon == None:</code></label>
+            <label class="quiz-option" data-misconception="confundir-asignacion-y-comparacion" data-feedback="Incorrecto: comparar con == None viola PEP 8; debe usarse is None."><input type="radio" name="qm4l5_1" value="a" /> <code>if cupon == None:</code></label>
             <label class="quiz-option" data-feedback="¡Correcto! PEP 8 exige is None / is not None para comprobar identidad contra None."><input type="radio" name="qm4l5_1" value="b" /> <code>if cupon is None:</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: not cupon is None es menos legible que cupon is not None según PEP 8."><input type="radio" name="qm4l5_1" value="c" /> <code>if not cupon is None:</code></label>
+            <label class="quiz-option" data-misconception="evaluacion-booleana-y-cortocircuito" data-feedback="Incorrecto: not cupon is None es menos legible que cupon is not None según PEP 8."><input type="radio" name="qm4l5_1" value="c" /> <code>if not cupon is None:</code></label>
           </div>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>
@@ -150,8 +152,8 @@ elif edad < 18:
         <div class="quiz-question" data-answer="c">
           <div class="quiz-question-title">2. (Repaso M3) ¿Cuál de estas reglas también forma parte de PEP 8?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: PEP 8 exige 4 espacios, no 2."><input type="radio" name="qm4l5_2" value="a" /> Usar 2 espacios por nivel de indentación.</label>
-            <label class="quiz-option" data-feedback="Incorrecto: PEP 8 recomienda snake_case en minúsculas para variables."><input type="radio" name="qm4l5_2" value="b" /> Escribir todos los nombres de variables usando letras sueltas en mayúscula.</label>
+            <label class="quiz-option" data-misconception="sintaxis-antes-de-ejecucion" data-feedback="Incorrecto: PEP 8 exige 4 espacios, no 2."><input type="radio" name="qm4l5_2" value="a" /> Usar 2 espacios por nivel de indentación.</label>
+            <label class="quiz-option" data-misconception="control-de-flujo-en-bucles" data-feedback="Incorrecto: PEP 8 recomienda snake_case en minúsculas para variables."><input type="radio" name="qm4l5_2" value="b" /> Escribir todos los nombres de variables usando letras sueltas en mayúscula.</label>
             <label class="quiz-option" data-feedback="¡Correcto! 4 espacios por nivel, snake_case y máximo 79 caracteres por línea."><input type="radio" name="qm4l5_2" value="c" /> 4 espacios y líneas de hasta 79 caracteres.</label>
           </div>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
@@ -161,8 +163,8 @@ elif edad < 18:
           <div class="quiz-question-title">3. (Aplicación) ¿Cómo se escribe de forma más pythónica <code>if edad &gt;= 18 and edad &lt;= 65:</code>?</div>
           <div class="quiz-options">
             <label class="quiz-option" data-feedback="¡Correcto! La comparación encadenada es más limpia, evita repetir edad y sigue la notación matemática."><input type="radio" name="qm4l5_3" value="a" /> <code>if 18 &lt;= edad &lt;= 65:</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: sin espacios alrededor de los operadores viola PEP 8."><input type="radio" name="qm4l5_3" value="b" /> <code>if 18&lt;=edad&lt;=65:</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: == True es redundante y ensucia la lectura."><input type="radio" name="qm4l5_3" value="c" /> <code>if (edad &gt;= 18) == True:</code></label>
+            <label class="quiz-option" data-misconception="control-de-flujo-en-bucles" data-feedback="Incorrecto: sin espacios alrededor de los operadores viola PEP 8."><input type="radio" name="qm4l5_3" value="b" /> <code>if 18&lt;=edad&lt;=65:</code></label>
+            <label class="quiz-option" data-misconception="confundir-asignacion-y-comparacion" data-feedback="Incorrecto: == True es redundante y ensucia la lectura."><input type="radio" name="qm4l5_3" value="c" /> <code>if (edad &gt;= 18) == True:</code></label>
           </div>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>

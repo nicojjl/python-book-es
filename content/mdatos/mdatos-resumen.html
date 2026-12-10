@@ -1,4 +1,9 @@
 <h1>Resumen de la Ruta: Datos con la biblioteca estándar</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás Tabla maestra: pregunta sobre los datos → herramienta estándar, Lista de verificación antes de pasar a Mini Banco v10.</p>
+</section>
+
 <p>En esta ruta opcional aprendiste a pensar con datos —leer, limpiar, resumir, agrupar y visualizar— usando únicamente la biblioteca estándar de Python 3.12, sentando bases sólidas para trabajar luego con herramientas como <code>pandas</code>.</p>
 <h2>Tabla maestra: pregunta sobre los datos → herramienta estándar</h2>
 <table class="summary-table">
@@ -19,7 +24,7 @@
 <p>Todo conjunto de datos reales trae ruido: filas vacías, formatos erróneos, duplicados y etiquetas inconsistentes. Reporta siempre cuántas observaciones se descartaron y por qué motivo, evita el silencio de <code>except: pass</code> y recuerda que una correlación alta entre dos series nunca basta por sí sola para demostrar causalidad.</p>
 <p>Además, recuerda que todos los datasets de esta ruta son datos de ejemplo inventados para practicar sin exponer información personal real, y que mantener semillas fijas y salidas ordenadas con <code>sorted()</code> garantiza reproducibilidad total.</p>
 <p>Cuando más adelante migres a un entorno local con <code>pandas</code> o <code>matplotlib</code>, notarás que las operaciones tienen exactamente la misma lógica conceptual. Leer con tipos explícitos, limpiar faltantes y duplicados dejando constancia de los descartes, resumir con media y mediana, agrupar por claves limpias y visualizar con escalas honestas y accesibles.</p>
-<p>Por último, verifica siempre que tus funciones de resumen protejan las divisiones por cero y las listas vacías, que tus gráficos incluyan una alternativa en texto con las cifras exactas y que cada conjunto sintético usado en pruebas quede identificado como dato de ejemplo inventado y completamente reproducible en cualquier sistema operativo con Python 3.12 o superior instalado.</p>
+<p>Por último, verifica siempre que tus funciones de resumen protejan las divisiones por cero y las listas vacías. Que tus gráficos incluyan una alternativa en texto con las cifras exactas y que cada conjunto sintético usado en pruebas quede identificado como dato de ejemplo inventado y completamente reproducible en cualquier sistema operativo con Python 3.12 o superior instalado.</p>
 <h2>Lista de verificación antes de pasar a Mini Banco v10</h2>
 <ul>
   <li>Usas <code>csv.DictReader</code> / <code>DictWriter</code> y jamás <code>split(",")</code> sobre CSV.</li>

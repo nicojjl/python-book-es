@@ -1,4 +1,9 @@
 <h1>Resumen de la Ruta: Web y APIs en Python</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás Tabla maestra: situación en la API → código de estado HTTP, Principios de arquitectura para pruebas deterministas sin red y Lista de verificación antes de pasar a Mini Banco v9.</p>
+</section>
+
 <p>En esta ruta opcional aprendiste cómo funciona HTTP por dentro, cómo diseñar contratos JSON limpios y cómo probar tanto clientes como servidores en memoria sin depender de la red real ni de librerías externas.</p>
 <h2>Tabla maestra: situación en la API → código de estado HTTP</h2>
 <table class="summary-table">
@@ -16,7 +21,7 @@
   </tbody>
 </table>
 <h2>Principios de arquitectura para pruebas deterministas sin red</h2>
-<p>Para probar clientes HTTP sin depender de internet ni exponer credenciales, inyecta siempre una función de transporte que devuelva respuestas predefinidas (<code>200</code>, <code>404</code>, <code>500</code>, JSON roto o <code>TimeoutError</code>) y construye tus URLs exclusivamente con <code>urllib.parse.urlencode</code> y <code>quote</code>.</p>
+<p>Para probar clientes HTTP sin depender de internet ni exponer credenciales, inyecta siempre una función de transporte que devuelva respuestas predefinidas (<code>200</code>. <code>404</code>, <code>500</code>, JSON roto o <code>TimeoutError</code>) y construye tus URLs exclusivamente con <code>urllib.parse.urlencode</code> y <code>quote</code>.</p>
 <p>Del lado del servidor, modela tu API como una función pura <code>manejar(solicitud, repo)</code> o una función WSGI compatible con <code>wsgiref.util</code>. Valida primero la autenticación, el tamaño del cuerpo, el formato JSON y las reglas de dominio antes de mutar el repositorio, y serializa las respuestas con <code>sort_keys=True</code> para garantizar determinismo total.</p>
 <h2>Lista de verificación antes de pasar a Mini Banco v9</h2>
 <ul>
@@ -25,4 +30,4 @@
   <li>Cualquier ejemplo de servidor con puerto (<code>http.server</code>, Flask, FastAPI) o llamada a red real está claramente separado como referencia de ejecución local en tu computador con Python 3.12.</li>
 </ul>
 <p>Al dominar estos principios puedes diseñar, probar y mantener APIs limpias y seguras en cualquier <span lang="en">framework</span> moderno, conservando siempre una separación clara entre la capa HTTP, la validación de entradas y el repositorio de persistencia.</p>
-<p>Recuerda además que probar tus clientes con transporte inyectable y tus <span lang="en">endpoints</span> con funciones puras te permite verificar cada código de estado (<code>200</code>, <code>201</code>, <code>400</code>, <code>401</code>, <code>404</code>, <code>409</code>, <code>413</code>, <code>422</code>) en milisegundos sin depender de redes externas ni exponer secretos reales en tu repositorio.</p>
+<p>Recuerda además que probar tus clientes con transporte inyectable y tus <span lang="en">endpoints</span> con funciones puras te permite verificar cada código de estado (<code>200</code>, <code>201</code>. <code>400</code>, <code>401</code>, <code>404</code>, <code>409</code>, <code>413</code>, <code>422</code>) en milisegundos sin depender de redes externas ni exponer secretos reales en tu repositorio.</p>

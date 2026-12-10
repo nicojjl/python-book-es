@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 4. Generadores e iteradores — LibroInteractivo</title>
-  <meta name="description" content="Módulo 12 · Lección 4: Generadores e iteradores ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Decoradores y Bucles for Al terminar esta lección podrás:..." />
+  <meta name="description" content="Módulo 12 · Lección 4: Generadores e iteradores ⚡ En 30 segundos En esta lección verás 1. El protocolo iterador: iter(), next() y StopIteration, 2...." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m12-leccion-4.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 4. Generadores e iteradores — LibroInteractivo" />
-  <meta property="og:description" content="Módulo 12 · Lección 4: Generadores e iteradores ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Decoradores y Bucles for Al terminar esta lección podrás:..." />
+  <meta property="og:description" content="Módulo 12 · Lección 4: Generadores e iteradores ⚡ En 30 segundos En esta lección verás 1. El protocolo iterador: iter(), next() y StopIteration, 2...." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m12-leccion-4.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 4. Generadores e iteradores — LibroInteractivo" />
-  <meta name="twitter:description" content="Módulo 12 · Lección 4: Generadores e iteradores ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Decoradores y Bucles for Al terminar esta lección podrás:..." />
+  <meta name="twitter:description" content="Módulo 12 · Lección 4: Generadores e iteradores ⚡ En 30 segundos En esta lección verás 1. El protocolo iterador: iter(), next() y StopIteration, 2...." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 4. Generadores e iteradores","description":"Módulo 12 · Lección 4: Generadores e iteradores ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Decoradores y Bucles for Al terminar esta lección podrás:...","url":"https://nicojjl.github.io/python-book-es/lecciones/m12-leccion-4.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 4. Generadores e iteradores","description":"Módulo 12 · Lección 4: Generadores e iteradores ⚡ En 30 segundos En esta lección verás 1. El protocolo iterador: iter(), next() y StopIteration, 2....","url":"https://nicojjl.github.io/python-book-es/lecciones/m12-leccion-4.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m12-leccion-4" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -36,6 +36,11 @@
     </noscript>
     
       <h1>Módulo 12 · Lección 4: Generadores e iteradores</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. El protocolo iterador: iter(), next() y StopIteration, 2. Funciones generadoras con yield y 3. Pipelines perezosos y error StopIteration.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -111,11 +116,9 @@ print("Segundo recorrido (agotado):", list(gen))</textarea>
       <div id="m12-gen-vs-list" class="interactive-widget"></div>
 
       <h2>3. Pipelines perezosos y error <code>StopIteration</code></h2>
-      <p>
-        Puedes encadenar expresiones generadoras (<code>(x for x in ...)</code>) igual que tuberías de fábrica: el primer
-        generador lee los montos, el segundo filtra los mayores a un umbral y <code>sum()</code> los acumula sin crear
-        jamás una lista intermedia en memoria.
-      </p>
+      <p>Puedes encadenar expresiones generadoras (<code>(x for x in ...)</code>) igual que tuberías de fábrica: el primer
+        generador lee los montos. El segundo filtra los mayores a un umbral y <code>sum()</code> los acumula sin crear
+        jamás una lista intermedia en memoria.</p>
 
       <div class="code-playground" data-filename="memoria_y_pipeline.py">
         <textarea class="code-editor" spellcheck="false">movimientos = [1200, -500, 4500, 800, 9000]
@@ -130,14 +133,11 @@ print(next(g))
 print(next(g))</textarea>
       </div>
 
-      <p>
-        La evaluación perezosa que introducen los generadores cambia radicalmente la escala de datos que tus programas
+      <p>La evaluación perezosa que introducen los generadores cambia radicalmente la escala de datos que tus programas
         pueden procesar sin quedarse sin memoria. Imagina leer un archivo de registros bancarios de varios cientos de
-        megabytes: si construyes una lista con todas las líneas filtradas y luego otra lista con los montos convertidos,
-        multiplicas el consumo de memoria antes de calcular un solo total. Al encadenar generadores, cada registro fluye
-        de una etapa a la siguiente de uno en uno, como piezas en una cinta transportadora, manteniendo el uso de memoria
-        prácticamente plano sin importar cuántos millones de filas tenga el archivo.
-      </p>
+        megabytes: si construyes una lista con todas las líneas filtradas y luego otra lista con los montos convertidos. Multiplicas el consumo de memoria antes de calcular un solo total. Al encadenar generadores, cada registro fluye
+        de una etapa a la siguiente de uno en uno, como piezas en una cinta transportadora. Manteniendo el uso de memoria
+        prácticamente plano sin importar cuántos millones de filas tenga el archivo.</p>
       <p>
         Otro beneficio inmediato de los generadores es la posibilidad de detener el cálculo apenas encuentras lo que
         buscabas. Si solo necesitas los primeros cinco movimientos sospechosos de un historial enorme, un generador

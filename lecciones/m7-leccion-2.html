@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 2. Pasar argumentos — LibroInteractivo</title>
-  <meta name="description" content="Módulo 7 · Lección 2: Pasar argumentos ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Definir una función Al terminar esta lección podrás: Pasar argumentos..." />
+  <meta name="description" content="Módulo 7 · Lección 2: Pasar argumentos ⚡ En 30 segundos En esta lección verás 1. Argumentos posicionales frente a argumentos con nombre, 2. Valores por..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m7-leccion-2.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 2. Pasar argumentos — LibroInteractivo" />
-  <meta property="og:description" content="Módulo 7 · Lección 2: Pasar argumentos ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Definir una función Al terminar esta lección podrás: Pasar argumentos..." />
+  <meta property="og:description" content="Módulo 7 · Lección 2: Pasar argumentos ⚡ En 30 segundos En esta lección verás 1. Argumentos posicionales frente a argumentos con nombre, 2. Valores por..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m7-leccion-2.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 2. Pasar argumentos — LibroInteractivo" />
-  <meta name="twitter:description" content="Módulo 7 · Lección 2: Pasar argumentos ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Definir una función Al terminar esta lección podrás: Pasar argumentos..." />
+  <meta name="twitter:description" content="Módulo 7 · Lección 2: Pasar argumentos ⚡ En 30 segundos En esta lección verás 1. Argumentos posicionales frente a argumentos con nombre, 2. Valores por..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 2. Pasar argumentos","description":"Módulo 7 · Lección 2: Pasar argumentos ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Definir una función Al terminar esta lección podrás: Pasar argumentos...","url":"https://nicojjl.github.io/python-book-es/lecciones/m7-leccion-2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 2. Pasar argumentos","description":"Módulo 7 · Lección 2: Pasar argumentos ⚡ En 30 segundos En esta lección verás 1. Argumentos posicionales frente a argumentos con nombre, 2. Valores por...","url":"https://nicojjl.github.io/python-book-es/lecciones/m7-leccion-2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m7-leccion-2" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -36,6 +36,11 @@
     </noscript>
     
       <h1>Módulo 7 · Lección 2: Pasar argumentos</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Argumentos posicionales frente a argumentos con nombre, 2. Valores por defecto para parámetros opcionales y 3. La trampa clásica: valores por defecto mutables (lista=[]).</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -228,10 +233,10 @@ saludar()</textarea>
 
         <div class="quiz-question" data-answer="c">
           <p class="quiz-prompt">1. Dada <code>def calcular_envio(ciudad, peso=1):</code>, ¿cuál llamada produce <code>TypeError</code>?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: peso tiene valor por defecto 1, así que pasar solo ciudad es válido.">
+          <label class="quiz-option" data-misconception="uso-de-diccionarios-y-claves" data-feedback="Incorrecto: peso tiene valor por defecto 1, así que pasar solo ciudad es válido.">
             <input type="radio" name="q-m7-2-1" value="a" /> <code>calcular_envio("lima")</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: con argumentos con nombre el orden puede invertirse libremente.">
+          <label class="quiz-option" data-misconception="propiedades-de-conjuntos" data-feedback="Incorrecto: con argumentos con nombre el orden puede invertirse libremente.">
             <input type="radio" name="q-m7-2-1" value="b" /> <code>calcular_envio(peso=3, ciudad="quito")</code>
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! ciudad es obligatorio y no tiene valor por defecto; omitirlo lanza TypeError.">
@@ -242,13 +247,13 @@ saludar()</textarea>
 
         <div class="quiz-question" data-answer="b">
           <p class="quiz-prompt">2. (Repaso M6) Dentro de un bucle <code>while</code>, ¿qué sentencia omite solo la iteración actual y regresa a evaluar la condición?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: break abandona el bucle por completo.">
+          <label class="quiz-option" data-misconception="control-de-flujo-en-bucles" data-feedback="Incorrecto: break abandona el bucle por completo.">
             <input type="radio" name="q-m7-2-2" value="a" /> <code>break</code>
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! continue salta el resto de la vuelta actual y vuelve arriba.">
             <input type="radio" name="q-m7-2-2" value="b" /> <code>continue</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: return sale de la función entera, no solo de una iteración.">
+          <label class="quiz-option" data-misconception="control-de-flujo-en-bucles" data-feedback="Incorrecto: return sale de la función entera, no solo de una iteración.">
             <input type="radio" name="q-m7-2-2" value="c" /> <code>return</code>
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
@@ -259,10 +264,10 @@ saludar()</textarea>
           <label class="quiz-option" data-feedback="¡Correcto! Usar None y crear [] dentro del cuerpo asegura una lista fresca en cada llamada.">
             <input type="radio" name="q-m7-2-3" value="a" /> <code>def agregar(x, lista=None):</code> y crear <code>[]</code> si es <code>None</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: lista=[] se crea una sola vez y comparte datos entre llamadas distintas.">
+          <label class="quiz-option" data-misconception="metodos-de-listas-in-place" data-feedback="Incorrecto: lista=[] se crea una sola vez y comparte datos entre llamadas distintas.">
             <input type="radio" name="q-m7-2-3" value="b" /> <code>def agregar(x, lista=[]):</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: el valor por defecto debe ir después de los parámetros obligatorios y no ser mutable.">
+          <label class="quiz-option" data-misconception="argumento-por-defecto-mutable" data-feedback="Incorrecto: el valor por defecto debe ir después de los parámetros obligatorios y no ser mutable.">
             <input type="radio" name="q-m7-2-3" value="c" /> <code>def agregar(lista=[], x=0):</code>
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>

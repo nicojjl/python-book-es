@@ -1,5 +1,10 @@
 
       <h1>Módulo 5 · Lección 4: Anidamiento, referencias y copias</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Modelos de anidamiento y lectura segura encadenada, 2. Referencias en memoria: variables como etiquetas e is frente a == y 3. Copia superficial (.copy()) frente a copia profunda (copy.deepcopy()).</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -17,9 +22,7 @@
         </div>
       </section>
 
-      <p class="lesson-hook">
-        En proyectos reales casi nunca basta un diccionario plano: un pedido de almacén guarda una lista de ítems dentro de un diccionario, y un registro de pasajeros guarda un diccionario completo por cada RUT o usuario. Cuando esas cajas viven unas dentro de otras, copiar un registro con <code>=</code> o incluso con <code>.copy()</code> puede corromper tus datos originales sin aviso. Aquí aprenderás a anidar estructuras y dominar para siempre las referencias y copias en Python.
-      </p>
+      <p class="lesson-hook">En proyectos reales casi nunca basta un diccionario plano: un pedido de almacén guarda una lista de ítems dentro de un diccionario. Además, un registro de pasajeros guarda un diccionario completo por cada RUT o usuario. Cuando esas cajas viven unas dentro de otras, copiar un registro con <code>=</code> o incluso con <code>.copy()</code> puede corromper tus datos originales sin aviso. Aquí aprenderás a anidar estructuras y dominar para siempre las referencias y copias en Python.</p>
 
       <h2>1. Modelos de anidamiento y lectura segura encadenada</h2>
       <p>
@@ -44,8 +47,7 @@ comuna_ausente = pasajeros.get("x", {}).get("comuna", "N/A")
 print("Camila:", comuna_camila, "| Ausente:", comuna_ausente)</textarea>
       </div>
 
-      <p>
-        Observa la línea 14: <code>pasajeros.get("x", {})</code> devuelve un diccionario vacío <code>{}</code> en vez de <code>None</code> cuando falta la clave exterior, permitiendo encadenar el segundo <code>.get("comuna", "N/A")</code> sin lanzar <code>AttributeError: 'NoneType' object has no attribute 'get'</code> ni <code>KeyError</code>. Si hubieras omitido el respaldo <code>{}</code>, la segunda llamada habría intentado ejecutar <code>None.get(...)</code> y habría detenido el programa.</p>
+      <p>Observa la línea 14: <code>pasajeros.get("x", {})</code> devuelve un diccionario vacío <code>{}</code> en vez de <code>None</code> cuando falta la clave exterior. Permitiendo encadenar el segundo <code>.get("comuna", "N/A")</code> sin lanzar <code>AttributeError: 'NoneType' object has no attribute 'get'</code> ni <code>KeyError</code>. Si hubieras omitido el respaldo <code>{}</code>, la segunda llamada habría intentado ejecutar <code>None.get(...)</code> y habría detenido el programa.</p>
       <p>
         Al diseñar estructuras anidadas, procura que todos los diccionarios internos de una misma colección compartan exactamente las mismas claves (por ejemplo <code>"comuna"</code> y <code>"pase"</code>) y evita superar tres niveles de profundidad. Si necesitas más niveles, más adelante aprenderás a encapsularlos con funciones y clases limpias.
       </p>
@@ -75,9 +77,7 @@ print("Camila:", comuna_camila, "| Ausente:", comuna_ausente)</textarea>
       <p>
         En Python una variable no es una caja que contiene un objeto: es una <strong>etiqueta</strong> pegada a un objeto en memoria. Cuando escribes <code>alias = original</code> con una lista o un diccionario, no creas ningún objeto nuevo: ambas etiquetas apuntan exactamente al mismo objeto mutable.
       </p>
-      <p>
-        Por eso existen dos operadores distintos que conviene no confundir jamás: <strong><code>==</code></strong> pregunta si dos objetos tienen el <em>mismo valor</em> (contenido equivalente), mientras que <strong><code>is</code></strong> pregunta si dos variables apuntan exactamente al <em>mismo objeto en memoria</em> (identidad). Dos billetes distintos de mil pesos tienen el mismo valor (<code>==</code> es <code>True</code>), pero no son el mismo objeto físico (<code>is</code> es <code>False</code>). Con un alias (<code>alias = original</code>), ambas etiquetas señalan el mismo objeto, así que tanto <code>==</code> como <code>is</code> devuelven <code>True</code> y mutar uno muta al otro. Observa esta diferencia de forma totalmente determinista sin depender de direcciones numéricas:
-      </p>
+      <p>Por eso existen dos operadores distintos que conviene no confundir jamás: <strong><code>==</code></strong> pregunta si dos objetos tienen el <em>mismo valor</em> (contenido equivalente). Mientras que <strong><code>is</code></strong> pregunta si dos variables apuntan exactamente al <em>mismo objeto en memoria</em> (identidad). Dos billetes distintos de mil pesos tienen el mismo valor (<code>==</code> es <code>True</code>), pero no son el mismo objeto físico (<code>is</code> es <code>False</code>). Con un alias (<code>alias = original</code>), ambas etiquetas señalan el mismo objeto, así que tanto <code>==</code> como <code>is</code> devuelven <code>True</code> y mutar uno muta al otro. Observa esta diferencia de forma totalmente determinista sin depender de direcciones numéricas:</p>
 
       <details class="predict-box">
         <summary>🔮 Predice antes de ejecutar</summary>
@@ -101,7 +101,13 @@ print("original tras mutar alias:", original)
 print("copia intacta:", copia)</textarea>
       </div>
 
-      <h2>3. Copia superficial (<code>.copy()</code>) frente a copia profunda (<code>copy.deepcopy()</code>)</h2>
+      
+<details class="checkpoint-box">
+  <summary>🔎 Punto de control: comprueba lo leído</summary>
+  <p><strong>Pregunta de recuperación:</strong> ¿Cuál es la regla principal de <em>2. Referencias en memoria: variables como etiquetas e is frente a ==</em> y cuándo conviene aplicarla?</p>
+  <p class="checkpoint-ans">Resume en voz alta qué entrada recibe, qué condición o transformación aplica y qué resultado devuelve.</p>
+</details>
+<h2>3. Copia superficial (<code>.copy()</code>) frente a copia profunda (<code>copy.deepcopy()</code>)</h2>
       <p>
         Con diccionarios planos (valores inmutables como enteros o textos), <code>.copy()</code> alcanza. Pero cuando un diccionario contiene <strong>listas o diccionarios anidados</strong>, <code>.copy()</code> (y <code>[:]</code> en listas) solo duplica el contenedor exterior: los contenedores internos siguen compartidos (<code>superficial["camila"] is original["camila"]</code> es <code>True</code>). Modificar una lista interna desde la copia superficial altera también al original:
       </p>
@@ -178,9 +184,9 @@ print("Clon modificado:", clon_total)</textarea>
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">1. (Esta lección) Si <code>a = {"x": [1, 2]}</code> y haces <code>b = a.copy(); b["x"].append(3)</code>, ¿qué contiene <code>a["x"]</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: .copy() es superficial, así que a['x'] y b['x'] siguen apuntando a la misma lista interna."><input type="radio" name="qm5l4_1" value="a" /> <code>[1, 2]</code></label>
+            <label class="quiz-option" data-misconception="alias-o-referencia-compartida" data-feedback="Incorrecto: .copy() es superficial, así que a['x'] y b['x'] siguen apuntando a la misma lista interna."><input type="radio" name="qm5l4_1" value="a" /> <code>[1, 2]</code></label>
             <label class="quiz-option" data-feedback="¡Correcto! Como la lista interna es compartida (b['x'] is a['x']), el cambio aparece también en a."><input type="radio" name="qm5l4_1" value="b" /> <code>[1, 2, 3]</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: no lanza error, sino que muta silenciosamente la lista compartida."><input type="radio" name="qm5l4_1" value="c" /> Lanza <code>TypeError</code>.</label>
+            <label class="quiz-option" data-misconception="metodos-de-listas-in-place" data-feedback="Incorrecto: no lanza error, sino que muta silenciosamente la lista compartida."><input type="radio" name="qm5l4_1" value="c" /> Lanza <code>TypeError</code>.</label>
           </div>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>
@@ -189,8 +195,8 @@ print("Clon modificado:", clon_total)</textarea>
           <div class="quiz-question-title">2. (Repaso M4) ¿Cuándo debes usar <code>==</code> frente a <code>is</code> en Python?</div>
           <div class="quiz-options">
             <label class="quiz-option" data-feedback="¡Correcto! == compara igualdad de valor; is comprueba si dos nombres apuntan al mismo objeto (y es estándar para None)."><input type="radio" name="qm5l4_2" value="a" /> <code>==</code> para valores y <code>is</code> para identidad (como <code>is None</code>).</label>
-            <label class="quiz-option" data-feedback="Incorrecto: usar is para comparar números o textos produce resultados impredecibles."><input type="radio" name="qm5l4_2" value="b" /> <code>is</code> siempre que compares textos o números.</label>
-            <label class="quiz-option" data-feedback="Incorrecto: son operadores distintos (identidad vs igualdad de contenido)."><input type="radio" name="qm5l4_2" value="c" /> Son operadores equivalentes que pueden intercambiarse en cualquier expresión.</label>
+            <label class="quiz-option" data-misconception="uso-de-funciones-y-retorno" data-feedback="Incorrecto: usar is para comparar números o textos produce resultados impredecibles."><input type="radio" name="qm5l4_2" value="b" /> <code>is</code> siempre que compares textos o números.</label>
+            <label class="quiz-option" data-misconception="uso-de-funciones-y-retorno" data-feedback="Incorrecto: son operadores distintos (identidad vs igualdad de contenido)."><input type="radio" name="qm5l4_2" value="c" /> Son operadores equivalentes que pueden intercambiarse en cualquier expresión.</label>
           </div>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>
@@ -198,8 +204,8 @@ print("Clon modificado:", clon_total)</textarea>
         <div class="quiz-question" data-answer="c">
           <div class="quiz-question-title">3. (Aplicación) ¿Qué devuelve <code>copia = copy.deepcopy(orig)</code> al comprobar <code>copia["lista"] is orig["lista"]</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: deepcopy crea objetos nuevos en todos los niveles, así que no comparten identidad."><input type="radio" name="qm5l4_3" value="a" /> <code>True</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: el operador is devuelve siempre un booleano (True o False)."><input type="radio" name="qm5l4_3" value="b" /> <code>None</code></label>
+            <label class="quiz-option" data-misconception="uso-de-funciones-y-retorno" data-feedback="Incorrecto: deepcopy crea objetos nuevos en todos los niveles, así que no comparten identidad."><input type="radio" name="qm5l4_3" value="a" /> <code>True</code></label>
+            <label class="quiz-option" data-misconception="evaluacion-booleana-y-cortocircuito" data-feedback="Incorrecto: el operador is devuelve siempre un booleano (True o False)."><input type="radio" name="qm5l4_3" value="b" /> <code>None</code></label>
             <label class="quiz-option" data-feedback="¡Correcto! Son dos listas independientes con el mismo contenido inicial, así que is devuelve False."><input type="radio" name="qm5l4_3" value="c" /> <code>False</code></label>
           </div>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>

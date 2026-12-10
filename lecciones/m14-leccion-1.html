@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 1. Excepciones: flujo completo y lectura de tracebacks — LibroInteractivo</title>
-  <meta name="description" content="Módulo 14 · Lección 1: Excepciones: flujo completo y lectura de tracebacks ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Excepciones básicas (M9-L3) y..." />
+  <meta name="description" content="Módulo 14 · Lección 1: Excepciones: flujo completo y lectura de tracebacks ⚡ En 30 segundos En esta lección verás 1. Lectura guiada de un traceback real..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m14-leccion-1.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 1. Excepciones: flujo completo y lectura de tracebacks — LibroInteractivo" />
-  <meta property="og:description" content="Módulo 14 · Lección 1: Excepciones: flujo completo y lectura de tracebacks ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Excepciones básicas (M9-L3) y..." />
+  <meta property="og:description" content="Módulo 14 · Lección 1: Excepciones: flujo completo y lectura de tracebacks ⚡ En 30 segundos En esta lección verás 1. Lectura guiada de un traceback real..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m14-leccion-1.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 1. Excepciones: flujo completo y lectura de tracebacks — LibroInteractivo" />
-  <meta name="twitter:description" content="Módulo 14 · Lección 1: Excepciones: flujo completo y lectura de tracebacks ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Excepciones básicas (M9-L3) y..." />
+  <meta name="twitter:description" content="Módulo 14 · Lección 1: Excepciones: flujo completo y lectura de tracebacks ⚡ En 30 segundos En esta lección verás 1. Lectura guiada de un traceback real..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 1. Excepciones: flujo completo y lectura de tracebacks","description":"Módulo 14 · Lección 1: Excepciones: flujo completo y lectura de tracebacks ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Excepciones básicas (M9-L3) y...","url":"https://nicojjl.github.io/python-book-es/lecciones/m14-leccion-1.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 1. Excepciones: flujo completo y lectura de tracebacks","description":"Módulo 14 · Lección 1: Excepciones: flujo completo y lectura de tracebacks ⚡ En 30 segundos En esta lección verás 1. Lectura guiada de un traceback real...","url":"https://nicojjl.github.io/python-book-es/lecciones/m14-leccion-1.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m14-leccion-1" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -36,6 +36,11 @@
     </noscript>
     
       <h1>Módulo 14 · Lección 1: Excepciones: flujo completo y lectura de tracebacks</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Lectura guiada de un traceback real (de abajo hacia arriba), 2. Flujo completo: try / except / else / finally y 3. Dos errores críticos: except: demasiado amplio y return dentro de finally.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -55,7 +60,7 @@
       <p class="lesson-hook">Imagina que a las dos de la madrugada un proceso nocturno de transferencias en una cooperativa de Córdoba falla y deja en la pantalla diez líneas de <em><span lang="en">traceback</span></em>. Quien empieza a programar suele entrar en pánico y lee el mensaje de arriba hacia abajo intentando adivinar qué archivo rompió todo. En realidad, una excepción en Python funciona como una <strong>alarma que sube por la pila de llamadas</strong> desde la función más interna hasta que alguna capa decide atenderla con un <code>except</code> compatible. Dominar ese viaje —y saber leer un <span lang="en">traceback</span> al revés— convierte los fallos en tu mejor herramienta de diagnóstico.</p>
 
       <h2>1. Lectura guiada de un <em><span lang="en">traceback</span></em> real (de abajo hacia arriba)</h2>
-      <p>Cuando una excepción no se captura, Python imprime la pila de llamadas en orden cronológico: la primera función que llamó arriba y el punto exacto donde estalló el error abajo. Por eso la regla práctica es leer siempre <strong>de abajo hacia arriba</strong>: primero miras la última línea (tipo de excepción y mensaje, por ejemplo <code>ZeroDivisionError: division by zero</code>), luego la línea inmediatamente superior (archivo, número de línea y expresión culpable) y solo después subes para entender con qué argumentos llegó tu programa hasta ahí.</p>
+      <p>Cuando una excepción no se captura, Python imprime la pila de llamadas en orden cronológico: la primera función que llamó arriba y el punto exacto donde estalló el error abajo. Por eso la regla práctica es leer siempre <strong>de abajo hacia arriba</strong>: primero miras la última línea (tipo de excepción y mensaje. Por ejemplo <code>ZeroDivisionError: division by zero</code>), luego la línea inmediatamente superior (archivo. Número de línea y expresión culpable) y solo después subes para entender con qué argumentos llegó tu programa hasta ahí.</p>
       <pre><code>Traceback (most recent call last):
   File "caja.py", line 8, in &lt;module&gt;
     print(cuota_mensual(120000, 0))
@@ -114,13 +119,13 @@ print("R2:", procesar_pago("mil"))</textarea>
       </div>
 
       <p>Veamos un criterio práctico que te ahorrará muchos errores de diseño: piensa en cada función como un nivel de responsabilidad. Una función de bajo nivel que convierte texto a número o lee un archivo solo debe capturar la excepción si puede resolverla localmente (por ejemplo, devolviendo un valor por defecto acordado). Si no puede resolverla, lo más limpio es <strong>no poner ningún <code>try</code></strong> y dejar que la excepción suba hasta la capa coordinadora que decide si reintenta, muestra un aviso al usuario o registra el incidente. Atrapar errores demasiado pronto y devolver <code>None</code> sin avisar suele provocar <code>TypeError: unsupported operand type(s)</code> diez líneas más adelante, lejos del origen real del problema.</p>
-      <p>Recuerda también que la cláusula <code>finally</code> se ejecuta incluso cuando el bloque <code>try</code> termina con <code>return</code>, <code>break</code> o una excepción no capturada; por eso es el lugar reservado exclusivamente para cerrar archivos, restaurar banderas o registrar marcas de cierre. Cuando domines la lectura de tracebacks de abajo hacia arriba y separes limpiamente las responsabilidades entre <code>try</code>, <code>except</code>, <code>else</code> y <code>finally</code>, tus programas fallarán de forma predecible y mucho más fácil de depurar en producción.</p>
+      <p>Recuerda también que la cláusula <code>finally</code> se ejecuta incluso cuando el bloque <code>try</code> termina con <code>return</code>, <code>break</code> o una excepción no capturada. Por eso es el lugar reservado exclusivamente para cerrar archivos, restaurar banderas o registrar marcas de cierre. Cuando domines la lectura de tracebacks de abajo hacia arriba y separes limpiamente las responsabilidades entre <code>try</code>, <code>except</code>, <code>else</code> y <code>finally</code>, tus programas fallarán de forma predecible y mucho más fácil de depurar en producción.</p>
 
       <h3>Visualizador interactivo del flujo <code>try / except / else / finally</code></h3>
       <div id="m14-finally-flow" class="viz-card"></div>
 
       <h2>3. Dos errores críticos: <code>except:</code> demasiado amplio y <code>return</code> dentro de <code>finally</code></h2>
-      <p>Cuando escribes un <code>except:</code> desnudo (o un <code>except Exception:</code> que traga todo con <code>pass</code>), tu código atrapa también fallos de programación como <code>NameError</code>, <code>TypeError</code> o <code>KeyError</code>, convirtiendo un error evidente en un bug silencioso imposible de rastrear. Captura siempre la excepción más específica posible en la capa que realmente sabe cómo recuperarse; si una función auxiliar no sabe qué hacer ante un fallo, deja que la alarma suba hacia quien la llamó.</p>
+      <p>Cuando escribes un <code>except:</code> desnudo (o un <code>except Exception:</code> que traga todo con <code>pass</code>), tu código atrapa también fallos de programación como <code>NameError</code>. <code>TypeError</code> o <code>KeyError</code>, convirtiendo un error evidente en un bug silencioso imposible de rastrear. Captura siempre la excepción más específica posible en la capa que realmente sabe cómo recuperarse; si una función auxiliar no sabe qué hacer ante un fallo, deja que la alarma suba hacia quien la llamó.</p>
 
       <div class="callout callout-trap">
         <div class="callout-title">⚠️ Trampa común: colocar un <code>return</code> dentro de <code>finally</code></div>

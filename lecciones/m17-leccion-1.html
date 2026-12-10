@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 1. Texto, Unicode y bytes — LibroInteractivo</title>
-  <meta name="description" content="Módulo 17 · Lección 1: Texto, Unicode y bytes ⏱ Tiempo estimado: 30 min 📌 Prerrequisito: Mini Banco v4 (M16) Al terminar esta lección podrás: Distinguir..." />
+  <meta name="description" content="Módulo 17 · Lección 1: Texto, Unicode y bytes ⚡ En 30 segundos En esta lección verás 1. Modelo mental: puntos de código (str) frente a bytes, 2. Trampas..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m17-leccion-1.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 1. Texto, Unicode y bytes — LibroInteractivo" />
-  <meta property="og:description" content="Módulo 17 · Lección 1: Texto, Unicode y bytes ⏱ Tiempo estimado: 30 min 📌 Prerrequisito: Mini Banco v4 (M16) Al terminar esta lección podrás: Distinguir..." />
+  <meta property="og:description" content="Módulo 17 · Lección 1: Texto, Unicode y bytes ⚡ En 30 segundos En esta lección verás 1. Modelo mental: puntos de código (str) frente a bytes, 2. Trampas..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m17-leccion-1.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 1. Texto, Unicode y bytes — LibroInteractivo" />
-  <meta name="twitter:description" content="Módulo 17 · Lección 1: Texto, Unicode y bytes ⏱ Tiempo estimado: 30 min 📌 Prerrequisito: Mini Banco v4 (M16) Al terminar esta lección podrás: Distinguir..." />
+  <meta name="twitter:description" content="Módulo 17 · Lección 1: Texto, Unicode y bytes ⚡ En 30 segundos En esta lección verás 1. Modelo mental: puntos de código (str) frente a bytes, 2. Trampas..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 1. Texto, Unicode y bytes","description":"Módulo 17 · Lección 1: Texto, Unicode y bytes ⏱ Tiempo estimado: 30 min 📌 Prerrequisito: Mini Banco v4 (M16) Al terminar esta lección podrás: Distinguir...","url":"https://nicojjl.github.io/python-book-es/lecciones/m17-leccion-1.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 1. Texto, Unicode y bytes","description":"Módulo 17 · Lección 1: Texto, Unicode y bytes ⚡ En 30 segundos En esta lección verás 1. Modelo mental: puntos de código (str) frente a bytes, 2. Trampas...","url":"https://nicojjl.github.io/python-book-es/lecciones/m17-leccion-1.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m17-leccion-1" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -35,6 +35,11 @@
       <p><strong>Nota:</strong> Puedes leer esta página sin JavaScript. Actívalo para usar las actividades interactivas.</p>
     </noscript>
     <h1>Módulo 17 · Lección 1: Texto, Unicode y bytes</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Modelo mental: puntos de código (str) frente a bytes, 2. Trampas reales: UnicodeDecodeError y UnicodeEncodeError y 3. Normalización Unicode (NFC vs NFD) y casefold().</p>
+</section>
+
 <section class="lesson-meta" aria-label="Metadatos de la lección">
   <div class="lesson-meta-row">
     <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
@@ -50,10 +55,10 @@
   </div>
 </section>
 
-<p class="lesson-hook">Imagina que descargas la nómina de socios de una cooperativa agrícola en Temuco o el padrón de una feria en Bogotá y, al abrir el archivo en Python, aparece <code>ConcepcÃ³n</code> en lugar de <code>Concepción</code> o salta un <code>UnicodeDecodeError</code> antes de leer la primera fila. Ese problema no es un fallo misterioso de Python: ocurre cuando se confunde el <strong>texto abstracto</strong> (<code>str</code>) con su <strong>representación en disco</strong> (<code>bytes</code>). En esta lección construirás el modelo mental exacto para codificar, decodificar y normalizar texto en español sin sorpresas.</p>
+<p class="lesson-hook">Imagina que descargas la nómina de socios de una cooperativa agrícola en Temuco o el padrón de una feria en Bogotá y, al abrir el archivo en Python. Aparece <code>ConcepcÃ³n</code> en lugar de <code>Concepción</code> o salta un <code>UnicodeDecodeError</code> antes de leer la primera fila. Ese problema no es un fallo misterioso de Python: ocurre cuando se confunde el <strong>texto abstracto</strong> (<code>str</code>) con su <strong>representación en disco</strong> (<code>bytes</code>). En esta lección construirás el modelo mental exacto para codificar, decodificar y normalizar texto en español sin sorpresas.</p>
 
 <h2>1. Modelo mental: puntos de código (<code>str</code>) frente a <code>bytes</code></h2>
-<p>En Python 3, una cadena <code>str</code> es una secuencia inmutable de <strong>puntos de código Unicode</strong>: cada letra, tilde, signo de puntuación o emoji del mundo tiene un identificador numérico único (por ejemplo, <code>U+00F1</code> para <code>ñ</code> y <code>U+00E9</code> para <code>é</code>). En cambio, un objeto <code>bytes</code> es una secuencia de enteros entre 0 y 255 lista para guardarse en disco o viajar por la red. La frontera entre ambos mundos es explícita: <code>.encode("utf-8")</code> traduce texto a bytes, y <code>.decode("utf-8")</code> traduce bytes a texto.</p>
+<p>En Python 3, una cadena <code>str</code> es una secuencia inmutable de <strong>puntos de código Unicode</strong>: cada letra, tilde. Signo de puntuación o emoji del mundo tiene un identificador numérico único (por ejemplo, <code>U+00F1</code> para <code>ñ</code> y <code>U+00E9</code> para <code>é</code>). En cambio, un objeto <code>bytes</code> es una secuencia de enteros entre 0 y 255 lista para guardarse en disco o viajar por la red. La frontera entre ambos mundos es explícita: <code>.encode("utf-8")</code> traduce texto a bytes, y <code>.decode("utf-8")</code> traduce bytes a texto.</p>
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
   <div class="predict-body">
@@ -77,10 +82,10 @@ print("Decodificado:", utf8.decode("utf-8"))</textarea>
   <strong>Regla de oro de fronteras:</strong> decodifica a <code>str</code> apenas los bytes entren a tu programa (al leer un archivo o respuesta HTTP), procesa siempre en <code>str</code> y codifica a <code>bytes</code> solo al salir.
 </div>
 
-<p>Comprender esta separación evita una de las fuentes más persistentes de errores silenciosos en sistemas latinoamericanos. Cuando recibes un archivo CSV de una municipalidad en Concepción, un padrón de estudiantes en Medellín o una planilla de ventas en Ciudad de México, el archivo en disco no contiene «letras»: contiene únicamente una secuencia de bytes. Si no conoces qué tabla de codificación se usó al grabarlo, interpretar esos bytes con la tabla equivocada puede producir dos resultados distintos. Un <code>UnicodeDecodeError</code> inmediato (si la secuencia viola las reglas de UTF-8) o, peor aún, <em>mojibake</em> silencioso (cuando lees UTF-8 usando <code>latin-1</code>, que acepta cualquier byte entre 0 y 255 sin quejarse, pero convierte cada carácter multibyte en dos símbolos corruptos como <code>Ã±</code> o <code>Ã¡</code>).</p>
-<p>En entornos profesionales la disciplina es siempre la misma: declara <code>encoding="utf-8"</code> de forma explícita en toda llamada a <code>open()</code>, <code>Path.read_text()</code> o <code>Path.write_text()</code>, porque el valor por defecto del sistema operativo todavía varía entre Linux, macOS y algunas configuraciones de Windows. Si necesitas inspeccionar exactamente qué bytes llegaron por la red o desde un archivo legado, imprime los primeros octetos en hexadecimal con <code>crudo[:16].hex(" ")</code>: los caracteres UTF-8 con tilde en español comienzan típicamente con el byte <code>c3</code>. En cambio, en <code>latin-1</code> aparecen como un único byte entre <code>c0</code> y <code>ff</code>.</p>
+<p>Comprender esta separación evita una de las fuentes más persistentes de errores silenciosos en sistemas latinoamericanos. Cuando recibes un archivo CSV de una municipalidad en Concepción, un padrón de estudiantes en Medellín o una planilla de ventas en Ciudad de México. El archivo en disco no contiene «letras»: contiene únicamente una secuencia de bytes. Si no conoces qué tabla de codificación se usó al grabarlo, interpretar esos bytes con la tabla equivocada puede producir dos resultados distintos. Un <code>UnicodeDecodeError</code> inmediato (si la secuencia viola las reglas de UTF-8) o, peor aún. <em>mojibake</em> silencioso (cuando lees UTF-8 usando <code>latin-1</code>, que acepta cualquier byte entre 0 y 255 sin quejarse. Pero convierte cada carácter multibyte en dos símbolos corruptos como <code>Ã±</code> o <code>Ã¡</code>).</p>
+<p>En entornos profesionales la disciplina es siempre la misma: declara <code>encoding="utf-8"</code> de forma explícita en toda llamada a <code>open()</code>, <code>Path.read_text()</code> o <code>Path.write_text()</code>. Porque el valor por defecto del sistema operativo todavía varía entre Linux, macOS y algunas configuraciones de Windows. Si necesitas inspeccionar exactamente qué bytes llegaron por la red o desde un archivo legado. Imprime los primeros octetos en hexadecimal con <code>crudo[:16].hex(" ")</code>: los caracteres UTF-8 con tilde en español comienzan típicamente con el byte <code>c3</code>. En cambio, en <code>latin-1</code> aparecen como un único byte entre <code>c0</code> y <code>ff</code>.</p>
 <h2>2. Trampas reales: <code>UnicodeDecodeError</code> y <code>UnicodeEncodeError</code></h2>
-<p>Cuando un sistema antiguo de facturación en Windows guarda un archivo en <code>latin-1</code> o <code>cp1252</code> y tu script intenta leerlo como <code>utf-8</code>, los bytes de tildes y eñes no forman secuencias UTF-8 válidas y Python detiene la ejecución con <code>UnicodeDecodeError</code>. A la inversa, si intentas codificar un carácter que no existe en una codificación limitada (como el símbolo del euro o un emoji en <code>ascii</code>), obtienes <code>UnicodeEncodeError</code>.</p>
+<p>Cuando un sistema antiguo de facturación en Windows guarda un archivo en <code>latin-1</code> o <code>cp1252</code> y tu script intenta leerlo como <code>utf-8</code>. Los bytes de tildes y eñes no forman secuencias UTF-8 válidas y Python detiene la ejecución con <code>UnicodeDecodeError</code>. A la inversa, si intentas codificar un carácter que no existe en una codificación limitada (como el símbolo del euro o un emoji en <code>ascii</code>), obtienes <code>UnicodeEncodeError</code>.</p>
 <div class="callout callout-trap">
   <strong>Trampa 1 — Leer bytes Latin-1 como UTF-8:</strong> en Python 3.12, ejecutar <code>"ñoño".encode("latin-1").decode("utf-8")</code> falla con la salida real: <code>UnicodeDecodeError: 'utf-8' codec can't decode byte 0xf1 in position 0: invalid continuation byte</code>. Nunca «adivines» ignorando errores con <code>errors="ignore"</code> en datos financieros porque borrarías letras sin aviso; verifica la codificación de origen.
 </div>

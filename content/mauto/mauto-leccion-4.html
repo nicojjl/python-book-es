@@ -1,4 +1,9 @@
 <h1>Lección 4. Entrada y salida de un script: stdin, stdout/stderr, CSV/JSON y logging</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. stdin, stdout y stderr: canales separados, 2. Exportar en CSV o JSON con newline="" y UTF-8 y 3. Bitácoras con logging a archivo y trampas reales.</p>
+</section>
+
 <section class="lesson-meta" aria-label="Metadatos de la lección">
   <div class="lesson-meta-row">
     <span class="lesson-meta-pill">⏱ Tiempo estimado: 35 min</span>
@@ -13,9 +18,9 @@
     </ul>
   </div>
 </section>
-<p class="lesson-hook">Cuando automatizas flujos de trabajo conectando la salida de un script con la entrada de otro (por ejemplo, exportar ventas en JSON y pasárselas a otro programa), imprimir mensajes decorativos como <code>"Cargando..."</code> en la salida estándar rompe al programa receptor con un error de formato. Por eso los sistemas UNIX y Windows separan dos canales distintos: <strong><code>stdout</code></strong> para el resultado limpio del programa y <strong><code>stderr</code></strong> para diagnósticos y errores.</p>
+<p class="lesson-hook">Cuando automatizas flujos de trabajo conectando la salida de un script con la entrada de otro (por ejemplo, exportar ventas en JSON y pasárselas a otro programa). Imprimir mensajes decorativos como <code>"Cargando..."</code> en la salida estándar rompe al programa receptor con un error de formato. Por eso los sistemas UNIX y Windows separan dos canales distintos: <strong><code>stdout</code></strong> para el resultado limpio del programa y <strong><code>stderr</code></strong> para diagnósticos y errores.</p>
 <h2>1. <code>stdin</code>, <code>stdout</code> y <code>stderr</code>: canales separados</h2>
-<p>En Python, <code>print(dato)</code> escribe por defecto en <code>sys.stdout</code>, mientras que <code>print(error, file=sys.stderr)</code> envía el diagnóstico al canal de errores. Si tu script recibe líneas desde <code>sys.stdin</code> (o desde un objeto <code>io.StringIO</code> en pruebas), puede procesar flujos línea por línea sin cargar archivos gigantes en memoria y emitir JSON válido en <code>stdout</code> manteniendo los avisos de líneas inválidas en <code>stderr</code>.</p>
+<p>En Python, <code>print(dato)</code> escribe por defecto en <code>sys.stdout</code>, mientras que <code>print(error, file=sys.stderr)</code> envía el diagnóstico al canal de errores. Si tu script recibe líneas desde <code>sys.stdin</code> (o desde un objeto <code>io.StringIO</code> en pruebas). Puede procesar flujos línea por línea sin cargar archivos gigantes en memoria y emitir JSON válido en <code>stdout</code> manteniendo los avisos de líneas inválidas en <code>stderr</code>.</p>
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
   <div class="predict-body">
@@ -51,10 +56,10 @@ print("stderr diagnostico:   ", err.getvalue().strip())</textarea>
 <div class="callout callout-tip">
   <strong>Inyectar flujos en funciones de E/S:</strong> pasar <code>flujo_in=sys.stdin, flujo_out=sys.stdout</code> como parámetros con valor por defecto vuelve tu script igual de fácil de ejecutar en consola y de probar en memoria con <code>io.StringIO</code>.
 </div>
-<p>Este diseño por tuberías es el corazón de la filosofía UNIX: cada script hace una sola tarea bien y se comunica mediante texto o JSON por <code>stdout</code>. Si estás procesando un archivo de inventario de una librería en Montevideo con cinco mil filas y tres de ellas tienen un precio mal escrito, tu script no debe abortar todo el lote ni mezclar la advertencia dentro del JSON final. En su lugar, envía las tres advertencias con número de línea a <code>sys.stderr</code>, conserva intacto el arreglo JSON en <code>sys.stdout</code> y, si la política del negocio exige marcar fallo parcial, devuelve un código de salida distinto de cero al finalizar.</p>
+<p>Este diseño por tuberías es el corazón de la filosofía UNIX: cada script hace una sola tarea bien y se comunica mediante texto o JSON por <code>stdout</code>. Si estás procesando un archivo de inventario de una librería en Montevideo con cinco mil filas y tres de ellas tienen un precio mal escrito. Tu script no debe abortar todo el lote ni mezclar la advertencia dentro del JSON final. En su lugar, envía las tres advertencias con número de línea a <code>sys.stderr</code>, conserva intacto el arreglo JSON en <code>sys.stdout</code> y. Si la política del negocio exige marcar fallo parcial, devuelve un código de salida distinto de cero al finalizar.</p>
 <h2>2. Exportar en CSV o JSON con <code>newline=""</code> y UTF-8</h2>
 <p>Cuando un script automatizado genera reportes para Excel, sistemas contables u otros scripts, los formatos estándar son <strong>CSV</strong> (<code>csv.DictWriter</code>) y <strong>JSON</strong> (<code>json.dump(..., ensure_ascii=False, indent=2)</code>). Recuerda abrir siempre los archivos CSV en escritura con <code>newline=""</code> y <code>encoding="utf-8"</code> para no generar líneas en blanco extra en Windows ni corromper tildes y eñes.</p>
-<p>Elegir entre CSV y JSON depende de quién consumirá el archivo. El formato <strong>CSV</strong> resulta ideal para datos tabulares planos que alguien abrirá en una planilla de cálculo o importará en una base de datos relacional; <code>csv.DictWriter</code> te protege automáticamente de comas o comillas internas en los nombres. En cambio, <strong>JSON</strong> brilla cuando los registros tienen estructuras anidadas (por ejemplo, una boleta con lista de ítems) o cuando otro programa Python o JavaScript leerá los tipos numéricos y booleanos sin tener que volver a convertir cadenas a enteros.</p>
+<p>Elegir entre CSV y JSON depende de quién consumirá el archivo. El formato <strong>CSV</strong> resulta ideal para datos tabulares planos que alguien abrirá en una planilla de cálculo o importará en una base de datos relacional. <code>csv.DictWriter</code> te protege automáticamente de comas o comillas internas en los nombres. En cambio, <strong>JSON</strong> brilla cuando los registros tienen estructuras anidadas (por ejemplo. Una boleta con lista de ítems) o cuando otro programa Python o JavaScript leerá los tipos numéricos y booleanos sin tener que volver a convertir cadenas a enteros.</p>
 <div class="code-playground" data-filename="exportar_csv_json.py">
   <textarea class="code-editor" spellcheck="false">import csv
 import json

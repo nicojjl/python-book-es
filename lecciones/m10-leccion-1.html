@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 1. Probar una función — LibroInteractivo</title>
-  <meta name="description" content="Módulo 10 · Lección 1: Probar una función ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Funciones con return y Herencia de clases Al terminar esta lección..." />
+  <meta name="description" content="Módulo 10 · Lección 1: Probar una función ⚡ En 30 segundos En esta lección verás 1. Evidencia automática frente a &quot;creo que funciona&quot;, 2. Por qué una..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m10-leccion-1.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 1. Probar una función — LibroInteractivo" />
-  <meta property="og:description" content="Módulo 10 · Lección 1: Probar una función ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Funciones con return y Herencia de clases Al terminar esta lección..." />
+  <meta property="og:description" content="Módulo 10 · Lección 1: Probar una función ⚡ En 30 segundos En esta lección verás 1. Evidencia automática frente a &quot;creo que funciona&quot;, 2. Por qué una..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m10-leccion-1.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 1. Probar una función — LibroInteractivo" />
-  <meta name="twitter:description" content="Módulo 10 · Lección 1: Probar una función ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Funciones con return y Herencia de clases Al terminar esta lección..." />
+  <meta name="twitter:description" content="Módulo 10 · Lección 1: Probar una función ⚡ En 30 segundos En esta lección verás 1. Evidencia automática frente a &quot;creo que funciona&quot;, 2. Por qué una..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 1. Probar una función","description":"Módulo 10 · Lección 1: Probar una función ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Funciones con return y Herencia de clases Al terminar esta lección...","url":"https://nicojjl.github.io/python-book-es/lecciones/m10-leccion-1.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 1. Probar una función","description":"Módulo 10 · Lección 1: Probar una función ⚡ En 30 segundos En esta lección verás 1. Evidencia automática frente a \"creo que funciona\", 2. Por qué una...","url":"https://nicojjl.github.io/python-book-es/lecciones/m10-leccion-1.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m10-leccion-1" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -36,6 +36,11 @@
     </noscript>
     
       <h1>Módulo 10 · Lección 1: Probar una función</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Evidencia automática frente a "creo que funciona", 2. Por qué una prueba debe poder fallar: típico, borde y error y 3. Observar un fallo real: AssertionError, FAIL y ERROR.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -68,12 +73,10 @@
         del <a href="#m8-leccion-3">Módulo 8</a>). Cada método cuyo nombre comienza con <code>test_</code> es ejecutado
         automáticamente por el corredor de pruebas.
       </p>
-      <p>
-        Piensa en cada método <code>test_*</code> como un experimento reproducible con tres pasos: preparas una entrada
-        concreta, llamas a la función bajo prueba y comparas el resultado real contra el resultado esperado usando un
+      <p>Piensa en cada método <code>test_*</code> como un experimento reproducible con tres pasos: preparas una entrada
+        concreta. Llamas a la función bajo prueba y comparas el resultado real contra el resultado esperado usando un
         método de aserción como <code>self.assertEqual(obtenido, esperado)</code>. Si coinciden, la prueba pasa; si
-        difieren, Python señala la línea exacta y ambos valores para que corrijas el problema sin adivinar.
-      </p>
+        difieren, Python señala la línea exacta y ambos valores para que corrijas el problema sin adivinar.</p>
 
       <div id="m10-traffic-light" class="viz-card"></div>
 
@@ -173,12 +176,10 @@ assert resultado == 9000, f"Esperaba 9000, obtuve {resultado}"</textarea>
         obtenido y el valor que esperabas. Con esa información puedes ir directo a la función defectuosa en lugar de
         llenar tu programa de impresiones temporales buscando a ciegas.
       </p>
-      <p>
-        Otro principio clave consiste en mantener las pruebas rápidas y completamente deterministas: si una batería de
+      <p>Otro principio clave consiste en mantener las pruebas rápidas y completamente deterministas: si una batería de
         pruebas tarda una fracción de segundo y devuelve siempre el mismo veredicto al ejecutarla dos veces seguidas,
         la correrás cada pocos minutos sin pereza. Por eso en nuestros ejemplos capturamos el resumen de resultados sin
-        depender de los milisegundos variables que imprime el reloj de la consola. Con esta rutina simple, cada función que publiques en tus proyectos tendrá un respaldo verificable desde el primer día.
-      </p>
+        depender de los milisegundos variables que imprime el reloj de la consola. Con esta rutina simple, cada función que publiques en tus proyectos tendrá un respaldo verificable desde el primer día.</p>
 
       <div class="callout">
         <div class="callout-title">🔍 Investiga y modifica</div>
@@ -222,13 +223,13 @@ ZeroDivisionError: division by zero</code></pre>
 
         <div class="quiz-question" data-answer="b">
           <p class="quiz-prompt">1. En <code>unittest</code>, ¿qué ocurre si un método de prueba se llama <code>verificar_precio(self)</code> sin el prefijo <code>test_</code>?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: unittest no lanza SyntaxError; simplemente no lo reconoce como caso de prueba.">
+          <label class="quiz-option" data-misconception="sintaxis-antes-de-ejecucion" data-feedback="Incorrecto: unittest no lanza SyntaxError; simplemente no lo reconoce como caso de prueba.">
             <input type="radio" name="q-m10-1-1" value="a" /> Lanza <code>SyntaxError</code>
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! El cargador de unittest solo ejecuta métodos cuyo nombre empiece por test_.">
             <input type="radio" name="q-m10-1-1" value="b" /> El corredor lo ignora y nunca lo ejecuta
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: los métodos sin prefijo test_ se tratan como auxiliares, no se ejecutan solos.">
+          <label class="quiz-option" data-misconception="poo-clase-vs-instancia" data-feedback="Incorrecto: los métodos sin prefijo test_ se tratan como auxiliares, no se ejecutan solos.">
             <input type="radio" name="q-m10-1-1" value="c" /> Lo ejecuta al final automáticamente
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
@@ -239,10 +240,10 @@ ZeroDivisionError: division by zero</code></pre>
           <label class="quiz-option" data-feedback="¡Correcto! El gestor de contexto with open(...) cierra el archivo automáticamente al salir del bloque.">
             <input type="radio" name="q-m10-1-2" value="a" /> <code>with open(...) as f:</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: un bucle while no cierra archivos por sí solo.">
+          <label class="quiz-option" data-misconception="control-de-flujo-en-bucles" data-feedback="Incorrecto: un bucle while no cierra archivos por sí solo.">
             <input type="radio" name="q-m10-1-2" value="b" /> <code>while open(...):</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: pass no gestiona recursos ni cierra archivos.">
+          <label class="quiz-option" data-misconception="lectura-y-escritura-de-archivos" data-feedback="Incorrecto: pass no gestiona recursos ni cierra archivos.">
             <input type="radio" name="q-m10-1-2" value="c" /> <code>pass open(...)</code>
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
@@ -250,10 +251,10 @@ ZeroDivisionError: division by zero</code></pre>
 
         <div class="quiz-question" data-answer="c">
           <p class="quiz-prompt">3. Quieres confirmar que <code>dividir(10, 0)</code> lanza <code>ZeroDivisionError</code>. ¿Qué aserción corresponde?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: assertEqual compararía el valor devuelto, pero la llamada explota antes de devolver nada.">
+          <label class="quiz-option" data-misconception="division-entera-vs-flotante" data-feedback="Incorrecto: assertEqual compararía el valor devuelto, pero la llamada explota antes de devolver nada.">
             <input type="radio" name="q-m10-1-3" value="a" /> <code>self.assertEqual(dividir(10, 0), ZeroDivisionError)</code>
           </label>
-          <label class="quiz-option" data-feedback="Incorrecto: assertTrue(True) nunca ejecuta dividir ni comprueba la excepción.">
+          <label class="quiz-option" data-misconception="manejo-de-excepciones" data-feedback="Incorrecto: assertTrue(True) nunca ejecuta dividir ni comprueba la excepción.">
             <input type="radio" name="q-m10-1-3" value="b" /> <code>self.assertTrue(True)</code>
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! El contexto with self.assertRaises(ZeroDivisionError): pasa solo si el bloque lanza esa excepción.">

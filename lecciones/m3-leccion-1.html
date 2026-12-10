@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 1. Recorrer una lista con un bucle for — LibroInteractivo</title>
-  <meta name="description" content="Módulo 3 · Lección 1: Recorrer una lista con un bucle for ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M2-L1 (Listas) y M2-L2 (Modificar listas) Al..." />
+  <meta name="description" content="Módulo 3 · Lección 1: Recorrer una lista con un bucle for ⚡ En 30 segundos En esta lección verás 1. El bucle for y la convención singular/plural, 2...." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m3-leccion-1.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 1. Recorrer una lista con un bucle for — LibroInteractivo" />
-  <meta property="og:description" content="Módulo 3 · Lección 1: Recorrer una lista con un bucle for ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M2-L1 (Listas) y M2-L2 (Modificar listas) Al..." />
+  <meta property="og:description" content="Módulo 3 · Lección 1: Recorrer una lista con un bucle for ⚡ En 30 segundos En esta lección verás 1. El bucle for y la convención singular/plural, 2...." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m3-leccion-1.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 1. Recorrer una lista con un bucle for — LibroInteractivo" />
-  <meta name="twitter:description" content="Módulo 3 · Lección 1: Recorrer una lista con un bucle for ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M2-L1 (Listas) y M2-L2 (Modificar listas) Al..." />
+  <meta name="twitter:description" content="Módulo 3 · Lección 1: Recorrer una lista con un bucle for ⚡ En 30 segundos En esta lección verás 1. El bucle for y la convención singular/plural, 2...." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 1. Recorrer una lista con un bucle for","description":"Módulo 3 · Lección 1: Recorrer una lista con un bucle for ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M2-L1 (Listas) y M2-L2 (Modificar listas) Al...","url":"https://nicojjl.github.io/python-book-es/lecciones/m3-leccion-1.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 1. Recorrer una lista con un bucle for","description":"Módulo 3 · Lección 1: Recorrer una lista con un bucle for ⚡ En 30 segundos En esta lección verás 1. El bucle for y la convención singular/plural, 2....","url":"https://nicojjl.github.io/python-book-es/lecciones/m3-leccion-1.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m3-leccion-1" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -36,6 +36,11 @@
     </noscript>
     
       <h1>Módulo 3 · Lección 1: Recorrer una lista con un bucle <code>for</code></h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. El bucle for y la convención singular/plural, 2. Múltiples instrucciones dentro y fuera del bucle y 3. Qué ocurre si intentas recorrer algo no iterable.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -168,9 +173,9 @@ for numero in cantidad:
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">1. (Esta lección) ¿Qué ocurre con la variable <code>fruta</code> después de terminar <code>for fruta in ["palta", "uva"]:</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: en Python el bucle for no borra su variable de iteración al terminar."><input type="radio" name="qm3l1_1" value="a" /> Se elimina de la memoria y usarla lanza <code>NameError</code>.</label>
+            <label class="quiz-option" data-misconception="control-de-flujo-en-bucles" data-feedback="Incorrecto: en Python el bucle for no borra su variable de iteración al terminar."><input type="radio" name="qm3l1_1" value="a" /> Se elimina de la memoria y usarla lanza <code>NameError</code>.</label>
             <label class="quiz-option" data-feedback="¡Correcto! La variable sigue existiendo con el último valor recorrido ('uva')."><input type="radio" name="qm3l1_1" value="b" /> Conserva el último valor recorrido (<code>"uva"</code>).</label>
-            <label class="quiz-option" data-feedback="Incorrecto: guarda un solo elemento ('uva'), no la lista completa."><input type="radio" name="qm3l1_1" value="c" /> Pasa a guardar la lista completa <code>["palta", "uva"]</code>.</label>
+            <label class="quiz-option" data-misconception="metodos-de-listas-in-place" data-feedback="Incorrecto: guarda un solo elemento ('uva'), no la lista completa."><input type="radio" name="qm3l1_1" value="c" /> Pasa a guardar la lista completa <code>["palta", "uva"]</code>.</label>
           </div>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>
@@ -179,8 +184,8 @@ for numero in cantidad:
           <div class="quiz-question-title">2. (Repaso M2) Si dentro de un bucle haces <code>lista.append(valor)</code> sobre otra lista nueva, ¿qué devuelve <code>append()</code>?</div>
           <div class="quiz-options">
             <label class="quiz-option" data-feedback="¡Correcto! append() muta la lista en sitio y siempre devuelve None."><input type="radio" name="qm3l1_2" value="a" /> <code>None</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: append() no devuelve la lista; reasignar su retorno sobrescribiría tu variable con None."><input type="radio" name="qm3l1_2" value="b" /> La lista actualizada.</label>
-            <label class="quiz-option" data-feedback="Incorrecto: para obtener el largo de la lista debes llamar a len(lista)."><input type="radio" name="qm3l1_2" value="c" /> El nuevo largo de la lista.</label>
+            <label class="quiz-option" data-misconception="metodos-de-listas-in-place" data-feedback="Incorrecto: append() no devuelve la lista; reasignar su retorno sobrescribiría tu variable con None."><input type="radio" name="qm3l1_2" value="b" /> La lista actualizada.</label>
+            <label class="quiz-option" data-misconception="metodos-de-listas-in-place" data-feedback="Incorrecto: para obtener el largo de la lista debes llamar a len(lista)."><input type="radio" name="qm3l1_2" value="c" /> El nuevo largo de la lista.</label>
           </div>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>
@@ -188,8 +193,8 @@ for numero in cantidad:
         <div class="quiz-question" data-answer="c">
           <div class="quiz-question-title">3. (Aplicación) Un programa ejecuta <code>for x in 10: print(x)</code>. ¿Qué error exacto muestra Python 3.12?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: la sintaxis del for es válida, el fallo ocurre al intentar iterar un entero."><input type="radio" name="qm3l1_3" value="a" /> <code>SyntaxError</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: IndexError solo ocurre al indexar fuera de rango con corchetes."><input type="radio" name="qm3l1_3" value="b" /> <code>IndexError: list index out of range</code></label>
+            <label class="quiz-option" data-misconception="sintaxis-antes-de-ejecucion" data-feedback="Incorrecto: la sintaxis del for es válida, el fallo ocurre al intentar iterar un entero."><input type="radio" name="qm3l1_3" value="a" /> <code>SyntaxError</code></label>
+            <label class="quiz-option" data-misconception="logica-condicional" data-feedback="Incorrecto: IndexError solo ocurre al indexar fuera de rango con corchetes."><input type="radio" name="qm3l1_3" value="b" /> <code>IndexError: list index out of range</code></label>
             <label class="quiz-option" data-feedback="¡Correcto! Un entero no implementa el protocolo iterador, así que Python lanza TypeError: 'int' object is not iterable."><input type="radio" name="qm3l1_3" value="c" /> <code>TypeError: 'int' object is not iterable</code></label>
           </div>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>

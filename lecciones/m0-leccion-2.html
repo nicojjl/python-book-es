@@ -6,23 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lección 2. Pensar como programador (pensamiento computacional) — LibroInteractivo</title>
-  <meta name="description" content="Módulo 0 · Lección 2: Pensar como programador (pensamiento computacional) ⏱ Tiempo estimado: 20 min 📌 Prerrequisitos: M0-L1: ¿Qué es programar? Al..." />
+  <meta name="description" content="Módulo 0 · Lección 2: Pensar como programador (pensamiento computacional) ⚡ En 30 segundos En esta lección verás 1. Descomponer: dividir un problema..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m0-leccion-2.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="LibroInteractivo" />
   <meta property="og:title" content="Lección 2. Pensar como programador (pensamiento computacional) — LibroInteractivo" />
-  <meta property="og:description" content="Módulo 0 · Lección 2: Pensar como programador (pensamiento computacional) ⏱ Tiempo estimado: 20 min 📌 Prerrequisitos: M0-L1: ¿Qué es programar? Al..." />
+  <meta property="og:description" content="Módulo 0 · Lección 2: Pensar como programador (pensamiento computacional) ⚡ En 30 segundos En esta lección verás 1. Descomponer: dividir un problema..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m0-leccion-2.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 2. Pensar como programador (pensamiento computacional) — LibroInteractivo" />
-  <meta name="twitter:description" content="Módulo 0 · Lección 2: Pensar como programador (pensamiento computacional) ⏱ Tiempo estimado: 20 min 📌 Prerrequisitos: M0-L1: ¿Qué es programar? Al..." />
+  <meta name="twitter:description" content="Módulo 0 · Lección 2: Pensar como programador (pensamiento computacional) ⚡ En 30 segundos En esta lección verás 1. Descomponer: dividir un problema..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 2. Pensar como programador (pensamiento computacional)","description":"Módulo 0 · Lección 2: Pensar como programador (pensamiento computacional) ⏱ Tiempo estimado: 20 min 📌 Prerrequisitos: M0-L1: ¿Qué es programar? Al...","url":"https://nicojjl.github.io/python-book-es/lecciones/m0-leccion-2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 2. Pensar como programador (pensamiento computacional)","description":"Módulo 0 · Lección 2: Pensar como programador (pensamiento computacional) ⚡ En 30 segundos En esta lección verás 1. Descomponer: dividir un problema...","url":"https://nicojjl.github.io/python-book-es/lecciones/m0-leccion-2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m0-leccion-2" />
   <script defer src="../js/seo-redirect.js"></script>
 </head>
@@ -36,6 +36,11 @@
     </noscript>
     
       <h1>Módulo 0 · Lección 2: Pensar como programador (pensamiento computacional)</h1>
+<section class="callout tldr-box" aria-label="En 30 segundos">
+  <div class="callout-title">⚡ En 30 segundos</div>
+  <p>En esta lección verás 1. Descomponer: dividir un problema grande en piezas pequeñas, 2. Reconocer patrones y abstraer lo esencial y 3. Algoritmos en pseudocódigo: pasos finitos y sin ambigüedad.</p>
+</section>
+
 
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
@@ -74,9 +79,7 @@
       <p>
         Una vez que divides un problema, aparecen repeticiones: el <strong>reconocimiento de patrones</strong> (<em>pattern recognition</em>) busca qué pasos se repiten con pequeños cambios. En el ejemplo de los gastos, el cálculo de diferencia para cada amigo sigue exactamente la misma regla: restar la cuota justa a lo que pagó esa persona. Si encuentras el patrón una vez, luego podrás pedirle al computador que lo repita automáticamente para diez o cien amigos.
       </p>
-      <p>
-        La <strong>abstracción</strong> (<em>abstraction</em>) es el arte de ignorar los detalles irrelevantes y conservar solo los datos que importan para resolver el problema. Para calcular cuánto paga cada persona en la micro o en el almuerzo, no importa de qué color es la chaqueta de tus amigos ni si llovió ayer; solo importan el nombre y el monto pagado. Un buen mapa del metro de Santiago o del Merval en Valparaíso es un ejemplo brillante de abstracción: omite calles pequeñas y curvas reales para mostrarte con claridad qué estación sigue después de cuál.
-      </p>
+      <p>La <strong>abstracción</strong> (<em>abstraction</em>) es el arte de ignorar los detalles irrelevantes y conservar solo los datos que importan para resolver el problema. Para calcular cuánto paga cada persona en la micro o en el almuerzo, no importa de qué color es la chaqueta de tus amigos ni si llovió ayer. Solo importan el nombre y el monto pagado. Un buen mapa del metro de Santiago o del Merval en Valparaíso es un ejemplo brillante de abstracción: omite calles pequeñas y curvas reales para mostrarte con claridad qué estación sigue después de cuál.</p>
 
       <details class="predict-box">
         <summary>🔮 Predice antes de revisar</summary>
@@ -101,9 +104,7 @@
      Mostrar "Saldo insuficiente: recarga tu tarjeta".</code></pre>
       </div>
 
-      <p>
-        Fíjate en tres cualidades indispensables de cualquier buen algoritmo. Tiene un <strong>inicio y un fin claros</strong> (es finito), cada paso depende solo de lo que ya ocurrió antes (es ordenado) y cualquier persona o máquina interpretaría cada paso de la misma manera (no es ambiguo).
-      </p>
+      <p>Fíjate en tres cualidades indispensables de cualquier buen algoritmo. Tiene un <strong>inicio y un fin claros</strong> (es finito). Cada paso depende solo de lo que ya ocurrió antes (es ordenado) y cualquier persona o máquina interpretaría cada paso de la misma manera (no es ambiguo).</p>
 
       <div class="interactive-widget" id="m0-algo-sorter" aria-label="Ejercicio interactivo: ordenar pasos de un algoritmo">
         <div class="widget-title">🧩 Actividad sin código: ordena el algoritmo para preparar un té</div>
