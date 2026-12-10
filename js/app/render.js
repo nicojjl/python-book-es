@@ -445,6 +445,7 @@
     if (!chapterMeta) return;
 
     ctx.currentChapterId = chapterMeta.id;
+    if (chapterMeta.id !== "portada") PyBook.storage.set("pybook_last_chapter_v1", chapterMeta.id);
     els.topbarTitle.textContent = chapterMeta.title;
     document.title = `${chapterMeta.title} — LibroInteractivo`;
 

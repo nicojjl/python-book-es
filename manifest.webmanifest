@@ -1,10 +1,14 @@
 {
+  "id": "./",
   "name": "LibroInteractivo",
   "short_name": "LibroInteractivo",
   "description": "Plataforma gratuita de cursos en español para estudiar de forma autónoma, practicar en el navegador y avanzar a tu ritmo.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "categories": [
+    "education"
+  ],
   "background_color": "#f3f2ee",
   "theme_color": "#b8561c",
   "lang": "es",
@@ -12,12 +16,77 @@
     {
       "src": "assets/icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "assets/icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Continuar donde quedé",
+      "short_name": "Continuar",
+      "description": "Abrir la última lección visitada",
+      "url": "./?continue=1",
+      "icons": [
+        {
+          "src": "assets/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Curso de inglés",
+      "short_name": "Inglés",
+      "description": "Ir al curso de inglés A1–C2",
+      "url": "./ingles/index.html",
+      "icons": [
+        {
+          "src": "assets/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Repaso Leitner",
+      "short_name": "Repaso",
+      "description": "Practicar tarjetas de repaso espaciado",
+      "url": "./#m0-diagnostico",
+      "icons": [
+        {
+          "src": "assets/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "assets/screenshot-mobile.png",
+      "sizes": "540x960",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "LibroInteractivo en móvil"
+    },
+    {
+      "src": "assets/screenshot-desktop.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "LibroInteractivo en escritorio"
     }
   ]
 }

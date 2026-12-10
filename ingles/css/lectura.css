@@ -467,3 +467,19 @@
 .lesson-article.clean-reading-mode .microtext-body p[data-para]::before {
   display: none;
 }
+
+/* T9: estilos extraídos de ingles/index.html */
+a.ctrl-btn { text-decoration: none; }
+a.ctrl-btn[aria-current="page"] { border-color: var(--accent); font-weight: 700; }
+.lesson-nav-inline { display: flex; gap: 6px; flex-wrap: wrap; }
+.stage-heading { margin-top: 4px; }
+.mt-0 { margin-top: 0; }
+.mt-sm { margin-top: 12px; }
+.ml-sm { margin-left: 10px; }
+.mb-xs { margin: 0 0 6px; }
+.m-0 { margin: 0; }
+.trap-tag { font-size: 0.75rem; color: var(--danger); }
+
+.trap-color { color: var(--danger); }
+.lesson-pager-end { display: flex; justify-content: flex-end; margin-top: 20px; }
+.lesson-complete-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; }

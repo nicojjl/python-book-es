@@ -279,11 +279,11 @@ body.sidebar-collapsed .sidebar {
   position: sticky;
   top: 0;
   z-index: 20;
-  height: 50px;
+  min-height: calc(50px + env(safe-area-inset-top));
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 18px;
+  padding: env(safe-area-inset-top) max(18px, env(safe-area-inset-right)) 0 max(18px, env(safe-area-inset-left));
   background-color: var(--bg);
   border-bottom: 1px solid var(--border);
   gap: 12px;

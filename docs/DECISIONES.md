@@ -337,3 +337,13 @@ En un sitio estático alojado en GitHub Pages:
 - **Decisión:** Dividir `app.js` (1.707 líneas) en módulos `defer` bajo `window.PyBook` (`js/app/html.js`, `toast.js`, `theme.js`, `progress.js`, `nav.js`, `search.js`, `render.js`), dejando `app.js` (< 250 líneas) como orquestador de inicialización y estado compartido (`PyBook._ctx`).
 - **Prevención de fugas de listeners:** `js/app/render.js` usa delegación de eventos única sobre `#chapter-article` (para `.predict-reveal-btn`, `.predict-input` y `.module-retry-btn`) y un `AbortController` por cada `renderChapter()` para cancelar listeners de playgrounds al cambiar de lección.
 - **Saneamiento por defecto:** `js/app/html.js` provee el tagged-template `PyBook.html` (auto-escape por defecto) y `PyBook.setSafeHtml`, documentado en `docs/INVENTARIO_INNERHTML.md` y verificado en `tools/test-a11y-static.mjs` y `tools/test-xss.mjs`.
+
+### D41. Soluciones bajo demanda y hashes en casos ocultos (T7)
+- **Medición:** 376 ejercicios totales; 10 Problem Sets (`pset` / >=8 tests), 23 ejercicios en evaluaciones y Problem Sets (`mexam`, `mdiag`, `mportafolio`, `pset`), y 479 casos `hidden: true` en los 376 ejercicios.
+- **Decisión:** `tools/build-manifest.mjs` separa `solution` / `solutionFiles` hacia `data/solutions/<mod>.js` (cargados bajo demanda en `js/judge.js` al desbloquear o cargar solución) y reemplaza `expectedOutput` de los casos `hidden: true` por `expectedOutputHash` (SHA-256) sin ofuscar ni prometer seguridad imposible en un sitio estático.
+- **Validación:** `tools/fixtures/exercises.js` conserva soluciones y salidas originales para `validate` y `test:ast`.
+
+### D42. Peso del repositorio, exclusión de fixtures y presupuesto de rendimiento (T8–T12)
+- **Medición:** `data/exercises.js` (1,08 MB) solo era leído por `tools/` y nunca por el navegador; se movió a `tools/fixtures/exercises.js` (-1,08 MB en `data/` publicado).
+- **Evaluación de `lecciones/*.html` (~3,2 MB) y `data/mod*.js`:** se mantienen versionados porque GitHub Pages sirve la rama `main` directamente sin paso de compilación obligatorio, mientras `tools/test-budget.mjs` fija un presupuesto máximo de 1,5 MB para `PRECACHE_SHELL` y 120 KB para el núcleo JS (`app.js`, `js/app/*.js`, `js/storage.js`, `js/loader.js`).
+- **PWA y usabilidad móvil:** `manifest.webmanifest` añade `id`, `categories`, `shortcuts` (`?continue=1`), icono `maskable` con zona segura del 75 % y capturas móvil/escritorio; el editor móvil incorpora `autocapitalize=off`, `autocorrect=off`, `spellcheck=false`, barra de símbolos y objetivos táctiles >= 44x44 px.

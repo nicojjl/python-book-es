@@ -3,6 +3,7 @@
  * Genera data/manifest.js y data/exercises/<modId>.js a partir de los datos fuente.
  * Sin dependencias externas.
  */
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
@@ -80,6 +81,45 @@ function extractHeadingsFromHtml(html, chapterId) {
   }));
 }
 
+
+function sha256Hex(str) {
+  return crypto.createHash("sha256").update(String(str), "utf8").digest("hex");
+}
+
+function splitExerciseForClient(ex) {
+  const sol = {};
+  if (ex.solution !== undefined) sol.solution = ex.solution;
+  if (ex.solutionFiles !== undefined) sol.solutionFiles = ex.solutionFiles;
+  const clientEx = { ...ex };
+  if (clientEx.solution !== undefined) {
+    clientEx.hasSolution = true;
+    delete clientEx.solution;
+  }
+  if (clientEx.solutionFiles !== undefined) {
+    clientEx.hasSolution = true;
+    delete clientEx.solutionFiles;
+  }
+  if (Array.isArray(clientEx.tests)) {
+    clientEx.tests = clientEx.tests.map((t) => {
+      if (
+        t &&
+        t.hidden &&
+        t.expectedOutput !== undefined &&
+        !t.expectedLines &&
+        !t.expectedNumericLines &&
+        !t.regex
+      ) {
+        const clone = { ...t };
+        clone.expectedOutputHash = sha256Hex(String(clone.expectedOutput).trim());
+        delete clone.expectedOutput;
+        return clone;
+      }
+      return t;
+    });
+  }
+  return { clientEx, sol: Object.keys(sol).length ? sol : null };
+}
+
 export function buildAll({ write = true } = {}) {
   const sb = { window: {} };
   sb.window = sb;
@@ -94,7 +134,7 @@ export function buildAll({ write = true } = {}) {
     }
   }
   vm.runInContext(fs.readFileSync(path.join(ROOT, "data/chapters.js"), "utf8"), sb, { filename: "data/chapters.js" });
-  vm.runInContext(fs.readFileSync(path.join(ROOT, "data/exercises.js"), "utf8"), sb, { filename: "data/exercises.js" });
+  vm.runInContext(fs.readFileSync(path.join(ROOT, "tools/fixtures/exercises.js"), "utf8"), sb, { filename: "tools/fixtures/exercises.js" });
 
   const chapters = sb.BOOK_CHAPTERS || [];
   const exercises = sb.BOOK_EXERCISES || {};
@@ -106,27 +146,46 @@ export function buildAll({ write = true } = {}) {
     }
   }
   const modExMap = new Map();
-  for (const g of DATA_GROUPS) modExMap.set(g.modId, {});
+  const modSolMap = new Map();
+  for (const g of DATA_GROUPS) {
+    modExMap.set(g.modId, {});
+    modSolMap.set(g.modId, {});
+  }
   const extraEx = {};
+  const extraSol = {};
 
   for (const [exId, ex] of Object.entries(exercises)) {
     const modId = mountedExToMod.get(exId) || (ex.chapterId ? chToMod.get(ex.chapterId) : null);
+    const { clientEx, sol } = splitExerciseForClient(ex);
     if (modId && modExMap.has(modId)) {
-      modExMap.get(modId)[exId] = ex;
+      modExMap.get(modId)[exId] = clientEx;
+      if (sol) modSolMap.get(modId)[exId] = sol;
     } else {
-      extraEx[exId] = ex;
+      extraEx[exId] = clientEx;
+      if (sol) extraSol[exId] = sol;
     }
   }
 
   const exDir = path.join(ROOT, "data/exercises");
-  if (write) fs.mkdirSync(exDir, { recursive: true });
+  const solDir = path.join(ROOT, "data/solutions");
+  if (write) {
+    fs.mkdirSync(exDir, { recursive: true });
+    fs.mkdirSync(solDir, { recursive: true });
+  }
 
   const generatedExFiles = new Map();
+  const generatedSolFiles = new Map();
   if (Object.keys(extraEx).length > 0) {
     const relExtra = "data/exercises/extra.js";
     const extraContent = `window.BOOK_EXERCISES = Object.assign(window.BOOK_EXERCISES || {}, ${JSON.stringify(extraEx)});\n`;
     generatedExFiles.set(relExtra, extraContent);
     if (write) fs.writeFileSync(path.join(ROOT, relExtra), extraContent, "utf8");
+  }
+  if (Object.keys(extraSol).length > 0) {
+    const relExtraSol = "data/solutions/extra.js";
+    const extraSolContent = `window.BOOK_SOLUTIONS = Object.assign(window.BOOK_SOLUTIONS || {}, ${JSON.stringify(extraSol)});\n`;
+    generatedSolFiles.set(relExtraSol, extraSolContent);
+    if (write) fs.writeFileSync(path.join(ROOT, relExtraSol), extraSolContent, "utf8");
   }
   for (const g of DATA_GROUPS) {
     const modEx = modExMap.get(g.modId);
@@ -136,6 +195,14 @@ export function buildAll({ write = true } = {}) {
     const content = `window.BOOK_EXERCISES = Object.assign(window.BOOK_EXERCISES || {}, ${JSON.stringify(modEx)});\n`;
     generatedExFiles.set(relEx, content);
     if (write) fs.writeFileSync(path.join(ROOT, relEx), content, "utf8");
+
+    const modSol = modSolMap.get(g.modId);
+    if (Object.keys(modSol).length > 0) {
+      const relSol = `data/solutions/${g.modId}.js`;
+      const solContent = `window.BOOK_SOLUTIONS = Object.assign(window.BOOK_SOLUTIONS || {}, ${JSON.stringify(modSol)});\n`;
+      generatedSolFiles.set(relSol, solContent);
+      if (write) fs.writeFileSync(path.join(ROOT, relSol), solContent, "utf8");
+    }
   }
 
   const manifestModules = DATA_GROUPS.map((g, order) => {
@@ -150,6 +217,7 @@ export function buildAll({ write = true } = {}) {
       files: g.files,
       globalVars: g.globalVars,
       exerciseFile: exCount > 0 ? `data/exercises/${g.modId}.js` : null,
+      solutionFile: Object.keys(modSolMap.get(g.modId)).length > 0 ? `data/solutions/${g.modId}.js` : null,
       exerciseCount: exCount,
       chapterIds: modChapters.map((c) => c.id),
     };
@@ -200,7 +268,7 @@ export function buildAll({ write = true } = {}) {
   const manifestContent = `window.BOOK_MANIFEST = ${JSON.stringify(manifestObj, null, 2)};\n`;
   if (write) fs.writeFileSync(manifestPath, manifestContent, "utf8");
 
-  return { manifestObj, manifestContent, generatedExFiles };
+  return { manifestObj, manifestContent, generatedExFiles, generatedSolFiles };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

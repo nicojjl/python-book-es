@@ -20,7 +20,7 @@ export function loadAllBookData(ROOT) {
       }
     }
     vm.runInContext(fs.readFileSync(path.join(ROOT, "data/chapters.js"), "utf8"), sb, { filename: "data/chapters.js" });
-    vm.runInContext(fs.readFileSync(path.join(ROOT, "data/exercises.js"), "utf8"), sb, { filename: "data/exercises.js" });
+    vm.runInContext(fs.readFileSync(path.join(ROOT, "tools/fixtures/exercises.js"), "utf8"), sb, { filename: "tools/fixtures/exercises.js" });
   }
   return {
     chapters: sb.BOOK_CHAPTERS || [],

@@ -54,7 +54,7 @@ for (const c of checks) {
 }
 
 // Verificar pista de raise en ej-pset-m9
-const exSrc = fs.readFileSync(path.join(ROOT, "data/exercises.js"), "utf8");
+const exSrc = fs.readFileSync(path.join(ROOT, "tools/fixtures/exercises.js"), "utf8");
 const psetBlock = exSrc.slice(exSrc.indexOf('"ej-pset-m9"'), exSrc.indexOf('"ej-pset-m9"') + 2500);
 assert.match(psetBlock, /raise ValueError/, "Las pistas de ej-pset-m9 deben mencionar raise ValueError");
 console.log("  ✅ Pista de ej-pset-m9 menciona raise ValueError");
@@ -72,7 +72,7 @@ console.log("  ✅ Bloques PRIMM 'Predice' ocultan respuesta solo vía JS con bo
 
 // Verificar que no queden IDs legados ej-N-M (numeración desplazada) en exercises.js
 const legacyIdHit = exSrc.match(/id:\s*"ej-\d+-\d+"/);
-assert.ok(!legacyIdHit, `Se encontró un ID legado ej-N-M en data/exercises.js: ${legacyIdHit && legacyIdHit[0]}`);
-console.log("  ✅ 0 IDs legados ej-N-M en data/exercises.js (numeración alineada a cada módulo)");
+assert.ok(!legacyIdHit, `Se encontró un ID legado ej-N-M en tools/fixtures/exercises.js: ${legacyIdHit && legacyIdHit[0]}`);
+console.log("  ✅ 0 IDs legados ej-N-M en tools/fixtures/exercises.js (numeración alineada a cada módulo)");
 
 console.log("\n✅ test:concept-order OK.");

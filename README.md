@@ -137,3 +137,7 @@ Consulta [`CONTRIBUTING.md`](CONTRIBUTING.md) para ver el flujo de ramas, `npm r
 - **Código fuente** (HTML, CSS, JavaScript y scripts en `tools/`): licencia **MIT** (ver [`LICENSE`](LICENSE)).
 - **Contenido educativo** (textos de lecciones, enunciados, pistas y cuestionarios): licencia **CC BY 4.0** (ver [`LICENSE-CONTENT.md`](LICENSE-CONTENT.md)).
 - **Dependencias externas y recursos de práctica:** ver [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+
+## Transparencia sobre soluciones y pruebas ocultas
+
+LibroInteractivo es un sitio estático sin servidor propio: todo código que se ejecuta o valida en el navegador puede inspeccionarse en DevTools. Para reducir la tentación accidental, las soluciones oficiales se cargan bajo demanda desde `data/solutions/<modulo>.js` solo al desbloquearlas, y las salidas esperadas de casos ocultos (`hidden: true`) se comparan mediante su hash SHA-256 sin exponer el texto esperado en claro. Esto no constituye seguridad criptográfica frente a inspección deliberada ni ofusca el código.

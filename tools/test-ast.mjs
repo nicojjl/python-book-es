@@ -20,7 +20,7 @@ const AST_PY = astMatch[1];
 
 const sb = { window: {} };
 sb.window = sb;
-vm.runInNewContext(fs.readFileSync(path.join(ROOT, "data/exercises.js"), "utf8"), sb);
+vm.runInNewContext(fs.readFileSync(path.join(ROOT, "tools/fixtures/exercises.js"), "utf8"), sb);
 const exercises = sb.BOOK_EXERCISES;
 
 function runAst(code, checks) {

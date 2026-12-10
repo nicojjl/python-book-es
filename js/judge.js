@@ -156,6 +156,90 @@
     return lines.join("\n");
   }
 
+
+  function sha256Hex(str) {
+    const bytes = new TextEncoder().encode(String(str));
+    const K = [
+      0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+    ];
+    const H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+    const bitLen = bytes.length * 8;
+    const padLen = ((bytes.length + 9 + 63) & ~63);
+    const padded = new Uint8Array(padLen);
+    padded.set(bytes);
+    padded[bytes.length] = 0x80;
+    const view = new DataView(padded.buffer);
+    view.setUint32(padLen - 4, bitLen >>> 0, false);
+    view.setUint32(padLen - 8, Math.floor(bitLen / 0x100000000), false);
+    const W = new Uint32Array(64);
+    const r = (x, n) => (x >>> n) | (x << (32 - n));
+    for (let off = 0; off < padLen; off += 64) {
+      for (let i = 0; i < 16; i++) W[i] = view.getUint32(off + i * 4, false);
+      for (let i = 16; i < 64; i++) {
+        const s0 = r(W[i - 15], 7) ^ r(W[i - 15], 18) ^ (W[i - 15] >>> 3);
+        const s1 = r(W[i - 2], 17) ^ r(W[i - 2], 19) ^ (W[i - 2] >>> 10);
+        W[i] = (W[i - 16] + s0 + W[i - 7] + s1) >>> 0;
+      }
+      let [a, b, c, d, e, f, g, h] = H;
+      for (let i = 0; i < 64; i++) {
+        const S1 = r(e, 6) ^ r(e, 11) ^ r(e, 25);
+        const ch = (e & f) ^ (~e & g);
+        const t1 = (h + S1 + ch + K[i] + W[i]) >>> 0;
+        const S0 = r(a, 2) ^ r(a, 13) ^ r(a, 22);
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const t2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0;
+        d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+      H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+    }
+    return H.map((v) => v.toString(16).padStart(8, "0")).join("");
+  }
+
+  function formatSolutionEntry(entry) {
+    if (!entry) return "";
+    if (entry.solutionFiles && typeof entry.solutionFiles === "object") {
+      return Object.entries(entry.solutionFiles)
+        .map(([fn, code]) => `# === ${fn} ===\n${code}`)
+        .join("\n\n");
+    }
+    return entry.solution || "";
+  }
+
+  async function loadExerciseSolution(ex) {
+    if (ex.solution !== undefined || ex.solutionFiles) {
+      return { solution: ex.solution || "", solutionFiles: ex.solutionFiles || null };
+    }
+    if (window.BOOK_SOLUTIONS && window.BOOK_SOLUTIONS[ex.id]) {
+      return window.BOOK_SOLUTIONS[ex.id];
+    }
+    const manifest = window.BOOK_MANIFEST;
+    if (manifest && typeof PyBook.loadScript === "function") {
+      const mod = (manifest.modules || []).find((m) => (m.chapterIds || []).includes(ex.chapterId))
+        || (manifest.modules || []).find((m) => m.solutionFile);
+      const candidates = [];
+      if (mod && mod.solutionFile) candidates.push(mod.solutionFile);
+      if (manifest.extraSolutionFile) candidates.push(manifest.extraSolutionFile);
+      for (const rel of candidates) {
+        const hash = manifest.assetHashes && manifest.assetHashes[rel];
+        const url = hash ? `${rel}?v=${hash}` : rel;
+        try { await PyBook.loadScript(url); } catch {}
+        if (window.BOOK_SOLUTIONS && window.BOOK_SOLUTIONS[ex.id]) {
+          return window.BOOK_SOLUTIONS[ex.id];
+        }
+      }
+    }
+    return null;
+  }
+
   function matchTestOutput(actualRaw, test) {
     const actual = actualRaw.replace(/\r\n/g, "\n").trim();
     const actualLines = actual ? actual.split("\n").map((l) => l.trim()) : [];
@@ -187,11 +271,14 @@
       }
       return new RegExp(pat, flags).test(actual);
     }
+    if (test.expectedOutputHash) {
+      return sha256Hex(actual) === String(test.expectedOutputHash).toLowerCase();
+    }
     return actual === String(test.expectedOutput ?? "").trim();
   }
 
   function enhanceExerciseJudges() {
-    const { html, highlightPython, setupHighlightedEditor, runPythonCode } = PyBook;
+    const { escapeHtml, highlightPython, setupHighlightedEditor, runPythonCode } = PyBook;
     const exercises = window.BOOK_EXERCISES || {};
     const solvedSet = getSolvedSet();
 
@@ -214,33 +301,34 @@
       const isMulti = Boolean(ex.starterFiles && typeof ex.starterFiles === "object");
       const fileNames = isMulti ? Object.keys(ex.starterFiles) : [ex.filename || "ejercicio.py"];
       const mainFile = ex.mainFile || (isMulti ? fileNames[fileNames.length - 1] : fileNames[0]);
-      const solutionText = isMulti && ex.solutionFiles
-        ? Object.entries(ex.solutionFiles)
-            .map(([fn, code]) => `# === ${fn} ===\n${code}`)
-            .join("\n\n")
-        : ex.solution || "";
+      const initialSolEntry = (ex.solution !== undefined || ex.solutionFiles)
+        ? { solution: ex.solution || "", solutionFiles: ex.solutionFiles || null }
+        : (window.BOOK_SOLUTIONS && window.BOOK_SOLUTIONS[ex.id]) || null;
+      const hasSolution = Boolean(ex.hasSolution || initialSolEntry);
+      let solutionText = formatSolutionEntry(initialSolEntry);
 
-      container.innerHTML = html`
+      container.innerHTML = `
         <div class="exercise-box">
           <div class="exercise-header-row">
             <div class="exercise-title">${
               levelBadge
-                ? html`<span class="exercise-level-badge level-${Number(ex.level)}" title="Nivel ${levelBadge.label}" aria-label="Nivel ${levelBadge.label}">${levelBadge.stars} ${levelBadge.label}</span> `
+                ? `<span class="exercise-level-badge level-${Number(ex.level)}" title="Nivel ${escapeHtml(levelBadge.label)}" aria-label="Nivel ${escapeHtml(levelBadge.label)}">${levelBadge.stars} ${escapeHtml(levelBadge.label)}</span> `
                 : ""
             }${
               isPset
-                ? html`<span class="pset-badge" title="Desafío integrador estilo Problem Set con batería extendida de casos borde">🎓 Problem Set · ${allTests.length} casos${hiddenCount ? ` (${hiddenCount} ocultos)` : ""}</span> `
+                ? `<span class="pset-badge" title="Desafío integrador estilo Problem Set con batería extendida de casos borde">🎓 Problem Set · ${allTests.length} casos${hiddenCount ? ` (${hiddenCount} ocultos)` : ""}</span> `
                 : ""
-            }${ex.title}</div>
+            }${escapeHtml(ex.title)}</div>
             <span class="exercise-solved-badge ${isSolved ? "" : "hidden"}">Resuelto ✓</span>
           </div>
-          <p>${html.exerciseText(ex.description || ex.prompt)}</p>
+          <p>${ex.description || ex.prompt || ""}</p>
           ${
             designSteps.length
-              ? html`<details class="design-guide-box">
+              ? `<details class="design-guide-box">
                   <summary>🧭 Cómo pensar este problema en ${designSteps.length} pasos (antes de programar)</summary>
                   <ol class="design-guide-list">${designSteps
-                    .map((s) => html`<li>${s}</li>`)}</ol>
+                    .map((s) => `<li>${escapeHtml(s)}</li>`)
+                    .join("")}</ol>
                 </details>`
               : ""
           }
@@ -248,12 +336,13 @@
             <div class="code-header">
               ${
                 isMulti
-                  ? html`<div class="code-tabs">${fileNames
+                  ? `<div class="code-tabs">${fileNames
                       .map(
                         (fn) =>
-                          html`<button type="button" class="code-tab-btn ${fn === mainFile ? "is-active" : ""}" data-tab-file="${fn}">${fn}</button>`
-                      )}</div>`
-                  : html`<span class="code-filename">${mainFile}</span>`
+                          `<button type="button" class="code-tab-btn ${fn === mainFile ? "is-active" : ""}" data-tab-file="${escapeHtml(fn)}">${escapeHtml(fn)}</button>`
+                      )
+                      .join("")}</div>`
+                  : `<span class="code-filename">${escapeHtml(mainFile)}</span>`
               }
               <div class="code-actions">
                 <button type="button" class="code-btn copy-btn">Copiar</button>
@@ -265,17 +354,18 @@
             </div>
             ${
               usesInput
-                ? html`<div class="judge-inputs-bar">
-                    <label for="inputs-${ex.id}">Entradas de prueba (una por línea o separadas por coma):</label>
-                    <input id="inputs-${ex.id}" type="text" class="judge-inputs-field" value="${defaultInputs}" />
+                ? `<div class="judge-inputs-bar">
+                    <label for="inputs-${escapeHtml(ex.id)}">Entradas de prueba (una por línea o separadas por coma):</label>
+                    <input id="inputs-${escapeHtml(ex.id)}" type="text" class="judge-inputs-field" value="${escapeHtml(defaultInputs)}" />
                   </div>`
                 : ""
             }
             ${fileNames
               .map(
                 (fn) =>
-                  html`<textarea class="code-editor" data-file="${fn}" aria-label="Editor de código del ejercicio ${ex.title}, archivo ${fn}" spellcheck="false"></textarea>`
-              )}
+                  `<textarea class="code-editor" data-file="${escapeHtml(fn)}" aria-label="Editor de código del ejercicio ${escapeHtml(ex.title)}, archivo ${escapeHtml(fn)}" spellcheck="false"></textarea>`
+              )
+              .join("")}
             <pre class="code-output hidden" role="log" aria-live="polite" aria-atomic="false"></pre>
             <div class="debug-panel hidden" role="region" aria-label="Depurador paso a paso"></div>
             <div class="judge-error-alert sr-only" role="alert"></div>
@@ -283,7 +373,7 @@
           </div>
           ${
             hasHints
-              ? html`<div class="hints-section" aria-label="Pistas progresivas">
+              ? `<div class="hints-section" aria-label="Pistas progresivas">
                   <div class="hints-controls">
                     <button type="button" class="code-btn hint-btn">💡 Pedir pista (0/${hints.length})</button>
                     <span class="hints-status" role="status" aria-live="polite"></span>
@@ -295,7 +385,7 @@
           ${
             solutionText
               ? hasHints
-                ? html`<div class="solution-gate">
+                ? `<div class="solution-gate">
                     <p class="solution-gate-msg" role="status" aria-live="polite"></p>
                     <button type="button" class="code-btn unlock-solution-btn hidden">🔓 Confirmar y ver solución oficial</button>
                     <details class="exercise-solution hidden">
@@ -305,18 +395,18 @@
                           <span>Solución oficial</span>
                           <button type="button" class="code-btn load-solution-btn">Cargar en el editor</button>
                         </div>
-                        <pre class="solution-code"><code>${html.python(solutionText)}</code></pre>
+                        <pre class="solution-code"><code>${solutionText ? highlightPython(solutionText) : "Pulsa para cargar la solución oficial..."}</code></pre>
                       </div>
                     </details>
                   </div>`
-                : html`<details class="exercise-solution">
+                : `<details class="exercise-solution">
                     <summary class="solution-toggle">Ver respuesta estándar</summary>
                     <div class="solution-body">
                       <div class="solution-header">
                         <span>Respuesta estándar</span>
                         <button type="button" class="code-btn load-solution-btn">Cargar en el editor</button>
                       </div>
-                      <pre class="solution-code"><code>${html.python(solutionText)}</code></pre>
+                      <pre class="solution-code"><code>${solutionText ? highlightPython(solutionText) : "Pulsa para cargar la solución oficial..."}</code></pre>
                     </div>
                   </details>`
               : ""
@@ -348,7 +438,7 @@
             PyBook.renderDebugPanel(debugPanel, curCode, res);
           } catch (err) {
             debugPanel.classList.remove("hidden");
-            debugPanel.innerHTML = html`<div class="debug-empty" role="alert">Error al trazar: ${err.message || String(err)}</div>`;
+            debugPanel.innerHTML = `<div class="debug-empty" role="alert">Error al trazar: ${escapeHtml(err.message || String(err))}</div>`;
           } finally {
             debugBtn.disabled = false;
             debugBtn.textContent = "🔍 Paso a paso";
@@ -372,9 +462,10 @@
 
         if (hintsListEl) {
           hintsListEl.classList.toggle("hidden", used === 0);
-          hintsListEl.innerHTML = html`${hints
+          hintsListEl.innerHTML = hints
             .slice(0, used)
-            .map((h) => html`<li>${html.exerciseText(h)}</li>`)}`;
+            .map((h) => `<li>${h}</li>`)
+            .join("");
         }
         if (hintBtn) {
           hintBtn.textContent = used < hints.length
@@ -412,12 +503,18 @@
           });
         }
         if (unlockSolutionBtn && solutionDetailsEl) {
-          unlockSolutionBtn.addEventListener("click", () => {
+          unlockSolutionBtn.addEventListener("click", async () => {
             solutionDetailsEl.dataset.confirmed = "true";
             solutionDetailsEl.classList.remove("hidden");
             solutionDetailsEl.open = true;
             unlockSolutionBtn.classList.add("hidden");
             markSolutionUsed(ex.id);
+            const entry = await loadExerciseSolution(ex);
+            const codeEl = solutionDetailsEl.querySelector(".solution-code code");
+            if (entry && codeEl) {
+              solutionText = formatSolutionEntry(entry);
+              codeEl.innerHTML = highlightPython(solutionText);
+            }
           });
         }
       }
@@ -461,11 +558,24 @@
         });
       }
 
+      if (solutionDetailsEl && !hasHints) {
+        solutionDetailsEl.addEventListener("toggle", async () => {
+          if (!solutionDetailsEl.open || solutionText) return;
+          const entry = await loadExerciseSolution(ex);
+          const codeEl = solutionDetailsEl.querySelector(".solution-code code");
+          if (entry && codeEl) {
+            solutionText = formatSolutionEntry(entry);
+            codeEl.innerHTML = highlightPython(solutionText);
+          }
+        });
+      }
       if (loadSolutionBtn) {
-        loadSolutionBtn.addEventListener("click", () => {
+        loadSolutionBtn.addEventListener("click", async () => {
           markSolutionUsed(ex.id);
-          if (isMulti && ex.solutionFiles) {
-            Object.entries(ex.solutionFiles).forEach(([fn, code]) => {
+          const entry = await loadExerciseSolution(ex);
+          if (!entry) return;
+          if (isMulti && entry.solutionFiles) {
+            Object.entries(entry.solutionFiles).forEach(([fn, code]) => {
               if (editors[fn]) {
                 editors[fn].ta.value = code;
                 editors[fn].api.sync();
@@ -473,9 +583,10 @@
               }
             });
           } else {
-            editors[mainFile].ta.value = ex.solution;
+            const solCode = entry.solution || "";
+            editors[mainFile].ta.value = solCode;
             editors[mainFile].api.sync();
-            saveExerciseDraft(editors[mainFile].draftKey, ex.solution);
+            saveExerciseDraft(editors[mainFile].draftKey, solCode);
           }
           outputEl.classList.add("hidden");
           reportEl.classList.add("hidden");
@@ -566,7 +677,7 @@
         try {
           if (errorAlertEl) errorAlertEl.textContent = "";
           reportEl.classList.remove("hidden");
-          reportEl.innerHTML = html`<div class="judge-section-title">Evaluando código y casos de prueba...</div>`;
+          reportEl.innerHTML = `<div class="judge-section-title">Evaluando código y casos de prueba...</div>`;
           const { mainCode, files } = getPayloadFiles();
           const testResults = [];
 
@@ -638,7 +749,7 @@
                 : "is-warn"
             : "";
           const styleSectionHtml = styleReport
-            ? html`
+            ? `
             <div class="judge-section judge-style-section">
               <div class="judge-section-title">
                 3. Estilo y diseño (PEP 8 · tipo style50)
@@ -646,12 +757,13 @@
               </div>
               ${
                 styleReport.issues.length === 0
-                  ? html`<div class="judge-item"><span aria-hidden="true">✨</span> Código limpio, legible y alineado con PEP 8.</div>`
-                  : html`<ul class="judge-list">${styleReport.issues
+                  ? `<div class="judge-item"><span aria-hidden="true">✨</span> Código limpio, legible y alineado con PEP 8.</div>`
+                  : `<ul class="judge-list">${styleReport.issues
                       .map(
                         (it) =>
-                          html`<li class="judge-item"><span aria-hidden="true">${it.severity === "warn" ? "⚠️" : "💡"}</span> ${it.message}</li>`
-                      )}</ul>`
+                          `<li class="judge-item"><span aria-hidden="true">${it.severity === "warn" ? "⚠️" : "💡"}</span> ${escapeHtml(it.message)}</li>`
+                      )
+                      .join("")}</ul>`
               }
             </div>`
             : "";
@@ -666,27 +778,28 @@
                 ? `Prueba ${firstFailIdx + 1} de ${testResults.length} fallida: esperado ${firstFail.expected}, obtenido ${firstFail.actual}`
                 : "Revisión de código no aprobada. Revisa los requisitos.";
 
-          reportEl.innerHTML = html`
-            <div class="judge-summary ${allTestsOk && allAstOk ? "is-ok" : "is-fail"}" role="status" aria-live="polite">${summaryText}</div>
+          reportEl.innerHTML = `
+            <div class="judge-summary ${allTestsOk && allAstOk ? "is-ok" : "is-fail"}" role="status" aria-live="polite">${escapeHtml(summaryText)}</div>
             <div class="judge-section">
               <div class="judge-section-title">1. Resultados (Casos de prueba)</div>
               <ul class="judge-list">
                 ${testResults
                   .map(
-                    (r) => html`
+                    (r) => `
                   <li class="judge-item">
-                    <div><span aria-hidden="true">${r.passed ? "✅" : "❌"}</span> <span class="sr-only">${r.passed ? "Aprobado:" : "Fallido:"}</span> ${r.label}${r.hidden ? html` <span class="judge-hidden-tag">Caso oculto</span>` : ""}</div>
+                    <div><span aria-hidden="true">${r.passed ? "✅" : "❌"}</span> <span class="sr-only">${r.passed ? "Aprobado:" : "Fallido:"}</span> ${escapeHtml(r.label)}${r.hidden ? ' <span class="judge-hidden-tag">Caso oculto</span>' : ""}</div>
                     ${
                       r.passed
                         ? ""
-                        : html`<div class="judge-item-details">${
+                        : `<div class="judge-item-details">${
                             r.inputs.length
-                              ? html`Entrada: ${r.inputs.join(", ")}\n`
+                              ? `Entrada: ${escapeHtml(r.inputs.join(", "))}\n`
                               : ""
-                          }Esperado: ${r.expected}\nObtenido: ${r.actual}</div>`
+                          }Esperado: ${escapeHtml(r.expected)}\nObtenido: ${escapeHtml(r.actual)}</div>`
                     }
                   </li>`
-                  )}
+                  )
+                  .join("")}
               </ul>
             </div>
             <div class="judge-section">
@@ -694,17 +807,20 @@
               <ul class="judge-list">
                 ${astResults
                   .map(
-                    (a) => html`
+                    (a) => `
                   <li class="judge-item">
-                    <span aria-hidden="true">${a.ok ? "✅" : "❌"}</span> <span class="sr-only">${a.ok ? "Aprobado:" : "Fallido:"}</span> ${html.codeMessage(a.message)}
+                    <span aria-hidden="true">${a.ok ? "✅" : "❌"}</span> <span class="sr-only">${a.ok ? "Aprobado:" : "Fallido:"}</span> ${escapeHtml(a.message).replace(/`([^`]+)`/g, "<code>$1</code>")}
                   </li>`
-                  )}
+                  )
+                  .join("")}
               </ul>
             </div>
             ${styleSectionHtml}
           `;
         } catch (err) {
-          reportEl.innerHTML = html`<div class="judge-item" role="alert"><span aria-hidden="true">❌</span> <span class="sr-only">Error:</span> Error al evaluar: ${err.message || String(err)}</div>`;
+          reportEl.innerHTML = `<div class="judge-item" role="alert"><span aria-hidden="true">❌</span> <span class="sr-only">Error:</span> Error al evaluar: ${escapeHtml(
+            err.message || String(err)
+          )}</div>`;
         } finally {
           checkBtn.disabled = false;
           checkBtn.removeAttribute("aria-busy");

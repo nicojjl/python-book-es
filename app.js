@@ -221,7 +221,13 @@
 
     const handleHash = () => {
       const hashId = window.location.hash.replace(/^#/, "");
-      PyBook.render.renderChapter(hashId || chapters[0]?.id);
+      let targetId = hashId;
+      if (!targetId && new URLSearchParams(window.location.search).get("continue") === "1") {
+        const last = PyBook.storage.get("pybook_last_chapter_v1", "");
+        const completed = PyBook.storage.get("pybook_progress", []);
+        targetId = last || (Array.isArray(completed) && completed[completed.length - 1]) || "";
+      }
+      PyBook.render.renderChapter(targetId || chapters[0]?.id);
     };
 
     window.addEventListener("hashchange", handleHash);

@@ -214,4 +214,11 @@ Alcance: `app.js` y todos los JavaScript bajo `js/`, incluidos `js/widgets/`. Se
 | `js/app/nav.js:8` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:4e2a3f9ad96b3a3d536c --> |
 | `js/app/render.js:82` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:440c7e65ccfb116619ec --> |
 | `js/app/render.js:387` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:db961108bcd2c7f92e45 --> |
-| `js/app/render.js:517` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:a516a4e4ef14ccba378e --> |
+
+| `js/app/render.js:518` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:e039b89bb9b5efb1bf5d --> |
+| `js/judge.js:310` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:595137d9a99733c66597 --> |
+| `js/judge.js:465` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:566b45559fb05ed86e90 --> |
+| `js/judge.js:516` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:6c0ccbaf048f686a6065 --> |
+| `js/judge.js:568` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:a5a4e30baf56fe842803 --> |
+| `js/judge.js:781` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:498067141a8a45f76db1 --> |
+

@@ -2,9 +2,9 @@
 <html lang="es" data-theme="paper">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none'" />
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lectura en Inglés A1 · U1-L1: Primer contacto</title>
   <link rel="icon" href="data:," />
   <link rel="stylesheet" href="css/themes.css" />
@@ -17,11 +17,11 @@
   <header class="topbar">
     <div class="topbar-title">Lectura en Inglés A1 · U1-L1: Primer contacto</div>
     <div class="topbar-controls">
-      <a class="ctrl-btn" href="../index.html" style="text-decoration:none;">← Python 3</a>
-      <nav aria-label="Lecciones de la Unidad 1" style="display:flex;gap:6px;flex-wrap:wrap;">
-        <a class="ctrl-btn" data-nav-lesson="a1-u1-l1" href="index.html" aria-current="page" style="text-decoration:none;border-color:var(--accent);font-weight:700;">L1</a>
-        <a class="ctrl-btn" data-nav-lesson="a1-u1-l2" href="a1-u1-l2.html" style="text-decoration:none;">L2</a>
-        <a class="ctrl-btn" data-nav-lesson="a1-u1-l3" href="a1-u1-l3.html" style="text-decoration:none;">L3</a>
+      <a class="ctrl-btn" href="../index.html">← Python 3</a>
+      <nav aria-label="Lecciones de la Unidad 1" class="lesson-nav-inline">
+        <a class="ctrl-btn" data-nav-lesson="a1-u1-l1" href="index.html" aria-current="page">L1</a>
+        <a class="ctrl-btn" data-nav-lesson="a1-u1-l2" href="a1/u1-l2.html">L2</a>
+        <a class="ctrl-btn" data-nav-lesson="a1-u1-l3" href="a1/u1-l3.html">L3</a>
       </nav>
       <label class="sr-only" for="theme-select">Tema visual</label>
       <select id="theme-select" class="ctrl-select" aria-label="Tema visual">
@@ -66,15 +66,15 @@
       <!-- 1. Calentamiento Leitner (3 min) -->
       <section class="stage-card" aria-labelledby="stage-1">
         <span class="stage-badge">1 · Calentamiento (3 min) · Repaso Leitner</span>
-        <h2 id="stage-1" style="margin-top: 4px;">Vocabulario en memoria</h2>
-        <div id="leitner-warmup-status" class="status-bar" style="margin-top: 0;"></div>
+        <h2 id="stage-1" class="stage-heading">Vocabulario en memoria</h2>
+        <div id="leitner-warmup-status" class="status-bar" class="mt-0"></div>
         <div id="leitner-warmup-list" class="leitner-warmup-list"></div>
       </section>
 
       <!-- 2. Pre-lectura (2 min) -->
       <section class="stage-card" aria-labelledby="stage-2">
         <span class="stage-badge">2 · Pre-lectura (2 min)</span>
-        <h2 id="stage-2" style="margin-top: 4px;">Predice antes de leer</h2>
+        <h2 id="stage-2" class="stage-heading">Predice antes de leer</h2>
         <label for="pre-read-input">Vas a leer 3 microtextos de un mismo lugar (el Central Tech Hub): un cartel de recepción, una tarjeta de visitante y una pantalla de registro. ¿Qué 3 datos concretos esperas encontrar?</label>
         <textarea id="pre-read-input" class="reading-textarea" rows="2" placeholder="Ej.: horario de apertura, número de piso o laboratorio, botones de acción..."></textarea>
         <button type="button" class="ctrl-btn" data-reveal-target="pre-read-model" data-label-show="👁 Ver pistas de pre-lectura" data-label-hide="Ocultar pistas">👁 Ver pistas de pre-lectura</button>
@@ -86,19 +86,19 @@
       <!-- Mini nota gramatical para leer (3 líneas) -->
       <section class="stage-card" aria-labelledby="stage-gram">
         <span class="stage-badge">Clave para leer · Verbo to be</span>
-        <h2 id="stage-gram" style="margin-top: 4px;">Cómo leer <code>am / is / are</code></h2>
-        <p style="margin: 0 0 6px;">En inglés, el verbo <em>ser/estar</em> cambia según la persona: <code>I am</code> (yo soy/estoy), <code>you are</code> (tú eres/estás), <code>he is</code> (él es/está), <code>she is</code> (ella es/está) e <code>it is</code> (eso es/está).</p>
-        <p style="margin: 0;">No necesitas memorizar reglas para escribir: basta con reconocer quién es el sujeto cuando lees una frase.</p>
+        <h2 id="stage-gram" class="stage-heading">Cómo leer <code>am / is / are</code></h2>
+        <p class="mb-xs">En inglés, el verbo <em>ser/estar</em> cambia según la persona: <code>I am</code> (yo soy/estoy), <code>you are</code> (tú eres/estás), <code>he is</code> (él es/está), <code>she is</code> (ella es/está) e <code>it is</code> (eso es/está).</p>
+        <p class="m-0">No necesitas memorizar reglas para escribir: basta con reconocer quién es el sujeto cuando lees una frase.</p>
       </section>
 
       <!-- 3. Lectura con glosas accesibles (8 min) -->
       <section class="stage-card" aria-labelledby="stage-3">
         <span class="stage-badge">3 · Lectura (8 min) · 8 palabras nuevas + 2 falsos amigos</span>
-        <h2 id="stage-3" style="margin-top: 4px;">Tres microtextos del Central Tech Hub</h2>
+        <h2 id="stage-3" class="stage-heading">Tres microtextos del Central Tech Hub</h2>
         <div class="reading-controls" role="toolbar" aria-label="Controles de lectura">
           <button type="button" id="toggle-clean-reading-btn" class="ctrl-btn" aria-pressed="false">📖 Modo lectura limpia</button>
         </div>
-        <p class="status-bar" style="margin-top: 0;">
+        <p class="status-bar" class="mt-0">
           Subrayado punteado = palabra nueva · Subrayado rojo = falso amigo. Abre cualquier glosa con clic, tap o teclado (<code>Enter</code>/<code>Espacio</code>) y ciérrala con <code>Escape</code>.
         </p>
 
@@ -135,7 +135,7 @@
       <!-- 4. Comprensión (6 min) -->
       <section class="stage-card" aria-labelledby="stage-4">
         <span class="stage-badge">4 · Comprensión (6 min) · 5 preguntas</span>
-        <h2 id="stage-4" style="margin-top: 4px;">Comprueba lo que leíste</h2>
+        <h2 id="stage-4" class="stage-heading">Comprueba lo que leíste</h2>
         <p>En la última pregunta, elige <em>True</em> si el texto confirma la frase, <em>False</em> si la contradice o <em>Not Given</em> si no permite decidir. Selecciona el texto de respaldo o «No aparece en el texto». Los textos A, B y C siguen el orden de lectura.</p>
 
         <fieldset class="quiz-question" data-answer="b">
@@ -185,7 +185,7 @@
       <!-- 5. Vocabulario (4 min) -->
       <section class="stage-card" aria-labelledby="stage-5">
         <span class="stage-badge">5 · Vocabulario (4 min) · 8 palabras nuevas + 2 falsos amigos</span>
-        <h2 id="stage-5" style="margin-top: 4px;">Palabras clave y colocaciones</h2>
+        <h2 id="stage-5" class="stage-heading">Palabras clave y colocaciones</h2>
         <div class="vocab-grid">
           <div class="vocab-card" data-vocab-term="welcome" data-vocab-es="bienvenido/a"><div class="vocab-word">welcome</div><div class="vocab-es">bienvenido/a</div><div class="vocab-colloc">welcome to + lugar</div><div class="vocab-ex">Welcome to Central Tech Hub!</div></div>
           <div class="vocab-card" data-vocab-term="open" data-vocab-es="abierto/a (o abrir)"><div class="vocab-word">open</div><div class="vocab-es">abierto/a (o abrir)</div><div class="vocab-colloc">open from 8 to 18</div><div class="vocab-ex">The office is open from 8 to 18.</div></div>
@@ -195,37 +195,37 @@
           <div class="vocab-card" data-vocab-term="name" data-vocab-es="nombre"><div class="vocab-word">name</div><div class="vocab-es">nombre</div><div class="vocab-colloc">visitor name</div><div class="vocab-ex">Verify your visitor name.</div></div>
           <div class="vocab-card" data-vocab-term="save" data-vocab-es="guardar"><div class="vocab-word">save</div><div class="vocab-es">guardar</div><div class="vocab-colloc">save profile</div><div class="vocab-ex">Verify your name and Save.</div></div>
           <div class="vocab-card" data-vocab-term="close" data-vocab-es="cerrar"><div class="vocab-word">close</div><div class="vocab-es">cerrar</div><div class="vocab-colloc">close menu</div><div class="vocab-ex">Menu: Open, Save or Close.</div></div>
-          <div class="vocab-card" data-vocab-term="library" data-vocab-es="biblioteca (NO librería)"><div class="vocab-word">library <span style="font-size:0.75rem;color:var(--danger);">(trampa)</span></div><div class="vocab-es">biblioteca (NO librería)</div><div class="vocab-colloc">digital library</div><div class="vocab-ex">The digital library is on Floor 2.</div></div>
-          <div class="vocab-card" data-vocab-term="exit" data-vocab-es="salida (NO éxito)"><div class="vocab-word">exit <span style="font-size:0.75rem;color:var(--danger);">(trampa)</span></div><div class="vocab-es">salida (NO éxito)</div><div class="vocab-colloc">emergency exit</div><div class="vocab-ex">The exit is on Floor 1.</div></div>
+          <div class="vocab-card" data-vocab-term="library" data-vocab-es="biblioteca (NO librería)"><div class="vocab-word">library <span class="trap-tag">(trampa)</span></div><div class="vocab-es">biblioteca (NO librería)</div><div class="vocab-colloc">digital library</div><div class="vocab-ex">The digital library is on Floor 2.</div></div>
+          <div class="vocab-card" data-vocab-term="exit" data-vocab-es="salida (NO éxito)"><div class="vocab-word">exit <span class="trap-tag">(trampa)</span></div><div class="vocab-es">salida (NO éxito)</div><div class="vocab-colloc">emergency exit</div><div class="vocab-ex">The exit is on Floor 1.</div></div>
         </div>
-        <div style="margin-top: 12px;">
+        <div class="mt-sm">
           <button type="button" id="save-all-vocab-btn" class="ctrl-btn">🧠 Guardar las 10 tarjetas en Leitner</button>
-          <span id="save-vocab-status" class="status-bar" style="margin-left: 10px;"></span>
+          <span id="save-vocab-status" class="status-bar" class="ml-sm"></span>
         </div>
       </section>
 
       <!-- 6. Cierre (2 min) -->
       <section class="stage-card" aria-labelledby="stage-6">
         <span class="stage-badge">6 · Cierre (2 min) · Resumen en español</span>
-        <h2 id="stage-6" style="margin-top: 4px;">Resume lo leído en una frase</h2>
+        <h2 id="stage-6" class="stage-heading">Resume lo leído en una frase</h2>
         <label for="summary-input">Escribe en español (1 frase) qué información entrega el conjunto de los tres textos:</label>
         <textarea id="summary-input" class="reading-textarea" rows="2" placeholder="Escribe tu resumen en español antes de revelar el modelo..."></textarea>
         <button type="button" class="ctrl-btn" data-reveal-target="summary-model" data-requires-input="summary-input" data-min-chars="12" data-hint-el="summary-hint" data-label-show="👁 Revelar resumen modelo" data-label-hide="Ocultar resumen modelo">👁 Revelar resumen modelo</button>
-        <div id="summary-hint" class="status-bar" style="color:var(--danger);" aria-live="polite"></div>
+        <div id="summary-hint" class="status-bar" class="trap-color" aria-live="polite"></div>
         <div id="summary-model" class="model-reveal">
           <strong>Resumen modelo:</strong> Los tres textos guían la llegada de Ana Soto (estudiante visitante #42, con tutor Luis Pérez en Lab 4) al Central Tech Hub: indican el horario de 8 a 18, la biblioteca digital en el piso 2, la salida en el piso 1 y cómo verificar y guardar su nombre en el kiosco.
         </div>
       </section>
 
-      <nav aria-label="Navegación entre lecciones" style="display:flex;justify-content:flex-end;margin-top:20px;">
-        <a class="ctrl-btn" href="a1-u1-l2.html" style="text-decoration:none;font-weight:700;">Siguiente: A1 · U1-L2 (Números y etiquetas) →</a>
+      <nav aria-label="Navegación entre lecciones" class="lesson-pager-end">
+        <a class="ctrl-btn" href="a1/u1-l2.html">Siguiente: A1 · U1-L2 (Números y etiquetas) →</a>
       </nav>
 
-      <footer class="stage-card" aria-label="Respaldo de progreso de lectura" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;">
+      <footer class="stage-card" aria-label="Respaldo de progreso de lectura" class="lesson-complete-row">
         <button type="button" id="readbook-export-btn" class="ctrl-btn">💾 Exportar progreso (Inglés)</button>
         <button type="button" id="readbook-import-btn" class="ctrl-btn">📂 Importar progreso (Inglés)</button>
         <input type="file" id="readbook-import-file" accept="application/json,.json" class="sr-only" aria-label="Seleccionar archivo JSON de respaldo de lectura" />
-        <span id="readbook-backup-status" class="status-bar" style="margin-top:0;" aria-live="polite"></span>
+        <span id="readbook-backup-status" class="status-bar mt-0" aria-live="polite"></span>
       </footer>
     </article>
   </main>

@@ -129,6 +129,33 @@
     const prevDesc = textarea.getAttribute("aria-describedby");
     textarea.setAttribute("aria-describedby", prevDesc ? `${prevDesc} ${helpId}` : helpId);
 
+        textarea.setAttribute("autocapitalize", "off");
+    textarea.setAttribute("autocorrect", "off");
+    textarea.setAttribute("autocomplete", "off");
+    textarea.setAttribute("spellcheck", "false");
+    const symBar = document.createElement("div");
+    symBar.className = "code-symbol-bar";
+    symBar.setAttribute("role", "toolbar");
+    symBar.setAttribute("aria-label", "Símbolos rápidos de Python");
+    [":", "(", ")", "[", "]", "{", "}", "\"", "\x27", "_", "#"].forEach((sym) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "code-symbol-btn";
+      b.textContent = sym;
+      b.setAttribute("aria-label", "Insertar " + sym);
+      b.addEventListener("mousedown", (ev) => ev.preventDefault());
+      b.addEventListener("click", () => {
+        const val = textarea.value;
+        const start = textarea.selectionStart;
+        const end = textarea.selectionEnd;
+        textarea.focus();
+        textarea.value = val.slice(0, start) + sym + val.slice(end);
+        textarea.selectionStart = textarea.selectionEnd = start + sym.length;
+        textarea.dispatchEvent(new Event("input", { bubbles: true }));
+      });
+      symBar.appendChild(b);
+    });
+    wrap.appendChild(symBar);
     const syncScroll = () => {
       pre.scrollTop = textarea.scrollTop;
       pre.scrollLeft = textarea.scrollLeft;

@@ -55,3 +55,11 @@ jobs:
 
       - name: Comprobar el libro en el navegador
         run: npm run test:browser
+
+      - name: Subir informe HTML de Playwright
+        if: always()
+        uses: actions/upload-artifact@b4b15b8c7c6ac21208fcf60039d803d7dc981619 # v4.4.3
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 14

@@ -22,6 +22,7 @@ export function getLazyAssetList(manifest) {
   for (const mod of manifest.modules || []) {
     for (const f of mod.files || []) set.add(f);
     if (mod.exerciseFile) set.add(mod.exerciseFile);
+    if (mod.solutionFile) set.add(mod.solutionFile);
   }
   if (manifest.extraExerciseFile) set.add(manifest.extraExerciseFile);
   for (const wf of Object.values(manifest.widgetFiles || {})) set.add(wf);
@@ -30,7 +31,6 @@ export function getLazyAssetList(manifest) {
   }
   if (fs.existsSync(path.join(ROOT, "data/search-index.json"))) {
     set.add("data/search-index.json");
-    set.add("js/search.worker.mjs");
   }
   return [...set].sort();
 }

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Lectura en Inglés A1 · U1-L2: Números, saludos y directorio</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="../css/themes.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/lectura.css" />
+</head>
+<body data-lesson-id="a1-u1-l2">
+  <div id="a11y-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-title">Lectura en Inglés A1 · U1-L2: Números, saludos y directorio</div>
+    <div class="topbar-controls">
+      <a class="ctrl-btn" href="../../index.html" style="text-decoration:none;">← Python 3</a>
+      <nav aria-label="Lecciones de la Unidad 1" style="display:flex;gap:6px;flex-wrap:wrap;">
+        <a class="ctrl-btn" data-nav-lesson="a1-u1-l1" href="../index.html" style="text-decoration:none;">L1</a>
+        <a class="ctrl-btn" data-nav-lesson="a1-u1-l2" href="u1-l2.html" aria-current="page" style="text-decoration:none;border-color:var(--accent);font-weight:700;">L2</a>
+        <a class="ctrl-btn" data-nav-lesson="a1-u1-l3" href="u1-l3.html" style="text-decoration:none;">L3</a>
+      </nav>
+      <label class="sr-only" for="theme-select">Tema visual</label>
+      <select id="theme-select" class="ctrl-select" aria-label="Tema visual">
+        <option value="paper">Tema: Papel</option>
+        <option value="light">Tema: Claro</option>
+        <option value="coal">Tema: Carbón</option>
+        <option value="ayu">Tema: Ayu</option>
+      </select>
+      <label class="sr-only" for="fov-select">Ancho de lectura</label>
+      <select id="fov-select" class="ctrl-select" aria-label="Ancho de lectura (FOV)">
+        <option value="0.75">Ancho: 0.75×</option>
+        <option value="1" selected>Ancho: 1.0×</option>
+        <option value="1.25">Ancho: 1.25×</option>
+        <option value="1.5">Ancho: 1.5×</option>
+        <option value="full">Ancho: Max</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="content-area">
+    <article class="lesson-article">
+      <h1>Nivel A1 · Unidad 1 · Lección 2: Números 0–100, saludos y directorio</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span>⏱ 25 minutos</span>
+          <span>📖 Nivel A1 · 3 microtextos emparejados (~95 palabras)</span>
+          <span>🎯 Solo lectura · Prerrequisito: A1 U1-L1</span>
+        </div>
+        <strong>Al terminar esta lección podrás:</strong>
+        <ul>
+          <li>Escanear números de sala, escritorio y edificio en un directorio y una tarjeta de acceso.</li>
+          <li>Reconocer saludos básicos (<code>Good morning</code>) y frases con <code>I am / you are / he is / she is</code>.</li>
+          <li>Evitar el falso amigo <code>actually</code> (<em>en realidad</em>, no <em>actualmente</em>).</li>
+        </ul>
+      </section>
+
+      <p class="lesson-hook">
+        Ya tienes tu credencial en el Central Tech Hub, pero ahora debes ubicar tu escritorio en un edificio de varios pisos, leer el código de acceso Wi-Fi y revisar un aviso en pantalla. Un detalle con la palabra <code>actually</code> puede cambiar por completo lo que entiendes sobre el costo del servicio.
+      </p>
+
+      <!-- 1. Calentamiento Leitner -->
+      <section class="stage-card" aria-labelledby="stage-1">
+        <span class="stage-badge">1 · Calentamiento (3 min) · Repaso Leitner</span>
+        <h2 id="stage-1" style="margin-top: 4px;">Vocabulario de lecciones anteriores</h2>
+        <div id="leitner-warmup-status" class="status-bar" style="margin-top: 0;"></div>
+        <div id="leitner-warmup-list" class="leitner-warmup-list"></div>
+      </section>
+
+      <!-- 2. Pre-lectura -->
+      <section class="stage-card" aria-labelledby="stage-2">
+        <span class="stage-badge">2 · Pre-lectura (2 min)</span>
+        <h2 id="stage-2" style="margin-top: 4px;">Predice antes de leer</h2>
+        <label for="pre-read-input">Vas a leer un directorio del edificio, una tarjeta de escritorio y una notificación del portal. ¿Qué números o etiquetas esperas encontrar?</label>
+        <textarea id="pre-read-input" class="reading-textarea" rows="2" placeholder="Ej.: número de escritorio, código Wi-Fi, sala de soporte..."></textarea>
+        <button type="button" class="ctrl-btn" data-reveal-target="pre-read-model" data-label-show="👁 Ver pistas de pre-lectura" data-label-hide="Ocultar pistas">👁 Ver pistas de pre-lectura</button>
+        <div id="pre-read-model" class="model-reveal">
+          <strong>Qué buscar al escanear:</strong> números de sala y escritorio (0–100), la palabra <code>free</code> (gratis/libre) y botones de ayuda o siguiente paso (<code>Help</code>, <code>Next</code>).
+        </div>
+      </section>
+
+      <!-- 3. Lectura -->
+      <section class="stage-card" aria-labelledby="stage-3">
+        <span class="stage-badge">3 · Lectura (8 min) · 8 palabras nuevas + 1 falso amigo</span>
+        <h2 id="stage-3" style="margin-top: 4px;">Directorio, escritorio y aviso del portal</h2>
+        <div class="reading-controls" role="toolbar" aria-label="Controles de lectura">
+          <button type="button" id="toggle-clean-reading-btn" class="ctrl-btn" aria-pressed="false">📖 Modo lectura limpia</button>
+        </div>
+        <p class="status-bar" style="margin-top: 0;">
+          Subrayado punteado = palabra nueva · Subrayado rojo = falso amigo · Subrayado gris = palabra vista en L1 (consulta suave).
+        </p>
+
+        <div class="microtexts-grid">
+          <div class="microtext-card">
+            <div class="microtext-label">Texto A · Directorio del edificio</div>
+            <div class="microtext-body" lang="en">
+              <p><strong><button type="button" class="gloss-btn" data-kind="new" data-term="Building" data-es="edificio" data-colloc="Building B">Building</button> B · Directory</strong></p>
+              <p>Good <button type="button" class="gloss-btn" data-kind="new" data-term="morning" data-es="mañana (saludo: buenos días)" data-colloc="Good morning">morning</button>! <button type="button" class="gloss-btn" data-kind="seen" data-term="Floor" data-es="piso / planta" data-colloc="on Floor 2">Floor</button> 2: Room 20 (Python Lab) and Room 30 (Support).</p>
+              <p><button type="button" class="gloss-btn" data-kind="new" data-term="Help" data-es="ayuda" data-colloc="Help desk">Help</button> <button type="button" class="gloss-btn" data-kind="new" data-term="desk" data-es="escritorio / mesón" data-colloc="help desk / desk 15">desk</button> is open from 9 to 17.</p>
+            </div>
+          </div>
+
+          <div class="microtext-card">
+            <div class="microtext-label">Texto B · Tarjeta de escritorio</div>
+            <div class="microtext-body" lang="en">
+              <p><strong>Desk <button type="button" class="gloss-btn" data-kind="new" data-term="number" data-es="número" data-colloc="desk number">Number</button>: 15</strong></p>
+              <p>Student: Ana Soto. She is at Desk 15 with <button type="button" class="gloss-btn" data-kind="seen" data-term="badge" data-es="credencial / tarjeta" data-colloc="visitor badge">badge</button> 42.</p>
+              <p>Tutor: Luis Pérez. He is in Room 30. Digital <button type="button" class="gloss-btn" data-kind="new" data-term="key" data-es="llave / clave" data-colloc="digital key">key</button>: 84.</p>
+              <p><button type="button" class="gloss-btn" data-kind="trap" data-term="Actually" data-es="en realidad / de hecho (NO actualmente)" data-colloc="actually, it is free" data-note="Actualmente se dice 'currently'.">Actually</button>, the Wi-Fi pass is <button type="button" class="gloss-btn" data-kind="new" data-term="free" data-es="gratis / libre" data-colloc="free Wi-Fi">free</button>.</p>
+            </div>
+          </div>
+
+          <div class="microtext-card">
+            <div class="microtext-label">Texto C · Notificación del portal (UI)</div>
+            <div class="microtext-body" lang="en">
+              <p><strong>Hello! I am Portal Guide.</strong></p>
+              <p>You are in Building B, Room 20. Your access code is 84. The central digital library is on Floor 2 and the office is open.</p>
+              <p>Buttons: [ <button type="button" class="gloss-btn" data-kind="new" data-term="Next" data-es="siguiente" data-colloc="Next step / Next">Next</button> ] · [ Help ] · [ Save ] · [ Close ].</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Comprensión -->
+      <section class="stage-card" aria-labelledby="stage-4">
+        <span class="stage-badge">4 · Comprensión (6 min) · 5 preguntas</span>
+        <h2 id="stage-4" style="margin-top: 4px;">Comprueba lo que leíste</h2>
+        <p>En la última pregunta, elige <em>True</em> si el texto confirma la frase, <em>False</em> si la contradice o <em>Not Given</em> si no permite decidir. Selecciona el texto de respaldo o «No aparece en el texto». Los textos A, B y C siguen el orden de lectura.</p>
+
+        <fieldset class="quiz-question" data-answer="c">
+          <legend>1. (Escaneo) ¿Qué número de sala corresponde al laboratorio de Python en el Texto A?</legend>
+          <label class="quiz-option" data-feedback="Incorrecto: 15 es el número de escritorio de Ana en el Texto B."><input type="radio" name="q1" value="a" /> Sala 15.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: Room 30 corresponde a Support (soporte), no al laboratorio de Python."><input type="radio" name="q1" value="b" /> Sala 30.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! El Texto A indica: 'Room 20 (Python Lab)'."><input type="radio" name="q1" value="c" /> Sala 20.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-answer="b">
+          <legend>2. (Falso amigo) En el Texto B, ¿qué significa «Actually, the Wi-Fi pass is free»?</legend>
+          <label class="quiz-option" data-feedback="Incorrecto: 'actualmente' en inglés es 'currently', no 'actually'."><input type="radio" name="q2" value="a" /> Actualmente, el pase Wi-Fi está vencido.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! 'Actually' significa 'en realidad / de hecho' y 'free' significa gratis."><input type="radio" name="q2" value="b" /> En realidad, el pase Wi-Fi es gratis.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: 'free' significa gratuito y el texto no menciona ningún pago."><input type="radio" name="q2" value="c" /> Normalmente, el pase Wi-Fi cuesta 84 dólares.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-answer="a">
+          <legend>3. (Detalle) Según los Textos B y C, ¿qué es el número 84?</legend>
+          <label class="quiz-option" data-feedback="¡Correcto! En B aparece como 'Digital key: 84' y en C como 'Your access code is 84'."><input type="radio" name="q3" value="a" /> La clave digital o código de acceso.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: el número de credencial de Ana es 42, no 84."><input type="radio" name="q3" value="b" /> El número de credencial de visitante.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: el edificio solo menciona Floor 2, no un piso 84."><input type="radio" name="q3" value="c" /> El número de piso del edificio B.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-answer="b">
+          <legend>4. (Gramática para leer) En el Texto B, ¿dónde está Luis Pérez?</legend>
+          <label class="quiz-option" data-feedback="Incorrecto: en Desk 15 está Ana ('She is at Desk 15')."><input type="radio" name="q4" value="a" /> En el escritorio 15 del edificio B.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! El Texto B dice 'Tutor: Luis Pérez. He is in Room 30'."><input type="radio" name="q4" value="b" /> En la sala 30 (soporte).</label>
+          <label class="quiz-option" data-feedback="Incorrecto: el texto no ubica a Luis en la sala 20."><input type="radio" name="q4" value="c" /> En la sala 20 (Python Lab).</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-answer="c" data-evidence="Texto C" data-evidence-options="Texto A|Texto B|Texto C|No aparece en el texto">
+          <legend>5. (True / False / Not Given) Para pasar al siguiente paso se pulsa Close.</legend>
+          <label class="quiz-option" data-feedback="Revisa el texto. El botón para avanzar es «Next»."><input type="radio" name="q5" value="a" /> Not Given</label>
+          <label class="quiz-option" data-feedback="Revisa el texto. El botón para avanzar es «Next»."><input type="radio" name="q5" value="b" /> True</label>
+          <label class="quiz-option" data-feedback="Correcto. El botón para avanzar es «Next»."><input type="radio" name="q5" value="c" /> False</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <button type="button" id="check-quiz-btn" class="ctrl-btn">✓ Comprobar respuestas</button>
+        <div id="quiz-summary" class="status-bar" aria-live="polite"></div>
+      </section>
+
+      <!-- 5. Vocabulario -->
+      <section class="stage-card" aria-labelledby="stage-5">
+        <span class="stage-badge">5 · Vocabulario (4 min) · 8 palabras nuevas + 1 falso amigo</span>
+        <h2 id="stage-5" style="margin-top: 4px;">Palabras clave y colocaciones</h2>
+        <div class="vocab-grid">
+          <div class="vocab-card" data-vocab-term="building" data-vocab-es="edificio"><div class="vocab-word">building</div><div class="vocab-es">edificio</div><div class="vocab-colloc">Building B</div><div class="vocab-ex">You are in Building B.</div></div>
+          <div class="vocab-card" data-vocab-term="morning" data-vocab-es="mañana"><div class="vocab-word">morning</div><div class="vocab-es">mañana</div><div class="vocab-colloc">Good morning</div><div class="vocab-ex">Good morning! The desk is open.</div></div>
+          <div class="vocab-card" data-vocab-term="help" data-vocab-es="ayuda"><div class="vocab-word">help</div><div class="vocab-es">ayuda</div><div class="vocab-colloc">Help desk</div><div class="vocab-ex">The Help desk is open from 9 to 17.</div></div>
+          <div class="vocab-card" data-vocab-term="desk" data-vocab-es="escritorio / mesón"><div class="vocab-word">desk</div><div class="vocab-es">escritorio / mesón</div><div class="vocab-colloc">Desk Number 15</div><div class="vocab-ex">She is at Desk 15.</div></div>
+          <div class="vocab-card" data-vocab-term="number" data-vocab-es="número"><div class="vocab-word">number</div><div class="vocab-es">número</div><div class="vocab-colloc">desk number</div><div class="vocab-ex">Desk Number: 15.</div></div>
+          <div class="vocab-card" data-vocab-term="key" data-vocab-es="llave / clave"><div class="vocab-word">key</div><div class="vocab-es">llave / clave</div><div class="vocab-colloc">digital key</div><div class="vocab-ex">Digital key: 84.</div></div>
+          <div class="vocab-card" data-vocab-term="free" data-vocab-es="gratis / libre"><div class="vocab-word">free</div><div class="vocab-es">gratis / libre</div><div class="vocab-colloc">free Wi-Fi</div><div class="vocab-ex">The Wi-Fi pass is free.</div></div>
+          <div class="vocab-card" data-vocab-term="next" data-vocab-es="siguiente"><div class="vocab-word">next</div><div class="vocab-es">siguiente</div><div class="vocab-colloc">Next button</div><div class="vocab-ex">Buttons: Next, Help, Save.</div></div>
+          <div class="vocab-card" data-vocab-term="actually" data-vocab-es="en realidad (NO actualmente)"><div class="vocab-word">actually <span style="font-size:0.75rem;color:var(--danger);">(trampa)</span></div><div class="vocab-es">en realidad (NO actualmente)</div><div class="vocab-colloc">Actually, it is free</div><div class="vocab-ex">Actually, the Wi-Fi pass is free.</div></div>
+        </div>
+        <div style="margin-top: 12px;">
+          <button type="button" id="save-all-vocab-btn" class="ctrl-btn">🧠 Guardar las 9 tarjetas en Leitner</button>
+          <span id="save-vocab-status" class="status-bar" style="margin-left: 10px;"></span>
+        </div>
+      </section>
+
+      <!-- 6. Cierre -->
+      <section class="stage-card" aria-labelledby="stage-6">
+        <span class="stage-badge">6 · Cierre (2 min) · Resumen en español</span>
+        <h2 id="stage-6" style="margin-top: 4px;">Resume lo leído en una frase</h2>
+        <label for="summary-input">Escribe en español (1 frase) la información clave de los tres textos:</label>
+        <textarea id="summary-input" class="reading-textarea" rows="2" placeholder="Escribe tu resumen en español antes de revelar el modelo..."></textarea>
+        <button type="button" class="ctrl-btn" data-reveal-target="summary-model" data-requires-input="summary-input" data-min-chars="12" data-hint-el="summary-hint" data-label-show="👁 Revelar resumen modelo" data-label-hide="Ocultar resumen modelo">👁 Revelar resumen modelo</button>
+        <div id="summary-hint" class="status-bar" style="color:var(--danger);" aria-live="polite"></div>
+        <div id="summary-model" class="model-reveal">
+          <strong>Resumen modelo:</strong> En el Edificio B (piso 2), el laboratorio de Python está en la sala 20 y soporte con Luis Pérez en la sala 30; Ana Soto tiene el escritorio 15 con clave digital 84 y pase Wi-Fi gratuito.
+        </div>
+      </section>
+
+      <nav aria-label="Navegación entre lecciones" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:20px;">
+        <a class="ctrl-btn" href="../index.html" style="text-decoration:none;">← Anterior: A1 · U1-L1</a>
+        <a class="ctrl-btn" href="u1-l3.html" style="text-decoration:none;font-weight:700;">Siguiente: A1 · U1-L3 (Correo y cierre U1) →</a>
+      </nav>
+
+      <footer class="stage-card" aria-label="Respaldo de progreso de lectura" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;">
+        <button type="button" id="readbook-export-btn" class="ctrl-btn">💾 Exportar progreso (Inglés)</button>
+        <button type="button" id="readbook-import-btn" class="ctrl-btn">📂 Importar progreso (Inglés)</button>
+        <input type="file" id="readbook-import-file" accept="application/json,.json" class="sr-only" aria-label="Seleccionar archivo JSON de respaldo de lectura" />
+        <span id="readbook-backup-status" class="status-bar" style="margin-top:0;" aria-live="polite"></span>
+      </footer>
+    </article>
+  </main>
+
+  <div id="gloss-popover" class="gloss-popover hidden" role="dialog" aria-modal="false" aria-label="Glosa de vocabulario"></div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/eval.js"></script>
+  <script src="../js/lectura-glosas.js"></script>
+</body>
+</html>

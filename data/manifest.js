@@ -415,6 +415,7 @@ window.BOOK_MANIFEST = {
         "BOOK_INTRO"
       ],
       "exerciseFile": null,
+      "solutionFile": null,
       "exerciseCount": 0,
       "chapterIds": [
         "portada"
@@ -432,6 +433,7 @@ window.BOOK_MANIFEST = {
         "MOD0_DATA"
       ],
       "exerciseFile": "data/exercises/mod-0.js",
+      "solutionFile": "data/solutions/mod-0.js",
       "exerciseCount": 9,
       "chapterIds": [
         "m0-leccion-1",
@@ -456,6 +458,7 @@ window.BOOK_MANIFEST = {
         "MOD1_PART2"
       ],
       "exerciseFile": "data/exercises/mod-1.js",
+      "solutionFile": "data/solutions/mod-1.js",
       "exerciseCount": 18,
       "chapterIds": [
         "m1-leccion-1",
@@ -481,6 +484,7 @@ window.BOOK_MANIFEST = {
         "MOD2_PART2"
       ],
       "exerciseFile": "data/exercises/mod-2.js",
+      "solutionFile": "data/solutions/mod-2.js",
       "exerciseCount": 12,
       "chapterIds": [
         "m2-leccion-1",
@@ -504,6 +508,7 @@ window.BOOK_MANIFEST = {
         "MOD3_PART2"
       ],
       "exerciseFile": "data/exercises/mod-3.js",
+      "solutionFile": "data/solutions/mod-3.js",
       "exerciseCount": 21,
       "chapterIds": [
         "m3-leccion-1",
@@ -530,6 +535,7 @@ window.BOOK_MANIFEST = {
         "MOD4_PART2"
       ],
       "exerciseFile": "data/exercises/mod-4.js",
+      "solutionFile": "data/solutions/mod-4.js",
       "exerciseCount": 15,
       "chapterIds": [
         "m4-leccion-1",
@@ -554,6 +560,7 @@ window.BOOK_MANIFEST = {
         "MOD5_PART2"
       ],
       "exerciseFile": "data/exercises/mod-5.js",
+      "solutionFile": "data/solutions/mod-5.js",
       "exerciseCount": 14,
       "chapterIds": [
         "m5-leccion-1",
@@ -577,6 +584,7 @@ window.BOOK_MANIFEST = {
         "MOD6_PART2"
       ],
       "exerciseFile": "data/exercises/mod-6.js",
+      "solutionFile": "data/solutions/mod-6.js",
       "exerciseCount": 13,
       "chapterIds": [
         "m6-leccion-1",
@@ -600,6 +608,7 @@ window.BOOK_MANIFEST = {
         "MOD7_PART2"
       ],
       "exerciseFile": "data/exercises/mod-7.js",
+      "solutionFile": "data/solutions/mod-7.js",
       "exerciseCount": 18,
       "chapterIds": [
         "m7-leccion-1",
@@ -626,6 +635,7 @@ window.BOOK_MANIFEST = {
         "MOD8_PART2"
       ],
       "exerciseFile": "data/exercises/mod-8.js",
+      "solutionFile": "data/solutions/mod-8.js",
       "exerciseCount": 17,
       "chapterIds": [
         "m8-leccion-1",
@@ -651,6 +661,7 @@ window.BOOK_MANIFEST = {
         "MOD9_PART2"
       ],
       "exerciseFile": "data/exercises/mod-9.js",
+      "solutionFile": "data/solutions/mod-9.js",
       "exerciseCount": 17,
       "chapterIds": [
         "m9-leccion-1",
@@ -675,6 +686,7 @@ window.BOOK_MANIFEST = {
         "MOD10_PART2"
       ],
       "exerciseFile": "data/exercises/mod-10.js",
+      "solutionFile": "data/solutions/mod-10.js",
       "exerciseCount": 9,
       "chapterIds": [
         "m10-leccion-1",
@@ -695,6 +707,7 @@ window.BOOK_MANIFEST = {
         "MOD11_DATA"
       ],
       "exerciseFile": "data/exercises/mod-11.js",
+      "solutionFile": "data/solutions/mod-11.js",
       "exerciseCount": 9,
       "chapterIds": [
         "m11-leccion-1",
@@ -716,6 +729,7 @@ window.BOOK_MANIFEST = {
         "MOD12_DATA"
       ],
       "exerciseFile": "data/exercises/mod-12.js",
+      "solutionFile": "data/solutions/mod-12.js",
       "exerciseCount": 15,
       "chapterIds": [
         "m12-leccion-1",
@@ -739,6 +753,7 @@ window.BOOK_MANIFEST = {
         "MOD13_DATA"
       ],
       "exerciseFile": "data/exercises/mod-13.js",
+      "solutionFile": "data/solutions/mod-13.js",
       "exerciseCount": 16,
       "chapterIds": [
         "m13-leccion-1",
@@ -763,6 +778,7 @@ window.BOOK_MANIFEST = {
         "MOD14_DATA"
       ],
       "exerciseFile": "data/exercises/mod-14.js",
+      "solutionFile": "data/solutions/mod-14.js",
       "exerciseCount": 16,
       "chapterIds": [
         "m14-leccion-1",
@@ -787,6 +803,7 @@ window.BOOK_MANIFEST = {
         "MOD15_DATA"
       ],
       "exerciseFile": "data/exercises/mod-15.js",
+      "solutionFile": "data/solutions/mod-15.js",
       "exerciseCount": 17,
       "chapterIds": [
         "m15-leccion-1",
@@ -811,6 +828,7 @@ window.BOOK_MANIFEST = {
         "MOD16_DATA"
       ],
       "exerciseFile": "data/exercises/mod-16.js",
+      "solutionFile": "data/solutions/mod-16.js",
       "exerciseCount": 26,
       "chapterIds": [
         "m16-leccion-1",
@@ -837,6 +855,7 @@ window.BOOK_MANIFEST = {
         "MOD17_DATA"
       ],
       "exerciseFile": "data/exercises/mod-17.js",
+      "solutionFile": "data/solutions/mod-17.js",
       "exerciseCount": 16,
       "chapterIds": [
         "m17-leccion-1",
@@ -860,6 +879,7 @@ window.BOOK_MANIFEST = {
         "MOD18_DATA"
       ],
       "exerciseFile": "data/exercises/mod-18.js",
+      "solutionFile": "data/solutions/mod-18.js",
       "exerciseCount": 16,
       "chapterIds": [
         "m18-leccion-1",
@@ -884,6 +904,7 @@ window.BOOK_MANIFEST = {
         "MOD_DB_DATA"
       ],
       "exerciseFile": "data/exercises/mdb.js",
+      "solutionFile": "data/solutions/mdb.js",
       "exerciseCount": 17,
       "chapterIds": [
         "mdb-leccion-1",
@@ -907,6 +928,7 @@ window.BOOK_MANIFEST = {
         "MOD_AUTO_DATA"
       ],
       "exerciseFile": "data/exercises/mauto.js",
+      "solutionFile": "data/solutions/mauto.js",
       "exerciseCount": 17,
       "chapterIds": [
         "mauto-leccion-1",
@@ -930,6 +952,7 @@ window.BOOK_MANIFEST = {
         "MOD_WEB_DATA"
       ],
       "exerciseFile": "data/exercises/mweb.js",
+      "solutionFile": "data/solutions/mweb.js",
       "exerciseCount": 17,
       "chapterIds": [
         "mweb-leccion-1",
@@ -953,6 +976,7 @@ window.BOOK_MANIFEST = {
         "MOD_DATOS_DATA"
       ],
       "exerciseFile": "data/exercises/mdatos.js",
+      "solutionFile": "data/solutions/mdatos.js",
       "exerciseCount": 17,
       "chapterIds": [
         "mdatos-leccion-1",
@@ -976,6 +1000,7 @@ window.BOOK_MANIFEST = {
         "MOD_PORTAFOLIO_DATA"
       ],
       "exerciseFile": "data/exercises/mportafolio.js",
+      "solutionFile": "data/solutions/mportafolio.js",
       "exerciseCount": 4,
       "chapterIds": [
         "mportafolio-guia"
@@ -993,6 +1018,7 @@ window.BOOK_MANIFEST = {
         "MOD_DIAG_DATA"
       ],
       "exerciseFile": null,
+      "solutionFile": null,
       "exerciseCount": 0,
       "chapterIds": [
         "mdiag-inicial"
@@ -1010,6 +1036,7 @@ window.BOOK_MANIFEST = {
         "MOD_EXAM_DATA"
       ],
       "exerciseFile": "data/exercises/mexam.js",
+      "solutionFile": "data/solutions/mexam.js",
       "exerciseCount": 10,
       "chapterIds": [
         "mexam-fundamentos",
@@ -7113,31 +7140,31 @@ window.BOOK_MANIFEST = {
   ],
   "assetHashes": {
     "css/pomodoro.css": "bf646e05",
-    "data/exercises/mauto.js": "9dd92397",
-    "data/exercises/mdatos.js": "e5b040e0",
-    "data/exercises/mdb.js": "69d3d61e",
-    "data/exercises/mexam.js": "ad4f876f",
-    "data/exercises/mod-0.js": "d5b029ba",
-    "data/exercises/mod-1.js": "8bb000fa",
-    "data/exercises/mod-10.js": "1c462f77",
-    "data/exercises/mod-11.js": "e6e48b49",
-    "data/exercises/mod-12.js": "87ff9a40",
-    "data/exercises/mod-13.js": "714d1804",
-    "data/exercises/mod-14.js": "ff9599b8",
-    "data/exercises/mod-15.js": "ea4fc5f5",
-    "data/exercises/mod-16.js": "46910296",
-    "data/exercises/mod-17.js": "8dd5ddfb",
-    "data/exercises/mod-18.js": "e838cbbf",
-    "data/exercises/mod-2.js": "f0a61ed3",
-    "data/exercises/mod-3.js": "fa3bae39",
-    "data/exercises/mod-4.js": "a27dcf6f",
-    "data/exercises/mod-5.js": "ee2b9448",
-    "data/exercises/mod-6.js": "e5128ae2",
-    "data/exercises/mod-7.js": "3b6dc5ec",
-    "data/exercises/mod-8.js": "7a47d8ae",
-    "data/exercises/mod-9.js": "266dd471",
-    "data/exercises/mportafolio.js": "d9c81a2e",
-    "data/exercises/mweb.js": "a14a3aaf",
+    "data/exercises/mauto.js": "a8cdad3b",
+    "data/exercises/mdatos.js": "192ee94d",
+    "data/exercises/mdb.js": "bcfe4ea2",
+    "data/exercises/mexam.js": "e4585174",
+    "data/exercises/mod-0.js": "77954550",
+    "data/exercises/mod-1.js": "b7e91743",
+    "data/exercises/mod-10.js": "7c1eee33",
+    "data/exercises/mod-11.js": "f395c17d",
+    "data/exercises/mod-12.js": "802c7a96",
+    "data/exercises/mod-13.js": "1dd8fe06",
+    "data/exercises/mod-14.js": "a09d12f9",
+    "data/exercises/mod-15.js": "09968e58",
+    "data/exercises/mod-16.js": "465eec2f",
+    "data/exercises/mod-17.js": "a137e669",
+    "data/exercises/mod-18.js": "dc253cbb",
+    "data/exercises/mod-2.js": "823cc0d4",
+    "data/exercises/mod-3.js": "d22b457d",
+    "data/exercises/mod-4.js": "7a2e1dd2",
+    "data/exercises/mod-5.js": "0ca39497",
+    "data/exercises/mod-6.js": "93762513",
+    "data/exercises/mod-7.js": "aaed2611",
+    "data/exercises/mod-8.js": "4dbbbcf3",
+    "data/exercises/mod-9.js": "5d806993",
+    "data/exercises/mportafolio.js": "194e668f",
+    "data/exercises/mweb.js": "3f23d66e",
     "data/intro.js": "442e3508",
     "data/mod0.js": "15d1f325",
     "data/mod10_part1.js": "5f0d59f2",
@@ -7175,9 +7202,33 @@ window.BOOK_MANIFEST = {
     "data/mod_portafolio.js": "2551c09f",
     "data/mod_web.js": "b193f11d",
     "data/search-index.json": "edcf9158",
+    "data/solutions/mauto.js": "fbfe1094",
+    "data/solutions/mdatos.js": "0f583876",
+    "data/solutions/mdb.js": "db6491f0",
+    "data/solutions/mexam.js": "20744519",
+    "data/solutions/mod-0.js": "1007cb49",
+    "data/solutions/mod-1.js": "a7843362",
+    "data/solutions/mod-10.js": "709f2a21",
+    "data/solutions/mod-11.js": "09aafecd",
+    "data/solutions/mod-12.js": "276b1f6d",
+    "data/solutions/mod-13.js": "1a74878b",
+    "data/solutions/mod-14.js": "b419cda6",
+    "data/solutions/mod-15.js": "42060b59",
+    "data/solutions/mod-16.js": "4f1d08a0",
+    "data/solutions/mod-17.js": "0d77726c",
+    "data/solutions/mod-18.js": "bcc1c072",
+    "data/solutions/mod-2.js": "7458f0c9",
+    "data/solutions/mod-3.js": "4e821930",
+    "data/solutions/mod-4.js": "0a6b7c64",
+    "data/solutions/mod-5.js": "54c8936b",
+    "data/solutions/mod-6.js": "e151ed06",
+    "data/solutions/mod-7.js": "de389d88",
+    "data/solutions/mod-8.js": "25e4da48",
+    "data/solutions/mod-9.js": "3cdb4a79",
+    "data/solutions/mportafolio.js": "53a9baf8",
+    "data/solutions/mweb.js": "91c1d8ae",
     "js/pomodoro/logic.js": "e36e9af0",
     "js/pomodoro/ui.js": "f34fa9bb",
-    "js/search.worker.mjs": "ae5904fa",
     "js/widgets/mod0.js": "5c5d2e74",
     "js/widgets/mod1.js": "bd31e2ca",
     "js/widgets/mod10.js": "a1815911",

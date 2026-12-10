@@ -4,7 +4,7 @@
  *  - Barajado uniforme de quizzes (Fisher-Yates) en js/widgets/core.js
  *  - Ausencia de Computer Modern Web Font (licencia sin verificar)
  *  - Formato unificado de H1 ("Módulo N · Lección K:") en M17 y M18
- *  - Originalidad: ausencia de nombres de archivo heredados en content/, js/ y data/exercises.js
+ *  - Originalidad: ausencia de nombres de archivo heredados en content/, js/ y tools/fixtures/exercises.js
  *  - Legibilidad: 0 oraciones > 40 palabras en M1–M12 y <= 90 en todo el libro
  *  - Transparencia en M18-L1 (sin tiempos fijos sin verificar)
  */
@@ -74,14 +74,14 @@ const walkFiles = (dir, exts) => {
 const scanTargets = [
   ...walkFiles(path.join(ROOT, "content"), [".html"]),
   ...walkFiles(path.join(ROOT, "js"), [".js"]),
-  path.join(ROOT, "data/exercises.js"),
+  path.join(ROOT, "tools/fixtures/exercises.js"),
 ];
 for (const fp of scanTargets) {
   const txt = fs.readFileSync(fp, "utf8");
   const hit = txt.match(legacyRx);
   assert.ok(!hit, `Referencia heredada '${hit && hit[0]}' encontrada en ${path.relative(ROOT, fp)}`);
 }
-console.log("  ✅ Originalidad verificada (0 referencias heredadas en content/, js/ y data/exercises.js)");
+console.log("  ✅ Originalidad verificada (0 referencias heredadas en content/, js/ y tools/fixtures/exercises.js)");
 
 // 5. Legibilidad anti-regresión (oraciones > 40 palabras)
 const countGt40 = (html) => {

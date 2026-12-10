@@ -647,11 +647,11 @@ body.sidebar-collapsed .sidebar {
   position: sticky;
   top: 0;
   z-index: 20;
-  height: 50px;
+  min-height: calc(50px + env(safe-area-inset-top));
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 18px;
+  padding: env(safe-area-inset-top) max(18px, env(safe-area-inset-right)) 0 max(18px, env(safe-area-inset-left));
   background-color: var(--bg);
   border-bottom: 1px solid var(--border);
   gap: 12px;
@@ -2893,6 +2893,50 @@ details[open] > *:not(summary) {
   border-color: var(--accent);
   color: var(--accent);
   background: var(--accent-soft);
+}
+
+/* T12: barra rápida de símbolos y objetivos táctiles móviles (>= 44x44px) */
+.code-symbol-bar {
+  display: none;
+  grid-column: 1 / -1;
+  gap: 4px;
+  padding: 6px 8px;
+  background: var(--code-header-bg, var(--surface-alt));
+  border-top: 1px solid var(--border);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.code-symbol-btn {
+  flex: 0 0 auto;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 640px), (pointer: coarse) {
+  .code-symbol-bar {
+    display: flex;
+  }
+
+  .run-btn,
+  .check-btn,
+  .hint-btn,
+  .code-btn,
+  .icon-btn,
+  #theme-toggle,
+  #pomodoro-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
 }
 
 /* ==========================================================================
