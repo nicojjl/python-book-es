@@ -171,6 +171,25 @@
   color: var(--danger);
 }
 
+.speaking-token[data-status="pending"] {
+  border-color: var(--border);
+  color: var(--fg-muted);
+}
+
+.speaking-token[data-status="current"] {
+  border-color: var(--accent);
+  background: var(--callout-bg);
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.speaking-tips {
+  margin: .4rem 0 .75rem;
+  padding-left: 1.25rem;
+  color: var(--fg-muted);
+  font-size: .92rem;
+}
+
 .speaking-feedback {
   margin-block: .5rem;
   font-weight: 600;
@@ -209,6 +228,19 @@
   background: var(--callout-bg);
   color: var(--fg);
   border-radius: .35rem;
+}
+
+.speaking-volume-meter {
+  inline-size: 100%;
+  block-size: .5rem;
+  margin-block: .25rem .6rem;
+  accent-color: var(--accent);
+}
+
+.speaking-privacy {
+  margin: .35rem 0 .6rem;
+  color: var(--fg-muted);
+  font-size: .84rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

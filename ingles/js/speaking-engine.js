@@ -53,7 +53,8 @@
       activeAbort = null;
     }
     if (activeRecognizer) {
-      activeRecognizer.stop();
+      if (typeof activeRecognizer.destroy === "function") activeRecognizer.destroy();
+      else activeRecognizer.stop();
       activeRecognizer = null;
     }
     if (root.speechSynthesis) {
@@ -77,6 +78,8 @@
     if (!lessonEl || !sessionEl) return null;
 
     const lessonId = lessonEl.getAttribute("data-speaking-lesson") || "";
+    const levelMatch = lessonId.match(/speaking-([a-c][12])/i);
+    const lessonLevel = levelMatch ? levelMatch[1].toUpperCase() : "A1";
     let exercises = [];
     try {
       exercises = JSON.parse(sessionEl.getAttribute("data-exercises") || "[]");
@@ -124,11 +127,21 @@
     const evalBtn = el(doc, "button", { type: "button" }, "Evaluar");
     inputRow.append(micBtn, textInput, evalBtn);
 
+    const volumeMeter = el(doc, "progress", {
+      className: "speaking-volume-meter",
+      max: "100",
+      value: "0",
+      "aria-label": "Nivel de entrada del micrófono",
+      hidden: true,
+    });
+    const privacyEl = el(doc, "p", { className: "speaking-privacy", hidden: true });
+
     const hintBtn = el(doc, "button", { type: "button", "aria-expanded": "false" }, "Ver pista");
     const hintBox = el(doc, "p", { className: "speaking-hint", hidden: true });
 
     const tokensBox = el(doc, "div", { className: "speaking-word-tokens", "aria-live": "polite" });
     const feedbackEl = el(doc, "p", { className: "speaking-feedback", role: "status", "aria-live": "polite" });
+    const tipsList = el(doc, "ul", { className: "speaking-tips", hidden: true });
 
     const vocabHeading = el(doc, "h3", {}, "Vocabulario clave");
     const vocabList = el(doc, "ul", { className: "speaking-vocab-list" });
@@ -146,10 +159,13 @@
       controlsRow,
       voiceStatus,
       inputRow,
+      volumeMeter,
+      privacyEl,
       hintBtn,
       hintBox,
       tokensBox,
       feedbackEl,
+      tipsList,
       vocabHeading,
       vocabList,
       navRow
@@ -173,23 +189,54 @@
     }
     activeRefresh = updateCompletionBanner;
 
-    function evaluateText(spokenText) {
+    function renderLiveTokens(interimText) {
+      if (!scoreMod || typeof scoreMod.scoreLive !== "function") return;
+      const ex = exercises[currentIdx];
+      const live = scoreMod.scoreLive(ex.target_en, interimText, { level: lessonLevel });
+      clearNode(tokensBox);
+      for (const item of live.words) {
+        tokensBox.appendChild(
+          el(doc, "span", { className: "speaking-token", "data-status": item.state, lang: "en" }, item.target)
+        );
+      }
+    }
+
+    function evaluateText(recognitionInput) {
       const ex = exercises[currentIdx];
       const threshold = Number(ex.pass_threshold) || 70;
       const result = scoreMod
-        ? scoreMod.scoreUtterance(ex.target_en, spokenText, { passThreshold: threshold })
-        : { score: 0, passed: false, words: [], wordStats: {} };
+        ? scoreMod.scoreUtterance(ex.target_en, recognitionInput, { passThreshold: threshold, level: lessonLevel })
+        : { score: 0, passed: false, words: [], wordStats: {}, tips_es: [] };
 
       scoresByEx.set(ex.id, result.score);
       clearNode(tokensBox);
       for (const item of result.words) {
-        tokensBox.appendChild(el(doc, "span", { className: "speaking-token", "data-status": item.status, lang: "en" }, item.word));
+        tokensBox.appendChild(
+          el(
+            doc,
+            "span",
+            {
+              className: "speaking-token",
+              "data-status": item.state || item.status,
+              title: item.reason_es || undefined,
+              lang: "en",
+            },
+            item.target || item.word
+          )
+        );
       }
 
       feedbackEl.className = `speaking-feedback ${result.passed ? "is-pass" : "is-fail"}`;
       feedbackEl.textContent = result.passed
-        ? `Puntaje: ${result.score}% (aprobado, mínimo ${threshold}%).`
-        : `Puntaje: ${result.score}% (necesitas al menos ${threshold}%). Intenta de nuevo.`;
+        ? `Puntaje estimado: ${result.score}% (aprobado, mínimo ${threshold}%).`
+        : `Puntaje estimado: ${result.score}% (necesitas al menos ${threshold}%). Intenta de nuevo.`;
+
+      clearNode(tipsList);
+      const tips = Array.isArray(result.tips_es) ? result.tips_es : [];
+      tipsList.hidden = tips.length === 0;
+      for (const tip of tips) {
+        tipsList.appendChild(el(doc, "li", {}, tip));
+      }
 
       if (storage && typeof storage.recordSpeakingResult === "function") {
         const avgScore = Math.round(
@@ -262,11 +309,15 @@
       clearNode(tokensBox);
       feedbackEl.textContent = "";
       feedbackEl.className = "speaking-feedback";
+      clearNode(tipsList);
+      tipsList.hidden = true;
       voiceStatus.textContent = "";
 
-      const recSupported = Boolean(recMod && recMod.isSupported());
-      micBtn.disabled = !recSupported;
-      micBtn.title = recSupported ? "" : "Usa el campo de texto si tu navegador no soporta micrófono.";
+      const caps = recMod?.capabilities ? recMod.capabilities() : { supported: Boolean(recMod && recMod.isSupported()), message: "" };
+      micBtn.disabled = !caps.supported;
+      micBtn.title = caps.supported ? "" : (caps.message || "Usa el campo de texto si tu navegador no soporta micrófono.");
+      volumeMeter.hidden = true;
+      volumeMeter.value = 0;
 
       prevBtn.disabled = currentIdx === 0;
       nextBtn.disabled = currentIdx === exercises.length - 1;
@@ -310,24 +361,64 @@
     micBtn.addEventListener(
       "click",
       () => {
-        if (!recMod || !recMod.isSupported()) return;
+        if (!recMod) return;
+        const caps = recMod.capabilities ? recMod.capabilities() : { supported: recMod.isSupported(), message: "" };
+        if (!caps.supported) {
+          feedbackEl.className = "speaking-feedback is-fail";
+          feedbackEl.textContent = caps.message || "El reconocimiento de voz no está disponible.";
+          return;
+        }
+        if (activeRecognizer && typeof activeRecognizer.getState === "function") {
+          const st = activeRecognizer.getState();
+          if (st === "listening" || st === "requesting-permission") {
+            activeRecognizer.stop();
+            return;
+          }
+        }
+        if (activeRecognizer) {
+          if (typeof activeRecognizer.destroy === "function") activeRecognizer.destroy();
+          else activeRecognizer.stop();
+          activeRecognizer = null;
+        }
+
         const ex = exercises[currentIdx];
-        if (activeRecognizer) activeRecognizer.stop();
-        micBtn.disabled = true;
-        micBtn.textContent = "Escuchando...";
-        activeRecognizer = recMod.createRecognizer({
+        activeRecognizer = recMod.createListener({
           lang: ex.accent || "en-US",
-          onResult: ({ transcript }) => {
+          onPrivacyNotice: (msg) => {
+            privacyEl.textContent = msg;
+            privacyEl.hidden = false;
+          },
+          onVolume: (level) => {
+            volumeMeter.value = Math.round(Math.max(0, Math.min(1, level)) * 100);
+          },
+          onInterim: ({ transcript }) => {
             textInput.value = transcript;
-            evaluateText(transcript);
+            renderLiveTokens(transcript);
+          },
+          onFinal: ({ transcript, alternatives }) => {
+            textInput.value = transcript;
+            const finalConfidence = Array.isArray(alternatives) && alternatives[0] && typeof alternatives[0].confidence === "number"
+              ? alternatives[0].confidence
+              : null;
+            evaluateText({ transcript, alternatives: alternatives || [], finalConfidence });
+          },
+          onState: (nextState) => {
+            if (nextState === "requesting-permission") {
+              micBtn.textContent = "Solicitando permiso...";
+            } else if (nextState === "listening") {
+              micBtn.textContent = "⏹ Detener";
+              volumeMeter.hidden = false;
+            } else if (nextState === "processing") {
+              micBtn.textContent = "Procesando...";
+            } else if (nextState === "done" || nextState === "error" || nextState === "idle") {
+              micBtn.textContent = "🎙️ Grabar respuesta";
+              volumeMeter.hidden = true;
+              volumeMeter.value = 0;
+            }
           },
           onError: ({ message }) => {
             feedbackEl.className = "speaking-feedback is-fail";
             feedbackEl.textContent = message || "Error al usar el micrófono.";
-          },
-          onEnd: () => {
-            micBtn.disabled = false;
-            micBtn.textContent = "🎙️ Grabar respuesta";
           },
         });
         activeRecognizer.start();

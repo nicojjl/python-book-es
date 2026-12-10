@@ -59,3 +59,7 @@ Cada elemento de `data-exercises` es un objeto JSON con esta forma:
 ## 3. Persistencia y respaldo
 
 El progreso se guarda únicamente en `ReadBook.storage` bajo las claves `SPEAKING_COMPLETED` (`readbook_speaking_completed_v1`) y `SPEAKING_STATS` (`readbook_speaking_stats_v1`), incluidas en el respaldo JSON general de la plataforma.
+
+## 4. Evaluación y límites de la puntuación
+
+La puntuación calculada por `ingles/js/speaking-score.js` es una **estimación** basada exclusivamente en la transcripción, las alternativas y la confianza global que devuelve el reconocedor de voz del navegador (Web Speech API), **no** una evaluación fonética acústica real de tu voz.
