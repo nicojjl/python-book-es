@@ -39,6 +39,8 @@
     }
     window.ReadBook?.stopExamTimer?.();
     window.ReadBookListening?.stop?.();
+    window.ReadBookSpeaking?.stop?.();
+    window.ReadBookSpeechRec?.stopAll?.();
   }
 
   const inglesScripts = new Map();
