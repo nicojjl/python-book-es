@@ -68,6 +68,7 @@ export function computeSwPayload({ extraHashSalt = "" } = {}) {
   const versionDigest = crypto
     .createHash("sha256")
     .update(JSON.stringify({ shellList, englishList, dataList, extraHashSalt }))
+    .update(indexHtml)
     .update(renderSwSource({ cacheVersion: "", precacheShell: [], offlineEnglishAssets: [], offlineDataAssets: [] }))
     .digest("hex")
     .slice(0, 10);

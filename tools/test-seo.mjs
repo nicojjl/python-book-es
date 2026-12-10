@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { loadAllBookData } from "./load-book.mjs";
+import { englishHtmlFiles, inlineScriptHash } from "./security-meta.mjs";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -9,10 +10,43 @@ const BASE_URL = "https://nicojjl.github.io/python-book-es/";
 const { chapters } = loadAllBookData(ROOT);
 const chapterIds = new Set(chapters.map((c) => c.id));
 
+function checkSecurityMeta(html, page, allowRedirect = false) {
+  const head = html.match(/<head>([\s\S]*?)<\/head>/i)?.[1] || "";
+  const matches = [...head.matchAll(/<meta http-equiv="Content-Security-Policy" content="([^"]+)"/gi)];
+  assert.equal(matches.length, 1, page + ": se requiere una única CSP en head");
+  const [policy] = matches;
+  assert.ok(policy.index < head.search(/<(?:link|script|style)\b/i), page + ": CSP antes de scripts y recursos");
+  assert.match(head, /<meta name="referrer" content="strict-origin-when-cross-origin"/);
+  const directives = new Map(policy[1].split("; ").map((rule) => {
+    const [name, ...values] = rule.split(" ");
+    return [name, values];
+  }));
+  for (const [name, values] of [
+    ["default-src", ["'self'"]],
+    ["worker-src", ["'self'", "blob:"]],
+    ["style-src", ["'self'", "'unsafe-inline'"]],
+    ["img-src", ["'self'", "data:"]],
+    ["connect-src", ["'self'", "https://cdn.jsdelivr.net"]],
+    ["object-src", ["'none'"]],
+    ["base-uri", ["'none'"]],
+    ["form-action", ["'none'"]],
+  ]) assert.deepEqual(directives.get(name), values, page + ": " + name);
+
+  const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+    .filter(([, attrs]) => !/\bsrc=|\btype="application\/ld\+json"/i.test(attrs));
+  assert.equal(scripts.length, allowRedirect ? 1 : 0, page + ": scripts inline ejecutables");
+  assert.deepEqual(directives.get("script-src"), [
+    "'self'", "https://cdn.jsdelivr.net", "'wasm-unsafe-eval'",
+    ...scripts.map(([, , code]) => inlineScriptHash(code)),
+  ], page + ": script-src");
+  assert.doesNotMatch(html, /<[^>]+\s(?:on[a-z]+\s*=|href\s*=\s*["']javascript:)/i, page);
+}
+
 console.log("=== TESTS DE SEO, SITEMAP, CANONICALS Y JSON-LD ===");
 
 // 1. index.html
 const indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+checkSecurityMeta(indexHtml, "index.html");
 assert.match(indexHtml, new RegExp(`<link rel="canonical" href="${BASE_URL}"`), "index.html debe tener canonical absoluto");
 assert.match(indexHtml, /<meta property="og:site_name" content="LibroInteractivo"/, "index.html debe tener og:site_name");
 assert.match(indexHtml, /<meta property="og:image" content="https:\/\/nicojjl\.github\.io\/python-book-es\/assets\/og-image\.png"/, "index.html debe apuntar og:image a assets/og-image.png");
@@ -41,6 +75,7 @@ for (const ch of chapters) {
   const fp = path.join(ROOT, "lecciones", `${ch.id}.html`);
   assert.ok(fs.existsSync(fp), `Falta página prerenderizada: lecciones/${ch.id}.html`);
   const html = fs.readFileSync(fp, "utf8");
+  checkSecurityMeta(html, ch.id, true);
   const canMatch = html.match(/<link rel="canonical" href="(https:\/\/[^"]+)"/);
   assert.ok(canMatch, `lecciones/${ch.id}.html debe tener canonical absoluto`);
   assert.ok(!canonicals.has(canMatch[1]), `Canonical duplicado: ${canMatch[1]}`);
@@ -73,7 +108,12 @@ for (const loc of locs) {
 }
 
 const notFound = fs.readFileSync(path.join(ROOT, "404.html"), "utf8");
+checkSecurityMeta(notFound, "404.html", true);
 assert.match(notFound, /Página no encontrada/, "404.html debe tener mensaje en español");
+
+const englishPages = [...englishHtmlFiles(path.join(ROOT, "ingles"))];
+for (const file of englishPages) checkSecurityMeta(fs.readFileSync(file, "utf8"), file);
+console.log(`  ✅ CSP y referrer verificados en ${chapters.length + englishPages.length + 2} páginas`);
 
 // 5. Service Worker no debe precachear lecciones/
 const sw = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");

@@ -299,12 +299,26 @@ Se revisaron todas las asignaciones a `innerHTML` en `app.js` y `js/*.js`:
   - `js/judge.js` y `js/widgets*.js`: todas las salidas de Python, entradas del usuario y nombres de archivos pasan por `escapeHtml()` / `esc()`.
 - **(c) Conclusión:** no se detectaron interpolaciones sin escapar de datos de usuario o `localStorage`.
 
-### Evaluación de `<meta http-equiv="Content-Security-Policy">`
-En un sitio estático alojado en GitHub Pages:
-1. Pyodide (`v0.26.4`) requiere `'wasm-unsafe-eval'` y `https://cdn.jsdelivr.net` en `script-src` / `connect-src` / `worker-src`.
-2. Las páginas estáticas `lecciones/*.html` usan un `<script>` inline de redirección a `../index.html#<id>`, y numerosos widgets usan atributos `style="..."` inline.
-3. Un `<meta http-equiv="Content-Security-Policy">` no soporta `frame-ancestors` ni `report-uri`, y exigiría `'unsafe-inline'` en `style-src` y `script-src`, reduciendo su utilidad real sin añadir protección efectiva frente a XSS.
-**Decisión:** no activar `<meta http-equiv="Content-Security-Policy">` para no romper la redirección estática ni los estilos de widgets; la protección contra inyección se mantiene mediante `escapeHtml()` y nodos DOM.
+### Política de Seguridad del Contenido en GitHub Pages
+
+La política actual reemplaza la decisión inicial de omitir la CSP. El build inserta un `meta` tras el charset y antes de cargar recursos en la portada, 404, las lecciones estáticas y las páginas de Inglés. También declara `Referrer-Policy: strict-origin-when-cross-origin` mediante `meta name="referrer"`.
+
+```text
+default-src 'self';
+script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval';
+worker-src 'self' blob:;
+style-src 'self' 'unsafe-inline';
+img-src 'self' data:;
+connect-src 'self' https://cdn.jsdelivr.net;
+object-src 'none';
+base-uri 'none';
+form-action 'none'
+```
+
+- Las páginas SEO de `lecciones/` y `404.html` añaden un hash SHA-256 a `script-src` para autorizar su redirección generada. Los botones de repaso de Inglés usan listeners en el script local. El JSON-LD conserva su tipo `application/ld+json` y se procesa como datos.
+- `style-src 'unsafe-inline'` permite los atributos de estilo de las lecciones y de los widgets, incluidos los indicadores y diagramas que calculan dimensiones o colores en ejecución. La excepción se limita a CSS.
+- Se permiten WebAssembly y el origen de jsDelivr para el runtime de Pyodide. La política del documento controla el origen de creación de los workers. Una CSP entregada mediante cabecera en el propio recurso del worker sería necesaria para restringir sus importaciones internas por CSP.
+- La entrega por `meta` en GitHub Pages limita el alcance. La protección frente a incrustación con `frame-ancestors` y los informes mediante `report-uri` requieren cabeceras HTTP.
 
 ## D34. Red de seguridad de caracterización (`tools/test-baseline.mjs`) y smoke test (`tools/smoke-browser.mjs`) (2026-12-01)
 - **Decisión:** Congelar conteos globales, hashes SHA-256 del HTML normalizado de los 165 capítulos, IDs de widgets por capítulo, hashes de los 366 ejercicios y lista de variables/selectores CSS en `tools/baseline/snapshot.json`, validado en cada `npm test` (`test:baseline`).

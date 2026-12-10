@@ -991,6 +991,13 @@
     initGlosses();
     initCleanReadingMode();
     renderWarmup();
+    document.querySelectorAll("[data-practice-leitner]").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.getElementById("warmup-practice-now")?.click();
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        document.getElementById("stage-1")?.scrollIntoView({ behavior: reducedMotion ? "instant" : "smooth" });
+      });
+    });
     renderCompletedBadges();
     initQuiz();
     initRevealsAndSave();

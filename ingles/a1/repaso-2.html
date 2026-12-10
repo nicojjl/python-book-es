@@ -2,6 +2,8 @@
 <html lang="es" data-theme="paper">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lectura en Inglés A1 · L20: Repaso Acumulativo 2 (U4–U6)</title>
   <link rel="icon" href="data:," />
@@ -150,7 +152,7 @@
         </div>
         <div style="margin-top: 12px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
           <button type="button" id="save-all-vocab-btn" class="ctrl-btn">🧠 Guardar las 2 tarjetas en Leitner</button>
-          <button type="button" class="ctrl-btn" onclick="document.getElementById('warmup-practice-now')?.click(); document.getElementById('stage-1')?.scrollIntoView({behavior:'smooth'});">🔁 Practicar tarjetas Leitner de U4–U6</button>
+          <button type="button" class="ctrl-btn" data-practice-leitner>🔁 Practicar tarjetas Leitner de U4–U6</button>
           <span id="save-vocab-status" class="status-bar" style="margin-top:0;"></span>
         </div>
       </section>
