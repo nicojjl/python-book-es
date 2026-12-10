@@ -30,6 +30,7 @@ export function getLazyAssetList(manifest) {
   }
   if (fs.existsSync(path.join(ROOT, "data/search-index.json"))) {
     set.add("data/search-index.json");
+    set.add("js/search.worker.mjs");
   }
   return [...set].sort();
 }

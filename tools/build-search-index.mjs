@@ -5,6 +5,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { gzipSync } from "node:zlib";
 import { loadAllBookData } from "./load-book.mjs";
 import { fileURLToPath } from "node:url";
 
@@ -34,14 +35,25 @@ export function extractPlainText(html) {
   return decodeEntities(withoutBlocks).replace(/\s+/g, " ").trim();
 }
 
+function indexEntry(id, title, html, metadata = "") {
+  const body = extractPlainText(html);
+  const text = metadata && body ? `${metadata} ${body}` : metadata || body;
+  const bodyStart = metadata && body ? metadata.length + 1 : 0;
+  const headings = [];
+  const seen = new Set();
+  for (const match of html.matchAll(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1\s*>/gi)) {
+    const heading = extractPlainText(match[2]);
+    if (!heading || seen.has(heading)) continue;
+    seen.add(heading);
+    const start = text.indexOf(heading, bodyStart);
+    if (start >= 0) headings.push([start, heading.length]);
+  }
+  return [id, title, text, headings];
+}
+
 export function buildSearchIndex({ write = true } = {}) {
   const { chapters } = loadAllBookData(ROOT);
-  const index = chapters.map((ch) => ({
-    id: ch.id,
-    title: ch.title || "",
-    moduleTitle: ch.moduleTitle || "",
-    text: extractPlainText(ch.html || ""),
-  }));
+  const index = chapters.map((ch) => indexEntry(ch.id, ch.title || "", ch.html || ""));
 
   for (const [file, courseTitle] of [
     ["lessons.json", "Inglés (A1–C2)"],
@@ -53,11 +65,11 @@ export function buildSearchIndex({ write = true } = {}) {
     const addInglesEntry = (entry, moduleTitle, extraMeta = []) => {
       if (!entry || !entry.id || !entry.file) return;
       const fp = path.join(ROOT, entry.file);
-      let bodyText = "";
+      let html = "";
       if (fs.existsSync(fp)) {
         const rawHtml = fs.readFileSync(fp, "utf8");
         const artMatch = rawHtml.match(/<article[^>]*class="lesson-article"[^>]*>([\s\S]*?)<\/article>/i);
-        bodyText = extractPlainText(artMatch ? artMatch[1] : rawHtml);
+        html = artMatch ? artMatch[1] : rawHtml;
       }
       const metaText = [
         moduleTitle,
@@ -71,12 +83,7 @@ export function buildSearchIndex({ write = true } = {}) {
       ]
         .filter(Boolean)
         .join(" ");
-      index.push({
-        id: entry.id,
-        title: entry.title || entry.shortTitle || entry.id,
-        moduleTitle: moduleTitle || courseTitle,
-        text: `${metaText} ${bodyText}`.replace(/\s+/g, " ").trim(),
-      });
+      index.push(indexEntry(entry.id, entry.title || entry.shortTitle || entry.id, html, metaText.replace(/\s+/g, " ").trim()));
     };
 
     if (im.diagnostic) {
@@ -96,7 +103,9 @@ export function buildSearchIndex({ write = true } = {}) {
   }
 
   const outPath = path.join(ROOT, "data/search-index.json");
-  const json = JSON.stringify(index) + "\n";
+  // El contenedor JSON conserva la ruta pública y permite descomprimir de forma nativa.
+  const gzip = gzipSync(JSON.stringify(index), { level: 9 });
+  const json = JSON.stringify({ version: 1, gzip: gzip.toString("base64") }) + "\n";
   if (write) {
     fs.writeFileSync(outPath, json, "utf8");
   }

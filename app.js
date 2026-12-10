@@ -1309,13 +1309,6 @@
   /* ========================================================================
      Búsqueda y Atajos de Teclado
      ======================================================================== */
-  function normalizeSearchText(str) {
-    return String(str || "")
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase();
-  }
-
   function findNormalizedRange(text, normQuery) {
     if (!normQuery) return null;
     const chars = Array.from(String(text || ""));
@@ -1355,34 +1348,48 @@
   }
 
   function initSearch() {
-    let searchIndex = null;
-    let searchIndexPromise = null;
-    let debounceTimer = null;
+    let searchWorker;
+    let workerReady = false;
+    let debounceTimer;
+    let latestQuery = 0;
     let activeResultIdx = -1;
 
-    function ensureSearchIndex() {
-      if (searchIndex) return Promise.resolve(searchIndex);
-      if (searchIndexPromise) return searchIndexPromise;
-      const hash = manifest?.assetHashes?.["data/search-index.json"];
-      const url = hash ? `data/search-index.json?v=${encodeURIComponent(hash)}` : "data/search-index.json";
-      searchIndexPromise = fetch(url)
-        .then((res) => {
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          return res.json();
-        })
-        .then((items) => {
-          searchIndex = (Array.isArray(items) ? items : []).map((item) => ({
-            ...item,
-            normTitle: normalizeSearchText(item.title),
-            normText: normalizeSearchText(item.text)
-          }));
-          return searchIndex;
-        })
-        .catch((err) => {
-          searchIndexPromise = null;
-          throw err;
-        });
-      return searchIndexPromise;
+    function assetUrl(file) {
+      const url = new URL(file, document.baseURI);
+      const hash = manifest?.assetHashes?.[file];
+      if (hash) url.searchParams.set("v", hash);
+      return url.href;
+    }
+
+    function ensureSearchWorker() {
+      if (searchWorker) return searchWorker;
+      try {
+        searchWorker = new Worker(assetUrl("js/search.worker.mjs"), { type: "module" });
+      } catch {
+        els.searchStatus.textContent = "No se pudo iniciar el buscador.";
+        return null;
+      }
+      searchWorker.addEventListener("error", () => {
+        searchWorker.terminate();
+        searchWorker = null;
+        workerReady = false;
+        if (!els.searchBar.classList.contains("hidden")) {
+          els.searchStatus.textContent = "No se pudo iniciar el buscador.";
+        }
+      });
+      searchWorker.addEventListener("message", ({ data }) => {
+        if (data.type === "ready") workerReady = true;
+        if (els.searchBar.classList.contains("hidden")) return;
+        if (data.type === "ready" && !els.searchInput.value.trim()) {
+          els.searchStatus.textContent = "";
+        } else if (data.type === "error" && (data.id === latestQuery || (data.id === undefined && !els.searchInput.value.trim()))) {
+          els.searchStatus.textContent = "No se pudo cargar el índice de búsqueda.";
+        } else if (data.type === "results" && data.id === latestQuery) {
+          workerReady = true;
+          renderSearchResults(data);
+        }
+      });
+      return searchWorker;
     }
 
     function setActiveResult(nextIdx) {
@@ -1401,110 +1408,65 @@
       });
     }
 
-    function runSearchQuery() {
+    function renderSearchResults({ query, total, matches }) {
       const rawQuery = els.searchInput.value.trim();
-      const q = normalizeSearchText(rawQuery);
-      activeResultIdx = -1;
-
-      if (!q) {
-        if (els.searchStatus) els.searchStatus.textContent = "";
-        els.searchResults.innerHTML = "";
-        return;
-      }
-
-      if (!searchIndex) {
-        if (els.searchStatus) els.searchStatus.textContent = "Preparando búsqueda...";
-        els.searchResults.innerHTML = "";
-        ensureSearchIndex()
-          .then(() => runSearchQuery())
-          .catch(() => {
-            if (els.searchStatus) {
-              els.searchStatus.textContent = "No se pudo cargar el índice de búsqueda.";
-            }
-          });
-        return;
-      }
-
-      const titleMatches = [];
-      const bodyMatches = [];
-
-      for (const item of searchIndex) {
-        const titleHit = item.normTitle.includes(q);
-        const bodyRange = findNormalizedRange(item.text, q);
-        if (!titleHit && !bodyRange) continue;
-
-        let snippet = "";
-        if (bodyRange) {
-          const start = Math.max(0, bodyRange.start - 45);
-          const end = Math.min(item.text.length, bodyRange.end + 85);
-          snippet =
-            (start > 0 ? "..." : "") +
-            item.text.slice(start, end) +
-            (end < item.text.length ? "..." : "");
-        } else {
-          snippet = item.text.slice(0, 115) + (item.text.length > 115 ? "..." : "");
-        }
-
-        const entry = { item, snippet };
-        if (titleHit) titleMatches.push(entry);
-        else bodyMatches.push(entry);
-      }
-
-      const matches = [...titleMatches, ...bodyMatches].slice(0, 20);
-      const totalFound = titleMatches.length + bodyMatches.length;
-
-      if (els.searchStatus) {
-        if (totalFound === 0) {
-          els.searchStatus.textContent = `Sin resultados para "${rawQuery}".`;
-        } else if (totalFound > matches.length) {
-          els.searchStatus.textContent = `${totalFound} resultados (mostrando los primeros ${matches.length})`;
-        } else {
-          els.searchStatus.textContent = `${totalFound} ${totalFound === 1 ? "resultado" : "resultados"}`;
-        }
+      if (total === 0) {
+        els.searchStatus.textContent = `Sin resultados para "${rawQuery}".`;
+      } else if (total > matches.length) {
+        els.searchStatus.textContent = `${total} resultados (mostrando los primeros ${matches.length})`;
+      } else {
+        els.searchStatus.textContent = `${total} ${total === 1 ? "resultado" : "resultados"}`;
       }
 
       els.searchResults.innerHTML = matches.length
-        ? matches
-            .map(
-              ({ item, snippet }) => `
-            <a class="search-result-item" role="option" aria-selected="false" href="#${escapeHtml(item.id)}">
-              <div class="search-result-title">${highlightMatch(item.title, q)}</div>
-              <div class="search-result-snippet">${highlightMatch(snippet, q)}</div>
+        ? matches.map(({ id, title, snippet }) => `
+            <a class="search-result-item" role="option" aria-selected="false" href="#${escapeHtml(id)}">
+              <div class="search-result-title">${highlightMatch(title, query)}</div>
+              <div class="search-result-snippet">${highlightMatch(snippet, query)}</div>
             </a>
-          `
-            )
-            .join("")
+          `).join("")
         : `<div class="search-result-snippet">Sin resultados para "${escapeHtml(rawQuery)}".</div>`;
+    }
+
+    function cancelSearchQuery({ clearResults = true } = {}) {
+      clearTimeout(debounceTimer);
+      latestQuery++;
+      searchWorker?.postMessage({ type: "cancel", id: latestQuery });
+      activeResultIdx = -1;
+      if (clearResults) els.searchResults.replaceChildren();
+    }
+
+    function scheduleSearch() {
+      cancelSearchQuery();
+      const query = els.searchInput.value.trim();
+      els.searchStatus.textContent = query && !workerReady ? "Preparando búsqueda..." : "";
+      if (!query) return;
+
+      const id = latestQuery;
+      debounceTimer = setTimeout(() => {
+        ensureSearchWorker()?.postMessage({
+          type: "query", id, query, url: assetUrl("data/search-index.json"),
+        });
+      }, 120);
     }
 
     function openSearchBar() {
       els.searchBar.classList.remove("hidden");
       els.searchToggle.setAttribute("aria-expanded", "true");
       els.searchInput.focus();
-      if (!searchIndex) {
-        if (els.searchStatus && !els.searchInput.value.trim()) {
-          els.searchStatus.textContent = "Preparando búsqueda...";
-        }
-        ensureSearchIndex()
-          .then(() => {
-            if (els.searchInput.value.trim()) {
-              runSearchQuery();
-            } else if (els.searchStatus) {
-              els.searchStatus.textContent = "";
-            }
-          })
-          .catch(() => {
-            if (els.searchStatus) {
-              els.searchStatus.textContent = "No se pudo cargar el índice de búsqueda.";
-            }
-          });
+      if (els.searchInput.value.trim()) {
+        scheduleSearch();
+      } else if (!workerReady) {
+        els.searchStatus.textContent = "Preparando búsqueda...";
+        ensureSearchWorker()?.postMessage({ type: "load", url: assetUrl("data/search-index.json") });
       }
     }
 
     function closeSearchBar({ returnFocus = false } = {}) {
       els.searchBar.classList.add("hidden");
       els.searchToggle.setAttribute("aria-expanded", "false");
-      activeResultIdx = -1;
+      cancelSearchQuery({ clearResults: false });
+      els.searchStatus.textContent = "";
       if (returnFocus) {
         els.searchToggle.focus();
       } else if (document.activeElement === els.searchInput) {
@@ -1520,10 +1482,7 @@
       }
     });
 
-    els.searchInput.addEventListener("input", () => {
-      clearTimeout(debounceTimer);
-      debounceTimer = setTimeout(runSearchQuery, 150);
-    });
+    els.searchInput.addEventListener("input", scheduleSearch);
 
     els.searchInput.addEventListener("keydown", (e) => {
       if (e.key === "ArrowDown") {

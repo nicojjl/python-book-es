@@ -55,4 +55,7 @@ test("La descarga manual permite abrir una lección de Inglés nunca visitada", 
   await context.setOffline(true);
   await page.goto("/#ingles-diagnostico");
   await expect(page.locator("#chapter-article h1")).toContainText("Diagnóstico inicial");
+  await page.locator("#search-toggle").click();
+  await page.locator("#search-input").fill("diagnostico inicial adaptativo");
+  await expect(page.locator('#search-results a[href="#ingles-diagnostico"]')).toBeVisible();
 });
