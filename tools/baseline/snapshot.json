@@ -2665,7 +2665,6 @@
       ".sidebar-header",
       ".sidebar-header #sidebar-close",
       ".sidebar-header > div",
-      ".sidebar-offline",
       ".sidebar-overlay",
       ".sidebar-progress-fill",
       ".sidebar-progress-track",

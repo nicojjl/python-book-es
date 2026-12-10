@@ -46,9 +46,7 @@
     progressBar: document.getElementById("progress-bar"),
     resetProgressBtn: document.getElementById("reset-progress-btn"),
     inglesProgressPercent: document.getElementById("ingles-progress-percent"),
-    inglesProgressBar: document.getElementById("ingles-progress-bar"),
-    offlineStatus: document.getElementById("offline-status"),
-    offlineDownloadBtn: document.getElementById("offline-download-btn")
+    inglesProgressBar: document.getElementById("ingles-progress-bar")
   };
 
   const ctx = (PyBook._ctx = {
@@ -91,19 +89,6 @@
       window.location.reload();
     });
 
-    navigator.serviceWorker.addEventListener("message", (event) => {
-      const msg = event.data || {};
-      if (msg.type === "OFFLINE_PROGRESS" && els.offlineStatus) {
-        els.offlineStatus.classList.remove("hidden");
-        if (msg.finished) {
-          els.offlineStatus.textContent = "Disponible sin conexión";
-          if (els.offlineDownloadBtn) els.offlineDownloadBtn.classList.add("hidden");
-        } else {
-          els.offlineStatus.textContent = `Descargando para uso sin conexión... (${msg.done}/${msg.total})`;
-        }
-      }
-    });
-
     navigator.serviceWorker
       .register("sw.js")
       .then((reg) => {
@@ -119,33 +104,6 @@
             }
           });
         });
-
-        if (els.offlineStatus && reg.active) {
-          els.offlineStatus.textContent = "Disponible sin conexión";
-          els.offlineStatus.classList.remove("hidden");
-        }
-        if (els.offlineDownloadBtn) {
-          els.offlineDownloadBtn.classList.remove("hidden");
-          els.offlineDownloadBtn.addEventListener("click", () => {
-            const saveData = Boolean(navigator.connection && navigator.connection.saveData);
-            if (
-              saveData &&
-              !window.confirm(
-                "Tienes activo el ahorro de datos. ¿Descargar igual las lecciones (~5.5 MB) para uso sin conexión?"
-              )
-            ) {
-              return;
-            }
-            const target = reg.active || navigator.serviceWorker.controller;
-            if (target) {
-              if (els.offlineStatus) {
-                els.offlineStatus.textContent = "Descargando para uso sin conexión...";
-                els.offlineStatus.classList.remove("hidden");
-              }
-              target.postMessage({ type: "CACHE_OFFLINE_BUNDLE" });
-            }
-          });
-        }
       })
       .catch(() => {
         // Ignorar si el navegador bloquea Service Workers

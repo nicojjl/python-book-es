@@ -49,6 +49,6 @@ test("la portada muestra el progreso conjunto y herramientas con etiquetas breve
   await expect(tools.locator(".tool-tile")).toHaveCount(8);
   await expect(tools.getByRole("link", { name: "Glosario" })).toBeVisible();
   await expect(tools.getByRole("button", { name: "Exportar respaldo JSON" })).toBeVisible();
-  await expect(tools.locator("#offline-download-btn")).toHaveCount(0);
+  await expect(page.locator("#offline-download-btn")).toHaveCount(0);
   expect(englishRequests).toEqual([]);
 });

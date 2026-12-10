@@ -63,8 +63,6 @@ test("CSP permite Python, tema, Pomodoro, búsqueda, respaldo y modo offline", a
   await page.locator("#import-progress-file").setInputFiles(await download.path());
   await expect(complete).toHaveAttribute("aria-pressed", "true");
 
-  await page.locator("#offline-download-btn").click();
-  await expect(page.locator("#offline-status")).toHaveText("Disponible sin conexión", { timeout: 40_000 });
   await context.setOffline(true);
   await page.reload();
   await expect(article.getByRole("heading", { level: 1 })).toContainText("saludo.py");

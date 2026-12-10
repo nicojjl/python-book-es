@@ -58,7 +58,7 @@ El catálogo abarca **A1, A2, B1 completo (L1–L40 con evaluaciones A y B), B2 
 - **4 temas visuales:** *Papel* (`paper`), *Claro* (`light`), *Oscuro* (`coal`) y *Noche* (`ayu`).
 - **Temporizador Pomodoro integrado:** reloj en el topbar con anillo SVG, presets, duraciones configurables y alerta sonora mediante Web Audio API.
 - **Progreso, Leitner y respaldo local:** autoguardado unificado en `localStorage` (`js/storage.js`), repaso espaciado Leitner de 3 cajas (`js/eval.js`) y exportación/importación JSON con avisos proactivos (`js/backup.js`).
-- **Modo sin conexión (PWA / Service Worker):** caché de interfaz y datos mediante `sw.js` y `manifest.webmanifest`, con botón de descarga manual y aviso de nueva versión.
+- **Modo sin conexión (PWA / Service Worker):** caché automática de la interfaz y los contenidos al navegar, con aviso de nueva versión.
 - **Accesibilidad WCAG 2.2 AA:** landmarks semánticos, salida de editores con `Escape` + `Tab` / `Ctrl+M`, anuncios `aria-live`, contraste verificado en los 4 temas y soporte `prefers-reduced-motion` / `forced-colors` (`docs/ACCESIBILIDAD.md`).
 
 ## Cómo ejecutar en local

@@ -5,7 +5,7 @@ test.use({ serviceWorkers: "allow" });
 async function openApp(page) {
   await page.goto("/");
   await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
-  await expect(page.locator("#offline-download-btn")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Descargar para uso sin conexión" })).toHaveCount(0);
 }
 
 async function cached(page, url) {
@@ -47,11 +47,24 @@ test("La primera visita queda por debajo de 1,5 MB y la ruta de Inglés prepara 
   await expect(page.getByRole("heading", { name: lessonTitle })).toBeVisible();
 });
 
-test("La descarga manual permite abrir una lección de Inglés nunca visitada", async ({ page, context }) => {
+test("El paquete del Service Worker permite abrir una lección de Inglés nunca visitada", async ({ page, context }) => {
   await openApp(page);
   expect(await cached(page, "/ingles/diagnostico.html")).toBe(false);
-  await page.locator("#offline-download-btn").click();
-  await expect(page.locator("#offline-status")).toHaveText("Disponible sin conexión", { timeout: 60_000 });
+  await page.evaluate(() => new Promise((resolve, reject) => {
+    const worker = navigator.serviceWorker;
+    const subscription = new AbortController();
+    const timer = setTimeout(() => {
+      subscription.abort();
+      reject(new Error("El Service Worker no terminó de preparar el paquete"));
+    }, 60_000);
+    worker.addEventListener("message", ({ data }) => {
+      if (data?.type !== "OFFLINE_PROGRESS" || !data.finished) return;
+      clearTimeout(timer);
+      subscription.abort();
+      resolve();
+    }, { signal: subscription.signal });
+    worker.controller.postMessage({ type: "CACHE_OFFLINE_BUNDLE" });
+  }));
   await context.setOffline(true);
   await page.goto("/#ingles-diagnostico");
   await expect(page.locator("#chapter-article h1")).toContainText("Diagnóstico inicial");
