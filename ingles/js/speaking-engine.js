@@ -178,12 +178,16 @@
 
     const header = el(doc, "div", { className: "sp-say-header" });
     header.appendChild(el(doc, "strong", { className: "sp-say-title" }, `🔊 ${opts.title || "Escuchar cómo se dice"}`));
+
+    const voiceDetails = el(doc, "details", { className: "sp-say-voice-details" });
+    voiceDetails.appendChild(el(doc, "summary", {}, "Acentos del sistema"));
+    const voiceStatusEl = el(doc, "p", { className: "sp-say-voice-status" });
+    voiceDetails.appendChild(voiceStatusEl);
+    header.appendChild(voiceDetails);
     panel.appendChild(header);
 
+    const toolbarRow = el(doc, "div", { className: "sp-say-toolbar" });
     const accentsRow = el(doc, "div", { className: "sp-say-accents", role: "group", "aria-label": "Acentos disponibles" });
-    const voiceStatusEl = el(doc, "p", { className: "sp-say-voice-status" });
-    panel.append(accentsRow, voiceStatusEl);
-
     const speedRow = el(doc, "div", { className: "sp-say-speed-row", role: "group", "aria-label": "Velocidad y modo" });
     const speeds = [0.6, 0.8, 1];
     const speedBtns = speeds.map((rate) => {
@@ -219,8 +223,10 @@
       if (isPlaying) play();
     }, signal ? { signal } : undefined);
     speedRow.appendChild(sylBtn);
-    panel.appendChild(speedRow);
+    toolbarRow.append(accentsRow, speedRow);
+    panel.appendChild(toolbarRow);
 
+    const controlsBar = el(doc, "div", { className: "sp-say-controls-bar" });
     const volumeRow = el(doc, "div", { className: "sp-say-volume-row" });
     const muteBtn = el(
       doc,
@@ -240,7 +246,6 @@
     volLabel.appendChild(volInput);
     const volValue = el(doc, "span", { className: "sp-say-volume-value", "aria-hidden": "true" }, "100%");
     volumeRow.append(muteBtn, volLabel, volValue);
-    panel.appendChild(volumeRow);
 
     const volCtrl = voicesMod?.bindVolumeControls
       ? voicesMod.bindVolumeControls({
@@ -254,13 +259,6 @@
         })
       : { getVolume: () => Number(volInput.value || 100) / 100 };
 
-    const guideBox = el(doc, "div", { className: "sp-say-guide" });
-    const guideAccentEl = el(doc, "p", { className: "sp-say-guide-accent" });
-    const guideRespellEl = el(doc, "p", { className: "sp-say-guide-respelling" });
-    const guideTransEl = el(doc, "p", { className: "sp-say-guide-translation" });
-    guideBox.append(guideAccentEl, guideRespellEl, guideTransEl);
-    panel.appendChild(guideBox);
-
     const actionsRow = el(doc, "div", { className: "sp-say-actions" });
     const playBtn = el(doc, "button", { type: "button", className: "sp-say-play-btn" }, "▶ Escuchar");
     const stopBtn = el(doc, "button", { type: "button", className: "sp-say-stop-btn", hidden: true }, "⏹ Detener");
@@ -271,8 +269,16 @@
       "🎙️ Comparar"
     );
     actionsRow.append(playBtn, stopBtn, compareBtn);
+    controlsBar.append(actionsRow, volumeRow);
+    panel.appendChild(controlsBar);
+
+    const guideBox = el(doc, "div", { className: "sp-say-guide" });
+    const guideAccentEl = el(doc, "p", { className: "sp-say-guide-accent" });
+    const guideRespellEl = el(doc, "p", { className: "sp-say-guide-respelling" });
+    const guideTransEl = el(doc, "p", { className: "sp-say-guide-translation" });
+    guideBox.append(guideAccentEl, guideRespellEl, guideTransEl);
     const compareStatusEl = el(doc, "p", { className: "sp-say-compare-status", role: "status", "aria-live": "polite", hidden: true });
-    panel.append(actionsRow, compareStatusEl);
+    panel.append(guideBox, compareStatusEl);
 
     function getVoices() {
       const synth = root.speechSynthesis;

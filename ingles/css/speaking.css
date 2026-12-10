@@ -31,8 +31,8 @@
 .speaking-card {
   border: 1px solid var(--border);
   border-radius: 1rem;
-  padding: clamp(1rem, 3vw, 1.5rem);
-  margin-block: 1.25rem;
+  padding: clamp(.85rem, 2.5vw, 1.25rem);
+  margin-block: .85rem;
   background: var(--bg);
   box-shadow: var(--shadow);
 }
@@ -99,11 +99,11 @@
 }
 
 .speaking-target-box {
-  padding: 1rem 1.15rem;
+  padding: .75rem .95rem;
   border-radius: .85rem;
   border: 1px solid var(--border);
   background: var(--code-card-bg);
-  margin-bottom: .85rem;
+  margin-bottom: .65rem;
 }
 
 .sp-paragraph-context {
@@ -212,9 +212,13 @@
 }
 
 .speaking-ipa {
-  margin: .45rem 0 0;
+  margin: .35rem 0 0;
   color: var(--fg-muted);
-  font-size: .92rem;
+  font-size: .88rem;
+}
+
+.speaking-ipa:empty {
+  display: none;
 }
 
 .sp-translation-row {
@@ -236,8 +240,8 @@
   flex-wrap: wrap;
   gap: .45rem .85rem;
   align-items: center;
-  padding: .55rem .85rem;
-  margin-bottom: .85rem;
+  padding: .42rem .75rem;
+  margin-bottom: .65rem;
   border-radius: .65rem;
   border: 1px solid var(--border);
   background: var(--code-card-bg);
@@ -696,28 +700,58 @@
   inline-size: 100%;
   display: flex;
   flex-direction: column;
-  gap: .55rem;
-  padding: .75rem .9rem;
-  border-radius: .65rem;
+  gap: .42rem;
+  padding: .6rem .8rem;
+  border-radius: .75rem;
   border: 1px solid var(--control-border, var(--border));
   background: var(--code-card-bg);
 }
 
 .sp-say-panel.is-compact {
-  padding: .6rem .7rem;
+  padding: .55rem .65rem;
   font-size: .85rem;
 }
 
 .sp-say-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: .5rem;
+  gap: .35rem .6rem;
 }
 
 .sp-say-title {
-  font-size: .92rem;
+  font-size: .9rem;
   color: var(--fg);
+}
+
+.sp-say-voice-details {
+  font-size: .78rem;
+  color: var(--fg-muted);
+}
+
+.sp-say-voice-details summary {
+  cursor: pointer;
+  list-style: none;
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+}
+
+.sp-say-voice-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.sp-say-voice-details[open] .sp-say-voice-status {
+  margin-top: .35rem;
+}
+
+.sp-say-toolbar,
+.sp-say-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .4rem .65rem;
 }
 
 .sp-say-accents,
@@ -725,7 +759,7 @@
 .sp-say-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: .4rem;
+  gap: .35rem;
   align-items: center;
 }
 
@@ -792,14 +826,15 @@
 }
 
 .sp-say-guide {
-  padding: .5rem .65rem;
+  padding: .4rem .6rem;
   border-radius: .5rem;
   background: var(--bg);
   border: 1px solid var(--control-border, var(--border));
   display: flex;
   flex-direction: column;
-  gap: .2rem;
-  font-size: .84rem;
+  gap: .15rem;
+  font-size: .81rem;
+  line-height: 1.35;
 }
 
 .sp-say-guide p {
