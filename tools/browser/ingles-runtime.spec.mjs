@@ -4,10 +4,12 @@ import { expect, test } from "@playwright/test";
 const catalog = JSON.parse(readFileSync(new URL("../../ingles/data/lessons.json", import.meta.url), "utf8"));
 const listeningCatalog = JSON.parse(readFileSync(new URL("../../ingles/data/listening.json", import.meta.url), "utf8"));
 const listeningCount = listeningCatalog.levels.flatMap((level) => level.units.flatMap((unit) => unit.lessons)).length;
+const speakingCatalog = JSON.parse(readFileSync(new URL("../../ingles/data/speaking.json", import.meta.url), "utf8"));
+const speakingCount = speakingCatalog.levels.flatMap((level) => level.units.flatMap((unit) => unit.lessons)).length;
 const lessons = new Map(catalog.levels.flatMap((level) =>
   level.units.flatMap((unit) => unit.lessons.map((lesson) => [lesson.id, lesson])),
 ));
-const englishCount = lessons.size + 1 + listeningCount;
+const englishCount = lessons.size + 1 + listeningCount + speakingCount;
 const diagnosticKey = "readbook_diagnostic_v1";
 const completedKey = "readbook_completed_v1";
 const leitnerKey = "readbook_leitner_v1";

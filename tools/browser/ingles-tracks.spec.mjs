@@ -16,6 +16,8 @@ test("El catálogo separa Texto, Listening y Speaking", async ({ page }) => {
 
   const speaking = group(page, "ingles-track-speaking");
   await speaking.getByRole("button", { name: "Inglés · Speaking (A1–C2)", exact: true }).click();
+  await speaking.getByRole("button", { name: "Nivel A1 · Acceso", exact: true }).click();
+  await speaking.getByRole("button", { name: "A1 · Unidad 1 · Primeros saludos y presentación", exact: true }).click();
   await speaking.getByRole("link", { name: "L1 · Saludos y presentación" }).click();
   await expect(page).toHaveURL(/#ingles-speaking-a1-u1-l1$/);
   await expect(page.locator("#chapter-article")).toContainText("Saludos y presentación");
