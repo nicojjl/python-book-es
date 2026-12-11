@@ -142,7 +142,32 @@
           };
         }
       }
-      out[lessonId] = { bestScore, attempts, lastAt, wordStats };
+      const item = { bestScore, attempts, lastAt, wordStats };
+      if (entry.selfEvaluated && typeof entry.selfEvaluated === "object" && !Array.isArray(entry.selfEvaluated)) {
+        const se = entry.selfEvaluated;
+        const seRawScore = Number(se.bestScore ?? se.score ?? 0);
+        const seScore = Number.isFinite(seRawScore) ? Math.max(0, Math.min(100, Math.round(seRawScore))) : 0;
+        const seWords = {};
+        if (se.wordStats && typeof se.wordStats === "object" && !Array.isArray(se.wordStats)) {
+          for (const [word, counts] of Object.entries(se.wordStats)) {
+            if (typeof word !== "string" || !word.trim()) continue;
+            if (!counts || typeof counts !== "object" || Array.isArray(counts)) continue;
+            seWords[word] = {
+              ok: nonNegInt(counts.ok),
+              warn: nonNegInt(counts.warn),
+              bad: nonNegInt(counts.bad),
+            };
+          }
+        }
+        item.selfEvaluated = {
+          status: "autoevaluada",
+          bestScore: seScore,
+          attempts: nonNegInt(se.attempts ?? (se.lastAt ? 1 : 0)),
+          lastAt: nonNegInt(se.lastAt ?? 0),
+          wordStats: seWords,
+        };
+      }
+      out[lessonId] = item;
     }
     return out;
   }
@@ -176,6 +201,7 @@
       attempts: prev.attempts + 1,
       lastAt: nonNegInt(now),
       wordStats: mergedWords,
+      ...(prev.selfEvaluated ? { selfEvaluated: prev.selfEvaluated } : {}),
     };
     set(KEYS.SPEAKING_STATS.key, allStats);
 
@@ -185,6 +211,44 @@
       set(KEYS.SPEAKING_COMPLETED.key, completed);
     }
     return { stats: allStats[lessonId], completed };
+  }
+
+  function recordSpeakingSelfEval(lessonId, { score = 0, wordStats = {}, now = Date.now() } = {}) {
+    if (typeof lessonId !== "string" || !lessonId.trim()) return null;
+    const cleanScore = Number.isFinite(Number(score))
+      ? Math.max(0, Math.min(100, Math.round(Number(score))))
+      : 0;
+    const allStats = getSpeakingStats();
+    const prev = allStats[lessonId] || { bestScore: 0, attempts: 0, lastAt: 0, wordStats: {} };
+    const prevSe = prev.selfEvaluated || { status: "autoevaluada", bestScore: 0, attempts: 0, lastAt: 0, wordStats: {} };
+    const mergedWords = { ...prevSe.wordStats };
+    if (wordStats && typeof wordStats === "object" && !Array.isArray(wordStats)) {
+      for (const [word, counts] of Object.entries(wordStats)) {
+        const key = String(word || "").trim().toLowerCase();
+        if (!key || !counts || typeof counts !== "object") continue;
+        const prevW = mergedWords[key] || { ok: 0, warn: 0, bad: 0 };
+        mergedWords[key] = {
+          ok: prevW.ok + nonNegInt(counts.ok),
+          warn: prevW.warn + nonNegInt(counts.warn),
+          bad: prevW.bad + nonNegInt(counts.bad),
+        };
+      }
+    }
+    allStats[lessonId] = {
+      bestScore: prev.bestScore,
+      attempts: prev.attempts,
+      lastAt: prev.lastAt,
+      wordStats: prev.wordStats,
+      selfEvaluated: {
+        status: "autoevaluada",
+        bestScore: Math.max(prevSe.bestScore, cleanScore),
+        attempts: prevSe.attempts + 1,
+        lastAt: nonNegInt(now),
+        wordStats: mergedWords,
+      },
+    };
+    set(KEYS.SPEAKING_STATS.key, allStats);
+    return { stats: allStats[lessonId] };
   }
 
   function getTheme() {
@@ -242,6 +306,7 @@
     getSpeakingStats,
     normalizeSpeakingStats,
     recordSpeakingResult,
+    recordSpeakingSelfEval,
     setTheme,
     createEvalAdapter,
   };

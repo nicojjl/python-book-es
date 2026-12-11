@@ -467,8 +467,17 @@
     activeTimers.clear();
   }
 
+  let activeFallbackCleanup = null;
+
   function stopMediaAndSpeech() {
     clearAllTimers();
+    if (typeof activeFallbackCleanup === "function") {
+      try {
+        activeFallbackCleanup();
+      } catch {
+        // noop
+      }
+    }
     if (activeRecognizer) {
       if (typeof activeRecognizer.destroy === "function") activeRecognizer.destroy();
       else if (typeof activeRecognizer.stop === "function") activeRecognizer.stop();
@@ -765,6 +774,13 @@
     let shadowingRate = 0.8;
     let roleplayPartnerIdx = 0;
     let roleplayTurns = [];
+    let micPermissionDenied = false;
+    let activeFallbackMode = "";
+    let mediaRecorderInst = null;
+    let mediaStreamInst = null;
+    let recordedChunks = [];
+    let recordedBlobUrl = "";
+    let recordedAudio = null;
 
     const card = el(doc, "section", { className: "speaking-card", "aria-label": "Práctica oral" });
     const cardKicker = el(doc, "div", { className: "sp-card-kicker" });
@@ -929,6 +945,78 @@
     const nextBtn = el(doc, "button", { type: "button" }, "Siguiente →");
     navRow.append(prevBtn, nextBtn);
 
+    const fallbackPanel = el(doc, "section", {
+      className: "sp-fallback-panel",
+      "aria-label": "Opciones alternativas de práctica",
+      hidden: true,
+    });
+    const fallbackNotice = el(doc, "p", { className: "sp-fallback-msg", role: "status", "aria-live": "polite" });
+    const fallbackModesRow = el(doc, "div", { className: "sp-fallback-modes", role: "group", "aria-label": "Modos alternativos" });
+    const modeRecCmpBtn = el(
+      doc,
+      "button",
+      { type: "button", className: "sp-fallback-mode-btn", "data-fallback-mode": "record-compare", "aria-pressed": "false" },
+      "🎙️ Graba y compara"
+    );
+    const modeSelfEvalBtn = el(
+      doc,
+      "button",
+      { type: "button", className: "sp-fallback-mode-btn", "data-fallback-mode": "self-eval", "aria-pressed": "false" },
+      "✋ Autoevaluación manual"
+    );
+    const modeListenFreeBtn = el(
+      doc,
+      "button",
+      { type: "button", className: "sp-fallback-mode-btn", "data-fallback-mode": "listen-free", "aria-pressed": "false" },
+      "🎧 Solo escucha y repetición libre"
+    );
+    fallbackModesRow.append(modeRecCmpBtn, modeSelfEvalBtn, modeListenFreeBtn);
+
+    const recCompareBox = el(doc, "div", { className: "sp-fallback-box sp-record-compare-box", hidden: true });
+    const recPrivacyNote = el(
+      doc,
+      "p",
+      { className: "sp-fallback-note" },
+      "Grabación local solo en memoria: tu voz no se sube a ningún servidor ni se guarda en disco."
+    );
+    const recCompareControls = el(doc, "div", { className: "sp-fallback-actions" });
+    const recCmpBtn = el(doc, "button", { type: "button", className: "is-primary sp-rec-cmp-btn" }, "🎙️ Grabar mi voz");
+    const playModelABtn = el(doc, "button", { type: "button", className: "sp-ab-model-btn" }, "A · Escuchar modelo");
+    const playMineBBtn = el(doc, "button", { type: "button", className: "sp-ab-mine-btn", disabled: true }, "B · Escuchar mi voz");
+    const compareABBtn = el(doc, "button", { type: "button", className: "sp-ab-compare-btn", disabled: true }, "A / B · Comparar");
+    recCompareControls.append(recCmpBtn, playModelABtn, playMineBBtn, compareABBtn);
+    const recCmpStatus = el(doc, "p", { className: "sp-fallback-status sp-rec-cmp-status", role: "status", "aria-live": "polite" });
+    recCompareBox.append(recPrivacyNote, recCompareControls, recCmpStatus);
+
+    const selfEvalBox = el(doc, "div", { className: "sp-fallback-box sp-self-eval-box", hidden: true });
+    const selfEvalNote = el(
+      doc,
+      "p",
+      { className: "sp-fallback-note" },
+      "Toca cada palabra arriba para marcarla (✓ Bien → ≈ Mejorable → ✕ A repasar). Se guarda en SPEAKING_STATS como «autoevaluada», separada de la puntuación automática."
+    );
+    const selfEvalStatus = el(doc, "p", { className: "sp-fallback-status sp-self-eval-status", role: "status", "aria-live": "polite" });
+    const selfEvalActions = el(doc, "div", { className: "sp-fallback-actions" });
+    const saveSelfEvalBtn = el(doc, "button", { type: "button", className: "is-primary sp-save-self-eval-btn" }, "💾 Guardar autoevaluación");
+    const resetSelfEvalBtn = el(doc, "button", { type: "button", className: "sp-reset-self-eval-btn" }, "Reiniciar marcas");
+    selfEvalActions.append(saveSelfEvalBtn, resetSelfEvalBtn);
+    selfEvalBox.append(selfEvalNote, selfEvalStatus, selfEvalActions);
+
+    const listenFreeBox = el(doc, "div", { className: "sp-fallback-box sp-listen-free-box", hidden: true });
+    const listenFreeNote = el(
+      doc,
+      "p",
+      { className: "sp-fallback-note" },
+      "Modo solo escucha y repetición libre (sin puntuación). Escucha el modelo las veces que quieras y repite en voz alta a tu ritmo."
+    );
+    const listenFreeActions = el(doc, "div", { className: "sp-fallback-actions" });
+    const listenFreePlayBtn = el(doc, "button", { type: "button", className: "is-primary sp-listen-free-play-btn" }, "🔊 Escuchar modelo");
+    const listenFreeNextBtn = el(doc, "button", { type: "button", className: "sp-listen-free-next-btn" }, "Siguiente ejercicio →");
+    listenFreeActions.append(listenFreePlayBtn, listenFreeNextBtn);
+    listenFreeBox.append(listenFreeNote, listenFreeActions);
+
+    fallbackPanel.append(fallbackNotice, fallbackModesRow, recCompareBox, selfEvalBox, listenFreeBox);
+
     const sessionSummaryBox = el(doc, "section", {
       className: "sp-session-summary",
       "aria-label": "Resumen final de la sesión",
@@ -947,6 +1035,7 @@
       legend,
       controlsRow,
       voiceStatus,
+      fallbackPanel,
       inputRow,
       volumeMeter,
       privacyEl,
@@ -1332,6 +1421,197 @@
         }
         return span;
       });
+      updateWordInteractivity();
+    }
+
+    function getEnvCapabilities() {
+      const caps = recMod?.capabilities
+        ? recMod.capabilities()
+        : {
+            recognition: Boolean(root.SpeechRecognition || root.webkitSpeechRecognition),
+            mediaRecorder: Boolean(root.MediaRecorder),
+            supported: Boolean(recMod && recMod.isSupported()),
+            message: "",
+          };
+      const hasRecognition = Boolean(caps.supported);
+      const hasMediaRecorder = Boolean(root.MediaRecorder && root.navigator?.mediaDevices?.getUserMedia);
+      const hasSynthesis = Boolean(root.speechSynthesis && root.SpeechSynthesisUtterance);
+      return { caps, hasRecognition, hasMediaRecorder, hasSynthesis };
+    }
+
+    function stopRecordedMedia({ clearBlob = false } = {}) {
+      if (recordedAudio) {
+        try {
+          recordedAudio.pause();
+          recordedAudio.currentTime = 0;
+        } catch {
+          // noop
+        }
+        recordedAudio = null;
+      }
+      if (mediaRecorderInst && mediaRecorderInst.state !== "inactive") {
+        try {
+          mediaRecorderInst.stop();
+        } catch {
+          // noop
+        }
+      }
+      mediaRecorderInst = null;
+      if (mediaStreamInst && typeof mediaStreamInst.getTracks === "function") {
+        mediaStreamInst.getTracks().forEach((t) => {
+          try {
+            t.stop();
+          } catch {
+            // noop
+          }
+        });
+      }
+      mediaStreamInst = null;
+      if (clearBlob && recordedBlobUrl) {
+        try {
+          root.URL?.revokeObjectURL?.(recordedBlobUrl);
+        } catch {
+          // noop
+        }
+        recordedBlobUrl = "";
+        recordedChunks = [];
+      }
+      recCmpBtn.textContent = "🎙️ Grabar mi voz";
+      recCmpBtn.setAttribute("data-rec-state", "idle");
+      playMineBBtn.disabled = !recordedBlobUrl;
+      compareABBtn.disabled = !recordedBlobUrl;
+    }
+
+    activeFallbackCleanup = () => stopRecordedMedia({ clearBlob: true });
+
+    function updateWordInteractivity() {
+      const isSelfEval = activeFallbackMode === "self-eval";
+      for (const span of wordSpans) {
+        if (isSelfEval) {
+          span.setAttribute("data-self-eval", "true");
+          span.setAttribute("role", "button");
+          span.setAttribute("tabindex", "0");
+        } else {
+          span.removeAttribute("data-self-eval");
+          span.removeAttribute("role");
+        }
+      }
+    }
+
+    function computeSelfEvalSummary() {
+      let ok = 0;
+      let warn = 0;
+      let bad = 0;
+      let pending = 0;
+      const wordStats = {};
+      for (const span of wordSpans) {
+        const st = span.getAttribute("data-state") || "pending";
+        const key = String(span.dataset.word || span.textContent || "").trim().toLowerCase();
+        if (st === "ok") ok += 1;
+        else if (st === "warn") warn += 1;
+        else if (st === "bad") bad += 1;
+        else pending += 1;
+        if (key && (st === "ok" || st === "warn" || st === "bad")) {
+          if (!wordStats[key]) wordStats[key] = { ok: 0, warn: 0, bad: 0 };
+          wordStats[key][st] += 1;
+        }
+      }
+      const total = Math.max(1, wordSpans.length);
+      const score = Math.round(((ok + warn * 0.5) / total) * 100);
+      return { ok, warn, bad, pending, total, score, wordStats };
+    }
+
+    function updateSelfEvalStatus() {
+      const { ok, warn, bad, pending } = computeSelfEvalSummary();
+      selfEvalStatus.textContent = `Marcadas: ${ok} bien · ${warn} mejorable · ${bad} a repasar · ${pending} pendiente(s).`;
+    }
+
+    function setFallbackMode(nextMode) {
+      const { hasRecognition, hasMediaRecorder, hasSynthesis } = getEnvCapabilities();
+      const needsFallback = !hasRecognition || micPermissionDenied;
+      if (!needsFallback && !nextMode) {
+        activeFallbackMode = "";
+        recCompareBox.hidden = true;
+        selfEvalBox.hidden = true;
+        listenFreeBox.hidden = true;
+        updateWordInteractivity();
+        return;
+      }
+      let mode = nextMode;
+      if (mode === "record-compare" && !hasMediaRecorder) {
+        mode = "self-eval";
+      }
+      activeFallbackMode = mode || (hasMediaRecorder ? "record-compare" : "self-eval");
+
+      modeRecCmpBtn.disabled = !hasMediaRecorder;
+      modeRecCmpBtn.title = hasMediaRecorder ? "" : "MediaRecorder no está disponible en este navegador.";
+      modeRecCmpBtn.setAttribute("aria-pressed", String(activeFallbackMode === "record-compare"));
+      modeSelfEvalBtn.setAttribute("aria-pressed", String(activeFallbackMode === "self-eval"));
+      modeListenFreeBtn.setAttribute("aria-pressed", String(activeFallbackMode === "listen-free"));
+
+      recCompareBox.hidden = activeFallbackMode !== "record-compare";
+      selfEvalBox.hidden = activeFallbackMode !== "self-eval";
+      listenFreeBox.hidden = activeFallbackMode !== "listen-free";
+
+      playModelABtn.hidden = !hasSynthesis;
+      listenFreePlayBtn.hidden = !hasSynthesis;
+      compareABBtn.textContent = hasSynthesis ? "A / B · Comparar" : "Reproducir mi voz";
+
+      if (activeFallbackMode === "self-eval") {
+        wordsContainer.hidden = false;
+        revealModelBtn.hidden = true;
+        updateSelfEvalStatus();
+      } else if (activeFallbackMode === "listen-free") {
+        summaryBox.hidden = true;
+      }
+      updateWordInteractivity();
+    }
+
+    function updateFallbackUi() {
+      const { hasRecognition, hasMediaRecorder, hasSynthesis } = getEnvCapabilities();
+      const recBlocked = !hasRecognition || micPermissionDenied;
+      const showPanel = recBlocked || !hasSynthesis;
+      fallbackPanel.hidden = !showPanel;
+      if (!showPanel) {
+        fallbackModesRow.hidden = true;
+        setFallbackMode("");
+        return;
+      }
+
+      const parts = [];
+      if (!hasRecognition) {
+        parts.push(
+          "Tu navegador no admite reconocimiento de voz (por ejemplo, Firefox o algunos Safari/iOS). Para evaluación automática te recomendamos usar Google Chrome o Microsoft Edge."
+        );
+      } else if (micPermissionDenied) {
+        parts.push(
+          "El acceso al micrófono fue denegado. Habilítalo en la configuración del navegador (recomendado: Chrome o Edge) o practica con las opciones alternativas aquí abajo."
+        );
+      }
+      if (!hasSynthesis) {
+        parts.push(
+          "La síntesis de voz no está disponible en este navegador; consulta la transcripción en inglés, la guía fonética y el vocabulario clave."
+        );
+        wordsContainer.hidden = false;
+        revealModelBtn.hidden = true;
+        if (translationBox.textContent) {
+          translationBox.hidden = false;
+          translationBtn.setAttribute("aria-expanded", "true");
+          translationBtn.textContent = "Ocultar traducción";
+        }
+      }
+      fallbackNotice.textContent = parts.join(" ");
+      fallbackModesRow.hidden = !recBlocked;
+
+      if (recBlocked) {
+        if (!activeFallbackMode || (activeFallbackMode === "record-compare" && !hasMediaRecorder)) {
+          setFallbackMode(hasMediaRecorder ? "record-compare" : "self-eval");
+        } else {
+          setFallbackMode(activeFallbackMode);
+        }
+      } else {
+        setFallbackMode("");
+      }
     }
 
     function renderLiveTokens(interimText) {
@@ -1915,7 +2195,10 @@
 
       prevBtn.disabled = currentIdx === 0;
       nextBtn.disabled = currentIdx >= sessionQueue.length - 1;
+      stopRecordedMedia({ clearBlob: true });
+      recCmpStatus.textContent = "";
       renderActiveTarget();
+      updateFallbackUi();
       updateCompletionBanner();
       updateGamificationUi();
     }
@@ -2045,7 +2328,12 @@
               volumeMeter.value = 0;
             }
           },
-          onError: ({ message }) => {
+          onError: ({ code, message }) => {
+            if (code === "not-allowed" || code === "service-not-allowed" || /denegado|permiso/i.test(String(message || ""))) {
+              micPermissionDenied = true;
+              micBtn.disabled = true;
+              updateFallbackUi();
+            }
             summaryBox.hidden = false;
             feedbackEl.className = "speaking-feedback is-fail";
             feedbackEl.textContent = message || "Error al usar el micrófono.";
@@ -2144,9 +2432,23 @@
       { signal }
     );
 
+    function cycleSelfEvalWord(wordEl) {
+      const cur = wordEl.getAttribute("data-state") || "pending";
+      const next = cur === "pending" ? "ok" : cur === "ok" ? "warn" : cur === "warn" ? "bad" : "ok";
+      applyWordState(wordEl, wordEl.dataset.word || wordEl.textContent, next, "Autoevaluación manual (toca para cambiar)", "");
+      updateSelfEvalStatus();
+    }
+
     wordsContainer.addEventListener(
       "click",
       (e) => {
+        if (activeFallbackMode === "self-eval") {
+          const anyWord = e.target?.closest?.(".sp-word");
+          if (anyWord && wordsContainer.contains(anyWord)) {
+            cycleSelfEvalWord(anyWord);
+          }
+          return;
+        }
         const wordEl = e.target?.closest?.('.sp-word[data-state="warn"], .sp-word[data-state="bad"]');
         if (wordEl && wordsContainer.contains(wordEl)) {
           openWordPopover(wordEl);
@@ -2158,6 +2460,14 @@
     wordsContainer.addEventListener(
       "keydown",
       (e) => {
+        if (activeFallbackMode === "self-eval") {
+          const anyWord = e.target?.closest?.(".sp-word");
+          if (anyWord && (e.key === "Enter" || e.key === " ")) {
+            e.preventDefault();
+            cycleSelfEvalWord(anyWord);
+          }
+          return;
+        }
         const wordEl = e.target?.closest?.('.sp-word[data-state="warn"], .sp-word[data-state="bad"]');
         if (!wordEl) return;
         if (e.key === "Enter" || e.key === " ") {
@@ -2167,6 +2477,143 @@
       },
       { signal }
     );
+
+    modeRecCmpBtn.addEventListener("click", () => setFallbackMode("record-compare"), { signal });
+    modeSelfEvalBtn.addEventListener("click", () => setFallbackMode("self-eval"), { signal });
+    modeListenFreeBtn.addEventListener("click", () => setFallbackMode("listen-free"), { signal });
+
+    playModelABtn.addEventListener("click", () => {
+      recCmpStatus.textContent = "🔊 Reproduciendo modelo...";
+      speakCurrentModel(null, 1);
+    }, { signal });
+
+    function playRecordedInMemory({ onEnded } = {}) {
+      if (!recordedBlobUrl || typeof root.Audio !== "function") return;
+      if (recordedAudio) {
+        try {
+          recordedAudio.pause();
+        } catch {
+          // noop
+        }
+      }
+      const audio = new root.Audio(recordedBlobUrl);
+      recordedAudio = audio;
+      audio.onended = () => {
+        recCmpStatus.textContent = "Reproducción de tu grabación finalizada.";
+        if (typeof onEnded === "function") onEnded();
+      };
+      recCmpStatus.textContent = "▶ Reproduciendo tu voz (en memoria)...";
+      const playRes = audio.play();
+      if (playRes && typeof playRes.catch === "function") {
+        playRes.catch(() => {
+          recCmpStatus.textContent = "No se pudo reproducir el audio grabado.";
+        });
+      }
+    }
+
+    playMineBBtn.addEventListener("click", () => playRecordedInMemory(), { signal });
+
+    compareABBtn.addEventListener("click", () => {
+      const { hasSynthesis } = getEnvCapabilities();
+      if (!hasSynthesis) {
+        playRecordedInMemory();
+        return;
+      }
+      recCmpStatus.textContent = "A · Escuchando modelo...";
+      mainSayPanel.play({
+        onEnd: () => {
+          recCmpStatus.textContent = "B · Escuchando tu voz...";
+          playRecordedInMemory();
+        },
+      });
+    }, { signal });
+
+    recCmpBtn.addEventListener("click", async () => {
+      if (mediaRecorderInst && mediaRecorderInst.state !== "inactive") {
+        mediaRecorderInst.stop();
+        return;
+      }
+      const { hasMediaRecorder } = getEnvCapabilities();
+      if (!hasMediaRecorder) {
+        recCmpStatus.textContent = "MediaRecorder no está disponible en este navegador.";
+        return;
+      }
+      stopRecordedMedia({ clearBlob: true });
+      try {
+        recCmpStatus.textContent = "⏳ Solicitando acceso al micrófono...";
+        const stream = await root.navigator.mediaDevices.getUserMedia({ audio: true });
+        mediaStreamInst = stream;
+        recordedChunks = [];
+        const mr = new root.MediaRecorder(stream);
+        mediaRecorderInst = mr;
+        mr.ondataavailable = (ev) => {
+          if (ev?.data && ev.data.size > 0) recordedChunks.push(ev.data);
+        };
+        mr.onstop = () => {
+          const blob = typeof root.Blob === "function"
+            ? new root.Blob(recordedChunks, { type: mr.mimeType || "audio/webm" })
+            : null;
+          if (blob && root.URL?.createObjectURL) {
+            recordedBlobUrl = root.URL.createObjectURL(blob);
+          }
+          if (mediaStreamInst && typeof mediaStreamInst.getTracks === "function") {
+            mediaStreamInst.getTracks().forEach((t) => {
+              try {
+                t.stop();
+              } catch {
+                // noop
+              }
+            });
+          }
+          mediaStreamInst = null;
+          mediaRecorderInst = null;
+          recCmpBtn.textContent = "🎙️ Grabar mi voz";
+          recCmpBtn.setAttribute("data-rec-state", "idle");
+          playMineBBtn.disabled = !recordedBlobUrl;
+          compareABBtn.disabled = !recordedBlobUrl;
+          recCmpStatus.textContent = recordedBlobUrl
+            ? "Grabación lista en memoria. Usa «B · Escuchar mi voz» o «A / B · Comparar»."
+            : "Grabación detenida.";
+        };
+        mr.start();
+        recCmpBtn.textContent = "⏹ Detener grabación";
+        recCmpBtn.setAttribute("data-rec-state", "recording");
+        recCmpStatus.textContent = "🎙️ Grabando tu voz en memoria...";
+      } catch (err) {
+        stopRecordedMedia({ clearBlob: true });
+        const errName = String(err?.name || "");
+        if (errName === "NotAllowedError" || errName === "PermissionDeniedError") {
+          micPermissionDenied = true;
+          updateFallbackUi();
+          recCmpStatus.textContent = "Permiso de micrófono denegado. Usa «Autoevaluación manual» o «Solo escucha».";
+        } else {
+          recCmpStatus.textContent = "No se pudo iniciar la grabación de audio.";
+        }
+      }
+    }, { signal });
+
+    saveSelfEvalBtn.addEventListener("click", () => {
+      const summary = computeSelfEvalSummary();
+      if (storage && typeof storage.recordSpeakingSelfEval === "function") {
+        storage.recordSpeakingSelfEval(lessonId, {
+          score: summary.score,
+          wordStats: summary.wordStats,
+        });
+      }
+      selfEvalStatus.textContent = `Autoevaluación guardada en SPEAKING_STATS (marcada como «autoevaluada», ${summary.score} % · sin mezclar con puntuación automática).`;
+    }, { signal });
+
+    resetSelfEvalBtn.addEventListener("click", () => {
+      for (const span of wordSpans) {
+        applyWordState(span, span.dataset.word || span.textContent, "pending", "Aún no dicha.", "");
+      }
+      updateSelfEvalStatus();
+    }, { signal });
+
+    listenFreePlayBtn.addEventListener("click", () => speakCurrentModel(null, 1), { signal });
+    listenFreeNextBtn.addEventListener("click", () => {
+      if (hasNextStep()) advanceStep();
+    }, { signal });
 
     wordPopover.addEventListener("mouseenter", clearPopCloseTimer, { signal });
     wordPopover.addEventListener(

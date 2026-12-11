@@ -375,3 +375,182 @@ test("Flujo de práctica: 8 tipos, gamificación, lógica adaptativa, Leitner, f
   expect(stored.completed).toContain("speaking-a1-u1-l1");
   expect(Object.keys(stored.leitner.boxes || {}).some((k) => k.startsWith("sp:"))).toBe(true);
 });
+
+test("Fallback sin SpeechRecognition (con MediaRecorder y SpeechSynthesis): Graba y compara, Autoevaluación manual y Solo escucha", async ({ page }) => {
+  await page.addInitScript(() => {
+    delete window.SpeechRecognition;
+    delete window.webkitSpeechRecognition;
+
+    const synth = {
+      calls: [],
+      cancels: 0,
+      getVoices() {
+        return [{ lang: "en-US", name: "US English" }];
+      },
+      speak(utt) {
+        this.calls.push({ text: utt.text });
+        setTimeout(() => {
+          if (typeof utt.onend === "function") utt.onend();
+        }, 10);
+      },
+      cancel() {
+        this.cancels += 1;
+      },
+      addEventListener() {},
+      removeEventListener() {},
+    };
+    Object.defineProperty(window, "speechSynthesis", { value: synth, configurable: true });
+    window.SpeechSynthesisUtterance = function (text) {
+      this.text = text;
+    };
+
+    const audioPlays = [];
+    window.__testAudioPlays = audioPlays;
+    window.Audio = function (src) {
+      this.src = src;
+      this.pause = () => {};
+      this.play = () => {
+        audioPlays.push(src);
+        setTimeout(() => {
+          if (typeof this.onended === "function") this.onended();
+        }, 10);
+        return Promise.resolve();
+      };
+    };
+
+    const fakeTrack = { stopCalled: false, stop() { this.stopCalled = true; } };
+    window.__fakeTrack = fakeTrack;
+    Object.defineProperty(navigator, "mediaDevices", {
+      value: { getUserMedia: async () => ({ getTracks: () => [fakeTrack] }) },
+      configurable: true,
+    });
+    window.MediaRecorder = function () {
+      this.state = "inactive";
+      this.mimeType = "audio/webm";
+      this.start = () => {
+        this.state = "recording";
+      };
+      this.stop = () => {
+        this.state = "inactive";
+        if (typeof this.ondataavailable === "function") {
+          this.ondataavailable({ data: new Blob(["ok"], { type: "audio/webm" }) });
+        }
+        if (typeof this.onstop === "function") this.onstop();
+      };
+    };
+  });
+
+  await page.goto("/ingles/speaking/a1/u1-l1.html");
+
+  const fallbackPanel = page.locator(".sp-fallback-panel");
+  await expect(fallbackPanel).toBeVisible();
+  await expect(fallbackPanel.locator(".sp-fallback-msg")).toContainText("Chrome");
+  await expect(fallbackPanel.locator(".sp-fallback-msg")).toContainText("Edge");
+
+  // 1. Graba y compara en memoria
+  await expect(page.locator(".sp-record-compare-box")).toBeVisible();
+  await page.locator(".sp-rec-cmp-btn").click();
+  await expect(page.locator(".sp-rec-cmp-btn")).toHaveAttribute("data-rec-state", "recording");
+  await page.locator(".sp-rec-cmp-btn").click();
+  await expect(page.locator(".sp-ab-mine-btn")).toBeEnabled();
+  await page.locator(".sp-ab-compare-btn").click();
+  await expect.poll(() => page.evaluate(() => window.__testAudioPlays.length)).toBeGreaterThan(0);
+  await expect.poll(() => page.evaluate(() => window.__fakeTrack.stopCalled)).toBe(true);
+
+  // 2. Autoevaluación manual por palabra -> SPEAKING_STATS marcada como "autoevaluada"
+  await page.locator('[data-fallback-mode="self-eval"]').click();
+  await expect(page.locator(".sp-self-eval-box")).toBeVisible();
+  const firstWord = page.locator(".sp-words .sp-word").first();
+  await firstWord.click();
+  await expect(firstWord).toHaveAttribute("data-state", "ok");
+  await firstWord.click();
+  await expect(firstWord).toHaveAttribute("data-state", "warn");
+  await page.locator(".sp-save-self-eval-btn").click();
+  await expect(page.locator(".sp-self-eval-status")).toContainText("autoevaluada");
+
+  const savedStats = await page.evaluate(() => {
+    const raw = JSON.parse(localStorage.getItem("readbook_speaking_stats_v1") || "{}");
+    return raw["speaking-a1-u1-l1"];
+  });
+  expect(savedStats.attempts).toBe(0);
+  expect(savedStats.bestScore).toBe(0);
+  expect(savedStats.selfEvaluated.status).toBe("autoevaluada");
+  expect(savedStats.selfEvaluated.attempts).toBe(1);
+
+  // 3. Modo solo escucha y repetición libre
+  await page.locator('[data-fallback-mode="listen-free"]').click();
+  await expect(page.locator(".sp-listen-free-box")).toBeVisible();
+  await expect(page.locator(".sp-summary")).toBeHidden();
+});
+
+test("Fallback sin SpeechRecognition, sin MediaRecorder y sin SpeechSynthesis muestra transcripción y vocabulario", async ({ page }) => {
+  await page.addInitScript(() => {
+    delete window.SpeechRecognition;
+    delete window.webkitSpeechRecognition;
+    delete window.MediaRecorder;
+    Object.defineProperty(window, "speechSynthesis", { value: undefined, configurable: true });
+    window.SpeechSynthesisUtterance = undefined;
+  });
+
+  await page.goto("/ingles/speaking/a1/u1-l1.html");
+  await expect(page.locator(".sp-fallback-panel")).toBeVisible();
+  await expect(page.locator(".sp-fallback-msg")).toContainText("Chrome");
+  await expect(page.locator(".sp-fallback-msg")).toContainText("síntesis de voz no está disponible");
+  await expect(page.locator('[data-fallback-mode="record-compare"]')).toBeDisabled();
+  await expect(page.locator(".sp-self-eval-box")).toBeVisible();
+  await expect(page.locator(".sp-words")).toBeVisible();
+  await expect(page.locator(".speaking-vocab-list li").first()).toBeVisible();
+});
+
+test("Permiso de micrófono denegado activa mensaje amable y modos alternativos", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "mediaDevices", {
+      value: {
+        getUserMedia: async () => {
+          const err = new Error("Permission denied");
+          err.name = "NotAllowedError";
+          throw err;
+        },
+      },
+      configurable: true,
+    });
+    class DeniedSpeechRec {
+      start() {
+        setTimeout(() => {
+          if (typeof this.onerror === "function") this.onerror({ error: "not-allowed" });
+        }, 10);
+      }
+      stop() {}
+      abort() {}
+    }
+    window.SpeechRecognition = DeniedSpeechRec;
+    window.webkitSpeechRecognition = DeniedSpeechRec;
+  });
+
+  await page.goto("/ingles/speaking/a1/u1-l1.html");
+  await page.locator(".sp-mic-btn").click();
+  await expect(page.locator(".sp-fallback-panel")).toBeVisible();
+  await expect(page.locator(".sp-fallback-msg")).toContainText("denegado");
+  await expect(page.locator(".sp-fallback-msg")).toContainText("Chrome");
+});
+
+test("Con SpeechRecognition pero sin SpeechSynthesis muestra transcripción y vocabulario sin bloquear el micrófono", async ({ page }) => {
+  await page.addInitScript(() => {
+    class OkSpeechRec {
+      start() {}
+      stop() {}
+      abort() {}
+    }
+    window.SpeechRecognition = OkSpeechRec;
+    window.webkitSpeechRecognition = OkSpeechRec;
+    Object.defineProperty(window, "speechSynthesis", { value: undefined, configurable: true });
+    window.SpeechSynthesisUtterance = undefined;
+  });
+
+  await page.goto("/ingles/speaking/a1/u1-l1.html");
+  await expect(page.locator(".sp-fallback-panel")).toBeVisible();
+  await expect(page.locator(".sp-fallback-msg")).toContainText("síntesis de voz no está disponible");
+  await expect(page.locator(".sp-mic-btn")).toBeEnabled();
+  await expect(page.locator(".sp-words")).toBeVisible();
+  await expect(page.locator(".speaking-vocab-list li").first()).toBeVisible();
+});

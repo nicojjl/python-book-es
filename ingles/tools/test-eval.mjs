@@ -238,4 +238,27 @@ test("El respaldo de inglés restaura Speaking (completadas y stats) y rechaza p
   assert.deepEqual(storageMod.get(sKey), stats);
 });
 
+test("recordSpeakingSelfEval guarda en SPEAKING_STATS marcada como autoevaluada sin mezclar con puntuación automática", () => {
+  storageMod.clearGroups("progress");
+  storageMod.recordSpeakingResult("speaking-a1-u1-l1", {
+    score: 88,
+    wordStats: { hello: { ok: 1, warn: 0, bad: 0 } },
+    passThreshold: 60,
+    now: 1_700_000_000_000,
+  });
+  storageMod.recordSpeakingSelfEval("speaking-a1-u1-l1", {
+    score: 50,
+    wordStats: { name: { ok: 0, warn: 1, bad: 0 } },
+    now: 1_700_000_005_000,
+  });
+  const stats = storageMod.getSpeakingStats()["speaking-a1-u1-l1"];
+  assert.equal(stats.bestScore, 88);
+  assert.equal(stats.attempts, 1);
+  assert.deepEqual(stats.wordStats, { hello: { ok: 1, warn: 0, bad: 0 } });
+  assert.equal(stats.selfEvaluated.status, "autoevaluada");
+  assert.equal(stats.selfEvaluated.bestScore, 50);
+  assert.equal(stats.selfEvaluated.attempts, 1);
+  assert.deepEqual(stats.selfEvaluated.wordStats, { name: { ok: 0, warn: 1, bad: 0 } });
+});
+
 console.log(`\n✅ ${passed}/${passed} pruebas unitarias de ReadBook pasaron.`);

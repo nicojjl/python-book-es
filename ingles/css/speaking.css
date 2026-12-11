@@ -1027,3 +1027,82 @@
 .speaking-self-check li + li {
   margin-top: 0.35rem;
 }
+
+/* Fallback sin SpeechRecognition / micrófono denegado / sin SpeechSynthesis */
+.sp-fallback-panel {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0.75rem 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--callout-border);
+  border-radius: 10px;
+  background: var(--callout-bg);
+}
+
+.sp-fallback-panel[hidden] {
+  display: none;
+}
+
+.sp-fallback-msg {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--fg);
+}
+
+.sp-fallback-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.sp-fallback-mode-btn {
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--control-border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.sp-fallback-mode-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.sp-fallback-mode-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sp-fallback-box {
+  display: grid;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.sp-fallback-box[hidden] {
+  display: none;
+}
+
+.sp-fallback-note,
+.sp-fallback-status {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--fg-muted);
+}
+
+.sp-fallback-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.sp-word[data-self-eval="true"] {
+  cursor: pointer;
+  text-decoration: underline dotted var(--accent);
+  text-underline-offset: 3px;
+}
