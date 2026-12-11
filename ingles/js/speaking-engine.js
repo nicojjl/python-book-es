@@ -137,6 +137,18 @@
 
   let nextAudioPanel = 0;
 
+  function audioLabel(doc, label, path) {
+    const wrapper = el(doc, "span", { className: "sp-audio-label" });
+    const icon = svgEl(doc, "svg", {
+      viewBox: "0 0 24 24", width: "17", height: "17", fill: "none",
+      stroke: "currentColor", "stroke-width": "1.8", "stroke-linecap": "round",
+      "stroke-linejoin": "round", "aria-hidden": "true",
+    });
+    icon.appendChild(svgEl(doc, "path", { d: path }));
+    wrapper.append(icon, doc.createTextNode(label));
+    return wrapper;
+  }
+
   function createSayItPanel(doc, opts = {}) {
     const voices = root.ReadBookVoices;
     const listener = opts.signal ? { signal: opts.signal } : undefined;
@@ -148,14 +160,17 @@
     let handle;
     const toolbar = el(doc, "div", { className: "sp-audio-toolbar" });
     const volume = el(doc, "input", { type: "range", min: "0", max: "100", value: "100", "aria-label": "Volumen" });
-    const volumeValue = el(doc, "output", { "aria-hidden": "true" }, "100%");
+    const percentMark = opts.inline ? " %" : "%";
+    const volumeValue = el(doc, "output", { "aria-hidden": "true" }, volume.value + percentMark);
     const volumeMenu = el(doc, "div", { className: "sp-audio-options sp-audio-volume", hidden: true });
     volumeMenu.append(volume, volumeValue);
-    volume.addEventListener("input", () => { volumeValue.textContent = volume.value + "%"; }, listener);
+    const syncVolume = () => { volumeValue.textContent = volume.value + percentMark; };
+    volume.addEventListener("input", syncVolume, listener);
 
     const speedMenu = el(doc, "div", { className: "sp-audio-options sp-audio-speed", role: "group", "aria-label": "Velocidad", hidden: true });
     for (const option of [0.6, 0.8, 1]) {
-      const button = el(doc, "button", { type: "button", "aria-pressed": String(option === rate) }, option + "×");
+      const label = (opts.inline ? String(option).replace(".", ",") : option) + "×";
+      const button = el(doc, "button", { type: "button", "aria-pressed": String(option === rate) }, label);
       button.addEventListener("click", () => {
         rate = option;
         for (const control of speedMenu.children) control.setAttribute("aria-pressed", String(control === button));
@@ -164,18 +179,18 @@
     }
 
     const playBtn = el(doc, "button", { type: "button", className: "sp-say-play-btn", "aria-label": "Escuchar modelo" });
-    playBtn.append(el(doc, "span", { "aria-hidden": "true" }, "🎧"));
     if (opts.inline) {
       panel.classList.add("sp-say-inline");
       playBtn.classList.add("is-primary");
-      playBtn.append(doc.createTextNode(" Escuchar"));
+      playBtn.append(audioLabel(doc, "Escuchar", "M11 4 6 8H3v8h3l5 4V4Zm4 5a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"));
       volumeMenu.hidden = speedMenu.hidden = false;
       const speedGroup = el(doc, "div", { className: "sp-audio-setting" });
       const volumeGroup = el(doc, "div", { className: "sp-audio-setting" });
-      speedGroup.append(el(doc, "span", { "aria-hidden": "true" }, "⏩ Velocidad"), speedMenu);
-      volumeGroup.append(el(doc, "span", { "aria-hidden": "true" }, "🔊 Volumen"), volumeMenu);
+      speedGroup.append(audioLabel(doc, "Velocidad", "m4 6 7 6-7 6V6Zm9 0 7 6-7 6V6Z"), speedMenu);
+      volumeGroup.append(audioLabel(doc, "Volumen", "M3 7h18M3 17h18M8 4v6m8 4v6"), volumeMenu);
       panel.append(playBtn, speedGroup, volumeGroup);
     } else {
+      playBtn.append(el(doc, "span", { "aria-hidden": "true" }, "🎧"));
       const panelId = ++nextAudioPanel;
       const menus = [
         [volumeMenu, "volumen", "Volumen del modelo", "🔊"],
@@ -230,7 +245,7 @@
           previousVolume = volume.value;
           volume.value = "0";
         }
-        volumeValue.textContent = volume.value + "%";
+        syncVolume();
       },
     };
   }

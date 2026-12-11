@@ -196,12 +196,12 @@ test("Speaking repeat/read-aloud evalúa palabras verde/amarillo/rojo, ficha acc
   await expect(mainPanel).toBeVisible();
   await expect(card.locator(".sp-say-compare-btn, .sp-say-guide, .sp-hint-btn")).toHaveCount(0);
   await mainPanel.getByRole("slider", { name: "Volumen" }).fill("40");
-  await expect(mainPanel.locator("output")).toHaveText("40%");
+  await expect(mainPanel.locator("output")).toHaveText("40 %");
   const speed = mainPanel.getByRole("group", { name: "Velocidad", exact: true });
-  await expect(speed.getByRole("button")).toHaveText(["0.6×", "0.8×", "1×"]);
+  await expect(speed.getByRole("button")).toHaveText(["0,6×", "0,8×", "1×"]);
   await expect(mainPanel.getByRole("slider", { name: "Volumen" })).toBeVisible();
-  await speed.getByRole("button", { name: "0.6×" }).click();
-  await expect(speed.getByRole("button", { name: "0.6×" })).toHaveAttribute("aria-pressed", "true");
+  await speed.getByRole("button", { name: "0,6×" }).click();
+  await expect(speed.getByRole("button", { name: "0,6×" })).toHaveAttribute("aria-pressed", "true");
   await mainPanel.getByRole("button", { name: "Escuchar modelo" }).click();
   await expect.poll(() => page.evaluate(() => {
     const utterance = speechSynthesis.calls.at(-1);
@@ -958,7 +958,7 @@ test("Speaking A1–C2 comparte el diseño compacto en móvil", async ({ page })
     const audio = card.locator(".speaking-controls").getByRole("group", { name: "Audio del modelo" });
     await expect(card.locator(".speaking-target-box").getByRole("group", { name: "Audio del modelo" })).toBeVisible();
     await expect(audio.getByRole("slider", { name: "Volumen" })).toBeVisible();
-    await expect(audio.getByRole("group", { name: "Velocidad", exact: true }).getByRole("button")).toHaveText(["0.6×", "0.8×", "1×"]);
+    await expect(audio.getByRole("group", { name: "Velocidad", exact: true }).getByRole("button")).toHaveText(["0,6×", "0,8×", "1×"]);
     expect(await card.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
     const progress = card.locator(".sp-session-progress");
     const width = await progress.evaluate(node => ({ bar: node.clientWidth, row: node.parentElement.querySelector(".speaking-progress-row").clientWidth }));

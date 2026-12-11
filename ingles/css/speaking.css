@@ -757,9 +757,23 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: .4rem;
+  gap: .55rem;
   max-inline-size: 100%;
-  font-size: .875rem;
+}
+
+.sp-audio-label {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  white-space: nowrap;
+}
+
+.sp-audio-label svg { flex: none; }
+
+.speaking-lesson .sp-say-inline .sp-say-play-btn {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: .8rem;
 }
 
 .sp-say-inline .sp-audio-options {
@@ -769,8 +783,29 @@
   background: transparent;
 }
 
-.sp-say-inline .sp-audio-speed { gap: .25rem; }
-.sp-say-inline .sp-audio-volume { inline-size: min(10rem, 100%); }
+.sp-say-inline .sp-audio-speed {
+  flex-wrap: nowrap;
+  gap: 0;
+}
+
+.speaking-lesson .sp-say-inline .sp-audio-speed button {
+  padding-inline: .55rem;
+  border-radius: 0;
+}
+.sp-say-inline .sp-audio-speed button + button { margin-inline-start: -1px; }
+.sp-say-inline .sp-audio-speed button:first-child {
+  border-start-start-radius: .45rem;
+  border-end-start-radius: .45rem;
+}
+.sp-say-inline .sp-audio-speed button:last-child {
+  border-start-end-radius: .45rem;
+  border-end-end-radius: .45rem;
+}
+.sp-say-inline .sp-audio-speed button:is([aria-pressed="true"], :focus-visible) { z-index: 1; }
+.sp-say-inline .sp-audio-volume {
+  grid-template-columns: minmax(0, 1fr) max-content;
+  inline-size: min(10rem, 100%);
+}
 
 .sp-audio-toolbar, .sp-audio-speed {
   display: flex;
@@ -806,6 +841,7 @@
 }
 .sp-audio-volume output {
   text-align: end;
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 .sp-audio-speed button { flex: 1 1 auto; }
