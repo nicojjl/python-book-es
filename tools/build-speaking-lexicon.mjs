@@ -134,7 +134,7 @@ const CURATED_PHONETICS = {
   },
 };
 
-function decodeHtml(str) {
+export function decodeHtml(str) {
   return String(str || "")
     .replace(/&quot;/g, '"')
     .replace(/&#39;/g, "'")

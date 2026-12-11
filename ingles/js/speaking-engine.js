@@ -31,10 +31,14 @@
     us: "nos; nosotros", them: "los; las; les", it: "eso; lo; la", is: "es; está",
     are: "son; están", was: "era; estaba; fue", were: "eran; estaban; fueron",
     of: "de", to: "a; para", for: "para; por", as: "como; mientras",
+    be: "ser; estar", been: "sido; estado", does: "hace; auxiliar de pregunta o negación",
+    leaves: "hojas; se va; deja", will: "auxiliar de futuro; voluntad",
   });
 
   let lexiconPromise = null;
   let lexiconCache = null;
+  let dictionaryPromise = null;
+  let dictionaryCache = null;
 
   function normalizeLexKey(word) {
     return String(word || "")
@@ -63,6 +67,26 @@
       })
       .catch(() => ({}));
     return lexiconPromise;
+  }
+
+  function loadDictionary(doc) {
+    if (dictionaryCache) return Promise.resolve(dictionaryCache);
+    if (dictionaryPromise) return dictionaryPromise;
+    if (typeof root.fetch !== "function") return Promise.resolve({});
+    const standalone = doc.body.hasAttribute("data-speaking-standalone");
+    const base = standalone ? "../../data/" : "ingles/data/";
+    dictionaryPromise = root.fetch(base + "speaking-dictionary.json")
+      .then((response) => {
+        if (!response.ok) throw new Error("Diccionario de Speaking no disponible");
+        return response.json();
+      })
+      .then((data) => {
+        dictionaryCache = data.words;
+        return dictionaryCache;
+      })
+      .catch(() => ({}))
+      .finally(() => { dictionaryPromise = null; });
+    return dictionaryPromise;
   }
 
   function fallbackSyllables(word) {
@@ -808,10 +832,11 @@
       const vocabMatch = (ex.vocab || []).find((v) => normalizeLexKey(v.w) === wordKey);
       const lexEntry = lexiconCache && lexiconCache[wordKey] ? lexiconCache[wordKey] : null;
       const commonGloss = Object.hasOwn(COMMON_WORD_GLOSSES, wordKey) ? COMMON_WORD_GLOSSES[wordKey] : "";
-      if (!vocabMatch && !lexEntry && !commonGloss) return null;
+      const dictionaryGloss = dictionaryCache && Object.hasOwn(dictionaryCache, wordKey) ? dictionaryCache[wordKey] : "";
+      if (!vocabMatch && !lexEntry && !commonGloss && !dictionaryGloss) return null;
       return {
         w: vocabMatch?.w || lexEntry?.w || wordKey,
-        es: vocabMatch?.es || lexEntry?.es || commonGloss,
+        es: vocabMatch?.es || lexEntry?.es || commonGloss || dictionaryGloss,
         pos: vocabMatch?.pos || lexEntry?.pos || "",
         ipa: vocabMatch?.ipa || lexEntry?.ipa || "",
         syllables: lexEntry?.syllables || fallbackSyllables(wordKey),
@@ -933,11 +958,16 @@
         positionWordPopover(anchor);
       };
 
-      if (lexiconCache) {
-        renderContents();
-      } else {
-        loadLexicon(doc).then(() => renderContents());
-      }
+      const showWord = () => {
+        if (activePopoverAnchor !== anchor) return;
+        if (lookupWordEntry(wordKey)?.es || dictionaryCache) {
+          renderContents();
+        } else {
+          loadDictionary(doc).then(renderContents);
+        }
+      };
+      if (lexiconCache) showWord();
+      else loadLexicon(doc).then(showWord);
     }
 
     const mainSayPanel = createSayItPanel(doc, { signal, inline: true });

@@ -71,6 +71,7 @@ export function computeSwPayload({ extraHashSalt = "" } = {}) {
     .update(indexHtml)
     .update(fs.readFileSync(path.join(ROOT, "js/pyodide.worker.js")))
     .update(fs.readFileSync(path.join(ROOT, "ingles/js/speaking-engine.js")))
+    .update(fs.readFileSync(path.join(ROOT, "ingles/data/speaking-dictionary.json")))
     .update(fs.readFileSync(path.join(ROOT, "ingles/css/speaking.css")))
     .update(renderSwSource({ cacheVersion: "", precacheShell: [], offlineEnglishAssets: [], offlineDataAssets: [] }))
     .digest("hex")

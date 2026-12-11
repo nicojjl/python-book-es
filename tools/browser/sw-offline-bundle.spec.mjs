@@ -72,3 +72,18 @@ test("El paquete del Service Worker permite abrir una lección de Inglés nunca 
   await page.locator("#search-input").fill("diagnostico inicial adaptativo");
   await expect(page.locator('#search-results a[href="#ingles-diagnostico"]')).toBeVisible();
 });
+
+test("Speaking consulta el diccionario local sin conexión en la SPA y standalone", async ({ page, context }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#ingles-speaking-a1-u1-l1"; });
+  await expect(page.locator("#chapter-article .sp-word").nth(1)).toBeVisible();
+  for (const file of ["data/speaking-dictionary.json", "data/speaking-lexicon.json", "speaking/a1/u1-l1.html"]) {
+    await expect.poll(() => cached(page, `/ingles/${file}`)).toBe(true);
+  }
+  await context.setOffline(true);
+  await page.locator(".sp-word").nth(1).focus();
+  await expect(page.locator(".sp-word-popover")).toContainText("Traducción: mi; mis");
+  await page.goto("/ingles/speaking/a1/u1-l1.html");
+  await page.locator(".sp-word").nth(1).focus();
+  await expect(page.locator(".sp-word-popover")).toContainText("Traducción: mi; mis");
+});

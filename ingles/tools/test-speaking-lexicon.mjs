@@ -8,6 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildLexicon, splitSyllablesWithStress, buildSpanishRespelling } from "../../tools/build-speaking-lexicon.mjs";
+import { collectMissingByLevel } from "../../tools/speaking-dictionary-words.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 
@@ -43,6 +44,19 @@ function main() {
 
   // Registro en sw.js
   const swText = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");
+  const dictionaryPath = path.join(ROOT, "ingles/data/speaking-dictionary.json");
+  const dictionary = JSON.parse(fs.readFileSync(dictionaryPath, "utf8"));
+  assert.equal(dictionary.words.my, "mi; mis");
+  assert.match(dictionary.words.students, /^Forma de «student»: estudiante/);
+  assert.equal(dictionary.words.hello, undefined);
+  assert.ok(fs.statSync(dictionaryPath).size < 90_000, "El diccionario debe ser compacto");
+  const missingByLevel = Object.values(collectMissingByLevel());
+  const missing = new Set(missingByLevel.flat());
+  assert.ok(Object.keys(dictionary.words).every((word) => missing.has(word)));
+  for (const words of missingByLevel) {
+    assert.ok(words.filter((word) => Object.hasOwn(dictionary.words, word)).length / words.length >= 0.9);
+  }
+  assert.ok(swText.includes('"ingles/data/speaking-dictionary.json"'));
   assert.ok(
     swText.includes('"ingles/data/speaking-lexicon.json"'),
     "sw.js debe incluir ingles/data/speaking-lexicon.json"
