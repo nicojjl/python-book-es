@@ -13,20 +13,6 @@
 })(typeof window !== "undefined" ? window : globalThis, function (root) {
   "use strict";
 
-  const TYPE_LABELS = Object.freeze({
-    "repeat": "Repetir",
-    "read-aloud": "Leer en voz alta",
-    "shadowing": "Shadowing",
-    "minimal-pair": "Par mínimo",
-    "tongue-twister": "Trabalenguas",
-    "answer": "Responder",
-    "describe": "Describir",
-    "roleplay": "Juego de rol",
-    "translate-say": "Traducir y decir",
-    "number-say": "Decir números",
-    "stress-intonation": "Acento y entonación",
-  });
-
   const STATE_LABELS_ES = Object.freeze({
     ok: "bien",
     warn: "mejorable",
@@ -140,302 +126,71 @@
     "en-in": "Consonantes 't/d' retroflejas marcadas; ritmo silábico uniforme en cada palabra.",
   });
 
-  function buildPhraseRespelling(text, lex) {
-    const words = String(text || "").trim().split(/\s+/).filter(Boolean);
-    if (!words.length) return "";
-    const parts = words.map((raw) => {
-      const key = normalizeLexKey(raw);
-      const entry = lex && key ? lex[key] : null;
-      if (entry && entry.respelling) {
-        const quoted = entry.respelling.match(/'([^']+)'/);
-        if (quoted) return quoted[1];
-        return entry.syllables || key;
-      }
-      return fallbackSyllables(raw).toLowerCase();
-    });
-    return parts.join(" · ");
-  }
-
   function createSayItPanel(doc, opts = {}) {
-    const voicesMod = root.ReadBookVoices;
-    const ACCENT_ORDER = voicesMod?.ACCENT_ORDER || ["en-US", "en-GB", "en-IE", "en-AU", "en-CA", "en-IN"];
-    const signal = opts.signal;
-    const mode = opts.mode || "phrase";
-    let currentText = String(opts.text || "").trim();
-    let currentTranslation = String(opts.translation || "").trim();
-    let currentRespelling = String(opts.respelling || "").trim();
-    let currentSyllables = String(opts.syllables || "").trim();
-    let selectedAccent = opts.defaultAccent || "en-US";
-    let selectedRate = 1;
-    let syllableMode = false;
-    let isPlaying = false;
-    let activeHandle = null;
+    const voices = root.ReadBookVoices;
+    const listener = opts.signal ? { signal: opts.signal } : undefined;
+    const panel = el(doc, "div", { className: "sp-say-panel", role: "group", "aria-label": "Audio del modelo" });
+    let targetText = opts.text || "";
+    let accent = opts.defaultAccent || "en-US";
+    let rate = 1;
+    let previousVolume = "100";
+    let handle;
+    const volumeMenu = el(doc, "details", { className: "sp-audio-menu" });
+    volumeMenu.append(el(doc, "summary", { "aria-label": "Volumen del modelo" }, "🔊"));
+    const volume = el(doc, "input", { type: "range", min: "0", max: "100", value: "100", "aria-label": "Volumen" });
+    const volumeValue = el(doc, "output", { "aria-hidden": "true" }, "100%");
+    volumeMenu.append(volume, volumeValue);
+    volume.addEventListener("input", () => { volumeValue.textContent = volume.value + "%"; }, listener);
 
-    const panel = el(doc, "section", {
-      className: `sp-say-panel${opts.compact ? " is-compact" : ""}`,
-      "aria-label": opts.title || "Escuchar cómo se dice",
-    });
+    const speedMenu = el(doc, "details", { className: "sp-audio-menu" });
+    speedMenu.append(el(doc, "summary", { "aria-label": "Velocidad del modelo" }, "⏩"));
+    const speed = el(doc, "select", { "aria-label": "Velocidad" });
+    for (const option of [0.6, 0.8, 1]) speed.append(el(doc, "option", { value: option }, option + "×"));
+    speed.value = "1";
+    speed.addEventListener("change", () => { rate = Number(speed.value); }, listener);
+    speedMenu.append(speed);
 
-    const header = el(doc, "div", { className: "sp-say-header" });
-    header.appendChild(el(doc, "strong", { className: "sp-say-title" }, `🔊 ${opts.title || "Escuchar cómo se dice"}`));
-
-    const voiceDetails = el(doc, "details", { className: "sp-say-voice-details" });
-    voiceDetails.appendChild(el(doc, "summary", {}, "Acentos del sistema"));
-    const voiceStatusEl = el(doc, "p", { className: "sp-say-voice-status" });
-    voiceDetails.appendChild(voiceStatusEl);
-    header.appendChild(voiceDetails);
-    panel.appendChild(header);
-
-    const toolbarRow = el(doc, "div", { className: "sp-say-toolbar" });
-    const accentsRow = el(doc, "div", { className: "sp-say-accents", role: "group", "aria-label": "Acentos disponibles" });
-    const speedRow = el(doc, "div", { className: "sp-say-speed-row", role: "group", "aria-label": "Velocidad y modo" });
-    const speeds = [0.6, 0.8, 1];
-    const speedBtns = speeds.map((rate) => {
-      const btn = el(
-        doc,
-        "button",
-        { type: "button", className: "sp-say-speed-btn", "aria-pressed": String(rate === selectedRate) },
-        `${rate}×`
-      );
-      btn.addEventListener("click", () => {
-        selectedRate = rate;
-        speedBtns.forEach((b, i) => b.setAttribute("aria-pressed", String(speeds[i] === selectedRate)));
-        if (isPlaying) play();
-      }, signal ? { signal } : undefined);
-      speedRow.appendChild(btn);
-      return btn;
-    });
-
-    const sylBtn = el(
-      doc,
-      "button",
-      {
-        type: "button",
-        className: "sp-say-syllable-btn",
-        "aria-pressed": "false",
-        hidden: mode !== "word",
-      },
-      "🔤 Sílaba por sílaba"
-    );
-    sylBtn.addEventListener("click", () => {
-      syllableMode = !syllableMode;
-      sylBtn.setAttribute("aria-pressed", String(syllableMode));
-      if (isPlaying) play();
-    }, signal ? { signal } : undefined);
-    speedRow.appendChild(sylBtn);
-    toolbarRow.append(accentsRow, speedRow);
-    panel.appendChild(toolbarRow);
-
-    const controlsBar = el(doc, "div", { className: "sp-say-controls-bar" });
-    const volumeRow = el(doc, "div", { className: "sp-say-volume-row" });
-    const muteBtn = el(
-      doc,
-      "button",
-      { type: "button", className: "sp-say-mute-btn", "aria-label": "Silenciar audio", "aria-pressed": "false" }
-    );
-    muteBtn.appendChild(el(doc, "span", { "aria-hidden": "true" }, "🔊"));
-    const volLabel = el(doc, "label", {}, "Volumen ");
-    const volInput = el(doc, "input", {
-      type: "range",
-      className: "sp-say-volume",
-      min: "0",
-      max: "100",
-      value: "100",
-      step: "5",
-    });
-    volLabel.appendChild(volInput);
-    const volValue = el(doc, "span", { className: "sp-say-volume-value", "aria-hidden": "true" }, "100%");
-    volumeRow.append(muteBtn, volLabel, volValue);
-
-    const volCtrl = voicesMod?.bindVolumeControls
-      ? voicesMod.bindVolumeControls({
-          volumeInput: volInput,
-          muteBtn,
-          valueEl: volValue,
-          signal,
-          onCommit: () => {
-            if (isPlaying) play();
-          },
-        })
-      : { getVolume: () => Number(volInput.value || 100) / 100 };
-
-    const actionsRow = el(doc, "div", { className: "sp-say-actions" });
-    const playBtn = el(doc, "button", { type: "button", className: "sp-say-play-btn" }, "▶ Escuchar");
-    const stopBtn = el(doc, "button", { type: "button", className: "sp-say-stop-btn", hidden: true }, "⏹ Detener");
-    const compareBtn = el(
-      doc,
-      "button",
-      { type: "button", className: "is-primary sp-say-compare-btn", hidden: typeof opts.onCompare !== "function" },
-      "🎙️ Comparar"
-    );
-    actionsRow.append(playBtn, stopBtn, compareBtn);
-    controlsBar.append(actionsRow, volumeRow);
-    panel.appendChild(controlsBar);
-
-    const guideBox = el(doc, "div", { className: "sp-say-guide" });
-    const guideAccentEl = el(doc, "p", { className: "sp-say-guide-accent" });
-    const guideRespellEl = el(doc, "p", { className: "sp-say-guide-respelling" });
-    const guideTransEl = el(doc, "p", { className: "sp-say-guide-translation" });
-    guideBox.append(guideAccentEl, guideRespellEl, guideTransEl);
-    const compareStatusEl = el(doc, "p", { className: "sp-say-compare-status", role: "status", "aria-live": "polite", hidden: true });
-    panel.append(guideBox, compareStatusEl);
-
-    function getVoices() {
-      const synth = root.speechSynthesis;
-      return synth && typeof synth.getVoices === "function" ? synth.getVoices() : [];
-    }
-
-    function renderGuide() {
-      const voices = getVoices();
-      const flag = voicesMod ? voicesMod.accentFlag(selectedAccent) : "";
-      const label = voicesMod ? voicesMod.accentLabel(selectedAccent) : selectedAccent;
-      const avail = voicesMod?.describeVoiceAvailability
-        ? voicesMod.describeVoiceAvailability(voices, selectedAccent)
-        : { statusText: label };
-      const norm = voicesMod ? voicesMod.normalizeLang(selectedAccent) : selectedAccent.toLowerCase();
-      const accentNote = ACCENT_NOTES_ES[norm] || "";
-      guideAccentEl.textContent = `${flag} ${avail.statusText}`.trim();
-
-      const respell = currentRespelling || buildPhraseRespelling(currentText, lexiconCache) || fallbackRespelling(currentText);
-      guideRespellEl.textContent = accentNote
-        ? `Cómo decirlo: ${respell} · ${accentNote}`
-        : `Cómo decirlo: ${respell}`;
-      guideTransEl.textContent = currentTranslation
-        ? `Traducción: ${currentTranslation}`
-        : "Traducción: Sin traducción en el glosario";
-    }
-
-    function renderAccents() {
-      clearNode(accentsRow);
-      const voices = getVoices();
-      const offered = ACCENT_ORDER.filter((acc) => {
-        const norm = voicesMod ? voicesMod.normalizeLang(acc) : acc.toLowerCase();
-        return voices.some((v) => (voicesMod ? voicesMod.normalizeLang(v.lang) : String(v.lang || "").toLowerCase()) === norm);
-      });
-      const buttonsAccents = offered.length ? offered : [opts.defaultAccent || "en-US"];
-      if (!buttonsAccents.includes(selectedAccent)) {
-        selectedAccent = buttonsAccents[0];
-      }
-
-      for (const acc of buttonsAccents) {
-        const flag = voicesMod ? voicesMod.accentFlag(acc) : "";
-        const label = voicesMod ? voicesMod.accentLabel(acc) : acc;
-        const btn = el(
-          doc,
-          "button",
-          {
-            type: "button",
-            className: opts.compact ? "sp-say-accent-btn sp-pop-accent-btn" : "sp-say-accent-btn",
-            "data-accent": acc,
-            "aria-pressed": String(acc === selectedAccent),
-          },
-          `${flag} ${label}`.trim()
-        );
-        btn.addEventListener("click", () => {
-          selectedAccent = acc;
-          accentsRow.querySelectorAll(".sp-say-accent-btn").forEach((b) => {
-            b.setAttribute("aria-pressed", String(b.getAttribute("data-accent") === selectedAccent));
-          });
-          renderGuide();
-          play();
-        }, signal ? { signal } : undefined);
-        accentsRow.appendChild(btn);
-      }
-
-      if (!root.speechSynthesis || !root.SpeechSynthesisUtterance) {
-        voiceStatusEl.textContent = "Síntesis de voz no disponible en este navegador.";
-      } else if (voices.length === 0) {
-        voiceStatusEl.textContent = "Voz automática del navegador; acento sin confirmar";
-      } else {
-        voiceStatusEl.textContent = ACCENT_ORDER.map((acc) =>
-          voicesMod?.describeVoiceAvailability ? voicesMod.describeVoiceAvailability(voices, acc).statusText : acc
-        ).join(" · ");
-      }
-      renderGuide();
-    }
-
-    function stopPlaying() {
-      isPlaying = false;
+    const playBtn = el(doc, "button", { type: "button", className: "sp-say-play-btn", "aria-label": "Escuchar modelo" }, "🎧");
+    const stopBtn = el(doc, "button", { type: "button", className: "sp-say-stop-btn", "aria-label": "Detener audio", hidden: true }, "⏹");
+    panel.append(volumeMenu, speedMenu, playBtn, stopBtn);
+    function stop() {
+      handle?.cancel?.();
+      handle = null;
       stopBtn.hidden = true;
-      if (activeHandle && typeof activeHandle.cancel === "function") {
-        activeHandle.cancel();
-      }
-      activeHandle = null;
     }
-
     function play({ onEnd } = {}) {
-      if (!voicesMod || !currentText) return null;
-      const payload = syllableMode && currentSyllables
-        ? currentSyllables.split("-").map((s) => s.trim()).filter(Boolean)
-        : currentText;
-      isPlaying = true;
+      stop();
+      if (!targetText || !voices?.speakText) return null;
       stopBtn.hidden = false;
-      activeHandle = voicesMod.speakText(payload, {
-        accent: selectedAccent,
-        rate: selectedRate,
-        volume: volCtrl.getVolume(),
-        onEnd: () => {
-          isPlaying = false;
-          stopBtn.hidden = true;
-          activeHandle = null;
-          if (typeof onEnd === "function") onEnd();
-        },
-        onError: () => {
-          isPlaying = false;
-          stopBtn.hidden = true;
-          activeHandle = null;
-        },
-      });
-      return activeHandle;
-    }
-
-    playBtn.addEventListener("click", () => play(), signal ? { signal } : undefined);
-    stopBtn.addEventListener("click", () => {
-      voicesMod?.cancelAll?.();
-      stopPlaying();
-    }, signal ? { signal } : undefined);
-
-    compareBtn.addEventListener("click", () => {
-      if (typeof opts.onCompare !== "function") return;
-      opts.onCompare({
-        text: currentText,
-        accent: selectedAccent,
-        rate: selectedRate,
-        volume: volCtrl.getVolume(),
-        playModel: (cb) => play({ onEnd: cb }),
-        setStatus: (msg) => {
-          compareStatusEl.hidden = !msg;
-          compareStatusEl.textContent = msg || "";
-        },
-      });
-    }, signal ? { signal } : undefined);
-
-    const synth = root.speechSynthesis;
-    if (synth && typeof synth.addEventListener === "function") {
-      synth.addEventListener("voiceschanged", renderAccents, signal ? { signal } : undefined);
-    }
-
-    renderAccents();
-
-    function update({ text, translation, respelling, syllables, mode: nextMode, defaultAccent } = {}) {
-      stopPlaying();
-      if (text !== undefined) currentText = String(text || "").trim();
-      if (translation !== undefined) currentTranslation = String(translation || "").trim();
-      if (respelling !== undefined) currentRespelling = String(respelling || "").trim();
-      if (syllables !== undefined) currentSyllables = String(syllables || "").trim();
-      if (defaultAccent) selectedAccent = defaultAccent;
-      const effectiveMode = nextMode || mode;
-      sylBtn.hidden = effectiveMode !== "word";
-      if (effectiveMode !== "word") {
-        syllableMode = false;
-        sylBtn.setAttribute("aria-pressed", "false");
+      function done() {
+        stopBtn.hidden = true;
+        handle = null;
       }
-      compareStatusEl.hidden = true;
-      compareStatusEl.textContent = "";
-      renderAccents();
+      handle = voices.speakText(targetText, {
+        accent, rate, volume: Number(volume.value) / 100,
+        onEnd: () => { done(); onEnd?.(); }, onError: done,
+      });
+      if (!handle) done();
+      return handle;
     }
-
-    return { element: panel, play, stop: stopPlaying, update, render: renderAccents, toggleMute: () => muteBtn.click() };
+    playBtn.addEventListener("click", () => play(), listener);
+    stopBtn.addEventListener("click", stop, listener);
+    return {
+      element: panel, play, stop,
+      update({ text, defaultAccent }) {
+        stop();
+        targetText = text;
+        accent = defaultAccent;
+      },
+      toggleMute() {
+        if (volume.value === "0") volume.value = previousVolume;
+        else {
+          previousVolume = volume.value;
+          volume.value = "0";
+        }
+        volumeValue.textContent = volume.value + "%";
+      },
+    };
   }
 
   let activeAbort = null;
@@ -513,7 +268,6 @@
     return parts.length > 0 ? parts : [clean];
   }
 
-  const GAMIFICATION_KEY = "readbook_speaking_gamification_v1";
 
   function resolvePassThreshold(lessonEl, sessionEl) {
     const raw = sessionEl?.getAttribute("data-pass-threshold")
@@ -522,79 +276,6 @@
     const num = Number(raw);
     if (!Number.isFinite(num) || num <= 0) return 70;
     return num <= 1 ? Math.round(num * 100) : Math.max(1, Math.min(100, Math.round(num)));
-  }
-
-  function localDateKey(ts = Date.now()) {
-    const d = new Date(ts);
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, "0");
-    const day = String(d.getDate()).padStart(2, "0");
-    return `${y}-${m}-${day}`;
-  }
-
-  function loadGamification(storage) {
-    const raw = storage && typeof storage.get === "function"
-      ? storage.get(GAMIFICATION_KEY, null)
-      : null;
-    if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
-      return { xp: 0, streakDays: 0, lastDate: "", heartsEnabled: false };
-    }
-    return {
-      xp: Number.isFinite(Number(raw.xp)) && Number(raw.xp) >= 0 ? Math.floor(Number(raw.xp)) : 0,
-      streakDays: Number.isFinite(Number(raw.streakDays)) && Number(raw.streakDays) >= 0 ? Math.floor(Number(raw.streakDays)) : 0,
-      lastDate: typeof raw.lastDate === "string" ? raw.lastDate : "",
-      heartsEnabled: Boolean(raw.heartsEnabled),
-    };
-  }
-
-  function saveGamification(storage, state) {
-    if (storage && typeof storage.set === "function") {
-      storage.set(GAMIFICATION_KEY, state);
-    }
-    return state;
-  }
-
-  function updateStreakAndXp(state, { passed, score, awardXp = true, now = Date.now() }) {
-    const today = localDateKey(now);
-    const yesterday = localDateKey(now - 24 * 60 * 60 * 1000);
-    let streakDays = state.streakDays || 0;
-    if (state.lastDate !== today) {
-      streakDays = state.lastDate === yesterday ? streakDays + 1 : 1;
-    }
-    const gained = awardXp && passed ? (score >= 90 ? 15 : 10) : 0;
-    return {
-      ...state,
-      xp: (state.xp || 0) + gained,
-      streakDays,
-      lastDate: today,
-      _lastGainedXp: gained,
-    };
-  }
-
-  function getRecurrentReviewWords(storage, sessionWordStats = {}) {
-    const totals = {};
-    const addStats = (ws) => {
-      if (!ws || typeof ws !== "object") return;
-      for (const [rawWord, counts] of Object.entries(ws)) {
-        const w = normalizeLexKey(rawWord);
-        if (!w || !counts) continue;
-        if (!totals[w]) totals[w] = { ok: 0, warn: 0, bad: 0 };
-        totals[w].ok += Number(counts.ok || 0);
-        totals[w].warn += Number(counts.warn || 0);
-        totals[w].bad += Number(counts.bad || 0);
-      }
-    };
-    if (storage && typeof storage.getSpeakingStats === "function") {
-      const all = storage.getSpeakingStats();
-      for (const entry of Object.values(all)) {
-        addStats(entry?.wordStats);
-      }
-    }
-    addStats(sessionWordStats);
-    return Object.entries(totals)
-      .filter(([, c]) => c.bad >= 2 || (c.bad >= 1 && c.bad > c.ok))
-      .sort((a, b) => (b[1].bad - a[1].bad) || (b[1].warn - a[1].warn))
-      .map(([word, counts]) => ({ word, ...counts }));
   }
 
   function syncWordsToLeitner(storage, evalMod, wordStats = {}, now = Date.now()) {
@@ -705,7 +386,7 @@
       else span.removeAttribute("data-heard");
     }
 
-    if (state === "warn" || state === "bad") {
+    if (state === "ok" || state === "warn" || state === "bad") {
       span.setAttribute("tabindex", "0");
       span.setAttribute("role", "button");
       span.setAttribute("aria-haspopup", "dialog");
@@ -756,19 +437,13 @@
     let activeTargetText = "";
     let redOnlyWords = null;
     let singleWordDrill = null;
-    let isPronunciationReview = false;
     let wordSpans = [];
     let activePopoverAnchor = null;
     let popCloseTimer = null;
     loadLexicon(doc);
     let currentWordItems = [];
     const scoresByEx = new Map();
-    const xpAwardedIds = new Set();
     const adaptiveQueuedIds = new Set();
-    const sessionWordStats = {};
-    let sessionXpGained = 0;
-    let gamification = loadGamification(storage);
-    let heartsLeft = 5;
     let minimalPairTarget = "";
     let minimalPairAnswered = false;
     let shadowingRate = 0.8;
@@ -800,24 +475,6 @@
     }));
     cardKicker.append(kickerSvg, el(doc, "span", {}, "Práctica de pronunciación · Evaluación por palabra"));
 
-    const gamifBar = el(doc, "div", { className: "sp-gamif-bar", "aria-label": "Progreso y práctica" });
-    const xpBadge = el(doc, "span", { className: "sp-gamif-chip sp-xp-chip" });
-    const streakBadge = el(doc, "span", { className: "sp-gamif-chip sp-streak-chip" });
-    const heartsBadge = el(doc, "span", { className: "sp-gamif-chip sp-hearts-chip", hidden: true });
-    const heartsToggleBtn = el(
-      doc,
-      "button",
-      { type: "button", className: "sp-gamif-toggle", "aria-pressed": String(gamification.heartsEnabled) },
-      "♥ Vidas (opcional)"
-    );
-    const reviewModeBtn = el(
-      doc,
-      "button",
-      { type: "button", className: "sp-gamif-review-btn", hidden: true },
-      "🔁 Repaso de pronunciación"
-    );
-    gamifBar.append(xpBadge, streakBadge, heartsBadge, heartsToggleBtn, reviewModeBtn);
-
     const progressRow = el(doc, "div", { className: "speaking-progress-row" });
     const counterSpan = el(doc, "span", { className: "sp-ex-counter" });
     const adaptiveBadge = el(doc, "span", { className: "sp-adaptive-badge", hidden: true }, "Repaso adaptativo");
@@ -831,20 +488,8 @@
       "aria-label": "Progreso de la sesión",
     });
 
-    const sentenceProgressWrap = el(doc, "div", { className: "sp-sentence-progress-wrap", hidden: true });
-    const sentenceProgressLabel = el(doc, "span", { className: "sp-sentence-progress-label" });
-    const sentenceProgressBar = el(doc, "progress", {
-      className: "sp-sentence-progress",
-      max: "1",
-      value: "1",
-      "aria-label": "Progreso de frases del texto",
-    });
-    sentenceProgressWrap.append(sentenceProgressLabel, sentenceProgressBar);
-
-    const typeBadge = el(doc, "span", { className: "speaking-type-badge" });
-    const promptEl = el(doc, "p", { className: "speaking-prompt-es" });
-
     const targetBox = el(doc, "div", { className: "speaking-target-box" });
+    const taskContext = el(doc, "p", { className: "sp-task-context", hidden: true });
     const drillBanner = el(doc, "div", { className: "sp-word-drill-banner", hidden: true });
     const drillBannerText = el(doc, "span", { className: "sp-word-drill-text" });
     const drillExitBtn = el(doc, "button", { type: "button", className: "sp-word-drill-exit" }, "Volver a la frase");
@@ -866,6 +511,7 @@
     const roleplayBox = el(doc, "div", { className: "sp-type-box sp-roleplay-box", hidden: true });
     const revealModelBtn = el(doc, "button", { type: "button", className: "sp-reveal-model-btn", hidden: true }, "Mostrar modelo en inglés");
     targetBox.append(
+      taskContext,
       drillBanner,
       minimalPairBox,
       shadowingBox,
@@ -894,7 +540,6 @@
     }
 
     const controlsRow = el(doc, "div", { className: "speaking-controls" });
-    const voiceStatus = el(doc, "p", { className: "speaking-ipa" });
 
     const inputRow = el(doc, "div", { className: "speaking-input-row" });
     const micBtn = el(
@@ -903,8 +548,8 @@
       { type: "button", className: "is-primary sp-mic-btn", "data-mic-state": "idle" },
       "🎙️ Grabar respuesta"
     );
-    const textInput = el(doc, "input", {
-      type: "text",
+    const textInput = el(doc, "textarea", {
+      rows: "1",
       "aria-label": "Escribir respuesta en inglés",
       placeholder: "O escribe lo que dirías en inglés...",
       autocomplete: "off",
@@ -912,6 +557,13 @@
     });
     const evalBtn = el(doc, "button", { type: "button", className: "sp-eval-btn" }, "Evaluar");
     inputRow.append(micBtn, textInput, evalBtn);
+    const responsePreview = el(doc, "p", { className: "sp-response-preview", hidden: true });
+    function showResponse(value) {
+      textInput.value = value;
+      responsePreview.textContent = value;
+      responsePreview.hidden = value.length <= 72 && !value.includes("\n");
+    }
+    textInput.addEventListener("input", () => showResponse(textInput.value), { signal });
 
     const volumeMeter = el(doc, "progress", {
       className: "speaking-volume-meter",
@@ -921,9 +573,6 @@
       hidden: true,
     });
     const privacyEl = el(doc, "p", { className: "speaking-privacy", hidden: true });
-
-    const hintBtn = el(doc, "button", { type: "button", className: "sp-hint-btn", "aria-expanded": "false" }, "Ver pista");
-    const hintBox = el(doc, "p", { className: "speaking-hint", hidden: true });
 
     const summaryBox = el(doc, "section", { className: "sp-summary", "aria-label": "Resumen de pronunciación", hidden: true });
     const feedbackEl = el(doc, "p", { className: "speaking-feedback", role: "status", "aria-live": "polite" });
@@ -956,7 +605,7 @@
       doc,
       "button",
       { type: "button", className: "sp-fallback-mode-btn", "data-fallback-mode": "record-compare", "aria-pressed": "false" },
-      "🎙️ Graba y compara"
+      "🎙️ Escucha tu grabación"
     );
     const modeSelfEvalBtn = el(
       doc,
@@ -981,10 +630,9 @@
     );
     const recCompareControls = el(doc, "div", { className: "sp-fallback-actions" });
     const recCmpBtn = el(doc, "button", { type: "button", className: "is-primary sp-rec-cmp-btn" }, "🎙️ Grabar mi voz");
-    const playModelABtn = el(doc, "button", { type: "button", className: "sp-ab-model-btn" }, "A · Escuchar modelo");
-    const playMineBBtn = el(doc, "button", { type: "button", className: "sp-ab-mine-btn", disabled: true }, "B · Escuchar mi voz");
-    const compareABBtn = el(doc, "button", { type: "button", className: "sp-ab-compare-btn", disabled: true }, "A / B · Comparar");
-    recCompareControls.append(recCmpBtn, playModelABtn, playMineBBtn, compareABBtn);
+    const playModelABtn = el(doc, "button", { type: "button", className: "sp-ab-model-btn" }, "Escuchar ejemplo");
+    const playMineBBtn = el(doc, "button", { type: "button", className: "sp-ab-mine-btn", disabled: true }, "Escuchar mi voz");
+    recCompareControls.append(recCmpBtn, playModelABtn, playMineBBtn);
     const recCmpStatus = el(doc, "p", { className: "sp-fallback-status sp-rec-cmp-status", role: "status", "aria-live": "polite" });
     recCompareBox.append(recPrivacyNote, recCompareControls, recCmpStatus);
 
@@ -1017,35 +665,22 @@
 
     fallbackPanel.append(fallbackNotice, fallbackModesRow, recCompareBox, selfEvalBox, listenFreeBox);
 
-    const sessionSummaryBox = el(doc, "section", {
-      className: "sp-session-summary",
-      "aria-label": "Resumen final de la sesión",
-      hidden: true,
-    });
-
     card.append(
       cardKicker,
-      gamifBar,
       progressRow,
       sessionProgressBar,
-      sentenceProgressWrap,
-      typeBadge,
-      promptEl,
       targetBox,
       legend,
       controlsRow,
-      voiceStatus,
       fallbackPanel,
       inputRow,
+      responsePreview,
       volumeMeter,
       privacyEl,
-      hintBtn,
-      hintBox,
       summaryBox,
       vocabHeading,
       vocabList,
-      navRow,
-      sessionSummaryBox
+      navRow
     );
     const wordPopover = el(doc, "div", {
       className: "sp-word-popover",
@@ -1159,7 +794,7 @@
     function openWordPopover(anchor) {
       if (!anchor) return;
       const state = anchor.getAttribute("data-state");
-      if (state !== "warn" && state !== "bad") return;
+      if (state !== "ok" && state !== "warn" && state !== "bad") return;
       clearPopCloseTimer();
       if (activePopoverAnchor && activePopoverAnchor !== anchor) {
         activePopoverAnchor.setAttribute("aria-expanded", "false");
@@ -1182,7 +817,7 @@
         const esText = entry?.es || "";
 
         const wordState = anchor.getAttribute("data-state") || "warn";
-        const stateLabel = wordState === "bad" ? "✕ No se entendió" : "≈ Mejorable";
+        const stateLabel = wordState === "ok" ? "✓ Bien" : wordState === "bad" ? "✕ No se entendió" : "≈ Mejorable";
 
         const header = el(doc, "div", { className: "sp-pop-header" });
         const titleWrap = el(doc, "div", { className: "sp-pop-title-wrap" });
@@ -1256,52 +891,18 @@
         wordPopover.appendChild(diagramWrap);
 
         const actions = el(doc, "div", { className: "sp-pop-actions" });
-        const listenBtn = el(
-          doc,
-          "button",
-          { type: "button", className: "sp-pop-listen-btn", "aria-expanded": "false" },
-          "🔊 Escuchar"
-        );
         const drillBtn = el(
           doc,
           "button",
           { type: "button", className: "is-primary sp-pop-drill-btn" },
           "🔁 Practicar solo esta palabra"
         );
-        actions.append(listenBtn, drillBtn);
+        actions.append(drillBtn);
         wordPopover.appendChild(actions);
 
-        const audioPanel = el(doc, "div", { className: "sp-pop-audio-panel", hidden: true });
-        const wordSayPanel = createSayItPanel(doc, {
-          title: "Escuchar cómo se dice",
-          text: wordDisplay,
-          translation: esText,
-          respelling,
-          syllables,
-          mode: "word",
-          defaultAccent: ex.accent || "en-US",
-          compact: true,
-          signal,
-          onCompare: ({ text: cmpText, accent: cmpAcc, playModel, setStatus }) => {
-            runCompareFlow({
-              targetText: cmpText,
-              accent: cmpAcc,
-              playModel,
-              setStatus,
-              updateMainCard: false,
-            });
-          },
-        });
-        audioPanel.appendChild(wordSayPanel.element);
-        wordPopover.appendChild(audioPanel);
-
-        listenBtn.addEventListener("click", () => {
-          const nextHidden = !audioPanel.hidden;
-          audioPanel.hidden = nextHidden;
-          listenBtn.setAttribute("aria-expanded", nextHidden ? "false" : "true");
-          if (!nextHidden) wordSayPanel.play();
-          positionWordPopover(anchor);
-        }, { signal });
+        diagramWrap.prepend(createSayItPanel(doc, {
+          text: wordDisplay, defaultAccent: ex.accent || "en-US", signal,
+        }).element);
 
         drillBtn.addEventListener("click", () => startSingleWordDrill(wordDisplay), { signal });
 
@@ -1320,93 +921,16 @@
       const done = storage?.getSpeakingCompleted?.() || [];
       const isDone = done.includes(lessonId);
       const stats = storage?.getSpeakingStats?.()?.[lessonId];
-      if (isDone) {
-        statusSpan.textContent = stats
-          ? `✓ Completada · Mejor puntaje: ${stats.bestScore}%`
-          : "✓ Lección completada";
-      } else if (stats && stats.attempts > 0) {
-        statusSpan.textContent = `Intentos: ${stats.attempts} · Mejor: ${stats.bestScore}%`;
-      } else {
-        statusSpan.textContent = `0 / ${exercises.length} evaluados`;
-      }
+      statusSpan.textContent = `${isDone ? "✓ " : ""}Intentos: ${stats?.attempts || 0} · Mejor: ${stats?.bestScore || 0}%`;
     }
     activeRefresh = updateCompletionBanner;
 
-    function runCompareFlow({ targetText, accent, playModel, setStatus, updateMainCard = true }) {
-      const caps = recMod?.capabilities
-        ? recMod.capabilities()
-        : { supported: Boolean(recMod && recMod.isSupported()), message: "" };
-      if (!caps.supported || !recMod) {
-        setStatus(caps.message || "El reconocimiento de voz no está disponible.");
-        return;
-      }
-      const startRec = () => {
-        setStatus("🎙️ Tu turno: habla ahora...");
-        if (activeRecognizer) {
-          if (typeof activeRecognizer.destroy === "function") activeRecognizer.destroy();
-          else activeRecognizer.stop();
-          activeRecognizer = null;
-        }
-        activeRecognizer = recMod.createListener({
-          lang: accent || "en-US",
-          onVolume: (level) => {
-            volumeMeter.value = Math.round(Math.max(0, Math.min(1, level)) * 100);
-          },
-          onFinal: ({ transcript, alternatives }) => {
-            const finalConfidence = Array.isArray(alternatives) && alternatives[0] && typeof alternatives[0].confidence === "number"
-              ? alternatives[0].confidence
-              : null;
-            const inputObj = { transcript, alternatives: alternatives || [], finalConfidence };
-            let res;
-            if (updateMainCard) {
-              textInput.value = transcript;
-              res = evaluateText(inputObj);
-            } else if (scoreMod) {
-              res = scoreMod.scoreUtterance(targetText, inputObj, { passThreshold: 70, level: lessonLevel });
-            }
-            const scoreVal = res ? res.score : 0;
-            setStatus(`Comparación: ${scoreVal}/100 · Lo que dijiste: «${transcript || "(silencio)"}»`);
-            if (activeRecognizer && typeof activeRecognizer.stop === "function") {
-              activeRecognizer.stop();
-            }
-          },
-          onError: ({ message }) => {
-            setStatus(message || "Error al grabar para comparar.");
-          },
-        });
-        activeRecognizer.start();
-      };
-
-      setStatus("🔊 Escuchando modelo...");
-      const handle = playModel(startRec);
-      if (!handle) startRec();
-    }
-
-    const mainSayPanel = createSayItPanel(doc, {
-      title: "Escuchar cómo se dice",
-      text: "",
-      translation: "",
-      mode: "phrase",
-      signal,
-      onCompare: ({ text: cmpText, accent: cmpAcc, playModel, setStatus }) => {
-        runCompareFlow({
-          targetText: cmpText,
-          accent: cmpAcc,
-          playModel,
-          setStatus,
-          updateMainCard: true,
-        });
-      },
-    });
+    const mainSayPanel = createSayItPanel(doc, { signal });
     controlsRow.appendChild(mainSayPanel.element);
 
     function speakCurrentModel(accentOverride, rate = 1) {
-      if (!voicesMod) return;
       const ex = sessionQueue[currentIdx];
-      const textToSpeak = activeTargetText || ex.target_en;
-      const acc = accentOverride || ex.accent || "en-US";
-      const res = voicesMod.speakText(textToSpeak, { accent: acc, rate });
-      voiceStatus.textContent = res?.simulated ? "Acento simulado por el navegador" : "Voz nativa del sistema";
+      voicesMod?.speakText(activeTargetText || ex.target_en, { accent: accentOverride || ex.accent || "en-US", rate });
     }
 
     function renderInitialWords(targetText) {
@@ -1479,7 +1003,6 @@
       recCmpBtn.textContent = "🎙️ Grabar mi voz";
       recCmpBtn.setAttribute("data-rec-state", "idle");
       playMineBBtn.disabled = !recordedBlobUrl;
-      compareABBtn.disabled = !recordedBlobUrl;
     }
 
     activeFallbackCleanup = () => stopRecordedMedia({ clearBlob: true });
@@ -1493,7 +1016,7 @@
           span.setAttribute("tabindex", "0");
         } else {
           span.removeAttribute("data-self-eval");
-          span.removeAttribute("role");
+          if (!span.hasAttribute("aria-haspopup")) span.removeAttribute("role");
         }
       }
     }
@@ -1555,7 +1078,6 @@
 
       playModelABtn.hidden = !hasSynthesis;
       listenFreePlayBtn.hidden = !hasSynthesis;
-      compareABBtn.textContent = hasSynthesis ? "A / B · Comparar" : "Reproducir mi voz";
 
       if (activeFallbackMode === "self-eval") {
         wordsContainer.hidden = false;
@@ -1641,14 +1163,8 @@
       if (sentences.length <= 1) {
         paragraphPreview.hidden = true;
         clearNode(paragraphPreview);
-        sentenceProgressWrap.hidden = true;
         return;
       }
-      sentenceProgressWrap.hidden = false;
-      sentenceProgressLabel.textContent = `Frase ${sentenceIdx + 1} de ${sentences.length}`;
-      sentenceProgressBar.max = String(sentences.length);
-      sentenceProgressBar.value = String(sentenceIdx + 1);
-
       paragraphPreview.hidden = false;
       clearNode(paragraphPreview);
       sentences.forEach((s, idx) => {
@@ -1661,141 +1177,6 @@
         paragraphPreview.appendChild(chunk);
         if (idx < sentences.length - 1) paragraphPreview.appendChild(doc.createTextNode(" "));
       });
-    }
-
-    function updateGamificationUi() {
-      xpBadge.textContent = `⚡ ${gamification.xp} XP`;
-      streakBadge.textContent = `🔥 Racha: ${gamification.streakDays || 0} d`;
-      heartsToggleBtn.setAttribute("aria-pressed", String(Boolean(gamification.heartsEnabled)));
-      heartsBadge.hidden = !gamification.heartsEnabled;
-      if (gamification.heartsEnabled) {
-        heartsBadge.textContent = `♥ ${heartsLeft}/5`;
-      }
-      const reviewWords = getRecurrentReviewWords(storage, sessionWordStats);
-      reviewModeBtn.hidden = reviewWords.length === 0;
-      if (reviewWords.length > 0) {
-        reviewModeBtn.textContent = `🔁 Repaso de pronunciación (${reviewWords.length})`;
-      }
-    }
-
-    function setExerciseWorkspaceHidden(hidden) {
-      sentenceProgressWrap.hidden = hidden || sentences.length <= 1;
-      typeBadge.hidden = hidden;
-      promptEl.hidden = hidden;
-      targetBox.hidden = hidden;
-      legend.hidden = hidden;
-      controlsRow.hidden = hidden;
-      voiceStatus.hidden = hidden;
-      inputRow.hidden = hidden;
-      volumeMeter.hidden = true;
-      privacyEl.hidden = hidden || !privacyEl.textContent;
-      hintBtn.hidden = hidden || !(sessionQueue[currentIdx]?.hints_es);
-      hintBox.hidden = true;
-      summaryBox.hidden = hidden || !feedbackEl.textContent;
-      vocabHeading.hidden = hidden || vocabList.children.length === 0;
-      vocabList.hidden = hidden;
-      navRow.hidden = hidden;
-      sessionSummaryBox.hidden = !hidden;
-    }
-
-    function startSessionWithQueue(queue, reviewMode = false) {
-      stopMediaAndSpeech();
-      isPronunciationReview = reviewMode;
-      sessionQueue = queue.map((ex, i) => ({ ...ex, _baseIdx: i, _isAdaptiveRetry: Boolean(ex._isAdaptiveRetry) }));
-      currentIdx = 0;
-      scoresByEx.clear();
-      xpAwardedIds.clear();
-      adaptiveQueuedIds.clear();
-      sessionXpGained = 0;
-      heartsLeft = 5;
-      setExerciseWorkspaceHidden(false);
-      renderExercise();
-    }
-
-    function startPronunciationReview() {
-      const reviewWords = getRecurrentReviewWords(storage, sessionWordStats);
-      if (!reviewWords.length) return;
-      const reviewExercises = reviewWords.slice(0, 8).map((item, idx) => {
-        const lex = lexiconCache ? lexiconCache[item.word] : null;
-        return {
-          id: `sp-review-${item.word}-${idx}`,
-          type: "repeat",
-          prompt_es: `Repaso de pronunciación: repite «${item.word}» con claridad (${item.bad} fallo(s) previo(s)).`,
-          target_en: item.word,
-          translation_es: lex?.es || "",
-          ipa: lex?.ipa || "",
-          accent: "en-US",
-          vocab: lex ? [{ w: item.word, es: lex.es || "", ipa: lex.ipa || "", pos: lex.pos || "pal." }] : [],
-          pass_threshold: 70,
-        };
-      });
-      startSessionWithQueue(reviewExercises, true);
-    }
-
-    function renderSessionSummary() {
-      stopMediaAndSpeech();
-      setExerciseWorkspaceHidden(true);
-      clearNode(sessionSummaryBox);
-
-      const baseCount = isPronunciationReview ? sessionQueue.length : exercises.length;
-      const scores = Array.from(scoresByEx.values());
-      const avgScore = baseCount > 0 && scores.length > 0
-        ? Math.round(scores.reduce((s, v) => s + v, 0) / baseCount)
-        : 0;
-      const bestScore = scores.length > 0 ? Math.max(...scores) : 0;
-      const passedLesson = avgScore >= lessonPassThreshold;
-
-      if (!isPronunciationReview && storage && typeof storage.recordSpeakingResult === "function") {
-        storage.recordSpeakingResult(lessonId, {
-          score: avgScore,
-          wordStats: sessionWordStats,
-          passThreshold: lessonPassThreshold,
-        });
-        updateCompletionBanner();
-        if (typeof onProgressChange === "function") onProgressChange();
-      }
-
-      sessionSummaryBox.appendChild(
-        el(doc, "h2", { className: "sp-session-sum-title" }, passedLesson ? "🎉 ¡Sesión completada!" : "Sesión finalizada")
-      );
-      sessionSummaryBox.appendChild(
-        el(
-          doc,
-          "p",
-          { className: `speaking-feedback ${passedLesson ? "is-pass" : "is-fail"}` },
-          passedLesson
-            ? `Promedio: ${avgScore}/100 (aprobado, mínimo ${lessonPassThreshold}%) · Mejor puntaje: ${bestScore}/100`
-            : `Promedio: ${avgScore}/100 (necesitas ${lessonPassThreshold}% para completar) · Mejor puntaje: ${bestScore}/100`
-        )
-      );
-      sessionSummaryBox.appendChild(
-        el(doc, "p", { className: "sp-session-sum-meta" }, `XP ganados en la sesión: +${sessionXpGained} XP · Racha actual: ${gamification.streakDays || 0} día(s)`)
-      );
-
-      const toReview = Object.entries(sessionWordStats)
-        .filter(([, c]) => (c.bad || 0) > 0 || (c.warn || 0) > 0)
-        .sort((a, b) => (b[1].bad - a[1].bad) || (b[1].warn - a[1].warn))
-        .map(([w]) => w);
-
-      if (toReview.length > 0) {
-        sessionSummaryBox.appendChild(el(doc, "p", { className: "sp-session-sum-words" }, `Palabras a repasar: ${toReview.join(", ")}`));
-      } else {
-        sessionSummaryBox.appendChild(el(doc, "p", { className: "sp-session-sum-words" }, "¡Sin palabras pendientes de repaso en esta sesión!"));
-      }
-
-      const sumBtns = el(doc, "div", { className: "sp-summary-actions" });
-      const restartBtn = el(doc, "button", { type: "button", className: "is-primary sp-session-restart-btn" }, "Repetir sesión");
-      restartBtn.addEventListener("click", () => startSessionWithQueue(exercises, false), { signal });
-      sumBtns.appendChild(restartBtn);
-
-      if (toReview.length > 0) {
-        const reviewBtn = el(doc, "button", { type: "button", className: "sp-session-review-btn" }, "Repasar palabras difíciles");
-        reviewBtn.addEventListener("click", startPronunciationReview, { signal });
-        sumBtns.appendChild(reviewBtn);
-      }
-      sessionSummaryBox.appendChild(sumBtns);
-      sessionProgressBar.max = String(sessionQueue.length);
-      sessionProgressBar.value = String(sessionQueue.length);
     }
 
     function hasNextStep() {
@@ -1812,8 +1193,6 @@
       } else if (currentIdx < sessionQueue.length - 1) {
         currentIdx += 1;
         renderExercise();
-      } else {
-        renderSessionSummary();
       }
     }
 
@@ -1928,22 +1307,7 @@
         redOnlyWords = badWords;
         renderActiveTarget();
       };
-      const atEnd = !hasNextStep();
-      summaryNextBtn.disabled = false;
-      summaryNextBtn.textContent = atEnd ? "Finalizar sesión" : "Siguiente";
-
-      // Merge wordStats into sessionWordStats & Leitner
-      if (result.wordStats && typeof result.wordStats === "object") {
-        for (const [rawW, counts] of Object.entries(result.wordStats)) {
-          const k = normalizeLexKey(rawW);
-          if (!k || !counts) continue;
-          if (!sessionWordStats[k]) sessionWordStats[k] = { ok: 0, warn: 0, bad: 0 };
-          sessionWordStats[k].ok += Number(counts.ok || 0);
-          sessionWordStats[k].warn += Number(counts.warn || 0);
-          sessionWordStats[k].bad += Number(counts.bad || 0);
-        }
-        syncWordsToLeitner(storage, evalMod, result.wordStats);
-      }
+      syncWordsToLeitner(storage, evalMod, result.wordStats);
 
       // Adaptive retry: queue failed exercise at the end of session once
       if (!result.passed && !ex._isAdaptiveRetry && !adaptiveQueuedIds.has(ex.id) && !singleWordDrill && !redOnlyWords) {
@@ -1953,6 +1317,8 @@
         counterSpan.textContent = `Ejercicio ${currentIdx + 1} de ${sessionQueue.length}`;
         nextBtn.disabled = currentIdx >= sessionQueue.length - 1;
       }
+      summaryNextBtn.disabled = !hasNextStep();
+      summaryNextBtn.hidden = summaryNextBtn.disabled;
 
       // Roleplay: auto-speak partner reply if passed
       if (ex.type === "roleplay" && result.passed && roleplayTurns.length > roleplayPartnerIdx + 1 && voicesMod) {
@@ -1962,30 +1328,10 @@
         }
       }
 
-      // Gamification (XP, streak, optional hearts)
       const prevBest = scoresByEx.get(ex.id) ?? 0;
       scoresByEx.set(ex.id, Math.max(prevBest, result.score));
-      const canAwardXp = result.passed && !xpAwardedIds.has(ex.id);
-      if (canAwardXp) xpAwardedIds.add(ex.id);
-      const nextGamif = updateStreakAndXp(gamification, {
-        passed: result.passed,
-        score: result.score,
-        awardXp: canAwardXp,
-      });
-      sessionXpGained += nextGamif._lastGainedXp || 0;
-      gamification = {
-        xp: nextGamif.xp,
-        streakDays: nextGamif.streakDays,
-        lastDate: nextGamif.lastDate,
-        heartsEnabled: gamification.heartsEnabled,
-      };
-      saveGamification(storage, gamification);
-      if (gamification.heartsEnabled && !result.passed && heartsLeft > 0) {
-        heartsLeft -= 1;
-      }
-      updateGamificationUi();
 
-      if (!isPronunciationReview && storage && typeof storage.recordSpeakingResult === "function") {
+      if (storage && typeof storage.recordSpeakingResult === "function") {
         const avgScore = Math.round(
           Array.from(scoresByEx.values()).reduce((sum, s) => sum + s, 0) / exercises.length
         );
@@ -2110,7 +1456,7 @@
 
       renderParagraphContext();
       renderInitialWords(activeTargetText);
-      textInput.value = "";
+      showResponse("");
       summaryBox.hidden = true;
       feedbackEl.textContent = "";
       feedbackEl.className = "speaking-feedback";
@@ -2122,19 +1468,8 @@
       volumeMeter.value = 0;
       micBtn.setAttribute("data-mic-state", "idle");
       micBtn.textContent = "🎙️ Grabar respuesta";
-      const modeKind = singleWordDrill
-        ? "word"
-        : (sentences.length > 1 ? "text" : "phrase");
-      mainSayPanel.update({
-        text: activeTargetText,
-        translation: currentEx.translation_es || currentEx.es || currentEx.prompt_es || "",
-        mode: modeKind,
-        defaultAccent: currentEx.accent || "en-US",
-      });
+      mainSayPanel.update({ text: activeTargetText, defaultAccent: currentEx.accent || "en-US" });
       renderTypeBoxes(currentEx);
-      if (!lexiconCache) {
-        loadLexicon(doc).then(() => mainSayPanel.render());
-      }
     }
 
     function renderExercise() {
@@ -2157,8 +1492,6 @@
       adaptiveBadge.hidden = !ex._isAdaptiveRetry;
       sessionProgressBar.max = String(sessionQueue.length);
       sessionProgressBar.value = String(currentIdx + 1);
-      typeBadge.textContent = TYPE_LABELS[ex.type] || ex.type;
-      promptEl.textContent = ex.prompt_es || "";
       targetIpa.textContent = ex.ipa ? `IPA: ${ex.ipa}` : "";
       targetIpa.hidden = !ex.ipa;
 
@@ -2169,25 +1502,18 @@
       translationBtn.setAttribute("aria-expanded", "false");
       translationBtn.textContent = "Mostrar traducción";
 
-
-
-      hintBox.textContent = ex.hints_es || "";
-      hintBox.hidden = true;
-      hintBtn.hidden = !ex.hints_es;
-      hintBtn.setAttribute("aria-expanded", "false");
-
       clearNode(vocabList);
       const vocab = Array.isArray(ex.vocab) ? ex.vocab : [];
-      vocabHeading.hidden = vocab.length === 0;
+      vocabHeading.hidden = vocabList.hidden = getEnvCapabilities().hasSynthesis || vocab.length === 0;
       for (const v of vocab) {
-        const chip = el(doc, "li", { className: "speaking-vocab-chip" }, [
+        const chip = el(doc, "li", { className: "speaking-vocab-chip" });
+        chip.append(
           el(doc, "span", { lang: "en" }, v.w || ""),
           ` (${v.pos || "pal."}) — ${v.es}${v.ipa ? ` ${v.ipa}` : ""}`,
-        ]);
+        );
         vocabList.appendChild(chip);
       }
 
-      voiceStatus.textContent = "";
       const caps = recMod?.capabilities
         ? recMod.capabilities()
         : { supported: Boolean(recMod && recMod.isSupported()), message: "" };
@@ -2195,6 +1521,8 @@
       micBtn.title = caps.supported ? "" : (caps.message || "Usa el campo de texto si tu navegador no soporta micrófono.");
 
       const hideModelInitially = ex.type === "translate-say" || ex.type === "answer" || ex.type === "describe";
+      taskContext.textContent = hideModelInitially ? (ex.prompt_es || "") : "";
+      taskContext.hidden = !taskContext.textContent;
       wordsContainer.hidden = hideModelInitially;
       revealModelBtn.hidden = !hideModelInitially;
       revealModelBtn.textContent = ex.type === "translate-say" ? "Mostrar modelo en inglés" : "Ver respuesta modelo";
@@ -2206,7 +1534,6 @@
       renderActiveTarget();
       updateFallbackUi();
       updateCompletionBanner();
-      updateGamificationUi();
     }
 
     translationBtn.addEventListener(
@@ -2216,16 +1543,6 @@
         translationBox.hidden = nextHidden;
         translationBtn.setAttribute("aria-expanded", nextHidden ? "false" : "true");
         translationBtn.textContent = nextHidden ? "Mostrar traducción" : "Ocultar traducción";
-      },
-      { signal }
-    );
-
-    hintBtn.addEventListener(
-      "click",
-      () => {
-        const nextHidden = !hintBox.hidden;
-        hintBox.hidden = nextHidden;
-        hintBtn.setAttribute("aria-expanded", nextHidden ? "false" : "true");
       },
       { signal }
     );
@@ -2248,7 +1565,7 @@
     textInput.addEventListener(
       "keydown",
       (e) => {
-        if (e.key === "Enter") {
+        if (e.key === "Enter" && !e.shiftKey) {
           e.preventDefault();
           evalBtn.click();
         }
@@ -2305,11 +1622,11 @@
             volumeMeter.value = Math.round(Math.max(0, Math.min(1, level)) * 100);
           },
           onInterim: ({ transcript }) => {
-            textInput.value = transcript;
+            showResponse(transcript);
             renderLiveTokens(transcript);
           },
           onFinal: ({ transcript, alternatives }) => {
-            textInput.value = transcript;
+            showResponse(transcript);
             const finalConfidence = Array.isArray(alternatives) && alternatives[0] && typeof alternatives[0].confidence === "number"
               ? alternatives[0].confidence
               : null;
@@ -2381,19 +1698,6 @@
       { signal }
     );
 
-    heartsToggleBtn.addEventListener(
-      "click",
-      () => {
-        gamification.heartsEnabled = !gamification.heartsEnabled;
-        if (gamification.heartsEnabled && heartsLeft <= 0) heartsLeft = 5;
-        saveGamification(storage, gamification);
-        updateGamificationUi();
-      },
-      { signal }
-    );
-
-    reviewModeBtn.addEventListener("click", startPronunciationReview, { signal });
-
     drillExitBtn.addEventListener(
       "click",
       () => {
@@ -2407,7 +1711,7 @@
     wordsContainer.addEventListener(
       "mouseover",
       (e) => {
-        const wordEl = e.target?.closest?.('.sp-word[data-state="warn"], .sp-word[data-state="bad"]');
+        const wordEl = e.target?.closest?.('.sp-word[data-state="ok"], .sp-word[data-state="warn"], .sp-word[data-state="bad"]');
         if (wordEl && wordsContainer.contains(wordEl)) {
           openWordPopover(wordEl);
         }
@@ -2418,7 +1722,7 @@
     wordsContainer.addEventListener(
       "mouseout",
       (e) => {
-        const wordEl = e.target?.closest?.('.sp-word[data-state="warn"], .sp-word[data-state="bad"]');
+        const wordEl = e.target?.closest?.('.sp-word[data-state="ok"], .sp-word[data-state="warn"], .sp-word[data-state="bad"]');
         if (!wordEl) return;
         const related = e.relatedTarget;
         if (related && (wordPopover.contains(related) || wordEl.contains(related))) return;
@@ -2430,7 +1734,7 @@
     wordsContainer.addEventListener(
       "focusin",
       (e) => {
-        const wordEl = e.target?.closest?.('.sp-word[data-state="warn"], .sp-word[data-state="bad"]');
+        const wordEl = e.target?.closest?.('.sp-word[data-state="ok"], .sp-word[data-state="warn"], .sp-word[data-state="bad"]');
         if (wordEl && wordsContainer.contains(wordEl)) {
           openWordPopover(wordEl);
         }
@@ -2455,7 +1759,7 @@
           }
           return;
         }
-        const wordEl = e.target?.closest?.('.sp-word[data-state="warn"], .sp-word[data-state="bad"]');
+        const wordEl = e.target?.closest?.('.sp-word[data-state="ok"], .sp-word[data-state="warn"], .sp-word[data-state="bad"]');
         if (wordEl && wordsContainer.contains(wordEl)) {
           openWordPopover(wordEl);
         }
@@ -2474,7 +1778,7 @@
           }
           return;
         }
-        const wordEl = e.target?.closest?.('.sp-word[data-state="warn"], .sp-word[data-state="bad"]');
+        const wordEl = e.target?.closest?.('.sp-word[data-state="ok"], .sp-word[data-state="warn"], .sp-word[data-state="bad"]');
         if (!wordEl) return;
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
@@ -2519,21 +1823,6 @@
 
     playMineBBtn.addEventListener("click", () => playRecordedInMemory(), { signal });
 
-    compareABBtn.addEventListener("click", () => {
-      const { hasSynthesis } = getEnvCapabilities();
-      if (!hasSynthesis) {
-        playRecordedInMemory();
-        return;
-      }
-      recCmpStatus.textContent = "A · Escuchando modelo...";
-      mainSayPanel.play({
-        onEnd: () => {
-          recCmpStatus.textContent = "B · Escuchando tu voz...";
-          playRecordedInMemory();
-        },
-      });
-    }, { signal });
-
     recCmpBtn.addEventListener("click", async () => {
       if (mediaRecorderInst && mediaRecorderInst.state !== "inactive") {
         mediaRecorderInst.stop();
@@ -2576,9 +1865,8 @@
           recCmpBtn.textContent = "🎙️ Grabar mi voz";
           recCmpBtn.setAttribute("data-rec-state", "idle");
           playMineBBtn.disabled = !recordedBlobUrl;
-          compareABBtn.disabled = !recordedBlobUrl;
           recCmpStatus.textContent = recordedBlobUrl
-            ? "Grabación lista en memoria. Usa «B · Escuchar mi voz» o «A / B · Comparar»."
+            ? "Grabación lista en memoria. Usa «Escuchar mi voz»."
             : "Grabación detenida.";
         };
         mr.start();
@@ -2668,7 +1956,6 @@
         const tag = e.target?.tagName || "";
         const inField = /^(INPUT|TEXTAREA|SELECT)$/i.test(tag);
         const inInteractive = inField || /^(BUTTON|A|SUMMARY)$/i.test(tag);
-        if (!sessionSummaryBox.hidden) return;
         if (e.key === " " && !inInteractive && wordPopover.hidden) {
           e.preventDefault();
           micBtn.click();
@@ -2677,7 +1964,7 @@
           summaryNextBtn.click();
         } else if ((e.key === "r" || e.key === "R") && !inField && !e.ctrlKey && !e.metaKey && !e.altKey) {
           e.preventDefault();
-          speakCurrentModel(null, 1);
+          mainSayPanel.play();
         } else if ((e.key === "m" || e.key === "M") && !inField && !e.ctrlKey && !e.metaKey && !e.altKey) {
           e.preventDefault();
           mainSayPanel.toggleMute();

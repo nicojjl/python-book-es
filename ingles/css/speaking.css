@@ -334,16 +334,17 @@
 }
 
 .speaking-input-row {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: stretch;
   gap: .55rem;
   margin-block: .75rem;
 }
 
-.speaking-input-row input {
-  inline-size: 100%;
+.speaking-input-row textarea {
   min-block-size: 2.75rem;
   min-inline-size: 0;
+  resize: vertical;
   padding: .5rem .75rem;
   border-radius: .5rem;
   border: 1px solid var(--control-border, var(--border));
@@ -351,6 +352,16 @@
   color: var(--fg);
   font: inherit;
   box-sizing: border-box;
+}
+
+.speaking-input-row .sp-mic-btn {
+  padding-inline: .65rem;
+  font-size: .875rem;
+}
+
+.speaking-input-row .sp-eval-btn {
+  grid-column: 2;
+  justify-self: end;
 }
 
 .sp-summary {
@@ -429,9 +440,7 @@
 
 @media (min-width: 640px) {
   .speaking-input-row {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
+    grid-template-columns: auto minmax(0, 1fr) auto;
   }
 
   .speaking-lesson button.sp-mic-btn {
@@ -439,10 +448,7 @@
     min-inline-size: 13rem;
   }
 
-  .speaking-input-row input {
-    flex: 1 1 14rem;
-    inline-size: auto;
-  }
+  .speaking-input-row .sp-eval-btn { grid-column: auto; }
 }
 
 
@@ -700,222 +706,44 @@
   }
 }
 
-/* Panel "Escuchar cómo se dice" */
-.sp-say-panel [hidden] {
-  display: none;
-}
-
+/* Controles del modelo junto a la frase y al diagrama */
 .sp-say-panel {
-  inline-size: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: .42rem;
-  padding: .6rem .8rem;
-  border-radius: .75rem;
-  border: 1px solid var(--control-border, var(--border));
-  background: var(--code-card-bg);
-}
-
-.sp-say-panel.is-compact {
-  padding: .55rem .65rem;
-  font-size: .85rem;
-}
-
-.sp-say-header {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: .35rem .6rem;
-}
-
-.sp-say-title {
-  font-size: .9rem;
-  color: var(--fg);
-}
-
-.sp-say-voice-details {
-  font-size: .78rem;
-  color: var(--fg-muted);
-}
-
-.sp-say-voice-details summary {
-  cursor: pointer;
-  list-style: none;
-  display: inline-flex;
-  align-items: center;
-  min-block-size: 2.75rem;
-  padding-inline: .25rem;
-  text-decoration: underline dotted;
-  text-underline-offset: 2px;
-}
-
-.sp-say-voice-details summary::-webkit-details-marker {
-  display: none;
-}
-
-.sp-say-voice-details[open] .sp-say-voice-status {
-  margin-top: .35rem;
-}
-
-.sp-say-toolbar,
-.sp-say-controls-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: .4rem .65rem;
-}
-
-.sp-say-accents,
-.sp-say-speed-row,
-.sp-say-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .35rem;
-  align-items: center;
-}
-
-.sp-say-accent-btn,
-.sp-say-speed-btn,
-.sp-say-syllable-btn,
-.sp-say-mute-btn,
-.sp-say-play-btn,
-.sp-say-stop-btn,
-.sp-say-compare-btn {
-  min-block-size: 2.75rem;
-  min-inline-size: 2.75rem;
-  padding: .35rem .7rem;
-  border-radius: .45rem;
-  border: 1px solid var(--control-border, var(--border));
-  background: var(--bg);
-  color: var(--fg);
-  font-size: .84rem;
-  cursor: pointer;
-}
-
-.sp-say-panel [aria-pressed="true"] {
-  border-color: var(--accent);
-  background: var(--callout-bg);
-  font-weight: 700;
-}
-
-.sp-say-compare-btn.is-primary {
-  background: var(--accent);
-  color: var(--bg);
-  border-color: var(--accent);
-  font-weight: 600;
-}
-
-.sp-say-voice-status {
-  margin: 0;
-  font-size: .78rem;
-  color: var(--muted);
-  line-height: 1.35;
-}
-
-.sp-say-volume-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .5rem;
-  font-size: .84rem;
-  color: var(--fg);
-}
-
-.sp-say-volume-row label {
-  display: inline-flex;
-  align-items: center;
+  align-items: start;
   gap: .4rem;
 }
+.sp-say-panel [hidden] { display: none; }
 
-.sp-say-volume {
-  accent-color: var(--accent);
+.sp-audio-menu {
+  max-inline-size: 100%;
 }
 
-.sp-say-volume-value {
-  font-variant-numeric: tabular-nums;
-  font-size: .82rem;
-  color: var(--muted);
-}
-
-.sp-say-guide {
-  padding: .4rem .6rem;
-  border-radius: .5rem;
-  background: var(--bg);
-  border: 1px solid var(--control-border, var(--border));
-  display: flex;
-  flex-direction: column;
-  gap: .15rem;
-  font-size: .81rem;
-  line-height: 1.35;
-}
-
-.sp-say-guide p {
-  margin: 0;
-}
-
-.sp-say-guide-accent {
-  font-weight: 600;
-  color: var(--fg);
-}
-
-.sp-say-guide-respelling {
-  color: var(--fg);
-}
-
-.sp-say-guide-translation {
-  color: var(--muted);
-}
-
-.sp-say-compare-status {
-  margin: 0;
-  font-size: .84rem;
-  font-weight: 600;
-  color: var(--fg);
-}
-
-/* Flujo de práctica, gamificación sobria y tipos concretos */
-.sp-gamif-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .4rem .6rem;
-  margin-bottom: .55rem;
-}
-
-.sp-gamif-chip {
-  display: inline-flex;
-  align-items: center;
-  padding: .2rem .55rem;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--code-card-bg);
-  color: var(--fg);
-  font-size: .8rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-.speaking-lesson button.sp-gamif-toggle,
-.speaking-lesson button.sp-gamif-review-btn {
+.sp-audio-menu summary {
+  list-style: none;
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
   min-block-size: 2.75rem;
-  padding: .35rem .75rem;
-  font-size: .8rem;
-  border-radius: 999px;
+  border: 1px solid var(--control-border, var(--border));
+  border-radius: .5rem;
+  cursor: pointer;
+  background: var(--code-card-bg);
 }
+.sp-audio-menu summary::-webkit-details-marker { display: none; }
+.sp-audio-menu[open] summary { border-color: var(--accent); }
+.sp-audio-menu select,
+.sp-audio-menu input { max-inline-size: 100%; min-block-size: 2.75rem; }
+.sp-audio-menu output { margin-inline-start: .4rem; }
+.sp-audio-menu select { color: var(--fg); background: var(--bg); }
 
-.speaking-lesson button.sp-gamif-toggle[aria-pressed="true"] {
-  border-color: var(--accent);
-  background: var(--callout-bg);
-  font-weight: 700;
-}
-
-.sp-session-progress {
-  inline-size: 100%;
-  block-size: .45rem;
-  margin-bottom: .65rem;
-  accent-color: var(--accent);
+.sp-response-preview {
+  margin: .25rem 0 .75rem;
+  padding: .6rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: .5rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .sp-adaptive-badge {

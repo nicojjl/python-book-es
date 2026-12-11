@@ -171,12 +171,12 @@ test("Speaking repeat/read-aloud evalúa palabras verde/amarillo/rojo, popover a
   await expect(pop).toContainText("Lo que entendió el navegador: «nane»");
   await expect(pop.locator("svg.sp-pop-diagram-svg .sp-diag-node")).toHaveCount(3);
 
-  await pop.locator(".sp-pop-listen-btn").click();
-  await expect(pop.locator(".sp-pop-audio-panel")).toBeVisible();
-  await expect(pop.locator(".sp-pop-accent-btn")).toHaveCount(2);
-  await expect(pop.locator(".sp-say-syllable-btn")).toBeVisible();
-  await pop.locator(".sp-say-syllable-btn").click();
-  await expect(pop.locator(".sp-say-syllable-btn")).toHaveAttribute("aria-pressed", "true");
+  await expect(pop.getByRole("button", { name: "Escuchar modelo" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await words.nth(1).hover();
+  await expect(pop).toContainText("✓ Bien");
+  await page.keyboard.press("Escape");
+  await words.nth(2).click();
 
   // Mini ejercicio: practicar solo esta palabra (3 veces seguidas)
   await pop.locator(".sp-pop-drill-btn").click();
@@ -184,37 +184,25 @@ test("Speaking repeat/read-aloud evalúa palabras verde/amarillo/rojo, popover a
   await expect(card.locator(".sp-word-drill-banner")).toBeVisible();
   await expect(card.locator(".sp-word-drill-banner")).toContainText("0/3");
   await expect(words).toHaveCount(3);
-  await card.locator('.speaking-input-row input[type="text"]').fill("name name name");
+  await card.locator(".speaking-input-row textarea").fill("name name name");
   await card.locator(".sp-eval-btn").click();
   await expect(card.locator(".sp-word-drill-banner")).toContainText("3/3");
   await card.locator(".sp-word-drill-exit").click();
   await expect(card.locator(".sp-word-drill-banner")).toBeHidden();
   await expect(words).toHaveCount(5);
 
-  // Panel principal "Escuchar cómo se dice": acentos disponibles, simulados, velocidad, volumen/mute y Comparar
-  const mainPanel = card.locator(".speaking-controls .sp-say-panel");
+  const mainPanel = card.getByRole("group", { name: "Audio del modelo" });
   await expect(mainPanel).toBeVisible();
-  await expect(mainPanel.locator(".sp-say-accent-btn")).toHaveCount(2);
-  await expect(mainPanel.locator(".sp-say-voice-status")).toContainText("EE. UU. (en-US): voz nativa");
-  await expect(mainPanel.locator(".sp-say-voice-status")).toContainText("Irlanda (en-IE): acento simulado");
-  await expect(mainPanel.locator(".sp-say-guide-respelling")).toContainText("Cómo decirlo:");
-  await expect(mainPanel.locator(".sp-say-guide-translation")).toContainText("Traducción:");
-
-  await mainPanel.getByRole("button", { name: "0.6×" }).click();
-  await expect(mainPanel.getByRole("button", { name: "0.6×" })).toHaveAttribute("aria-pressed", "true");
-
-  const volSlider = mainPanel.getByRole("slider", { name: "Volumen" });
-  const muteBtn = mainPanel.getByRole("button", { name: "Silenciar audio" });
-  await volSlider.fill("40");
-  await expect(volSlider).toHaveAttribute("aria-valuetext", "40%");
-  await muteBtn.click();
-  await expect(muteBtn).toHaveAttribute("aria-pressed", "true");
-  await muteBtn.click();
-  await expect(muteBtn).toHaveAttribute("aria-pressed", "false");
-  await expect(volSlider).toHaveValue("40");
-
-  await mainPanel.locator(".sp-say-compare-btn").click();
-  await expect(mainPanel.locator(".sp-say-compare-status")).toContainText("Comparación: 70/100");
+  await expect(card.locator(".sp-say-compare-btn, .sp-say-guide, .sp-hint-btn")).toHaveCount(0);
+  await mainPanel.getByLabel("Volumen del modelo").click();
+  await mainPanel.getByRole("slider", { name: "Volumen" }).fill("40");
+  await expect(mainPanel.locator("output")).toHaveText("40%");
+  await mainPanel.getByLabel("Velocidad del modelo").click();
+  const speed = mainPanel.getByRole("combobox", { name: "Velocidad" });
+  await expect(speed.locator("option")).toHaveText(["0.6×", "0.8×", "1×"]);
+  await speed.selectOption("0.6");
+  await mainPanel.getByRole("button", { name: "Escuchar modelo" }).click();
+  await expect(card.locator(".speaking-vocab-list")).not.toContainText("[object HTMLSpanElement]");
 
   // Re-evaluar y probar "Solo palabras rojas"
   await micBtn.click();
@@ -233,7 +221,7 @@ test("Speaking repeat/read-aloud evalúa palabras verde/amarillo/rojo, popover a
   await expect(card).toHaveCount(0);
 });
 
-test("Flujo de práctica: 8 tipos, gamificación, lógica adaptativa, Leitner, fin de sesión y teclado", async ({ page }) => {
+test("Flujo de práctica: 8 tipos, transcripción, lógica adaptativa, Leitner y teclado", async ({ page }) => {
   await page.addInitScript(() => {
     class FakeSpeechRec {
       constructor() {
@@ -282,30 +270,26 @@ test("Flujo de práctica: 8 tipos, gamificación, lógica adaptativa, Leitner, f
   await expect(card.locator(".sp-ex-counter")).toContainText("Ejercicio 1 de 8");
   await expect(card.locator(".sp-session-progress")).toBeVisible();
 
-  // Gamificación: vidas desactivadas por defecto, activables
-  const heartsToggle = card.locator(".sp-gamif-toggle");
-  await expect(heartsToggle).toHaveAttribute("aria-pressed", "false");
-  await expect(card.locator(".sp-hearts-chip")).toBeHidden();
-  await heartsToggle.click();
-  await expect(heartsToggle).toHaveAttribute("aria-pressed", "true");
-  await expect(card.locator(".sp-hearts-chip")).toContainText("5/5");
-
-  // Atajos de teclado: M silencia, R repite modelo, Space inicia mic
-  const muteBtn = card.locator(".speaking-controls .sp-say-mute-btn");
+  await expect(card.locator(".sp-gamif-bar, .sp-sentence-progress, .speaking-type-badge, .speaking-prompt-es")).toHaveCount(0);
+  await expect(card.locator(".speaking-progress-row")).toContainText("Intentos: 0 · Mejor: 0%");
+  const controls = card.locator(".speaking-controls");
+  await controls.getByLabel("Volumen del modelo").click();
   await page.locator("body").press("m");
-  await expect(muteBtn).toHaveAttribute("aria-pressed", "true");
+  await expect(controls.getByRole("slider")).toHaveValue("0");
   await page.locator("body").press("m");
-  await expect(muteBtn).toHaveAttribute("aria-pressed", "false");
-
+  await expect(controls.getByRole("slider")).toHaveValue("100");
   const callsBeforeR = await page.evaluate(() => speechSynthesis.calls.length);
   await page.locator("body").press("r");
   await expect.poll(() => page.evaluate(() => speechSynthesis.calls.length)).toBeGreaterThan(callsBeforeR);
 
   // Fallar ejercicio 1 para activar lógica adaptativa y Leitner
-  const textIn = card.locator('.speaking-input-row input[type="text"]');
+  const textIn = card.locator(".speaking-input-row textarea");
+  const longResponse = "This is a long response that can be read in full below the recording controls.\nThis is the second line.";
+  await textIn.fill(longResponse);
+  await expect(card.locator(".sp-response-preview")).toHaveText(longResponse);
   await textIn.fill("wrong words only");
+  await expect(card.locator(".sp-response-preview")).toBeHidden();
   await card.locator(".sp-eval-btn").click();
-  await expect(card.locator(".sp-hearts-chip")).toContainText("4/5");
   await expect(card.locator(".sp-ex-counter")).toContainText("Ejercicio 1 de 9");
 
   // Enter avanza al ejercicio 2
@@ -316,8 +300,6 @@ test("Flujo de práctica: 8 tipos, gamificación, lógica adaptativa, Leitner, f
   // Ejercicio 2 (read-aloud): pasar con Space (mic) o texto
   await textIn.fill("Nice to meet you");
   await card.locator(".sp-eval-btn").click();
-  await expect(card.locator(".sp-xp-chip")).toContainText("15 XP");
-  await expect(card.locator(".sp-streak-chip")).toContainText("1 d");
 
   // Ejercicio 3 (minimal-pair)
   await card.locator(".sp-summary-next-btn").click();
@@ -362,11 +344,8 @@ test("Flujo de práctica: 8 tipos, gamificación, lógica adaptativa, Leitner, f
   await textIn.fill("Hello my name is Sam");
   await card.locator(".sp-eval-btn").click();
 
-  // Fin de sesión
-  await expect(card.locator(".sp-summary-next-btn")).toContainText("Finalizar sesión");
-  await card.locator(".sp-summary-next-btn").click();
-  await expect(card.locator(".sp-session-summary")).toBeVisible();
-  await expect(card.locator(".sp-session-summary")).toContainText("Sesión completada");
+  await expect(card.locator(".sp-summary-next-btn")).toBeHidden();
+  await expect(card.locator(".sp-session-summary")).toHaveCount(0);
 
   const stored = await page.evaluate(() => ({
     completed: JSON.parse(localStorage.getItem("readbook_speaking_completed_v1") || "[]"),
@@ -376,7 +355,7 @@ test("Flujo de práctica: 8 tipos, gamificación, lógica adaptativa, Leitner, f
   expect(Object.keys(stored.leitner.boxes || {}).some((k) => k.startsWith("sp:"))).toBe(true);
 });
 
-test("Fallback sin SpeechRecognition (con MediaRecorder y SpeechSynthesis): Graba y compara, Autoevaluación manual y Solo escucha", async ({ page }) => {
+test("Fallback sin SpeechRecognition (con MediaRecorder y SpeechSynthesis): grabación local, autoevaluación manual y solo escucha", async ({ page }) => {
   await page.addInitScript(() => {
     delete window.SpeechRecognition;
     delete window.webkitSpeechRecognition;
@@ -453,7 +432,7 @@ test("Fallback sin SpeechRecognition (con MediaRecorder y SpeechSynthesis): Grab
   await expect(page.locator(".sp-rec-cmp-btn")).toHaveAttribute("data-rec-state", "recording");
   await page.locator(".sp-rec-cmp-btn").click();
   await expect(page.locator(".sp-ab-mine-btn")).toBeEnabled();
-  await page.locator(".sp-ab-compare-btn").click();
+  await page.locator(".sp-ab-mine-btn").click();
   await expect.poll(() => page.evaluate(() => window.__testAudioPlays.length)).toBeGreaterThan(0);
   await expect.poll(() => page.evaluate(() => window.__fakeTrack.stopCalled)).toBe(true);
 
@@ -803,13 +782,14 @@ test("SpeechRecognition falso evalúa los 11 tipos de ejercicio de Speaking de p
     await expect(card.locator(".sp-summary")).toBeVisible();
     await expect(card.locator(".sp-summary .speaking-feedback")).toContainText("100/100");
 
-    await card.locator(".sp-summary-next-btn").click();
+    if (i < elevenExercises.length - 1) await card.locator(".sp-summary-next-btn").click();
   }
 
-  await expect(card.locator(".sp-session-summary")).toBeVisible();
-  await expect(card.locator(".sp-session-summary")).toContainText("¡Sesión completada!");
-  await expect(card.locator(".sp-session-summary")).toContainText("Promedio: 100/100");
-  await expect(card.locator(".sp-session-summary")).toContainText("+165 XP");
+  await expect(card.locator(".sp-session-summary")).toHaveCount(0);
+  await expect(card.locator(".sp-summary-next-btn")).toBeHidden();
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("readbook_speaking_completed_v1"))))
+    .toContain("speaking-a1-u1-l1");
+
 });
 
 test("Navegar fuera de una lección Speaking cierra micrófono, MediaStream tracks y reconocimiento activo", async ({ page }) => {
@@ -941,4 +921,21 @@ test("Navegar fuera de una lección Speaking cierra micrófono, MediaStream trac
   expect(mrAudit.activeTracks).toBe(0);
   expect(mrAudit.stoppedTracks).toBe(mrAudit.createdTracks);
   expect(mrAudit.mrStopped).toBeGreaterThanOrEqual(1);
+});
+
+
+test("Speaking A1–C2 comparte el diseño compacto en móvil", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  for (const level of ["a1", "a2", "b1", "b2", "c1", "c2"]) {
+    await page.goto("/ingles/speaking/" + level + "/u1-l1.html");
+    const card = page.locator(".speaking-card");
+    await expect(card.locator(".sp-session-progress")).toBeVisible();
+    await expect(card.locator(".speaking-progress-row")).toContainText("Intentos:");
+    await expect(card.locator(".speaking-input-row textarea")).toBeVisible();
+    await expect(card.locator(".sp-sentence-progress, .sp-hint-btn, .sp-say-compare-btn, .sp-gamif-bar, .sp-session-summary")).toHaveCount(0);
+    const audio = card.getByRole("group", { name: "Audio del modelo" });
+    await audio.getByLabel("Velocidad del modelo").click();
+    await expect(audio.getByRole("combobox").locator("option")).toHaveText(["0.6×", "0.8×", "1×"]);
+    expect(await card.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+  }
 });
