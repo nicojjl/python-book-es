@@ -195,16 +195,18 @@ test("Speaking repeat/read-aloud evalúa palabras verde/amarillo/rojo, ficha acc
   const mainPanel = card.getByRole("group", { name: "Audio del modelo" });
   await expect(mainPanel).toBeVisible();
   await expect(card.locator(".sp-say-compare-btn, .sp-say-guide, .sp-hint-btn")).toHaveCount(0);
-  await mainPanel.getByLabel("Volumen del modelo").click();
   await mainPanel.getByRole("slider", { name: "Volumen" }).fill("40");
   await expect(mainPanel.locator("output")).toHaveText("40%");
-  await mainPanel.getByLabel("Velocidad del modelo").click();
   const speed = mainPanel.getByRole("group", { name: "Velocidad", exact: true });
   await expect(speed.getByRole("button")).toHaveText(["0.6×", "0.8×", "1×"]);
-  await expect(mainPanel.locator('input[type="range"]')).toBeHidden();
+  await expect(mainPanel.getByRole("slider", { name: "Volumen" })).toBeVisible();
   await speed.getByRole("button", { name: "0.6×" }).click();
   await expect(speed.getByRole("button", { name: "0.6×" })).toHaveAttribute("aria-pressed", "true");
   await mainPanel.getByRole("button", { name: "Escuchar modelo" }).click();
+  await expect.poll(() => page.evaluate(() => {
+    const utterance = speechSynthesis.calls.at(-1);
+    return [utterance?.rate, utterance?.volume];
+  })).toEqual([0.6, 0.4]);
   await expect(card.locator(".speaking-vocab-list")).toHaveCount(0);
 
   // Re-evaluar y probar "Solo palabras rojas"
@@ -291,7 +293,6 @@ test("Flujo de práctica: 8 tipos, transcripción, lógica adaptativa, Leitner y
   await expect(card.locator(".sp-gamif-bar, .sp-sentence-progress, .speaking-type-badge, .speaking-prompt-es")).toHaveCount(0);
   await expect(card.locator(".speaking-progress-row")).not.toContainText(/Intentos|Mejor/);
   const controls = card.locator(".speaking-controls");
-  await controls.getByLabel("Volumen del modelo").click();
   await page.locator("body").press("m");
   await expect(controls.getByRole("slider")).toHaveValue("0");
   await page.locator("body").press("m");
@@ -955,7 +956,8 @@ test("Speaking A1–C2 comparte el diseño compacto en móvil", async ({ page })
     await expect(card.locator(".speaking-input-row textarea")).toBeVisible();
     await expect(card.locator(".sp-sentence-progress, .sp-hint-btn, .sp-say-compare-btn, .sp-gamif-bar, .sp-session-summary")).toHaveCount(0);
     const audio = card.locator(".speaking-controls").getByRole("group", { name: "Audio del modelo" });
-    await audio.getByLabel("Velocidad del modelo").click();
+    await expect(card.locator(".speaking-target-box").getByRole("group", { name: "Audio del modelo" })).toBeVisible();
+    await expect(audio.getByRole("slider", { name: "Volumen" })).toBeVisible();
     await expect(audio.getByRole("group", { name: "Velocidad", exact: true }).getByRole("button")).toHaveText(["0.6×", "0.8×", "1×"]);
     expect(await card.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
     const progress = card.locator(".sp-session-progress");

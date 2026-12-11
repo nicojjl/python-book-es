@@ -146,7 +146,6 @@
     let rate = 1;
     let previousVolume = "100";
     let handle;
-    const panelId = ++nextAudioPanel;
     const toolbar = el(doc, "div", { className: "sp-audio-toolbar" });
     const volume = el(doc, "input", { type: "range", min: "0", max: "100", value: "100", "aria-label": "Volumen" });
     const volumeValue = el(doc, "output", { "aria-hidden": "true" }, "100%");
@@ -164,28 +163,42 @@
       speedMenu.append(button);
     }
 
-    const menus = [
-      [volumeMenu, "volumen", "Volumen del modelo", "🔊"],
-      [speedMenu, "velocidad", "Velocidad del modelo", "⏩"],
-    ].map(([menu, key, label, icon]) => {
-      menu.id = "sp-audio-" + key + "-" + panelId;
-      const button = el(doc, "button", { type: "button", "aria-label": label, "aria-controls": menu.id, "aria-expanded": "false" }, icon);
-      toolbar.append(button);
-      return { menu, button };
-    });
-    for (const entry of menus) {
-      entry.button.addEventListener("click", () => {
-        const opening = entry.menu.hidden;
-        for (const { menu, button } of menus) {
-          menu.hidden = !opening || menu !== entry.menu;
-          button.setAttribute("aria-expanded", String(!menu.hidden));
-        }
-        opts.onLayout?.();
-      }, listener);
+    const playBtn = el(doc, "button", { type: "button", className: "sp-say-play-btn", "aria-label": "Escuchar modelo" });
+    playBtn.append(el(doc, "span", { "aria-hidden": "true" }, "🎧"));
+    if (opts.inline) {
+      panel.classList.add("sp-say-inline");
+      playBtn.classList.add("is-primary");
+      playBtn.append(doc.createTextNode(" Escuchar"));
+      volumeMenu.hidden = speedMenu.hidden = false;
+      const speedGroup = el(doc, "div", { className: "sp-audio-setting" });
+      const volumeGroup = el(doc, "div", { className: "sp-audio-setting" });
+      speedGroup.append(el(doc, "span", { "aria-hidden": "true" }, "⏩ Velocidad"), speedMenu);
+      volumeGroup.append(el(doc, "span", { "aria-hidden": "true" }, "🔊 Volumen"), volumeMenu);
+      panel.append(playBtn, speedGroup, volumeGroup);
+    } else {
+      const panelId = ++nextAudioPanel;
+      const menus = [
+        [volumeMenu, "volumen", "Volumen del modelo", "🔊"],
+        [speedMenu, "velocidad", "Velocidad del modelo", "⏩"],
+      ].map(([menu, key, label, icon]) => {
+        menu.id = "sp-audio-" + key + "-" + panelId;
+        const button = el(doc, "button", { type: "button", "aria-label": label, "aria-controls": menu.id, "aria-expanded": "false" }, icon);
+        toolbar.append(button);
+        return { menu, button };
+      });
+      for (const entry of menus) {
+        entry.button.addEventListener("click", () => {
+          const opening = entry.menu.hidden;
+          for (const { menu, button } of menus) {
+            menu.hidden = !opening || menu !== entry.menu;
+            button.setAttribute("aria-expanded", String(!menu.hidden));
+          }
+          opts.onLayout?.();
+        }, listener);
+      }
+      toolbar.append(playBtn);
+      panel.append(toolbar, volumeMenu, speedMenu);
     }
-    const playBtn = el(doc, "button", { type: "button", className: "sp-say-play-btn", "aria-label": "Escuchar modelo" }, "🎧");
-    toolbar.append(playBtn);
-    panel.append(toolbar, volumeMenu, speedMenu);
     function stop() {
       handle?.cancel?.();
       handle = null;
@@ -557,6 +570,7 @@
     }
 
     const controlsRow = el(doc, "div", { className: "speaking-controls" });
+    targetBox.appendChild(controlsRow);
 
     const inputRow = el(doc, "div", { className: "speaking-input-row" });
     const micBtn = el(
@@ -686,7 +700,6 @@
       sessionProgressBar,
       targetBox,
       legend,
-      controlsRow,
       fallbackPanel,
       inputRow,
       responsePreview,
@@ -912,7 +925,7 @@
       }
     }
 
-    const mainSayPanel = createSayItPanel(doc, { signal });
+    const mainSayPanel = createSayItPanel(doc, { signal, inline: true });
     controlsRow.appendChild(mainSayPanel.element);
 
     function speakCurrentModel(accentOverride, rate = 1) {

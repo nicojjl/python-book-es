@@ -70,6 +70,8 @@ export function computeSwPayload({ extraHashSalt = "" } = {}) {
     .update(JSON.stringify({ shellList, englishList, dataList, extraHashSalt }))
     .update(indexHtml)
     .update(fs.readFileSync(path.join(ROOT, "js/pyodide.worker.js")))
+    .update(fs.readFileSync(path.join(ROOT, "ingles/js/speaking-engine.js")))
+    .update(fs.readFileSync(path.join(ROOT, "ingles/css/speaking.css")))
     .update(renderSwSource({ cacheVersion: "", precacheShell: [], offlineEnglishAssets: [], offlineDataAssets: [] }))
     .digest("hex")
     .slice(0, 10);
