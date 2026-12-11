@@ -199,6 +199,7 @@ function validateLessonHtml(lesson, levelCode) {
   let tfCount = 0;
   let fillCount = 0;
   let longestCorrectCount = 0;
+  let longestMcCorrectCount = 0;
   let mcAndTfCount = 0;
 
   for (const [, rawAttrs, body] of fieldsets) {
@@ -229,8 +230,12 @@ function validateLessonHtml(lesson, levelCode) {
       };
     });
 
+    const seenValues = new Set();
     const seenFeedbacks = new Set();
     for (const opt of options) {
+      assert.ok(opt.value.length > 0, `${lesson.file}: opción sin atributo value`);
+      assert.ok(!seenValues.has(opt.value), `${lesson.file}: value duplicado ("${opt.value}")`);
+      seenValues.add(opt.value);
       assert.ok(opt.feedback.length > 0, `${lesson.file}: opción "${opt.value}" sin data-feedback`);
       assert.ok(!seenFeedbacks.has(opt.feedback), `${lesson.file}: data-feedback duplicado ("${opt.feedback}")`);
       seenFeedbacks.add(opt.feedback);
@@ -251,8 +256,14 @@ function validateLessonHtml(lesson, levelCode) {
       const fbLow = opt.feedback.toLowerCase();
       if (opt.value === answer && answer !== "not-given" && answer !== "false") {
         assert.ok(
-          !/^(no |el diálogo no |la conversación no |el audio no )/.test(fbLow),
+          !/^(no |el diálogo no |la conversación no |el audio no |incorrecto\b)/.test(fbLow),
           `${lesson.file}: opción correcta "${opt.value}" tiene feedback negativo ("${opt.feedback}")`
+        );
+      }
+      if (opt.value !== answer) {
+        assert.ok(
+          !/^(¡?correcto|¡?exacto|¡?muy bien|¡?así es)\b/.test(fbLow),
+          `${lesson.file}: opción incorrecta "${opt.value}" tiene feedback afirmativo ("${opt.feedback}")`
         );
       }
     }
@@ -279,6 +290,7 @@ function validateLessonHtml(lesson, levelCode) {
     assert.ok(correctOpt, `${lesson.file}: data-answer="${answer}" no coincide con ninguna opción`);
     if (correctOpt.text.length === maxLen && maxMatches === 1) {
       longestCorrectCount += 1;
+      if (!isTf) longestMcCorrectCount += 1;
     }
   }
 
@@ -290,6 +302,10 @@ function validateLessonHtml(lesson, levelCode) {
   assert.ok(
     bias <= 0.4,
     `${lesson.file}: sesgo de longitud ${(bias * 100).toFixed(1)}% supera el máximo permitido de 40%`
+  );
+  assert.ok(
+    mcCount < 2 || longestMcCorrectCount < mcCount,
+    `${lesson.file}: todas las opciones correctas de opción múltiple (${longestMcCorrectCount}/${mcCount}) son la más larga`
   );
 
   return { id: lesson.id, accents: [...accents], mcCount, tfCount, fillCount, bias };

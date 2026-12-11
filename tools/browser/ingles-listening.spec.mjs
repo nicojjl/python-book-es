@@ -284,3 +284,49 @@ test("Listening: fragmenta turnos largos (>160 chars) y pausa/reanuda en Android
   await page.evaluate(() => speechSynthesis.calls.at(-1).onend());
   await expect(player.getByRole("status")).toContainText("Audio finalizado");
 });
+
+test("Rutas #ingles-algo-que-no-existe muestran Lección no encontrada en vez de la portada de Python", async ({ page }) => {
+  await page.goto("/index.html#ingles-algo-que-no-existe");
+  await expect(page.locator("#chapter-article")).toContainText("Lección no encontrada");
+  await expect(page.locator("#topbar-title")).toContainText("Lección no encontrada");
+});
+
+test("Listening: cambiar volumen en pausa conserva turno y fragmento actual al reanudar", async ({ page }) => {
+  await page.addInitScript(mockSpeech);
+  await page.goto("/ingles/listening/a1/u1-l1.html");
+
+  const player = page.locator("[data-listening-player]");
+  const longText = "First sentence is quite long so we can test Chrome speech chunking properly here. Second sentence continues with enough words to exceed the one hundred sixty character threshold easily.";
+  await page.evaluate((txt) => {
+    const nextPlayer = document.createElement("section");
+    nextPlayer.dataset.listeningPlayer = "";
+    nextPlayer.dataset.turns = JSON.stringify([
+      { speaker: "Leo", accent: "en-US", pitch: 1, rate: 1, text: "Short intro." },
+      { speaker: "Ana", accent: "en-US", pitch: 1, rate: 1, text: txt },
+    ]);
+    document.querySelector("[data-listening-player]").replaceWith(nextPlayer);
+    window.ReadBookListening.mount(nextPlayer);
+  }, longText);
+
+  await player.getByRole("button", { name: /Reproducir/ }).click();
+  // Avanzar al turno 2 y luego al segundo fragmento del turno 2
+  await page.evaluate(() => speechSynthesis.calls.at(-1).onend());
+  await expect(player.getByRole("status")).toContainText("Turno 2 de 2");
+  await page.evaluate(() => speechSynthesis.calls.at(-1).onend());
+
+  await player.getByRole("button", { name: /Pausar/ }).click();
+  await expect(player.getByRole("status")).toContainText("En pausa");
+
+  const volSlider = player.locator('[data-control="volume"]');
+  await volSlider.fill("40");
+  await volSlider.dispatchEvent("change");
+
+  await player.getByRole("button", { name: /Reproducir/ }).click();
+  await expect(player.getByRole("status")).toContainText("Turno 2 de 2");
+  const lastCall = await page.evaluate(() => {
+    const u = speechSynthesis.calls.at(-1);
+    return { text: u.text, volume: u.volume };
+  });
+  expect(lastCall.volume).toBeCloseTo(0.4);
+  expect(lastCall.text).toContain("Second sentence");
+});

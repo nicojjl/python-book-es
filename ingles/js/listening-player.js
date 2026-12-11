@@ -106,6 +106,7 @@
     let singleTurnOnly = false;
     let playbackToken = 0;
     let activeWordEl = null;
+    let pausedChunkIndex = 0;
 
     player.innerHTML = `
       <div class="listening-bar" role="group" aria-label="Controles de audio">
@@ -298,11 +299,12 @@
       }).join(" · ");
     }
 
-    function clearActiveUtterance() {
+    function clearActiveUtterance({ keepChunk = false } = {}) {
       playbackToken += 1;
       utterance = null;
       activeVoice = null;
       clearWordHighlight();
+      if (!keepChunk) pausedChunkIndex = 0;
     }
 
     function cancel() {
@@ -319,10 +321,11 @@
       render();
     }
 
-    function speakTurn(index, { singleOnly = false } = {}) {
-      clearActiveUtterance();
+    function speakTurn(index, { singleOnly = false, startChunk = 0 } = {}) {
+      clearActiveUtterance({ keepChunk: startChunk > 0 });
+      setActiveCanceller(null);
       cancelAll();
-      setActiveCanceller(clearActiveUtterance);
+      setActiveCanceller(() => clearActiveUtterance());
       error.hidden = true;
       turnIndex = index;
       singleTurnOnly = singleOnly;
@@ -335,6 +338,7 @@
 
       function speakChunk(chunkIdx) {
         if (token !== playbackToken) return;
+        pausedChunkIndex = chunkIdx;
         const chunkText = chunks[chunkIdx];
         const speech = new root.SpeechSynthesisUtterance(chunkText);
         activeVoice = chooseVoice(synth.getVoices(), turn.accent);
@@ -376,7 +380,7 @@
         };
 
         utterance = speech;
-        if (chunkIdx === 0) {
+        if (chunkIdx === 0 || state !== "playing") {
           state = "playing";
           render();
         }
@@ -388,12 +392,16 @@
         }
       }
 
-      speakChunk(0);
+      speakChunk(Math.max(0, Math.min(chunks.length - 1, startChunk)));
     }
 
     function applyVolume() {
-      if (state === "playing") speakTurn(turnIndex, { singleOnly: singleTurnOnly });
-      else if (state === "paused") cancel();
+      if (state === "playing") speakTurn(turnIndex, { singleOnly: singleTurnOnly, startChunk: pausedChunkIndex });
+      else if (state === "paused") {
+        clearActiveUtterance({ keepChunk: true });
+        setActiveCanceller(null);
+        cancelAll();
+      }
     }
 
     for (const control of [play, restart, repeat, loopBtn, speed, mute, volume, dictationPlayBtn]) {
@@ -405,7 +413,8 @@
         if (state === "playing") {
           state = "paused";
           if (isAndroidBrowser() || typeof synth.pause !== "function") {
-            clearActiveUtterance();
+            clearActiveUtterance({ keepChunk: true });
+            setActiveCanceller(null);
             cancelAll();
           } else {
             synth.pause();
@@ -416,7 +425,7 @@
           synth.resume();
           render();
         } else if (state === "paused") {
-          speakTurn(turnIndex, { singleOnly: singleTurnOnly });
+          speakTurn(turnIndex, { singleOnly: singleTurnOnly, startChunk: pausedChunkIndex });
         } else {
           speakTurn(state === "ended" ? 0 : turnIndex);
         }
@@ -430,8 +439,12 @@
         render();
       }, options);
       speed.addEventListener("change", () => {
-        if (state === "playing") speakTurn(turnIndex, { singleOnly: singleTurnOnly });
-        else if (state === "paused") cancel();
+        if (state === "playing") speakTurn(turnIndex, { singleOnly: singleTurnOnly, startChunk: pausedChunkIndex });
+        else if (state === "paused") {
+          clearActiveUtterance({ keepChunk: true });
+          setActiveCanceller(null);
+          cancelAll();
+        }
       }, options);
       bindVolumeControls({
         volumeInput: volume,
