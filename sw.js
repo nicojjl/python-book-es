@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "86eb15ded6";
+const CACHE_VERSION = "9837830894";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -29,7 +29,7 @@ const PRECACHE_SHELL = [
   "assets/icon-512.png",
   "assets/python-logo.png",
   "data/glossary.json",
-  "data/manifest.js?v=6d9ae48b",
+  "data/manifest.js?v=fa27b002",
   "index.html",
   "js/algo-sorter-logic.js?v=6fc51e3c",
   "js/app/html.js?v=0f1fdb13",
@@ -358,7 +358,37 @@ const OFFLINE_ENGLISH_ASSETS = [
   "ingles/listening/c2/u2-l3.html",
   "ingles/listening/c2/u3-l1.html",
   "ingles/listening/c2/u3-l2.html",
-  "ingles/speaking/a1/u1-l1.html"
+  "ingles/speaking/a1/evaluacion-a.html",
+  "ingles/speaking/a1/evaluacion-b.html",
+  "ingles/speaking/a1/repaso-1.html",
+  "ingles/speaking/a1/u1-l1.html",
+  "ingles/speaking/a1/u1-l2.html",
+  "ingles/speaking/a1/u1-l3.html",
+  "ingles/speaking/a1/u2-l1.html",
+  "ingles/speaking/a1/u2-l2.html",
+  "ingles/speaking/a1/u2-l3.html",
+  "ingles/speaking/a2/evaluacion-a.html",
+  "ingles/speaking/a2/evaluacion-b.html",
+  "ingles/speaking/a2/repaso-1.html",
+  "ingles/speaking/a2/u1-l1.html",
+  "ingles/speaking/a2/u1-l2.html",
+  "ingles/speaking/a2/u1-l3.html",
+  "ingles/speaking/a2/u2-l1.html",
+  "ingles/speaking/a2/u2-l2.html",
+  "ingles/speaking/a2/u2-l3.html",
+  "ingles/speaking/a2/u3-l1.html",
+  "ingles/speaking/a2/u3-l2.html",
+  "ingles/speaking/a2/u3-l3.html",
+  "ingles/speaking/b1/evaluacion-a.html",
+  "ingles/speaking/b1/evaluacion-b.html",
+  "ingles/speaking/b1/u1-l1.html",
+  "ingles/speaking/b1/u1-l2.html",
+  "ingles/speaking/b1/u1-l3.html",
+  "ingles/speaking/b1/u2-l1.html",
+  "ingles/speaking/b1/u2-l2.html",
+  "ingles/speaking/b1/u2-l3.html",
+  "ingles/speaking/b1/u3-l1.html",
+  "ingles/speaking/b1/u3-l2.html"
 ];
 
 const OFFLINE_DATA_ASSETS = [
@@ -448,7 +478,7 @@ const OFFLINE_DATA_ASSETS = [
   "data/mod_evaluacion.js?v=3b0cfb46",
   "data/mod_portafolio.js?v=4ff98032",
   "data/mod_web.js?v=b01fa03f",
-  "data/search-index.json?v=41e76d4a",
+  "data/search-index.json?v=dee2da50",
   "data/solutions/mauto.js?v=fbfe1094",
   "data/solutions/mdatos.js?v=0f583876",
   "data/solutions/mdb.js?v=db6491f0",

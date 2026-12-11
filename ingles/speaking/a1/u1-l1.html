@@ -5,7 +5,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Inglés · Speaking A1 · Saludos y presentación</title>
+  <title>Inglés · Speaking A1 · Nuevo vecino en el edificio</title>
   <link rel="icon" href="data:," />
   <link rel="stylesheet" href="../../css/themes.css" />
   <link rel="stylesheet" href="../../css/base.css" />
@@ -22,9 +22,9 @@
     <article class="lesson-article">
       <div class="speaking-lesson" data-speaking-lesson="speaking-a1-u1-l1">
         <header class="lesson-header">
-          <p class="stage-badge">Speaking · A1 · Acentos modelo en-US y en-GB</p>
-          <h1>Saludos y presentación</h1>
-          <p>Practica saludar, presentarte, distinguir pares mínimos iniciales y responder en inglés en situaciones cotidianas.</p>
+          <p class="stage-badge">Speaking · A1 · Acentos modelo en-US, en-GB, en-CA y en-AU</p>
+          <h1>Nuevo vecino en el edificio</h1>
+          <p>Practica saludar a un vecino nuevo en el edificio, presentarte con claridad, distinguir vocales cortas y largas, y responder preguntas cotidianas en frases breves.</p>
         </header>
 
         <div
@@ -32,141 +32,294 @@
           data-pass-threshold="70"
           data-exercises='[
             {
-              "id": "sp-a1-u1-l1-e1",
-              "type": "repeat",
-              "prompt_es": "Escucha el saludo y repítelo con voz clara.",
-              "target_en": "Hello! My name is Sam.",
-              "accent": "en-US",
-              "ipa": "/həˈloʊ maɪ neɪm ɪz sæm/",
-              "hints_es": "Marca la vocal abierta en «Sam» y enlaza «name is».",
-              "vocab": [
-                { "w": "hello", "es": "hola", "ipa": "/həˈloʊ/", "pos": "interj." },
-                { "w": "name", "es": "nombre", "ipa": "/neɪm/", "pos": "sust." }
-              ],
-              "slow_rate": 0.85,
-              "pass_threshold": 70,
-              "audio_models": ["en-US", "en-GB"]
+                        "id": "sp-a1-u1-l1-e1",
+                        "type": "repeat",
+                        "prompt_es": "Escucha el saludo y repítelo con voz clara.",
+                        "target_en": "Hello! My name is Sam.",
+                        "accent": "en-US",
+                        "ipa": "/həˈloʊ maɪ neɪm ɪz sæm/",
+                        "hints_es": "Marca la vocal abierta en «Sam», aspira la «h» de «Hello» y enlaza «name is».",
+                        "vocab": [
+                                    {
+                                                "w": "hello",
+                                                "es": "hola",
+                                                "ipa": "/həˈloʊ/",
+                                                "pos": "interj."
+                                    },
+                                    {
+                                                "w": "name",
+                                                "es": "nombre",
+                                                "ipa": "/neɪm/",
+                                                "pos": "sust."
+                                    }
+                        ],
+                        "slow_rate": 0.85,
+                        "pass_threshold": 70,
+                        "audio_models": [
+                                    "en-US",
+                                    "en-GB",
+                                    "en-CA",
+                                    "en-AU"
+                        ]
             },
             {
-              "id": "sp-a1-u1-l1-e2",
-              "type": "read-aloud",
-              "prompt_es": "Lee en voz alta la frase de cortesía al conocer a alguien.",
-              "target_en": "Nice to meet you!",
-              "accent": "en-GB",
-              "ipa": "/naɪs tə miːt juː/",
-              "hints_es": "Pronuncia «meet» con una i larga y suave en «to».",
-              "vocab": [
-                { "w": "nice", "es": "agradable / un gusto", "ipa": "/naɪs/", "pos": "adj." },
-                { "w": "meet", "es": "conocer", "ipa": "/miːt/", "pos": "verbo" }
-              ],
-              "slow_rate": 0.85,
-              "pass_threshold": 70,
-              "audio_models": ["en-GB", "en-US"]
+                        "id": "sp-a1-u1-l1-e2",
+                        "type": "read-aloud",
+                        "prompt_es": "Lee en voz alta la frase de cortesía al conocer a alguien.",
+                        "target_en": "Nice to meet you!",
+                        "accent": "en-GB",
+                        "ipa": "/naɪs tə miːt juː/",
+                        "hints_es": "Pronuncia «meet» con una i larga (/iː/) y reduce «to» a un sonido suave.",
+                        "vocab": [
+                                    {
+                                                "w": "nice",
+                                                "es": "agradable / un gusto",
+                                                "ipa": "/naɪs/",
+                                                "pos": "adj."
+                                    },
+                                    {
+                                                "w": "meet",
+                                                "es": "conocer",
+                                                "ipa": "/miːt/",
+                                                "pos": "verbo"
+                                    }
+                        ],
+                        "slow_rate": 0.85,
+                        "pass_threshold": 70,
+                        "audio_models": [
+                                    "en-GB",
+                                    "en-US",
+                                    "en-CA",
+                                    "en-AU"
+                        ]
             },
             {
-              "id": "sp-a1-u1-l1-e3",
-              "type": "minimal-pair",
-              "prompt_es": "Distingue entre «live» (vivir) y «leave» (irse) diciendo la frase completa.",
-              "target_en": "I live near the park.",
-              "accent": "en-US",
-              "ipa": "/aɪ lɪv nɪr ðə pɑːrk/",
-              "hints_es": "En «live» la vocal es corta (/ɪ/), distinta de «leave» (/iː/).",
-              "vocab": [
-                { "w": "live", "es": "vivir", "ipa": "/lɪv/", "pos": "verbo" },
-                { "w": "near", "es": "cerca de", "ipa": "/nɪr/", "pos": "prep." }
-              ],
-              "slow_rate": 0.85,
-              "pass_threshold": 70,
-              "audio_models": ["en-US", "en-GB"]
+                        "id": "sp-a1-u1-l1-e3",
+                        "type": "minimal-pair",
+                        "prompt_es": "Distingue entre «live» (vivir) y «leave» (irse) diciendo la frase completa.",
+                        "target_en": "I live near the park.",
+                        "pairs": [
+                                    "live",
+                                    "leave"
+                        ],
+                        "accent": "en-US",
+                        "ipa": "/aɪ lɪv nɪr ðə pɑːrk/",
+                        "hints_es": "En «live» la vocal es corta (/ɪ/), distinta de «leave» (/iː/). Saca apenas la lengua en «the».",
+                        "vocab": [
+                                    {
+                                                "w": "live",
+                                                "es": "vivir",
+                                                "ipa": "/lɪv/",
+                                                "pos": "verbo"
+                                    },
+                                    {
+                                                "w": "near",
+                                                "es": "cerca de",
+                                                "ipa": "/nɪr/",
+                                                "pos": "prep."
+                                    },
+                                    {
+                                                "w": "park",
+                                                "es": "parque",
+                                                "ipa": "/pɑːrk/",
+                                                "pos": "sust."
+                                    }
+                        ],
+                        "slow_rate": 0.85,
+                        "pass_threshold": 70,
+                        "audio_models": [
+                                    "en-US",
+                                    "en-GB",
+                                    "en-CA",
+                                    "en-AU"
+                        ]
             },
             {
-              "id": "sp-a1-u1-l1-e4",
-              "type": "answer",
-              "prompt_es": "Alguien te pregunta «Where are you from?». Responde que eres de Chile.",
-              "target_en": "I am from Chile.",
-              "accent": "en-US",
-              "ipa": "/aɪ æm frʌm ˈtʃɪli/",
-              "hints_es": "Acentúa la primera sílaba de «Chile».",
-              "vocab": [
-                { "w": "from", "es": "de (origen)", "ipa": "/frʌm/", "pos": "prep." }
-              ],
-              "slow_rate": 0.85,
-              "pass_threshold": 70,
-              "audio_models": ["en-US", "en-GB"]
+                        "id": "sp-a1-u1-l1-e4",
+                        "type": "answer",
+                        "prompt_es": "Alguien te pregunta «Where are you from?». Responde que eres de Chile.",
+                        "target_en": "I am from Chile.",
+                        "keywords": [
+                                    "from",
+                                    "chile"
+                        ],
+                        "accent": "en-US",
+                        "ipa": "/aɪ æm frʌm ˈtʃɪli/",
+                        "hints_es": "Acentúa la primera sílaba de «Chile» y cierra bien la «m» de «from».",
+                        "vocab": [
+                                    {
+                                                "w": "from",
+                                                "es": "de (origen)",
+                                                "ipa": "/frʌm/",
+                                                "pos": "prep."
+                                    }
+                        ],
+                        "slow_rate": 0.85,
+                        "pass_threshold": 70,
+                        "audio_models": [
+                                    "en-US",
+                                    "en-GB",
+                                    "en-CA",
+                                    "en-AU"
+                        ]
             },
             {
-              "id": "sp-a1-u1-l1-e5",
-              "type": "translate-say",
-              "prompt_es": "Di en inglés: «¡Nos vemos mañana!»",
-              "target_en": "See you tomorrow! | Catch you tomorrow!",
-              "accent": "en-GB",
-              "ipa": "/siː juː təˈmɒrəʊ/",
-              "hints_es": "El acento principal de «tomorrow» cae en la segunda sílaba (-mo-).",
-              "vocab": [
-                { "w": "tomorrow", "es": "mañana", "ipa": "/təˈmɒrəʊ/", "pos": "adv." }
-              ],
-              "slow_rate": 0.85,
-              "pass_threshold": 70,
-              "audio_models": ["en-GB", "en-US"]
+                        "id": "sp-a1-u1-l1-e5",
+                        "type": "translate-say",
+                        "prompt_es": "Di en inglés: «¡Nos vemos mañana!»",
+                        "target_en": "See you tomorrow! | Catch you tomorrow!",
+                        "accent": "en-GB",
+                        "ipa": "/siː juː təˈmɒrəʊ/",
+                        "hints_es": "El acento principal de «tomorrow» cae en la segunda sílaba (-mo-).",
+                        "vocab": [
+                                    {
+                                                "w": "tomorrow",
+                                                "es": "mañana",
+                                                "ipa": "/təˈmɒrəʊ/",
+                                                "pos": "adv."
+                                    }
+                        ],
+                        "slow_rate": 0.85,
+                        "pass_threshold": 70,
+                        "audio_models": [
+                                    "en-GB",
+                                    "en-US",
+                                    "en-CA",
+                                    "en-AU"
+                        ]
             },
             {
-              "id": "sp-a1-u1-l1-e6",
-              "type": "shadowing",
-              "prompt_es": "Escucha el saludo de la mañana y repítelo enseguida al ritmo del audio.",
-              "target_en": "Good morning, how are you today?",
-              "accent": "en-US",
-              "ipa": "/ɡʊd ˈmɔːrnɪŋ haʊ ɑːr juː təˈdeɪ/",
-              "hints_es": "Enlaza «how are» suavemente sin pausa.",
-              "vocab": [
-                { "w": "morning", "es": "mañana", "ipa": "/ˈmɔːrnɪŋ/", "pos": "sust." },
-                { "w": "today", "es": "hoy", "ipa": "/təˈdeɪ/", "pos": "adv." }
-              ],
-              "slow_rate": 0.8,
-              "pass_threshold": 70,
-              "audio_models": ["en-US", "en-GB"]
+                        "id": "sp-a1-u1-l1-e6",
+                        "type": "shadowing",
+                        "prompt_es": "Escucha el saludo de la mañana y repítelo enseguida al ritmo del audio.",
+                        "target_en": "Good morning, how are you today?",
+                        "accent": "en-US",
+                        "ipa": "/ɡʊd ˈmɔːrnɪŋ haʊ ɑːr juː təˈdeɪ/",
+                        "hints_es": "Aspira la «h» de «how» y enlaza «how are» suavemente sin pausa.",
+                        "vocab": [
+                                    {
+                                                "w": "morning",
+                                                "es": "mañana",
+                                                "ipa": "/ˈmɔːrnɪŋ/",
+                                                "pos": "sust."
+                                    },
+                                    {
+                                                "w": "today",
+                                                "es": "hoy",
+                                                "ipa": "/təˈdeɪ/",
+                                                "pos": "adv."
+                                    }
+                        ],
+                        "slow_rate": 0.8,
+                        "pass_threshold": 70,
+                        "audio_models": [
+                                    "en-US",
+                                    "en-GB",
+                                    "en-CA",
+                                    "en-AU"
+                        ]
             },
             {
-              "id": "sp-a1-u1-l1-e7",
-              "type": "describe",
-              "prompt_es": "Describe brevemente qué haces cada mañana usando palabras como «coffee», «work» o «study».",
-              "target_en": "I drink coffee and study every morning.",
-              "keywords": ["coffee", "study", "morning"],
-              "accent": "en-US",
-              "ipa": "/aɪ drɪŋk ˈkɔːfi ænd ˈstʌdi ˈevri ˈmɔːrnɪŋ/",
-              "hints_es": "Incluye al menos las palabras clave principales; no necesitas repetir exactamente la frase modelo.",
-              "vocab": [
-                { "w": "coffee", "es": "café", "ipa": "/ˈkɔːfi/", "pos": "sust." },
-                { "w": "study", "es": "estudiar", "ipa": "/ˈstʌdi/", "pos": "verbo" }
-              ],
-              "slow_rate": 0.85,
-              "pass_threshold": 70,
-              "audio_models": ["en-US", "en-GB"]
+                        "id": "sp-a1-u1-l1-e7",
+                        "type": "describe",
+                        "prompt_es": "Describe brevemente qué haces cada mañana usando palabras como «coffee», «work» o «study».",
+                        "target_en": "I drink coffee and study every morning.",
+                        "keywords": [
+                                    "coffee",
+                                    "study",
+                                    "morning"
+                        ],
+                        "accent": "en-US",
+                        "ipa": "/aɪ drɪŋk ˈkɔːfi ænd ˈstʌdi ˈevri ˈmɔːrnɪŋ/",
+                        "hints_es": "Empieza «study» directo con /s/ (no digas «estudy»). Incluye las palabras clave.",
+                        "vocab": [
+                                    {
+                                                "w": "coffee",
+                                                "es": "café",
+                                                "ipa": "/ˈkɔːfi/",
+                                                "pos": "sust."
+                                    },
+                                    {
+                                                "w": "study",
+                                                "es": "estudiar",
+                                                "ipa": "/ˈstʌdi/",
+                                                "pos": "verbo"
+                                    }
+                        ],
+                        "slow_rate": 0.85,
+                        "pass_threshold": 70,
+                        "audio_models": [
+                                    "en-US",
+                                    "en-GB",
+                                    "en-CA",
+                                    "en-AU"
+                        ]
             },
             {
-              "id": "sp-a1-u1-l1-e8",
-              "type": "roleplay",
-              "prompt_es": "Responde en este diálogo breve con un vecino nuevo.",
-              "target_en": "I am fine, thank you! Nice to meet you.",
-              "dialogue": [
-                { "role": "partner", "speaker": "Vecino", "text": "Hi! Welcome to the building. How are you?", "accent": "en-GB" },
-                { "role": "user", "speaker": "Tú", "text": "I am fine, thank you! Nice to meet you." },
-                { "role": "partner", "speaker": "Vecino", "text": "Nice to meet you too! See you around.", "accent": "en-GB" }
-              ],
-              "accent": "en-US",
-              "ipa": "/aɪ æm faɪn θæŋk juː naɪs tə miːt juː/",
-              "hints_es": "Coloca la lengua entre los dientes en «thank».",
-              "vocab": [
-                { "w": "fine", "es": "bien", "ipa": "/faɪn/", "pos": "adj." },
-                { "w": "thank", "es": "agradecer", "ipa": "/θæŋk/", "pos": "verbo" }
-              ],
-              "slow_rate": 0.85,
-              "pass_threshold": 70,
-              "audio_models": ["en-US", "en-GB"]
+                        "id": "sp-a1-u1-l1-e8",
+                        "type": "roleplay",
+                        "prompt_es": "Responde en este diálogo breve con un vecino nuevo.",
+                        "target_en": "I am fine, thank you! Nice to meet you.",
+                        "dialogue": [
+                                    {
+                                                "role": "partner",
+                                                "speaker": "Vecino",
+                                                "text": "Hi! Welcome to the building. How are you?",
+                                                "accent": "en-GB"
+                                    },
+                                    {
+                                                "role": "user",
+                                                "speaker": "Tú",
+                                                "text": "I am fine, thank you! Nice to meet you."
+                                    },
+                                    {
+                                                "role": "partner",
+                                                "speaker": "Vecino",
+                                                "text": "Nice to meet you too! See you around.",
+                                                "accent": "en-GB"
+                                    }
+                        ],
+                        "accent": "en-US",
+                        "ipa": "/aɪ æm faɪn θæŋk juː naɪs tə miːt juː/",
+                        "hints_es": "Coloca la punta de la lengua entre los dientes en «thank» (/θ/).",
+                        "vocab": [
+                                    {
+                                                "w": "fine",
+                                                "es": "bien",
+                                                "ipa": "/faɪn/",
+                                                "pos": "adj."
+                                    },
+                                    {
+                                                "w": "thank",
+                                                "es": "agradecer",
+                                                "ipa": "/θæŋk/",
+                                                "pos": "verbo"
+                                    }
+                        ],
+                        "slow_rate": 0.85,
+                        "pass_threshold": 70,
+                        "audio_models": [
+                                    "en-US",
+                                    "en-GB",
+                                    "en-CA",
+                                    "en-AU"
+                        ]
             }
-          ]'
+]'
         >
           <noscript><p>Activa JavaScript para practicar pronunciación y guardar tu progreso.</p></noscript>
         </div>
+
+        <section class="speaking-self-check" aria-labelledby="self-check-speaking-a1-u1-l1">
+          <h2 id="self-check-speaking-a1-u1-l1">Autoevaluación final</h2>
+          <p>Marca mentalmente estos objetivos al terminar la sesión:</p>
+          <ul>
+            <li>Puedo saludar y decir mi nombre con una frase completa y clara.</li>
+            <li>Distingo en voz alta la vocal corta de «live» frente a «leave».</li>
+            <li>Respondo de dónde soy y qué hago cada mañana usando frases simples.</li>
+            <li>Mantengo un diálogo breve de cortesía con un vecino.</li>
+          </ul>
+        </section>
       </div>
     </article>
   </main>

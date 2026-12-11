@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inglés · Speaking B1 · Primer día y herramientas internas</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="../../css/themes.css" />
+  <link rel="stylesheet" href="../../css/base.css" />
+  <link rel="stylesheet" href="../../css/speaking.css" />
+  <script defer src="../../js/storage.js"></script>
+  <script defer src="../../js/eval.js"></script>
+  <script defer src="../../js/tts-voices.js"></script>
+  <script defer src="../../js/speech-recognition.js"></script>
+  <script defer src="../../js/speaking-score.js"></script>
+  <script defer src="../../js/speaking-engine.js"></script>
+</head>
+<body data-speaking-standalone>
+  <main class="reading-main">
+    <article class="lesson-article">
+      <div class="speaking-lesson" data-speaking-lesson="speaking-b1-u1-l2">
+        <header class="lesson-header">
+          <p class="stage-badge">Speaking · B1 · Acentos modelo en-US, en-AU, en-GB y en-CA</p>
+          <h1>Primer día y herramientas internas</h1>
+          <p>Reutiliza la bienvenida de Rachel a Liam en Northstar Logistics: pregunta por accesos, canales de Slack y tableros cuidando el acento y las contracciones.</p>
+        </header>
+
+        <div
+          data-speaking-session
+          data-pass-threshold="70"
+          data-exercises='[
+  {
+    &quot;id&quot;: &quot;sp-b1-u1-l2-e1&quot;,
+    &quot;type&quot;: &quot;repeat&quot;,
+    &quot;prompt_es&quot;: &quot;Escucha la bienvenida de Rachel y repite con ritmo fluido.&quot;,
+    &quot;target_en&quot;: &quot;You&#x27;ll find our project roadmap in Notion and daily updates in the team Slack channel.&quot;,
+    &quot;accent&quot;: &quot;en-US&quot;,
+    &quot;ipa&quot;: &quot;/juːl faɪnd aʊər ˈprɒdʒekt ˈroʊdmæp ɪn ˈnoʊʃən ənd ˈdeɪli ˈʌpdeɪts ɪn ðə tiːm slæk ˈtʃænl/&quot;,
+    &quot;hints_es&quot;: &quot;Contrae «you&#x27;ll» (/juːl/) y acentúa «PROject» y «UPdates» (sustantivos).&quot;,
+    &quot;vocab&quot;: [
+      {
+        &quot;w&quot;: &quot;roadmap&quot;,
+        &quot;es&quot;: &quot;hoja de ruta&quot;,
+        &quot;ipa&quot;: &quot;/ˈroʊdmæp/&quot;,
+        &quot;pos&quot;: &quot;sust.&quot;
+      },
+      {
+        &quot;w&quot;: &quot;updates&quot;,
+        &quot;es&quot;: &quot;actualizaciones&quot;,
+        &quot;ipa&quot;: &quot;/ˈʌpdeɪts/&quot;,
+        &quot;pos&quot;: &quot;sust.&quot;
+      }
+    ],
+    &quot;slow_rate&quot;: 0.85,
+    &quot;pass_threshold&quot;: 70,
+    &quot;audio_models&quot;: [
+      &quot;en-US&quot;,
+      &quot;en-AU&quot;,
+      &quot;en-GB&quot;,
+      &quot;en-CA&quot;
+    ]
+  },
+  {
+    &quot;id&quot;: &quot;sp-b1-u1-l2-e2&quot;,
+    &quot;type&quot;: &quot;read-aloud&quot;,
+    &quot;prompt_es&quot;: &quot;Lee en voz alta avisando que aún no tienes acceso a una carpeta.&quot;,
+    &quot;target_en&quot;: &quot;I haven&#x27;t received access to the shared drive yet, so could you resend the invite?&quot;,
+    &quot;accent&quot;: &quot;en-AU&quot;,
+    &quot;ipa&quot;: &quot;/aɪ ˈhævənt rɪˈsiːvd ˈækses tə ðə ʃerd draɪv jet soʊ kʊd juː ˌriːˈsend ði ˈɪnvaɪt/&quot;,
+    &quot;hints_es&quot;: &quot;Contrae «haven&#x27;t» y distingue «reCEIVED» de «ACcess» y «INvite» (sust.).&quot;,
+    &quot;vocab&quot;: [
+      {
+        &quot;w&quot;: &quot;access&quot;,
+        &quot;es&quot;: &quot;acceso&quot;,
+        &quot;ipa&quot;: &quot;/ˈækses/&quot;,
+        &quot;pos&quot;: &quot;sust.&quot;
+      },
+      {
+        &quot;w&quot;: &quot;resend&quot;,
+        &quot;es&quot;: &quot;reenviar&quot;,
+        &quot;ipa&quot;: &quot;/ˌriːˈsend/&quot;,
+        &quot;pos&quot;: &quot;verbo&quot;
+      }
+    ],
+    &quot;slow_rate&quot;: 0.85,
+    &quot;pass_threshold&quot;: 70,
+    &quot;audio_models&quot;: [
+      &quot;en-AU&quot;,
+      &quot;en-US&quot;,
+      &quot;en-GB&quot;,
+      &quot;en-CA&quot;
+    ]
+  },
+  {
+    &quot;id&quot;: &quot;sp-b1-u1-l2-e3&quot;,
+    &quot;type&quot;: &quot;minimal-pair&quot;,
+    &quot;prompt_es&quot;: &quot;Distingue «PROject» (sustantivo) de «proJECT» (verbo) en una frase laboral.&quot;,
+    &quot;target_en&quot;: &quot;Our first project this quarter will project delivery times for regional warehouses.&quot;,
+    &quot;accent&quot;: &quot;en-GB&quot;,
+    &quot;ipa&quot;: &quot;/aʊər fɜːrst ˈprɒdʒekt ðɪs ˈkwɔːrtər wɪl prəˈdʒekt dɪˈlɪvəri taɪmz fər ˈriːdʒənl ˈwerhaʊzɪz/&quot;,
+    &quot;hints_es&quot;: &quot;Marca «PROject» (sustantivo) al inicio y «proJECT» (verbo) tras «will».&quot;,
+    &quot;vocab&quot;: [
+      {
+        &quot;w&quot;: &quot;project (n.)&quot;,
+        &quot;es&quot;: &quot;proyecto&quot;,
+        &quot;ipa&quot;: &quot;/ˈprɒdʒekt/&quot;,
+        &quot;pos&quot;: &quot;sust.&quot;
+      },
+      {
+        &quot;w&quot;: &quot;project (v.)&quot;,
+        &quot;es&quot;: &quot;proyectar&quot;,
+        &quot;ipa&quot;: &quot;/prəˈdʒekt/&quot;,
+        &quot;pos&quot;: &quot;verbo&quot;
+      }
+    ],
+    &quot;slow_rate&quot;: 0.85,
+    &quot;pass_threshold&quot;: 70,
+    &quot;audio_models&quot;: [
+      &quot;en-GB&quot;,
+      &quot;en-US&quot;,
+      &quot;en-AU&quot;,
+      &quot;en-CA&quot;
+    ],
+    &quot;pairs&quot;: [
+      &quot;PROject&quot;,
+      &quot;proJECT&quot;
+    ]
+  },
+  {
+    &quot;id&quot;: &quot;sp-b1-u1-l2-e4&quot;,
+    &quot;type&quot;: &quot;shadowing&quot;,
+    &quot;prompt_es&quot;: &quot;Imita al instante la explicación sobre la reunión diaria.&quot;,
+    &quot;target_en&quot;: &quot;We usually check our Jira board at nine fifteen before starting any new tickets.&quot;,
+    &quot;accent&quot;: &quot;en-US&quot;,
+    &quot;ipa&quot;: &quot;/wiː ˈjuːʒuəli tʃek aʊər ˈdʒɪrə bɔːrd ət naɪn ˌfɪfˈtiːn bɪˈfɔːr ˈstɑːrtɪŋ ˈeni njuː ˈtɪkɪts/&quot;,
+    &quot;hints_es&quot;: &quot;Pronuncia «usually» con /ʒ/ suave (/ˈjuː.ʒu.ə.li/) y enlaza «check_our».&quot;,
+    &quot;vocab&quot;: [
+      {
+        &quot;w&quot;: &quot;usually&quot;,
+        &quot;es&quot;: &quot;por lo general&quot;,
+        &quot;ipa&quot;: &quot;/ˈjuːʒuəli/&quot;,
+        &quot;pos&quot;: &quot;adv.&quot;
+      },
+      {
+        &quot;w&quot;: &quot;board&quot;,
+        &quot;es&quot;: &quot;tablero&quot;,
+        &quot;ipa&quot;: &quot;/bɔːrd/&quot;,
+        &quot;pos&quot;: &quot;sust.&quot;
+      }
+    ],
+    &quot;slow_rate&quot;: 0.85,
+    &quot;pass_threshold&quot;: 70,
+    &quot;audio_models&quot;: [
+      &quot;en-US&quot;,
+      &quot;en-AU&quot;,
+      &quot;en-GB&quot;,
+      &quot;en-CA&quot;
+    ]
+  },
+  {
+    &quot;id&quot;: &quot;sp-b1-u1-l2-e5&quot;,
+    &quot;type&quot;: &quot;stress-intonation&quot;,
+    &quot;prompt_es&quot;: &quot;Usa entonación ascendente para confirmar quién revisa tus tareas.&quot;,
+    &quot;target_en&quot;: &quot;Should I tag you in the ticket once I&#x27;ve finished the first draft?&quot;,
+    &quot;accent&quot;: &quot;en-CA&quot;,
+    &quot;ipa&quot;: &quot;/ʃʊd aɪ tæɡ juː ɪn ðə ˈtɪkɪt wʌns aɪv ˈfɪnɪʃt ðə fɜːrst dræft/&quot;,
+    &quot;hints_es&quot;: &quot;Sube el tono al final de «first draft?» por ser pregunta cerrada.&quot;,
+    &quot;vocab&quot;: [
+      {
+        &quot;w&quot;: &quot;tag&quot;,
+        &quot;es&quot;: &quot;etiquetar&quot;,
+        &quot;ipa&quot;: &quot;/tæɡ/&quot;,
+        &quot;pos&quot;: &quot;verbo&quot;
+      },
+      {
+        &quot;w&quot;: &quot;draft&quot;,
+        &quot;es&quot;: &quot;borrador&quot;,
+        &quot;ipa&quot;: &quot;/dræft/&quot;,
+        &quot;pos&quot;: &quot;sust.&quot;
+      }
+    ],
+    &quot;slow_rate&quot;: 0.85,
+    &quot;pass_threshold&quot;: 70,
+    &quot;audio_models&quot;: [
+      &quot;en-CA&quot;,
+      &quot;en-US&quot;,
+      &quot;en-GB&quot;,
+      &quot;en-AU&quot;
+    ]
+  },
+  {
+    &quot;id&quot;: &quot;sp-b1-u1-l2-e6&quot;,
+    &quot;type&quot;: &quot;translate-say&quot;,
+    &quot;prompt_es&quot;: &quot;Di en inglés: «Si tienes dudas sobre el flujo, escríbeme por el canal del equipo.»&quot;,
+    &quot;target_en&quot;: &quot;If you have any questions about the workflow, message me in the team channel.&quot;,
+    &quot;accent&quot;: &quot;en-US&quot;,
+    &quot;ipa&quot;: &quot;/ɪf juː hæv ˈeni ˈkwestʃənz əˈbaʊt ðə ˈwɜːrkfloʊ ˈmesɪdʒ miː ɪn ðə tiːm ˈtʃænl/&quot;,
+    &quot;hints_es&quot;: &quot;Enlaza «questions_about» y marca «WORKflow» en la primera sílaba.&quot;,
+    &quot;vocab&quot;: [
+      {
+        &quot;w&quot;: &quot;workflow&quot;,
+        &quot;es&quot;: &quot;flujo de trabajo&quot;,
+        &quot;ipa&quot;: &quot;/ˈwɜːrkfloʊ/&quot;,
+        &quot;pos&quot;: &quot;sust.&quot;
+      },
+      {
+        &quot;w&quot;: &quot;message&quot;,
+        &quot;es&quot;: &quot;escribir / enviar mensaje&quot;,
+        &quot;ipa&quot;: &quot;/ˈmesɪdʒ/&quot;,
+        &quot;pos&quot;: &quot;verbo&quot;
+      }
+    ],
+    &quot;slow_rate&quot;: 0.85,
+    &quot;pass_threshold&quot;: 70,
+    &quot;audio_models&quot;: [
+      &quot;en-US&quot;,
+      &quot;en-AU&quot;,
+      &quot;en-GB&quot;,
+      &quot;en-CA&quot;
+    ],
+    &quot;accepted_variants&quot;: [
+      &quot;If you have any questions about the workflow, message me in the team channel.|If you have questions about the workflow, message me on the team channel.&quot;
+    ]
+  },
+  {
+    &quot;id&quot;: &quot;sp-b1-u1-l2-e7&quot;,
+    &quot;type&quot;: &quot;roleplay&quot;,
+    &quot;prompt_es&quot;: &quot;Rachel te pregunta si ya pudiste entrar al correo y al calendario. Confirma que ambos funcionan.&quot;,
+    &quot;target_en&quot;: &quot;Yes, I&#x27;ve logged into both my email and the shared calendar without any issues.&quot;,
+    &quot;accent&quot;: &quot;en-AU&quot;,
+    &quot;ipa&quot;: &quot;/jes aɪv lɒɡd ˈɪntə boʊθ maɪ ˈiːmeɪl ənd ðə ʃerd ˈkælɪndər wɪˈðaʊt ˈeni ˈɪʃuːz/&quot;,
+    &quot;hints_es&quot;: &quot;Contrae «I&#x27;ve» y pronuncia «logged» en una sola sílaba (/lɒɡd/).&quot;,
+    &quot;vocab&quot;: [
+      {
+        &quot;w&quot;: &quot;logged into&quot;,
+        &quot;es&quot;: &quot;ingresó a&quot;,
+        &quot;ipa&quot;: &quot;/lɒɡd ˈɪntə/&quot;,
+        &quot;pos&quot;: &quot;verbo&quot;
+      },
+      {
+        &quot;w&quot;: &quot;issues&quot;,
+        &quot;es&quot;: &quot;problemas&quot;,
+        &quot;ipa&quot;: &quot;/ˈɪʃuːz/&quot;,
+        &quot;pos&quot;: &quot;sust.&quot;
+      }
+    ],
+    &quot;slow_rate&quot;: 0.85,
+    &quot;pass_threshold&quot;: 70,
+    &quot;audio_models&quot;: [
+      &quot;en-AU&quot;,
+      &quot;en-US&quot;,
+      &quot;en-GB&quot;,
+      &quot;en-CA&quot;
+    ],
+    &quot;partner_line_en&quot;: &quot;Were you able to sign into your email and the team calendar?&quot;,
+    &quot;partner_line_es&quot;: &quot;¿Pudiste entrar a tu correo y al calendario del equipo?&quot;,
+    &quot;expected_keywords&quot;: [
+      &quot;email&quot;,
+      &quot;calendar&quot;
+    ]
+  },
+  {
+    &quot;id&quot;: &quot;sp-b1-u1-l2-e8&quot;,
+    &quot;type&quot;: &quot;describe&quot;,
+    &quot;prompt_es&quot;: &quot;Resume qué vas a revisar primero durante tu primera mañana.&quot;,
+    &quot;target_en&quot;: &quot;I&#x27;m going to read the onboarding guide and shadow a senior colleague this morning.&quot;,
+    &quot;accent&quot;: &quot;en-GB&quot;,
+    &quot;ipa&quot;: &quot;/aɪm ˈɡoʊɪŋ tə riːd ði ˈɒnbɔːrdɪŋ ɡaɪd ənd ˈʃædoʊ ə ˈsiːniər ˈkɒliːɡ ðɪs ˈmɔːrnɪŋ/&quot;,
+    &quot;hints_es&quot;: &quot;Acentúa «ONboarding» y «SENior»; contrae «I&#x27;m» al inicio.&quot;,
+    &quot;vocab&quot;: [
+      {
+        &quot;w&quot;: &quot;onboarding&quot;,
+        &quot;es&quot;: &quot;inducción&quot;,
+        &quot;ipa&quot;: &quot;/ˈɒnbɔːrdɪŋ/&quot;,
+        &quot;pos&quot;: &quot;sust.&quot;
+      },
+      {
+        &quot;w&quot;: &quot;colleague&quot;,
+        &quot;es&quot;: &quot;colega&quot;,
+        &quot;ipa&quot;: &quot;/ˈkɒliːɡ/&quot;,
+        &quot;pos&quot;: &quot;sust.&quot;
+      }
+    ],
+    &quot;slow_rate&quot;: 0.85,
+    &quot;pass_threshold&quot;: 70,
+    &quot;audio_models&quot;: [
+      &quot;en-GB&quot;,
+      &quot;en-US&quot;,
+      &quot;en-AU&quot;,
+      &quot;en-CA&quot;
+    ],
+    &quot;expected_keywords&quot;: [
+      &quot;guide&quot;,
+      &quot;colleague&quot;
+    ]
+  }
+]'
+        ></div>
+
+        <section class="speaking-self-check" aria-label="Autoevaluación final">
+          <h2>Autoevaluación final</h2>
+          <ul>
+            <li>¿Mantuviste las contracciones «you&#x27;ll», «haven&#x27;t» y «we&#x27;ve»?</li>
+            <li>¿Acentuaste «ACcess», «SCHEdule» y «reVIEW» en la sílaba correcta?</li>
+            <li>¿Sonó natural la entonación ascendente al pedir confirmación?</li>
+          </ul>
+        </section>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

@@ -11,16 +11,109 @@
         {
           "id": "speaking-a1-u1",
           "kind": "unit",
-          "title": "Unidad 1 · Primeros saludos y presentación",
+          "title": "Unidad 1 · Situaciones cotidianas",
           "lessons": [
             {
               "id": "ingles-speaking-a1-u1-l1",
               "lessonId": "speaking-a1-u1-l1",
               "kind": "lesson",
-              "title": "Inglés · Speaking A1 · Saludos y presentación",
-              "shortTitle": "L1 · Saludos y presentación",
+              "title": "Inglés · Speaking A1 · Nuevo vecino en el edificio",
+              "shortTitle": "L1 · Nuevo vecino",
               "file": "ingles/speaking/a1/u1-l1.html",
-              "description": "Practica saludos básicos, presentación personal y pares mínimos iniciales (en-US y en-GB)."
+              "description": "Practica saludos, presentación personal y pares mínimos iniciales con un vecino nuevo (en-US, en-GB, en-CA y en-AU)."
+            },
+            {
+              "id": "ingles-speaking-a1-u1-l2",
+              "lessonId": "speaking-a1-u1-l2",
+              "kind": "lesson",
+              "title": "Inglés · Speaking A1 · Café y sándwich para llevar",
+              "shortTitle": "L2 · Café para llevar",
+              "file": "ingles/speaking/a1/u1-l2.html",
+              "description": "Pide café y comida para llevar en una cafetería, distingue pares mínimos y responde al cajero (en-GB, en-CA, en-US y en-AU)."
+            },
+            {
+              "id": "ingles-speaking-a1-u1-l3",
+              "lessonId": "speaking-a1-u1-l3",
+              "kind": "lesson",
+              "title": "Inglés · Speaking A1 · Primer día en clase",
+              "shortTitle": "L3 · Primer día en clase",
+              "file": "ingles/speaking/a1/u1-l3.html",
+              "description": "Pregunta por el aula, el país de origen y el trabajo en tu primer día de clase de inglés (en-US, en-AU, en-GB y en-IE)."
+            }
+          ]
+        },
+        {
+          "id": "speaking-a1-u2",
+          "kind": "unit",
+          "title": "Unidad 2 · Números, horas y precios",
+          "lessons": [
+            {
+              "id": "ingles-speaking-a1-u2-l1",
+              "lessonId": "speaking-a1-u2-l1",
+              "kind": "lesson",
+              "title": "Inglés · Speaking A1 · Precios de frutas y pan",
+              "shortTitle": "L1 · Precios en el almacén",
+              "file": "ingles/speaking/a1/u2-l1.html",
+              "description": "Pregunta precios y distingue terminaciones -teen y -ty (15 vs 50, 14 vs 40) en un almacén (en-US, en-CA, en-GB y en-AU)."
+            },
+            {
+              "id": "ingles-speaking-a1-u2-l2",
+              "lessonId": "speaking-a1-u2-l2",
+              "kind": "lesson",
+              "title": "Inglés · Speaking A1 · Hora y andén del bus",
+              "shortTitle": "L2 · Hora y andén del bus",
+              "file": "ingles/speaking/a1/u2-l2.html",
+              "description": "Pregunta horarios de salida y confirma el andén diferenciando 13 vs 30 y 16 vs 60 (en-GB, en-US, en-IE y en-AU)."
+            },
+            {
+              "id": "ingles-speaking-a1-u2-l3",
+              "lessonId": "speaking-a1-u2-l3",
+              "kind": "lesson",
+              "title": "Inglés · Speaking A1 · Teléfono y correo en recepción",
+              "shortTitle": "L3 · Teléfono y correo",
+              "file": "ingles/speaking/a1/u2-l3.html",
+              "description": "Da tu número de teléfono, departamento y correo diferenciando 17 vs 70 y 18 vs 80 (en-AU, en-GB, en-US y en-CA)."
+            }
+          ]
+        },
+        {
+          "id": "speaking-a1-repaso-1",
+          "kind": "review",
+          "title": "Repaso A1 · Café, hora y clima",
+          "lessons": [
+            {
+              "id": "ingles-speaking-a1-repaso-1",
+              "lessonId": "speaking-a1-repaso-1",
+              "kind": "review",
+              "title": "Inglés · Speaking A1 · Repaso 1: Café, hora y clima",
+              "shortTitle": "Repaso 1 · Café, hora y clima",
+              "file": "ingles/speaking/a1/repaso-1.html",
+              "description": "Repaso integrador A1 sobre saludos, clima, horas, precios y pedidos en cafetería (en-US, en-GB, en-CA y en-AU)."
+            }
+          ]
+        },
+        {
+          "id": "speaking-a1-evaluacion",
+          "kind": "evaluation",
+          "title": "Evaluación final A1",
+          "lessons": [
+            {
+              "id": "ingles-speaking-a1-evaluacion-a",
+              "lessonId": "speaking-a1-evaluacion-a",
+              "kind": "evaluation",
+              "title": "Inglés · Speaking A1 · Evaluación final (Versión A)",
+              "shortTitle": "Evaluación A1 · Versión A",
+              "file": "ingles/speaking/a1/evaluacion-a.html",
+              "description": "Evaluación final A1 (Versión A): compra de pasaje de tren y manejo de horas, precios y andenes (en-US, en-GB, en-AU y en-CA)."
+            },
+            {
+              "id": "ingles-speaking-a1-evaluacion-b",
+              "lessonId": "speaking-a1-evaluacion-b",
+              "kind": "evaluation",
+              "title": "Inglés · Speaking A1 · Evaluación final (Versión B)",
+              "shortTitle": "Evaluación A1 · Versión B",
+              "file": "ingles/speaking/a1/evaluacion-b.html",
+              "description": "Evaluación paralela A1 (Versión B): registro en hotel, habitaciones, pisos y horarios de desayuno (en-US, en-AU, en-GB y en-IE)."
             }
           ]
         }
@@ -30,13 +123,276 @@
       "id": "a2",
       "code": "A2",
       "title": "Nivel A2 · Plataforma",
-      "units": []
+      "units": [
+        {
+          "id": "speaking-a2-u1",
+          "kind": "unit",
+          "title": "Unidad 1 · Compras, cambios y garantías",
+          "lessons": [
+            {
+              "id": "ingles-speaking-a2-u1-l1",
+              "lessonId": "speaking-a2-u1-l1",
+              "kind": "lesson",
+              "title": "Inglés · Speaking A2 · Talla y probador en una tienda",
+              "shortTitle": "L1 · Talla y probador",
+              "file": "ingles/speaking/a2/u1-l1.html",
+              "description": "Pide otra talla en una tienda, usa formas débiles (to, for, a), linking y terminaciones -ed (en-US, en-GB, en-CA y en-AU)."
+            },
+            {
+              "id": "ingles-speaking-a2-u1-l2",
+              "lessonId": "speaking-a2-u1-l2",
+              "kind": "lesson",
+              "title": "Inglés · Speaking A2 · Devolución con boleta",
+              "shortTitle": "L2 · Devolución con boleta",
+              "file": "ingles/speaking/a2/u1-l2.html",
+              "description": "Explica un problema con un producto y pide un cambio usando pasado simple, -ed (/t/, /d/, /ɪd/) y formas débiles (en-US, en-IE, en-GB y en-CA)."
+            },
+            {
+              "id": "ingles-speaking-a2-u1-l3",
+              "lessonId": "speaking-a2-u1-l3",
+              "kind": "lesson",
+              "title": "Inglés · Speaking A2 · Comparar dos mochilas",
+              "shortTitle": "L3 · Comparar mochilas",
+              "file": "ingles/speaking/a2/u1-l3.html",
+              "description": "Compara peso, material, precio y garantía de dos productos usando comparativos, linking y formas débiles (en-AU, en-CA, en-US y en-GB)."
+            }
+          ]
+        },
+        {
+          "id": "speaking-a2-u2",
+          "kind": "unit",
+          "title": "Unidad 2 · Indicaciones, restaurantes y hostales",
+          "lessons": [
+            {
+              "id": "ingles-speaking-a2-u2-l1",
+              "lessonId": "speaking-a2-u2-l1",
+              "kind": "lesson",
+              "title": "Inglés · Speaking A2 · Indicaciones en la calle",
+              "shortTitle": "L1 · Indicaciones en la calle",
+              "file": "ingles/speaking/a2/u2-l1.html",
+              "description": "Pide y da indicaciones hacia la farmacia y el metro usando linking, formas débiles y números de cuadras (en-IE, en-GB, en-US y en-AU)."
+            },
+            {
+              "id": "ingles-speaking-a2-u2-l2",
+              "lessonId": "speaking-a2-u2-l2",
+              "kind": "lesson",
+              "title": "Inglés · Speaking A2 · Restaurante y alergias",
+              "shortTitle": "L2 · Restaurante y alergias",
+              "file": "ingles/speaking/a2/u2-l2.html",
+              "description": "Pide mesa, consulta por alergias alimentarias y solicita la cuenta con fórmulas corteses y linking (en-US, en-AU, en-GB y en-CA)."
+            },
+            {
+              "id": "ingles-speaking-a2-u2-l3",
+              "lessonId": "speaking-a2-u2-l3",
+              "kind": "lesson",
+              "title": "Inglés · Speaking A2 · Check-in y cambio de habitación",
+              "shortTitle": "L3 · Check-in en hostal",
+              "file": "ingles/speaking/a2/u2-l3.html",
+              "description": "Haz check-in en un hostal, confirma tu reserva y pide cambiar a una habitación más silenciosa (en-CA, en-GB, en-US y en-AU)."
+            }
+          ]
+        },
+        {
+          "id": "speaking-a2-u3",
+          "kind": "unit",
+          "title": "Unidad 3 · Citas médicas, planes y fin de semana",
+          "lessons": [
+            {
+              "id": "ingles-speaking-a2-u3-l1",
+              "lessonId": "speaking-a2-u3-l1",
+              "kind": "lesson",
+              "title": "Inglés · Speaking A2 · Reagendar una hora médica",
+              "shortTitle": "L1 · Reagendar hora médica",
+              "file": "ingles/speaking/a2/u3-l1.html",
+              "description": "Llama a una clínica para cambiar una cita médica usando fechas, horas, formas débiles y linking (en-US, en-GB, en-CA y en-IE)."
+            },
+            {
+              "id": "ingles-speaking-a2-u3-l2",
+              "lessonId": "speaking-a2-u3-l2",
+              "kind": "lesson",
+              "title": "Inglés · Speaking A2 · Organizar salida con going to",
+              "shortTitle": "L2 · Planes con going to",
+              "file": "ingles/speaking/a2/u3-l2.html",
+              "description": "Coordina una salida para el fin de semana usando going to, formas débiles de to/for y horarios (en-AU, en-US, en-GB y en-CA)."
+            },
+            {
+              "id": "ingles-speaking-a2-u3-l3",
+              "lessonId": "speaking-a2-u3-l3",
+              "kind": "lesson",
+              "title": "Inglés · Speaking A2 · Contar qué hiciste el fin de semana",
+              "shortTitle": "L3 · Fin de semana pasado",
+              "file": "ingles/speaking/a2/u3-l3.html",
+              "description": "Cuenta tus actividades del fin de semana usando pasado simple, los tres sonidos de -ed y linking (en-GB, en-CA, en-US y en-AU)."
+            }
+          ]
+        },
+        {
+          "id": "speaking-a2-repaso-1",
+          "kind": "review",
+          "title": "Repaso A2 · Devolución, indicaciones y planes",
+          "lessons": [
+            {
+              "id": "ingles-speaking-a2-repaso-1",
+              "lessonId": "speaking-a2-repaso-1",
+              "kind": "review",
+              "title": "Inglés · Speaking A2 · Repaso 1: Devolución, indicaciones y planes",
+              "shortTitle": "Repaso 1 · Integrador A2",
+              "file": "ingles/speaking/a2/repaso-1.html",
+              "description": "Repaso integrador A2 sobre compras, devoluciones, indicaciones, restaurante, citas y planes (en-IE, en-GB, en-US y en-AU)."
+            }
+          ]
+        },
+        {
+          "id": "speaking-a2-evaluacion",
+          "kind": "evaluation",
+          "title": "Evaluación final A2",
+          "lessons": [
+            {
+              "id": "ingles-speaking-a2-evaluacion-a",
+              "lessonId": "speaking-a2-evaluacion-a",
+              "kind": "evaluation",
+              "title": "Inglés · Speaking A2 · Evaluación final (Versión A)",
+              "shortTitle": "Evaluación A2 · Versión A",
+              "file": "ingles/speaking/a2/evaluacion-a.html",
+              "description": "Evaluación final A2 (Versión A): compras, restaurante, indicaciones y planes con umbral de 75 % (en-US, en-GB, en-AU y en-IE)."
+            },
+            {
+              "id": "ingles-speaking-a2-evaluacion-b",
+              "lessonId": "speaking-a2-evaluacion-b",
+              "kind": "evaluation",
+              "title": "Inglés · Speaking A2 · Evaluación final (Versión B)",
+              "shortTitle": "Evaluación A2 · Versión B",
+              "file": "ingles/speaking/a2/evaluacion-b.html",
+              "description": "Evaluación paralela A2 (Versión B): tallas, hostal, citas médicas y comparaciones con umbral de 75 % (en-GB, en-IE, en-US y en-AU)."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "b1",
       "code": "B1",
       "title": "Nivel B1 · Umbral",
-      "units": []
+      "units": [
+        {
+          "id": "speaking-b1-u1",
+          "kind": "unit",
+          "title": "Unidad 1 · Experiencia laboral y estudio",
+          "lessons": [
+            {
+              "id": "ingles-speaking-b1-u1-l1",
+              "lessonId": "speaking-b1-u1-l1",
+              "kind": "lesson",
+              "title": "Inglés · Speaking B1 · Primera llamada de RR. HH.",
+              "shortTitle": "L1 · Llamada de RR. HH.",
+              "file": "ingles/speaking/b1/u1-l1.html",
+              "description": "Responde una entrevista telefónica de Recursos Humanos cuidando entonación, acento de palabra y contracciones (en-GB, en-IN, en-US y en-AU)."
+            },
+            {
+              "id": "ingles-speaking-b1-u1-l2",
+              "lessonId": "speaking-b1-u1-l2",
+              "kind": "lesson",
+              "title": "Inglés · Speaking B1 · Primer día y herramientas internas",
+              "shortTitle": "L2 · Primer día de trabajo",
+              "file": "ingles/speaking/b1/u1-l2.html",
+              "description": "Coordina tareas en tu primer día de trabajo usando contracciones, preguntas indirectas y acento de palabra (en-US, en-AU, en-GB y en-CA)."
+            },
+            {
+              "id": "ingles-speaking-b1-u1-l3",
+              "lessonId": "speaking-b1-u1-l3",
+              "kind": "lesson",
+              "title": "Inglés · Speaking B1 · Pedir días libres y reemplazo",
+              "shortTitle": "L3 · Días libres y reemplazo",
+              "file": "ingles/speaking/b1/u1-l3.html",
+              "description": "Coordina días libres con un colega, delega tareas pendientes y usa contracciones condicionales (en-CA, en-IE, en-GB y en-US)."
+            }
+          ]
+        },
+        {
+          "id": "speaking-b1-u2",
+          "kind": "unit",
+          "title": "Unidad 2 · Incidencias y soporte técnico",
+          "lessons": [
+            {
+              "id": "ingles-speaking-b1-u2-l1",
+              "lessonId": "speaking-b1-u2-l1",
+              "kind": "lesson",
+              "title": "Inglés · Speaking B1 · Soporte técnico de internet",
+              "shortTitle": "L1 · Soporte de internet",
+              "file": "ingles/speaking/b1/u2-l1.html",
+              "description": "Reporta cortes intermitentes de Wi-Fi, reformula detalles y sigue instrucciones técnicas con entonación clara (en-IN, en-US, en-GB y en-AU)."
+            },
+            {
+              "id": "ingles-speaking-b1-u2-l2",
+              "lessonId": "speaking-b1-u2-l2",
+              "kind": "lesson",
+              "title": "Inglés · Speaking B1 · Reclamo por paquete equivocado",
+              "shortTitle": "L2 · Reclamo de paquete",
+              "file": "ingles/speaking/b1/u2-l2.html",
+              "description": "Gestiona un reclamo de envío en atención al cliente usando voz pasiva básica, contracciones y énfasis contrastivo (en-AU, en-GB, en-US y en-CA)."
+            },
+            {
+              "id": "ingles-speaking-b1-u2-l3",
+              "lessonId": "speaking-b1-u2-l3",
+              "kind": "lesson",
+              "title": "Inglés · Speaking B1 · Ruido mecánico en la bicicleta",
+              "shortTitle": "L3 · Taller de bicicletas",
+              "file": "ingles/speaking/b1/u2-l3.html",
+              "description": "Describe una falla mecánica en un taller explicando cuándo ocurre, qué suena y pidiendo presupuesto (en-US, en-CA, en-GB y en-AU)."
+            }
+          ]
+        },
+        {
+          "id": "speaking-b1-u3",
+          "kind": "unit",
+          "title": "Unidad 3 · Viajes, imprevistos y recomendaciones",
+          "lessons": [
+            {
+              "id": "ingles-speaking-b1-u3-l1",
+              "lessonId": "speaking-b1-u3-l1",
+              "kind": "lesson",
+              "title": "Inglés · Speaking B1 · Vuelo cancelado y alojamiento",
+              "shortTitle": "L1 · Vuelo cancelado",
+              "file": "ingles/speaking/b1/u3-l1.html",
+              "description": "Relata un imprevisto de viaje, solicita reubicación y pide comprobante de hotel con contracciones y entonación clara (en-IE, en-US, en-GB y en-AU)."
+            },
+            {
+              "id": "ingles-speaking-b1-u3-l2",
+              "lessonId": "speaking-b1-u3-l2",
+              "kind": "lesson",
+              "title": "Inglés · Speaking B1 · Recomendar ciudad y serie",
+              "shortTitle": "L2 · Ciudad y serie",
+              "file": "ingles/speaking/b1/u3-l2.html",
+              "description": "Da recomendaciones sobre destinos y series usando opinión personal, entonación expresiva y contracciones (en-AU, en-GB, en-US y en-CA)."
+            }
+          ]
+        },
+        {
+          "id": "speaking-b1-evaluacion",
+          "kind": "evaluation",
+          "title": "Evaluación final B1",
+          "lessons": [
+            {
+              "id": "ingles-speaking-b1-evaluacion-a",
+              "lessonId": "speaking-b1-evaluacion-a",
+              "kind": "evaluation",
+              "title": "Inglés · Speaking B1 · Evaluación final (Versión A)",
+              "shortTitle": "Evaluación B1 · Versión A",
+              "file": "ingles/speaking/b1/evaluacion-a.html",
+              "description": "Evaluación final B1 (Versión A): entrevistas, soporte técnico, reclamos y viajes con umbral de 75 % (en-GB, en-IN, en-US y en-AU)."
+            },
+            {
+              "id": "ingles-speaking-b1-evaluacion-b",
+              "lessonId": "speaking-b1-evaluacion-b",
+              "kind": "evaluation",
+              "title": "Inglés · Speaking B1 · Evaluación final (Versión B)",
+              "shortTitle": "Evaluación B1 · Versión B",
+              "file": "ingles/speaking/b1/evaluacion-b.html",
+              "description": "Evaluación paralela B1 (Versión B): equipo, soporte, taller y recomendaciones con umbral de 75 % (en-CA, en-IE, en-GB y en-AU)."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "b2",

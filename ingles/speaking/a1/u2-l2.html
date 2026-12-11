@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inglés · Speaking A1 · Hora y andén del bus</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="../../css/themes.css" />
+  <link rel="stylesheet" href="../../css/base.css" />
+  <link rel="stylesheet" href="../../css/speaking.css" />
+  <script defer src="../../js/storage.js"></script>
+  <script defer src="../../js/eval.js"></script>
+  <script defer src="../../js/tts-voices.js"></script>
+  <script defer src="../../js/speech-recognition.js"></script>
+  <script defer src="../../js/speaking-score.js"></script>
+  <script defer src="../../js/speaking-engine.js"></script>
+</head>
+<body data-speaking-standalone>
+  <main class="reading-main">
+    <article class="lesson-article">
+      <div class="speaking-lesson" data-speaking-lesson="speaking-a1-u2-l2">
+        <header class="lesson-header">
+          <p class="stage-badge">Speaking · A1 · Acentos modelo en-GB, en-US, en-IE y en-AU</p>
+          <h1>Hora y andén del bus</h1>
+          <p>Retoma la estación de buses de Tom y Mia: pregunta la hora de salida, aclara si el andén es 13 o 30 y confirma la duración del viaje en frases claras.</p>
+        </header>
+
+        <div
+          data-speaking-session
+          data-pass-threshold="60"
+          data-exercises='[
+            {
+                        "id": "sp-a1-u2-l2-e1",
+                        "type": "repeat",
+                        "prompt_es": "Escucha la pregunta por el próximo bus y repítela.",
+                        "target_en": "What time does the bus leave?",
+                        "accent": "en-GB",
+                        "ipa": "/wɒt taɪm dʌz ðə bʌs liːv/",
+                        "hints_es": "Alarga la i de «leave» (/liːv/) y marca la «-s» final de «bus».",
+                        "vocab": [
+                                    {
+                                                "w": "time",
+                                                "es": "hora / tiempo",
+                                                "ipa": "/taɪm/",
+                                                "pos": "sust."
+                                    },
+                                    {
+                                                "w": "bus",
+                                                "es": "bus / autobús",
+                                                "ipa": "/bʌs/",
+                                                "pos": "sust."
+                                    },
+                                    {
+                                                "w": "leave",
+                                                "es": "salir / partir",
+                                                "ipa": "/liːv/",
+                                                "pos": "verbo"
+                                    }
+                        ],
+                        "slow_rate": 0.85,
+                        "pass_threshold": 60,
+                        "audio_models": [
+                                    "en-GB",
+                                    "en-US",
+                                    "en-IE",
+                                    "en-AU"
+                        ]
+            },
+            {
+                        "id": "sp-a1-u2-l2-e2",
+                        "type": "minimal-pair",
+                        "prompt_es": "Distingue «thirteen» (13) de «thirty» (30) diciendo la frase completa.",
+                        "target_en": "The bus leaves from bay thirteen.",
+                        "pairs": [
+                                    "thirteen",
+                                    "thirty"
+                        ],
+                        "accent": "en-US",
+                        "ipa": "/ðə bʌs liːvz frʌm beɪ ˌθɜːrˈtiːn/",
+                        "hints_es": "Saca la lengua en «thirteen» (/θ/) y acentúa «-teen» al final.",
+                        "vocab": [
+                                    {
+                                                "w": "bay",
+                                                "es": "andén / dársena",
+                                                "ipa": "/beɪ/",
+                                                "pos": "sust."
+                                    },
+                                    {
+                                                "w": "thirteen",
+                                                "es": "trece",
+                                                "ipa": "/ˌθɜːrˈtiːn/",
+                                                "pos": "núm."
+                                    }
+                        ],
+                        "slow_rate": 0.85,
+                        "pass_threshold": 60,
+                        "audio_models": [
+                                    "en-US",
+                                    "en-GB",
+                                    "en-IE",
+                                    "en-AU"
+                        ]
+            },
+            {
+                        "id": "sp-a1-u2-l2-e3",
+                        "type": "number-say",
+                        "prompt_es": "Di la hora de salida acentuando la primera sílaba de «thirty».",
+                        "target_en": "It leaves at nine thirty sharp.",
+                        "accent": "en-US",
+                        "ipa": "/ɪt liːvz æt naɪn ˈθɜːrti ʃɑːrp/",
+                        "hints_es": "Marca la «-s» final de «leaves» (/z/) y el acento inicial de «THIR-ty».",
+                        "vocab": [
+                                    {
+                                                "w": "thirty",
+                                                "es": "treinta",
+                                                "ipa": "/ˈθɜːrti/",
+                                                "pos": "núm."
+                                    },
+                                    {
+                                                "w": "sharp",
+                                                "es": "en punto",
+                                                "ipa": "/ʃɑːrp/",
+                                                "pos": "adv."
+                                    }
+                        ],
+                        "slow_rate": 0.85,
+                        "pass_threshold": 60,
+                        "audio_models": [
+                                    "en-US",
+                                    "en-GB",
+                                    "en-IE",
+                                    "en-AU"
+                        ]
+            },
+            {
+                        "id": "sp-a1-u2-l2-e4",
+                        "type": "read-aloud",
+                        "prompt_es": "Lee en voz alta la indicación del andén junto a la salida.",
+                        "target_en": "It is near the main exit.",
+                        "accent": "en-GB",
+                        "ipa": "/ɪt ɪz nɪr ðə meɪn ˈeksɪt/",
+                        "hints_es": "Enlaza «It is» y pronuncia con claridad la /ks/ de «exit».",
+                        "vocab": [
+                                    {
+                                                "w": "main",
+                                                "es": "principal",
+                                                "ipa": "/meɪn/",
+                                                "pos": "adj."
+                                    },
+                                    {
+                                                "w": "exit",
+                                                "es": "salida",
+                                                "ipa": "/ˈeksɪt/",
+                                                "pos": "sust."
+                                    }
+                        ],
+                        "slow_rate": 0.85,
+                        "pass_threshold": 60,
+                        "audio_models": [
+                                    "en-GB",
+                                    "en-US",
+                                    "en-IE",
+                                    "en-AU"
+                        ]
+            },
+            {
+                        "id": "sp-a1-u2-l2-e5",
+                        "type": "translate-say",
+                        "prompt_es": "Di en inglés: «Disculpe, ¿a qué hora sale?»",
+                        "target_en": "Excuse me, what time is it? | Excuse me, when does it leave?",
+                        "accent": "en-GB",
+                        "ipa": "/ɪkˈskjuːz miː wen dʌz ɪt liːv/",
+                        "hints_es": "Acentúa la segunda sílaba de «excuse» (/ɪkˈskjuːz/).",
+                        "vocab": [
+                                    {
+                                                "w": "excuse",
+                                                "es": "disculpar",
+                                                "ipa": "/ɪkˈskjuːz/",
+                                                "pos": "verbo"
+                                    }
+                        ],
+                        "slow_rate": 0.85,
+                        "pass_threshold": 60,
+                        "audio_models": [
+                                    "en-GB",
+                                    "en-US",
+                                    "en-IE",
+                                    "en-AU"
+                        ]
+            },
+            {
+                        "id": "sp-a1-u2-l2-e6",
+                        "type": "shadowing",
+                        "prompt_es": "Escucha la duración del viaje (60 minutos) y repítela enseguida.",
+                        "target_en": "The trip takes sixty minutes today.",
+                        "accent": "en-IE",
+                        "ipa": "/ðə trɪp teɪks ˈsɪksti ˈmɪnɪts təˈdeɪ/",
+                        "hints_es": "En «sixty» el acento va al inicio («SIX-ty»). Marca la «-s» en «takes» y «minutes».",
+                        "vocab": [
+                                    {
+                                                "w": "trip",
+                                                "es": "viaje",
+                                                "ipa": "/trɪp/",
+                                                "pos": "sust."
+                                    },
+                                    {
+                                                "w": "sixty",
+                                                "es": "sesenta",
+                                                "ipa": "/ˈsɪksti/",
+                                                "pos": "núm."
+                                    },
+                                    {
+                                                "w": "minutes",
+                                                "es": "minutos",
+                                                "ipa": "/ˈmɪnɪts/",
+                                                "pos": "sust."
+                                    }
+                        ],
+                        "slow_rate": 0.8,
+                        "pass_threshold": 60,
+                        "audio_models": [
+                                    "en-IE",
+                                    "en-GB",
+                                    "en-US",
+                                    "en-AU"
+                        ]
+            },
+            {
+                        "id": "sp-a1-u2-l2-e7",
+                        "type": "answer",
+                        "prompt_es": "Te preguntan: «Did you say bay sixteen or sixty?». Responde que es el andén dieciséis.",
+                        "target_en": "It is bay sixteen, one six.",
+                        "keywords": [
+                                    "bay",
+                                    "sixteen"
+                        ],
+                        "accent": "en-AU",
+                        "ipa": "/ɪt ɪz beɪ ˌsɪksˈtiːn wʌn sɪks/",
+                        "hints_es": "En «sixteen» alarga y acentúa la sílaba final «-teen».",
+                        "vocab": [
+                                    {
+                                                "w": "sixteen",
+                                                "es": "dieciséis",
+                                                "ipa": "/ˌsɪksˈtiːn/",
+                                                "pos": "núm."
+                                    }
+                        ],
+                        "slow_rate": 0.85,
+                        "pass_threshold": 60,
+                        "audio_models": [
+                                    "en-AU",
+                                    "en-GB",
+                                    "en-US",
+                                    "en-IE"
+                        ]
+            },
+            {
+                        "id": "sp-a1-u2-l2-e8",
+                        "type": "roleplay",
+                        "prompt_es": "Confirma la hora y el andén del bus con Mia en la terminal.",
+                        "target_en": "Thank you! Where is bay thirteen?",
+                        "dialogue": [
+                                    {
+                                                "role": "partner",
+                                                "speaker": "Mia",
+                                                "text": "The bus to Brighton leaves at nine thirty from bay thirteen.",
+                                                "accent": "en-US"
+                                    },
+                                    {
+                                                "role": "user",
+                                                "speaker": "Tú",
+                                                "text": "Thank you! Where is bay thirteen?"
+                                    },
+                                    {
+                                                "role": "partner",
+                                                "speaker": "Mia",
+                                                "text": "It is right near the main exit.",
+                                                "accent": "en-US"
+                                    }
+                        ],
+                        "accent": "en-GB",
+                        "ipa": "/θæŋk juː wer ɪz beɪ ˌθɜːrˈtiːn/",
+                        "hints_es": "Cuida el sonido /θ/ tanto en «thank» como en «thirteen».",
+                        "vocab": [
+                                    {
+                                                "w": "right",
+                                                "es": "justo / derecha",
+                                                "ipa": "/raɪt/",
+                                                "pos": "adv."
+                                    }
+                        ],
+                        "slow_rate": 0.85,
+                        "pass_threshold": 60,
+                        "audio_models": [
+                                    "en-GB",
+                                    "en-US",
+                                    "en-IE",
+                                    "en-AU"
+                        ]
+            }
+]'
+        >
+          <noscript><p>Activa JavaScript para practicar pronunciación y guardar tu progreso.</p></noscript>
+        </div>
+
+        <section class="speaking-self-check" aria-labelledby="self-check-speaking-a1-u2-l2">
+          <h2 id="self-check-speaking-a1-u2-l2">Autoevaluación final</h2>
+          <p>Marca mentalmente estos objetivos al terminar la sesión:</p>
+          <ul>
+            <li>Puedo preguntar a qué hora sale el próximo bus con una frase completa.</li>
+            <li>Distingo «thirteen» (13) de «thirty» (30) al decir horas y andenes.</li>
+            <li>Pronuncio la «th» de «three», «thirteen» y «thirty» sin convertirla en «t» o «s».</li>
+            <li>Puedo confirmar un horario o número de andén en un diálogo en estación.</li>
+          </ul>
+        </section>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

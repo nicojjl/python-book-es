@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "totalWords": 1982,
+  "totalWords": 2205,
   "words": {
     "'em": {
       "w": "'em",
@@ -45,11 +45,14 @@
     "access": {
       "w": "access",
       "es": "acceso",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "step-free access",
+      "pos": "sust.",
+      "ipa": "/ˈækses/",
+      "example_en": "I haven&#x27;t received access to the shared drive yet, so could you resend the invite?",
       "cognate": true,
       "syllables": "AC-ces",
-      "respelling": "AC-ces"
+      "respelling": "AC-ces · /ˈækses/"
     },
     "accessibility": {
       "w": "accessibility",
@@ -111,10 +114,13 @@
     "accurate": {
       "w": "accurate",
       "es": "preciso",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "an accurate average",
+      "pos": "adj.",
+      "ipa": "/ˈækjərət/",
+      "example_en": "Please record the ticket number so we have an accurate record of this call.",
       "syllables": "ac-cu-RA-te",
-      "respelling": "ac-cu-RA-te"
+      "respelling": "ac-cu-RA-te · /ˈækjərət/"
     },
     "accusation": {
       "w": "accusation",
@@ -232,11 +238,14 @@
     },
     "address": {
       "w": "address",
-      "es": "dirección postal",
-      "source": "reading-vocab",
+      "es": "dirección",
+      "source": "speaking-vocab",
       "colloc": "home address",
+      "pos": "sust.",
+      "ipa": "/ˈædres/",
+      "example_en": "Please double-check the shipping address before you ship the replacement box.",
       "syllables": "AD-dres",
-      "respelling": "AD-dres"
+      "respelling": "AD-dres · /ˈædres/"
     },
     "adieu": {
       "w": "adieu",
@@ -367,6 +376,16 @@
       "syllables": "a-fo-RE-sai",
       "respelling": "a-fo-RE-sai"
     },
+    "afternoon": {
+      "w": "afternoon",
+      "es": "tarde",
+      "pos": "sust.",
+      "ipa": "/ˌæftərˈnuːn/",
+      "example_en": "I&#x27;m free on Tuesday afternoon after two, if that works for your team.",
+      "source": "speaking-vocab",
+      "syllables": "af-TER-noo",
+      "respelling": "af-TER-noo · /ˌæftərˈnuːn/"
+    },
     "agatha": {
       "w": "agatha",
       "es": "Agatha, hermana de Felix",
@@ -471,6 +490,16 @@
       "colloc": "allay someone's fears",
       "syllables": "AL-lay",
       "respelling": "AL-lay"
+    },
+    "allergic": {
+      "w": "allergic",
+      "es": "alérgico",
+      "pos": "adj.",
+      "ipa": "/əˈlɜːrdʒɪk/",
+      "example_en": "I am allergic to nuts, so please check the sauce.",
+      "source": "speaking-vocab",
+      "syllables": "al-LER-gi",
+      "respelling": "al-LER-gi · /əˈlɜːrdʒɪk/"
     },
     "allergy": {
       "w": "allergy",
@@ -592,13 +621,26 @@
       "syllables": "ANA",
       "respelling": "ANA"
     },
+    "analysis": {
+      "w": "analysis",
+      "es": "análisis",
+      "pos": "sust.",
+      "ipa": "/əˈnæləsɪs/",
+      "example_en": "I&#x27;m interested in the role because it combines data analysis and teamwork.",
+      "source": "speaking-vocab",
+      "syllables": "a-na-LY-si",
+      "respelling": "a-na-LY-si · /əˈnæləsɪs/"
+    },
     "analyst": {
       "w": "analyst",
       "es": "analista",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "data analyst",
+      "pos": "sust.",
+      "ipa": "/ˈænəlɪst/",
+      "example_en": "I&#x27;ve worked as a junior data analyst for three years at a logistics company.",
       "syllables": "a-NA-lys",
-      "respelling": "a-NA-lys"
+      "respelling": "a-NA-lys · /ˈænəlɪst/"
     },
     "anaphora": {
       "w": "anaphora",
@@ -698,11 +740,14 @@
     },
     "apartment": {
       "w": "apartment",
-      "pos": "cognado",
+      "es": "departamento",
+      "pos": "sust.",
+      "ipa": "/əˈpɑːrtmənt/",
+      "example_en": "My address is apartment four-B at twenty-four Maple Street, and my phone works all day.",
+      "source": "speaking-vocab",
       "cognate": true,
-      "source": "cognates",
       "syllables": "a-PAR-tmen",
-      "respelling": "a-PAR-tmen"
+      "respelling": "a-PAR-tmen · /əˈpɑːrtmənt/"
     },
     "apologize": {
       "w": "apologize",
@@ -736,6 +781,16 @@
       "syllables": "AP-ple",
       "respelling": "AP-ple"
     },
+    "apples": {
+      "w": "apples",
+      "es": "manzanas",
+      "pos": "sust.",
+      "ipa": "/ˈæplz/",
+      "example_en": "How much are the red apples?",
+      "source": "speaking-vocab",
+      "syllables": "AP-ple",
+      "respelling": "AP-ple · /ˈæplz/"
+    },
     "applicant": {
       "w": "applicant",
       "es": "postulante / solicitante",
@@ -754,11 +809,14 @@
     },
     "appointment": {
       "w": "appointment",
-      "es": "cita médica",
-      "source": "reading-vocab",
+      "es": "cita",
+      "source": "speaking-vocab",
       "colloc": "book an appointment",
+      "pos": "sust.",
+      "ipa": "/əˈpɔɪntmənt/",
+      "example_en": "I need to reschedule my dental appointment for Friday.",
       "syllables": "ap-POIN-tmen",
-      "respelling": "ap-POIN-tmen"
+      "respelling": "ap-POIN-tmen · /əˈpɔɪntmənt/"
     },
     "appraisal": {
       "w": "appraisal",
@@ -804,11 +862,14 @@
     },
     "archive": {
       "w": "archive",
-      "es": "archivo histórico",
-      "source": "reading-vocab",
+      "es": "archivo",
+      "source": "speaking-vocab",
       "colloc": "an older archive",
+      "pos": "sust.",
+      "ipa": "/ˈɑːrkaɪv/",
+      "example_en": "I&#x27;ll finish the urgent reports before Friday, though the archive task can wait.",
       "syllables": "ar-CHI-ve",
-      "respelling": "ar-CHI-ve ('v' labiodental (no 'b'))"
+      "respelling": "ar-CHI-ve · /ˈɑːrkaɪv/ ('v' labiodental (no 'b'))"
     },
     "ardently": {
       "w": "ardently",
@@ -920,6 +981,16 @@
       "colloc": "ascertain the facts",
       "syllables": "as-CER-tai",
       "respelling": "as-CER-tai"
+    },
+    "asked": {
+      "w": "asked",
+      "es": "pidió",
+      "pos": "verbo",
+      "ipa": "/ɑːskt/",
+      "example_en": "We asked for a menu without nuts or dairy.",
+      "source": "speaking-vocab",
+      "syllables": "AS-ke",
+      "respelling": "AS-ke · /ɑːskt/"
     },
     "assembly": {
       "w": "assembly",
@@ -1123,6 +1194,16 @@
       "syllables": "aut-ho-RI-ty",
       "respelling": "aut-ho-RI-ty ('th' con lengua entre dientes)"
     },
+    "automated": {
+      "w": "automated",
+      "es": "automatizado",
+      "pos": "adj.",
+      "ipa": "/ˈɔːtəmeɪtɪd/",
+      "example_en": "I&#x27;ve built automated reports in Python and SQL to save my team several hours weekly.",
+      "source": "speaking-vocab",
+      "syllables": "au-to-MA-te",
+      "respelling": "au-to-MA-te · /ˈɔːtəmeɪtɪd/"
+    },
     "automaticity": {
       "w": "automaticity",
       "es": "automaticidad",
@@ -1130,6 +1211,16 @@
       "colloc": "habit automaticity",
       "syllables": "au-to-ma-ti-CI-ty",
       "respelling": "au-to-ma-ti-CI-ty"
+    },
+    "autumn": {
+      "w": "autumn",
+      "es": "otoño",
+      "pos": "sust.",
+      "ipa": "/ˈɔːtəm/",
+      "example_en": "If you&#x27;re visiting Edinburgh in autumn, you&#x27;ll definitely love walking through the Old Town.",
+      "source": "speaking-vocab",
+      "syllables": "AU-tum",
+      "respelling": "AU-tum · /ˈɔːtəm/"
     },
     "availability": {
       "w": "availability",
@@ -1142,10 +1233,13 @@
     "available": {
       "w": "available",
       "es": "disponible",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "a room is available",
+      "pos": "adj.",
+      "ipa": "/əˈveɪləbl/",
+      "example_en": "Do you have any time available on Thursday morning?",
       "syllables": "a-vai-LAB-le",
-      "respelling": "a-vai-LAB-le ('v' labiodental (no 'b'))"
+      "respelling": "a-vai-LAB-le · /əˈveɪləbl/ ('v' labiodental (no 'b'))"
     },
     "avenue": {
       "w": "avenue",
@@ -1178,6 +1272,16 @@
       "colloc": "student award",
       "syllables": "A-war",
       "respelling": "A-war"
+    },
+    "away": {
+      "w": "away",
+      "es": "de distancia",
+      "pos": "adv.",
+      "ipa": "/əˈweɪ/",
+      "example_en": "It is only two blocks away on your left.",
+      "source": "speaking-vocab",
+      "syllables": "AWAY",
+      "respelling": "AWAY · /əˈweɪ/"
     },
     "axis": {
       "w": "axis",
@@ -1251,13 +1355,26 @@
       "syllables": "BAC-klo",
       "respelling": "BAC-klo"
     },
+    "backpack": {
+      "w": "backpack",
+      "es": "mochila",
+      "pos": "sust.",
+      "ipa": "/ˈbækpæk/",
+      "example_en": "The green backpack is lighter than the black one.",
+      "source": "speaking-vocab",
+      "syllables": "BAC-kpac",
+      "respelling": "BAC-kpac · /ˈbækpæk/"
+    },
     "backup": {
       "w": "backup",
-      "es": "copia de respaldo",
-      "source": "reading-vocab",
+      "es": "respaldo / reemplazo",
+      "source": "speaking-vocab",
       "colloc": "make a backup",
+      "pos": "sust.",
+      "ipa": "/ˈbækʌp/",
+      "example_en": "I&#x27;m planning to take three days off next month, so I&#x27;m looking for backup.",
       "syllables": "BAC-ku",
-      "respelling": "BAC-ku"
+      "respelling": "BAC-ku · /ˈbækʌp/"
     },
     "backward-compatible": {
       "w": "backward-compatible",
@@ -1290,6 +1407,26 @@
       "colloc": "baggage claim",
       "syllables": "bag-GA-ge",
       "respelling": "bag-GA-ge"
+    },
+    "bags": {
+      "w": "bags",
+      "es": "bolsos / maletas",
+      "pos": "sust.",
+      "ipa": "/bæɡz/",
+      "example_en": "You can carry two small bags.",
+      "source": "speaking-vocab",
+      "syllables": "BAGS",
+      "respelling": "BAGS · /bæɡz/"
+    },
+    "baked": {
+      "w": "baked",
+      "es": "horneó",
+      "pos": "verbo",
+      "ipa": "/beɪkt/",
+      "example_en": "I baked banana bread and shared it with friends.",
+      "source": "speaking-vocab",
+      "syllables": "BA-ke",
+      "respelling": "BA-ke · /beɪkt/"
     },
     "balance": {
       "w": "balance",
@@ -1327,10 +1464,13 @@
     "bank": {
       "w": "bank",
       "es": "banco",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "next to the bank",
+      "pos": "sust.",
+      "ipa": "/bæŋk/",
+      "example_en": "Go straight for two blocks and turn right at the bank.",
       "syllables": "BANK",
-      "respelling": "BANK"
+      "respelling": "BANK · /bæŋk/"
     },
     "bar": {
       "w": "bar",
@@ -1386,6 +1526,16 @@
       "colloc": "save battery",
       "syllables": "bat-TE-ry",
       "respelling": "bat-TE-ry"
+    },
+    "bay": {
+      "w": "bay",
+      "es": "andén / dársena",
+      "pos": "sust.",
+      "ipa": "/beɪ/",
+      "example_en": "The bus leaves from bay thirteen.",
+      "source": "speaking-vocab",
+      "syllables": "BAY",
+      "respelling": "BAY · /beɪ/"
     },
     "beadle": {
       "w": "beadle",
@@ -1539,6 +1689,16 @@
       "syllables": "BE-se",
       "respelling": "BE-se"
     },
+    "between": {
+      "w": "between",
+      "es": "entre",
+      "pos": "prep.",
+      "ipa": "/bɪˈtwiːn/",
+      "example_en": "Your ticket number is four-seven-nine-two, and a technician will visit between two and four.",
+      "source": "speaking-vocab",
+      "syllables": "BET-wee",
+      "respelling": "BET-wee · /bɪˈtwiːn/ (vocal larga)"
+    },
     "bias": {
       "w": "bias",
       "es": "sesgo",
@@ -1555,12 +1715,32 @@
       "syllables": "bi-CYC-le",
       "respelling": "bi-CYC-le"
     },
+    "bigger": {
+      "w": "bigger",
+      "es": "más grande",
+      "pos": "adj.",
+      "ipa": "/ˈbɪɡər/",
+      "example_en": "Bob bought a bigger blue backpack for his brother.",
+      "source": "speaking-vocab",
+      "syllables": "BIG-ge",
+      "respelling": "BIG-ge · /ˈbɪɡər/"
+    },
     "bike": {
       "w": "bike",
       "es": "bicicleta",
       "source": "reading-vocab",
       "syllables": "BIKE",
       "respelling": "BIKE"
+    },
+    "bill": {
+      "w": "bill",
+      "es": "cuenta",
+      "pos": "sust.",
+      "ipa": "/bɪl/",
+      "example_en": "Could you bring us the bill, please?",
+      "source": "speaking-vocab",
+      "syllables": "BILL",
+      "respelling": "BILL · /bɪl/"
     },
     "billion": {
       "w": "billion",
@@ -1571,11 +1751,14 @@
     },
     "black": {
       "w": "black",
-      "es": "negro / negra",
-      "source": "reading-vocab",
+      "es": "negro / solo",
+      "source": "speaking-vocab",
       "colloc": "black jacket",
+      "pos": "adj.",
+      "ipa": "/blæk/",
+      "example_en": "I would like a black coffee.",
       "syllables": "BLACK",
-      "respelling": "BLACK"
+      "respelling": "BLACK · /blæk/"
     },
     "blacksmith": {
       "w": "blacksmith",
@@ -1608,6 +1791,16 @@
       "syllables": "BLES-sin",
       "respelling": "BLES-sin"
     },
+    "blinking": {
+      "w": "blinking",
+      "es": "parpadeando",
+      "pos": "verbo",
+      "ipa": "/ˈblɪŋkɪŋ/",
+      "example_en": "Could you check whether the green light on the front panel is blinking or steady?",
+      "source": "speaking-vocab",
+      "syllables": "BLIN-kin",
+      "respelling": "BLIN-kin · /ˈblɪŋkɪŋ/"
+    },
     "bliss": {
       "w": "bliss",
       "es": "dicha",
@@ -1623,6 +1816,26 @@
       "colloc": "two blocks",
       "syllables": "BLOCK",
       "respelling": "BLOCK"
+    },
+    "blocked": {
+      "w": "blocked",
+      "es": "bloqueó",
+      "pos": "verbo",
+      "ipa": "/blɒkt/",
+      "example_en": "I&#x27;ve already blocked those three days on the team calendar and notified our manager.",
+      "source": "speaking-vocab",
+      "syllables": "BLOC-ke",
+      "respelling": "BLOC-ke · /blɒkt/"
+    },
+    "blocks": {
+      "w": "blocks",
+      "es": "cuadras",
+      "pos": "sust.",
+      "ipa": "/blɒks/",
+      "example_en": "Walk three blocks, and you will see it in five minutes.",
+      "source": "speaking-vocab",
+      "syllables": "BLOCKS",
+      "respelling": "BLOCKS · /blɒks/"
     },
     "blog": {
       "w": "blog",
@@ -1647,6 +1860,16 @@
       "colloc": "a blushful drink",
       "syllables": "BLUS-hfu",
       "respelling": "BLUS-hfu ('sh' como pedir silencio)"
+    },
+    "board": {
+      "w": "board",
+      "es": "abordar",
+      "pos": "verbo",
+      "ipa": "/bɔːrd/",
+      "example_en": "I&#x27;d recommend downloading two episodes before you board the plane.",
+      "source": "speaking-vocab",
+      "syllables": "BOARD",
+      "respelling": "BOARD · /bɔːrd/"
     },
     "boarding": {
       "w": "boarding",
@@ -1711,6 +1934,16 @@
       "syllables": "BOOK",
       "respelling": "BOOK"
     },
+    "booked": {
+      "w": "booked",
+      "es": "reservó",
+      "pos": "verbo",
+      "ipa": "/bʊkt/",
+      "example_en": "Hi, I booked a bed under the name Eva.",
+      "source": "speaking-vocab",
+      "syllables": "BOO-ke",
+      "respelling": "BOO-ke · /bʊkt/"
+    },
     "booking": {
       "w": "booking",
       "es": "reserva",
@@ -1718,6 +1951,16 @@
       "colloc": "make a booking",
       "syllables": "BOO-kin",
       "respelling": "BOO-kin"
+    },
+    "books": {
+      "w": "books",
+      "es": "libros",
+      "pos": "sust.",
+      "ipa": "/bʊks/",
+      "example_en": "Six students study seven small books.",
+      "source": "speaking-vocab",
+      "syllables": "BOOKS",
+      "respelling": "BOOKS · /bʊks/"
     },
     "born": {
       "w": "born",
@@ -1758,6 +2001,17 @@
       "syllables": "BOUGH",
       "respelling": "BOUGH"
     },
+    "bought": {
+      "w": "bought",
+      "es": "compré",
+      "pos": "verbo",
+      "ipa": "/bɔːt/",
+      "example_en": "I bought a warm jacket to wear this winter.",
+      "source": "speaking-vocab",
+      "baseWord": true,
+      "syllables": "BOUGHT",
+      "respelling": "BOUGHT · /bɔːt/"
+    },
     "box": {
       "w": "box",
       "es": "caja",
@@ -1772,6 +2026,16 @@
       "source": "reading-vocab",
       "syllables": "BRA-ke",
       "respelling": "BRA-ke"
+    },
+    "brakes": {
+      "w": "brakes",
+      "es": "frenos",
+      "pos": "sust.",
+      "ipa": "/breɪks/",
+      "example_en": "The brakes feel fine on flat streets, so I don&#x27;t think the pads are worn.",
+      "source": "speaking-vocab",
+      "syllables": "BRA-ke",
+      "respelling": "BRA-ke · /breɪks/"
     },
     "brass": {
       "w": "brass",
@@ -1792,10 +2056,13 @@
     "bread": {
       "w": "bread",
       "es": "pan",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "fresh bread",
+      "pos": "sust.",
+      "ipa": "/bred/",
+      "example_en": "I have hot coffee and bread.",
       "syllables": "BREAD",
-      "respelling": "BREAD (vocal larga)"
+      "respelling": "BREAD · /bred/ (vocal larga)"
     },
     "break": {
       "w": "break",
@@ -1808,10 +2075,13 @@
     "breakfast": {
       "w": "breakfast",
       "es": "desayuno",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "free breakfast",
+      "pos": "sust.",
+      "ipa": "/ˈbrekfəst/",
+      "example_en": "Is breakfast included in the price of the room?",
       "syllables": "BREAK-fas",
-      "respelling": "BREAK-fas (vocal larga)"
+      "respelling": "BREAK-fas · /ˈbrekfəst/ (vocal larga)"
     },
     "brede": {
       "w": "brede",
@@ -1840,10 +2110,13 @@
     "bridge": {
       "w": "bridge",
       "es": "puente",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "blue bridge",
+      "pos": "sust.",
+      "ipa": "/brɪdʒ/",
+      "example_en": "Cross the bridge and turn left at the corner.",
       "syllables": "BRID-ge",
-      "respelling": "BRID-ge"
+      "respelling": "BRID-ge · /brɪdʒ/"
     },
     "bright": {
       "w": "bright",
@@ -1868,6 +2141,26 @@
       "syllables": "BRIM",
       "respelling": "BRIM"
     },
+    "bring": {
+      "w": "bring",
+      "es": "traer",
+      "pos": "verbo",
+      "ipa": "/brɪŋ/",
+      "example_en": "I will bring my ID card and arrive early.",
+      "source": "speaking-vocab",
+      "syllables": "BRING",
+      "respelling": "BRING · /brɪŋ/"
+    },
+    "broke": {
+      "w": "broke",
+      "es": "se rompió",
+      "pos": "verbo",
+      "ipa": "/broʊk/",
+      "example_en": "My old zipper broke after I used it daily.",
+      "source": "speaking-vocab",
+      "syllables": "BRO-ke",
+      "respelling": "BRO-ke · /broʊk/"
+    },
     "broken": {
       "w": "broken",
       "es": "roto / quebrado",
@@ -1879,10 +2172,13 @@
     "brother": {
       "w": "brother",
       "es": "hermano",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "her brother",
+      "pos": "sust.",
+      "ipa": "/ˈbrʌðər/",
+      "example_en": "Bob bought a bigger blue backpack for his brother.",
       "syllables": "BROT-he",
-      "respelling": "BROT-he ('th' con lengua entre dientes)"
+      "respelling": "BROT-he · /ˈbrʌðər/ ('th' con lengua entre dientes)"
     },
     "browser": {
       "w": "browser",
@@ -1904,10 +2200,13 @@
     "budget": {
       "w": "budget",
       "es": "presupuesto",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "monthly budget",
+      "pos": "sust.",
+      "ipa": "/ˈbʌdʒɪt/",
+      "example_en": "I&#x27;ll finish the monthly budget before I leave and share a clear handover note.",
       "syllables": "BUD-ge",
-      "respelling": "BUD-ge"
+      "respelling": "BUD-ge · /ˈbʌdʒɪt/"
     },
     "bug": {
       "w": "bug",
@@ -1920,10 +2219,13 @@
     "building": {
       "w": "building",
       "es": "edificio",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "Building B",
+      "pos": "sust.",
+      "ipa": "/ˈbɪldɪŋ/",
+      "example_en": "The photo shows number forty-two, whereas my apartment building is number twenty-four.",
       "syllables": "BUIL-din",
-      "respelling": "BUIL-din"
+      "respelling": "BUIL-din · /ˈbɪldɪŋ/"
     },
     "burden": {
       "w": "burden",
@@ -1935,11 +2237,14 @@
     },
     "bus": {
       "w": "bus",
-      "pos": "cognado",
+      "es": "bus / autobús",
+      "pos": "sust.",
+      "ipa": "/bʌs/",
+      "example_en": "What time does the bus leave?",
+      "source": "speaking-vocab",
       "cognate": true,
-      "source": "cognates",
       "syllables": "BUS",
-      "respelling": "BUS"
+      "respelling": "BUS · /bʌs/"
     },
     "busiest": {
       "w": "busiest",
@@ -2000,9 +2305,12 @@
     "cable": {
       "w": "cable",
       "es": "cable",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
+      "pos": "sust.",
+      "ipa": "/ˈkeɪbl/",
+      "example_en": "I&#x27;ve plugged in the cable, and the connection seems much faster now.",
       "syllables": "CAB-le",
-      "respelling": "CAB-le"
+      "respelling": "CAB-le · /ˈkeɪbl/"
     },
     "caf": {
       "w": "caf",
@@ -2059,6 +2367,16 @@
       "colloc": "call this number",
       "syllables": "CALL",
       "respelling": "CALL"
+    },
+    "called": {
+      "w": "called",
+      "es": "llamó",
+      "pos": "verbo",
+      "ipa": "/kɔːld/",
+      "example_en": "I walked to the park and called my friend.",
+      "source": "speaking-vocab",
+      "syllables": "CAL-le",
+      "respelling": "CAL-le · /kɔːld/"
     },
     "callèd": {
       "w": "callèd",
@@ -2134,6 +2452,16 @@
       "syllables": "CAN-ce",
       "respelling": "CAN-ce"
     },
+    "canceled": {
+      "w": "canceled",
+      "es": "cancelado",
+      "pos": "adj.",
+      "ipa": "/ˈkænsld/",
+      "example_en": "If my flight is canceled, I&#x27;ll need a hotel voucher for tonight.",
+      "source": "speaking-vocab",
+      "syllables": "can-CE-le",
+      "respelling": "can-CE-le · /ˈkænsld/"
+    },
     "candidate": {
       "w": "candidate",
       "es": "candidato / postulante",
@@ -2165,6 +2493,16 @@
       "colloc": "thou canst hear",
       "syllables": "CANST",
       "respelling": "CANST"
+    },
+    "canvas": {
+      "w": "canvas",
+      "es": "lona",
+      "pos": "sust.",
+      "ipa": "/ˈkænvəs/",
+      "example_en": "The canvas bag costs more, but it lasts longer.",
+      "source": "speaking-vocab",
+      "syllables": "CAN-va",
+      "respelling": "CAN-va · /ˈkænvəs/ ('v' labiodental (no 'b'))"
     },
     "capacity": {
       "w": "capacity",
@@ -2200,11 +2538,14 @@
     },
     "card": {
       "w": "card",
-      "pos": "cognado",
+      "es": "tarjeta",
+      "pos": "sust.",
+      "ipa": "/kɑːrd/",
+      "example_en": "Just the check, please, and I will pay by card.",
+      "source": "speaking-vocab",
       "cognate": true,
-      "source": "cognates",
       "syllables": "CARD",
-      "respelling": "CARD"
+      "respelling": "CARD · /kɑːrd/"
     },
     "career": {
       "w": "career",
@@ -2249,6 +2590,16 @@
       "syllables": "CAR-pe",
       "respelling": "CAR-pe"
     },
+    "carry": {
+      "w": "carry",
+      "es": "llevar",
+      "pos": "verbo",
+      "ipa": "/ˈkæri/",
+      "example_en": "You can carry two small bags.",
+      "source": "speaking-vocab",
+      "syllables": "CAR-ry",
+      "respelling": "CAR-ry · /ˈkæri/"
+    },
     "carry-on": {
       "w": "carry-on",
       "es": "equipaje de mano",
@@ -2272,6 +2623,26 @@
       "colloc": "paid in cash",
       "syllables": "CASH",
       "respelling": "CASH ('sh' como pedir silencio)"
+    },
+    "castle": {
+      "w": "castle",
+      "es": "castillo",
+      "pos": "sust.",
+      "ipa": "/ˈkæsl/",
+      "example_en": "Don&#x27;t skip dessert at that bakery near the castle, because their shortbread is amazing.",
+      "source": "speaking-vocab",
+      "syllables": "CAS-tle",
+      "respelling": "CAS-tle · /ˈkæsl/"
+    },
+    "caught": {
+      "w": "caught",
+      "es": "tomó / alcanzó",
+      "pos": "verbo",
+      "ipa": "/kɔːt/",
+      "example_en": "She caught the bus wearing her warm winter coat.",
+      "source": "speaking-vocab",
+      "syllables": "CAUGHT",
+      "respelling": "CAUGHT · /kɔːt/"
     },
     "cavern": {
       "w": "cavern",
@@ -2300,11 +2671,14 @@
     },
     "center": {
       "w": "center",
-      "pos": "cognado",
+      "es": "centro",
+      "pos": "sust.",
+      "ipa": "/ˈsentər/",
+      "example_en": "Welcome to the sports center!",
+      "source": "speaking-vocab",
       "cognate": true,
-      "source": "cognates",
       "syllables": "CEN-te",
-      "respelling": "CEN-te"
+      "respelling": "CEN-te · /ˈsentər/"
     },
     "central": {
       "w": "central",
@@ -2321,6 +2695,16 @@
       "source": "cognates",
       "syllables": "CEN-tre",
       "respelling": "CEN-tre"
+    },
+    "cents": {
+      "w": "cents",
+      "es": "centavos",
+      "pos": "sust.",
+      "ipa": "/sents/",
+      "example_en": "It is two dollars fifty cents.",
+      "source": "speaking-vocab",
+      "syllables": "CENTS",
+      "respelling": "CENTS · /sents/"
     },
     "century": {
       "w": "century",
@@ -2346,6 +2730,16 @@
       "syllables": "ce-re-MO-ny",
       "respelling": "ce-re-MO-ny"
     },
+    "chain": {
+      "w": "chain",
+      "es": "cadena",
+      "pos": "sust.",
+      "ipa": "/tʃeɪn/",
+      "example_en": "If we don&#x27;t clean the chain soon, we&#x27;ll have to change the whole cassette.",
+      "source": "speaking-vocab",
+      "syllables": "CHAIN",
+      "respelling": "CHAIN · /tʃeɪn/"
+    },
     "chair": {
       "w": "chair",
       "es": "silla",
@@ -2364,11 +2758,14 @@
     },
     "change": {
       "w": "change",
-      "es": "vuelto / cambio",
-      "source": "reading-vocab",
+      "es": "cambiar",
+      "source": "speaking-vocab",
       "colloc": "your change",
+      "pos": "verbo",
+      "ipa": "/tʃeɪndʒ/",
+      "example_en": "If we don&#x27;t clean the chain soon, we&#x27;ll have to change the whole cassette.",
       "syllables": "CHAN-ge",
-      "respelling": "CHAN-ge"
+      "respelling": "CHAN-ge · /tʃeɪndʒ/"
     },
     "changelog": {
       "w": "changelog",
@@ -2436,19 +2833,35 @@
     },
     "cheap": {
       "w": "cheap",
-      "es": "barato / económico",
-      "source": "reading-vocab",
+      "es": "barato",
+      "source": "speaking-vocab",
       "colloc": "cheap tea",
+      "pos": "adj.",
+      "ipa": "/tʃiːp/",
+      "example_en": "This cheap bag is thinner than the leather model.",
       "syllables": "CHEAP",
-      "respelling": "CHEAP (vocal larga)"
+      "respelling": "CHEAP · /tʃiːp/ (vocal larga)"
+    },
+    "cheaper": {
+      "w": "cheaper",
+      "es": "más barato",
+      "pos": "adj.",
+      "ipa": "/ˈtʃiːpər/",
+      "example_en": "The new cafe is quieter and cheaper than the old one.",
+      "source": "speaking-vocab",
+      "syllables": "CHEA-pe",
+      "respelling": "CHEA-pe · /ˈtʃiːpər/ (vocal larga)"
     },
     "check": {
       "w": "check",
-      "es": "revisar / verificar",
-      "source": "reading-vocab",
+      "es": "cuenta",
+      "source": "speaking-vocab",
       "colloc": "check your ID",
+      "pos": "sust.",
+      "ipa": "/tʃek/",
+      "example_en": "Just the check, please, and I will pay by card.",
       "syllables": "CHECK",
-      "respelling": "CHECK"
+      "respelling": "CHECK · /tʃek/"
     },
     "check-in": {
       "w": "check-in",
@@ -2465,6 +2878,36 @@
       "colloc": "check-out 11:00",
       "syllables": "CHEC-kou",
       "respelling": "CHEC-kou"
+    },
+    "checkout": {
+      "w": "checkout",
+      "es": "salida",
+      "pos": "sust.",
+      "ipa": "/ˈtʃekaʊt/",
+      "example_en": "We booked three nights, and checkout is at eleven.",
+      "source": "speaking-vocab",
+      "syllables": "CHEC-kou",
+      "respelling": "CHEC-kou · /ˈtʃekaʊt/"
+    },
+    "checkup": {
+      "w": "checkup",
+      "es": "control",
+      "pos": "sust.",
+      "ipa": "/ˈtʃekʌp/",
+      "example_en": "We moved your dental checkup to Thursday at eleven.",
+      "source": "speaking-vocab",
+      "syllables": "CHEC-ku",
+      "respelling": "CHEC-ku · /ˈtʃekʌp/"
+    },
+    "cheese": {
+      "w": "cheese",
+      "es": "queso",
+      "pos": "sust.",
+      "ipa": "/tʃiːz/",
+      "example_en": "One small cheese sandwich, please.",
+      "source": "speaking-vocab",
+      "syllables": "CHEE-se",
+      "respelling": "CHEE-se · /tʃiːz/ (vocal larga)"
     },
     "childhood": {
       "w": "childhood",
@@ -2659,11 +3102,14 @@
     },
     "class": {
       "w": "class",
-      "pos": "cognado",
+      "es": "clase",
+      "pos": "sust.",
+      "ipa": "/klæs/",
+      "example_en": "Is this the English class?",
+      "source": "speaking-vocab",
       "cognate": true,
-      "source": "cognates",
       "syllables": "CLASS",
-      "respelling": "CLASS"
+      "respelling": "CLASS · /klæs/"
     },
     "classes": {
       "w": "classes",
@@ -2691,11 +3137,24 @@
     },
     "clean": {
       "w": "clean",
-      "es": "limpio / limpia",
-      "source": "reading-vocab",
+      "es": "limpio",
+      "source": "speaking-vocab",
       "colloc": "clean shoes",
+      "pos": "adj.",
+      "ipa": "/kliːn/",
+      "example_en": "The hotel room is big and clean.",
       "syllables": "CLEAN",
-      "respelling": "CLEAN (vocal larga)"
+      "respelling": "CLEAN · /kliːn/ (vocal larga)"
+    },
+    "cleaned": {
+      "w": "cleaned",
+      "es": "limpió",
+      "pos": "verbo",
+      "ipa": "/kliːnd/",
+      "example_en": "Hannah cleaned her bike and watched a short film.",
+      "source": "speaking-vocab",
+      "syllables": "CLEA-ne",
+      "respelling": "CLEA-ne · /kliːnd/ (vocal larga)"
     },
     "cleaning": {
       "w": "cleaning",
@@ -2721,6 +3180,26 @@
       "syllables": "CLICK",
       "respelling": "CLICK"
     },
+    "clicking": {
+      "w": "clicking",
+      "es": "chasquido",
+      "pos": "sust.",
+      "ipa": "/ˈklɪkɪŋ/",
+      "example_en": "I hear a sharp clicking sound whenever I pedal uphill in the lower gears.",
+      "source": "speaking-vocab",
+      "syllables": "CLIC-kin",
+      "respelling": "CLIC-kin · /ˈklɪkɪŋ/"
+    },
+    "clicks": {
+      "w": "clicks",
+      "es": "chasquea",
+      "pos": "verbo",
+      "ipa": "/klɪks/",
+      "example_en": "It clicks whenever I pedal uphill, though it&#x27;s quiet on flat streets.",
+      "source": "speaking-vocab",
+      "syllables": "CLICKS",
+      "respelling": "CLICKS · /klɪks/"
+    },
     "client": {
       "w": "client",
       "es": "cliente",
@@ -2738,6 +3217,16 @@
       "cognate": true,
       "syllables": "cli-MA-te",
       "respelling": "cli-MA-te"
+    },
+    "climb": {
+      "w": "climb",
+      "es": "subida",
+      "pos": "sust.",
+      "ipa": "/klaɪm/",
+      "example_en": "The climb up the hill takes twenty minutes, and the view at sunset is unforgettable.",
+      "source": "speaking-vocab",
+      "syllables": "CLIMB",
+      "respelling": "CLIMB · /klaɪm/"
     },
     "clime": {
       "w": "clime",
@@ -2781,19 +3270,25 @@
     },
     "coastal": {
       "w": "coastal",
-      "es": "costero / litoral",
-      "source": "reading-vocab",
+      "es": "costero",
+      "source": "speaking-vocab",
       "colloc": "coastal forest",
+      "pos": "adj.",
+      "ipa": "/ˈkoʊstl/",
+      "example_en": "I&#x27;d pack a waterproof jacket, though, because the coastal wind changes every hour.",
       "syllables": "COAS-ta",
-      "respelling": "COAS-ta"
+      "respelling": "COAS-ta · /ˈkoʊstl/"
     },
     "coat": {
       "w": "coat",
       "es": "abrigo",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "warm coat",
+      "pos": "sust.",
+      "ipa": "/koʊt/",
+      "example_en": "She caught the bus wearing her warm winter coat.",
       "syllables": "COAT",
-      "respelling": "COAT"
+      "respelling": "COAT · /koʊt/"
     },
     "code": {
       "w": "code",
@@ -2818,7 +3313,7 @@
       "colloc": "morning coffee",
       "pos": "sust.",
       "ipa": "/ˈkɔːfi/",
-      "example_en": "I drink coffee and study every morning.",
+      "example_en": "I would like a black coffee.",
       "syllables": "COF-fee",
       "respelling": "COF-fee · /ˈkɔːfi/ (vocal larga)"
     },
@@ -2832,11 +3327,14 @@
     },
     "cold": {
       "w": "cold",
-      "es": "frío",
-      "source": "reading-vocab",
+      "es": "resfrío",
+      "source": "speaking-vocab",
       "colloc": "cold room",
+      "pos": "sust.",
+      "ipa": "/koʊld/",
+      "example_en": "I woke up with a cold and a sore throat.",
       "syllables": "COLD",
-      "respelling": "COLD"
+      "respelling": "COLD · /koʊld/"
     },
     "collaborate": {
       "w": "collaborate",
@@ -2848,11 +3346,14 @@
     },
     "colleague": {
       "w": "colleague",
-      "es": "colega / compañero",
-      "source": "reading-vocab",
+      "es": "colega",
+      "source": "speaking-vocab",
       "colloc": "office colleague",
+      "pos": "sust.",
+      "ipa": "/ˈkɒliːɡ/",
+      "example_en": "I&#x27;m going to read the onboarding guide and shadow a senior colleague this morning.",
       "syllables": "col-LEA-gue",
-      "respelling": "col-LEA-gue (vocal larga)"
+      "respelling": "col-LEA-gue · /ˈkɒliːɡ/ (vocal larga)"
     },
     "collect": {
       "w": "collect",
@@ -2919,11 +3420,14 @@
     },
     "comfortable": {
       "w": "comfortable",
-      "pos": "cognado",
+      "es": "cómoda",
+      "pos": "adj.",
+      "ipa": "/ˈkʌmfərtəbl/",
+      "example_en": "I tried the medium shirt, and it felt comfortable.",
+      "source": "speaking-vocab",
       "cognate": true,
-      "source": "cognates",
       "syllables": "com-for-TAB-le",
-      "respelling": "com-for-TAB-le"
+      "respelling": "com-for-TAB-le · /ˈkʌmfərtəbl/"
     },
     "commission": {
       "w": "commission",
@@ -2967,11 +3471,14 @@
     },
     "commute": {
       "w": "commute",
-      "es": "trayecto diario al trabajo",
-      "source": "reading-vocab",
+      "es": "ir al trabajo",
+      "source": "speaking-vocab",
       "colloc": "morning commute",
+      "pos": "verbo",
+      "ipa": "/kəˈmjuːt/",
+      "example_en": "I commute to work by bike because it&#x27;s faster than sitting in morning traffic.",
       "syllables": "com-MU-te",
-      "respelling": "com-MU-te"
+      "respelling": "com-MU-te · /kəˈmjuːt/"
     },
     "comparability": {
       "w": "comparability",
@@ -3179,10 +3686,13 @@
     "connection": {
       "w": "connection",
       "es": "conexión",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "internet connection",
+      "pos": "sust.",
+      "ipa": "/kəˈnekʃən/",
+      "example_en": "My Wi-Fi connection keeps dropping every twenty minutes, especially during video calls.",
       "syllables": "con-NEC-tio",
-      "respelling": "con-NEC-tio"
+      "respelling": "con-NEC-tio · /kəˈnekʃən/"
     },
     "consecrate": {
       "w": "consecrate",
@@ -3362,6 +3872,16 @@
       "syllables": "COOK",
       "respelling": "COOK"
     },
+    "cooked": {
+      "w": "cooked",
+      "es": "cocinó",
+      "pos": "verbo",
+      "ipa": "/kʊkt/",
+      "example_en": "I visited my cousins and cooked dinner at home.",
+      "source": "speaking-vocab",
+      "syllables": "COO-ke",
+      "respelling": "COO-ke · /kʊkt/"
+    },
     "copy": {
       "w": "copy",
       "es": "copia",
@@ -3380,10 +3900,13 @@
     "corner": {
       "w": "corner",
       "es": "esquina",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "at the corner",
+      "pos": "sust.",
+      "ipa": "/ˈkɔːrnər/",
+      "example_en": "Cross the bridge and turn left at the corner.",
       "syllables": "COR-ne",
-      "respelling": "COR-ne"
+      "respelling": "COR-ne · /ˈkɔːrnər/"
     },
     "cornice": {
       "w": "cornice",
@@ -3427,11 +3950,14 @@
     },
     "cost": {
       "w": "cost",
-      "es": "costo",
-      "source": "reading-vocab",
+      "es": "costar",
+      "source": "speaking-vocab",
       "colloc": "the cost of parts",
+      "pos": "verbo",
+      "ipa": "/kɔːst/",
+      "example_en": "They cost three fifteen today.",
       "syllables": "COST",
-      "respelling": "COST"
+      "respelling": "COST · /kɔːst/"
     },
     "costa": {
       "w": "costa",
@@ -3554,6 +4080,16 @@
       "syllables": "co-VE-nan",
       "respelling": "co-VE-nan ('v' labiodental (no 'b'))"
     },
+    "cover": {
+      "w": "cover",
+      "es": "cubrir",
+      "pos": "verbo",
+      "ipa": "/ˈkʌvər/",
+      "example_en": "Don&#x27;t worry, I can cover your morning standups as long as the schedule is updated.",
+      "source": "speaking-vocab",
+      "syllables": "CO-ve",
+      "respelling": "CO-ve · /ˈkʌvər/ ('v' labiodental (no 'b'))"
+    },
     "covered": {
       "w": "covered",
       "es": "techada",
@@ -3561,6 +4097,16 @@
       "colloc": "a covered sitting area",
       "syllables": "co-VE-re",
       "respelling": "co-VE-re ('v' labiodental (no 'b'))"
+    },
+    "crack": {
+      "w": "crack",
+      "es": "grieta",
+      "pos": "sust.",
+      "ipa": "/kræk/",
+      "example_en": "We tested the box and noticed a small crack.",
+      "source": "speaking-vocab",
+      "syllables": "CRACK",
+      "respelling": "CRACK · /kræk/"
     },
     "crash": {
       "w": "crash",
@@ -3613,10 +4159,13 @@
     "cross": {
       "w": "cross",
       "es": "cruzar",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "cross the street",
+      "pos": "verbo",
+      "ipa": "/krɒs/",
+      "example_en": "Cross the bridge and walk past the bank.",
       "syllables": "CROSS",
-      "respelling": "CROSS"
+      "respelling": "CROSS · /krɒs/"
     },
     "crossing": {
       "w": "crossing",
@@ -3746,6 +4295,26 @@
       "syllables": "cyp-HE-rin",
       "respelling": "cyp-HE-rin"
     },
+    "daily": {
+      "w": "daily",
+      "es": "a diario",
+      "pos": "adv.",
+      "ipa": "/ˈdeɪli/",
+      "example_en": "I prefer the lighter bag because I walk daily.",
+      "source": "speaking-vocab",
+      "syllables": "DAI-ly",
+      "respelling": "DAI-ly · /ˈdeɪli/"
+    },
+    "dairy": {
+      "w": "dairy",
+      "es": "lácteos",
+      "pos": "sust.",
+      "ipa": "/ˈderi/",
+      "example_en": "We asked for a menu without nuts or dairy.",
+      "source": "speaking-vocab",
+      "syllables": "DAI-ry",
+      "respelling": "DAI-ry · /ˈderi/"
+    },
     "damaged": {
       "w": "damaged",
       "es": "dañado / averiado",
@@ -3843,6 +4412,16 @@
       "syllables": "dead-LI-ne",
       "respelling": "dead-LI-ne (vocal larga)"
     },
+    "deadlines": {
+      "w": "deadlines",
+      "es": "plazos",
+      "pos": "sust.",
+      "ipa": "/ˈdedlaɪnz/",
+      "example_en": "I&#x27;ve documented every open task so the team won&#x27;t miss any deadlines while I&#x27;m away.",
+      "source": "speaking-vocab",
+      "syllables": "dead-LI-ne",
+      "respelling": "dead-LI-ne · /ˈdedlaɪnz/ (vocal larga)"
+    },
     "dealer": {
       "w": "dealer",
       "es": "comerciante",
@@ -3913,6 +4492,16 @@
       "colloc": "a material defect",
       "syllables": "DE-fec",
       "respelling": "DE-fec"
+    },
+    "definitely": {
+      "w": "definitely",
+      "es": "sin duda",
+      "pos": "adv.",
+      "ipa": "/ˈdefɪnətli/",
+      "example_en": "If you&#x27;re visiting Edinburgh in autumn, you&#x27;ll definitely love walking through the Old Town.",
+      "source": "speaking-vocab",
+      "syllables": "de-fi-ni-TE-ly",
+      "respelling": "de-fi-ni-TE-ly · /ˈdefɪnətli/"
     },
     "definition": {
       "w": "definition",
@@ -4081,6 +4670,26 @@
       "syllables": "DE-par",
       "respelling": "DE-par"
     },
+    "departing": {
+      "w": "departing",
+      "es": "saliendo",
+      "pos": "verbo",
+      "ipa": "/dɪˈpɑːrtɪŋ/",
+      "example_en": "They rebooked us on flight two-zero-eight departing at seven fifteen tomorrow morning.",
+      "source": "speaking-vocab",
+      "syllables": "de-PAR-tin",
+      "respelling": "de-PAR-tin · /dɪˈpɑːrtɪŋ/"
+    },
+    "departs": {
+      "w": "departs",
+      "es": "sale / parte",
+      "pos": "verbo",
+      "ipa": "/dɪˈpɑːrts/",
+      "example_en": "The new flight departs at six forty-five from gate twenty-two in terminal B.",
+      "source": "speaking-vocab",
+      "syllables": "DE-par",
+      "respelling": "DE-par · /dɪˈpɑːrts/"
+    },
     "departure": {
       "w": "departure",
       "es": "salida",
@@ -4139,11 +4748,14 @@
     },
     "desk": {
       "w": "desk",
-      "es": "escritorio / mesón",
-      "source": "reading-vocab",
+      "es": "recepción",
+      "source": "speaking-vocab",
       "colloc": "help desk / desk 15",
+      "pos": "sust.",
+      "ipa": "/desk/",
+      "example_en": "Thanks, I picked up the key at the desk.",
       "syllables": "DESK",
-      "respelling": "DESK"
+      "respelling": "DESK · /desk/"
     },
     "desolate": {
       "w": "desolate",
@@ -4171,12 +4783,15 @@
     },
     "dessert": {
       "w": "dessert",
-      "es": "postre (NO desierto)",
-      "source": "reading-vocab",
+      "es": "postre",
+      "source": "speaking-vocab",
       "colloc": "chocolate dessert",
       "note": "Desierto en inglés se escribe con una s: &#x27;desert&#x27;.",
+      "pos": "sust.",
+      "ipa": "/dɪˈzɜːrt/",
+      "example_en": "Don&#x27;t skip dessert at that bakery near the castle, because their shortbread is amazing.",
       "syllables": "DES-ser",
-      "respelling": "DES-ser"
+      "respelling": "DES-ser · /dɪˈzɜːrt/"
     },
     "destination": {
       "w": "destination",
@@ -4201,6 +4816,16 @@
       "source": "cognates",
       "syllables": "DE-tail",
       "respelling": "DE-tail"
+    },
+    "detective": {
+      "w": "detective",
+      "es": "policial / detective",
+      "pos": "sust.",
+      "ipa": "/dɪˈtektɪv/",
+      "example_en": "You should watch this six-part detective show; each episode lasts forty minutes.",
+      "source": "speaking-vocab",
+      "syllables": "de-tec-TI-ve",
+      "respelling": "de-tec-TI-ve · /dɪˈtektɪv/ ('v' labiodental (no 'b'))"
     },
     "detects": {
       "w": "detects",
@@ -4306,13 +4931,26 @@
       "syllables": "DIKE",
       "respelling": "DIKE"
     },
+    "dining": {
+      "w": "dining",
+      "es": "comedor (adj.)",
+      "pos": "sust.",
+      "ipa": "/ˈdaɪnɪŋ/",
+      "example_en": "It is in the main dining room.",
+      "source": "speaking-vocab",
+      "syllables": "DI-nin",
+      "respelling": "DI-nin · /ˈdaɪnɪŋ/"
+    },
     "direct": {
       "w": "direct",
-      "pos": "cognado",
+      "es": "directo",
+      "pos": "adj.",
+      "ipa": "/daɪˈrekt/",
+      "example_en": "I&#x27;ve got an important meeting at noon, so I really need the earliest direct flight.",
+      "source": "speaking-vocab",
       "cognate": true,
-      "source": "cognates",
       "syllables": "DI-rec",
-      "respelling": "DI-rec"
+      "respelling": "DI-rec · /daɪˈrekt/"
     },
     "direction": {
       "w": "direction",
@@ -4390,10 +5028,13 @@
     "discount": {
       "w": "discount",
       "es": "descuento",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "student discount",
+      "pos": "sust.",
+      "ipa": "/ˈdɪskaʊnt/",
+      "example_en": "With the twenty percent discount, it costs forty-eight dollars.",
       "syllables": "DIS-coun",
-      "respelling": "DIS-coun"
+      "respelling": "DIS-coun · /ˈdɪskaʊnt/"
     },
     "discretion": {
       "w": "discretion",
@@ -4428,6 +5069,16 @@
       "note": "Un disgusto o molestia leve se dice &#x27;annoyance&#x27; o &#x27;upset&#x27;.",
       "syllables": "DIS-gus",
       "respelling": "DIS-gus"
+    },
+    "dish": {
+      "w": "dish",
+      "es": "plato",
+      "pos": "sust.",
+      "ipa": "/dɪʃ/",
+      "example_en": "I am allergic to peanuts, does this dish have any?",
+      "source": "speaking-vocab",
+      "syllables": "DISH",
+      "respelling": "DISH · /dɪʃ/ ('sh' como pedir silencio)"
     },
     "disjoint": {
       "w": "disjoint",
@@ -4559,11 +5210,14 @@
     },
     "document": {
       "w": "document",
-      "pos": "cognado",
+      "es": "documento",
+      "pos": "sust.",
+      "ipa": "/ˈdɒkjumənt/",
+      "example_en": "You&#x27;ll find the client folders in the shared drive under my handover document.",
+      "source": "speaking-vocab",
       "cognate": true,
-      "source": "cognates",
       "syllables": "do-CU-men",
-      "respelling": "do-CU-men"
+      "respelling": "do-CU-men · /ˈdɒkjumənt/"
     },
     "documentary": {
       "w": "documentary",
@@ -4581,6 +5235,16 @@
       "syllables": "do-cu-men-TA-tio",
       "respelling": "do-cu-men-TA-tio"
     },
+    "documented": {
+      "w": "documented",
+      "es": "documentó",
+      "pos": "verbo",
+      "ipa": "/ˈdɒkjumentɪd/",
+      "example_en": "I&#x27;ve documented every open task so the team won&#x27;t miss any deadlines while I&#x27;m away.",
+      "source": "speaking-vocab",
+      "syllables": "do-cu-MEN-te",
+      "respelling": "do-cu-MEN-te · /ˈdɒkjumentɪd/"
+    },
     "dollar": {
       "w": "dollar",
       "pos": "cognado",
@@ -4591,11 +5255,14 @@
     },
     "dollars": {
       "w": "dollars",
-      "pos": "cognado",
+      "es": "dólares",
+      "pos": "sust.",
+      "ipa": "/ˈdɑːlərz/",
+      "example_en": "It is two dollars fifty cents.",
+      "source": "speaking-vocab",
       "cognate": true,
-      "source": "cognates",
       "syllables": "DOL-lar",
-      "respelling": "DOL-lar"
+      "respelling": "DOL-lar · /ˈdɑːlərz/"
     },
     "domestic": {
       "w": "domestic",
@@ -4672,10 +5339,13 @@
     "draft": {
       "w": "draft",
       "es": "borrador",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "email draft",
+      "pos": "sust.",
+      "ipa": "/dræft/",
+      "example_en": "Should I tag you in the ticket once I&#x27;ve finished the first draft?",
       "syllables": "DRAFT",
-      "respelling": "DRAFT"
+      "respelling": "DRAFT · /dræft/"
     },
     "drafts": {
       "w": "drafts",
@@ -4724,6 +5394,36 @@
       "colloc": "safety drill",
       "syllables": "DRILL",
       "respelling": "DRILL"
+    },
+    "drink": {
+      "w": "drink",
+      "es": "beber",
+      "pos": "verbo",
+      "ipa": "/drɪŋk/",
+      "example_en": "It is cold, so I drink tea.",
+      "source": "speaking-vocab",
+      "syllables": "DRINK",
+      "respelling": "DRINK · /drɪŋk/"
+    },
+    "dropped": {
+      "w": "dropped",
+      "es": "dejado",
+      "pos": "verbo",
+      "ipa": "/drɒpt/",
+      "example_en": "It was dropped at forty-two Maple Street, not twenty-four Maple Street.",
+      "source": "speaking-vocab",
+      "syllables": "DROP-pe",
+      "respelling": "DROP-pe · /drɒpt/"
+    },
+    "dropping": {
+      "w": "dropping",
+      "es": "cayéndose",
+      "pos": "verbo",
+      "ipa": "/ˈdrɒpɪŋ/",
+      "example_en": "I restarted the router, yet the connection keeps dropping every ten minutes.",
+      "source": "speaking-vocab",
+      "syllables": "DROP-pin",
+      "respelling": "DROP-pin · /ˈdrɒpɪŋ/"
     },
     "drowsy": {
       "w": "drowsy",
@@ -4780,13 +5480,36 @@
       "syllables": "e-REA-de",
       "respelling": "e-REA-de (vocal larga)"
     },
+    "earlier": {
+      "w": "earlier",
+      "es": "antes",
+      "pos": "adv.",
+      "ipa": "/ˈɜːrliər/",
+      "example_en": "I&#x27;d need two weeks&#x27; notice, though I could start earlier if the team prefers.",
+      "source": "speaking-vocab",
+      "syllables": "EAR-lie",
+      "respelling": "EAR-lie · /ˈɜːrliər/ (vocal larga)"
+    },
+    "earliest": {
+      "w": "earliest",
+      "es": "más temprano",
+      "pos": "adj.",
+      "ipa": "/ˈɜːrliəst/",
+      "example_en": "I&#x27;ve got an important meeting at noon, so I really need the earliest direct flight.",
+      "source": "speaking-vocab",
+      "syllables": "EAR-lies",
+      "respelling": "EAR-lies · /ˈɜːrliəst/ (vocal larga)"
+    },
     "early": {
       "w": "early",
       "es": "temprano",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "wake up early",
+      "pos": "adv.",
+      "ipa": "/ˈɜːrli/",
+      "example_en": "I will bring my ID card and arrive early.",
       "syllables": "EAR-ly",
-      "respelling": "EAR-ly (vocal larga)"
+      "respelling": "EAR-ly · /ˈɜːrli/ (vocal larga)"
     },
     "earnestly": {
       "w": "earnestly",
@@ -4875,6 +5598,38 @@
       "syllables": "eg-lan-TI-ne",
       "respelling": "eg-lan-TI-ne"
     },
+    "eight": {
+      "w": "eight",
+      "es": "ocho",
+      "pos": "núm.",
+      "ipa": "/eɪt/",
+      "example_en": "It is eight forty-five now.",
+      "source": "speaking-vocab",
+      "baseWord": true,
+      "syllables": "EIGHT",
+      "respelling": "EIGHT · /eɪt/"
+    },
+    "eighteen": {
+      "w": "eighteen",
+      "es": "dieciocho",
+      "pos": "núm.",
+      "ipa": "/ˌeɪˈtiːn/",
+      "example_en": "The locker number is eighteen.",
+      "source": "speaking-vocab",
+      "baseWord": true,
+      "syllables": "EIG-htee",
+      "respelling": "EIG-htee · /ˌeɪˈtiːn/ (vocal larga)"
+    },
+    "eighty": {
+      "w": "eighty",
+      "es": "ochenta",
+      "pos": "núm.",
+      "ipa": "/ˈeɪti/",
+      "example_en": "Sure, my number is eighty-four.",
+      "source": "speaking-vocab",
+      "syllables": "EIG-hty",
+      "respelling": "EIG-hty · /ˈeɪti/"
+    },
     "elena": {
       "w": "elena",
       "pos": "nombre propio",
@@ -4925,10 +5680,13 @@
     "email": {
       "w": "email",
       "es": "correo electrónico",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "welcome email",
+      "pos": "sust.",
+      "ipa": "/ˈiːmeɪl/",
+      "example_en": "What is your email address?",
       "syllables": "E-mai",
-      "respelling": "E-mai"
+      "respelling": "E-mai · /ˈiːmeɪl/"
     },
     "embalmed": {
       "w": "embalmed",
@@ -5093,10 +5851,13 @@
     "entrance": {
       "w": "entrance",
       "es": "entrada",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "the south entrance",
+      "pos": "sust.",
+      "ipa": "/ˈentrəns/",
+      "example_en": "The delivery photo shows a blue front door, whereas my building has a glass entrance.",
       "syllables": "en-TRAN-ce",
-      "respelling": "en-TRAN-ce"
+      "respelling": "en-TRAN-ce · /ˈentrəns/"
     },
     "entrances": {
       "w": "entrances",
@@ -5125,10 +5886,13 @@
     "episode": {
       "w": "episode",
       "es": "episodio",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "the first episode",
+      "pos": "sust.",
+      "ipa": "/ˈepɪsoʊd/",
+      "example_en": "It&#x27;s a six-episode mystery series that keeps you guessing without feeling overly violent.",
       "syllables": "e-pi-SO-de",
-      "respelling": "e-pi-SO-de"
+      "respelling": "e-pi-SO-de · /ˈepɪsoʊd/"
     },
     "epistemic": {
       "w": "epistemic",
@@ -5260,6 +6024,16 @@
       "syllables": "EU-ro",
       "respelling": "EU-ro"
     },
+    "evening": {
+      "w": "evening",
+      "es": "noche / tarde",
+      "pos": "sust.",
+      "ipa": "/ˈiːvnɪŋ/",
+      "example_en": "Sam said she should see the Saturday evening show.",
+      "source": "speaking-vocab",
+      "syllables": "e-VE-nin",
+      "respelling": "e-VE-nin · /ˈiːvnɪŋ/ ('v' labiodental (no 'b'))"
+    },
     "eventually": {
       "w": "eventually",
       "es": "finalmente / con el tiempo (NO eventualmente)",
@@ -5327,11 +6101,24 @@
     },
     "exchange": {
       "w": "exchange",
-      "es": "cambio de producto",
-      "source": "reading-vocab",
+      "es": "cambio",
+      "source": "speaking-vocab",
       "colloc": "free exchange",
+      "pos": "sust.",
+      "ipa": "/ɪksˈtʃeɪndʒ/",
+      "example_en": "I wanted an exchange rather than a full refund.",
       "syllables": "ex-CHAN-ge",
-      "respelling": "ex-CHAN-ge"
+      "respelling": "ex-CHAN-ge · /ɪksˈtʃeɪndʒ/"
+    },
+    "excuse": {
+      "w": "excuse",
+      "es": "disculpar",
+      "pos": "verbo",
+      "ipa": "/ɪkˈskjuːz/",
+      "example_en": "Excuse me, what time is it? | Excuse me, when does it leave?",
+      "source": "speaking-vocab",
+      "syllables": "ex-CU-se",
+      "respelling": "ex-CU-se · /ɪkˈskjuːz/"
     },
     "executed": {
       "w": "executed",
@@ -5375,12 +6162,25 @@
     },
     "exit": {
       "w": "exit",
-      "es": "salida (NO éxito)",
-      "source": "reading-vocab",
+      "es": "salida",
+      "source": "speaking-vocab",
       "colloc": "emergency exit",
       "note": "Éxito se dice 'success'.",
+      "pos": "sust.",
+      "ipa": "/ˈeksɪt/",
+      "example_en": "It is near the main exit.",
       "syllables": "EXIT",
-      "respelling": "EXIT"
+      "respelling": "EXIT · /ˈeksɪt/"
+    },
+    "expect": {
+      "w": "expect",
+      "es": "esperar / calcular",
+      "pos": "verbo",
+      "ipa": "/ɪkˈspekt/",
+      "example_en": "Would forty-five dollars cover the tune-up, or should I expect around sixty?",
+      "source": "speaking-vocab",
+      "syllables": "EX-pec",
+      "respelling": "EX-pec · /ɪkˈspekt/"
     },
     "expected": {
       "w": "expected",
@@ -5400,11 +6200,14 @@
     },
     "expensive": {
       "w": "expensive",
-      "es": "caro / costoso",
-      "source": "reading-vocab",
+      "es": "caro",
+      "source": "speaking-vocab",
       "colloc": "expensive dessert",
+      "pos": "adj.",
+      "ipa": "/ɪkˈspensɪv/",
+      "example_en": "This backpack is more expensive, but it is stronger.",
       "syllables": "ex-pen-SI-ve",
-      "respelling": "ex-pen-SI-ve ('v' labiodental (no 'b'))"
+      "respelling": "ex-pen-SI-ve · /ɪkˈspensɪv/ ('v' labiodental (no 'b'))"
     },
     "experience": {
       "w": "experience",
@@ -5479,11 +6282,14 @@
     },
     "extra": {
       "w": "extra",
-      "pos": "cognado",
+      "es": "adicional",
+      "pos": "adj.",
+      "ipa": "/ˈekstrə/",
+      "example_en": "They&#x27;ll send a replacement tomorrow morning with priority shipping at no extra cost.",
+      "source": "speaking-vocab",
       "cognate": true,
-      "source": "cognates",
       "syllables": "EX-tra",
-      "respelling": "EX-tra"
+      "respelling": "EX-tra · /ˈekstrə/"
     },
     "extremity": {
       "w": "extremity",
@@ -5584,11 +6390,14 @@
     },
     "family": {
       "w": "family",
-      "pos": "cognado",
+      "es": "familia",
+      "pos": "sust.",
+      "ipa": "/ˈfæməli/",
+      "example_en": "I am going to visit my family and cook.",
+      "source": "speaking-vocab",
       "cognate": true,
-      "source": "cognates",
       "syllables": "fa-MI-ly",
-      "respelling": "fa-MI-ly"
+      "respelling": "fa-MI-ly · /ˈfæməli/"
     },
     "famished": {
       "w": "famished",
@@ -5613,6 +6422,16 @@
       "colloc": "fast help",
       "syllables": "FAST",
       "respelling": "FAST"
+    },
+    "faster": {
+      "w": "faster",
+      "es": "más rápida",
+      "pos": "adj.",
+      "ipa": "/ˈfæstər/",
+      "example_en": "I&#x27;ve plugged in the cable, and the connection seems much faster now.",
+      "source": "speaking-vocab",
+      "syllables": "FAS-te",
+      "respelling": "FAS-te · /ˈfæstər/"
     },
     "father": {
       "w": "father",
@@ -5710,6 +6529,16 @@
       "syllables": "FEED-bac",
       "respelling": "FEED-bac (vocal larga)"
     },
+    "feel": {
+      "w": "feel",
+      "es": "sentirse",
+      "pos": "verbo",
+      "ipa": "/fiːl/",
+      "example_en": "I still feel tired after taking my medicine.",
+      "source": "speaking-vocab",
+      "syllables": "FEEL",
+      "respelling": "FEEL · /fiːl/ (vocal larga)"
+    },
     "feelings": {
       "w": "feelings",
       "es": "sentimientos",
@@ -5757,6 +6586,48 @@
       "source": "cognates",
       "syllables": "FI-be",
       "respelling": "FI-be"
+    },
+    "fifteen": {
+      "w": "fifteen",
+      "es": "quince",
+      "pos": "núm.",
+      "ipa": "/ˌfɪfˈtiːn/",
+      "example_en": "They cost three fifteen today.",
+      "source": "speaking-vocab",
+      "baseWord": true,
+      "syllables": "FIF-tee",
+      "respelling": "FIF-tee · /ˌfɪfˈtiːn/ (vocal larga)"
+    },
+    "fifteenth": {
+      "w": "fifteenth",
+      "es": "quince (ordinal)",
+      "pos": "núm.",
+      "ipa": "/ˌfɪfˈtiːnθ/",
+      "example_en": "Let us book May fifteenth at ten thirty.",
+      "source": "speaking-vocab",
+      "syllables": "FIF-teen",
+      "respelling": "FIF-teen · /ˌfɪfˈtiːnθ/ ('th' con lengua entre dientes, vocal larga)"
+    },
+    "fifty": {
+      "w": "fifty",
+      "es": "cincuenta",
+      "pos": "núm.",
+      "ipa": "/ˈfɪfti/",
+      "example_en": "It is two dollars fifty cents.",
+      "source": "speaking-vocab",
+      "baseWord": true,
+      "syllables": "FIF-ty",
+      "respelling": "FIF-ty · /ˈfɪfti/"
+    },
+    "fifty-eight": {
+      "w": "fifty-eight",
+      "es": "cincuenta y ocho",
+      "pos": "núm.",
+      "ipa": "/ˈfɪfti eɪt/",
+      "example_en": "It costs fifty-eight dollars with a two-year warranty.",
+      "source": "speaking-vocab",
+      "syllables": "FIF-tyeig",
+      "respelling": "FIF-tyeig · /ˈfɪfti eɪt/"
     },
     "figures": {
       "w": "figures",
@@ -5840,6 +6711,17 @@
       "syllables": "fit-ZWIL-lia",
       "respelling": "fit-ZWIL-lia"
     },
+    "five": {
+      "w": "five",
+      "es": "cinco",
+      "pos": "núm.",
+      "ipa": "/faɪv/",
+      "example_en": "That is five dollars and fifteen cents.",
+      "source": "speaking-vocab",
+      "baseWord": true,
+      "syllables": "FIVE",
+      "respelling": "FIVE · /faɪv/ ('v' labiodental (no 'b'))"
+    },
     "fix": {
       "w": "fix",
       "es": "arreglar",
@@ -5847,6 +6729,16 @@
       "colloc": "fix the cause",
       "syllables": "FIX",
       "respelling": "FIX"
+    },
+    "flagged": {
+      "w": "flagged",
+      "es": "marcó",
+      "pos": "verbo",
+      "ipa": "/flæɡd/",
+      "example_en": "I&#x27;ve flagged the driver&#x27;s note and opened an investigation with our local depot.",
+      "source": "speaking-vocab",
+      "syllables": "FLAG-ge",
+      "respelling": "FLAG-ge · /flæɡd/"
     },
     "flanks": {
       "w": "flanks",
@@ -5862,6 +6754,16 @@
       "source": "reading-vocab",
       "syllables": "FLAS-hlig",
       "respelling": "FLAS-hlig ('sh' como pedir silencio)"
+    },
+    "flat": {
+      "w": "flat",
+      "es": "departamento",
+      "pos": "sust.",
+      "ipa": "/flæt/",
+      "example_en": "My flat number is seventy.",
+      "source": "speaking-vocab",
+      "syllables": "FLAT",
+      "respelling": "FLAT · /flæt/"
     },
     "flatmate": {
       "w": "flatmate",
@@ -5904,11 +6806,14 @@
     },
     "floor": {
       "w": "floor",
-      "es": "piso / planta",
-      "source": "reading-vocab",
+      "es": "piso",
+      "source": "speaking-vocab",
       "colloc": "on Floor 2",
+      "pos": "sust.",
+      "ipa": "/flɔːr/",
+      "example_en": "Room thirty-two on the third floor.",
       "syllables": "FLOOR",
-      "respelling": "FLOOR"
+      "respelling": "FLOOR · /flɔːr/"
     },
     "flora": {
       "w": "flora",
@@ -5950,6 +6855,16 @@
       "syllables": "FOE",
       "respelling": "FOE"
     },
+    "fog": {
+      "w": "fog",
+      "es": "niebla",
+      "pos": "sust.",
+      "ipa": "/fɒɡ/",
+      "example_en": "Our evening flight was canceled due to fog, so the airline rebooked us for tomorrow.",
+      "source": "speaking-vocab",
+      "syllables": "FOG",
+      "respelling": "FOG · /fɒɡ/"
+    },
     "folder": {
       "w": "folder",
       "es": "carpeta",
@@ -5957,6 +6872,16 @@
       "colloc": "Downloads folder",
       "syllables": "FOL-de",
       "respelling": "FOL-de"
+    },
+    "folders": {
+      "w": "folders",
+      "es": "carpetas",
+      "pos": "sust.",
+      "ipa": "/ˈfoʊldərz/",
+      "example_en": "You&#x27;ll find the client folders in the shared drive under my handover document.",
+      "source": "speaking-vocab",
+      "syllables": "FOL-der",
+      "respelling": "FOL-der · /ˈfoʊldərz/"
     },
     "follow-up": {
       "w": "follow-up",
@@ -6015,6 +6940,27 @@
       "syllables": "FOR-tnig",
       "respelling": "FOR-tnig"
     },
+    "forty": {
+      "w": "forty",
+      "es": "cuarenta",
+      "pos": "núm.",
+      "ipa": "/ˈfɔːrti/",
+      "example_en": "Size fourteen costs forty dollars on sale today.",
+      "source": "speaking-vocab",
+      "baseWord": true,
+      "syllables": "FOR-ty",
+      "respelling": "FOR-ty · /ˈfɔːrti/"
+    },
+    "forty-eight": {
+      "w": "forty-eight",
+      "es": "cuarenta y ocho",
+      "pos": "núm.",
+      "ipa": "/ˈfɔːrti eɪt/",
+      "example_en": "With the twenty percent discount, it costs forty-eight dollars.",
+      "source": "speaking-vocab",
+      "syllables": "FOR-tyeig",
+      "respelling": "FOR-tyeig · /ˈfɔːrti eɪt/"
+    },
     "forward": {
       "w": "forward",
       "es": "reenviar",
@@ -6022,6 +6968,17 @@
       "colloc": "forward the link",
       "syllables": "FOR-war",
       "respelling": "FOR-war"
+    },
+    "fourteen": {
+      "w": "fourteen",
+      "es": "catorce",
+      "pos": "núm.",
+      "ipa": "/ˌfɔːrˈtiːn/",
+      "example_en": "Size fourteen costs forty dollars on sale today.",
+      "source": "speaking-vocab",
+      "baseWord": true,
+      "syllables": "FOUR-tee",
+      "respelling": "FOUR-tee · /ˌfɔːrˈtiːn/ (vocal larga)"
     },
     "fourth": {
       "w": "fourth",
@@ -6064,11 +7021,14 @@
     },
     "free": {
       "w": "free",
-      "es": "gratis / libre",
-      "source": "reading-vocab",
+      "es": "disponible",
+      "source": "speaking-vocab",
       "colloc": "free Wi-Fi",
+      "pos": "adj.",
+      "ipa": "/friː/",
+      "example_en": "I&#x27;m free on Tuesday afternoon after two, if that works for your team.",
       "syllables": "FREE",
-      "respelling": "FREE (vocal larga)"
+      "respelling": "FREE · /friː/ (vocal larga)"
     },
     "freedom": {
       "w": "freedom",
@@ -6088,11 +7048,14 @@
     },
     "fresh": {
       "w": "fresh",
-      "es": "fresco / natural",
-      "source": "reading-vocab",
+      "es": "fresco",
+      "source": "speaking-vocab",
       "colloc": "fresh milk",
+      "pos": "adj.",
+      "ipa": "/freʃ/",
+      "example_en": "The fresh bread is four fourteen.",
       "syllables": "FRESH",
-      "respelling": "FRESH ('sh' como pedir silencio)"
+      "respelling": "FRESH · /freʃ/ ('sh' como pedir silencio)"
     },
     "friday": {
       "w": "friday",
@@ -6259,11 +7222,14 @@
     },
     "gate": {
       "w": "gate",
-      "es": "puerta de embarque",
-      "source": "reading-vocab",
+      "es": "puerta / acceso",
+      "source": "speaking-vocab",
       "colloc": "Gate 6",
+      "pos": "sust.",
+      "ipa": "/ɡeɪt/",
+      "example_en": "The show starts at six fifteen near gate four.",
       "syllables": "GATE",
-      "respelling": "GATE"
+      "respelling": "GATE · /ɡeɪt/"
     },
     "gather": {
       "w": "gather",
@@ -6288,6 +7254,16 @@
       "source": "cognates",
       "syllables": "GB",
       "respelling": "GB"
+    },
+    "gears": {
+      "w": "gears",
+      "es": "cambios",
+      "pos": "sust.",
+      "ipa": "/ɡɪrz/",
+      "example_en": "I hear a sharp clicking sound whenever I pedal uphill in the lower gears.",
+      "source": "speaking-vocab",
+      "syllables": "GEARS",
+      "respelling": "GEARS · /ɡɪrz/ (vocal larga)"
     },
     "generous": {
       "w": "generous",
@@ -6337,6 +7313,16 @@
       "syllables": "GID-dy",
       "respelling": "GID-dy"
     },
+    "gladly": {
+      "w": "gladly",
+      "es": "con gusto",
+      "pos": "adv.",
+      "ipa": "/ˈɡlædli/",
+      "example_en": "If you cover for me in May, I&#x27;ll gladly cover for you in July.",
+      "source": "speaking-vocab",
+      "syllables": "GLAD-ly",
+      "respelling": "GLAD-ly · /ˈɡlædli/"
+    },
     "glare": {
       "w": "glare",
       "es": "reflejo",
@@ -6346,11 +7332,25 @@
     },
     "go": {
       "w": "go",
-      "es": "ir / seguir",
-      "source": "reading-vocab",
+      "es": "ir / llevar",
+      "source": "speaking-vocab",
       "colloc": "go straight",
+      "pos": "verbo",
+      "ipa": "/ɡoʊ/",
+      "example_en": "To go, please. | Take away, please.",
       "syllables": "GO",
-      "respelling": "GO"
+      "respelling": "GO · /ɡoʊ/"
+    },
+    "good": {
+      "w": "good",
+      "es": "bueno",
+      "pos": "adj.",
+      "ipa": "/ɡʊd/",
+      "example_en": "That is a good price.",
+      "source": "speaking-vocab",
+      "baseWord": true,
+      "syllables": "GOOD",
+      "respelling": "GOOD · /ɡʊd/"
     },
     "grade": {
       "w": "grade",
@@ -6399,6 +7399,26 @@
       "colloc": "express gratitude",
       "syllables": "gra-ti-TU-de",
       "respelling": "gra-ti-TU-de"
+    },
+    "gray": {
+      "w": "gray",
+      "es": "gris",
+      "pos": "adj.",
+      "ipa": "/ɡreɪ/",
+      "example_en": "The blue backpack is heavier than the gray one.",
+      "source": "speaking-vocab",
+      "syllables": "GRAY",
+      "respelling": "GRAY · /ɡreɪ/"
+    },
+    "great": {
+      "w": "great",
+      "es": "genial",
+      "pos": "adj.",
+      "ipa": "/ɡreɪt/",
+      "example_en": "Great! Thank you very much, Hannah.",
+      "source": "speaking-vocab",
+      "syllables": "GREAT",
+      "respelling": "GREAT · /ɡreɪt/ (vocal larga)"
     },
     "green": {
       "w": "green",
@@ -6471,6 +7491,16 @@
       "colloc": "check a guess",
       "syllables": "GUESS",
       "respelling": "GUESS"
+    },
+    "guessing": {
+      "w": "guessing",
+      "es": "adivinando",
+      "pos": "verbo",
+      "ipa": "/ˈɡesɪŋ/",
+      "example_en": "It&#x27;s a six-episode mystery series that keeps you guessing without feeling overly violent.",
+      "source": "speaking-vocab",
+      "syllables": "GUES-sin",
+      "respelling": "GUES-sin · /ˈɡesɪŋ/"
     },
     "guest": {
       "w": "guest",
@@ -6577,6 +7607,16 @@
       "colloc": "a secure handhold",
       "syllables": "HAN-dhol",
       "respelling": "HAN-dhol ('h' suave aspirada)"
+    },
+    "handover": {
+      "w": "handover",
+      "es": "traspaso",
+      "pos": "sust.",
+      "ipa": "/ˈhændoʊvər/",
+      "example_en": "I&#x27;ll finish the monthly budget before I leave and share a clear handover note.",
+      "source": "speaking-vocab",
+      "syllables": "han-DO-ve",
+      "respelling": "han-DO-ve · /ˈhændoʊvər/ ('h' suave aspirada, 'v' labiodental (no 'b'))"
     },
     "haply": {
       "w": "haply",
@@ -6693,9 +7733,12 @@
     "headphones": {
       "w": "headphones",
       "es": "audífonos",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
+      "pos": "sust.",
+      "ipa": "/ˈhedfoʊnz/",
+      "example_en": "I bought these headphones yesterday, and they stopped working.",
       "syllables": "head-PHO-ne",
-      "respelling": "head-PHO-ne ('h' suave aspirada, vocal larga)"
+      "respelling": "head-PHO-ne · /ˈhedfoʊnz/ ('h' suave aspirada, vocal larga)"
     },
     "headword": {
       "w": "headword",
@@ -6720,6 +7763,16 @@
       "colloc": "the heaves of a storm",
       "syllables": "HEA-ve",
       "respelling": "HEA-ve ('h' suave aspirada, 'v' labiodental (no 'b'), vocal larga)"
+    },
+    "heavier": {
+      "w": "heavier",
+      "es": "más pesada",
+      "pos": "adj.",
+      "ipa": "/ˈheviər/",
+      "example_en": "The blue backpack is heavier than the gray one.",
+      "source": "speaking-vocab",
+      "syllables": "HEA-vie",
+      "respelling": "HEA-vie · /ˈheviər/ ('h' suave aspirada, 'v' labiodental (no 'b'), vocal larga)"
     },
     "heifer": {
       "w": "heifer",
@@ -6758,11 +7811,14 @@
     },
     "help": {
       "w": "help",
-      "es": "ayuda",
-      "source": "reading-vocab",
+      "es": "ayudar",
+      "source": "speaking-vocab",
       "colloc": "Help desk",
+      "pos": "verbo",
+      "ipa": "/help/",
+      "example_en": "One kilo of apples, please.",
       "syllables": "HELP",
-      "respelling": "HELP ('h' suave aspirada)"
+      "respelling": "HELP · /help/ ('h' suave aspirada)"
     },
     "helper": {
       "w": "helper",
@@ -6787,6 +7843,17 @@
       "colloc": "drink hemlock",
       "syllables": "HEM-loc",
       "respelling": "HEM-loc ('h' suave aspirada)"
+    },
+    "here": {
+      "w": "here",
+      "es": "aquí",
+      "pos": "adv.",
+      "ipa": "/hɪr/",
+      "example_en": "I am a new student here.",
+      "source": "speaking-vocab",
+      "baseWord": true,
+      "syllables": "HERE",
+      "respelling": "HERE · /hɪr/ ('h' suave aspirada)"
     },
     "hereby": {
       "w": "hereby",
@@ -6940,18 +8007,24 @@
     "hot": {
       "w": "hot",
       "es": "caliente",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "hot room",
+      "pos": "adj.",
+      "ipa": "/hɒt/",
+      "example_en": "I want hot tea, please.",
       "syllables": "HOT",
-      "respelling": "HOT ('h' suave aspirada)"
+      "respelling": "HOT · /hɒt/ ('h' suave aspirada)"
     },
     "hotel": {
       "w": "hotel",
-      "pos": "cognado",
+      "es": "hotel",
+      "pos": "sust.",
+      "ipa": "/hoʊˈtel/",
+      "example_en": "The hotel room is big and clean.",
+      "source": "speaking-vocab",
       "cognate": true,
-      "source": "cognates",
       "syllables": "HO-te",
-      "respelling": "HO-te ('h' suave aspirada)"
+      "respelling": "HO-te · /hoʊˈtel/ ('h' suave aspirada)"
     },
     "hour": {
       "w": "hour",
@@ -6993,6 +8066,17 @@
       "syllables": "HO-ve",
       "respelling": "HO-ve ('h' suave aspirada, 'v' labiodental (no 'b'))"
     },
+    "how": {
+      "w": "how",
+      "es": "cómo / cuánto",
+      "pos": "adv.",
+      "ipa": "/haʊ/",
+      "example_en": "How much is a ticket?",
+      "source": "speaking-vocab",
+      "baseWord": true,
+      "syllables": "HOW",
+      "respelling": "HOW · /haʊ/ ('h' suave aspirada)"
+    },
     "hub": {
       "w": "hub",
       "pos": "cognado",
@@ -7011,11 +8095,14 @@
     },
     "hybrid": {
       "w": "hybrid",
-      "es": "híbrido / mixto",
-      "source": "reading-vocab",
+      "es": "híbrido",
+      "source": "speaking-vocab",
       "colloc": "hybrid role",
+      "pos": "adj.",
+      "ipa": "/ˈhaɪbrɪd/",
+      "example_en": "I&#x27;d love to join because I enjoy hybrid teamwork and solving real logistics problems.",
       "syllables": "HYB-ri",
-      "respelling": "HYB-ri ('h' suave aspirada)"
+      "respelling": "HYB-ri · /ˈhaɪbrɪd/ ('h' suave aspirada)"
     },
     "hymns": {
       "w": "hymns",
@@ -7210,13 +8297,26 @@
       "syllables": "in-cli-NA-tio",
       "respelling": "in-cli-NA-tio"
     },
+    "include": {
+      "w": "include",
+      "es": "incluir",
+      "pos": "verbo",
+      "ipa": "/ɪnˈkluːd/",
+      "example_en": "Does thirty-four dollars include the ten percent tip?",
+      "source": "speaking-vocab",
+      "syllables": "in-CLU-de",
+      "respelling": "in-CLU-de · /ɪnˈkluːd/"
+    },
     "included": {
       "w": "included",
-      "pos": "cognado",
+      "es": "incluido",
+      "pos": "adj.",
+      "ipa": "/ɪnˈkluːdɪd/",
+      "example_en": "Is breakfast included in the price of the room?",
+      "source": "speaking-vocab",
       "cognate": true,
-      "source": "cognates",
       "syllables": "in-CLU-de",
-      "respelling": "in-CLU-de"
+      "respelling": "in-CLU-de · /ɪnˈkluːdɪd/"
     },
     "inconvenience": {
       "w": "inconvenience",
@@ -7357,10 +8457,13 @@
     "ingredients": {
       "w": "ingredients",
       "es": "ingredientes",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "the cost of ingredients",
+      "pos": "sust.",
+      "ipa": "/ɪnˈɡriːdiənts/",
+      "example_en": "Our waiter checked the ingredients and brought fresh bread.",
       "syllables": "in-GRE-dien",
-      "respelling": "in-GRE-dien"
+      "respelling": "in-GRE-dien · /ɪnˈɡriːdiənts/"
     },
     "inhuman": {
       "w": "inhuman",
@@ -7393,6 +8496,16 @@
       "colloc": "a grave inscription",
       "syllables": "in-SCRIP-tio",
       "respelling": "in-SCRIP-tio"
+    },
+    "inside": {
+      "w": "inside",
+      "es": "adentro",
+      "pos": "adv.",
+      "ipa": "/ɪnˈsaɪd/",
+      "example_en": "If it rains tomorrow, we are going to stay inside.",
+      "source": "speaking-vocab",
+      "syllables": "in-SI-de",
+      "respelling": "in-SI-de · /ɪnˈsaɪd/"
     },
     "insight": {
       "w": "insight",
@@ -7683,6 +8796,16 @@
       "syllables": "in-ven-TO-ry",
       "respelling": "in-ven-TO-ry ('v' labiodental (no 'b'))"
     },
+    "investigation": {
+      "w": "investigation",
+      "es": "investigación",
+      "pos": "sust.",
+      "ipa": "/ɪnˌvestɪˈɡeɪʃən/",
+      "example_en": "I&#x27;ve opened an investigation because the parcel was left at the wrong building.",
+      "source": "speaking-vocab",
+      "syllables": "in-ves-ti-GA-tio",
+      "respelling": "in-ves-ti-GA-tio · /ɪnˌvestɪˈɡeɪʃən/ ('v' labiodental (no 'b'))"
+    },
     "invitation": {
       "w": "invitation",
       "es": "invitación",
@@ -7745,6 +8868,16 @@
       "syllables": "IS-sue",
       "respelling": "IS-sue"
     },
+    "issues": {
+      "w": "issues",
+      "es": "problemas",
+      "pos": "sust.",
+      "ipa": "/ˈɪʃuːz/",
+      "example_en": "Yes, I&#x27;ve logged into both my email and the shared calendar without any issues.",
+      "source": "speaking-vocab",
+      "syllables": "IS-sue",
+      "respelling": "IS-sue · /ˈɪʃuːz/"
+    },
     "item": {
       "w": "item",
       "es": "artículo / producto",
@@ -7771,11 +8904,14 @@
     },
     "jacket": {
       "w": "jacket",
-      "pos": "cognado",
+      "es": "chaqueta",
+      "pos": "sust.",
+      "ipa": "/ˈdʒækɪt/",
+      "example_en": "I bought a warm jacket to wear this winter.",
+      "source": "speaking-vocab",
       "cognate": true,
-      "source": "cognates",
       "syllables": "JAC-ke",
-      "respelling": "JAC-ke"
+      "respelling": "JAC-ke · /ˈdʒækɪt/"
     },
     "jane": {
       "w": "jane",
@@ -7866,11 +9002,14 @@
     },
     "july": {
       "w": "july",
-      "pos": "cognado",
+      "es": "julio",
+      "pos": "sust.",
+      "ipa": "/dʒuˈlaɪ/",
+      "example_en": "If you cover for me in May, I&#x27;ll gladly cover for you in July.",
+      "source": "speaking-vocab",
       "cognate": true,
-      "source": "cognates",
       "syllables": "JULY",
-      "respelling": "JULY"
+      "respelling": "JULY · /dʒuˈlaɪ/"
     },
     "june": {
       "w": "june",
@@ -7920,6 +9059,16 @@
       "syllables": "key-HO-le",
       "respelling": "key-HO-le"
     },
+    "kilo": {
+      "w": "kilo",
+      "es": "kilo",
+      "pos": "sust.",
+      "ipa": "/ˈkiːloʊ/",
+      "example_en": "I will take one kilo, please.",
+      "source": "speaking-vocab",
+      "syllables": "KILO",
+      "respelling": "KILO · /ˈkiːloʊ/"
+    },
     "kilogram": {
       "w": "kilogram",
       "pos": "cognado",
@@ -7947,10 +9096,13 @@
     "kitchen": {
       "w": "kitchen",
       "es": "cocina",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "small kitchen",
+      "pos": "sust.",
+      "ipa": "/ˈkɪtʃɪn/",
+      "example_en": "Our kitchen prepared a fresh dish without any nuts.",
       "syllables": "KIT-che",
-      "respelling": "KIT-che"
+      "respelling": "KIT-che · /ˈkɪtʃɪn/"
     },
     "lab": {
       "w": "lab",
@@ -8003,9 +9155,12 @@
     "lake": {
       "w": "lake",
       "es": "lago",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
+      "pos": "sust.",
+      "ipa": "/leɪk/",
+      "example_en": "We left early and walked around the lake.",
       "syllables": "LAKE",
-      "respelling": "LAKE"
+      "respelling": "LAKE · /leɪk/"
     },
     "lament": {
       "w": "lament",
@@ -8040,12 +9195,25 @@
     },
     "large": {
       "w": "large",
-      "es": "grande (NO largo)",
-      "source": "reading-vocab",
+      "es": "grande",
+      "source": "speaking-vocab",
       "colloc": "large room",
       "note": "Largo se dice 'long'.",
+      "pos": "adj.",
+      "ipa": "/lɑːrdʒ/",
+      "example_en": "One large coffee and one muffin.",
       "syllables": "LAR-ge",
-      "respelling": "LAR-ge"
+      "respelling": "LAR-ge · /lɑːrdʒ/"
+    },
+    "larger": {
+      "w": "larger",
+      "es": "más grande",
+      "pos": "adj.",
+      "ipa": "/ˈlɑːrdʒər/",
+      "example_en": "I returned the small coat and got a larger one.",
+      "source": "speaking-vocab",
+      "syllables": "LAR-ge",
+      "respelling": "LAR-ge · /ˈlɑːrdʒər/"
     },
     "lash": {
       "w": "lash",
@@ -8057,11 +9225,14 @@
     },
     "last": {
       "w": "last",
-      "es": "último (Last Name = apellido)",
-      "source": "reading-vocab",
+      "es": "pasado",
+      "source": "speaking-vocab",
       "colloc": "Last Name",
+      "pos": "adj.",
+      "ipa": "/læst/",
+      "example_en": "Here is my receipt from last Tuesday afternoon.",
       "syllables": "LAST",
-      "respelling": "LAST"
+      "respelling": "LAST · /læst/"
     },
     "lasting": {
       "w": "lasting",
@@ -8071,13 +9242,26 @@
       "syllables": "LAS-tin",
       "respelling": "LAS-tin"
     },
+    "lasts": {
+      "w": "lasts",
+      "es": "dura",
+      "pos": "verbo",
+      "ipa": "/lɑːsts/",
+      "example_en": "You should watch this six-part detective show; each episode lasts forty minutes.",
+      "source": "speaking-vocab",
+      "syllables": "LASTS",
+      "respelling": "LASTS · /lɑːsts/"
+    },
     "late": {
       "w": "late",
-      "es": "tarde",
-      "source": "reading-vocab",
+      "es": "tardío",
+      "source": "speaking-vocab",
       "colloc": "too late",
+      "pos": "adj.",
+      "ipa": "/leɪt/",
+      "example_en": "They wouldn&#x27;t let us check our bags until the late boarding gate finally opened.",
       "syllables": "LATE",
-      "respelling": "LATE"
+      "respelling": "LATE · /leɪt/"
     },
     "latency": {
       "w": "latency",
@@ -8151,13 +9335,26 @@
       "syllables": "LEA-ne",
       "respelling": "LEA-ne (vocal larga)"
     },
+    "leather": {
+      "w": "leather",
+      "es": "cuero",
+      "pos": "sust.",
+      "ipa": "/ˈleðər/",
+      "example_en": "This cheap bag is thinner than the leather model.",
+      "source": "speaking-vocab",
+      "syllables": "LEAT-he",
+      "respelling": "LEAT-he · /ˈleðər/ ('th' con lengua entre dientes, vocal larga)"
+    },
     "leave": {
       "w": "leave",
-      "es": "salir / partir",
-      "source": "reading-vocab",
+      "es": "salir",
+      "source": "speaking-vocab",
       "colloc": "leaves at 08:15",
+      "pos": "verbo",
+      "ipa": "/liːv/",
+      "example_en": "Thanks for the hotel voucher; what time does the morning shuttle leave for terminal A?",
       "syllables": "LEA-ve",
-      "respelling": "LEA-ve ('v' labiodental (no 'b'), vocal larga)"
+      "respelling": "LEA-ve · /liːv/ ('v' labiodental (no 'b'), vocal larga)"
     },
     "lecture": {
       "w": "lecture",
@@ -8170,12 +9367,15 @@
     },
     "left": {
       "w": "left",
-      "es": "izquierda",
-      "source": "reading-vocab",
+      "es": "salió",
+      "source": "speaking-vocab",
       "colloc": "on the left",
+      "pos": "verbo",
+      "ipa": "/left/",
+      "example_en": "We left early and walked around the lake.",
       "baseWord": true,
       "syllables": "LEFT",
-      "respelling": "LEFT"
+      "respelling": "LEFT · /left/"
     },
     "legibility": {
       "w": "legibility",
@@ -8233,6 +9433,16 @@
       "colloc": "natural light",
       "syllables": "LIGHT",
       "respelling": "LIGHT"
+    },
+    "lighter": {
+      "w": "lighter",
+      "es": "más liviana",
+      "pos": "adj.",
+      "ipa": "/ˈlaɪtər/",
+      "example_en": "The green backpack is lighter than the black one.",
+      "source": "speaking-vocab",
+      "syllables": "LIG-hte",
+      "respelling": "LIG-hte · /ˈlaɪtər/"
     },
     "lima": {
       "w": "lima",
@@ -8322,6 +9532,16 @@
       "syllables": "LI-ter",
       "respelling": "LI-ter"
     },
+    "little": {
+      "w": "little",
+      "es": "poco",
+      "pos": "adj.",
+      "ipa": "/ˈlɪtl/",
+      "example_en": "Just a little milk, please.",
+      "source": "speaking-vocab",
+      "syllables": "LIT-tle",
+      "respelling": "LIT-tle · /ˈlɪtl/"
+    },
     "live": {
       "w": "live",
       "es": "vivir",
@@ -8357,6 +9577,16 @@
       "syllables": "LI-vin",
       "respelling": "LI-vin ('v' labiodental (no 'b'))"
     },
+    "loaf": {
+      "w": "loaf",
+      "es": "pieza / hogaza",
+      "pos": "sust.",
+      "ipa": "/loʊf/",
+      "example_en": "Yes, one loaf of bread, please.",
+      "source": "speaking-vocab",
+      "syllables": "LOAF",
+      "respelling": "LOAF · /loʊf/"
+    },
     "lobby": {
       "w": "lobby",
       "es": "vestíbulo / recepción",
@@ -8373,6 +9603,16 @@
       "syllables": "LO-ca",
       "respelling": "LO-ca"
     },
+    "locker": {
+      "w": "locker",
+      "es": "casillero",
+      "pos": "sust.",
+      "ipa": "/ˈlɑːkər/",
+      "example_en": "The locker number is eighteen.",
+      "source": "speaking-vocab",
+      "syllables": "LOC-ke",
+      "respelling": "LOC-ke · /ˈlɑːkər/"
+    },
     "locks": {
       "w": "locks",
       "es": "cerraduras",
@@ -8381,6 +9621,16 @@
       "baseWord": true,
       "syllables": "LOCKS",
       "respelling": "LOCKS"
+    },
+    "logistics": {
+      "w": "logistics",
+      "es": "logística",
+      "pos": "sust.",
+      "ipa": "/ləˈdʒɪstɪks/",
+      "example_en": "I&#x27;ve worked as a junior data analyst for three years at a logistics company.",
+      "source": "speaking-vocab",
+      "syllables": "lo-GIS-tic",
+      "respelling": "lo-GIS-tic · /ləˈdʒɪstɪks/"
     },
     "logos": {
       "w": "logos",
@@ -8416,12 +9666,15 @@
     },
     "loose": {
       "w": "loose",
-      "es": "suelta",
-      "source": "reading-vocab",
+      "es": "suelto",
+      "source": "speaking-vocab",
       "colloc": "a loose leg",
+      "pos": "adj.",
+      "ipa": "/luːs/",
+      "example_en": "It sounds like a loose bottom bracket, which we can tighten in about twenty minutes.",
       "baseWord": true,
       "syllables": "LOO-se",
-      "respelling": "LOO-se"
+      "respelling": "LOO-se · /luːs/"
     },
     "loth": {
       "w": "loth",
@@ -8474,10 +9727,13 @@
     "luggage": {
       "w": "luggage",
       "es": "equipaje",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "carry-on luggage",
+      "pos": "sust.",
+      "ipa": "/ˈlʌɡɪdʒ/",
+      "example_en": "We moved your luggage to room two hundred four.",
       "syllables": "lug-GA-ge",
-      "respelling": "lug-GA-ge"
+      "respelling": "lug-GA-ge · /ˈlʌɡɪdʒ/"
     },
     "luis": {
       "w": "luis",
@@ -8551,6 +9807,16 @@
       "syllables": "MAI-de",
       "respelling": "MAI-de"
     },
+    "main": {
+      "w": "main",
+      "es": "principal",
+      "pos": "adj.",
+      "ipa": "/meɪn/",
+      "example_en": "It is near the main exit.",
+      "source": "speaking-vocab",
+      "syllables": "MAIN",
+      "respelling": "MAIN · /meɪn/"
+    },
     "maintenance": {
       "w": "maintenance",
       "es": "mantenimiento",
@@ -8601,11 +9867,14 @@
     },
     "managed": {
       "w": "managed",
-      "es": "logró, no administró",
-      "source": "reading-vocab",
+      "es": "gestionó",
+      "source": "speaking-vocab",
       "colloc": "manage to get a seat",
+      "pos": "verbo",
+      "ipa": "/ˈmænɪdʒd/",
+      "example_en": "I&#x27;ve managed customer support tickets and trained new teammates for two years.",
       "syllables": "ma-NA-ge",
-      "respelling": "ma-NA-ge"
+      "respelling": "ma-NA-ge · /ˈmænɪdʒd/"
     },
     "mane": {
       "w": "mane",
@@ -8691,10 +9960,23 @@
     "market": {
       "w": "market",
       "es": "mercado",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "fresh market",
+      "pos": "sust.",
+      "ipa": "/ˈmɑːrkɪt/",
+      "example_en": "On Saturday I went to the market with my sister.",
       "syllables": "MAR-ke",
-      "respelling": "MAR-ke"
+      "respelling": "MAR-ke · /ˈmɑːrkɪt/"
+    },
+    "markets": {
+      "w": "markets",
+      "es": "mercados",
+      "pos": "sust.",
+      "ipa": "/ˈmɑːrkɪts/",
+      "example_en": "I&#x27;d recommend Valdivia because the rivers, green parks, and local markets are wonderful.",
+      "source": "speaking-vocab",
+      "syllables": "MAR-ket",
+      "respelling": "MAR-ket · /ˈmɑːrkɪts/"
     },
     "marks": {
       "w": "marks",
@@ -8857,27 +10139,36 @@
     },
     "medical": {
       "w": "medical",
-      "pos": "cognado",
+      "es": "médica",
+      "pos": "adj.",
+      "ipa": "/ˈmedɪkl/",
+      "example_en": "I need to change my medical appointment to Monday.",
+      "source": "speaking-vocab",
       "cognate": true,
-      "source": "cognates",
       "syllables": "me-DI-ca",
-      "respelling": "me-DI-ca"
+      "respelling": "me-DI-ca · /ˈmedɪkl/"
     },
     "medicine": {
       "w": "medicine",
-      "es": "medicamento",
-      "source": "reading-vocab",
+      "es": "remedio",
+      "source": "speaking-vocab",
       "colloc": "take medicine",
+      "pos": "sust.",
+      "ipa": "/ˈmedɪsn/",
+      "example_en": "I still feel tired after taking my medicine.",
       "syllables": "me-di-CI-ne",
-      "respelling": "me-di-CI-ne"
+      "respelling": "me-di-CI-ne · /ˈmedɪsn/"
     },
     "medium": {
       "w": "medium",
-      "pos": "cognado",
+      "es": "mediana",
+      "pos": "adj.",
+      "ipa": "/ˈmiːdiəm/",
+      "example_en": "I tried the medium shirt, and it felt comfortable.",
+      "source": "speaking-vocab",
       "cognate": true,
-      "source": "cognates",
       "syllables": "ME-diu",
-      "respelling": "ME-diu"
+      "respelling": "ME-diu · /ˈmiːdiəm/"
     },
     "meek": {
       "w": "meek",
@@ -8889,12 +10180,12 @@
     },
     "meet": {
       "w": "meet",
-      "es": "conocer",
+      "es": "juntarse",
       "source": "speaking-vocab",
       "colloc": "meet today",
       "pos": "verbo",
       "ipa": "/miːt/",
-      "example_en": "Nice to meet you!",
+      "example_en": "What time are we going to meet on Saturday?",
       "syllables": "MEET",
       "respelling": "meet → 'míit' (i larga y tensa, distinta de 'mit')"
     },
@@ -8973,11 +10264,14 @@
     },
     "message": {
       "w": "message",
-      "es": "mensaje",
-      "source": "reading-vocab",
+      "es": "escribir / enviar mensaje",
+      "source": "speaking-vocab",
       "colloc": "new message",
+      "pos": "verbo",
+      "ipa": "/ˈmesɪdʒ/",
+      "example_en": "If you have any questions about the workflow, message me in the team channel.",
       "syllables": "mes-SA-ge",
-      "respelling": "mes-SA-ge"
+      "respelling": "mes-SA-ge · /ˈmesɪdʒ/"
     },
     "metadata": {
       "w": "metadata",
@@ -9030,10 +10324,13 @@
     "milk": {
       "w": "milk",
       "es": "leche",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "some milk",
+      "pos": "sust.",
+      "ipa": "/mɪlk/",
+      "example_en": "Just a little milk, please.",
       "syllables": "MILK",
-      "respelling": "MILK"
+      "respelling": "MILK · /mɪlk/"
     },
     "mineral": {
       "w": "mineral",
@@ -9070,12 +10367,15 @@
     },
     "minutes": {
       "w": "minutes",
-      "es": "acta",
-      "source": "reading-vocab",
+      "es": "minutos",
+      "source": "speaking-vocab",
       "colloc": "publish the minutes",
+      "pos": "sust.",
+      "ipa": "/ˈmɪnɪts/",
+      "example_en": "Walk three blocks, and you will see it in five minutes.",
       "cognate": true,
       "syllables": "mi-NU-te",
-      "respelling": "mi-NU-te"
+      "respelling": "mi-NU-te · /ˈmɪnɪts/"
     },
     "mirth": {
       "w": "mirth",
@@ -9176,10 +10476,13 @@
     "monday": {
       "w": "monday",
       "es": "lunes",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "on Monday",
+      "pos": "sust.",
+      "ipa": "/ˈmʌndeɪ/",
+      "example_en": "I need to change my medical appointment to Monday.",
       "syllables": "MON-day",
-      "respelling": "MON-day"
+      "respelling": "MON-day · /ˈmʌndeɪ/"
     },
     "monitor": {
       "w": "monitor",
@@ -9256,6 +10559,16 @@
       "syllables": "mor-ti-fi-CA-tio",
       "respelling": "mor-ti-fi-CA-tio"
     },
+    "mostly": {
+      "w": "mostly",
+      "es": "mayormente",
+      "pos": "adv.",
+      "ipa": "/ˈmoʊstli/",
+      "example_en": "The modem drops the signal every evening; actually, it happens mostly after eight.",
+      "source": "speaking-vocab",
+      "syllables": "MOS-tly",
+      "respelling": "MOS-tly · /ˈmoʊstli/"
+    },
     "mother": {
       "w": "mother",
       "es": "madre / mamá",
@@ -9312,6 +10625,26 @@
       "syllables": "MOUR-nin",
       "respelling": "MOUR-nin"
     },
+    "move": {
+      "w": "move",
+      "es": "cambiarse",
+      "pos": "verbo",
+      "ipa": "/muːv/",
+      "example_en": "Could I move to a quiet room in back?",
+      "source": "speaking-vocab",
+      "syllables": "MOVE",
+      "respelling": "MOVE · /muːv/ ('v' labiodental (no 'b'))"
+    },
+    "moved": {
+      "w": "moved",
+      "es": "se cambió",
+      "pos": "verbo",
+      "ipa": "/muːvd/",
+      "example_en": "I moved to a quieter room on the third floor.",
+      "source": "speaking-vocab",
+      "syllables": "MO-ve",
+      "respelling": "MO-ve · /muːvd/ ('v' labiodental (no 'b'))"
+    },
     "movement": {
       "w": "movement",
       "es": "traslado",
@@ -9319,6 +10652,16 @@
       "colloc": "the movement of fossils",
       "syllables": "mo-VE-men",
       "respelling": "mo-VE-men ('v' labiodental (no 'b'))"
+    },
+    "movie": {
+      "w": "movie",
+      "es": "película",
+      "pos": "sust.",
+      "ipa": "/ˈmuːvi/",
+      "example_en": "We are going to watch a movie on Saturday.",
+      "source": "speaking-vocab",
+      "syllables": "MO-vie",
+      "respelling": "MO-vie · /ˈmuːvi/ ('v' labiodental (no 'b'))"
     },
     "moving": {
       "w": "moving",
@@ -9343,6 +10686,27 @@
       "colloc": "Mrs Joe Gargery",
       "syllables": "MRS",
       "respelling": "MRS"
+    },
+    "much": {
+      "w": "much",
+      "es": "cuánto",
+      "pos": "adv.",
+      "ipa": "/mʌtʃ/",
+      "example_en": "How much is it today?",
+      "source": "speaking-vocab",
+      "baseWord": true,
+      "syllables": "MUCH",
+      "respelling": "MUCH · /mʌtʃ/"
+    },
+    "muffin": {
+      "w": "muffin",
+      "es": "panecillo / muffin",
+      "pos": "sust.",
+      "ipa": "/ˈmʌfɪn/",
+      "example_en": "One large coffee and one muffin.",
+      "source": "speaking-vocab",
+      "syllables": "MUF-fi",
+      "respelling": "MUF-fi · /ˈmʌfɪn/"
     },
     "multiple-choice": {
       "w": "multiple-choice",
@@ -9378,11 +10742,14 @@
     },
     "museum": {
       "w": "museum",
-      "pos": "cognado",
+      "es": "museo",
+      "pos": "sust.",
+      "ipa": "/mjuːˈziːəm/",
+      "example_en": "We are going to visit the museum on Sunday morning.",
+      "source": "speaking-vocab",
       "cognate": true,
-      "source": "cognates",
       "syllables": "MU-seu",
-      "respelling": "MU-seu"
+      "respelling": "MU-seu · /mjuːˈziːəm/"
     },
     "music": {
       "w": "music",
@@ -9497,10 +10864,13 @@
     "need": {
       "w": "need",
       "es": "necesitar",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "we need milk",
+      "pos": "verbo",
+      "ipa": "/niːd/",
+      "example_en": "It is a bit tight, so I need medium.",
       "syllables": "NEED",
-      "respelling": "NEED (vocal larga)"
+      "respelling": "NEED · /niːd/ (vocal larga)"
     },
     "neighbor": {
       "w": "neighbor",
@@ -9592,6 +10962,38 @@
       "syllables": "nig-htin-GA-le",
       "respelling": "nig-htin-GA-le"
     },
+    "nights": {
+      "w": "nights",
+      "es": "noches",
+      "pos": "sust.",
+      "ipa": "/naɪts/",
+      "example_en": "We booked three nights, and checkout is at eleven.",
+      "source": "speaking-vocab",
+      "syllables": "NIGHTS",
+      "respelling": "NIGHTS · /naɪts/"
+    },
+    "nine": {
+      "w": "nine",
+      "es": "nueve",
+      "pos": "núm.",
+      "ipa": "/naɪn/",
+      "example_en": "Our class is at nine fifteen.",
+      "source": "speaking-vocab",
+      "baseWord": true,
+      "syllables": "NINE",
+      "respelling": "NINE · /naɪn/"
+    },
+    "nineteen": {
+      "w": "nineteen",
+      "es": "diecinueve",
+      "pos": "núm.",
+      "ipa": "/ˌnaɪnˈtiːn/",
+      "example_en": "The ticket cost nineteen dollars for the two-thirty train.",
+      "source": "speaking-vocab",
+      "baseWord": true,
+      "syllables": "ni-NE-tee",
+      "respelling": "ni-NE-tee · /ˌnaɪnˈtiːn/ (vocal larga)"
+    },
     "noise": {
       "w": "noise",
       "es": "ruido",
@@ -9599,6 +11001,16 @@
       "colloc": "loud noise",
       "syllables": "NOI-se",
       "respelling": "NOI-se"
+    },
+    "noisy": {
+      "w": "noisy",
+      "es": "ruidoso",
+      "pos": "adj.",
+      "ipa": "/ˈnɔɪzi/",
+      "example_en": "My room is noisy, so I want a quieter one.",
+      "source": "speaking-vocab",
+      "syllables": "NOI-sy",
+      "respelling": "NOI-sy · /ˈnɔɪzi/"
     },
     "non-stop": {
       "w": "non-stop",
@@ -9634,12 +11046,25 @@
     },
     "notice": {
       "w": "notice",
-      "es": "aviso / letrero (NO noticia)",
-      "source": "reading-vocab",
+      "es": "aviso previo",
+      "source": "speaking-vocab",
       "colloc": "read the notice",
       "note": "Noticia periodística se dice &#x27;news&#x27;.",
+      "pos": "sust.",
+      "ipa": "/ˈnoʊtɪs/",
+      "example_en": "I&#x27;d need two weeks&#x27; notice, though I could start earlier if the team prefers.",
       "syllables": "no-TI-ce",
-      "respelling": "no-TI-ce"
+      "respelling": "no-TI-ce · /ˈnoʊtɪs/"
+    },
+    "noticed": {
+      "w": "noticed",
+      "es": "notó",
+      "pos": "verbo",
+      "ipa": "/ˈnoʊtɪst/",
+      "example_en": "We tested the box and noticed a small crack.",
+      "source": "speaking-vocab",
+      "syllables": "no-TI-ce",
+      "respelling": "no-TI-ce · /ˈnoʊtɪst/"
     },
     "notification": {
       "w": "notification",
@@ -9658,6 +11083,16 @@
       "syllables": "no-ti-fi-CA-tion",
       "respelling": "no-ti-fi-CA-tion"
     },
+    "notified": {
+      "w": "notified",
+      "es": "avisó",
+      "pos": "verbo",
+      "ipa": "/ˈnoʊtɪfaɪd/",
+      "example_en": "I&#x27;ve already blocked those three days on the team calendar and notified our manager.",
+      "source": "speaking-vocab",
+      "syllables": "no-TI-fie",
+      "respelling": "no-TI-fie · /ˈnoʊtɪfaɪd/"
+    },
     "notwithstanding": {
       "w": "notwithstanding",
       "es": "no obstante",
@@ -9674,6 +11109,17 @@
       "syllables": "no-VEM-be",
       "respelling": "no-VEM-be ('v' labiodental (no 'b'))"
     },
+    "now": {
+      "w": "now",
+      "es": "ahora",
+      "pos": "adv.",
+      "ipa": "/naʊ/",
+      "example_en": "It is eight forty-five now.",
+      "source": "speaking-vocab",
+      "baseWord": true,
+      "syllables": "NOW",
+      "respelling": "NOW · /naʊ/"
+    },
     "numb": {
       "w": "numb",
       "es": "entumecido, insensible",
@@ -9685,10 +11131,13 @@
     "number": {
       "w": "number",
       "es": "número",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "desk number",
+      "pos": "sust.",
+      "ipa": "/ˈnʌmbər/",
+      "example_en": "My apartment number is seventeen.",
       "syllables": "NUM-be",
-      "respelling": "NUM-be"
+      "respelling": "NUM-be · /ˈnʌmbər/"
     },
     "numberless": {
       "w": "numberless",
@@ -9713,6 +11162,26 @@
       "source": "cognates",
       "syllables": "nut-RI-tio",
       "respelling": "nut-RI-tio"
+    },
+    "nuts": {
+      "w": "nuts",
+      "es": "frutos secos",
+      "pos": "sust.",
+      "ipa": "/nʌts/",
+      "example_en": "I am allergic to nuts, so please check the sauce.",
+      "source": "speaking-vocab",
+      "syllables": "NUTS",
+      "respelling": "NUTS · /nʌts/"
+    },
+    "o&#x27;clock": {
+      "w": "o&#x27;clock",
+      "es": "en punto",
+      "pos": "adv.",
+      "ipa": "/əˈklɒk/",
+      "example_en": "I am going to the park at three o&#x27;clock.",
+      "source": "speaking-vocab",
+      "syllables": "OX-cloc",
+      "respelling": "OX-cloc · /əˈklɒk/"
     },
     "o'er": {
       "w": "o'er",
@@ -9804,11 +11273,14 @@
     },
     "office": {
       "w": "office",
-      "pos": "cognado",
+      "es": "oficina",
+      "pos": "sust.",
+      "ipa": "/ˈɒfɪs/",
+      "example_en": "Could you tell me how many days the team works from the office each week?",
+      "source": "speaking-vocab",
       "cognate": true,
-      "source": "cognates",
       "syllables": "of-FI-ce",
-      "respelling": "of-FI-ce"
+      "respelling": "of-FI-ce · /ˈɒfɪs/"
     },
     "official": {
       "w": "official",
@@ -9850,6 +11322,16 @@
       "syllables": "o-MIS-sio",
       "respelling": "o-MIS-sio"
     },
+    "onboarding": {
+      "w": "onboarding",
+      "es": "inducción",
+      "pos": "sust.",
+      "ipa": "/ˈɒnbɔːrdɪŋ/",
+      "example_en": "I&#x27;m going to read the onboarding guide and shadow a senior colleague this morning.",
+      "source": "speaking-vocab",
+      "syllables": "on-BOAR-din",
+      "respelling": "on-BOAR-din · /ˈɒnbɔːrdɪŋ/"
+    },
     "one-way": {
       "w": "one-way",
       "es": "unidireccional",
@@ -9873,6 +11355,16 @@
       "colloc": "open from 8 to 18",
       "syllables": "OPEN",
       "respelling": "OPEN"
+    },
+    "opened": {
+      "w": "opened",
+      "es": "abrió",
+      "pos": "verbo",
+      "ipa": "/ˈoʊpənd/",
+      "example_en": "The screen did not turn on when I opened the box.",
+      "source": "speaking-vocab",
+      "syllables": "o-PE-ne",
+      "respelling": "o-PE-ne · /ˈoʊpənd/"
     },
     "operational": {
       "w": "operational",
@@ -9947,6 +11439,16 @@
       "syllables": "OR-de",
       "respelling": "OR-de"
     },
+    "ordered": {
+      "w": "ordered",
+      "es": "pidió",
+      "pos": "verbo",
+      "ipa": "/ˈɔːrdərd/",
+      "example_en": "I ordered tomato soup with toasted bread today.",
+      "source": "speaking-vocab",
+      "syllables": "or-DE-re",
+      "respelling": "or-DE-re · /ˈɔːrdərd/"
+    },
     "org": {
       "w": "org",
       "pos": "cognado",
@@ -10020,6 +11522,16 @@
       "syllables": "out-LI-ne",
       "respelling": "out-LI-ne"
     },
+    "outside": {
+      "w": "outside",
+      "es": "afuera",
+      "pos": "adv.",
+      "ipa": "/ˌaʊtˈsaɪd/",
+      "example_en": "Look at the rain outside.",
+      "source": "speaking-vocab",
+      "syllables": "out-SI-de",
+      "respelling": "out-SI-de · /ˌaʊtˈsaɪd/"
+    },
     "outstretched": {
       "w": "outstretched",
       "es": "extendido",
@@ -10051,6 +11563,16 @@
       "colloc": "overlook the cost of a repair",
       "syllables": "o-VER-look",
       "respelling": "o-VER-look ('v' labiodental (no 'b'))"
+    },
+    "overnight": {
+      "w": "overnight",
+      "es": "nocturno / de noche",
+      "pos": "adj.",
+      "ipa": "/ˌoʊvərˈnaɪt/",
+      "example_en": "Since the delay is overnight, could you provide a hotel voucher and a meal credit?",
+      "source": "speaking-vocab",
+      "syllables": "o-VER-nig",
+      "respelling": "o-VER-nig · /ˌoʊvərˈnaɪt/ ('v' labiodental (no 'b'))"
     },
     "overrepresentation": {
       "w": "overrepresentation",
@@ -10142,9 +11664,12 @@
     "pair": {
       "w": "pair",
       "es": "par",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
+      "pos": "sust.",
+      "ipa": "/per/",
+      "example_en": "Here is my receipt, and I want a new pair.",
       "syllables": "PAIR",
-      "respelling": "PAIR"
+      "respelling": "PAIR · /per/"
     },
     "palsy": {
       "w": "palsy",
@@ -10194,6 +11719,16 @@
       "syllables": "pa-rap-HRA-se",
       "respelling": "pa-rap-HRA-se"
     },
+    "parcel": {
+      "w": "parcel",
+      "es": "paquete",
+      "pos": "sust.",
+      "ipa": "/ˈpɑːrsl/",
+      "example_en": "My tracking page says the parcel was delivered, yet I haven&#x27;t received anything.",
+      "source": "speaking-vocab",
+      "syllables": "PAR-ce",
+      "respelling": "PAR-ce · /ˈpɑːrsl/"
+    },
     "parching": {
       "w": "parching",
       "es": "abrasador, que reseca",
@@ -10237,11 +11772,14 @@
     },
     "park": {
       "w": "park",
-      "pos": "cognado",
+      "es": "parque",
+      "pos": "sust.",
+      "ipa": "/pɑːrk/",
+      "example_en": "I am going to the park at three o&#x27;clock.",
+      "source": "speaking-vocab",
       "cognate": true,
-      "source": "cognates",
       "syllables": "PARK",
-      "respelling": "PARK"
+      "respelling": "PARK · /pɑːrk/"
     },
     "parking": {
       "w": "parking",
@@ -10325,11 +11863,14 @@
     },
     "past": {
       "w": "past",
-      "es": "pasando / más allá de",
-      "source": "reading-vocab",
+      "es": "pasando",
+      "source": "speaking-vocab",
       "colloc": "go past the market",
+      "pos": "prep.",
+      "ipa": "/pɑːst/",
+      "example_en": "Walk past the pharmacy and turn left at the bridge.",
       "syllables": "PAST",
-      "respelling": "PAST"
+      "respelling": "PAST · /pɑːst/"
     },
     "pasta": {
       "w": "pasta",
@@ -10426,6 +11967,26 @@
       "source": "cognates",
       "syllables": "PDFS",
       "respelling": "PDFS"
+    },
+    "peaceful": {
+      "w": "peaceful",
+      "es": "tranquilo",
+      "pos": "adj.",
+      "ipa": "/ˈpiːsfl/",
+      "example_en": "I&#x27;d recommend visiting the botanical garden because it&#x27;s peaceful and easy to reach.",
+      "source": "speaking-vocab",
+      "syllables": "pea-CE-fu",
+      "respelling": "pea-CE-fu · /ˈpiːsfl/ (vocal larga)"
+    },
+    "peanuts": {
+      "w": "peanuts",
+      "es": "maní",
+      "pos": "sust.",
+      "ipa": "/ˈpiːnʌts/",
+      "example_en": "I am allergic to peanuts, does this dish have any?",
+      "source": "speaking-vocab",
+      "syllables": "PEA-nut",
+      "respelling": "PEA-nut · /ˈpiːnʌts/ (vocal larga)"
     },
     "penalty": {
       "w": "penalty",
@@ -10607,11 +12168,14 @@
     "pharmacy": {
       "w": "pharmacy",
       "es": "farmacia",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "local pharmacy",
+      "pos": "sust.",
+      "ipa": "/ˈfɑːrməsi/",
+      "example_en": "Excuse me, how do I get to the pharmacy?",
       "cognate": true,
       "syllables": "phar-MA-cy",
-      "respelling": "phar-MA-cy"
+      "respelling": "phar-MA-cy · /ˈfɑːrməsi/"
     },
     "philip": {
       "w": "philip",
@@ -10624,10 +12188,13 @@
     "phone": {
       "w": "phone",
       "es": "teléfono",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "phone number",
+      "pos": "sust.",
+      "ipa": "/foʊn/",
+      "example_en": "My address is apartment four-B at twenty-four Maple Street, and my phone works all day.",
       "syllables": "PHO-ne",
-      "respelling": "PHO-ne"
+      "respelling": "PHO-ne · /foʊn/"
     },
     "photo": {
       "w": "photo",
@@ -10652,6 +12219,16 @@
       "source": "cognates",
       "syllables": "PIA-no",
       "respelling": "PIA-no"
+    },
+    "picked": {
+      "w": "picked",
+      "es": "eligió",
+      "pos": "verbo",
+      "ipa": "/pɪkt/",
+      "example_en": "I picked the gray one because it was cheaper.",
+      "source": "speaking-vocab",
+      "syllables": "PIC-ke",
+      "respelling": "PIC-ke · /pɪkt/"
     },
     "pie": {
       "w": "pie",
@@ -10767,11 +12344,14 @@
     },
     "platform": {
       "w": "platform",
-      "es": "andén / plataforma",
-      "source": "reading-vocab",
+      "es": "andén",
+      "source": "speaking-vocab",
       "colloc": "Platform 3",
+      "pos": "sust.",
+      "ipa": "/ˈplætfɔːrm/",
+      "example_en": "It leaves from platform fourteen.",
       "syllables": "PLAT-for",
-      "respelling": "PLAT-for"
+      "respelling": "PLAT-for · /ˈplætfɔːrm/"
     },
     "play": {
       "w": "play",
@@ -10781,6 +12361,16 @@
       "syllables": "PLAY",
       "respelling": "PLAY"
     },
+    "played": {
+      "w": "played",
+      "es": "jugó",
+      "pos": "verbo",
+      "ipa": "/pleɪd/",
+      "example_en": "It was great, I played soccer and read a book.",
+      "source": "speaking-vocab",
+      "syllables": "PLAYED",
+      "respelling": "PLAYED · /pleɪd/"
+    },
     "pleasant": {
       "w": "pleasant",
       "es": "agradable",
@@ -10788,6 +12378,17 @@
       "colloc": "a pleasant evening",
       "syllables": "PLEA-san",
       "respelling": "PLEA-san (vocal larga)"
+    },
+    "please": {
+      "w": "please",
+      "es": "por favor",
+      "pos": "adv.",
+      "ipa": "/pliːz/",
+      "example_en": "I want hot tea, please.",
+      "source": "speaking-vocab",
+      "baseWord": true,
+      "syllables": "PLEA-se",
+      "respelling": "PLEA-se · /pliːz/ (vocal larga)"
     },
     "plot": {
       "w": "plot",
@@ -10907,6 +12508,16 @@
       "syllables": "pre-dic-TAB-le",
       "respelling": "pre-dic-TAB-le"
     },
+    "prefer": {
+      "w": "prefer",
+      "es": "prefiero",
+      "pos": "verbo",
+      "ipa": "/prɪˈfɜːr/",
+      "example_en": "I prefer the lighter bag because I walk daily.",
+      "source": "speaking-vocab",
+      "syllables": "PRE-fe",
+      "respelling": "PRE-fe · /prɪˈfɜːr/"
+    },
     "preliminary": {
       "w": "preliminary",
       "es": "preliminar",
@@ -10939,6 +12550,16 @@
       "syllables": "pre-pa-RA-tio",
       "respelling": "pre-pa-RA-tio"
     },
+    "prepared": {
+      "w": "prepared",
+      "es": "preparó",
+      "pos": "verbo",
+      "ipa": "/prɪˈperd/",
+      "example_en": "Our kitchen prepared a fresh dish without any nuts.",
+      "source": "speaking-vocab",
+      "syllables": "pre-PA-re",
+      "respelling": "pre-PA-re · /prɪˈperd/"
+    },
     "prescription": {
       "w": "prescription",
       "pos": "cognado",
@@ -10946,6 +12567,16 @@
       "source": "cognates",
       "syllables": "pres-CRIP-tio",
       "respelling": "pres-CRIP-tio"
+    },
+    "presenting": {
+      "w": "presenting",
+      "es": "presentando",
+      "pos": "verbo",
+      "ipa": "/prɪˈzentɪŋ/",
+      "example_en": "We&#x27;re looking for someone who&#x27;s comfortable presenting weekly numbers to non-technical teams.",
+      "source": "speaking-vocab",
+      "syllables": "pre-SEN-tin",
+      "respelling": "pre-SEN-tin · /prɪˈzentɪŋ/"
     },
     "preservation": {
       "w": "preservation",
@@ -11016,18 +12647,24 @@
     "price": {
       "w": "price",
       "es": "precio",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "low price",
+      "pos": "sust.",
+      "ipa": "/praɪs/",
+      "example_en": "That is a good price.",
       "syllables": "PRI-ce",
-      "respelling": "PRI-ce"
+      "respelling": "PRI-ce · /praɪs/"
     },
     "priority": {
       "w": "priority",
-      "es": "prioridad / preferente",
-      "source": "reading-vocab",
+      "es": "prioridad",
+      "source": "speaking-vocab",
       "colloc": "priority boarding",
+      "pos": "sust.",
+      "ipa": "/praɪˈɒrəti/",
+      "example_en": "They&#x27;ll send a replacement tomorrow morning with priority shipping at no extra cost.",
       "syllables": "prio-RI-ty",
-      "respelling": "prio-RI-ty"
+      "respelling": "prio-RI-ty · /praɪˈɒrəti/"
     },
     "privacy": {
       "w": "privacy",
@@ -11331,13 +12968,36 @@
       "syllables": "quan-TI-tie",
       "respelling": "quan-TI-tie"
     },
+    "quickly": {
+      "w": "quickly",
+      "es": "rápidamente",
+      "pos": "adv.",
+      "ipa": "/ˈkwɪkli/",
+      "example_en": "I&#x27;d bring a light raincoat and comfortable shoes since the weather changes quickly.",
+      "source": "speaking-vocab",
+      "syllables": "QUIC-kly",
+      "respelling": "QUIC-kly · /ˈkwɪkli/"
+    },
     "quiet": {
       "w": "quiet",
-      "es": "tranquilo / silencioso",
-      "source": "reading-vocab",
+      "es": "tranquilo",
+      "source": "speaking-vocab",
       "colloc": "quiet apartment",
+      "pos": "adj.",
+      "ipa": "/ˈkwaɪət/",
+      "example_en": "Could I move to a quiet room in back?",
       "syllables": "QUIET",
-      "respelling": "QUIET"
+      "respelling": "QUIET · /ˈkwaɪət/"
+    },
+    "quieter": {
+      "w": "quieter",
+      "es": "más tranquilo",
+      "pos": "adj.",
+      "ipa": "/ˈkwaɪətər/",
+      "example_en": "The new cafe is quieter and cheaper than the old one.",
+      "source": "speaking-vocab",
+      "syllables": "QUIE-te",
+      "respelling": "QUIE-te · /ˈkwaɪətər/"
     },
     "quietness": {
       "w": "quietness",
@@ -11365,18 +13025,34 @@
     },
     "rain": {
       "w": "rain",
-      "es": "llover / lluvia",
-      "source": "reading-vocab",
+      "es": "lluvia",
+      "source": "speaking-vocab",
       "colloc": "it&#x27;s raining",
+      "pos": "sust.",
+      "ipa": "/reɪn/",
+      "example_en": "Look at the rain outside.",
       "syllables": "RAIN",
-      "respelling": "RAIN"
+      "respelling": "RAIN · /reɪn/"
     },
     "raincoat": {
       "w": "raincoat",
       "es": "impermeable",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
+      "pos": "sust.",
+      "ipa": "/ˈreɪnkoʊt/",
+      "example_en": "I&#x27;d bring a light raincoat and comfortable shoes since the weather changes quickly.",
       "syllables": "RAIN-coa",
-      "respelling": "RAIN-coa"
+      "respelling": "RAIN-coa · /ˈreɪnkoʊt/"
+    },
+    "rains": {
+      "w": "rains",
+      "es": "llueve",
+      "pos": "verbo",
+      "ipa": "/reɪnz/",
+      "example_en": "If it rains tomorrow, we are going to stay inside.",
+      "source": "speaking-vocab",
+      "syllables": "RAINS",
+      "respelling": "RAINS · /reɪnz/"
     },
     "rang": {
       "w": "rang",
@@ -11394,13 +13070,26 @@
       "syllables": "ra-ve-NOUS-ly",
       "respelling": "ra-ve-NOUS-ly ('v' labiodental (no 'b'))"
     },
+    "reach": {
+      "w": "reach",
+      "es": "llegar",
+      "pos": "verbo",
+      "ipa": "/riːtʃ/",
+      "example_en": "I&#x27;d recommend visiting the botanical garden because it&#x27;s peaceful and easy to reach.",
+      "source": "speaking-vocab",
+      "syllables": "REACH",
+      "respelling": "REACH · /riːtʃ/ (vocal larga)"
+    },
     "read": {
       "w": "read",
-      "es": "leer",
-      "source": "reading-vocab",
+      "es": "leyó",
+      "source": "speaking-vocab",
       "colloc": "read Python",
+      "pos": "verbo",
+      "ipa": "/red/",
+      "example_en": "It was great, I played soccer and read a book.",
       "syllables": "READ",
-      "respelling": "READ (vocal larga)"
+      "respelling": "READ · /red/ (vocal larga)"
     },
     "readback": {
       "w": "readback",
@@ -11459,6 +13148,16 @@
       "syllables": "rea-na-LY-se",
       "respelling": "rea-na-LY-se (vocal larga)"
     },
+    "rebooked": {
+      "w": "rebooked",
+      "es": "reubicó",
+      "pos": "verbo",
+      "ipa": "/ˌriːˈbʊkt/",
+      "example_en": "They rebooked us on flight two-zero-eight departing at seven fifteen tomorrow morning.",
+      "source": "speaking-vocab",
+      "syllables": "re-BOO-ke",
+      "respelling": "re-BOO-ke · /ˌriːˈbʊkt/"
+    },
     "rebuke": {
       "w": "rebuke",
       "es": "reprensión",
@@ -11469,11 +13168,14 @@
     },
     "receipt": {
       "w": "receipt",
-      "es": "boleta / recibo",
-      "source": "reading-vocab",
+      "es": "boleta",
+      "source": "speaking-vocab",
       "colloc": "keep your receipt",
+      "pos": "sust.",
+      "ipa": "/rɪˈsiːt/",
+      "example_en": "Here is my receipt, and I want a new pair.",
       "syllables": "RE-ceip",
-      "respelling": "RE-ceip"
+      "respelling": "RE-ceip · /rɪˈsiːt/"
     },
     "reception": {
       "w": "reception",
@@ -11541,6 +13243,16 @@
       "syllables": "re-cog-NI-tio",
       "respelling": "re-cog-NI-tio"
     },
+    "recommend": {
+      "w": "recommend",
+      "es": "recomendar",
+      "pos": "verbo",
+      "ipa": "/ˌrekəˈmend/",
+      "example_en": "I&#x27;d recommend downloading two episodes before you board the plane.",
+      "source": "speaking-vocab",
+      "syllables": "re-COM-men",
+      "respelling": "re-COM-men · /ˌrekəˈmend/"
+    },
     "reconciliation": {
       "w": "reconciliation",
       "es": "reconciliación",
@@ -11559,13 +13271,16 @@
     },
     "record": {
       "w": "record",
-      "es": "registrar / grabar (NO recordar)",
-      "source": "reading-vocab",
+      "es": "registro",
+      "source": "speaking-vocab",
       "colloc": "record your draft",
       "note": "Recordar en memoria se dice &#x27;remember&#x27;.",
+      "pos": "sust.",
+      "ipa": "/ˈrekərd/",
+      "example_en": "Please record the ticket number so we have an accurate record of this call.",
       "cognate": true,
       "syllables": "RE-cor",
-      "respelling": "RE-cor"
+      "respelling": "RE-cor · /ˈrekərd/"
     },
     "recorder": {
       "w": "recorder",
@@ -11594,18 +13309,24 @@
     "recover": {
       "w": "recover",
       "es": "recuperar",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "recover from a mistake",
+      "pos": "verbo",
+      "ipa": "/rɪˈkʌvər/",
+      "example_en": "If they don&#x27;t recover the parcel tomorrow, I&#x27;d prefer a full refund.",
       "syllables": "re-CO-ve",
-      "respelling": "re-CO-ve ('v' labiodental (no 'b'))"
+      "respelling": "re-CO-ve · /rɪˈkʌvər/ ('v' labiodental (no 'b'))"
     },
     "red": {
       "w": "red",
-      "es": "rojo / roja",
-      "source": "reading-vocab",
+      "es": "rojo / rojas",
+      "source": "speaking-vocab",
       "colloc": "red shirt",
+      "pos": "adj.",
+      "ipa": "/red/",
+      "example_en": "How much are the red apples?",
       "syllables": "RED",
-      "respelling": "RED"
+      "respelling": "RED · /red/"
     },
     "redaction": {
       "w": "redaction",
@@ -11666,10 +13387,13 @@
     "refund": {
       "w": "refund",
       "es": "reembolso",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "prompt refund",
+      "pos": "sust.",
+      "ipa": "/ˈriːfʌnd/",
+      "example_en": "If they don&#x27;t recover the parcel tomorrow, I&#x27;d prefer a full refund.",
       "syllables": "RE-fun",
-      "respelling": "RE-fun"
+      "respelling": "RE-fun · /ˈriːfʌnd/"
     },
     "refusal": {
       "w": "refusal",
@@ -11811,11 +13535,14 @@
     },
     "remote": {
       "w": "remote",
-      "es": "remoto / a distancia",
-      "source": "reading-vocab",
+      "es": "remoto",
+      "source": "speaking-vocab",
       "colloc": "remote days",
+      "pos": "adj.",
+      "ipa": "/rɪˈmoʊt/",
+      "example_en": "Chris reset the router right before Sarah&#x27;s remote server restarted.",
       "syllables": "re-MO-te",
-      "respelling": "re-MO-te"
+      "respelling": "re-MO-te · /rɪˈmoʊt/"
     },
     "renata": {
       "w": "renata",
@@ -11852,18 +13579,24 @@
     "replace": {
       "w": "replace",
       "es": "reemplazar",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "replace the lamp",
+      "pos": "verbo",
+      "ipa": "/rɪˈpleɪs/",
+      "example_en": "Yes, go ahead and replace it if that keeps the shifting smooth.",
       "syllables": "rep-LA-ce",
-      "respelling": "rep-LA-ce"
+      "respelling": "rep-LA-ce · /rɪˈpleɪs/"
     },
     "replacement": {
       "w": "replacement",
-      "es": "repuesto o reemplazo",
-      "source": "reading-vocab",
+      "es": "reemplazo",
+      "source": "speaking-vocab",
       "colloc": "buy a replacement",
+      "pos": "sust.",
+      "ipa": "/rɪˈpleɪsmənt/",
+      "example_en": "Please double-check the shipping address before you ship the replacement box.",
       "syllables": "rep-la-CE-men",
-      "respelling": "rep-la-CE-men"
+      "respelling": "rep-la-CE-men · /rɪˈpleɪsmənt/"
     },
     "replies": {
       "w": "replies",
@@ -11875,12 +13608,15 @@
     },
     "reply": {
       "w": "reply",
-      "es": "respuesta",
-      "source": "reading-vocab",
+      "es": "responder",
+      "source": "speaking-vocab",
       "colloc": "a reply from the station",
+      "pos": "verbo",
+      "ipa": "/rɪˈplaɪ/",
+      "example_en": "Only reply to urgent client emails; everything else can easily wait until I&#x27;m back.",
       "baseWord": true,
       "syllables": "REP-ly",
-      "respelling": "REP-ly"
+      "respelling": "REP-ly · /rɪˈplaɪ/"
     },
     "reporting": {
       "w": "reporting",
@@ -11889,6 +13625,16 @@
       "colloc": "local reporting",
       "syllables": "re-POR-tin",
       "respelling": "re-POR-tin"
+    },
+    "reports": {
+      "w": "reports",
+      "es": "informes",
+      "pos": "sust.",
+      "ipa": "/rɪˈpɔːrts/",
+      "example_en": "I&#x27;ve built automated reports in Python and SQL to save my team several hours weekly.",
+      "source": "speaking-vocab",
+      "syllables": "RE-por",
+      "respelling": "RE-por · /rɪˈpɔːrts/"
     },
     "representation": {
       "w": "representation",
@@ -11946,6 +13692,16 @@
       "syllables": "RE-quie",
       "respelling": "RE-quie"
     },
+    "reschedule": {
+      "w": "reschedule",
+      "es": "reagendar",
+      "pos": "verbo",
+      "ipa": "/ˌriːˈskedʒuːl/",
+      "example_en": "I need to reschedule my dental appointment for Friday.",
+      "source": "speaking-vocab",
+      "syllables": "res-che-DU-le",
+      "respelling": "res-che-DU-le · /ˌriːˈskedʒuːl/"
+    },
     "rescue": {
       "w": "rescue",
       "es": "rescate",
@@ -11962,6 +13718,16 @@
       "syllables": "re-SEAR-che",
       "respelling": "re-SEAR-che (vocal larga)"
     },
+    "resend": {
+      "w": "resend",
+      "es": "reenviar",
+      "pos": "verbo",
+      "ipa": "/ˌriːˈsend/",
+      "example_en": "I haven&#x27;t received access to the shared drive yet, so could you resend the invite?",
+      "source": "speaking-vocab",
+      "syllables": "RE-sen",
+      "respelling": "RE-sen · /ˌriːˈsend/"
+    },
     "resentment": {
       "w": "resentment",
       "es": "resentimiento",
@@ -11973,11 +13739,14 @@
     "reservation": {
       "w": "reservation",
       "es": "reserva",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "make a reservation",
+      "pos": "sust.",
+      "ipa": "/ˌrezərˈveɪʃən/",
+      "example_en": "I have a reservation for tonight.",
       "cognate": true,
       "syllables": "re-ser-VA-tio",
-      "respelling": "re-ser-VA-tio ('v' labiodental (no 'b'))"
+      "respelling": "re-ser-VA-tio · /ˌrezərˈveɪʃən/ ('v' labiodental (no 'b'))"
     },
     "reservations": {
       "w": "reservations",
@@ -12058,6 +13827,16 @@
       "colloc": "restart your device",
       "syllables": "RES-tar",
       "respelling": "RES-tar"
+    },
+    "restarted": {
+      "w": "restarted",
+      "es": "reinició",
+      "pos": "verbo",
+      "ipa": "/ˌriːˈstɑːrtɪd/",
+      "example_en": "I restarted the router, yet the connection keeps dropping every ten minutes.",
+      "source": "speaking-vocab",
+      "syllables": "res-TAR-te",
+      "respelling": "res-TAR-te · /ˌriːˈstɑːrtɪd/"
     },
     "restaurant": {
       "w": "restaurant",
@@ -12182,18 +13961,24 @@
     },
     "return": {
       "w": "return",
-      "es": "regresar",
-      "source": "reading-vocab",
+      "es": "ida y vuelta",
+      "source": "speaking-vocab",
+      "pos": "adj.",
+      "ipa": "/rɪˈtɜːrn/",
+      "example_en": "A return ticket is eighteen dollars.",
       "syllables": "RE-tur",
-      "respelling": "RE-tur"
+      "respelling": "RE-tur · /rɪˈtɜːrn/"
     },
     "returned": {
       "w": "returned",
-      "es": "devueltos",
-      "source": "reading-vocab",
+      "es": "devolvió",
+      "source": "speaking-vocab",
       "colloc": "returned items",
+      "pos": "verbo",
+      "ipa": "/rɪˈtɜːrnd/",
+      "example_en": "I returned the small coat and got a larger one.",
       "syllables": "re-TUR-ne",
-      "respelling": "re-TUR-ne"
+      "respelling": "re-TUR-ne · /rɪˈtɜːrnd/"
     },
     "reusable": {
       "w": "reusable",
@@ -12303,10 +14088,13 @@
     "right": {
       "w": "right",
       "es": "derecha",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "on the right",
+      "pos": "adv.",
+      "ipa": "/raɪt/",
+      "example_en": "Turn right at the second traffic light on Main.",
       "syllables": "RIGHT",
-      "respelling": "RIGHT"
+      "respelling": "RIGHT · /raɪt/"
     },
     "rightful": {
       "w": "rightful",
@@ -12315,6 +14103,27 @@
       "colloc": "a rightful claim",
       "syllables": "RIG-htfu",
       "respelling": "RIG-htfu"
+    },
+    "river": {
+      "w": "river",
+      "es": "río",
+      "pos": "sust.",
+      "ipa": "/ˈrɪvər/",
+      "example_en": "Let us go for a long walk by the river.",
+      "source": "speaking-vocab",
+      "baseWord": true,
+      "syllables": "RI-ve",
+      "respelling": "RI-ve · /ˈrɪvər/ ('v' labiodental (no 'b'))"
+    },
+    "roadmap": {
+      "w": "roadmap",
+      "es": "hoja de ruta",
+      "pos": "sust.",
+      "ipa": "/ˈroʊdmæp/",
+      "example_en": "You&#x27;ll find our project roadmap in Notion and daily updates in the team Slack channel.",
+      "source": "speaking-vocab",
+      "syllables": "ROAD-ma",
+      "respelling": "ROAD-ma · /ˈroʊdmæp/"
     },
     "robe": {
       "w": "robe",
@@ -12341,13 +14150,26 @@
       "syllables": "RO-ja",
       "respelling": "RO-ja"
     },
+    "role": {
+      "w": "role",
+      "es": "puesto",
+      "pos": "sust.",
+      "ipa": "/roʊl/",
+      "example_en": "I&#x27;m interested in the role because it combines data analysis and teamwork.",
+      "source": "speaking-vocab",
+      "syllables": "ROLE",
+      "respelling": "ROLE · /roʊl/"
+    },
     "room": {
       "w": "room",
-      "es": "sala / habitación",
-      "source": "reading-vocab",
+      "es": "habitación",
+      "source": "speaking-vocab",
       "colloc": "Room / Lab 4",
+      "pos": "sust.",
+      "ipa": "/ruːm/",
+      "example_en": "Room thirty-two on the third floor.",
       "syllables": "ROOM",
-      "respelling": "ROOM"
+      "respelling": "ROOM · /ruːm/"
     },
     "roused": {
       "w": "roused",
@@ -12365,6 +14187,16 @@
       "cognate": true,
       "syllables": "ROU-te",
       "respelling": "ROU-te"
+    },
+    "router": {
+      "w": "router",
+      "es": "enrutador",
+      "pos": "sust.",
+      "ipa": "/ˈruːtər/",
+      "example_en": "I restarted the router this morning; actually, I unplugged it for five full minutes.",
+      "source": "speaking-vocab",
+      "syllables": "ROU-te",
+      "respelling": "ROU-te · /ˈruːtər/"
     },
     "routine": {
       "w": "routine",
@@ -12438,6 +14270,16 @@
       "syllables": "sa-LA-ry",
       "respelling": "sa-LA-ry"
     },
+    "sale": {
+      "w": "sale",
+      "es": "oferta",
+      "pos": "sust.",
+      "ipa": "/seɪl/",
+      "example_en": "Size fourteen costs forty dollars on sale today.",
+      "source": "speaking-vocab",
+      "syllables": "SALE",
+      "respelling": "SALE · /seɪl/"
+    },
     "sales": {
       "w": "sales",
       "es": "ventas",
@@ -12469,6 +14311,16 @@
       "colloc": "wood samples",
       "syllables": "SAM-ple",
       "respelling": "SAM-ple"
+    },
+    "sandwich": {
+      "w": "sandwich",
+      "es": "sándwich",
+      "pos": "sust.",
+      "ipa": "/ˈsænwɪtʃ/",
+      "example_en": "One small cheese sandwich, please.",
+      "source": "speaking-vocab",
+      "syllables": "SAN-dwic",
+      "respelling": "SAN-dwic · /ˈsænwɪtʃ/"
     },
     "sane": {
       "w": "sane",
@@ -12504,10 +14356,23 @@
     "saturday": {
       "w": "saturday",
       "es": "sábado",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "on Saturday",
+      "pos": "sust.",
+      "ipa": "/ˈsætərdeɪ/",
+      "example_en": "What time are we going to meet on Saturday?",
       "syllables": "sa-TUR-day",
-      "respelling": "sa-TUR-day"
+      "respelling": "sa-TUR-day · /ˈsætərdeɪ/"
+    },
+    "sauce": {
+      "w": "sauce",
+      "es": "salsa",
+      "pos": "sust.",
+      "ipa": "/sɔːs/",
+      "example_en": "I am allergic to nuts, so please check the sauce.",
+      "source": "speaking-vocab",
+      "syllables": "SAU-ce",
+      "respelling": "SAU-ce · /sɔːs/"
     },
     "saucepan": {
       "w": "saucepan",
@@ -12552,10 +14417,13 @@
     "schedule": {
       "w": "schedule",
       "es": "horario",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "class schedule",
+      "pos": "sust.",
+      "ipa": "/ˈskedʒuːl/",
+      "example_en": "Don&#x27;t worry, I can cover your morning standups as long as the schedule is updated.",
       "syllables": "sche-DU-le",
-      "respelling": "sche-DU-le (sin 'e-' inicial)"
+      "respelling": "sche-DU-le · /ˈskedʒuːl/ (sin 'e-' inicial)"
     },
     "scheduled": {
       "w": "scheduled",
@@ -12588,6 +14456,16 @@
       "colloc": "keep the scheme small",
       "syllables": "SCHE-me",
       "respelling": "SCHE-me (sin 'e-' inicial)"
+    },
+    "school": {
+      "w": "school",
+      "es": "escuela",
+      "pos": "sust.",
+      "ipa": "/skuːl/",
+      "example_en": "I work in a small school.",
+      "source": "speaking-vocab",
+      "syllables": "SCHOOL",
+      "respelling": "school → escúl NO; mejor: 'skúul' empezando directo en 's'"
     },
     "scope": {
       "w": "scope",
@@ -12624,10 +14502,13 @@
     "screen": {
       "w": "screen",
       "es": "pantalla",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "account screen",
+      "pos": "sust.",
+      "ipa": "/skriːn/",
+      "example_en": "The screen did not turn on when I opened the box.",
       "syllables": "SCREEN",
-      "respelling": "SCREEN (sin 'e-' inicial, vocal larga)"
+      "respelling": "SCREEN · /skriːn/ (sin 'e-' inicial, vocal larga)"
     },
     "screenshot": {
       "w": "screenshot",
@@ -12672,10 +14553,13 @@
     "seat": {
       "w": "seat",
       "es": "asiento",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "seat number",
+      "pos": "sust.",
+      "ipa": "/siːt/",
+      "example_en": "Please have a seat here.",
       "syllables": "SEAT",
-      "respelling": "SEAT (vocal larga)"
+      "respelling": "SEAT · /siːt/ (vocal larga)"
     },
     "seats": {
       "w": "seats",
@@ -12720,10 +14604,13 @@
     "send": {
       "w": "send",
       "es": "enviar",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "sending a file",
+      "pos": "verbo",
+      "ipa": "/send/",
+      "example_en": "Send the receipt by email, please.",
       "syllables": "SEND",
-      "respelling": "SEND"
+      "respelling": "SEND · /send/"
     },
     "sensible": {
       "w": "sensible",
@@ -12798,13 +14685,26 @@
       "syllables": "SER-mon",
       "respelling": "SER-mon"
     },
+    "server": {
+      "w": "server",
+      "es": "servidor",
+      "pos": "sust.",
+      "ipa": "/ˈsɜːrvər/",
+      "example_en": "Chris reset the router right before Sarah&#x27;s remote server restarted.",
+      "source": "speaking-vocab",
+      "syllables": "SER-ve",
+      "respelling": "SER-ve · /ˈsɜːrvər/ ('v' labiodental (no 'b'))"
+    },
     "service": {
       "w": "service",
-      "pos": "cognado",
+      "es": "servicio",
+      "pos": "sust.",
+      "ipa": "/ˈsɜːrvɪs/",
+      "example_en": "Everything tasted fresh, and the service was fast.",
+      "source": "speaking-vocab",
       "cognate": true,
-      "source": "cognates",
       "syllables": "ser-VI-ce",
-      "respelling": "ser-VI-ce ('v' labiodental (no 'b'))"
+      "respelling": "ser-VI-ce · /ˈsɜːrvɪs/ ('v' labiodental (no 'b'))"
     },
     "servitude": {
       "w": "servitude",
@@ -12847,6 +14747,26 @@
       "colloc": "settle the question",
       "syllables": "SET-tle",
       "respelling": "SET-tle"
+    },
+    "seventeen": {
+      "w": "seventeen",
+      "es": "diecisiete",
+      "pos": "núm.",
+      "ipa": "/ˌsevənˈtiːn/",
+      "example_en": "My apartment number is seventeen.",
+      "source": "speaking-vocab",
+      "syllables": "se-VEN-tee",
+      "respelling": "se-VEN-tee · /ˌsevənˈtiːn/ ('v' labiodental (no 'b'), vocal larga)"
+    },
+    "seventy": {
+      "w": "seventy",
+      "es": "setenta",
+      "pos": "núm.",
+      "ipa": "/ˈsevənti/",
+      "example_en": "My flat number is seventy.",
+      "source": "speaking-vocab",
+      "syllables": "se-VEN-ty",
+      "respelling": "se-VEN-ty · /ˈsevənti/ ('v' labiodental (no 'b'))"
     },
     "severable": {
       "w": "severable",
@@ -12896,6 +14816,26 @@
       "syllables": "SHA-re",
       "respelling": "SHA-re (sin 'e-' inicial, 'sh' como pedir silencio)"
     },
+    "shared": {
+      "w": "shared",
+      "es": "compartido",
+      "pos": "adj.",
+      "ipa": "/ʃerd/",
+      "example_en": "Could you check whether I&#x27;ve been added to the shared Notion workspace yet?",
+      "source": "speaking-vocab",
+      "syllables": "SHA-re",
+      "respelling": "SHA-re · /ʃerd/ (sin 'e-' inicial, 'sh' como pedir silencio)"
+    },
+    "sharp": {
+      "w": "sharp",
+      "es": "en punto",
+      "pos": "adv.",
+      "ipa": "/ʃɑːrp/",
+      "example_en": "It leaves at nine thirty sharp.",
+      "source": "speaking-vocab",
+      "syllables": "SHARP",
+      "respelling": "SHARP · /ʃɑːrp/ (sin 'e-' inicial, 'sh' como pedir silencio)"
+    },
     "shelf": {
       "w": "shelf",
       "es": "estante",
@@ -12930,11 +14870,14 @@
     },
     "shirt": {
       "w": "shirt",
-      "pos": "cognado",
+      "es": "camisa",
+      "pos": "sust.",
+      "ipa": "/ʃɜːrt/",
+      "example_en": "Do you have this shirt in a larger size?",
+      "source": "speaking-vocab",
       "cognate": true,
-      "source": "cognates",
       "syllables": "SHIRT",
-      "respelling": "SHIRT (sin 'e-' inicial, 'sh' como pedir silencio)"
+      "respelling": "SHIRT · /ʃɜːrt/ (sin 'e-' inicial, 'sh' como pedir silencio)"
     },
     "shoe": {
       "w": "shoe",
@@ -12968,6 +14911,27 @@
       "syllables": "SHOR-than",
       "respelling": "SHOR-than (sin 'e-' inicial, 'th' con lengua entre dientes, 'sh' como pedir silencio)"
     },
+    "should": {
+      "w": "should",
+      "es": "debería",
+      "pos": "verbo",
+      "ipa": "/ʃʊd/",
+      "example_en": "Sam said she should see the Saturday evening show.",
+      "source": "speaking-vocab",
+      "baseWord": true,
+      "syllables": "SHOULD",
+      "respelling": "SHOULD · /ʃʊd/ (sin 'e-' inicial, 'sh' como pedir silencio)"
+    },
+    "show": {
+      "w": "show",
+      "es": "función",
+      "pos": "sust.",
+      "ipa": "/ʃoʊ/",
+      "example_en": "The show starts at six fifteen near gate four.",
+      "source": "speaking-vocab",
+      "syllables": "SHOW",
+      "respelling": "SHOW · /ʃoʊ/ (sin 'e-' inicial, 'sh' como pedir silencio)"
+    },
     "shriek": {
       "w": "shriek",
       "es": "chillido",
@@ -12986,11 +14950,14 @@
     },
     "shuttle": {
       "w": "shuttle",
-      "es": "bus de traslado",
-      "source": "reading-vocab",
+      "es": "transporte / transfer",
+      "source": "speaking-vocab",
       "colloc": "free shuttle",
+      "pos": "sust.",
+      "ipa": "/ˈʃʌtl/",
+      "example_en": "Thanks for the hotel voucher; what time does the morning shuttle leave for terminal A?",
       "syllables": "SHUT-tle",
-      "respelling": "SHUT-tle (sin 'e-' inicial, 'sh' como pedir silencio)"
+      "respelling": "SHUT-tle · /ˈʃʌtl/ (sin 'e-' inicial, 'sh' como pedir silencio)"
     },
     "sign": {
       "w": "sign",
@@ -13011,10 +14978,13 @@
     "signal": {
       "w": "signal",
       "es": "señal",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "digital signal",
+      "pos": "sust.",
+      "ipa": "/ˈsɪɡnəl/",
+      "example_en": "The modem drops the signal every evening; actually, it happens mostly after eight.",
       "syllables": "SIG-na",
-      "respelling": "SIG-na"
+      "respelling": "SIG-na · /ˈsɪɡnəl/"
     },
     "silva": {
       "w": "silva",
@@ -13066,27 +15036,67 @@
     },
     "single": {
       "w": "single",
-      "es": "individual (1 persona)",
-      "source": "reading-vocab",
+      "es": "único / solo",
+      "source": "speaking-vocab",
       "colloc": "single room",
+      "pos": "adj.",
+      "ipa": "/ˈsɪŋɡl/",
+      "example_en": "Even a single thick wall can weaken the wireless signal in our apartment.",
       "syllables": "SIN-gle",
-      "respelling": "SIN-gle"
+      "respelling": "SIN-gle · /ˈsɪŋɡl/"
     },
     "sister": {
       "w": "sister",
       "es": "hermana",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "Ana's sister",
+      "pos": "sust.",
+      "ipa": "/ˈsɪstər/",
+      "example_en": "On Saturday I went to the market with my sister.",
       "syllables": "SIS-te",
-      "respelling": "SIS-te"
+      "respelling": "SIS-te · /ˈsɪstər/"
+    },
+    "sixteen": {
+      "w": "sixteen",
+      "es": "dieciséis",
+      "pos": "núm.",
+      "ipa": "/ˌsɪksˈtiːn/",
+      "example_en": "It is bay sixteen, one six.",
+      "source": "speaking-vocab",
+      "syllables": "SIX-tee",
+      "respelling": "SIX-tee · /ˌsɪksˈtiːn/ (vocal larga)"
+    },
+    "sixty": {
+      "w": "sixty",
+      "es": "sesenta",
+      "pos": "núm.",
+      "ipa": "/ˈsɪksti/",
+      "example_en": "The trip takes sixty minutes today.",
+      "source": "speaking-vocab",
+      "baseWord": true,
+      "syllables": "SIX-ty",
+      "respelling": "SIX-ty · /ˈsɪksti/"
+    },
+    "sixty-five": {
+      "w": "sixty-five",
+      "es": "sesenta y cinco",
+      "pos": "núm.",
+      "ipa": "/ˈsɪksti faɪv/",
+      "example_en": "We stayed four nights for sixty-five dollars per night.",
+      "source": "speaking-vocab",
+      "syllables": "six-ty-FI-ve",
+      "respelling": "six-ty-FI-ve · /ˈsɪksti faɪv/ ('v' labiodental (no 'b'))"
     },
     "size": {
       "w": "size",
-      "es": "talla / tamaño",
-      "source": "reading-vocab",
+      "es": "talla",
+      "source": "speaking-vocab",
       "colloc": "Size Medium",
+      "pos": "sust.",
+      "ipa": "/saɪz/",
+      "example_en": "I tried the small size, and it felt tight.",
       "syllables": "SIZE",
-      "respelling": "SIZE"
+      "respelling": "SIZE · /saɪz/"
     },
     "skill": {
       "w": "skill",
@@ -13123,10 +15133,13 @@
     "sleep": {
       "w": "sleep",
       "es": "dormir",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "sleep at 22:30",
+      "pos": "verbo",
+      "ipa": "/sliːp/",
+      "example_en": "The street outside is noisy, so I could not sleep.",
       "syllables": "SLEEP",
-      "respelling": "SLEEP (sin 'e-' inicial, vocal larga)"
+      "respelling": "SLEEP · /sliːp/ (sin 'e-' inicial, vocal larga)"
     },
     "sleepy": {
       "w": "sleepy",
@@ -13143,6 +15156,17 @@
       "colloc": "a slender figure",
       "syllables": "SLEN-de",
       "respelling": "SLEN-de (sin 'e-' inicial)"
+    },
+    "slept": {
+      "w": "slept",
+      "es": "durmió",
+      "pos": "verbo",
+      "ipa": "/slept/",
+      "example_en": "I was so tired that I slept for ten hours.",
+      "source": "speaking-vocab",
+      "baseWord": true,
+      "syllables": "SLEPT",
+      "respelling": "SLEPT · /slept/ (sin 'e-' inicial)"
     },
     "slides": {
       "w": "slides",
@@ -13168,11 +15192,14 @@
     },
     "small": {
       "w": "small",
-      "es": "pequeño / pequeña",
-      "source": "reading-vocab",
+      "es": "pequeño",
+      "source": "speaking-vocab",
       "colloc": "a small house",
+      "pos": "adj.",
+      "ipa": "/smɔːl/",
+      "example_en": "One small cheese sandwich, please.",
       "syllables": "SMALL",
-      "respelling": "SMALL (sin 'e-' inicial)"
+      "respelling": "SMALL · /smɔːl/ (sin 'e-' inicial)"
     },
     "smell": {
       "w": "smell",
@@ -13199,10 +15226,13 @@
     },
     "smooth": {
       "w": "smooth",
-      "es": "liso",
-      "source": "reading-vocab",
+      "es": "suave",
+      "source": "speaking-vocab",
+      "pos": "adj.",
+      "ipa": "/smuːð/",
+      "example_en": "Yes, go ahead and replace it if that keeps the shifting smooth.",
       "syllables": "SMOOTH",
-      "respelling": "SMOOTH (sin 'e-' inicial, 'th' con lengua entre dientes)"
+      "respelling": "SMOOTH · /smuːð/ (sin 'e-' inicial, 'th' con lengua entre dientes)"
     },
     "sms": {
       "w": "sms",
@@ -13299,6 +15329,16 @@
       "syllables": "so-LEM-nly",
       "respelling": "so-LEM-nly"
     },
+    "solving": {
+      "w": "solving",
+      "es": "resolviendo",
+      "pos": "verbo",
+      "ipa": "/ˈsɒlvɪŋ/",
+      "example_en": "I&#x27;d love to join because I enjoy hybrid teamwork and solving real logistics problems.",
+      "source": "speaking-vocab",
+      "syllables": "SOL-vin",
+      "respelling": "SOL-vin · /ˈsɒlvɪŋ/ ('v' labiodental (no 'b'))"
+    },
     "some": {
       "w": "some",
       "es": "algunos / algo de",
@@ -13355,6 +15395,16 @@
       "syllables": "soun-DLI-te",
       "respelling": "soun-DLI-te"
     },
+    "soup": {
+      "w": "soup",
+      "es": "sopa",
+      "pos": "sust.",
+      "ipa": "/suːp/",
+      "example_en": "Could I get vegetable soup instead of salad?",
+      "source": "speaking-vocab",
+      "syllables": "SOUP",
+      "respelling": "SOUP · /suːp/"
+    },
     "source": {
       "w": "source",
       "es": "fuente",
@@ -13393,6 +15443,16 @@
       "source": "cognates",
       "syllables": "SPA-nis",
       "respelling": "SPA-nis (sin 'e-' inicial, 'sh' como pedir silencio)"
+    },
+    "speaker": {
+      "w": "speaker",
+      "es": "parlante",
+      "pos": "sust.",
+      "ipa": "/ˈspiːkər/",
+      "example_en": "The left speaker did not work at home.",
+      "source": "speaking-vocab",
+      "syllables": "SPEA-ke",
+      "respelling": "SPEA-ke · /ˈspiːkər/ (sin 'e-' inicial, vocal larga)"
     },
     "special": {
       "w": "special",
@@ -13474,6 +15534,16 @@
       "syllables": "SPORT",
       "respelling": "SPORT (sin 'e-' inicial)"
     },
+    "sports": {
+      "w": "sports",
+      "es": "deportes",
+      "pos": "sust.",
+      "ipa": "/spɔːrts/",
+      "example_en": "Welcome to the sports center!",
+      "source": "speaking-vocab",
+      "syllables": "SPORTS",
+      "respelling": "SPORTS · /spɔːrts/ (sin 'e-' inicial)"
+    },
     "spreadsheet": {
       "w": "spreadsheet",
       "es": "hoja de cálculo",
@@ -13554,14 +15624,37 @@
       "syllables": "START",
       "respelling": "START (sin 'e-' inicial)"
     },
+    "started": {
+      "w": "started",
+      "es": "empezó",
+      "pos": "verbo",
+      "ipa": "/ˈstɑːrtɪd/",
+      "example_en": "The red light started blinking after last night&#x27;s storm.",
+      "source": "speaking-vocab",
+      "syllables": "STAR-te",
+      "respelling": "STAR-te · /ˈstɑːrtɪd/ (sin 'e-' inicial)"
+    },
+    "starts": {
+      "w": "starts",
+      "es": "empieza",
+      "pos": "verbo",
+      "ipa": "/stɑːrts/",
+      "example_en": "Breakfast starts at six thirty.",
+      "source": "speaking-vocab",
+      "syllables": "STARTS",
+      "respelling": "STARTS · /stɑːrts/ (sin 'e-' inicial)"
+    },
     "station": {
       "w": "station",
       "es": "estación",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "routes from the station",
+      "pos": "sust.",
+      "ipa": "/ˈsteɪʃən/",
+      "example_en": "The station is across from the big park.",
       "cognate": true,
       "syllables": "STA-tio",
-      "respelling": "STA-tio (sin 'e-' inicial)"
+      "respelling": "STA-tio · /ˈsteɪʃən/ (sin 'e-' inicial)"
     },
     "status": {
       "w": "status",
@@ -13570,6 +15663,26 @@
       "source": "cognates",
       "syllables": "STA-tu",
       "respelling": "STA-tu (sin 'e-' inicial)"
+    },
+    "stayed": {
+      "w": "stayed",
+      "es": "se quedó",
+      "pos": "verbo",
+      "ipa": "/steɪd/",
+      "example_en": "We stayed four nights for sixty-five dollars per night.",
+      "source": "speaking-vocab",
+      "syllables": "STAYED",
+      "respelling": "STAYED · /steɪd/ (sin 'e-' inicial)"
+    },
+    "steady": {
+      "w": "steady",
+      "es": "fija",
+      "pos": "adj.",
+      "ipa": "/ˈstedi/",
+      "example_en": "Could you check whether the green light on the front panel is blinking or steady?",
+      "source": "speaking-vocab",
+      "syllables": "STEA-dy",
+      "respelling": "STEA-dy · /ˈstedi/ (sin 'e-' inicial, vocal larga)"
     },
     "steel": {
       "w": "steel",
@@ -13658,6 +15771,16 @@
       "syllables": "STOP",
       "respelling": "STOP (sin 'e-' inicial)"
     },
+    "stopped": {
+      "w": "stopped",
+      "es": "dejó de",
+      "pos": "verbo",
+      "ipa": "/stɒpt/",
+      "example_en": "I bought these headphones yesterday, and they stopped working.",
+      "source": "speaking-vocab",
+      "syllables": "STOP-pe",
+      "respelling": "STOP-pe · /stɒpt/ (sin 'e-' inicial)"
+    },
     "storage": {
       "w": "storage",
       "es": "almacenamiento",
@@ -13674,6 +15797,16 @@
       "syllables": "STO-re",
       "respelling": "STO-re (sin 'e-' inicial)"
     },
+    "storm": {
+      "w": "storm",
+      "es": "tormenta",
+      "pos": "sust.",
+      "ipa": "/stɔːrm/",
+      "example_en": "The red light started blinking after last night&#x27;s storm.",
+      "source": "speaking-vocab",
+      "syllables": "STORM",
+      "respelling": "STORM · /stɔːrm/ (sin 'e-' inicial)"
+    },
     "story": {
       "w": "story",
       "es": "historia / cuento",
@@ -13684,19 +15817,25 @@
     },
     "straight": {
       "w": "straight",
-      "es": "derecho / recto",
-      "source": "reading-vocab",
+      "es": "derecho",
+      "source": "speaking-vocab",
       "colloc": "go straight",
+      "pos": "adv.",
+      "ipa": "/streɪt/",
+      "example_en": "Go straight for two blocks and turn right at the bank.",
       "syllables": "STRAIGHT",
-      "respelling": "STRAIGHT (sin 'e-' inicial)"
+      "respelling": "STRAIGHT · /streɪt/ (sin 'e-' inicial)"
     },
     "street": {
       "w": "street",
       "es": "calle",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "Central Street",
+      "pos": "sust.",
+      "ipa": "/striːt/",
+      "example_en": "It was dropped at forty-two Maple Street, not twenty-four Maple Street.",
       "syllables": "STREET",
-      "respelling": "STREET (sin 'e-' inicial, vocal larga)"
+      "respelling": "STREET · /striːt/ (sin 'e-' inicial, vocal larga)"
     },
     "strike": {
       "w": "strike",
@@ -13706,12 +15845,24 @@
       "syllables": "STRI-ke",
       "respelling": "STRI-ke (sin 'e-' inicial)"
     },
+    "stronger": {
+      "w": "stronger",
+      "es": "más resistente",
+      "pos": "adj.",
+      "ipa": "/ˈstrɒŋɡər/",
+      "example_en": "This backpack is more expensive, but it is stronger.",
+      "source": "speaking-vocab",
+      "syllables": "STRON-ge",
+      "respelling": "STRON-ge · /ˈstrɒŋɡər/ (sin 'e-' inicial)"
+    },
     "student": {
       "w": "student",
-      "pos": "cognado",
+      "es": "estudiante",
+      "pos": "sust.",
+      "ipa": "/ˈstjuːdənt/",
+      "example_en": "I am a new student here.",
+      "source": "speaking-vocab",
       "cognate": true,
-      "source": "cognates",
-      "ipa": "/ˈstuːdənt/",
       "syllables": "STU-dent",
       "respelling": "student → estudent NO; mejor: 'stú-dent' sin 'e' inicial"
     },
@@ -13825,10 +15976,13 @@
     "sugar": {
       "w": "sugar",
       "es": "azúcar",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "zero sugar",
+      "pos": "sust.",
+      "ipa": "/ˈʃʊɡər/",
+      "example_en": "No sugar, thank you.",
       "syllables": "SU-ga",
-      "respelling": "SU-ga"
+      "respelling": "SU-ga · /ˈʃʊɡər/"
     },
     "suggest": {
       "w": "suggest",
@@ -14006,6 +16160,16 @@
       "syllables": "SWAL-lo",
       "respelling": "SWAL-lo (sin 'e-' inicial)"
     },
+    "sweater": {
+      "w": "sweater",
+      "es": "suéter",
+      "pos": "sust.",
+      "ipa": "/ˈswetər/",
+      "example_en": "I bought this sweater yesterday, and the zipper broke.",
+      "source": "speaking-vocab",
+      "syllables": "SWEA-te",
+      "respelling": "SWEA-te · /ˈswetər/ (sin 'e-' inicial, vocal larga)"
+    },
     "swim": {
       "w": "swim",
       "es": "nadar",
@@ -14122,11 +16286,14 @@
     "table": {
       "w": "table",
       "es": "mesa",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "on the table",
+      "pos": "sust.",
+      "ipa": "/ˈteɪbl/",
+      "example_en": "Could we have a table for two near the window?",
       "cognate": true,
       "syllables": "TAB-le",
-      "respelling": "TAB-le"
+      "respelling": "TAB-le · /ˈteɪbl/"
     },
     "tablet": {
       "w": "tablet",
@@ -14144,6 +16311,26 @@
       "syllables": "TAB-plu",
       "respelling": "TAB-plu"
     },
+    "tag": {
+      "w": "tag",
+      "es": "etiquetar",
+      "pos": "verbo",
+      "ipa": "/tæɡ/",
+      "example_en": "Should I tag you in the ticket once I&#x27;ve finished the first draft?",
+      "source": "speaking-vocab",
+      "syllables": "TAG",
+      "respelling": "TAG · /tæɡ/"
+    },
+    "take": {
+      "w": "take",
+      "es": "llevar / tomar",
+      "pos": "verbo",
+      "ipa": "/teɪk/",
+      "example_en": "I will take one kilo, please.",
+      "source": "speaking-vocab",
+      "syllables": "TAKE",
+      "respelling": "TAKE · /teɪk/"
+    },
     "tall": {
       "w": "tall",
       "es": "alto / alta",
@@ -14151,6 +16338,16 @@
       "colloc": "tall man",
       "syllables": "TALL",
       "respelling": "TALL"
+    },
+    "tasted": {
+      "w": "tasted",
+      "es": "supo / tuvo sabor",
+      "pos": "verbo",
+      "ipa": "/ˈteɪstɪd/",
+      "example_en": "Everything tasted fresh, and the service was fast.",
+      "source": "speaking-vocab",
+      "syllables": "TAS-te",
+      "respelling": "TAS-te · /ˈteɪstɪd/"
     },
     "tax": {
       "w": "tax",
@@ -14171,26 +16368,45 @@
     "tea": {
       "w": "tea",
       "es": "té",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "hot tea",
+      "pos": "sust.",
+      "ipa": "/tiː/",
+      "example_en": "I want hot tea, please.",
       "syllables": "TEA",
-      "respelling": "TEA (vocal larga)"
+      "respelling": "TEA · /tiː/ (vocal larga)"
     },
     "teacher": {
       "w": "teacher",
-      "es": "profesor / docente",
-      "source": "reading-vocab",
+      "es": "profesor / profesora",
+      "source": "speaking-vocab",
       "colloc": "Python teacher",
+      "pos": "sust.",
+      "ipa": "/ˈtiːtʃər/",
+      "example_en": "I am an English teacher.",
       "syllables": "TEAC-he",
-      "respelling": "TEAC-he (vocal larga)"
+      "respelling": "TEAC-he · /ˈtiːtʃər/ (vocal larga)"
     },
     "team": {
       "w": "team",
       "es": "equipo",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "Python team",
+      "pos": "sust.",
+      "ipa": "/tiːm/",
+      "example_en": "Could you tell me how many days the team works from the office each week?",
       "syllables": "TEAM",
-      "respelling": "TEAM (vocal larga)"
+      "respelling": "TEAM · /tiːm/ (vocal larga)"
+    },
+    "teammates": {
+      "w": "teammates",
+      "es": "compañeros",
+      "pos": "sust.",
+      "ipa": "/ˈtiːmmeɪts/",
+      "example_en": "I&#x27;ve managed customer support tickets and trained new teammates for two years.",
+      "source": "speaking-vocab",
+      "syllables": "team-MA-te",
+      "respelling": "team-MA-te · /ˈtiːmmeɪts/ (vocal larga)"
     },
     "tech": {
       "w": "tech",
@@ -14199,6 +16415,26 @@
       "source": "cognates",
       "syllables": "TECH",
       "respelling": "TECH"
+    },
+    "technical": {
+      "w": "technical",
+      "es": "técnico",
+      "pos": "adj.",
+      "ipa": "/ˈteknɪkl/",
+      "example_en": "We&#x27;re looking for someone who&#x27;s comfortable presenting weekly numbers to non-technical teams.",
+      "source": "speaking-vocab",
+      "syllables": "tec-HNI-ca",
+      "respelling": "tec-HNI-ca · /ˈteknɪkl/"
+    },
+    "technician": {
+      "w": "technician",
+      "es": "técnico",
+      "pos": "sust.",
+      "ipa": "/tekˈnɪʃən/",
+      "example_en": "Your ticket number is four-seven-nine-two, and a technician will visit between two and four.",
+      "source": "speaking-vocab",
+      "syllables": "tec-HNI-cia",
+      "respelling": "tec-HNI-cia · /tekˈnɪʃən/"
     },
     "temperature": {
       "w": "temperature",
@@ -14251,11 +16487,14 @@
     "terminal": {
       "w": "terminal",
       "es": "terminal",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "Terminal 2",
+      "pos": "sust.",
+      "ipa": "/ˈtɜːrmɪnl/",
+      "example_en": "The new flight departs at six forty-five from gate twenty-two in terminal B.",
       "cognate": true,
       "syllables": "ter-MI-na",
-      "respelling": "ter-MI-na"
+      "respelling": "ter-MI-na · /ˈtɜːrmɪnl/"
     },
     "termination": {
       "w": "termination",
@@ -14264,6 +16503,16 @@
       "colloc": "termination of the agreement",
       "syllables": "ter-mi-NA-tio",
       "respelling": "ter-mi-NA-tio"
+    },
+    "tested": {
+      "w": "tested",
+      "es": "probó",
+      "pos": "verbo",
+      "ipa": "/ˈtestɪd/",
+      "example_en": "We tested the box and noticed a small crack.",
+      "source": "speaking-vocab",
+      "syllables": "TES-te",
+      "respelling": "TES-te · /ˈtestɪd/"
     },
     "testimonial": {
       "w": "testimonial",
@@ -14306,6 +16555,16 @@
       "source": "speaking-vocab",
       "syllables": "THANK",
       "respelling": "thank → zank NO; mejor: 'tank' con la lengua entre los dientes (sin vibrar)"
+    },
+    "thanks": {
+      "w": "thanks",
+      "es": "gracias",
+      "pos": "interj.",
+      "ipa": "/θæŋks/",
+      "example_en": "Thanks, Chloe. I am from Chile.",
+      "source": "speaking-vocab",
+      "syllables": "THANKS",
+      "respelling": "THANKS · /θæŋks/ ('th' con lengua entre dientes)"
     },
     "thee": {
       "w": "thee",
@@ -14363,6 +16622,59 @@
       "syllables": "THI-ne",
       "respelling": "THI-ne ('th' con lengua entre dientes)"
     },
+    "thinner": {
+      "w": "thinner",
+      "es": "más delgado",
+      "pos": "adj.",
+      "ipa": "/ˈθɪnər/",
+      "example_en": "This cheap bag is thinner than the leather model.",
+      "source": "speaking-vocab",
+      "syllables": "THIN-ne",
+      "respelling": "THIN-ne · /ˈθɪnər/ ('th' con lengua entre dientes)"
+    },
+    "third": {
+      "w": "third",
+      "es": "tercer",
+      "pos": "adj.",
+      "ipa": "/θɜːrd/",
+      "example_en": "I moved to a quieter room on the third floor.",
+      "source": "speaking-vocab",
+      "baseWord": true,
+      "syllables": "THIRD",
+      "respelling": "THIRD · /θɜːrd/ ('th' con lengua entre dientes)"
+    },
+    "thirteen": {
+      "w": "thirteen",
+      "es": "trece",
+      "pos": "núm.",
+      "ipa": "/ˌθɜːrˈtiːn/",
+      "example_en": "The bus leaves from bay thirteen.",
+      "source": "speaking-vocab",
+      "syllables": "THIR-tee",
+      "respelling": "THIR-tee · /ˌθɜːrˈtiːn/ ('th' con lengua entre dientes, vocal larga)"
+    },
+    "thirty": {
+      "w": "thirty",
+      "es": "treinta",
+      "pos": "núm.",
+      "ipa": "/ˈθɜːrti/",
+      "example_en": "Let us book May fifteenth at ten thirty.",
+      "source": "speaking-vocab",
+      "baseWord": true,
+      "syllables": "THIR-ty",
+      "respelling": "THIR-ty · /ˈθɜːrti/ ('th' con lengua entre dientes)"
+    },
+    "this": {
+      "w": "this",
+      "es": "este / esta",
+      "pos": "pron.",
+      "ipa": "/ðɪs/",
+      "example_en": "Is this the English class?",
+      "source": "speaking-vocab",
+      "baseWord": true,
+      "syllables": "THIS",
+      "respelling": "this → dis NO; mejor: 'dis' vibrando la lengua entre los dientes"
+    },
     "threshold": {
       "w": "threshold",
       "es": "umbral",
@@ -14398,10 +16710,13 @@
     "thursday": {
       "w": "thursday",
       "es": "jueves",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "on Thursday",
+      "pos": "sust.",
+      "ipa": "/ˈθɜːrzdeɪ/",
+      "example_en": "We moved your dental checkup to Thursday at eleven.",
       "syllables": "THUR-sday",
-      "respelling": "THUR-sday ('th' con lengua entre dientes)"
+      "respelling": "THUR-sday · /ˈθɜːrzdeɪ/ ('th' con lengua entre dientes)"
     },
     "thy": {
       "w": "thy",
@@ -14414,10 +16729,43 @@
     "ticket": {
       "w": "ticket",
       "es": "boleto / pasaje",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "buy a ticket",
+      "pos": "sust.",
+      "ipa": "/ˈtɪkɪt/",
+      "example_en": "I need a ticket to Brighton.",
       "syllables": "TIC-ke",
-      "respelling": "TIC-ke"
+      "respelling": "TIC-ke · /ˈtɪkɪt/"
+    },
+    "tickets": {
+      "w": "tickets",
+      "es": "entradas",
+      "pos": "sust.",
+      "ipa": "/ˈtɪkɪts/",
+      "example_en": "I checked the weather app and booked two tickets.",
+      "source": "speaking-vocab",
+      "syllables": "TIC-ket",
+      "respelling": "TIC-ket · /ˈtɪkɪts/"
+    },
+    "tight": {
+      "w": "tight",
+      "es": "apretado",
+      "pos": "adj.",
+      "ipa": "/taɪt/",
+      "example_en": "It is a bit tight, so I need medium.",
+      "source": "speaking-vocab",
+      "syllables": "TIGHT",
+      "respelling": "TIGHT · /taɪt/"
+    },
+    "tighten": {
+      "w": "tighten",
+      "es": "apretar",
+      "pos": "verbo",
+      "ipa": "/ˈtaɪtn/",
+      "example_en": "It sounds like a loose bottom bracket, which we can tighten in about twenty minutes.",
+      "source": "speaking-vocab",
+      "syllables": "TIG-hte",
+      "respelling": "TIG-hte · /ˈtaɪtn/"
     },
     "tilted": {
       "w": "tilted",
@@ -14438,10 +16786,13 @@
     "time": {
       "w": "time",
       "es": "hora / tiempo",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "what time",
+      "pos": "sust.",
+      "ipa": "/taɪm/",
+      "example_en": "What time does the bus leave?",
       "syllables": "TIME",
-      "respelling": "TIME"
+      "respelling": "TIME · /taɪm/"
     },
     "timeline": {
       "w": "timeline",
@@ -14483,12 +16834,26 @@
       "syllables": "ti-me-TAB-le",
       "respelling": "ti-me-TAB-le"
     },
+    "tip": {
+      "w": "tip",
+      "es": "propina",
+      "pos": "sust.",
+      "ipa": "/tɪp/",
+      "example_en": "Does thirty-four dollars include the ten percent tip?",
+      "source": "speaking-vocab",
+      "baseWord": true,
+      "syllables": "TIP",
+      "respelling": "TIP · /tɪp/"
+    },
     "tired": {
       "w": "tired",
       "es": "cansado",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
+      "pos": "adj.",
+      "ipa": "/ˈtaɪərd/",
+      "example_en": "I was so tired that I slept for ten hours.",
       "syllables": "TI-re",
-      "respelling": "TI-re"
+      "respelling": "TI-re · /ˈtaɪərd/"
     },
     "tiring": {
       "w": "tiring",
@@ -14519,11 +16884,14 @@
     },
     "together": {
       "w": "together",
-      "es": "juntos / juntas",
-      "source": "reading-vocab",
+      "es": "juntos",
+      "source": "speaking-vocab",
       "colloc": "study together",
+      "pos": "adv.",
+      "ipa": "/təˈɡeðər/",
+      "example_en": "I visited a friend and watched a film together.",
       "syllables": "to-GET-he",
-      "respelling": "to-GET-he ('th' con lengua entre dientes)"
+      "respelling": "to-GET-he · /təˈɡeðər/ ('th' con lengua entre dientes)"
     },
     "toll": {
       "w": "toll",
@@ -14576,6 +16944,16 @@
       "syllables": "TOMS",
       "respelling": "TOMS"
     },
+    "tonight": {
+      "w": "tonight",
+      "es": "esta noche",
+      "pos": "adv.",
+      "ipa": "/təˈnaɪt/",
+      "example_en": "I have a reservation for tonight.",
+      "source": "speaking-vocab",
+      "syllables": "TO-nig",
+      "respelling": "TO-nig · /təˈnaɪt/"
+    },
     "took": {
       "w": "took",
       "es": "tomó o demoró, no agarró",
@@ -14625,6 +17003,16 @@
       "syllables": "TOUCH",
       "respelling": "TOUCH"
     },
+    "toward": {
+      "w": "toward",
+      "es": "hacia",
+      "pos": "prep.",
+      "ipa": "/təˈwɔːrd/",
+      "example_en": "I called the airline right away while walking toward the customer service desk.",
+      "source": "speaking-vocab",
+      "syllables": "TO-war",
+      "respelling": "TO-war · /təˈwɔːrd/"
+    },
     "towel": {
       "w": "towel",
       "es": "toalla",
@@ -14643,11 +17031,24 @@
     },
     "tracking": {
       "w": "tracking",
-      "es": "seguimiento de envío",
-      "source": "reading-vocab",
+      "es": "seguimiento",
+      "source": "speaking-vocab",
       "colloc": "tracking code",
+      "pos": "sust.",
+      "ipa": "/ˈtrækɪŋ/",
+      "example_en": "My tracking page says the parcel was delivered, yet I haven&#x27;t received anything.",
       "syllables": "TRAC-kin",
-      "respelling": "TRAC-kin"
+      "respelling": "TRAC-kin · /ˈtrækɪŋ/"
+    },
+    "traffic": {
+      "w": "traffic",
+      "es": "tráfico",
+      "pos": "sust.",
+      "ipa": "/ˈtræfɪk/",
+      "example_en": "I commute to work by bike because it&#x27;s faster than sitting in morning traffic.",
+      "source": "speaking-vocab",
+      "syllables": "TRAF-fi",
+      "respelling": "TRAF-fi · /ˈtræfɪk/"
     },
     "trail": {
       "w": "trail",
@@ -14659,10 +17060,13 @@
     "train": {
       "w": "train",
       "es": "tren",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "central train",
+      "pos": "sust.",
+      "ipa": "/treɪn/",
+      "example_en": "The ticket cost nineteen dollars for the two-thirty train.",
       "syllables": "TRAIN",
-      "respelling": "TRAIN"
+      "respelling": "TRAIN · /treɪn/"
     },
     "trajectory": {
       "w": "trajectory",
@@ -14784,6 +17188,16 @@
       "syllables": "TRIAL",
       "respelling": "TRIAL"
     },
+    "tried": {
+      "w": "tried",
+      "es": "probó",
+      "pos": "verbo",
+      "ipa": "/traɪd/",
+      "example_en": "I tried the small size, and it felt tight.",
+      "source": "speaking-vocab",
+      "syllables": "TRIED",
+      "respelling": "TRIED · /traɪd/"
+    },
     "trimeter": {
       "w": "trimeter",
       "es": "trímetro",
@@ -14794,11 +17208,14 @@
     },
     "trip": {
       "w": "trip",
-      "es": "viaje / trayecto",
-      "source": "reading-vocab",
+      "es": "viaje",
+      "source": "speaking-vocab",
       "colloc": "fast trip",
+      "pos": "sust.",
+      "ipa": "/trɪp/",
+      "example_en": "The trip takes sixty minutes today.",
       "syllables": "TRIP",
-      "respelling": "TRIP"
+      "respelling": "TRIP · /trɪp/"
     },
     "trodden": {
       "w": "trodden",
@@ -14831,6 +17248,16 @@
       "colloc": "on Tuesday",
       "syllables": "TUES-day",
       "respelling": "TUES-day"
+    },
+    "tune-up": {
+      "w": "tune-up",
+      "es": "puesta a punto",
+      "pos": "sust.",
+      "ipa": "/ˈtuːnʌp/",
+      "example_en": "Would forty-five dollars cover the tune-up, or should I expect around sixty?",
+      "source": "speaking-vocab",
+      "syllables": "TU-neu",
+      "respelling": "TU-neu · /ˈtuːnʌp/"
     },
     "turn": {
       "w": "turn",
@@ -14906,11 +17333,14 @@
     },
     "under": {
       "w": "under",
-      "es": "debajo de",
-      "source": "reading-vocab",
+      "es": "bajo",
+      "source": "speaking-vocab",
       "colloc": "under the bed",
+      "pos": "prep.",
+      "ipa": "/ˈʌndər/",
+      "example_en": "Hi, I booked a bed under the name Eva.",
       "syllables": "UN-de",
-      "respelling": "UN-de"
+      "respelling": "UN-de · /ˈʌndər/"
     },
     "undergraduates": {
       "w": "undergraduates",
@@ -14951,6 +17381,16 @@
       "colloc": "unfinished work",
       "syllables": "un-fi-NIS-he",
       "respelling": "un-fi-NIS-he ('sh' como pedir silencio)"
+    },
+    "unforgettable": {
+      "w": "unforgettable",
+      "es": "inolvidable",
+      "pos": "adj.",
+      "ipa": "/ˌʌnfərˈɡetəbl/",
+      "example_en": "The climb up the hill takes twenty minutes, and the view at sunset is unforgettable.",
+      "source": "speaking-vocab",
+      "syllables": "un-for-get-TAB-le",
+      "respelling": "un-for-get-TAB-le · /ˌʌnfərˈɡetəbl/"
     },
     "ungenerous": {
       "w": "ungenerous",
@@ -15024,6 +17464,16 @@
       "syllables": "UN-plu",
       "respelling": "UN-plu"
     },
+    "unplugged": {
+      "w": "unplugged",
+      "es": "desenchufó",
+      "pos": "verbo",
+      "ipa": "/ʌnˈplʌɡd/",
+      "example_en": "I restarted the router this morning; actually, I unplugged it for five full minutes.",
+      "source": "speaking-vocab",
+      "syllables": "un-PLUG-ge",
+      "respelling": "un-PLUG-ge · /ʌnˈplʌɡd/"
+    },
     "unreliable": {
       "w": "unreliable",
       "es": "poco fiable",
@@ -15031,6 +17481,17 @@
       "colloc": "an unreliable order list",
       "syllables": "un-re-LIAB-le",
       "respelling": "un-re-LIAB-le"
+    },
+    "until": {
+      "w": "until",
+      "es": "hasta que",
+      "pos": "conj.",
+      "ipa": "/ənˈtɪl/",
+      "example_en": "Only reply to urgent client emails; everything else can easily wait until I&#x27;m back.",
+      "source": "speaking-vocab",
+      "baseWord": true,
+      "syllables": "UN-ti",
+      "respelling": "UN-ti · /ənˈtɪl/"
     },
     "unused": {
       "w": "unused",
@@ -15064,6 +17525,16 @@
       "syllables": "up-DA-te",
       "respelling": "up-DA-te"
     },
+    "updates": {
+      "w": "updates",
+      "es": "actualizaciones",
+      "pos": "sust.",
+      "ipa": "/ˈʌpdeɪts/",
+      "example_en": "You&#x27;ll find our project roadmap in Notion and daily updates in the team Slack channel.",
+      "source": "speaking-vocab",
+      "syllables": "up-DA-te",
+      "respelling": "up-DA-te · /ˈʌpdeɪts/"
+    },
     "upgrade": {
       "w": "upgrade",
       "es": "actualización",
@@ -15071,6 +17542,16 @@
       "colloc": "a software upgrade",
       "syllables": "up-GRA-de",
       "respelling": "up-GRA-de"
+    },
+    "uphill": {
+      "w": "uphill",
+      "es": "cuesta arriba",
+      "pos": "adv.",
+      "ipa": "/ˌʌpˈhɪl/",
+      "example_en": "It clicks whenever I pedal uphill, though it&#x27;s quiet on flat streets.",
+      "source": "speaking-vocab",
+      "syllables": "UP-hil",
+      "respelling": "UP-hil · /ˌʌpˈhɪl/"
     },
     "upright": {
       "w": "upright",
@@ -15082,10 +17563,13 @@
     },
     "upstairs": {
       "w": "upstairs",
-      "es": "al piso de arriba",
-      "source": "reading-vocab",
+      "es": "arriba",
+      "source": "speaking-vocab",
+      "pos": "adv.",
+      "ipa": "/ˌʌpˈsterz/",
+      "example_en": "Could I change to a quieter room upstairs?",
       "syllables": "UP-stair",
-      "respelling": "UP-stair"
+      "respelling": "UP-stair · /ˌʌpˈsterz/"
     },
     "urban": {
       "w": "urban",
@@ -15094,6 +17578,16 @@
       "source": "cognates",
       "syllables": "UR-ba",
       "respelling": "UR-ba"
+    },
+    "urgent": {
+      "w": "urgent",
+      "es": "urgente",
+      "pos": "adj.",
+      "ipa": "/ˈɜːrdʒənt/",
+      "example_en": "I&#x27;ll finish the urgent reports before Friday, though the archive task can wait.",
+      "source": "speaking-vocab",
+      "syllables": "UR-gen",
+      "respelling": "UR-gen · /ˈɜːrdʒənt/"
     },
     "urn": {
       "w": "urn",
@@ -15111,6 +17605,17 @@
       "syllables": "USD",
       "respelling": "USD"
     },
+    "used": {
+      "w": "used",
+      "es": "usó",
+      "pos": "verbo",
+      "ipa": "/juːzd/",
+      "example_en": "My old zipper broke after I used it daily.",
+      "source": "speaking-vocab",
+      "baseWord": true,
+      "syllables": "USED",
+      "respelling": "USED · /juːzd/"
+    },
     "user": {
       "w": "user",
       "es": "usuario/a",
@@ -15118,6 +17623,16 @@
       "colloc": "user account",
       "syllables": "USER",
       "respelling": "USER"
+    },
+    "usually": {
+      "w": "usually",
+      "es": "por lo general",
+      "pos": "adv.",
+      "ipa": "/ˈjuːʒuəli/",
+      "example_en": "We usually check our Jira board at nine fifteen before starting any new tickets.",
+      "source": "speaking-vocab",
+      "syllables": "u-SUAL-ly",
+      "respelling": "u-SUAL-ly · /ˈjuːʒuəli/"
     },
     "usurous": {
       "w": "usurous",
@@ -15334,6 +17849,26 @@
       "syllables": "vin-TA-ge",
       "respelling": "vin-TA-ge ('v' labiodental (no 'b'))"
     },
+    "visit": {
+      "w": "visit",
+      "es": "visitar",
+      "pos": "verbo",
+      "ipa": "/ˈvɪzɪt/",
+      "example_en": "I am going to visit my family and cook.",
+      "source": "speaking-vocab",
+      "syllables": "VI-si",
+      "respelling": "VI-si · /ˈvɪzɪt/ ('v' labiodental (no 'b'))"
+    },
+    "visited": {
+      "w": "visited",
+      "es": "visitó",
+      "pos": "verbo",
+      "ipa": "/ˈvɪzɪtɪd/",
+      "example_en": "I visited a friend and watched a film together.",
+      "source": "speaking-vocab",
+      "syllables": "vi-SI-te",
+      "respelling": "vi-SI-te · /ˈvɪzɪtɪd/ ('v' labiodental (no 'b'))"
+    },
     "visitor": {
       "w": "visitor",
       "pos": "cognado",
@@ -15376,11 +17911,24 @@
     },
     "voucher": {
       "w": "voucher",
-      "es": "vale / cupón de tienda",
-      "source": "reading-vocab",
+      "es": "vale",
+      "source": "speaking-vocab",
       "colloc": "store voucher",
+      "pos": "sust.",
+      "ipa": "/ˈvaʊtʃər/",
+      "example_en": "If my flight is canceled, I&#x27;ll need a hotel voucher for tonight.",
       "syllables": "VOUC-he",
-      "respelling": "VOUC-he ('v' labiodental (no 'b'))"
+      "respelling": "VOUC-he · /ˈvaʊtʃər/ ('v' labiodental (no 'b'))"
+    },
+    "vouchers": {
+      "w": "vouchers",
+      "es": "vales",
+      "pos": "sust.",
+      "ipa": "/ˈvaʊtʃərz/",
+      "example_en": "We had to wait two hours in line before getting our vouchers.",
+      "source": "speaking-vocab",
+      "syllables": "VOUC-her",
+      "respelling": "VOUC-her · /ˈvaʊtʃərz/ ('v' labiodental (no 'b'))"
     },
     "wages": {
       "w": "wages",
@@ -15397,6 +17945,16 @@
       "colloc": "wait at Desk 2",
       "syllables": "WAIT",
       "respelling": "WAIT"
+    },
+    "waiter": {
+      "w": "waiter",
+      "es": "mesero",
+      "pos": "sust.",
+      "ipa": "/ˈweɪtər/",
+      "example_en": "Our waiter checked the ingredients and brought fresh bread.",
+      "source": "speaking-vocab",
+      "syllables": "WAI-te",
+      "respelling": "WAI-te · /ˈweɪtər/"
     },
     "waiver": {
       "w": "waiver",
@@ -15416,11 +17974,24 @@
     },
     "walk": {
       "w": "walk",
-      "es": "caminar",
-      "source": "reading-vocab",
+      "es": "caminata",
+      "source": "speaking-vocab",
       "colloc": "walking in the park",
+      "pos": "sust.",
+      "ipa": "/wɔːk/",
+      "example_en": "Let us go for a long walk by the river.",
       "syllables": "WALK",
-      "respelling": "WALK"
+      "respelling": "WALK · /wɔːk/"
+    },
+    "walked": {
+      "w": "walked",
+      "es": "caminó",
+      "pos": "verbo",
+      "ipa": "/wɔːkt/",
+      "example_en": "I walked to the park and called my friend.",
+      "source": "speaking-vocab",
+      "syllables": "WAL-ke",
+      "respelling": "WAL-ke · /wɔːkt/"
     },
     "wall": {
       "w": "wall",
@@ -15438,6 +18009,16 @@
       "syllables": "WARM",
       "respelling": "WARM"
     },
+    "warmer": {
+      "w": "warmer",
+      "es": "más abrigado",
+      "pos": "adj.",
+      "ipa": "/ˈwɔːrmər/",
+      "example_en": "This medium coat is warmer than the blue one.",
+      "source": "speaking-vocab",
+      "syllables": "WAR-me",
+      "respelling": "WAR-me · /ˈwɔːrmər/"
+    },
     "warning": {
       "w": "warning",
       "es": "advertencia / aviso",
@@ -15449,10 +18030,13 @@
     "warranty": {
       "w": "warranty",
       "es": "garantía",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "one-year warranty",
+      "pos": "sust.",
+      "ipa": "/ˈwɔːrənti/",
+      "example_en": "It costs fifty-eight dollars with a two-year warranty.",
       "syllables": "war-RAN-ty",
-      "respelling": "war-RAN-ty"
+      "respelling": "war-RAN-ty · /ˈwɔːrənti/"
     },
     "wash": {
       "w": "wash",
@@ -15470,6 +18054,16 @@
       "syllables": "WAS-te",
       "respelling": "WAS-te"
     },
+    "watched": {
+      "w": "watched",
+      "es": "vio",
+      "pos": "verbo",
+      "ipa": "/wɒtʃt/",
+      "example_en": "Hannah cleaned her bike and watched a short film.",
+      "source": "speaking-vocab",
+      "syllables": "WAT-che",
+      "respelling": "WAT-che · /wɒtʃt/"
+    },
     "water": {
       "w": "water",
       "es": "agua",
@@ -15477,6 +18071,16 @@
       "colloc": "free water",
       "syllables": "WA-te",
       "respelling": "WA-te"
+    },
+    "waterproof": {
+      "w": "waterproof",
+      "es": "impermeable",
+      "pos": "adj.",
+      "ipa": "/ˈwɔːtərpruːf/",
+      "example_en": "I&#x27;d pack a waterproof jacket, though, because the coastal wind changes every hour.",
+      "source": "speaking-vocab",
+      "syllables": "wa-TER-proo",
+      "respelling": "wa-TER-proo · /ˈwɔːtərpruːf/"
     },
     "waves": {
       "w": "waves",
@@ -15496,11 +18100,14 @@
     },
     "wear": {
       "w": "wear",
-      "es": "usar / llevar puesto",
-      "source": "reading-vocab",
+      "es": "usar / vestir",
+      "source": "speaking-vocab",
       "colloc": "wear a coat",
+      "pos": "verbo",
+      "ipa": "/wer/",
+      "example_en": "I bought a warm jacket to wear this winter.",
       "syllables": "WEAR",
-      "respelling": "WEAR (vocal larga)"
+      "respelling": "WEAR · /wer/ (vocal larga)"
     },
     "weariness": {
       "w": "weariness",
@@ -15512,10 +18119,13 @@
     },
     "weather": {
       "w": "weather",
-      "es": "tiempo atmosférico",
-      "source": "reading-vocab",
+      "es": "clima",
+      "source": "speaking-vocab",
+      "pos": "sust.",
+      "ipa": "/ˈweðər/",
+      "example_en": "I checked the weather app and booked two tickets.",
       "syllables": "WEAT-he",
-      "respelling": "WEAT-he ('th' con lengua entre dientes, vocal larga)"
+      "respelling": "WEAT-he · /ˈweðər/ ('th' con lengua entre dientes, vocal larga)"
     },
     "weathercock": {
       "w": "weathercock",
@@ -15567,11 +18177,25 @@
     },
     "welcome": {
       "w": "welcome",
-      "es": "bienvenido/a",
-      "source": "reading-vocab",
+      "es": "bienvenido",
+      "source": "speaking-vocab",
       "colloc": "Welcome to + lugar",
+      "pos": "interj.",
+      "ipa": "/ˈwelkəm/",
+      "example_en": "Welcome to the sports center!",
       "syllables": "wel-CO-me",
-      "respelling": "wel-CO-me"
+      "respelling": "wel-CO-me · /ˈwelkəm/"
+    },
+    "what": {
+      "w": "what",
+      "es": "qué / cuál",
+      "pos": "pron.",
+      "ipa": "/wɒt/",
+      "example_en": "What time is breakfast tomorrow?",
+      "source": "speaking-vocab",
+      "baseWord": true,
+      "syllables": "WHAT",
+      "respelling": "WHAT · /wɒt/"
     },
     "wheel": {
       "w": "wheel",
@@ -15579,6 +18203,17 @@
       "source": "reading-vocab",
       "syllables": "WHEEL",
       "respelling": "WHEEL (vocal larga)"
+    },
+    "where": {
+      "w": "where",
+      "es": "dónde",
+      "pos": "adv.",
+      "ipa": "/wer/",
+      "example_en": "Excuse me, where can I try it on?",
+      "source": "speaking-vocab",
+      "baseWord": true,
+      "syllables": "WHE-re",
+      "respelling": "WHE-re · /wer/"
     },
     "where'er": {
       "w": "where'er",
@@ -15590,11 +18225,14 @@
     },
     "whereas": {
       "w": "whereas",
-      "es": "considerando que",
-      "source": "reading-vocab",
+      "es": "mientras que",
+      "source": "speaking-vocab",
       "colloc": "whereas both parties agree",
+      "pos": "conj.",
+      "ipa": "/werˈæz/",
+      "example_en": "The photo shows number forty-two, whereas my apartment building is number twenty-four.",
       "syllables": "WHE-rea",
-      "respelling": "WHE-rea (vocal larga)"
+      "respelling": "WHE-rea · /werˈæz/ (vocal larga)"
     },
     "wherewith": {
       "w": "wherewith",
@@ -15695,10 +18333,23 @@
     "window": {
       "w": "window",
       "es": "ventana",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "next to the window",
+      "pos": "sust.",
+      "ipa": "/ˈwɪndoʊ/",
+      "example_en": "Could we have a table for two near the window?",
       "syllables": "WIN-do",
-      "respelling": "WIN-do"
+      "respelling": "WIN-do · /ˈwɪndoʊ/"
+    },
+    "windy": {
+      "w": "windy",
+      "es": "ventoso",
+      "pos": "adj.",
+      "ipa": "/ˈwɪndi/",
+      "example_en": "We stayed home on Sunday because it was windy.",
+      "source": "speaking-vocab",
+      "syllables": "WIN-dy",
+      "respelling": "WIN-dy · /ˈwɪndi/"
     },
     "winter": {
       "w": "winter",
@@ -15730,6 +18381,17 @@
       "colloc": "withering sarcasm",
       "syllables": "wit-HE-rin",
       "respelling": "wit-HE-rin ('th' con lengua entre dientes)"
+    },
+    "without": {
+      "w": "without",
+      "es": "sin",
+      "pos": "prep.",
+      "ipa": "/wɪˈðaʊt/",
+      "example_en": "Our kitchen prepared a fresh dish without any nuts.",
+      "source": "speaking-vocab",
+      "baseWord": true,
+      "syllables": "WIT-hou",
+      "respelling": "WIT-hou · /wɪˈðaʊt/ ('th' con lengua entre dientes)"
     },
     "wittles": {
       "w": "wittles",
@@ -15763,6 +18425,16 @@
       "syllables": "WOL-vis",
       "respelling": "WOL-vis ('v' labiodental (no 'b'), 'sh' como pedir silencio)"
     },
+    "wonderful": {
+      "w": "wonderful",
+      "es": "maravilloso",
+      "pos": "adj.",
+      "ipa": "/ˈwʌndərfəl/",
+      "example_en": "I&#x27;d recommend Valdivia because the rivers, green parks, and local markets are wonderful.",
+      "source": "speaking-vocab",
+      "syllables": "won-DER-fu",
+      "respelling": "won-DER-fu · /ˈwʌndərfəl/"
+    },
     "wooden": {
       "w": "wooden",
       "es": "de madera",
@@ -15780,11 +18452,14 @@
     },
     "work": {
       "w": "work",
-      "es": "trabajo / labor",
-      "source": "reading-vocab",
+      "es": "funcionar",
+      "source": "speaking-vocab",
       "colloc": "her work",
+      "pos": "verbo",
+      "ipa": "/wɜːrk/",
+      "example_en": "The left speaker did not work at home.",
       "syllables": "WORK",
-      "respelling": "WORK"
+      "respelling": "WORK · /wɜːrk/"
     },
     "workaround": {
       "w": "workaround",
@@ -15793,6 +18468,16 @@
       "colloc": "a temporary workaround",
       "syllables": "wor-KA-roun",
       "respelling": "wor-KA-roun"
+    },
+    "workflow": {
+      "w": "workflow",
+      "es": "flujo de trabajo",
+      "pos": "sust.",
+      "ipa": "/ˈwɜːrkfloʊ/",
+      "example_en": "If you have any questions about the workflow, message me in the team channel.",
+      "source": "speaking-vocab",
+      "syllables": "WOR-kflo",
+      "respelling": "WOR-kflo · /ˈwɜːrkfloʊ/"
     },
     "workforce": {
       "w": "workforce",
@@ -15812,10 +18497,23 @@
     "workspace": {
       "w": "workspace",
       "es": "espacio de trabajo",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "shared workspace",
+      "pos": "sust.",
+      "ipa": "/ˈwɜːrkspeɪs/",
+      "example_en": "Could you check whether I&#x27;ve been added to the shared Notion workspace yet?",
       "syllables": "wor-KSPA-ce",
-      "respelling": "wor-KSPA-ce"
+      "respelling": "wor-KSPA-ce · /ˈwɜːrkspeɪs/"
+    },
+    "worn": {
+      "w": "worn",
+      "es": "gastado",
+      "pos": "adj.",
+      "ipa": "/wɔːrn/",
+      "example_en": "The brakes feel fine on flat streets, so I don&#x27;t think the pads are worn.",
+      "source": "speaking-vocab",
+      "syllables": "WORN",
+      "respelling": "WORN · /wɔːrn/"
     },
     "worthwhile": {
       "w": "worthwhile",
@@ -15824,6 +18522,17 @@
       "colloc": "a worthwhile repair",
       "syllables": "wor-THWHI-le",
       "respelling": "wor-THWHI-le ('th' con lengua entre dientes)"
+    },
+    "would": {
+      "w": "would",
+      "es": "gustaría (aux.)",
+      "pos": "verbo",
+      "ipa": "/wʊd/",
+      "example_en": "I would like a black coffee.",
+      "source": "speaking-vocab",
+      "baseWord": true,
+      "syllables": "WOULD",
+      "respelling": "WOULD · /wʊd/"
     },
     "wouldst": {
       "w": "wouldst",
@@ -15848,6 +18557,16 @@
       "colloc": "writing a postcard",
       "syllables": "WRI-te",
       "respelling": "WRI-te"
+    },
+    "wrong": {
+      "w": "wrong",
+      "es": "equivocado",
+      "pos": "adj.",
+      "ipa": "/rɒŋ/",
+      "example_en": "I&#x27;ve opened an investigation because the parcel was left at the wrong building.",
+      "source": "speaking-vocab",
+      "syllables": "WRONG",
+      "respelling": "WRONG · /rɒŋ/"
     },
     "wrongfulness": {
       "w": "wrongfulness",
@@ -15881,6 +18600,17 @@
       "cognate": true,
       "syllables": "YEARS",
       "respelling": "YEARS (vocal larga)"
+    },
+    "yes": {
+      "w": "yes",
+      "es": "sí",
+      "pos": "adv.",
+      "ipa": "/jes/",
+      "example_en": "Yes, a hot tea for me!",
+      "source": "speaking-vocab",
+      "baseWord": true,
+      "syllables": "YES",
+      "respelling": "YES · /jes/"
     },
     "yesterday": {
       "w": "yesterday",
@@ -15920,6 +18650,16 @@
       "colloc": "remember Zion",
       "syllables": "ZION",
       "respelling": "ZION"
+    },
+    "zipper": {
+      "w": "zipper",
+      "es": "cierre",
+      "pos": "sust.",
+      "ipa": "/ˈzɪpər/",
+      "example_en": "I bought this sweater yesterday, and the zipper broke.",
+      "source": "speaking-vocab",
+      "syllables": "ZIP-pe",
+      "respelling": "ZIP-pe · /ˈzɪpər/"
     }
   }
 }
