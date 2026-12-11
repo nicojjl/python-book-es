@@ -125,4 +125,53 @@ for (const d12Id of ["reading-size-slider", "reading-lh-slider", "reading-ls-sli
 assert.ok(fs.readFileSync(path.join(ROOT, "styles.css"), "utf8").includes("body.focus-mode"), "D12: falta regla body.focus-mode en styles.css");
 console.log("  ✅ Controles de lectura y accesibilidad cognitiva (D12) verificados");
 
+// 7. Speaking WCAG 2.2 AA (foco, teclado, popover Esc, no solo color, aria-live moderado, >= 44px, zoom, forced-colors, reduced-motion)
+const speakingCss = fs.readFileSync(path.join(ROOT, "ingles/css/speaking.css"), "utf8");
+const speakingEngineJs = fs.readFileSync(path.join(ROOT, "ingles/js/speaking-engine.js"), "utf8");
+
+assert.match(
+  speakingCss,
+  /:is\([^)]*\[tabindex\][^)]*\):focus-visible/,
+  "speaking.css debe definir :focus-visible incluyendo [tabindex] y controles de formulario"
+);
+assert.match(
+  speakingCss,
+  /@media\s*\(\s*prefers-reduced-motion:\s*reduce\s*\)/,
+  "speaking.css debe incluir @media (prefers-reduced-motion: reduce)"
+);
+assert.match(
+  speakingCss,
+  /@media\s*\(\s*forced-colors:\s*active\s*\)/,
+  "speaking.css debe incluir @media (forced-colors: active)"
+);
+assert.match(
+  speakingCss,
+  /overflow-wrap:\s*anywhere/,
+  "speaking.css debe evitar desbordamiento horizontal al hacer zoom 200%"
+);
+for (const sub44 of ["min-height: 36px", "min-block-size: 2rem", "min-block-size: 2.2rem", "min-block-size: 2.35rem"]) {
+  assert.ok(
+    !speakingCss.includes(sub44),
+    `speaking.css contiene objetivo táctil menor a 44px (${sub44})`
+  );
+}
+for (const glyph of ['content: "✓"', 'content: "≈"', 'content: "✕"']) {
+  assert.ok(
+    speakingCss.includes(glyph),
+    `speaking.css debe incluir indicador no cromático (${glyph})`
+  );
+}
+assert.match(
+  speakingEngineJs,
+  /e\.key\s*===\s*"Escape"[\s\S]{0,120}closeWordPopover\(\{\s*restoreFocus:\s*true\s*\}\)/,
+  "speaking-engine.js debe cerrar la tarjeta de palabra con Escape y devolver el foco"
+);
+assert.ok(
+  !/aria-live["']?\s*:\s*["']assertive["']/i.test(speakingEngineJs),
+  "speaking-engine.js no debe usar aria-live='assertive'"
+);
+const liveWordMatch = speakingEngineJs.match(/wordsContainer\s*=\s*el\([^)]*aria-live/);
+assert.ok(!liveWordMatch, "wordsContainer no debe tener aria-live para no leer cada palabra en vivo");
+console.log("  ✅ Speaking WCAG 2.2 AA (foco, teclado/Esc, >=44px, zoom, forced-colors, reduced-motion, no solo color, aria-live moderado)");
+
 console.log("\n✅ test:a11y OK.");

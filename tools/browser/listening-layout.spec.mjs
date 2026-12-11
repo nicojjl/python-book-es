@@ -42,7 +42,7 @@ test("la portada muestra el progreso conjunto y herramientas con etiquetas breve
     localStorage.setItem("readbook_listening_completed_v1", JSON.stringify(["listening-a1-u1-l1"]));
   });
   await page.goto("./index.html");
-  await expect(page.locator("#ingles-progress-summary")).toHaveText("Inglés: 2/281");
+  await expect(page.locator("#ingles-progress-summary")).toHaveText("Inglés: 2/341");
   await expect(page.locator("#ingles-progress-percent")).toHaveText("1%");
   await expect(page.locator(".sidebar-course-stats")).toContainText("Speaking:");
   const tools = page.locator(".sidebar-tools-content");

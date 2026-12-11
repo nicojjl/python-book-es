@@ -5,6 +5,9 @@
   color: var(--fg);
   font-family: system-ui, sans-serif;
   line-height: 1.6;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
 }
 
 .speaking-lesson :is(h1, h2, h3) {
@@ -35,6 +38,8 @@
   margin-block: .85rem;
   background: var(--bg);
   box-shadow: var(--shadow);
+  max-inline-size: 100%;
+  box-sizing: border-box;
 }
 
 .sp-card-kicker {
@@ -168,7 +173,7 @@
 .sp-word[data-state="ok"],
 .sp-word.is-ok {
   border: 1.5px solid var(--viz-add, var(--success));
-  background: color-mix(in srgb, var(--viz-add, var(--success)) 8%, var(--bg));
+  background: var(--success-bg, var(--bg));
   color: var(--viz-add, var(--success));
 }
 
@@ -181,10 +186,10 @@
 
 .sp-word[data-state="warn"],
 .sp-word.is-warn {
-  border: 1.5px dashed var(--accent);
-  background: color-mix(in srgb, var(--accent) 8%, var(--bg));
-  color: var(--accent-link, var(--accent));
-  text-decoration: underline dotted var(--accent);
+  border: 1.5px dashed var(--warn, var(--accent));
+  background: var(--warn-bg, var(--bg));
+  color: var(--warn, var(--accent));
+  text-decoration: underline dotted var(--warn, var(--accent));
   text-underline-offset: .22em;
 }
 
@@ -198,7 +203,7 @@
 .sp-word[data-state="bad"],
 .sp-word.is-bad {
   border: 1.5px dotted var(--viz-del, var(--danger));
-  background: color-mix(in srgb, var(--viz-del, var(--danger)) 8%, var(--bg));
+  background: var(--danger-bg, var(--bg));
   color: var(--viz-del, var(--danger));
   text-decoration: underline wavy var(--viz-del, var(--danger));
   text-underline-offset: .22em;
@@ -260,7 +265,7 @@
 }
 
 .sp-legend-item.is-warn {
-  color: var(--accent-link, var(--accent));
+  color: var(--warn, var(--accent));
 }
 
 .sp-legend-item.is-bad {
@@ -323,8 +328,8 @@
   color: var(--bg);
 }
 
-.speaking-lesson :is(button, input, summary, a):focus-visible {
-  outline: 2px solid var(--accent);
+.speaking-lesson :is(button, input, select, textarea, summary, a, [tabindex]):focus-visible {
+  outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -442,8 +447,12 @@
 
 
 .sp-word[data-state="warn"],
-.sp-word[data-state="bad"] {
+.sp-word[data-state="bad"],
+.sp-word[tabindex="0"] {
   cursor: pointer;
+  min-block-size: 2.75rem;
+  min-inline-size: 2.75rem;
+  justify-content: center;
 }
 
 .sp-word-drill-banner[hidden],
@@ -511,12 +520,12 @@
   border-radius: 999px;
   font-size: .76rem;
   font-weight: 700;
-  background: color-mix(in srgb, var(--accent) 14%, var(--bg));
-  color: var(--accent-link, var(--accent));
+  background: var(--warn-bg, var(--callout-bg));
+  color: var(--warn, var(--accent));
 }
 
 .sp-pop-badge.is-bad {
-  background: color-mix(in srgb, var(--viz-del, var(--danger)) 14%, var(--bg));
+  background: var(--danger-bg, var(--callout-bg));
   color: var(--viz-del, var(--danger));
 }
 
@@ -531,9 +540,9 @@
 }
 
 .speaking-lesson button.sp-pop-close {
-  min-block-size: 2rem;
-  min-inline-size: 2rem;
-  padding: .2rem .45rem;
+  min-block-size: 2.75rem;
+  min-inline-size: 2.75rem;
+  padding: .35rem .55rem;
   border: none;
   background: transparent;
   color: var(--fg-muted);
@@ -658,7 +667,7 @@
 }
 
 .speaking-lesson button.sp-pop-listen-btn {
-  min-block-size: 2.35rem;
+  min-block-size: 2.75rem;
   padding: .35rem .85rem;
   border-radius: .55rem;
   font-size: .88rem;
@@ -733,6 +742,10 @@
 .sp-say-voice-details summary {
   cursor: pointer;
   list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  padding-inline: .25rem;
   text-decoration: underline dotted;
   text-underline-offset: 2px;
 }
@@ -770,8 +783,9 @@
 .sp-say-play-btn,
 .sp-say-stop-btn,
 .sp-say-compare-btn {
-  min-height: 36px;
-  padding: .3rem .65rem;
+  min-block-size: 2.75rem;
+  min-inline-size: 2.75rem;
+  padding: .35rem .7rem;
   border-radius: .45rem;
   border: 1px solid var(--control-border, var(--border));
   background: var(--bg);
@@ -885,8 +899,8 @@
 
 .speaking-lesson button.sp-gamif-toggle,
 .speaking-lesson button.sp-gamif-review-btn {
-  min-block-size: 2rem;
-  padding: .2rem .6rem;
+  min-block-size: 2.75rem;
+  padding: .35rem .75rem;
   font-size: .8rem;
   border-radius: 999px;
 }
@@ -973,7 +987,7 @@
 
 .speaking-lesson button.sp-reveal-model-btn {
   margin-top: .45rem;
-  min-block-size: 2.2rem;
+  min-block-size: 2.75rem;
   padding: .3rem .75rem;
   font-size: .86rem;
 }
@@ -1057,7 +1071,8 @@
 }
 
 .sp-fallback-mode-btn {
-  padding: 0.4rem 0.7rem;
+  min-block-size: 2.75rem;
+  padding: 0.45rem 0.85rem;
   border: 1px solid var(--control-border);
   border-radius: 8px;
   background: var(--bg);
@@ -1103,6 +1118,49 @@
 
 .sp-word[data-self-eval="true"] {
   cursor: pointer;
-  text-decoration: underline dotted var(--accent);
+  min-block-size: 2.75rem;
+  min-inline-size: 2.75rem;
+  justify-content: center;
+  text-decoration: underline dotted var(--warn, var(--accent));
   text-underline-offset: 3px;
+}
+
+@media (forced-colors: active) {
+  .speaking-card,
+  .speaking-target-box,
+  .sp-word-popover,
+  .sp-say-panel,
+  .sp-fallback-panel,
+  .sp-type-box,
+  .sp-summary,
+  .sp-session-summary,
+  .speaking-self-check {
+    border: 2px solid ButtonText;
+    forced-color-adjust: auto;
+  }
+
+  .sp-word.is-current,
+  .sp-word.is-ok,
+  .sp-word.is-warn,
+  .sp-word.is-bad {
+    border-width: 2px;
+    border-color: ButtonText;
+  }
+
+  .speaking-lesson button,
+  .sp-say-panel [aria-pressed="true"],
+  .sp-fallback-mode-btn[aria-pressed="true"] {
+    border: 2px solid ButtonText;
+  }
+
+  .speaking-lesson button.is-primary,
+  .sp-say-panel [aria-pressed="true"],
+  .sp-fallback-mode-btn[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+  }
+
+  .speaking-lesson :is(button, input, select, textarea, summary, a, [tabindex]):focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+  }
 }

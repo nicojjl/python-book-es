@@ -597,3 +597,348 @@ test("Integración SPA: carga diferida, navegación anterior/siguiente, ruta des
   await page.goto("/#ingles-speaking-ruta-inexistente");
   await expect(page.locator("#chapter-article")).toContainText("Lección no encontrada");
 });
+
+test("SpeechRecognition falso evalúa los 11 tipos de ejercicio de Speaking de principio a fin", async ({ page }) => {
+  const elevenExercises = [
+    {
+      id: "e1",
+      type: "repeat",
+      prompt_es: "Saluda con naturalidad.",
+      target_en: "Hello, nice to meet you.",
+      translation_es: "Hola, mucho gusto.",
+      accent: "en-US",
+      audio_models: ["en-US", "en-GB"],
+      pass_threshold: 0.6,
+      vocab: [{ w: "hello", es: "hola", ipa: "/həˈloʊ/", pos: "interj." }],
+    },
+    {
+      id: "e2",
+      type: "read-aloud",
+      prompt_es: "Lee en voz alta.",
+      target_en: "The train leaves at nine.",
+      translation_es: "El tren sale a las nueve.",
+      accent: "en-GB",
+      audio_models: ["en-GB", "en-US"],
+      pass_threshold: 60,
+      vocab: [{ w: "train", es: "tren", ipa: "/treɪn/", pos: "sust." }],
+    },
+    {
+      id: "e3",
+      type: "shadowing",
+      prompt_es: "Repite al ritmo del audio.",
+      target_en: "Could you speak more slowly?",
+      translation_es: "¿Podrías hablar más despacio?",
+      accent: "en-US",
+      audio_models: ["en-US", "en-AU"],
+      slow_rate: 0.8,
+      vocab: [{ w: "slowly", es: "despacio", ipa: "/ˈsloʊli/", pos: "adv." }],
+    },
+    {
+      id: "e4",
+      type: "minimal-pair",
+      prompt_es: "Distingue ship y sheep.",
+      target_en: "The big ship is ready.",
+      pair: ["ship", "sheep"],
+      translation_es: "El barco grande está listo.",
+      accent: "en-GB",
+      audio_models: ["en-GB", "en-US"],
+      vocab: [{ w: "ship", es: "barco", ipa: "/ʃɪp/", pos: "sust." }],
+    },
+    {
+      id: "e5",
+      type: "tongue-twister",
+      prompt_es: "Trabalenguas rápido.",
+      target_en: "She sells seashells safely.",
+      translation_es: "Ella vende conchas con cuidado.",
+      accent: "en-US",
+      audio_models: ["en-US", "en-GB"],
+      vocab: [{ w: "safely", es: "con cuidado", ipa: "/ˈseɪfli/", pos: "adv." }],
+    },
+    {
+      id: "e6",
+      type: "answer",
+      prompt_es: "Responde dónde vives.",
+      target_en: "I live near the central station.",
+      keywords: ["live", "station"],
+      translation_es: "Vivo cerca de la estación central.",
+      accent: "en-US",
+      audio_models: ["en-US", "en-IE"],
+      vocab: [{ w: "station", es: "estación", ipa: "/ˈsteɪʃən/", pos: "sust." }],
+    },
+    {
+      id: "e7",
+      type: "describe",
+      prompt_es: "Describe tu mañana.",
+      target_en: "I drink coffee before work.",
+      translation_es: "Tomo café antes del trabajo.",
+      accent: "en-AU",
+      audio_models: ["en-AU", "en-US"],
+      vocab: [{ w: "coffee", es: "café", ipa: "/ˈkɔːfi/", pos: "sust." }],
+    },
+    {
+      id: "e8",
+      type: "roleplay",
+      prompt_es: "Pide un té en la cafetería.",
+      target_en: "I would like green tea please.",
+      dialogue: [
+        { role: "partner", text: "What can I get you today?", accent: "en-GB" },
+        { role: "user", text: "I would like green tea please." },
+      ],
+      translation_es: "Quisiera té verde por favor.",
+      accent: "en-GB",
+      audio_models: ["en-GB", "en-US"],
+      vocab: [{ w: "tea", es: "té", ipa: "/tiː/", pos: "sust." }],
+    },
+    {
+      id: "e9",
+      type: "translate-say",
+      prompt_es: "Di en inglés: Necesito un boleto de vuelta.",
+      target_en: "I need a return ticket.",
+      translation_es: "Necesito un boleto de vuelta.",
+      accent: "en-GB",
+      audio_models: ["en-GB", "en-US"],
+      vocab: [{ w: "ticket", es: "boleto", ipa: "/ˈtɪkɪt/", pos: "sust." }],
+    },
+    {
+      id: "e10",
+      type: "number-say",
+      prompt_es: "Di el precio: 15 dólares.",
+      target_en: "The total is fifteen dollars.",
+      translation_es: "El total es quince dólares.",
+      accent: "en-US",
+      audio_models: ["en-US", "en-CA"],
+      vocab: [{ w: "fifteen", es: "quince", ipa: "/ˌfɪfˈtiːn/", pos: "núm." }],
+    },
+    {
+      id: "e11",
+      type: "stress-intonation",
+      prompt_es: "Marca el énfasis en la pregunta.",
+      target_en: "Are you coming tomorrow morning?",
+      translation_es: "¿Vienes mañana por la mañana?",
+      accent: "en-US",
+      audio_models: ["en-US", "en-GB"],
+      vocab: [{ w: "tomorrow", es: "mañana", ipa: "/təˈmɔːroʊ/", pos: "adv." }],
+    },
+  ];
+
+  await page.addInitScript((exercises) => {
+    window.__fakeTargets = exercises.map((e) => e.target_en);
+    window.__fakeRecIdx = 0;
+
+    if (navigator.mediaDevices) {
+      navigator.mediaDevices.getUserMedia = async () => ({
+        getTracks: () => [{ stop() {} }],
+      });
+    } else {
+      Object.defineProperty(navigator, "mediaDevices", {
+        value: { getUserMedia: async () => ({ getTracks: () => [{ stop() {} }] }) },
+        configurable: true,
+      });
+    }
+
+    const synth = new EventTarget();
+    Object.assign(synth, {
+      voices: [{ name: "US Voice", lang: "en-US", localService: true, default: true }],
+      getVoices() { return this.voices; },
+      speak(utt) { if (typeof utt.onend === "function") setTimeout(() => utt.onend(), 10); },
+      cancel() {},
+    });
+    Object.defineProperty(window, "speechSynthesis", { value: synth, configurable: true });
+    window.SpeechSynthesisUtterance = class { constructor(t) { this.text = t; } };
+
+    class ElevenTypeSpeechRec {
+      constructor() {
+        this._listeners = new Map();
+      }
+      addEventListener(t, fn) {
+        if (!this._listeners.has(t)) this._listeners.set(t, new Set());
+        this._listeners.get(t).add(fn);
+      }
+      removeEventListener(t, fn) { this._listeners.get(t)?.delete(fn); }
+      _emit(t, e = {}) { for (const fn of this._listeners.get(t) || []) fn(e); }
+      start() {
+        this._emit("start", {});
+        const idx = Math.min(window.__fakeRecIdx, window.__fakeTargets.length - 1);
+        const transcript = window.__fakeTargets[idx] || "hello";
+        window.__fakeRecIdx += 1;
+        setTimeout(() => {
+          this._emit("result", {
+            resultIndex: 0,
+            results: [{ isFinal: true, length: 1, 0: { transcript, confidence: 0.96 } }],
+          });
+          this._emit("end", {});
+        }, 30);
+      }
+      stop() { this._emit("end", {}); }
+      abort() { this._emit("end", {}); }
+    }
+    window.SpeechRecognition = ElevenTypeSpeechRec;
+    window.webkitSpeechRecognition = ElevenTypeSpeechRec;
+  }, elevenExercises);
+
+  const encoded = JSON.stringify(elevenExercises).replace(/'/g, "&#39;");
+  await page.route("**/ingles/speaking/a1/u1-l1.html", async (route) => {
+    const resp = await route.fetch();
+    let html = await resp.text();
+    html = html.replace(/data-exercises=(?:"[^"]*"|'[^']*')/, `data-exercises='${encoded}'`);
+    await route.fulfill({ response: resp, body: html });
+  });
+
+  await page.goto("/ingles/speaking/a1/u1-l1.html");
+  const card = page.locator(".speaking-card");
+  await expect(card).toBeVisible();
+
+  for (let i = 0; i < elevenExercises.length; i++) {
+    const ex = elevenExercises[i];
+    await expect(page.locator(".sp-ex-counter")).toContainText(`Ejercicio ${i + 1} de 11`);
+    if (ex.type === "shadowing") {
+      await expect(card.locator(".sp-shadowing-box")).toBeVisible();
+    } else if (ex.type === "minimal-pair") {
+      await expect(card.locator(".sp-minimal-pair-box")).toBeVisible();
+    } else if (ex.type === "roleplay") {
+      await expect(card.locator(".sp-roleplay-box")).toBeVisible();
+    }
+
+    await card.locator(".sp-mic-btn").click();
+    await expect(card.locator(".sp-summary")).toBeVisible();
+    await expect(card.locator(".sp-summary .speaking-feedback")).toContainText("100/100");
+
+    await card.locator(".sp-summary-next-btn").click();
+  }
+
+  await expect(card.locator(".sp-session-summary")).toBeVisible();
+  await expect(card.locator(".sp-session-summary")).toContainText("¡Sesión completada!");
+  await expect(card.locator(".sp-session-summary")).toContainText("Promedio: 100/100");
+  await expect(card.locator(".sp-session-summary")).toContainText("+165 XP");
+});
+
+test("Navegar fuera de una lección Speaking cierra micrófono, MediaStream tracks y reconocimiento activo", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__micAudit = {
+      createdTracks: 0,
+      stoppedTracks: 0,
+      activeTracks: 0,
+      recStarted: 0,
+      recClosed: 0,
+      mrStarted: 0,
+      mrStopped: 0,
+      audioCtxClosed: 0,
+    };
+
+    Object.defineProperty(navigator, "mediaDevices", {
+      value: {
+        getUserMedia: async () => {
+          window.__micAudit.createdTracks += 1;
+          window.__micAudit.activeTracks += 1;
+          let stopped = false;
+          return {
+            getTracks: () => [{
+              stop() {
+                if (!stopped) {
+                  stopped = true;
+                  window.__micAudit.stoppedTracks += 1;
+                  window.__micAudit.activeTracks -= 1;
+                }
+              },
+            }],
+          };
+        },
+      },
+      configurable: true,
+    });
+
+    class HangingSpeechRec {
+      constructor() {
+        this._listeners = new Map();
+        this._closed = false;
+      }
+      addEventListener(t, fn) {
+        if (!this._listeners.has(t)) this._listeners.set(t, new Set());
+        this._listeners.get(t).add(fn);
+      }
+      removeEventListener(t, fn) { this._listeners.get(t)?.delete(fn); }
+      _emit(t, e = {}) { for (const fn of this._listeners.get(t) || []) fn(e); }
+      start() {
+        window.__micAudit.recStarted += 1;
+        this._emit("start", {});
+      }
+      stop() {
+        if (!this._closed) {
+          this._closed = true;
+          window.__micAudit.recClosed += 1;
+        }
+        this._emit("end", {});
+      }
+      abort() {
+        if (!this._closed) {
+          this._closed = true;
+          window.__micAudit.recClosed += 1;
+        }
+        this._emit("end", {});
+      }
+    }
+    window.SpeechRecognition = HangingSpeechRec;
+    window.webkitSpeechRecognition = HangingSpeechRec;
+  });
+
+  // 1. Reconocimiento activo en SPA -> navegar a #portada debe detener tracks y SpeechRecognition
+  await page.goto("/#ingles-speaking-a1-u1-l1");
+  await expect(page.locator(".speaking-card")).toBeVisible();
+  await page.locator(".sp-mic-btn").click();
+  await expect.poll(() => page.evaluate(() => window.__micAudit.recStarted)).toBe(1);
+  await expect.poll(() => page.evaluate(() => window.__micAudit.activeTracks)).toBe(1);
+
+  await page.evaluate(() => { location.hash = "#portada"; });
+  await expect(page.locator(".speaking-card")).toHaveCount(0);
+
+  const spaAudit = await page.evaluate(() => window.__micAudit);
+  expect(spaAudit.activeTracks).toBe(0);
+  expect(spaAudit.stoppedTracks).toBe(spaAudit.createdTracks);
+  expect(spaAudit.recClosed).toBeGreaterThanOrEqual(1);
+
+  // 2. MediaRecorder activo en modo fallback -> navegar fuera debe detener grabación y tracks
+  await page.addInitScript(() => {
+    delete window.SpeechRecognition;
+    delete window.webkitSpeechRecognition;
+    window.MediaRecorder = class {
+      constructor() {
+        this.state = "inactive";
+        this.mimeType = "audio/webm";
+      }
+      start() {
+        this.state = "recording";
+        window.__micAudit.mrStarted += 1;
+      }
+      stop() {
+        if (this.state !== "inactive") {
+          this.state = "inactive";
+          window.__micAudit.mrStopped += 1;
+          if (typeof this.onstop === "function") this.onstop();
+        }
+      }
+    };
+  });
+
+  await page.goto("/ingles/speaking/a1/u1-l1.html");
+  await expect(page.locator(".sp-rec-cmp-btn")).toBeVisible();
+  await page.locator(".sp-rec-cmp-btn").click();
+  await expect.poll(() => page.evaluate(() => window.__micAudit.mrStarted)).toBe(1);
+  await expect.poll(() => page.evaluate(() => window.__micAudit.activeTracks)).toBe(1);
+
+  await page.goto("/#portada");
+  // Al navegar fuera, pagehide dispara stop() en la página anterior; además verificamos en SPA
+  // navegando desde #ingles-speaking-a1-u1-l1 en modo fallback a #portada
+  await page.goto("/#ingles-speaking-a1-u1-l1");
+  await expect(page.locator(".sp-rec-cmp-btn")).toBeVisible();
+  await page.locator(".sp-rec-cmp-btn").click();
+  await expect.poll(() => page.evaluate(() => window.__micAudit.mrStarted)).toBe(1);
+  await expect.poll(() => page.evaluate(() => window.__micAudit.activeTracks)).toBe(1);
+
+  await page.evaluate(() => { location.hash = "#portada"; });
+  await expect(page.locator(".speaking-card")).toHaveCount(0);
+
+  const mrAudit = await page.evaluate(() => window.__micAudit);
+  expect(mrAudit.activeTracks).toBe(0);
+  expect(mrAudit.stoppedTracks).toBe(mrAudit.createdTracks);
+  expect(mrAudit.mrStopped).toBeGreaterThanOrEqual(1);
+});

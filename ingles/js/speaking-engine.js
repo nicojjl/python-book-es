@@ -1819,7 +1819,10 @@
 
     function evaluateText(recognitionInput) {
       const ex = sessionQueue[currentIdx];
-      const threshold = Number(ex.pass_threshold) || lessonPassThreshold || 70;
+      const rawExThresh = Number(ex.pass_threshold);
+      const threshold = Number.isFinite(rawExThresh) && rawExThresh > 0
+        ? (rawExThresh <= 1 ? Math.round(rawExThresh * 100) : Math.max(1, Math.min(100, Math.round(rawExThresh))))
+        : (lessonPassThreshold || 70);
       const transcriptStr = typeof recognitionInput === "string"
         ? recognitionInput
         : String(recognitionInput?.transcript || "");
@@ -2177,8 +2180,11 @@
       const vocab = Array.isArray(ex.vocab) ? ex.vocab : [];
       vocabHeading.hidden = vocab.length === 0;
       for (const v of vocab) {
-        const txt = `${v.w} (${v.pos || "pal."}) — ${v.es}${v.ipa ? ` ${v.ipa}` : ""}`;
-        vocabList.appendChild(el(doc, "li", { className: "speaking-vocab-chip" }, txt));
+        const chip = el(doc, "li", { className: "speaking-vocab-chip" }, [
+          el(doc, "span", { lang: "en" }, v.w || ""),
+          ` (${v.pos || "pal."}) — ${v.es}${v.ipa ? ` ${v.ipa}` : ""}`,
+        ]);
+        vocabList.appendChild(chip);
       }
 
       voiceStatus.textContent = "";

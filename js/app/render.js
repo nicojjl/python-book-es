@@ -46,7 +46,7 @@
   const inglesScripts = new Map();
 
   async function loadInglesScript(src) {
-    if (src === "ingles/js/listening-player.js") await loadInglesScript("ingles/js/tts-voices.js");
+    if (src === "ingles/js/listening-player.js") await Promise.all([loadInglesScript("ingles/js/tts-voices.js"), loadInglesScript("ingles/js/speaking-score.js")]);
     if (inglesScripts.has(src)) return inglesScripts.get(src);
     const promise = new Promise((resolve, reject) => {
       if (document.querySelector(`script[src="${src}"]`)) return resolve();

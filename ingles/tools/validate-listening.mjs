@@ -18,6 +18,25 @@ import { fileURLToPath } from "node:url";
 const INGLES_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const REPO_ROOT = path.resolve(INGLES_ROOT, "..");
 
+const EN_NUM_TO_ES = {
+  zero: ["0", "cero"], one: ["1", "uno", "una"], two: ["2", "dos"],
+  three: ["3", "tres"], four: ["4", "cuatro"], five: ["5", "cinco"],
+  six: ["6", "seis"], seven: ["7", "siete"], eight: ["8", "ocho"],
+  nine: ["9", "nueve"], ten: ["10", "diez"], eleven: ["11", "once"],
+  twelve: ["12", "doce"], thirteen: ["13", "trece"], fourteen: ["14", "catorce"],
+  fifteen: ["15", "quince"], sixteen: ["16", "dieciseis", "dieciséis"],
+  seventeen: ["17", "diecisiete"], eighteen: ["18", "dieciocho"],
+  nineteen: ["19", "diecinueve"], twenty: ["20", "veinte"],
+  "twenty-two": ["22", "veintidos", "veintidós"], thirty: ["30", "treinta"],
+  forty: ["40", "cuarenta"], fifty: ["50", "cincuenta"],
+};
+
+const DIGIT_TO_EN = {
+  "0": "zero", "1": "one", "2": "two", "3": "three", "4": "four", "5": "five",
+  "6": "six", "7": "seven", "8": "eight", "9": "nine", "10": "ten", "11": "eleven",
+  "12": "twelve", "13": "thirteen", "14": "fourteen", "15": "fifteen",
+};
+
 function stripTags(html) {
   return String(html || "")
     .replace(/<[^>]+>/g, " ")
@@ -133,20 +152,24 @@ function validateLessonHtml(lesson, levelCode) {
   const playerAttrs = parseAttrs(playerMatch[0]);
   const accents = new Set();
 
+  const turnTexts = [];
   if (playerAttrs["data-turns"]) {
     const turns = JSON.parse(playerAttrs["data-turns"]);
     assert.ok(Array.isArray(turns) && turns.length >= 2, `${lesson.file}: data-turns debe tener >= 2 turnos`);
     for (const t of turns) {
       if (t.accent) accents.add(t.accent.trim());
+      if (t.text) turnTexts.push(t.text);
     }
   } else {
-    const turnMatches = [...html.matchAll(/<p\b[^>]*class="[^"]*\bturn-item\b[^"]*"[^>]*>/gi)];
+    const turnMatches = [...html.matchAll(/<p\b[^>]*class="[^"]*\bturn-item\b[^"]*"[^>]*>([\s\S]*?)<\/p>/gi)];
     assert.ok(turnMatches.length >= 2, `${lesson.file}: debe tener >= 2 .turn-item`);
     for (const tm of turnMatches) {
       const attrs = parseAttrs(tm[0]);
       if (attrs["data-accent"]) accents.add(attrs["data-accent"].trim());
+      turnTexts.push(stripTags(tm[1]));
     }
   }
+  const dialogueLower = turnTexts.join(" ").toLowerCase().replace(/\s+/g, " ");
   assert.ok(
     accents.size >= 2,
     `${lesson.file}: se requieren >= 2 acentos distintos en los turnos (encontrados: ${[...accents].join(", ") || "ninguno"})`
@@ -187,6 +210,11 @@ function validateLessonHtml(lesson, levelCode) {
     if (textInput) {
       fillCount += 1;
       assert.ok(qAttrs["data-correct-feedback"] && qAttrs["data-incorrect-feedback"], `${lesson.file}: pregunta de completar sin feedback`);
+      const variants = answer.split("|").map((v) => v.trim().toLowerCase()).filter(Boolean);
+      const supportedInDialogue = variants.some((v) =>
+        dialogueLower.includes(v) || (DIGIT_TO_EN[v] && dialogueLower.includes(DIGIT_TO_EN[v]))
+      );
+      assert.ok(supportedInDialogue, `${lesson.file}: respuesta de completar "${answer}" no aparece respaldada en el diálogo`);
       continue;
     }
 
@@ -201,8 +229,32 @@ function validateLessonHtml(lesson, levelCode) {
       };
     });
 
+    const seenFeedbacks = new Set();
     for (const opt of options) {
       assert.ok(opt.feedback.length > 0, `${lesson.file}: opción "${opt.value}" sin data-feedback`);
+      assert.ok(!seenFeedbacks.has(opt.feedback), `${lesson.file}: data-feedback duplicado ("${opt.feedback}")`);
+      seenFeedbacks.add(opt.feedback);
+      const valLow = opt.value.toLowerCase();
+      const lblLow = opt.text.toLowerCase();
+      if (EN_NUM_TO_ES[valLow]) {
+        const expectedEs = EN_NUM_TO_ES[valLow];
+        const hasExpected = expectedEs.some((tok) => new RegExp(`(?<!\\w)${tok}(?!\\w)`).test(lblLow));
+        for (const [otherEn, otherEs] of Object.entries(EN_NUM_TO_ES)) {
+          if (otherEn === valLow) continue;
+          const wrongMatch = otherEs.find((tok) => new RegExp(`(?<!\\w)${tok}(?!\\w)`).test(lblLow));
+          assert.ok(
+            !wrongMatch || hasExpected,
+            `${lesson.file}: opción value="${opt.value}" contradice su etiqueta "${opt.text}"`
+          );
+        }
+      }
+      const fbLow = opt.feedback.toLowerCase();
+      if (opt.value === answer && answer !== "not-given" && answer !== "false") {
+        assert.ok(
+          !/^(no |el diálogo no |la conversación no |el audio no )/.test(fbLow),
+          `${lesson.file}: opción correcta "${opt.value}" tiene feedback negativo ("${opt.feedback}")`
+        );
+      }
     }
 
     const isTf = options.some((o) => o.value === "true") && options.some((o) => o.value === "false");
@@ -269,6 +321,21 @@ function main() {
       for (const lesson of unit.lessons || []) {
         validateLessonHtml(lesson, lvl.code);
         validatedLessons += 1;
+      }
+    }
+  }
+  const speakingManifest = JSON.parse(fs.readFileSync(path.join(INGLES_ROOT, "data/speaking.json"), "utf8"));
+  const speakingIds = new Set();
+  for (const lvl of speakingManifest.levels || []) {
+    for (const u of lvl.units || []) {
+      for (const l of u.lessons || []) speakingIds.add(l.lessonId);
+    }
+  }
+  for (const lvl of manifest.levels) {
+    for (const unit of lvl.units || []) {
+      for (const lesson of unit.lessons || []) {
+        const expectedSpeakingId = String(lesson.lessonId || "").replace(/^listening-/, "speaking-");
+        assert.ok(speakingIds.has(expectedSpeakingId), `${lesson.file}: falta lección equivalente en Speaking (${expectedSpeakingId})`);
       }
     }
   }

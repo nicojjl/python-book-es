@@ -193,3 +193,94 @@ test("los seis niveles ofrecen el mismo control de volumen", async ({ page }) =>
     await expect(page.locator(".listening-current .listening-flag").first()).not.toBeEmpty();
   }
 });
+
+test("Listening: resaltado por boundary, velocidad 0.6x, bucle de turno, solo este turno, fragmentación, dictado y puente a Speaking", async ({ page }) => {
+  await page.addInitScript(mockSpeech);
+  await page.goto("/index.html#ingles-listening-a1-u1-l1");
+  const player = page.locator("[data-listening-player]");
+  const article = page.locator("#chapter-article");
+
+  // 1. Velocidad 0.6x + bucle de turno + boundary word highlight
+  await player.getByLabel("Velocidad").selectOption("0.6");
+  const loopBtn = player.getByRole("button", { name: /Bucle turno/ });
+  await loopBtn.click();
+  await expect(loopBtn).toHaveAttribute("aria-pressed", "true");
+
+  await page.getByRole("button", { name: "¿No entendiste algo? Revisar resumen" }).click();
+  await page.getByText("Ver transcripción completa en inglés", { exact: true }).click();
+
+  await player.getByRole("button", { name: /Reproducir/ }).click();
+  const rateUsed = await page.evaluate(() => speechSynthesis.calls.at(-1).rate);
+  expect(rateUsed).toBeCloseTo(0.51);
+
+  // Simular evento boundary sobre "building?" (offset 24 en "Hi! Are you new in this building?")
+  await page.evaluate(() => {
+    const utt = speechSynthesis.calls.at(-1);
+    utt.onboundary({ name: "word", charIndex: 24, charLength: 8 });
+  });
+  await expect(article.locator(".listening-word.is-spoken-word")).toHaveText("building?");
+
+  // Con bucle activo, onend vuelve a reproducir Turno 1 de 8
+  await page.evaluate(() => speechSynthesis.calls.at(-1).onend());
+  await expect(player.getByRole("status")).toContainText("Turno 1 de 8");
+
+  // Desactivar bucle y probar "Solo este turno" en turno 2
+  await loopBtn.click();
+  await article.locator('button[data-turn-repeat="1"]').click();
+  await expect(player.getByRole("status")).toContainText("Turno 2 de 8");
+  await page.evaluate(() => speechSynthesis.calls.at(-1).onend());
+  await expect(player.getByRole("status")).toContainText("Audio finalizado");
+
+  // 2. Modo dictado usando speaking-score.js
+  const dictation = player.locator("[data-listening-dictation]");
+  await dictation.locator("summary").click();
+  await dictation.locator("[data-dictation-input]").fill("Yes, I am! My name is Clara. I live in flat four.");
+  await dictation.getByRole("button", { name: "Comprobar dictado" }).click();
+  await expect(dictation.locator(".listening-dictation-result")).toContainText("Precisión del dictado: 100 %");
+
+  // 3. Puente "Pasar a Speaking"
+  const bridge = article.locator(".listening-to-speaking-btn");
+  await expect(bridge).toHaveAttribute("href", "#ingles-speaking-a1-u1-l1");
+});
+
+test("Listening: fragmenta turnos largos (>160 chars) y pausa/reanuda en Android con cancel + reanudar por turno", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "userAgent", {
+      value: "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/120.0.0.0 Mobile Safari/537.36",
+      configurable: true,
+    });
+  });
+  await page.addInitScript(mockSpeech);
+  await page.goto("/ingles/listening/a1/u1-l1.html");
+
+  const player = page.locator("[data-listening-player]");
+  const longText = "First sentence is quite long so we can test Chrome speech chunking properly here. Second sentence continues with enough words to exceed the one hundred sixty character threshold easily.";
+  await page.evaluate((txt) => {
+    const nextPlayer = document.createElement("section");
+    nextPlayer.dataset.listeningPlayer = "";
+    nextPlayer.dataset.turns = JSON.stringify([
+      { speaker: "Ana", accent: "en-US", pitch: 1, rate: 1, text: txt },
+    ]);
+    document.querySelector("[data-listening-player]").replaceWith(nextPlayer);
+    window.ReadBookListening.mount(nextPlayer);
+  }, longText);
+
+  await player.getByRole("button", { name: /Reproducir/ }).click();
+  const callsAfterStart = await page.evaluate(() => speechSynthesis.calls.length);
+  expect(callsAfterStart).toBe(1);
+  expect(await page.evaluate(() => speechSynthesis.calls[0].text.length)).toBeLessThanOrEqual(160);
+
+  // Pausar en Android debe llamar cancel() en vez de quedar colgado en pause()
+  const cancelsBeforePause = await page.evaluate(() => speechSynthesis.cancels);
+  await player.getByRole("button", { name: /Pausar/ }).click();
+  await expect(player.getByRole("status")).toContainText("En pausa");
+  expect(await page.evaluate(() => speechSynthesis.cancels)).toBeGreaterThan(cancelsBeforePause);
+
+  // Reanudar en Android re-ejecuta el turno actual
+  await player.getByRole("button", { name: /Reproducir/ }).click();
+  expect(await page.evaluate(() => speechSynthesis.calls.length)).toBeGreaterThan(callsAfterStart);
+  await page.evaluate(() => speechSynthesis.calls.at(-1).onend());
+  expect(await page.evaluate(() => speechSynthesis.calls.length)).toBeGreaterThan(callsAfterStart + 1);
+  await page.evaluate(() => speechSynthesis.calls.at(-1).onend());
+  await expect(player.getByRole("status")).toContainText("Audio finalizado");
+});
