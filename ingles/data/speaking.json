@@ -398,13 +398,251 @@
       "id": "b2",
       "code": "B2",
       "title": "Nivel B2 · Avanzado",
-      "units": []
+      "units": [
+        {
+          "id": "speaking-b2-u1",
+          "kind": "unit",
+          "title": "Unidad 1 · Reuniones de equipo y acuerdos",
+          "lessons": [
+            {
+              "id": "ingles-speaking-b2-u1-l1",
+              "lessonId": "speaking-b2-u1-l1",
+              "kind": "lesson",
+              "title": "Inglés · Speaking B2 · Daily standup y lanzamiento",
+              "shortTitle": "L1 · Daily standup",
+              "file": "ingles/speaking/b2/u1-l1.html",
+              "description": "Debate en un daily standup si lanzar o posponer un módulo usando ritmo, acento de frase, reducciones y conectores (en-US, en-GB, en-IN y en-AU)."
+            },
+            {
+              "id": "ingles-speaking-b2-u1-l2",
+              "lessonId": "speaking-b2-u1-l2",
+              "kind": "lesson",
+              "title": "Inglés · Speaking B2 · Revisión de presupuesto",
+              "shortTitle": "L2 · Revisión de presupuesto",
+              "file": "ingles/speaking/b2/u1-l2.html",
+              "description": "Negocia reasignación de presupuesto entre áreas usando conectores de contraste, cifras y acento de frase (en-AU, en-CA, en-US y en-GB)."
+            },
+            {
+              "id": "ingles-speaking-b2-u1-l3",
+              "lessonId": "speaking-b2-u1-l3",
+              "kind": "lesson",
+              "title": "Inglés · Speaking B2 · Feedback 1-a-1 y carga laboral",
+              "shortTitle": "L3 · Feedback 1-a-1",
+              "file": "ingles/speaking/b2/u1-l3.html",
+              "description": "Expresa saturación laboral de forma diplomática en una reunión 1-a-1 cuidando ritmo, matices y reducciones (en-GB, en-IE, en-US y en-CA)."
+            }
+          ]
+        },
+        {
+          "id": "speaking-b2-u2",
+          "kind": "unit",
+          "title": "Unidad 2 · Mini-podcasts y hábitos modernos",
+          "lessons": [
+            {
+              "id": "ingles-speaking-b2-u2-l1",
+              "lessonId": "speaking-b2-u2-l1",
+              "kind": "lesson",
+              "title": "Inglés · Speaking B2 · Desconexión digital y notificaciones",
+              "shortTitle": "L1 · Desconexión digital",
+              "file": "ingles/speaking/b2/u2-l1.html",
+              "description": "Analiza hábitos digitales, notificaciones y descanso con ritmo conversacional de podcast y conectores (en-AU, en-IE, en-US y en-GB)."
+            },
+            {
+              "id": "ingles-speaking-b2-u2-l2",
+              "lessonId": "speaking-b2-u2-l2",
+              "kind": "lesson",
+              "title": "Inglés · Speaking B2 · Finanzas compartidas",
+              "shortTitle": "L2 · Finanzas compartidas",
+              "file": "ingles/speaking/b2/u2-l2.html",
+              "description": "Explica métodos para dividir gastos compartidos con claridad, ritmo y conectores de comparación (en-US, en-GB, en-CA y en-AU)."
+            },
+            {
+              "id": "ingles-speaking-b2-u2-l3",
+              "lessonId": "speaking-b2-u2-l3",
+              "kind": "lesson",
+              "title": "Inglés · Speaking B2 · Aprender habilidades online",
+              "shortTitle": "L3 · Habilidades online",
+              "file": "ingles/speaking/b2/u2-l3.html",
+              "description": "Analiza por qué fallan los cursos pasivos y cómo practicar habilidades online con ritmo, conectores y acento de frase (en-CA, en-IN, en-US y en-GB)."
+            }
+          ]
+        },
+        {
+          "id": "speaking-b2-u3",
+          "kind": "unit",
+          "title": "Unidad 3 · Negociación y decisiones personales",
+          "lessons": [
+            {
+              "id": "ingles-speaking-b2-u3-l1",
+              "lessonId": "speaking-b2-u3-l1",
+              "kind": "lesson",
+              "title": "Inglés · Speaking B2 · Negociar arriendo y reparaciones",
+              "shortTitle": "L1 · Arriendo y reparaciones",
+              "file": "ingles/speaking/b2/u3-l1.html",
+              "description": "Negocia cláusulas de contrato de arriendo, plazos de reparación y depósito con condicionales y tono firme (en-US, en-GB, en-CA y en-AU)."
+            },
+            {
+              "id": "ingles-speaking-b2-u3-l2",
+              "lessonId": "speaking-b2-u3-l2",
+              "kind": "lesson",
+              "title": "Inglés · Speaking B2 · Mudarse por estudio",
+              "shortTitle": "L2 · Mudarse por estudio",
+              "file": "ingles/speaking/b2/u3-l2.html",
+              "description": "Sopesa ventajas profesionales y costos personales al decidir mudarse de ciudad usando conectores de evaluación (en-IE, en-AU, en-GB y en-US)."
+            }
+          ]
+        },
+        {
+          "id": "speaking-b2-evaluacion",
+          "kind": "evaluation",
+          "title": "Evaluación final B2",
+          "lessons": [
+            {
+              "id": "ingles-speaking-b2-evaluacion-a",
+              "lessonId": "speaking-b2-evaluacion-a",
+              "kind": "evaluation",
+              "title": "Inglés · Speaking B2 · Evaluación final (Versión A)",
+              "shortTitle": "Evaluación A",
+              "file": "ingles/speaking/b2/evaluacion-a.html",
+              "description": "Evaluación final B2 (Versión A): reuniones de equipo, hábitos digitales, negociación de arriendo y decisiones con umbral de 75 %."
+            },
+            {
+              "id": "ingles-speaking-b2-evaluacion-b",
+              "lessonId": "speaking-b2-evaluacion-b",
+              "kind": "evaluation",
+              "title": "Inglés · Speaking B2 · Evaluación final (Versión B)",
+              "shortTitle": "Evaluación B",
+              "file": "ingles/speaking/b2/evaluacion-b.html",
+              "description": "Evaluación paralela B2 (Versión B): standups, presupuesto, finanzas compartidas y negociación con umbral de 75 %."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "c1",
       "code": "C1",
       "title": "Nivel C1 · Dominio operativo",
-      "units": []
+      "units": [
+        {
+          "id": "speaking-c1-u1",
+          "kind": "unit",
+          "title": "Unidad 1 · Debates actuales, ironía y matices",
+          "lessons": [
+            {
+              "id": "ingles-speaking-c1-u1-l1",
+              "lessonId": "speaking-c1-u1-l1",
+              "kind": "lesson",
+              "title": "Inglés · Speaking C1 · IA en educación y evaluación",
+              "shortTitle": "L1 · IA y evaluación",
+              "file": "ingles/speaking/c1/u1-l1.html",
+              "description": "Debate sobre IA generativa y evaluación universitaria usando entonación pragmática, registro académico y énfasis matizado (en-GB, en-US, en-CA y en-AU)."
+            },
+            {
+              "id": "ingles-speaking-c1-u1-l2",
+              "lessonId": "speaking-c1-u1-l2",
+              "kind": "lesson",
+              "title": "Inglés · Speaking C1 · Privacidad de datos vs comodidad",
+              "shortTitle": "L2 · Privacidad vs comodidad",
+              "file": "ingles/speaking/c1/u1-l2.html",
+              "description": "Contrasta experiencia de usuario y recolección excesiva de datos con registro técnico-crítico y énfasis pragmático (en-IE, en-IN, en-GB y en-US)."
+            },
+            {
+              "id": "ingles-speaking-c1-u1-l3",
+              "lessonId": "speaking-c1-u1-l3",
+              "kind": "lesson",
+              "title": "Inglés · Speaking C1 · Trabajo asíncrono frente a presencial",
+              "shortTitle": "L3 · Asíncrono vs presencial",
+              "file": "ingles/speaking/c1/u1-l3.html",
+              "description": "Negocia modelos híbridos equilibrando productividad asíncrona y mentoría presencial con registro directivo (en-AU, en-GB, en-US y en-CA)."
+            }
+          ]
+        },
+        {
+          "id": "speaking-c1-u2",
+          "kind": "unit",
+          "title": "Unidad 2 · Ingeniería, liderazgo y negociación",
+          "lessons": [
+            {
+              "id": "ingles-speaking-c1-u2-l1",
+              "lessonId": "speaking-c1-u2-l1",
+              "kind": "lesson",
+              "title": "Inglés · Speaking C1 · Postmortem sin culpas",
+              "shortTitle": "L1 · Postmortem sin culpas",
+              "file": "ingles/speaking/c1/u2-l1.html",
+              "description": "Conduce un análisis postmortem sin culpas enfocándote en salvaguardas sistémicas y registro técnico objetivo (en-IN, en-US, en-GB y en-AU)."
+            },
+            {
+              "id": "ingles-speaking-c1-u2-l2",
+              "lessonId": "speaking-c1-u2-l2",
+              "kind": "lesson",
+              "title": "Inglés · Speaking C1 · Deuda técnica y migraciones",
+              "shortTitle": "L2 · Deuda técnica",
+              "file": "ingles/speaking/c1/u2-l2.html",
+              "description": "Explica estrategias de migración incremental y deuda técnica con registro arquitectónico y énfasis claro (en-IE, en-AU, en-GB y en-US)."
+            },
+            {
+              "id": "ingles-speaking-c1-u2-l3",
+              "lessonId": "speaking-c1-u2-l3",
+              "kind": "lesson",
+              "title": "Inglés · Speaking C1 · Negociación de alcance y plazos",
+              "shortTitle": "L3 · Negociación de alcance",
+              "file": "ingles/speaking/c1/u2-l3.html",
+              "description": "Negocia alcance, calidad y fechas inamovibles con un cliente exigente usando registro diplomático y énfasis (en-CA, en-GB, en-US y en-AU)."
+            }
+          ]
+        },
+        {
+          "id": "speaking-c1-u3",
+          "kind": "unit",
+          "title": "Unidad 3 · Crítica cultural y ciudad",
+          "lessons": [
+            {
+              "id": "ingles-speaking-c1-u3-l1",
+              "lessonId": "speaking-c1-u3-l1",
+              "kind": "lesson",
+              "title": "Inglés · Speaking C1 · Tertulia sobre documental",
+              "shortTitle": "L1 · Tertulia documental",
+              "file": "ingles/speaking/c1/u3-l1.html",
+              "description": "Formula crítica cultural y desacuerdo estético sobre un documental usando registro culto y entonación expresiva (en-GB, en-US, en-CA y en-AU)."
+            },
+            {
+              "id": "ingles-speaking-c1-u3-l2",
+              "lessonId": "speaking-c1-u3-l2",
+              "kind": "lesson",
+              "title": "Inglés · Speaking C1 · Urbanismo y transporte público",
+              "shortTitle": "L2 · Urbanismo y transporte",
+              "file": "ingles/speaking/c1/u3-l2.html",
+              "description": "Analiza políticas urbanas, vivienda asequible y transporte público con registro analítico y énfasis pragmático (en-AU, en-CA, en-GB y en-US)."
+            }
+          ]
+        },
+        {
+          "id": "speaking-c1-evaluacion",
+          "kind": "evaluation",
+          "title": "Evaluación final C1",
+          "lessons": [
+            {
+              "id": "ingles-speaking-c1-evaluacion-a",
+              "lessonId": "speaking-c1-evaluacion-a",
+              "kind": "evaluation",
+              "title": "Inglés · Speaking C1 · Evaluación final (Versión A)",
+              "shortTitle": "Evaluación A",
+              "file": "ingles/speaking/c1/evaluacion-a.html",
+              "description": "Evaluación final C1 (Versión A): debates sobre IA, privacidad, postmortems sin culpas y urbanismo con umbral de 80 %."
+            },
+            {
+              "id": "ingles-speaking-c1-evaluacion-b",
+              "lessonId": "speaking-c1-evaluacion-b",
+              "kind": "evaluation",
+              "title": "Inglés · Speaking C1 · Evaluación final (Versión B)",
+              "shortTitle": "Evaluación B",
+              "file": "ingles/speaking/c1/evaluacion-b.html",
+              "description": "Evaluación paralela C1 (Versión B): trabajo híbrido, migraciones incrementales, crítica cultural y política urbana con umbral de 80 %."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "c2",

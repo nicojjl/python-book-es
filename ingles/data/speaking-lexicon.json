@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "totalWords": 2205,
+  "totalWords": 2455,
   "words": {
     "'em": {
       "w": "'em",
@@ -26,6 +26,16 @@
       "syllables": "a-ba-TE-men",
       "respelling": "a-ba-TE-men"
     },
+    "abroad": {
+      "w": "abroad",
+      "es": "en el extranjero",
+      "pos": "adv.",
+      "ipa": "/əˈbrɔːd/",
+      "example_en": "Before I leave home to live abroad for two years, I want to visit my grandparents regularly.",
+      "source": "speaking-vocab",
+      "syllables": "AB-roa",
+      "respelling": "AB-roa · /əˈbrɔːd/"
+    },
     "abstraction": {
       "w": "abstraction",
       "es": "abstracción",
@@ -33,6 +43,16 @@
       "colloc": "a personified abstraction",
       "syllables": "ab-STRAC-tio",
       "respelling": "ab-STRAC-tio"
+    },
+    "accelerates": {
+      "w": "accelerates",
+      "es": "acelera",
+      "pos": "verbo",
+      "ipa": "/əkˈseləreɪts/",
+      "example_en": "On balance, strong academic mentorship outweighs short-term moving costs if the program accelerates my long-term goals.",
+      "source": "speaking-vocab",
+      "syllables": "ac-ce-le-RA-te",
+      "respelling": "ac-ce-le-RA-te · /əkˈseləreɪts/"
     },
     "acceptance": {
       "w": "acceptance",
@@ -89,11 +109,14 @@
     },
     "accountability": {
       "w": "accountability",
-      "es": "rendición de cuentas",
-      "source": "reading-vocab",
+      "es": "responsabilidad compartida",
+      "source": "speaking-vocab",
       "colloc": "institutional accountability",
+      "pos": "sust.",
+      "ipa": "/əˌkaʊntəˈbɪləti/",
+      "example_en": "Joining a small study group creates gentle accountability, which keeps people going when motivation naturally dips.",
       "syllables": "ac-coun-ta-bi-LI-ty",
-      "respelling": "ac-coun-ta-bi-LI-ty"
+      "respelling": "ac-coun-ta-bi-LI-ty · /əˌkaʊntəˈbɪləti/"
     },
     "accrual": {
       "w": "accrual",
@@ -110,6 +133,16 @@
       "colloc": "accrued payment",
       "syllables": "AC-crue",
       "respelling": "AC-crue"
+    },
+    "accuracy": {
+      "w": "accuracy",
+      "es": "precisión",
+      "pos": "sust.",
+      "ipa": "/ˈækjərəsi/",
+      "example_en": "Our executives expect live billing totals on launch day, so any phased plan must still deliver complete financial accuracy from hour one.",
+      "source": "speaking-vocab",
+      "syllables": "ac-cu-RA-cy",
+      "respelling": "ac-cu-RA-cy · /ˈækjərəsi/"
     },
     "accurate": {
       "w": "accurate",
@@ -255,6 +288,16 @@
       "syllables": "A-dieu",
       "respelling": "A-dieu"
     },
+    "adjacent": {
+      "w": "adjacent",
+      "es": "adyacente",
+      "pos": "adj.",
+      "ipa": "/əˈdʒeɪsənt/",
+      "example_en": "Leaving technical debt unaddressed never keeps old modules dead and quiet; it steadily slows every feature release across adjacent teams.",
+      "source": "speaking-vocab",
+      "syllables": "ad-JA-cen",
+      "respelling": "ad-JA-cen · /əˈdʒeɪsənt/"
+    },
     "adjournment": {
       "w": "adjournment",
       "es": "levantamiento de la sesión",
@@ -262,6 +305,16 @@
       "colloc": "an adjournment motion",
       "syllables": "ad-JOUR-nmen",
       "respelling": "ad-JOUR-nmen"
+    },
+    "adjust": {
+      "w": "adjust",
+      "es": "ajustar",
+      "pos": "verbo",
+      "ipa": "/əˈdʒʌst/",
+      "example_en": "Splitting rent equally makes sense, though we could adjust groceries based on how often we cook at home.",
+      "source": "speaking-vocab",
+      "syllables": "AD-jus",
+      "respelling": "AD-jus · /əˈdʒʌst/"
     },
     "adjustment": {
       "w": "adjustment",
@@ -295,6 +348,16 @@
       "syllables": "ad-mis-SIB-le",
       "respelling": "ad-mis-SIB-le"
     },
+    "admittedly": {
+      "w": "admittedly",
+      "es": "si bien es cierto",
+      "pos": "adv.",
+      "ipa": "/ədˈmɪtɪdli/",
+      "example_en": "Admittedly, banning generative tools altogether is unenforceable; however, treating unverified summaries as original scholarship undermines the analytical habits universities are meant to cultivate.",
+      "source": "speaking-vocab",
+      "syllables": "ad-mit-TED-ly",
+      "respelling": "ad-mit-TED-ly · /ədˈmɪtɪdli/"
+    },
     "ads": {
       "w": "ads",
       "pos": "cognado",
@@ -310,6 +373,16 @@
       "colloc": "a short-term advantage",
       "syllables": "ad-van-TA-ge",
       "respelling": "ad-van-TA-ge ('v' labiodental (no 'b'))"
+    },
+    "adversarial": {
+      "w": "adversarial",
+      "es": "confrontacional",
+      "pos": "adj.",
+      "ipa": "/ˌædvərˈseriəl/",
+      "example_en": "Making tradeoffs explicit between scope, timeline, and quality turns an adversarial argument into a shared business decision.",
+      "source": "speaking-vocab",
+      "syllables": "ad-ver-SA-ria",
+      "respelling": "ad-ver-SA-ria · /ˌædvərˈseriəl/ ('v' labiodental (no 'b'))"
     },
     "advertise": {
       "w": "advertise",
@@ -362,11 +435,24 @@
     },
     "afford": {
       "w": "afford",
-      "es": "poder costear",
-      "source": "reading-vocab",
+      "es": "costear",
+      "source": "speaking-vocab",
       "colloc": "afford the fare",
+      "pos": "verbo",
+      "ipa": "/əˈfɔːrd/",
+      "example_en": "Provided that marketing pauses paid events until next quarter, engineering can afford the extra cloud capacity now.",
       "syllables": "AF-for",
-      "respelling": "AF-for"
+      "respelling": "AF-for · /əˈfɔːrd/"
+    },
+    "affordable": {
+      "w": "affordable",
+      "es": "asequible",
+      "pos": "adj.",
+      "ipa": "/əˈfɔːrdəbl/",
+      "example_en": "Even if tuition is covered by a scholarship, finding affordable housing near campus can take several stressful weeks.",
+      "source": "speaking-vocab",
+      "syllables": "af-for-DAB-le",
+      "respelling": "af-for-DAB-le · /əˈfɔːrdəbl/"
     },
     "aforesaid": {
       "w": "aforesaid",
@@ -410,6 +496,16 @@
       "syllables": "AGED",
       "respelling": "AGED"
     },
+    "agency": {
+      "w": "agency",
+      "es": "agencia / autonomía",
+      "pos": "sust.",
+      "ipa": "/ˈeɪdʒənsi/",
+      "example_en": "Giving subjects editorial review before festival screenings respects their agency without necessarily sacrificing artistic independence or narrative tension.",
+      "source": "speaking-vocab",
+      "syllables": "a-GEN-cy",
+      "respelling": "a-GEN-cy · /ˈeɪdʒənsi/"
+    },
     "agenda": {
       "w": "agenda",
       "pos": "cognado",
@@ -433,6 +529,16 @@
       "colloc": "aggregation of records",
       "syllables": "ag-gre-GA-tio",
       "respelling": "ag-gre-GA-tio"
+    },
+    "agreement": {
+      "w": "agreement",
+      "es": "acuerdo / contrato",
+      "pos": "sust.",
+      "ipa": "/əˈɡriːmənt/",
+      "example_en": "If we sign a twenty-four-month agreement, would you keep the rent at twelve hundred fifty dollars?",
+      "source": "speaking-vocab",
+      "syllables": "ag-REE-men",
+      "respelling": "ag-REE-men · /əˈɡriːmənt/ (vocal larga)"
     },
     "air": {
       "w": "air",
@@ -467,6 +573,16 @@
       "syllables": "A-ler",
       "respelling": "A-ler"
     },
+    "alerts": {
+      "w": "alerts",
+      "es": "alertas",
+      "pos": "sust.",
+      "ipa": "/əˈlɜːrts/",
+      "example_en": "Ever since I turned off email alerts, I&#x27;ve been sleeping much better at night.",
+      "source": "speaking-vocab",
+      "syllables": "A-ler",
+      "respelling": "A-ler · /əˈlɜːrts/"
+    },
     "algorithm": {
       "w": "algorithm",
       "pos": "cognado",
@@ -482,6 +598,16 @@
       "source": "cognates",
       "syllables": "al-GO-rit",
       "respelling": "al-GO-rit ('th' con lengua entre dientes)"
+    },
+    "alignment": {
+      "w": "alignment",
+      "es": "alineación",
+      "pos": "sust.",
+      "ipa": "/əˈlaɪnmənt/",
+      "example_en": "Physical presence alone never guarantees alignment; intentional onboarding documents matter just as much as shared office days.",
+      "source": "speaking-vocab",
+      "syllables": "a-LIG-nmen",
+      "respelling": "a-LIG-nmen · /əˈlaɪnmənt/"
     },
     "allay": {
       "w": "allay",
@@ -509,6 +635,16 @@
       "syllables": "al-LER-gy",
       "respelling": "al-LER-gy"
     },
+    "allocating": {
+      "w": "allocating",
+      "es": "asignando",
+      "pos": "verbo",
+      "ipa": "/ˈæləkeɪtɪŋ/",
+      "example_en": "Allocating twenty percent of monthly income to joint savings covers unexpected home repairs without borrowing.",
+      "source": "speaking-vocab",
+      "syllables": "al-lo-CA-tin",
+      "respelling": "al-lo-CA-tin · /ˈæləkeɪtɪŋ/"
+    },
     "allocation": {
       "w": "allocation",
       "es": "asignación",
@@ -516,6 +652,16 @@
       "colloc": "random allocation",
       "syllables": "al-lo-CA-tio",
       "respelling": "al-lo-CA-tio"
+    },
+    "allowed": {
+      "w": "allowed",
+      "es": "permitido",
+      "pos": "adj.",
+      "ipa": "/əˈlaʊd/",
+      "example_en": "We need to confirm whether pets are allowed before paying the booking fee.",
+      "source": "speaking-vocab",
+      "syllables": "al-LO-we",
+      "respelling": "al-LO-we · /əˈlaʊd/"
     },
     "allusion": {
       "w": "allusion",
@@ -613,6 +759,16 @@
       "syllables": "a-MIAB-le",
       "respelling": "a-MIAB-le"
     },
+    "amplifies": {
+      "w": "amplifies",
+      "es": "amplifica",
+      "pos": "verbo",
+      "ipa": "/ˈæmplɪfaɪz/",
+      "example_en": "From the customer perspective, clear status updates every ten minutes matter almost as much as the technical fix because silence amplifies frustration.",
+      "source": "speaking-vocab",
+      "syllables": "am-PLI-fie",
+      "respelling": "am-PLI-fie · /ˈæmplɪfaɪz/"
+    },
     "ana": {
       "w": "ana",
       "pos": "nombre propio",
@@ -649,6 +805,16 @@
       "colloc": "anaphora in a speech",
       "syllables": "a-nap-HO-ra",
       "respelling": "a-nap-HO-ra"
+    },
+    "anchor": {
+      "w": "anchor",
+      "es": "fijar / anclar",
+      "pos": "verbo",
+      "ipa": "/ˈæŋkər/",
+      "example_en": "I&#x27;d anchor Tuesdays and Thursdays for collaborative design reviews and keep Mondays, Wednesdays, and Fridays protected for uninterrupted asynchronous execution.",
+      "source": "speaking-vocab",
+      "syllables": "AN-cho",
+      "respelling": "AN-cho · /ˈæŋkər/"
     },
     "ancient": {
       "w": "ancient",
@@ -697,6 +863,16 @@
       "source": "cognates",
       "syllables": "AN-nua",
       "respelling": "AN-nua"
+    },
+    "anonymous": {
+      "w": "anonymous",
+      "es": "anónimo",
+      "pos": "adj.",
+      "ipa": "/əˈnɒnɪməs/",
+      "example_en": "Calling location histories anonymous sounds reassuring, yet combining three daily check-ins easily re-identifies almost any commuter within minutes.",
+      "source": "speaking-vocab",
+      "syllables": "a-no-NY-mou",
+      "respelling": "a-no-NY-mou · /əˈnɒnɪməs/"
     },
     "anthem": {
       "w": "anthem",
@@ -765,6 +941,16 @@
       "syllables": "AP-pa",
       "respelling": "AP-pa"
     },
+    "appeal": {
+      "w": "appeal",
+      "es": "atractivo",
+      "pos": "sust.",
+      "ipa": "/əˈpiːl/",
+      "example_en": "I see the appeal of a total ban, yet evaluating intermediate outlines alongside brief oral check-ins actually verifies understanding without chasing unreliable detectors.",
+      "source": "speaking-vocab",
+      "syllables": "AP-pea",
+      "respelling": "AP-pea · /əˈpiːl/ (vocal larga)"
+    },
     "applauded": {
       "w": "applauded",
       "es": "aplaudió",
@@ -798,6 +984,16 @@
       "colloc": "strong applicant",
       "syllables": "ap-PLI-can",
       "respelling": "ap-PLI-can"
+    },
+    "applied": {
+      "w": "applied",
+      "es": "postuló",
+      "pos": "verbo",
+      "ipa": "/əˈplaɪd/",
+      "example_en": "If I hadn&#x27;t applied for that scholarship, I&#x27;d still be hesitating about moving.",
+      "source": "speaking-vocab",
+      "syllables": "AP-plie",
+      "respelling": "AP-plie · /əˈplaɪd/"
     },
     "apply": {
       "w": "apply",
@@ -851,6 +1047,16 @@
       "syllables": "AP-ri",
       "respelling": "AP-ri"
     },
+    "arbitrary": {
+      "w": "arbitrary",
+      "es": "arbitrario",
+      "pos": "adj.",
+      "ipa": "/ˈɑːrbɪtreri/",
+      "example_en": "I appreciate you flagging this early because keeping your workload sustainable matters far more than hitting arbitrary dates.",
+      "source": "speaking-vocab",
+      "syllables": "ar-bit-RA-ry",
+      "respelling": "ar-bit-RA-ry · /ˈɑːrbɪtreri/"
+    },
     "architect": {
       "w": "architect",
       "es": "arquitecto / arquitecta",
@@ -859,6 +1065,16 @@
       "cognate": true,
       "syllables": "ar-CHI-tec",
       "respelling": "ar-CHI-tec"
+    },
+    "architecture": {
+      "w": "architecture",
+      "es": "arquitectura",
+      "pos": "sust.",
+      "ipa": "/ˈɑːrkɪtektʃər/",
+      "example_en": "Delegating routine stuff lets experienced staff focus on strategic architecture and mentoring junior colleagues.",
+      "source": "speaking-vocab",
+      "syllables": "ar-chi-tec-TU-re",
+      "respelling": "ar-chi-tec-TU-re · /ˈɑːrkɪtektʃər/"
     },
     "archive": {
       "w": "archive",
@@ -870,6 +1086,16 @@
       "example_en": "I&#x27;ll finish the urgent reports before Friday, though the archive task can wait.",
       "syllables": "ar-CHI-ve",
       "respelling": "ar-CHI-ve · /ˈɑːrkaɪv/ ('v' labiodental (no 'b'))"
+    },
+    "arcs": {
+      "w": "arcs",
+      "es": "arcos narrativos",
+      "pos": "sust.",
+      "ipa": "/ɑːrks/",
+      "example_en": "I value patient interviewing that lets contradictions emerge naturally instead of packaging complex lives into predictable hero-versus-villain arcs.",
+      "source": "speaking-vocab",
+      "syllables": "ARCS",
+      "respelling": "ARCS · /ɑːrks/"
     },
     "ardently": {
       "w": "ardently",
@@ -910,6 +1136,16 @@
       "source": "cognates",
       "syllables": "ar-gen-TI-nia",
       "respelling": "ar-gen-TI-nia"
+    },
+    "arguably": {
+      "w": "arguably",
+      "es": "discutiblemente / podría decirse",
+      "pos": "adv.",
+      "ipa": "/ˈɑːrɡjuəbli/",
+      "example_en": "The final harbor sequence is visually breathtaking, arguably too polished for a story rooted in everyday economic uncertainty.",
+      "source": "speaking-vocab",
+      "syllables": "ar-GUAB-ly",
+      "respelling": "ar-GUAB-ly · /ˈɑːrɡjuəbli/"
     },
     "argument": {
       "w": "argument",
@@ -968,11 +1204,14 @@
     },
     "articulate": {
       "w": "articulate",
-      "es": "articular",
-      "source": "reading-vocab",
+      "es": "articular / expresar",
+      "source": "speaking-vocab",
       "colloc": "articulate sounds",
+      "pos": "verbo",
+      "ipa": "/ɑːrˈtɪkjuleɪt/",
+      "example_en": "Written asynchronous updates force teams to articulate decisions clearly instead of mistaking endless calendar meetings for genuine collaboration.",
       "syllables": "ar-ti-cu-LA-te",
-      "respelling": "ar-ti-cu-LA-te"
+      "respelling": "ar-ti-cu-LA-te · /ɑːrˈtɪkjuleɪt/"
     },
     "ascertain": {
       "w": "ascertain",
@@ -999,6 +1238,16 @@
       "colloc": "a public assembly",
       "syllables": "as-SEM-bly",
       "respelling": "as-SEM-bly"
+    },
+    "assess": {
+      "w": "assess",
+      "es": "evaluar",
+      "pos": "verbo",
+      "ipa": "/əˈses/",
+      "example_en": "Instructors cannot fairly assess critical reasoning when students merely copy automated outputs without verifying whether they can even access the cited studies.",
+      "source": "speaking-vocab",
+      "syllables": "AS-ses",
+      "respelling": "AS-ses · /əˈses/"
     },
     "assessment": {
       "w": "assessment",
@@ -1052,10 +1301,13 @@
     "assumptions": {
       "w": "assumptions",
       "es": "supuestos",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "untested assumptions",
+      "pos": "sust.",
+      "ipa": "/əˈsʌmpʃənz/",
+      "example_en": "Articulating decisions in written asynchronous threads forces teams to clarify assumptions early instead of mistaking packed meeting calendars for measurable alignment.",
       "syllables": "as-SUM-ption",
-      "respelling": "as-SUM-ption"
+      "respelling": "as-SUM-ption · /əˈsʌmpʃənz/"
     },
     "astonishment": {
       "w": "astonishment",
@@ -1072,6 +1324,16 @@
       "colloc": "path asymmetry",
       "syllables": "a-sym-MET-ry",
       "respelling": "a-sym-MET-ry"
+    },
+    "asynchronous": {
+      "w": "asynchronous",
+      "es": "asíncrono",
+      "pos": "adj.",
+      "ipa": "/eɪˈsɪŋkrənəs/",
+      "example_en": "Written asynchronous updates force teams to articulate decisions clearly instead of mistaking endless calendar meetings for genuine collaboration.",
+      "source": "speaking-vocab",
+      "syllables": "a-syn-CHRO-nou",
+      "respelling": "a-syn-CHRO-nou · /eɪˈsɪŋkrənəs/"
     },
     "atomic": {
       "w": "atomic",
@@ -1161,6 +1423,16 @@
       "source": "cognates",
       "syllables": "AU-dio",
       "respelling": "AU-dio"
+    },
+    "audits": {
+      "w": "audits",
+      "es": "auditorías",
+      "pos": "sust.",
+      "ipa": "/ˈɔːdɪts/",
+      "example_en": "To be honest, juggling three parallel audits has left me very little time for deep analytical work.",
+      "source": "speaking-vocab",
+      "syllables": "AU-dit",
+      "respelling": "AU-dit · /ˈɔːdɪts/"
     },
     "august": {
       "w": "august",
@@ -1252,10 +1524,13 @@
     "avoid": {
       "w": "avoid",
       "es": "evitar",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "avoid coffee",
+      "pos": "verbo",
+      "ipa": "/əˈvɔɪd/",
+      "example_en": "If we postpone the release until Monday, we&#x27;ll avoid having the team work over the weekend.",
       "syllables": "A-voi",
-      "respelling": "A-voi ('v' labiodental (no 'b'))"
+      "respelling": "A-voi · /əˈvɔɪd/ ('v' labiodental (no 'b'))"
     },
     "avowal": {
       "w": "avowal",
@@ -1282,6 +1557,16 @@
       "source": "speaking-vocab",
       "syllables": "AWAY",
       "respelling": "AWAY · /əˈweɪ/"
+    },
+    "awkward": {
+      "w": "awkward",
+      "es": "incómodo",
+      "pos": "adj.",
+      "ipa": "/ˈɔːkwərd/",
+      "example_en": "Setting up a joint account just for rent and utilities prevents awkward reminders at the end of the month.",
+      "source": "speaking-vocab",
+      "syllables": "AW-kwar",
+      "respelling": "AW-kwar · /ˈɔːkwərd/"
     },
     "axis": {
       "w": "axis",
@@ -1331,6 +1616,16 @@
       "syllables": "bac-KAC-he",
       "respelling": "bac-KAC-he"
     },
+    "backdrops": {
+      "w": "backdrops",
+      "es": "telones de fondo",
+      "pos": "sust.",
+      "ipa": "/ˈbækdrɒps/",
+      "example_en": "Stunning cinematography cannot compensate for keeping working-class subjects at arm&#x27;s length as silent backdrops inside someone else&#x27;s visual essay.",
+      "source": "speaking-vocab",
+      "syllables": "BAC-kdrop",
+      "respelling": "BAC-kdrop · /ˈbækdrɒps/"
+    },
     "backfill": {
       "w": "backfill",
       "es": "completar atrasos o rellenar después",
@@ -1349,11 +1644,14 @@
     },
     "backlog": {
       "w": "backlog",
-      "es": "trabajo acumulado",
-      "source": "reading-vocab",
+      "es": "lista pendiente",
+      "source": "speaking-vocab",
       "colloc": "clear a backlog",
+      "pos": "sust.",
+      "ipa": "/ˈbæklɒɡ/",
+      "example_en": "Any late request goes straight into our phase-two backlog unless your team prefers swapping out an equivalent feature from phase one.",
       "syllables": "BAC-klo",
-      "respelling": "BAC-klo"
+      "respelling": "BAC-klo · /ˈbæklɒɡ/"
     },
     "backpack": {
       "w": "backpack",
@@ -1553,6 +1851,16 @@
       "syllables": "BEA-ke",
       "respelling": "BEA-ke (vocal larga)"
     },
+    "beats": {
+      "w": "beats",
+      "es": "supera",
+      "pos": "verbo",
+      "ipa": "/biːts/",
+      "example_en": "Spending forty-five minutes building real exercises beats watching three hours of passive lectures every weekend.",
+      "source": "speaking-vocab",
+      "syllables": "BEATS",
+      "respelling": "BEATS · /biːts/ (vocal larga)"
+    },
     "bed": {
       "w": "bed",
       "es": "cama",
@@ -1592,6 +1900,16 @@
       "colloc": "bad behavior",
       "syllables": "be-HA-vio",
       "respelling": "be-HA-vio ('v' labiodental (no 'b'))"
+    },
+    "behavioral": {
+      "w": "behavioral",
+      "es": "conductual",
+      "pos": "adj.",
+      "ipa": "/bɪˈheɪvjərəl/",
+      "example_en": "We can still personalize recommendations locally on the user&#x27;s own device instead of shipping raw behavioral profiles to external advertising servers.",
+      "source": "speaking-vocab",
+      "syllables": "be-ha-VIO-ra",
+      "respelling": "be-ha-VIO-ra · /bɪˈheɪvjərəl/ ('v' labiodental (no 'b'))"
     },
     "behind": {
       "w": "behind",
@@ -1977,6 +2295,16 @@
       "syllables": "BOR-ro",
       "respelling": "BOR-ro"
     },
+    "borrowing": {
+      "w": "borrowing",
+      "es": "pedir prestado",
+      "pos": "verbo",
+      "ipa": "/ˈbɒroʊɪŋ/",
+      "example_en": "Allocating twenty percent of monthly income to joint savings covers unexpected home repairs without borrowing.",
+      "source": "speaking-vocab",
+      "syllables": "bor-RO-win",
+      "respelling": "bor-RO-win · /ˈbɒroʊɪŋ/"
+    },
     "bosom": {
       "w": "bosom",
       "es": "pecho, seno",
@@ -1992,6 +2320,16 @@
       "colloc": "1 liter bottle",
       "syllables": "BOT-tle",
       "respelling": "BOT-tle"
+    },
+    "bottlenecks": {
+      "w": "bottlenecks",
+      "es": "cuellos de botella",
+      "pos": "sust.",
+      "ipa": "/ˈbɒtlneks/",
+      "example_en": "Setting a fifteen-minute priority check every Monday would help us spot bottlenecks before they pile up.",
+      "source": "speaking-vocab",
+      "syllables": "bot-TLE-nec",
+      "respelling": "bot-TLE-nec · /ˈbɒtlneks/"
     },
     "bough": {
       "w": "bough",
@@ -2012,6 +2350,26 @@
       "syllables": "BOUGHT",
       "respelling": "BOUGHT · /bɔːt/"
     },
+    "boundaries": {
+      "w": "boundaries",
+      "es": "límites",
+      "pos": "sust.",
+      "ipa": "/ˈbaʊndəriz/",
+      "example_en": "Scheduling messages for the next morning lets everyone respect boundaries without delaying urgent coordination.",
+      "source": "speaking-vocab",
+      "syllables": "boun-DA-rie",
+      "respelling": "boun-DA-rie · /ˈbaʊndəriz/"
+    },
+    "boundary": {
+      "w": "boundary",
+      "es": "límite / frontera",
+      "pos": "sust.",
+      "ipa": "/ˈbaʊndəri/",
+      "example_en": "Instead, we carved out billing first behind a clean API boundary, allowing traffic to shift gradually while keeping the core product shipping weekly.",
+      "source": "speaking-vocab",
+      "syllables": "boun-DA-ry",
+      "respelling": "boun-DA-ry · /ˈbaʊndəri/"
+    },
     "box": {
       "w": "box",
       "es": "caja",
@@ -2019,6 +2377,16 @@
       "colloc": "blue box",
       "syllables": "BOX",
       "respelling": "BOX"
+    },
+    "brainstorming": {
+      "w": "brainstorming",
+      "es": "lluvia de ideas",
+      "pos": "sust.",
+      "ipa": "/ˈbreɪnstɔːrmɪŋ/",
+      "example_en": "While AI may speed up early brainstorming, relying on it from the very first draft gradually dulls a student&#x27;s own critical voice.",
+      "source": "speaking-vocab",
+      "syllables": "brain-STOR-min",
+      "respelling": "brain-STOR-min · /ˈbreɪnstɔːrmɪŋ/"
     },
     "brake": {
       "w": "brake",
@@ -2036,6 +2404,16 @@
       "source": "speaking-vocab",
       "syllables": "BRA-ke",
       "respelling": "BRA-ke · /breɪks/"
+    },
+    "branding": {
+      "w": "branding",
+      "es": "identidad visual",
+      "pos": "sust.",
+      "ipa": "/ˈbrændɪŋ/",
+      "example_en": "We can guarantee accurate live billing and CSV exports by the fifteenth, then follow with custom PDF branding ten days later.",
+      "source": "speaking-vocab",
+      "syllables": "BRAN-din",
+      "respelling": "BRAN-din · /ˈbrændɪŋ/"
     },
     "brass": {
       "w": "brass",
@@ -2083,6 +2461,26 @@
       "syllables": "BREAK-fas",
       "respelling": "BREAK-fas · /ˈbrekfəst/ (vocal larga)"
     },
+    "breaks": {
+      "w": "breaks",
+      "es": "pausas",
+      "pos": "sust.",
+      "ipa": "/breɪks/",
+      "example_en": "I leave my phone in another room during study sessions and check messages only during scheduled breaks.",
+      "source": "speaking-vocab",
+      "syllables": "BREAKS",
+      "respelling": "BREAKS · /breɪks/ (vocal larga)"
+    },
+    "breathtaking": {
+      "w": "breathtaking",
+      "es": "impresionante",
+      "pos": "adj.",
+      "ipa": "/ˈbreθteɪkɪŋ/",
+      "example_en": "The final harbor sequence is visually breathtaking, arguably too polished for a story rooted in everyday economic uncertainty.",
+      "source": "speaking-vocab",
+      "syllables": "breat-HTA-kin",
+      "respelling": "breat-HTA-kin · /ˈbreθteɪkɪŋ/ ('th' con lengua entre dientes, vocal larga)"
+    },
     "brede": {
       "w": "brede",
       "es": "entrelazado ornamental",
@@ -2109,12 +2507,12 @@
     },
     "bridge": {
       "w": "bridge",
-      "es": "puente",
+      "es": "acortar / salvar",
       "source": "speaking-vocab",
       "colloc": "blue bridge",
-      "pos": "sust.",
+      "pos": "verbo",
       "ipa": "/brɪdʒ/",
-      "example_en": "Cross the bridge and turn left at the corner.",
+      "example_en": "Honestly, high rent and missing family milestones worry me most, though video calls will help bridge that gap.",
       "syllables": "BRID-ge",
       "respelling": "BRID-ge · /brɪdʒ/"
     },
@@ -2168,6 +2566,16 @@
       "colloc": "arrived broken",
       "syllables": "BRO-ke",
       "respelling": "BRO-ke"
+    },
+    "brokers": {
+      "w": "brokers",
+      "es": "intermediarios",
+      "pos": "sust.",
+      "ipa": "/ˈbroʊkərz/",
+      "example_en": "Convenience should never require handing over location histories to third-party brokers whom users have never even heard of.",
+      "source": "speaking-vocab",
+      "syllables": "BRO-ker",
+      "respelling": "BRO-ker · /ˈbroʊkərz/"
     },
     "brother": {
       "w": "brother",
@@ -2395,6 +2803,17 @@
       "syllables": "CALM",
       "respelling": "CALM"
     },
+    "calmly": {
+      "w": "calmly",
+      "es": "con calma",
+      "pos": "adv.",
+      "ipa": "/ˈkɑːmli/",
+      "example_en": "I&#x27;d recommend holding off until Monday morning so we can fix those timeouts and monitor everything calmly.",
+      "source": "speaking-vocab",
+      "baseWord": true,
+      "syllables": "CAL-mly",
+      "respelling": "CAL-mly · /ˈkɑːmli/"
+    },
     "calories": {
       "w": "calories",
       "pos": "cognado",
@@ -2462,6 +2881,16 @@
       "syllables": "can-CE-le",
       "respelling": "can-CE-le · /ˈkænsld/"
     },
+    "candid": {
+      "w": "candid",
+      "es": "franco / honesto",
+      "pos": "adj.",
+      "ipa": "/ˈkændɪd/",
+      "example_en": "Focusing postmortems on missing guardrails rather than human blame encourages candid reporting, which turns painful outages into durable operational resilience.",
+      "source": "speaking-vocab",
+      "syllables": "CAN-di",
+      "respelling": "CAN-di · /ˈkændɪd/"
+    },
     "candidate": {
       "w": "candidate",
       "es": "candidato / postulante",
@@ -2469,6 +2898,16 @@
       "colloc": "strong candidate",
       "syllables": "can-di-DA-te",
       "respelling": "can-di-DA-te"
+    },
+    "candidly": {
+      "w": "candidly",
+      "es": "francamente",
+      "pos": "adv.",
+      "ipa": "/ˈkændɪdli/",
+      "example_en": "I&#x27;d rather flag this tradeoff candidly today than surprise your leadership team with unstable dashboards forty-eight hours before the keynote.",
+      "source": "speaking-vocab",
+      "syllables": "can-DID-ly",
+      "respelling": "can-DID-ly · /ˈkændɪdli/"
     },
     "candle": {
       "w": "candle",
@@ -2507,10 +2946,23 @@
     "capacity": {
       "w": "capacity",
       "es": "capacidad",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "training capacity",
+      "pos": "sust.",
+      "ipa": "/kəˈpæsəti/",
+      "example_en": "Provided that marketing pauses paid events until next quarter, engineering can afford the extra cloud capacity now.",
       "syllables": "ca-pa-CI-ty",
-      "respelling": "ca-pa-CI-ty"
+      "respelling": "ca-pa-CI-ty · /kəˈpæsəti/"
+    },
+    "capped": {
+      "w": "capped",
+      "es": "con tope",
+      "pos": "adj.",
+      "ipa": "/kæpt/",
+      "example_en": "I&#x27;d integrate bus and metro fares under one capped daily pass while enforcing camera-monitored transit lanes along congested downtown corridors.",
+      "source": "speaking-vocab",
+      "syllables": "CAP-pe",
+      "respelling": "CAP-pe · /kæpt/"
     },
     "caption": {
       "w": "caption",
@@ -2608,6 +3060,16 @@
       "syllables": "CAR-ryo",
       "respelling": "CAR-ryo"
     },
+    "cascading": {
+      "w": "cascading",
+      "es": "en cascada",
+      "pos": "adj.",
+      "ipa": "/kæˈskeɪdɪŋ/",
+      "example_en": "Within four minutes of the schema change, connection pools saturated across all checkout nodes, causing cascading timeouts that lasted forty-seven minutes.",
+      "source": "speaking-vocab",
+      "syllables": "cas-CA-din",
+      "respelling": "cas-CA-din · /kæˈskeɪdɪŋ/"
+    },
     "casements": {
       "w": "casements",
       "es": "ventanas abatibles",
@@ -2651,6 +3113,16 @@
       "colloc": "a dark cavern",
       "syllables": "CA-ver",
       "respelling": "CA-ver ('v' labiodental (no 'b'))"
+    },
+    "ceiling": {
+      "w": "ceiling",
+      "es": "tope / límite",
+      "pos": "sust.",
+      "ipa": "/ˈsiːlɪŋ/",
+      "example_en": "By shifting twelve thousand dollars from events to cloud storage, we stay under our quarterly ceiling.",
+      "source": "speaking-vocab",
+      "syllables": "CEI-lin",
+      "respelling": "CEI-lin · /ˈsiːlɪŋ/"
     },
     "celebrate": {
       "w": "celebrate",
@@ -2729,6 +3201,16 @@
       "colloc": "a public ceremony",
       "syllables": "ce-re-MO-ny",
       "respelling": "ce-re-MO-ny"
+    },
+    "certificates": {
+      "w": "certificates",
+      "es": "certificados",
+      "pos": "sust.",
+      "ipa": "/sərˈtɪfɪkəts/",
+      "example_en": "Finishing an online course requires steady practice rather than just collecting digital certificates.",
+      "source": "speaking-vocab",
+      "syllables": "cer-ti-fi-CA-te",
+      "respelling": "cer-ti-fi-CA-te · /sərˈtɪfɪkəts/"
     },
     "chain": {
       "w": "chain",
@@ -2822,6 +3304,16 @@
       "colloc": "a chartered street",
       "syllables": "char-TE-re",
       "respelling": "char-TE-re"
+    },
+    "chase": {
+      "w": "chase",
+      "es": "perseguir / cobrar",
+      "pos": "verbo",
+      "ipa": "/tʃeɪs/",
+      "example_en": "I&#x27;d use a simple expense app that sends a monthly summary so nobody has to chase receipts.",
+      "source": "speaking-vocab",
+      "syllables": "CHA-se",
+      "respelling": "CHA-se · /tʃeɪs/"
     },
     "chat": {
       "w": "chat",
@@ -3092,6 +3584,16 @@
       "syllables": "CLA-ra",
       "respelling": "CLA-ra"
     },
+    "clarify": {
+      "w": "clarify",
+      "es": "aclarar",
+      "pos": "verbo",
+      "ipa": "/ˈklærəfaɪ/",
+      "example_en": "Could you clarify under which conditions the security deposit is refunded within fourteen days of moving out?",
+      "source": "speaking-vocab",
+      "syllables": "cla-RI-fy",
+      "respelling": "cla-RI-fy · /ˈklærəfaɪ/"
+    },
     "clarity": {
       "w": "clarity",
       "es": "claridad",
@@ -3163,6 +3665,16 @@
       "colloc": "regular cleaning",
       "syllables": "CLEA-nin",
       "respelling": "CLEA-nin (vocal larga)"
+    },
+    "cleanly": {
+      "w": "cleanly",
+      "es": "limpiamente",
+      "pos": "adv.",
+      "ipa": "/ˈkliːnli/",
+      "example_en": "Delegating weekly reporting would free up enough focus time for me to finish the quarterly audit cleanly.",
+      "source": "speaking-vocab",
+      "syllables": "CLEAN-ly",
+      "respelling": "CLEAN-ly · /ˈkliːnli/ (vocal larga)"
     },
     "cleave": {
       "w": "cleave",
@@ -3252,6 +3764,16 @@
       "syllables": "CLO-se",
       "respelling": "CLO-se"
     },
+    "closure": {
+      "w": "closure",
+      "es": "cierre",
+      "pos": "sust.",
+      "ipa": "/ˈkloʊʒər/",
+      "example_en": "Far from feeling manipulative, the open ending trusts audiences to wrestle with an unresolved conflict rather than offering tidy false closure.",
+      "source": "speaking-vocab",
+      "syllables": "clo-SU-re",
+      "respelling": "clo-SU-re · /ˈkloʊʒər/"
+    },
     "clown": {
       "w": "clown",
       "es": "campesino, rústico",
@@ -3267,6 +3789,16 @@
       "colloc": "Book Club",
       "syllables": "CLUB",
       "respelling": "CLUB"
+    },
+    "cluster": {
+      "w": "cluster",
+      "es": "clúster / grupo",
+      "pos": "sust.",
+      "ipa": "/ˈklʌstər/",
+      "example_en": "Without upgrading our database cluster now, any marketing surge could slow down checkout speeds for paying customers.",
+      "source": "speaking-vocab",
+      "syllables": "CLUS-te",
+      "respelling": "CLUS-te · /ˈklʌstər/"
     },
     "coastal": {
       "w": "coastal",
@@ -3453,6 +3985,16 @@
       "syllables": "COM-mit",
       "respelling": "COM-mit"
     },
+    "committing": {
+      "w": "committing",
+      "es": "comprometerse",
+      "pos": "verbo",
+      "ipa": "/kəˈmɪtɪŋ/",
+      "example_en": "If the board deadline is genuinely immovable, the only responsible path is narrowing phase-one scope before committing to production.",
+      "source": "speaking-vocab",
+      "syllables": "com-MIT-tin",
+      "respelling": "com-MIT-tin · /kəˈmɪtɪŋ/"
+    },
     "commodity": {
       "w": "commodity",
       "es": "producto comercial básico, no comodidad",
@@ -3480,6 +4022,16 @@
       "syllables": "com-MU-te",
       "respelling": "com-MU-te · /kəˈmjuːt/"
     },
+    "commuting": {
+      "w": "commuting",
+      "es": "traslados diarios",
+      "pos": "sust.",
+      "ipa": "/kəˈmjuːtɪŋ/",
+      "example_en": "If central neighborhoods price out the people who work there, no green urban slogan will ever solve long-distance commuting.",
+      "source": "speaking-vocab",
+      "syllables": "com-MU-tin",
+      "respelling": "com-MU-tin · /kəˈmjuːtɪŋ/"
+    },
     "comparability": {
       "w": "comparability",
       "es": "comparabilidad",
@@ -3495,6 +4047,26 @@
       "colloc": "compare your notes",
       "syllables": "com-PA-re",
       "respelling": "com-PA-re"
+    },
+    "compelling": {
+      "w": "compelling",
+      "es": "convincente / atrapante",
+      "pos": "adj.",
+      "ipa": "/kəmˈpelɪŋ/",
+      "example_en": "What makes Glass Harbor compelling is its deliberate restraint: instead of forcing melodrama with heavy music, the director lets long silences carry emotional weight.",
+      "source": "speaking-vocab",
+      "syllables": "com-PEL-lin",
+      "respelling": "com-PEL-lin · /kəmˈpelɪŋ/"
+    },
+    "compensate": {
+      "w": "compensate",
+      "es": "compensar",
+      "pos": "verbo",
+      "ipa": "/ˈkɒmpenseɪt/",
+      "example_en": "Stunning cinematography cannot compensate for keeping working-class subjects at arm&#x27;s length as silent backdrops inside someone else&#x27;s visual essay.",
+      "source": "speaking-vocab",
+      "syllables": "com-pen-SA-te",
+      "respelling": "com-pen-SA-te · /ˈkɒmpenseɪt/"
     },
     "compete": {
       "w": "compete",
@@ -3522,11 +4094,24 @@
     },
     "completion": {
       "w": "completion",
-      "es": "completación",
-      "source": "reading-vocab",
+      "es": "finalización",
+      "source": "speaking-vocab",
       "colloc": "a completion of the order",
+      "pos": "sust.",
+      "ipa": "/kəmˈpliːʃən/",
+      "example_en": "That works, as long as the exact completion date is written into the lease before we sign.",
       "syllables": "com-PLE-tio",
-      "respelling": "com-PLE-tio"
+      "respelling": "com-PLE-tio · /kəmˈpliːʃən/"
+    },
+    "complex": {
+      "w": "complex",
+      "es": "complejas",
+      "pos": "adj.",
+      "ipa": "/ˈkɒmpleks/",
+      "example_en": "I group similar requests into two afternoon blocks so my mornings remain uninterrupted for complex tasks.",
+      "source": "speaking-vocab",
+      "syllables": "COM-ple",
+      "respelling": "COM-ple · /ˈkɒmpleks/"
     },
     "compliance": {
       "w": "compliance",
@@ -3551,6 +4136,26 @@
       "colloc": "recover one's composure",
       "syllables": "com-po-SU-re",
       "respelling": "com-po-SU-re"
+    },
+    "compounds": {
+      "w": "compounds",
+      "es": "multiplica / acumula",
+      "pos": "verbo",
+      "ipa": "/ˈkɒmpaʊndz/",
+      "example_en": "Ignoring technical debt doesn&#x27;t leave code dead and harmless; it quietly compounds interest every time a team touches a fragile module.",
+      "source": "speaking-vocab",
+      "syllables": "COM-poun",
+      "respelling": "COM-poun · /ˈkɒmpaʊndz/"
+    },
+    "comprehension": {
+      "w": "comprehension",
+      "es": "comprensión",
+      "pos": "sust.",
+      "ipa": "/ˌkɒmprɪˈhenʃən/",
+      "example_en": "Asking students to critique a flawed model response in person reveals genuine comprehension far more reliably than any take-home essay ever could.",
+      "source": "speaking-vocab",
+      "syllables": "com-pre-HEN-sio",
+      "respelling": "com-pre-HEN-sio · /ˌkɒmprɪˈhenʃən/"
     },
     "compromise": {
       "w": "compromise",
@@ -3634,6 +4239,16 @@
       "syllables": "con-DUC-to",
       "respelling": "con-DUC-to"
     },
+    "confidence": {
+      "w": "confidence",
+      "es": "confianza",
+      "pos": "sust.",
+      "ipa": "/ˈkɒnfɪdəns/",
+      "example_en": "Rather than rushing into production on Friday, running a staged rollout on Monday protects user confidence.",
+      "source": "speaking-vocab",
+      "syllables": "con-fi-DEN-ce",
+      "respelling": "con-fi-DEN-ce · /ˈkɒnfɪdəns/"
+    },
     "configuration": {
       "w": "configuration",
       "es": "configuración",
@@ -3683,6 +4298,16 @@
       "syllables": "con-for-MAN-ce",
       "respelling": "con-for-MAN-ce"
     },
+    "congestion": {
+      "w": "congestion",
+      "es": "congestión",
+      "pos": "sust.",
+      "ipa": "/kənˈdʒestʃən/",
+      "example_en": "Expanding dedicated bus corridors is an urgent urban priority whenever congestion traps working families in ninety-minute commutes.",
+      "source": "speaking-vocab",
+      "syllables": "con-GES-tio",
+      "respelling": "con-GES-tio · /kənˈdʒestʃən/"
+    },
     "connection": {
       "w": "connection",
       "es": "conexión",
@@ -3713,10 +4338,13 @@
     "consent": {
       "w": "consent",
       "es": "consentimiento",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "informed consent",
+      "pos": "sust.",
+      "ipa": "/kənˈsent/",
+      "example_en": "Presenting users with a forty-page legal notice before they can even check the weather isn&#x27;t meaningful consent; it&#x27;s friction designed to wear people down.",
       "syllables": "CON-sen",
-      "respelling": "CON-sen"
+      "respelling": "CON-sen · /kənˈsent/"
     },
     "consignment": {
       "w": "consignment",
@@ -3848,6 +4476,16 @@
       "syllables": "CON-trac",
       "respelling": "CON-trac"
     },
+    "contradictions": {
+      "w": "contradictions",
+      "es": "contradicciones",
+      "pos": "sust.",
+      "ipa": "/ˌkɒntrəˈdɪkʃənz/",
+      "example_en": "I value patient interviewing that lets contradictions emerge naturally instead of packaging complex lives into predictable hero-versus-villain arcs.",
+      "source": "speaking-vocab",
+      "syllables": "con-tra-DIC-tion",
+      "respelling": "con-tra-DIC-tion · /ˌkɒntrəˈdɪkʃənz/"
+    },
     "contribute": {
       "w": "contribute",
       "es": "contribuir / aportar",
@@ -3856,6 +4494,16 @@
       "syllables": "con-tri-BU-te",
       "respelling": "con-tri-BU-te"
     },
+    "contributing": {
+      "w": "contributing",
+      "es": "aportar",
+      "pos": "verbo",
+      "ipa": "/kənˈtrɪbjuːtɪŋ/",
+      "example_en": "By contrast, contributing a fixed percentage of each salary feels much fairer when one person earns considerably more.",
+      "source": "speaking-vocab",
+      "syllables": "con-tri-BU-tin",
+      "respelling": "con-tri-BU-tin · /kənˈtrɪbjuːtɪŋ/"
+    },
     "contribution": {
       "w": "contribution",
       "es": "aporte",
@@ -3863,6 +4511,26 @@
       "colloc": "a contribution per meal",
       "syllables": "con-tri-BU-tio",
       "respelling": "con-tri-BU-tio"
+    },
+    "convenience": {
+      "w": "convenience",
+      "es": "comodidad",
+      "pos": "sust.",
+      "ipa": "/kənˈviːniəns/",
+      "example_en": "If privacy-preserving defaults require zero extra clicks, people gladly keep convenience while companies collect only what they genuinely need to operate.",
+      "source": "speaking-vocab",
+      "syllables": "con-ve-NIEN-ce",
+      "respelling": "con-ve-NIEN-ce · /kənˈviːniəns/ ('v' labiodental (no 'b'))"
+    },
+    "conversion": {
+      "w": "conversion",
+      "es": "conversión",
+      "pos": "sust.",
+      "ipa": "/kənˈvɜːrʒən/",
+      "example_en": "Without upgrading our servers now, peak campaign traffic will slow checkout pages and hurt conversion rates.",
+      "source": "speaking-vocab",
+      "syllables": "con-VER-sio",
+      "respelling": "con-VER-sio · /kənˈvɜːrʒən/ ('v' labiodental (no 'b'))"
     },
     "cook": {
       "w": "cook",
@@ -3881,6 +4549,16 @@
       "source": "speaking-vocab",
       "syllables": "COO-ke",
       "respelling": "COO-ke · /kʊkt/"
+    },
+    "coordination": {
+      "w": "coordination",
+      "es": "coordinación",
+      "pos": "sust.",
+      "ipa": "/koʊˌɔːrdɪˈneɪʃən/",
+      "example_en": "Scheduling messages for the next morning lets everyone respect boundaries without delaying urgent coordination.",
+      "source": "speaking-vocab",
+      "syllables": "coor-di-NA-tio",
+      "respelling": "coor-di-NA-tio · /koʊˌɔːrdɪˈneɪʃən/"
     },
     "copy": {
       "w": "copy",
@@ -3947,6 +4625,16 @@
       "colloc": "the corresponding figures",
       "syllables": "cor-res-PON-din",
       "respelling": "cor-res-PON-din"
+    },
+    "corridors": {
+      "w": "corridors",
+      "es": "corredores",
+      "pos": "sust.",
+      "ipa": "/ˈkɒrɪdɔːrz/",
+      "example_en": "Expanding dedicated bus corridors is an urgent urban priority whenever congestion traps working families in ninety-minute commutes.",
+      "source": "speaking-vocab",
+      "syllables": "cor-RI-dor",
+      "respelling": "cor-RI-dor · /ˈkɒrɪdɔːrz/"
     },
     "cost": {
       "w": "cost",
@@ -4085,10 +4773,20 @@
       "es": "cubrir",
       "pos": "verbo",
       "ipa": "/ˈkʌvər/",
-      "example_en": "Don&#x27;t worry, I can cover your morning standups as long as the schedule is updated.",
+      "example_en": "We transfer three hundred fifty dollars each on the first Monday to cover shared groceries.",
       "source": "speaking-vocab",
       "syllables": "CO-ve",
       "respelling": "CO-ve · /ˈkʌvər/ ('v' labiodental (no 'b'))"
+    },
+    "coverage": {
+      "w": "coverage",
+      "es": "cobertura",
+      "pos": "sust.",
+      "ipa": "/ˈkʌvərɪdʒ/",
+      "example_en": "Before approving any release, I check error logs, confirm rollback steps, and ensure support coverage is ready.",
+      "source": "speaking-vocab",
+      "syllables": "co-ve-RA-ge",
+      "respelling": "co-ve-RA-ge · /ˈkʌvərɪdʒ/ ('v' labiodental (no 'b'))"
     },
     "covered": {
       "w": "covered",
@@ -4239,6 +4937,16 @@
       "syllables": "cu-RA-to",
       "respelling": "cu-RA-to"
     },
+    "curb": {
+      "w": "curb",
+      "es": "solera / borde",
+      "pos": "sust.",
+      "ipa": "/kɜːrb/",
+      "example_en": "Removing twelve curb parking spots on a busy avenue often speeds up twelve thousand daily bus riders who previously sat stuck behind delivery vans.",
+      "source": "speaking-vocab",
+      "syllables": "CURB",
+      "respelling": "CURB · /kɜːrb/"
+    },
     "current": {
       "w": "current",
       "es": "corriente eléctrica en este contexto, no la fecha o situación vigente",
@@ -4262,6 +4970,16 @@
       "colloc": "retain custody",
       "syllables": "cus-TO-dy",
       "respelling": "cus-TO-dy"
+    },
+    "custom": {
+      "w": "custom",
+      "es": "personalizado",
+      "pos": "adj.",
+      "ipa": "/ˈkʌstəm/",
+      "example_en": "We can guarantee accurate live billing and CSV exports by the fifteenth, then follow with custom PDF branding ten days later.",
+      "source": "speaking-vocab",
+      "syllables": "CUS-to",
+      "respelling": "CUS-to · /ˈkʌstəm/"
     },
     "customs": {
       "w": "customs",
@@ -4430,6 +5148,16 @@
       "syllables": "DEA-le",
       "respelling": "DEA-le (vocal larga)"
     },
+    "debt": {
+      "w": "debt",
+      "es": "deuda",
+      "pos": "sust.",
+      "ipa": "/det/",
+      "example_en": "Ignoring technical debt doesn&#x27;t leave code dead and harmless; it quietly compounds interest every time a team touches a fragile module.",
+      "source": "speaking-vocab",
+      "syllables": "DEBT",
+      "respelling": "DEBT · /det/"
+    },
     "deceitful": {
       "w": "deceitful",
       "es": "engañoso",
@@ -4453,6 +5181,16 @@
       "syllables": "de-CEP-tio",
       "respelling": "de-CEP-tio"
     },
+    "decide": {
+      "w": "decide",
+      "es": "decidir",
+      "pos": "verbo",
+      "ipa": "/dɪˈsaɪd/",
+      "example_en": "Could we review my priorities for this week so we can decide what can wait?",
+      "source": "speaking-vocab",
+      "syllables": "de-CI-de",
+      "respelling": "de-CI-de · /dɪˈsaɪd/"
+    },
     "decline": {
       "w": "decline",
       "es": "descenso",
@@ -4460,6 +5198,26 @@
       "colloc": "a decline in charge",
       "syllables": "dec-LI-ne",
       "respelling": "dec-LI-ne"
+    },
+    "decoupling": {
+      "w": "decoupling",
+      "es": "desacoplar",
+      "pos": "verbo",
+      "ipa": "/diːˈkʌplɪŋ/",
+      "example_en": "When minor bug fixes routinely break unrelated screens and take days of manual testing, decoupling that module becomes an urgent business priority.",
+      "source": "speaking-vocab",
+      "syllables": "de-COUP-lin",
+      "respelling": "de-COUP-lin · /diːˈkʌplɪŋ/"
+    },
+    "dedicated": {
+      "w": "dedicated",
+      "es": "dedicado",
+      "pos": "adj.",
+      "ipa": "/ˈdedɪkeɪtɪd/",
+      "example_en": "Pairing every new hire with a dedicated mentor for twice-weekly architecture walkthroughs bridges that gap without mandating five office days.",
+      "source": "speaking-vocab",
+      "syllables": "de-di-CA-te",
+      "respelling": "de-di-CA-te · /ˈdedɪkeɪtɪd/"
     },
     "deep-delved": {
       "w": "deep-delved",
@@ -4472,10 +5230,13 @@
     "defaults": {
       "w": "defaults",
       "es": "valores predeterminados",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "change the defaults",
+      "pos": "sust.",
+      "ipa": "/dɪˈfɔːlts/",
+      "example_en": "If privacy-preserving defaults require zero extra clicks, people gladly keep convenience while companies collect only what they genuinely need to operate.",
       "syllables": "DE-faul",
-      "respelling": "DE-faul"
+      "respelling": "DE-faul · /dɪˈfɔːlts/"
     },
     "defeater": {
       "w": "defeater",
@@ -4485,6 +5246,16 @@
       "syllables": "de-FEA-te",
       "respelling": "de-FEA-te (vocal larga)"
     },
+    "defeats": {
+      "w": "defeats",
+      "es": "anula / frustra",
+      "pos": "verbo",
+      "ipa": "/dɪˈfiːts/",
+      "example_en": "Commuting ninety minutes only to sit on Zoom calls from an open-plan desk defeats the entire purpose of gathering in person.",
+      "source": "speaking-vocab",
+      "syllables": "DE-feat",
+      "respelling": "DE-feat · /dɪˈfiːts/ (vocal larga)"
+    },
     "defect": {
       "w": "defect",
       "es": "defecto",
@@ -4492,6 +5263,16 @@
       "colloc": "a material defect",
       "syllables": "DE-fec",
       "respelling": "DE-fec"
+    },
+    "defects": {
+      "w": "defects",
+      "es": "defectos",
+      "pos": "sust.",
+      "ipa": "/ˈdiːfekts/",
+      "example_en": "Before signing the lease, attach a dated checklist of minor defects so your deposit stays protected.",
+      "source": "speaking-vocab",
+      "syllables": "DE-fec",
+      "respelling": "DE-fec · /ˈdiːfekts/"
     },
     "definitely": {
       "w": "definitely",
@@ -4553,11 +5334,14 @@
     },
     "delay": {
       "w": "delay",
-      "es": "retraso",
-      "source": "reading-vocab",
+      "es": "posponer",
+      "source": "speaking-vocab",
       "colloc": "short delay",
+      "pos": "verbo",
+      "ipa": "/dɪˈleɪ/",
+      "example_en": "Let&#x27;s delay the public launch until Monday morning so the backend team can run extra checks after lunch.",
       "syllables": "DE-lay",
-      "respelling": "DE-lay"
+      "respelling": "DE-lay · /dɪˈleɪ/"
     },
     "delayed": {
       "w": "delayed",
@@ -4566,6 +5350,16 @@
       "colloc": "be delayed",
       "syllables": "DE-laye",
       "respelling": "DE-laye"
+    },
+    "delegate": {
+      "w": "delegate",
+      "es": "delegar",
+      "pos": "verbo",
+      "ipa": "/ˈdeləɡeɪt/",
+      "example_en": "Let&#x27;s protect your mornings for strategic modeling and delegate the routine status updates to Sam.",
+      "source": "speaking-vocab",
+      "syllables": "de-le-GA-te",
+      "respelling": "de-le-GA-te · /ˈdeləɡeɪt/"
     },
     "delete": {
       "w": "delete",
@@ -4709,10 +5503,13 @@
     "deposit": {
       "w": "deposit",
       "es": "depósito / garantía",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "key deposit",
+      "pos": "sust.",
+      "ipa": "/dɪˈpɒzɪt/",
+      "example_en": "Could you clarify under which conditions the security deposit is refunded within fourteen days of moving out?",
       "syllables": "de-PO-si",
-      "respelling": "de-PO-si"
+      "respelling": "de-PO-si · /dɪˈpɒzɪt/"
     },
     "deprecated": {
       "w": "deprecated",
@@ -4800,6 +5597,16 @@
       "colloc": "a destination folder",
       "syllables": "des-ti-NA-tio",
       "respelling": "des-ti-NA-tio"
+    },
+    "detached": {
+      "w": "detached",
+      "es": "distante",
+      "pos": "adj.",
+      "ipa": "/dɪˈtætʃt/",
+      "example_en": "While I admire the cinematography, keeping the camera entirely detached from the dockworkers occasionally turns lived hardship into an overly aestheticized gallery piece.",
+      "source": "speaking-vocab",
+      "syllables": "de-TAC-he",
+      "respelling": "de-TAC-he · /dɪˈtætʃt/"
     },
     "detail": {
       "w": "detail",
@@ -4891,6 +5698,16 @@
       "syllables": "diac-HRO-ni",
       "respelling": "diac-HRO-ni"
     },
+    "diagnosing": {
+      "w": "diagnosing",
+      "es": "diagnosticar",
+      "pos": "verbo",
+      "ipa": "/ˌdaɪəɡˈnoʊzɪŋ/",
+      "example_en": "Diagnosing app crashes doesn&#x27;t require shipping personal behavioral histories to ad brokers when anonymized crash logs can be filtered locally.",
+      "source": "speaking-vocab",
+      "syllables": "diag-NO-sin",
+      "respelling": "diag-NO-sin · /ˌdaɪəɡˈnoʊzɪŋ/"
+    },
     "diagnostic": {
       "w": "diagnostic",
       "es": "diagnóstico",
@@ -4941,6 +5758,16 @@
       "syllables": "DI-nin",
       "respelling": "DI-nin · /ˈdaɪnɪŋ/"
     },
+    "dips": {
+      "w": "dips",
+      "es": "baja",
+      "pos": "verbo",
+      "ipa": "/dips/",
+      "example_en": "Joining a small study group creates gentle accountability, which keeps people going when motivation naturally dips.",
+      "source": "speaking-vocab",
+      "syllables": "DIPS",
+      "respelling": "DIPS · /dips/"
+    },
     "direct": {
       "w": "direct",
       "es": "directo",
@@ -4985,6 +5812,16 @@
       "syllables": "di-rec-TO-ry",
       "respelling": "di-rec-TO-ry"
     },
+    "disable": {
+      "w": "disable",
+      "es": "desactivar",
+      "pos": "verbo",
+      "ipa": "/dɪsˈeɪbl/",
+      "example_en": "If you disable non-essential notifications, you&#x27;ll regain your focus much faster.",
+      "source": "speaking-vocab",
+      "syllables": "di-SAB-le",
+      "respelling": "di-SAB-le · /dɪsˈeɪbl/"
+    },
     "disagree": {
       "w": "disagree",
       "es": "contradecirse",
@@ -5009,13 +5846,26 @@
       "syllables": "dis-bur-SE-men",
       "respelling": "dis-bur-SE-men"
     },
+    "disciplined": {
+      "w": "disciplined",
+      "es": "disciplinado",
+      "pos": "adj.",
+      "ipa": "/ˈdɪsəplɪnd/",
+      "example_en": "Online learning offers flexible schedules, though staying disciplined without live classmates requires clear daily goals.",
+      "source": "speaking-vocab",
+      "syllables": "dis-cip-LI-ne",
+      "respelling": "dis-cip-LI-ne · /ˈdɪsəplɪnd/"
+    },
     "disclosure": {
       "w": "disclosure",
-      "es": "divulgación",
-      "source": "reading-vocab",
+      "es": "declaración / transparencia",
+      "source": "speaking-vocab",
       "colloc": "limited disclosure",
+      "pos": "sust.",
+      "ipa": "/dɪsˈkloʊʒər/",
+      "example_en": "I&#x27;d require transparent disclosure of any tool used, pair written work with live discussion, and grade reasoning depth rather than surface polish.",
       "syllables": "dis-clo-SU-re",
-      "respelling": "dis-clo-SU-re"
+      "respelling": "dis-clo-SU-re · /dɪsˈkloʊʒər/"
     },
     "discordant": {
       "w": "discordant",
@@ -5035,6 +5885,16 @@
       "example_en": "With the twenty percent discount, it costs forty-eight dollars.",
       "syllables": "DIS-coun",
       "respelling": "DIS-coun · /ˈdɪskaʊnt/"
+    },
+    "discover": {
+      "w": "discover",
+      "es": "descubrir",
+      "pos": "verbo",
+      "ipa": "/dɪˈskʌvər/",
+      "example_en": "As soon as you close the video and try solving an unfamiliar problem, you discover what you actually understood.",
+      "source": "speaking-vocab",
+      "syllables": "dis-CO-ve",
+      "respelling": "dis-CO-ve · /dɪˈskʌvər/ ('v' labiodental (no 'b'))"
     },
     "discretion": {
       "w": "discretion",
@@ -5127,6 +5987,16 @@
       "colloc": "the disposition of the appeal",
       "syllables": "dis-po-SI-tio",
       "respelling": "dis-po-SI-tio"
+    },
+    "disproportionately": {
+      "w": "disproportionately",
+      "es": "desproporcionadamente",
+      "pos": "adv.",
+      "ipa": "/ˌdɪsprəˈpɔːrʃənətli/",
+      "example_en": "What worries me most isn&#x27;t that students use writing assistants, but that unreliable detection software disproportionately flags non-native speakers for false academic misconduct.",
+      "source": "speaking-vocab",
+      "syllables": "dis-pro-por-tio-na-TE-ly",
+      "respelling": "dis-pro-por-tio-na-TE-ly · /ˌdɪsprəˈpɔːrʃənətli/"
     },
     "dispute": {
       "w": "dispute",
@@ -5457,6 +6327,16 @@
       "syllables": "DUE",
       "respelling": "DUE"
     },
+    "dulls": {
+      "w": "dulls",
+      "es": "atenúa / atrofia",
+      "pos": "verbo",
+      "ipa": "/dʌlz/",
+      "example_en": "While AI may speed up early brainstorming, relying on it from the very first draft gradually dulls a student&#x27;s own critical voice.",
+      "source": "speaking-vocab",
+      "syllables": "DULLS",
+      "respelling": "DULLS · /dʌlz/"
+    },
     "durable": {
       "w": "durable",
       "es": "resistente",
@@ -5736,6 +6616,16 @@
       "syllables": "em-pi-RI-ca",
       "respelling": "em-pi-RI-ca"
     },
+    "employment": {
+      "w": "employment",
+      "es": "empleo",
+      "pos": "sust.",
+      "ipa": "/ɪmˈplɔɪmənt/",
+      "example_en": "Walkable neighborhoods fail working families unless municipal planners pair frequent transit corridors with genuinely affordable housing near employment centers.",
+      "source": "speaking-vocab",
+      "syllables": "em-PLOY-men",
+      "respelling": "em-PLOY-men · /ɪmˈplɔɪmənt/"
+    },
     "empty": {
       "w": "empty",
       "es": "vacío / vacía",
@@ -5744,6 +6634,27 @@
       "syllables": "EM-pty",
       "respelling": "EM-pty"
     },
+    "enable": {
+      "w": "enable",
+      "es": "habilitar",
+      "pos": "verbo",
+      "ipa": "/ɪˈneɪbl/",
+      "example_en": "Rather than canceling the release completely, we could enable the feature for five percent of internal accounts first.",
+      "source": "speaking-vocab",
+      "baseWord": true,
+      "syllables": "e-NAB-le",
+      "respelling": "e-NAB-le · /ɪˈneɪbl/"
+    },
+    "enabled": {
+      "w": "enabled",
+      "es": "habilitado",
+      "pos": "adj.",
+      "ipa": "/ɪˈneɪbld/",
+      "example_en": "I keep phone calls enabled for true emergencies while silencing routine chat messages after work.",
+      "source": "speaking-vocab",
+      "syllables": "e-NAB-le",
+      "respelling": "e-NAB-le · /ɪˈneɪbld/"
+    },
     "enclose": {
       "w": "enclose",
       "es": "adjuntar / incluir",
@@ -5751,6 +6662,16 @@
       "colloc": "enclose my CV",
       "syllables": "en-CLO-se",
       "respelling": "en-CLO-se"
+    },
+    "encryption": {
+      "w": "encryption",
+      "es": "cifrado",
+      "pos": "sust.",
+      "ipa": "/ɪnˈkrɪpʃən/",
+      "example_en": "I look for transparent data retention limits, clear opt-out toggles without dark patterns, and verifiable end-to-end encryption for private messages.",
+      "source": "speaking-vocab",
+      "syllables": "en-CRYP-tio",
+      "respelling": "en-CRYP-tio · /ɪnˈkrɪpʃən/"
     },
     "end": {
       "w": "end",
@@ -5902,6 +6823,16 @@
       "syllables": "e-pis-TE-mi",
       "respelling": "e-pis-TE-mi"
     },
+    "equally": {
+      "w": "equally",
+      "es": "por igual",
+      "pos": "adv.",
+      "ipa": "/ˈiːkwəli/",
+      "example_en": "Splitting rent equally makes sense, though we could adjust groceries based on how often we cook at home.",
+      "source": "speaking-vocab",
+      "syllables": "e-QUAL-ly",
+      "respelling": "e-QUAL-ly · /ˈiːkwəli/"
+    },
     "equations": {
       "w": "equations",
       "es": "ecuaciones",
@@ -5942,6 +6873,16 @@
       "colloc": "deliberate equivocation",
       "syllables": "e-qui-vo-CA-tio",
       "respelling": "e-qui-vo-CA-tio ('v' labiodental (no 'b'))"
+    },
+    "errands": {
+      "w": "errands",
+      "es": "mandados / diligencias",
+      "pos": "sust.",
+      "ipa": "/ˈerəndz/",
+      "example_en": "Until bus headways drop to ten minutes or less, outer-suburb residents will understandably continue relying on private cars for daily errands.",
+      "source": "speaking-vocab",
+      "syllables": "ER-ran",
+      "respelling": "ER-ran · /ˈerəndz/"
     },
     "error": {
       "w": "error",
@@ -6131,10 +7072,33 @@
     "execution": {
       "w": "execution",
       "es": "ejecución",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "execution time",
+      "pos": "sust.",
+      "ipa": "/ˌeksɪˈkjuːʃən/",
+      "example_en": "I&#x27;d anchor Tuesdays and Thursdays for collaborative design reviews and keep Mondays, Wednesdays, and Fridays protected for uninterrupted asynchronous execution.",
       "syllables": "e-xe-CU-tio",
-      "respelling": "e-xe-CU-tio"
+      "respelling": "e-xe-CU-tio · /ˌeksɪˈkjuːʃən/"
+    },
+    "executives": {
+      "w": "executives",
+      "es": "ejecutivos",
+      "pos": "sust.",
+      "ipa": "/ɪɡˈzekjətɪvz/",
+      "example_en": "Our executives expect live billing totals on launch day, so any phased plan must still deliver complete financial accuracy from hour one.",
+      "source": "speaking-vocab",
+      "syllables": "e-xe-cu-TI-ve",
+      "respelling": "e-xe-cu-TI-ve · /ɪɡˈzekjətɪvz/ ('v' labiodental (no 'b'))"
+    },
+    "exhaust": {
+      "w": "exhaust",
+      "es": "agotar",
+      "pos": "verbo",
+      "ipa": "/ɪɡˈzɔːst/",
+      "example_en": "Meaningful consent requires clear privacy-preserving defaults rather than forty-page legal notices engineered to exhaust users into surrendering behavioral data.",
+      "source": "speaking-vocab",
+      "syllables": "EX-haus",
+      "respelling": "EX-haus · /ɪɡˈzɔːst/"
     },
     "exhibition": {
       "w": "exhibition",
@@ -6160,6 +7124,16 @@
       "syllables": "ex-hor-TA-tio",
       "respelling": "ex-hor-TA-tio"
     },
+    "existing": {
+      "w": "existing",
+      "es": "existente",
+      "pos": "adj.",
+      "ipa": "/ɪɡˈzɪstɪŋ/",
+      "example_en": "Let&#x27;s attach an inspection list to the lease so neither side pays for existing scratches later.",
+      "source": "speaking-vocab",
+      "syllables": "e-XIS-tin",
+      "respelling": "e-XIS-tin · /ɪɡˈzɪstɪŋ/"
+    },
     "exit": {
       "w": "exit",
       "es": "salida",
@@ -6181,6 +7155,16 @@
       "source": "speaking-vocab",
       "syllables": "EX-pec",
       "respelling": "EX-pec · /ɪkˈspekt/"
+    },
+    "expectations": {
+      "w": "expectations",
+      "es": "expectativas",
+      "pos": "sust.",
+      "ipa": "/ˌekspekˈteɪʃənz/",
+      "example_en": "Talking about money expectations before moving in together prevents misunderstandings later on.",
+      "source": "speaking-vocab",
+      "syllables": "ex-pec-TA-tion",
+      "respelling": "ex-pec-TA-tion · /ˌekspekˈteɪʃənz/"
     },
     "expected": {
       "w": "expected",
@@ -6217,6 +7201,16 @@
       "syllables": "ex-pe-RIEN-ce",
       "respelling": "ex-pe-RIEN-ce"
     },
+    "experienced": {
+      "w": "experienced",
+      "es": "experimentado",
+      "pos": "adj.",
+      "ipa": "/ɪkˈspɪriənst/",
+      "example_en": "Delegating routine stuff lets experienced staff focus on strategic architecture and mentoring junior colleagues.",
+      "source": "speaking-vocab",
+      "syllables": "ex-pe-RIEN-ce",
+      "respelling": "ex-pe-RIEN-ce · /ɪkˈspɪriənst/"
+    },
     "expiry": {
       "w": "expiry",
       "es": "vencimiento",
@@ -6235,10 +7229,13 @@
     "explicit": {
       "w": "explicit",
       "es": "explícito",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "an explicit source",
+      "pos": "adj.",
+      "ipa": "/ɪkˈsplɪsɪt/",
+      "example_en": "Making tradeoffs explicit between scope, timeline, and quality turns an adversarial argument into a shared business decision.",
       "syllables": "ex-PLI-ci",
-      "respelling": "ex-PLI-ci"
+      "respelling": "ex-PLI-ci · /ɪkˈsplɪsɪt/"
     },
     "explicitly": {
       "w": "explicitly",
@@ -6363,6 +7360,16 @@
       "syllables": "FAIR",
       "respelling": "FAIR"
     },
+    "fairer": {
+      "w": "fairer",
+      "es": "más justo",
+      "pos": "adj.",
+      "ipa": "/ˈferər/",
+      "example_en": "By contrast, contributing a fixed percentage of each salary feels much fairer when one person earns considerably more.",
+      "source": "speaking-vocab",
+      "syllables": "FAI-re",
+      "respelling": "FAI-re · /ˈferər/"
+    },
     "fallback": {
       "w": "fallback",
       "es": "recurso alternativo",
@@ -6414,6 +7421,16 @@
       "colloc": "became famous",
       "syllables": "FA-mou",
       "respelling": "FA-mou"
+    },
+    "fares": {
+      "w": "fares",
+      "es": "tarifas",
+      "pos": "sust.",
+      "ipa": "/ferz/",
+      "example_en": "I&#x27;d integrate bus and metro fares under one capped daily pass while enforcing camera-monitored transit lanes along congested downtown corridors.",
+      "source": "speaking-vocab",
+      "syllables": "FA-re",
+      "respelling": "FA-re · /ferz/"
     },
     "fast": {
       "w": "fast",
@@ -6653,6 +7670,16 @@
       "syllables": "FILM",
       "respelling": "FILM"
     },
+    "filtered": {
+      "w": "filtered",
+      "es": "filtrado",
+      "pos": "verbo",
+      "ipa": "/ˈfɪltərd/",
+      "example_en": "Diagnosing app crashes doesn&#x27;t require shipping personal behavioral histories to ad brokers when anonymized crash logs can be filtered locally.",
+      "source": "speaking-vocab",
+      "syllables": "fil-TE-re",
+      "respelling": "fil-TE-re · /ˈfɪltərd/"
+    },
     "final": {
       "w": "final",
       "pos": "cognado",
@@ -6781,6 +7808,16 @@
       "syllables": "FLAT-te",
       "respelling": "FLAT-te"
     },
+    "flawed": {
+      "w": "flawed",
+      "es": "defectuoso",
+      "pos": "adj.",
+      "ipa": "/flɔːd/",
+      "example_en": "Asking students to critique a flawed model response in person reveals genuine comprehension far more reliably than any take-home essay ever could.",
+      "source": "speaking-vocab",
+      "syllables": "FLA-we",
+      "respelling": "FLA-we · /flɔːd/"
+    },
     "flay": {
       "w": "flay",
       "es": "desollar",
@@ -6796,6 +7833,16 @@
       "colloc": "flexibility in scheduling",
       "syllables": "fle-xi-bi-LI-ty",
       "respelling": "fle-xi-bi-LI-ty"
+    },
+    "flexible": {
+      "w": "flexible",
+      "es": "flexible",
+      "pos": "adj.",
+      "ipa": "/ˈfleksəbl/",
+      "example_en": "Online learning offers flexible schedules, though staying disciplined without live classmates requires clear daily goals.",
+      "source": "speaking-vocab",
+      "syllables": "fle-XIB-le",
+      "respelling": "fle-XIB-le · /ˈfleksəbl/"
     },
     "flight": {
       "w": "flight",
@@ -6893,12 +7940,15 @@
     },
     "forecast": {
       "w": "forecast",
-      "es": "pronóstico",
-      "source": "reading-vocab",
+      "es": "proyección",
+      "source": "speaking-vocab",
       "colloc": "a weather forecast",
+      "pos": "sust.",
+      "ipa": "/ˈfɔːrkæst/",
+      "example_en": "If someone from operations could handle the weekly exports, I&#x27;d be able to finish the forecast by Thursday.",
       "cognate": true,
       "syllables": "fo-RE-cas",
-      "respelling": "fo-RE-cas"
+      "respelling": "fo-RE-cas · /ˈfɔːrkæst/"
     },
     "forged": {
       "w": "forged",
@@ -6987,6 +8037,16 @@
       "colloc": "the American Fourth",
       "syllables": "FOURTH",
       "respelling": "FOURTH ('th' con lengua entre dientes)"
+    },
+    "fragile": {
+      "w": "fragile",
+      "es": "frágil",
+      "pos": "adj.",
+      "ipa": "/ˈfrædʒaɪl/",
+      "example_en": "When engineers aren&#x27;t afraid of punishment, they share honest timeline details early, allowing teams to fix fragile tooling before bigger outages happen.",
+      "source": "speaking-vocab",
+      "syllables": "fra-GI-le",
+      "respelling": "fra-GI-le · /ˈfrædʒaɪl/"
     },
     "fragment": {
       "w": "fragment",
@@ -7115,6 +8175,16 @@
       "colloc": "a fruitful land",
       "syllables": "FRUIT-fu",
       "respelling": "FRUIT-fu"
+    },
+    "frustration": {
+      "w": "frustration",
+      "es": "frustración",
+      "pos": "sust.",
+      "ipa": "/frʌˈstreɪʃən/",
+      "example_en": "From the customer perspective, clear status updates every ten minutes matter almost as much as the technical fix because silence amplifies frustration.",
+      "source": "speaking-vocab",
+      "syllables": "frus-TRA-tio",
+      "respelling": "frus-TRA-tio · /frʌˈstreɪʃən/"
     },
     "full": {
       "w": "full",
@@ -7247,6 +8317,16 @@
       "syllables": "gat-HE-re",
       "respelling": "gat-HE-re ('th' con lengua entre dientes)"
     },
+    "gathering": {
+      "w": "gathering",
+      "es": "reunirse",
+      "pos": "verbo",
+      "ipa": "/ˈɡæðərɪŋ/",
+      "example_en": "Commuting ninety minutes only to sit on Zoom calls from an open-plan desk defeats the entire purpose of gathering in person.",
+      "source": "speaking-vocab",
+      "syllables": "gat-HE-rin",
+      "respelling": "gat-HE-rin · /ˈɡæðərɪŋ/ ('th' con lengua entre dientes)"
+    },
     "gb": {
       "w": "gb",
       "pos": "cognado",
@@ -7264,6 +8344,16 @@
       "source": "speaking-vocab",
       "syllables": "GEARS",
       "respelling": "GEARS · /ɡɪrz/ (vocal larga)"
+    },
+    "generic": {
+      "w": "generic",
+      "es": "genérico",
+      "pos": "adj.",
+      "ipa": "/dʒəˈnerɪk/",
+      "example_en": "Rather than asking for a generic cleanup sprint, tie every architectural improvement directly to faster onboarding, lower cloud costs, or fewer customer incidents.",
+      "source": "speaking-vocab",
+      "syllables": "ge-NE-ri",
+      "respelling": "ge-NE-ri · /dʒəˈnerɪk/"
     },
     "generous": {
       "w": "generous",
@@ -7384,6 +8474,16 @@
       "syllables": "gra-nu-la-RI-ty",
       "respelling": "gra-nu-la-RI-ty"
     },
+    "grasp": {
+      "w": "grasp",
+      "es": "comprender",
+      "pos": "verbo",
+      "ipa": "/ɡræsp/",
+      "example_en": "Oral check-ins assess whether students genuinely grasp underlying arguments, whereas automated detectors punish anyone whose phrasing resembles generic templates.",
+      "source": "speaking-vocab",
+      "syllables": "GRASP",
+      "respelling": "GRASP · /ɡræsp/"
+    },
     "grateful": {
       "w": "grateful",
       "es": "agradecido",
@@ -7460,6 +8560,16 @@
       "syllables": "GROAN",
       "respelling": "GROAN"
     },
+    "grocery": {
+      "w": "grocery",
+      "es": "supermercado",
+      "pos": "sust.",
+      "ipa": "/ˈɡroʊsəri/",
+      "example_en": "We log every grocery bill in a shared spreadsheet before the electricity bill arrives.",
+      "source": "speaking-vocab",
+      "syllables": "gro-CE-ry",
+      "respelling": "gro-CE-ry · /ˈɡroʊsəri/"
+    },
     "group": {
       "w": "group",
       "pos": "cognado",
@@ -7483,6 +8593,26 @@
       "colloc": "guarantee an outcome",
       "syllables": "gua-RAN-tee",
       "respelling": "gua-RAN-tee (vocal larga)"
+    },
+    "guarantees": {
+      "w": "guarantees",
+      "es": "garantiza",
+      "pos": "verbo",
+      "ipa": "/ˌɡærənˈtiːz/",
+      "example_en": "Physical presence alone never guarantees alignment; intentional onboarding documents matter just as much as shared office days.",
+      "source": "speaking-vocab",
+      "syllables": "gua-RAN-tee",
+      "respelling": "gua-RAN-tee · /ˌɡærənˈtiːz/ (vocal larga)"
+    },
+    "guardrails": {
+      "w": "guardrails",
+      "es": "salvaguardas / barreras",
+      "pos": "sust.",
+      "ipa": "/ˈɡɑːrdreɪlz/",
+      "example_en": "Our goal today isn&#x27;t identifying who ran the migration, but understanding why our production guardrails allowed an unreviewed script to lock the primary database.",
+      "source": "speaking-vocab",
+      "syllables": "GUAR-drail",
+      "respelling": "GUAR-drail · /ˈɡɑːrdreɪlz/"
     },
     "guess": {
       "w": "guess",
@@ -7618,6 +8748,16 @@
       "syllables": "han-DO-ve",
       "respelling": "han-DO-ve · /ˈhændoʊvər/ ('h' suave aspirada, 'v' labiodental (no 'b'))"
     },
+    "hands-on": {
+      "w": "hands-on",
+      "es": "práctico",
+      "pos": "adj.",
+      "ipa": "/hændz ɒn/",
+      "example_en": "I&#x27;d prioritize strong faculty mentorship and hands-on lab access over living in a larger metropolitan area.",
+      "source": "speaking-vocab",
+      "syllables": "HAN-dso",
+      "respelling": "HAN-dso · /hændz ɒn/ ('h' suave aspirada)"
+    },
     "haply": {
       "w": "haply",
       "es": "quizá, por ventura",
@@ -7633,6 +8773,16 @@
       "colloc": "central harbor",
       "syllables": "HAR-bo",
       "respelling": "HAR-bo ('h' suave aspirada)"
+    },
+    "hardship": {
+      "w": "hardship",
+      "es": "dificultad / penuria",
+      "pos": "sust.",
+      "ipa": "/ˈhɑːrdʃɪp/",
+      "example_en": "While I admire the cinematography, keeping the camera entirely detached from the dockworkers occasionally turns lived hardship into an overly aestheticized gallery piece.",
+      "source": "speaking-vocab",
+      "syllables": "HAR-dshi",
+      "respelling": "HAR-dshi · /ˈhɑːrdʃɪp/ ('h' suave aspirada, 'sh' como pedir silencio)"
     },
     "harlot": {
       "w": "harlot",
@@ -7706,6 +8856,16 @@
       "syllables": "hea-DAC-he",
       "respelling": "hea-DAC-he ('h' suave aspirada, vocal larga)"
     },
+    "headcount": {
+      "w": "headcount",
+      "es": "dotación / personal",
+      "pos": "sust.",
+      "ipa": "/ˈhedkaʊnt/",
+      "example_en": "Expanding project scope mid-sprint without adjusting headcount or deadlines inevitably compromises test coverage before the board demonstration.",
+      "source": "speaking-vocab",
+      "syllables": "HEAD-coun",
+      "respelling": "HEAD-coun · /ˈhedkaʊnt/ ('h' suave aspirada, vocal larga)"
+    },
     "heading": {
       "w": "heading",
       "es": "encabezado",
@@ -7739,6 +8899,16 @@
       "example_en": "I bought these headphones yesterday, and they stopped working.",
       "syllables": "head-PHO-ne",
       "respelling": "head-PHO-ne · /ˈhedfoʊnz/ ('h' suave aspirada, vocal larga)"
+    },
+    "headways": {
+      "w": "headways",
+      "es": "intervalos entre buses",
+      "pos": "sust.",
+      "ipa": "/ˈhedweɪz/",
+      "example_en": "Painting bike lanes alone won&#x27;t persuade outer-suburb commuters to abandon cars until bus headways drop below ten minutes throughout the entire day.",
+      "source": "speaking-vocab",
+      "syllables": "HEAD-way",
+      "respelling": "HEAD-way · /ˈhedweɪz/ ('h' suave aspirada, vocal larga)"
     },
     "headword": {
       "w": "headword",
@@ -7871,6 +9041,16 @@
       "syllables": "he-ri-TA-ge",
       "respelling": "he-ri-TA-ge ('h' suave aspirada)"
     },
+    "hesitating": {
+      "w": "hesitating",
+      "es": "dudando",
+      "pos": "verbo",
+      "ipa": "/ˈhezɪteɪtɪŋ/",
+      "example_en": "If I hadn&#x27;t applied for that scholarship, I&#x27;d still be hesitating about moving.",
+      "source": "speaking-vocab",
+      "syllables": "he-si-TA-tin",
+      "respelling": "he-si-TA-tin · /ˈhezɪteɪtɪŋ/ ('h' suave aspirada)"
+    },
     "hesitation": {
       "w": "hesitation",
       "es": "vacilación",
@@ -7902,6 +9082,16 @@
       "colloc": "a hierarchy of evidence",
       "syllables": "hie-RAR-chy",
       "respelling": "hie-RAR-chy ('h' suave aspirada)"
+    },
+    "highways": {
+      "w": "highways",
+      "es": "autopistas",
+      "pos": "sust.",
+      "ipa": "/ˈhaɪweɪz/",
+      "example_en": "Expanding highways rarely reduces congestion for long, whereas dedicated bus lanes move far more people per dollar of municipal infrastructure spending.",
+      "source": "speaking-vocab",
+      "syllables": "HIG-hway",
+      "respelling": "HIG-hway · /ˈhaɪweɪz/ ('h' suave aspirada)"
     },
     "hike": {
       "w": "hike",
@@ -8003,6 +9193,16 @@
       "source": "reading-vocab",
       "syllables": "HOS-te",
       "respelling": "HOS-te ('h' suave aspirada)"
+    },
+    "hosting": {
+      "w": "hosting",
+      "es": "alojamiento",
+      "pos": "sust.",
+      "ipa": "/ˈhoʊstɪŋ/",
+      "example_en": "We can cut hosting costs by moving static files closer to users along the east coast.",
+      "source": "speaking-vocab",
+      "syllables": "HOS-tin",
+      "respelling": "HOS-tin · /ˈhoʊstɪŋ/ ('h' suave aspirada)"
     },
     "hot": {
       "w": "hot",
@@ -8161,6 +9361,16 @@
       "syllables": "I-dio",
       "respelling": "I-dio"
     },
+    "ignore": {
+      "w": "ignore",
+      "es": "ignorar",
+      "pos": "verbo",
+      "ipa": "/ɪɡˈnɔːr/",
+      "example_en": "Moving to Melbourne means leaving my support network behind, yet the research program opens doors I can&#x27;t ignore.",
+      "source": "speaking-vocab",
+      "syllables": "ig-NO-re",
+      "respelling": "ig-NO-re · /ɪɡˈnɔːr/"
+    },
     "imaginative": {
       "w": "imaginative",
       "es": "imaginativo",
@@ -8184,6 +9394,16 @@
       "colloc": "the promise of immortality",
       "syllables": "im-mor-ta-LI-ty",
       "respelling": "im-mor-ta-LI-ty"
+    },
+    "immovable": {
+      "w": "immovable",
+      "es": "inamovible",
+      "pos": "adj.",
+      "ipa": "/ɪˈmuːvəbl/",
+      "example_en": "If the board presentation date is genuinely immovable, the only responsible way to protect reliability is trimming non-critical reporting widgets from phase one.",
+      "source": "speaking-vocab",
+      "syllables": "im-mo-VAB-le",
+      "respelling": "im-mo-VAB-le · /ɪˈmuːvəbl/ ('v' labiodental (no 'b'))"
     },
     "impairment": {
       "w": "impairment",
@@ -8289,6 +9509,16 @@
       "syllables": "in-ci-DEN-ce",
       "respelling": "in-ci-DEN-ce"
     },
+    "incidents": {
+      "w": "incidents",
+      "es": "incidentes",
+      "pos": "sust.",
+      "ipa": "/ˈɪnsɪdənts/",
+      "example_en": "Rather than asking for a generic cleanup sprint, tie every architectural improvement directly to faster onboarding, lower cloud costs, or fewer customer incidents.",
+      "source": "speaking-vocab",
+      "syllables": "in-CI-den",
+      "respelling": "in-CI-den · /ˈɪnsɪdənts/"
+    },
     "inclination": {
       "w": "inclination",
       "es": "inclinación",
@@ -8312,7 +9542,7 @@
       "es": "incluido",
       "pos": "adj.",
       "ipa": "/ɪnˈkluːdɪd/",
-      "example_en": "Is breakfast included in the price of the room?",
+      "example_en": "We won&#x27;t sign the contract unless the repair date is included in writing.",
       "source": "speaking-vocab",
       "cognate": true,
       "syllables": "in-CLU-de",
@@ -8333,6 +9563,16 @@
       "colloc": "stare in incredulity",
       "syllables": "in-cre-du-LI-ty",
       "respelling": "in-cre-du-LI-ty"
+    },
+    "indefinitely": {
+      "w": "indefinitely",
+      "es": "indefinidamente",
+      "pos": "adv.",
+      "ipa": "/ɪnˈdefɪnətli/",
+      "example_en": "We track legacy route traffic weekly and schedule a firm sunset date so old code paths are actually deleted rather than abandoned indefinitely.",
+      "source": "speaking-vocab",
+      "syllables": "in-de-fi-ni-TE-ly",
+      "respelling": "in-de-fi-ni-TE-ly · /ɪnˈdefɪnətli/"
     },
     "indemnity": {
       "w": "indemnity",
@@ -8381,6 +9621,16 @@
       "colloc": "a moral indictment",
       "syllables": "in-DIC-tmen",
       "respelling": "in-DIC-tmen"
+    },
+    "inevitably": {
+      "w": "inevitably",
+      "es": "inevitablemente",
+      "pos": "adv.",
+      "ipa": "/ɪnˈevɪtəbli/",
+      "example_en": "Expanding project scope mid-sprint without adjusting headcount or deadlines inevitably compromises test coverage before the board demonstration.",
+      "source": "speaking-vocab",
+      "syllables": "i-ne-vi-TAB-ly",
+      "respelling": "i-ne-vi-TAB-ly · /ɪnˈevɪtəbli/ ('v' labiodental (no 'b'))"
     },
     "inference": {
       "w": "inference",
@@ -8518,10 +9768,13 @@
     "inspection": {
       "w": "inspection",
       "es": "inspección",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "a site inspection",
+      "pos": "sust.",
+      "ipa": "/ɪnˈspekʃən/",
+      "example_en": "Let&#x27;s attach an inspection list to the lease so neither side pays for existing scratches later.",
       "syllables": "in-SPEC-tio",
-      "respelling": "in-SPEC-tio"
+      "respelling": "in-SPEC-tio · /ɪnˈspekʃən/"
     },
     "install": {
       "w": "install",
@@ -8589,11 +9842,14 @@
     },
     "integrity": {
       "w": "integrity",
-      "es": "integridad / honestidad",
-      "source": "reading-vocab",
+      "es": "integridad",
+      "source": "speaking-vocab",
       "colloc": "academic integrity",
+      "pos": "sust.",
+      "ipa": "/ɪnˈteɡrəti/",
+      "example_en": "Rather than relying on flawed detection software, universities strengthen academic integrity by pairing iterative drafts with brief oral defenses in class.",
       "syllables": "in-teg-RI-ty",
-      "respelling": "in-teg-RI-ty"
+      "respelling": "in-teg-RI-ty · /ɪnˈteɡrəti/"
     },
     "intensifies": {
       "w": "intensifies",
@@ -8619,6 +9875,16 @@
       "syllables": "in-ter-FA-ce",
       "respelling": "in-ter-FA-ce"
     },
+    "interfaces": {
+      "w": "interfaces",
+      "es": "interfaces",
+      "pos": "sust.",
+      "ipa": "/ˈɪntərfeɪsɪz/",
+      "example_en": "Carving high-value services out behind clean interfaces lets product teams ship weekly improvements rather than freezing everything for a risky rewrite.",
+      "source": "speaking-vocab",
+      "syllables": "in-ter-FA-ce",
+      "respelling": "in-ter-FA-ce · /ˈɪntərfeɪsɪz/"
+    },
     "interim": {
       "w": "interim",
       "es": "provisional",
@@ -8627,6 +9893,16 @@
       "syllables": "in-TE-ri",
       "respelling": "in-TE-ri"
     },
+    "intermediate": {
+      "w": "intermediate",
+      "es": "intermedio",
+      "pos": "adj.",
+      "ipa": "/ˌɪntərˈmiːdiət/",
+      "example_en": "I see the appeal of a total ban, yet evaluating intermediate outlines alongside brief oral check-ins actually verifies understanding without chasing unreliable detectors.",
+      "source": "speaking-vocab",
+      "syllables": "in-ter-me-DIA-te",
+      "respelling": "in-ter-me-DIA-te · /ˌɪntərˈmiːdiət/"
+    },
     "intern": {
       "w": "intern",
       "es": "practicante / pasante",
@@ -8634,6 +9910,16 @@
       "colloc": "data intern",
       "syllables": "IN-ter",
       "respelling": "IN-ter"
+    },
+    "internal": {
+      "w": "internal",
+      "es": "interno",
+      "pos": "adj.",
+      "ipa": "/ɪnˈtɜːrnl/",
+      "example_en": "Rather than canceling the release completely, we could enable the feature for five percent of internal accounts first.",
+      "source": "speaking-vocab",
+      "syllables": "in-TER-na",
+      "respelling": "in-TER-na · /ɪnˈtɜːrnl/"
     },
     "international": {
       "w": "international",
@@ -8763,6 +10049,16 @@
       "syllables": "in-tro-DU-ce",
       "respelling": "in-tro-DU-ce"
     },
+    "intuition": {
+      "w": "intuition",
+      "es": "intuición",
+      "pos": "sust.",
+      "ipa": "/ˌɪntjuˈɪʃən/",
+      "example_en": "Anchoring two shared office days for architecture reviews while pairing junior hires with dedicated mentors preserves intuition without forcing pointless daily commutes.",
+      "source": "speaking-vocab",
+      "syllables": "in-TUI-tio",
+      "respelling": "in-TUI-tio · /ˌɪntjuˈɪʃən/"
+    },
     "invalid": {
       "w": "invalid",
       "es": "inválido / incorrecto",
@@ -8860,6 +10156,16 @@
       "syllables": "i-so-LA-te",
       "respelling": "i-so-LA-te"
     },
+    "isolating": {
+      "w": "isolating",
+      "es": "aislando",
+      "pos": "verbo",
+      "ipa": "/ˈaɪsəleɪtɪŋ/",
+      "example_en": "Not every piece of technical debt deserves immediate repayment; what truly matters is isolating the bottlenecks that slow down daily delivery.",
+      "source": "speaking-vocab",
+      "syllables": "i-so-LA-tin",
+      "respelling": "i-so-LA-tin · /ˈaɪsəleɪtɪŋ/"
+    },
     "issue": {
       "w": "issue",
       "es": "asunto",
@@ -8893,6 +10199,16 @@
       "colloc": "an itemized agenda",
       "syllables": "i-te-MI-ze",
       "respelling": "i-te-MI-ze"
+    },
+    "iterative": {
+      "w": "iterative",
+      "es": "iterativo",
+      "pos": "adj.",
+      "ipa": "/ˈɪtərətɪv/",
+      "example_en": "Rather than relying on flawed detection software, universities strengthen academic integrity by pairing iterative drafts with brief oral defenses in class.",
+      "source": "speaking-vocab",
+      "syllables": "i-te-ra-TI-ve",
+      "respelling": "i-te-ra-TI-ve · /ˈɪtərətɪv/ ('v' labiodental (no 'b'))"
     },
     "itinerary": {
       "w": "itinerary",
@@ -8991,6 +10307,16 @@
       "colloc": "offer a judgement",
       "syllables": "jud-GE-men",
       "respelling": "jud-GE-men"
+    },
+    "juggling": {
+      "w": "juggling",
+      "es": "hacer malabares / manejar a la vez",
+      "pos": "verbo",
+      "ipa": "/ˈdʒʌɡlɪŋ/",
+      "example_en": "To be honest, juggling three parallel audits has left me very little time for deep analytical work.",
+      "source": "speaking-vocab",
+      "syllables": "JUG-glin",
+      "respelling": "JUG-glin · /ˈdʒʌɡlɪŋ/"
     },
     "julia": {
       "w": "julia",
@@ -9186,6 +10512,16 @@
       "syllables": "LAN-din",
       "respelling": "LAN-din"
     },
+    "landlord": {
+      "w": "landlord",
+      "es": "arrendador",
+      "pos": "sust.",
+      "ipa": "/ˈlændlɔːrd/",
+      "example_en": "The landlord has already hired a plumber for Wednesday, and I&#x27;ll include that clause in the updated contract.",
+      "source": "speaking-vocab",
+      "syllables": "LAN-dlor",
+      "respelling": "LAN-dlor · /ˈlændlɔːrd/"
+    },
     "laptop": {
       "w": "laptop",
       "es": "computador portátil",
@@ -9237,10 +10573,13 @@
     "lasting": {
       "w": "lasting",
       "es": "duradero",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "a lasting record",
+      "pos": "adj.",
+      "ipa": "/ˈlæstɪŋ/",
+      "example_en": "On balance, two years feels short enough to manage the sacrifice while long enough to build lasting connections.",
       "syllables": "LAS-tin",
-      "respelling": "LAS-tin"
+      "respelling": "LAS-tin · /ˈlæstɪŋ/"
     },
     "lasts": {
       "w": "lasts",
@@ -9266,10 +10605,13 @@
     "latency": {
       "w": "latency",
       "es": "latencia",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "end-to-end latency",
+      "pos": "sust.",
+      "ipa": "/ˈleɪtənsi/",
+      "example_en": "Adding automated latency alerts alongside one-click rollback scripts should cut recovery time from forty-seven minutes down to under five.",
       "syllables": "la-TEN-cy",
-      "respelling": "la-TEN-cy"
+      "respelling": "la-TEN-cy · /ˈleɪtənsi/"
     },
     "latitude": {
       "w": "latitude",
@@ -9289,11 +10631,14 @@
     },
     "launch": {
       "w": "launch",
-      "es": "lanzar / inaugurar",
-      "source": "reading-vocab",
+      "es": "lanzamiento",
+      "source": "speaking-vocab",
       "colloc": "officially launched",
+      "pos": "sust.",
+      "ipa": "/lɔːntʃ/",
+      "example_en": "Let&#x27;s delay the public launch until Monday morning so the backend team can run extra checks after lunch.",
       "syllables": "LAUNCH",
-      "respelling": "LAUNCH"
+      "respelling": "LAUNCH · /lɔːntʃ/"
     },
     "laura": {
       "w": "laura",
@@ -9327,6 +10672,16 @@
       "syllables": "LEA-de",
       "respelling": "LEA-de (vocal larga)"
     },
+    "leaks": {
+      "w": "leaks",
+      "es": "fugas",
+      "pos": "sust.",
+      "ipa": "/liːks/",
+      "example_en": "Although the interface looks ready, releasing before fixing those memory leaks would overwhelm our on-call team.",
+      "source": "speaking-vocab",
+      "syllables": "LEAKS",
+      "respelling": "LEAKS · /liːks/ (vocal larga)"
+    },
     "leaned": {
       "w": "leaned",
       "es": "se apoyaban",
@@ -9334,6 +10689,16 @@
       "colloc": "lean against a wall",
       "syllables": "LEA-ne",
       "respelling": "LEA-ne (vocal larga)"
+    },
+    "lease": {
+      "w": "lease",
+      "es": "contrato de arriendo",
+      "pos": "sust.",
+      "ipa": "/liːs/",
+      "example_en": "We&#x27;re happy to sign the lease on Friday, provided that the bathroom leak is repaired in writing first.",
+      "source": "speaking-vocab",
+      "syllables": "LEA-se",
+      "respelling": "LEA-se · /liːs/ (vocal larga)"
     },
     "leather": {
       "w": "leather",
@@ -9364,6 +10729,16 @@
       "note": "Lectura se dice &#x27;reading&#x27;.",
       "syllables": "lec-TU-re",
       "respelling": "lec-TU-re"
+    },
+    "lectures": {
+      "w": "lectures",
+      "es": "clases expositivas",
+      "pos": "sust.",
+      "ipa": "/ˈlektʃərz/",
+      "example_en": "Spending forty-five minutes building real exercises beats watching three hours of passive lectures every weekend.",
+      "source": "speaking-vocab",
+      "syllables": "lec-TU-re",
+      "respelling": "lec-TU-re · /ˈlektʃərz/"
     },
     "left": {
       "w": "left",
@@ -9603,6 +10978,17 @@
       "syllables": "LO-ca",
       "respelling": "LO-ca"
     },
+    "lock": {
+      "w": "lock",
+      "es": "fijar / cerrar",
+      "pos": "verbo",
+      "ipa": "/lɒk/",
+      "example_en": "If we lock the scope for phase one, we can guarantee full end-to-end testing prior to launch.",
+      "source": "speaking-vocab",
+      "baseWord": true,
+      "syllables": "LOCK",
+      "respelling": "LOCK · /lɒk/"
+    },
     "locker": {
       "w": "locker",
       "es": "casillero",
@@ -9820,10 +11206,13 @@
     "maintenance": {
       "w": "maintenance",
       "es": "mantenimiento",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "a maintenance update",
+      "pos": "sust.",
+      "ipa": "/ˈmeɪntənəns/",
+      "example_en": "I&#x27;d compare measurable conversion gains against ongoing maintenance costs after sixty days of real traffic.",
       "syllables": "main-te-NAN-ce",
-      "respelling": "main-te-NAN-ce"
+      "respelling": "main-te-NAN-ce · /ˈmeɪntənəns/"
     },
     "major": {
       "w": "major",
@@ -9875,6 +11264,16 @@
       "example_en": "I&#x27;ve managed customer support tickets and trained new teammates for two years.",
       "syllables": "ma-NA-ge",
       "respelling": "ma-NA-ge · /ˈmænɪdʒd/"
+    },
+    "mandating": {
+      "w": "mandating",
+      "es": "exigir / imponer",
+      "pos": "verbo",
+      "ipa": "/ˈmændeɪtɪŋ/",
+      "example_en": "Pairing every new hire with a dedicated mentor for twice-weekly architecture walkthroughs bridges that gap without mandating five office days.",
+      "source": "speaking-vocab",
+      "syllables": "man-DA-tin",
+      "respelling": "man-DA-tin · /ˈmændeɪtɪŋ/"
     },
     "mane": {
       "w": "mane",
@@ -10026,6 +11425,16 @@
       "syllables": "MARA",
       "respelling": "MARA"
     },
+    "mastery": {
+      "w": "mastery",
+      "es": "dominio",
+      "pos": "sust.",
+      "ipa": "/ˈmɑːstəri/",
+      "example_en": "Building a real project exposes blind spots immediately, whereas passive videos only create an illusion of mastery.",
+      "source": "speaking-vocab",
+      "syllables": "mas-TE-ry",
+      "respelling": "mas-TE-ry · /ˈmɑːstəri/"
+    },
     "mateo": {
       "w": "mateo",
       "pos": "nombre propio",
@@ -10116,10 +11525,13 @@
     "measurable": {
       "w": "measurable",
       "es": "medible",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "a measurable outcome",
+      "pos": "adj.",
+      "ipa": "/ˈmeʒərəbl/",
+      "example_en": "I&#x27;d compare measurable conversion gains against ongoing maintenance costs after sixty days of real traffic.",
       "syllables": "mea-su-RAB-le",
-      "respelling": "mea-su-RAB-le (vocal larga)"
+      "respelling": "mea-su-RAB-le · /ˈmeʒərəbl/ (vocal larga)"
     },
     "mechanical": {
       "w": "mechanical",
@@ -10254,6 +11666,16 @@
       "syllables": "MEN-to",
       "respelling": "MEN-to"
     },
+    "mentorship": {
+      "w": "mentorship",
+      "es": "mentoría",
+      "pos": "sust.",
+      "ipa": "/ˈmentɔːrʃɪp/",
+      "example_en": "I&#x27;d prioritize strong faculty mentorship and hands-on lab access over living in a larger metropolitan area.",
+      "source": "speaking-vocab",
+      "syllables": "men-TOR-shi",
+      "respelling": "men-TOR-shi · /ˈmentɔːrʃɪp/ ('sh' como pedir silencio)"
+    },
     "menu": {
       "w": "menu",
       "pos": "cognado",
@@ -10261,6 +11683,16 @@
       "source": "cognates",
       "syllables": "MENU",
       "respelling": "MENU"
+    },
+    "merely": {
+      "w": "merely",
+      "es": "meramente",
+      "pos": "adv.",
+      "ipa": "/ˈmɪrli/",
+      "example_en": "Instructors cannot fairly assess critical reasoning when students merely copy automated outputs without verifying whether they can even access the cited studies.",
+      "source": "speaking-vocab",
+      "syllables": "me-RE-ly",
+      "respelling": "me-RE-ly · /ˈmɪrli/"
     },
     "message": {
       "w": "message",
@@ -10315,11 +11747,24 @@
     },
     "milestone": {
       "w": "milestone",
-      "es": "hito / logro clave",
-      "source": "reading-vocab",
+      "es": "hito / entrega",
+      "source": "speaking-vocab",
       "colloc": "two-year milestone",
+      "pos": "sust.",
+      "ipa": "/ˈmaɪlstoʊn/",
+      "example_en": "We can certainly fit that reporting module in before Friday, provided we swap out an equally complex export from the current milestone.",
       "syllables": "mi-les-TO-ne",
-      "respelling": "mi-les-TO-ne"
+      "respelling": "mi-les-TO-ne · /ˈmaɪlstoʊn/"
+    },
+    "milestones": {
+      "w": "milestones",
+      "es": "hitos",
+      "pos": "sust.",
+      "ipa": "/ˈmaɪlstoʊnz/",
+      "example_en": "Honestly, high rent and missing family milestones worry me most, though video calls will help bridge that gap.",
+      "source": "speaking-vocab",
+      "syllables": "mi-les-TO-ne",
+      "respelling": "mi-les-TO-ne · /ˈmaɪlstoʊnz/"
     },
     "milk": {
       "w": "milk",
@@ -10385,6 +11830,16 @@
       "syllables": "MIRTH",
       "respelling": "MIRTH ('th' con lengua entre dientes)"
     },
+    "misconduct": {
+      "w": "misconduct",
+      "es": "falta ética",
+      "pos": "sust.",
+      "ipa": "/ˌmɪsˈkʌndʌkt/",
+      "example_en": "What worries me most isn&#x27;t that students use writing assistants, but that unreliable detection software disproportionately flags non-native speakers for false academic misconduct.",
+      "source": "speaking-vocab",
+      "syllables": "mis-CON-duc",
+      "respelling": "mis-CON-duc · /ˌmɪsˈkʌndʌkt/"
+    },
     "misfortune": {
       "w": "misfortune",
       "es": "desgracia",
@@ -10423,6 +11878,26 @@
       "colloc": "mistake silence for a fault",
       "syllables": "mis-TA-ke",
       "respelling": "mis-TA-ke"
+    },
+    "mistakes": {
+      "w": "mistakes",
+      "es": "errores",
+      "pos": "sust.",
+      "ipa": "/mɪˈsteɪks/",
+      "example_en": "Whenever I mute group chats for ninety minutes, I finish twice as much reading with fewer mistakes.",
+      "source": "speaking-vocab",
+      "syllables": "mis-TA-ke",
+      "respelling": "mis-TA-ke · /mɪˈsteɪks/"
+    },
+    "misunderstandings": {
+      "w": "misunderstandings",
+      "es": "malentendidos",
+      "pos": "sust.",
+      "ipa": "/ˌmɪsʌndərˈstændɪŋz/",
+      "example_en": "Talking about money expectations before moving in together prevents misunderstandings later on.",
+      "source": "speaking-vocab",
+      "syllables": "mi-sun-der-STAN-din",
+      "respelling": "mi-sun-der-STAN-din · /ˌmɪsʌndərˈstændɪŋz/"
     },
     "mockery": {
       "w": "mockery",
@@ -10486,11 +11961,24 @@
     },
     "monitor": {
       "w": "monitor",
-      "es": "monitorear / vigilar",
-      "source": "reading-vocab",
+      "es": "monitorear",
+      "source": "speaking-vocab",
       "colloc": "monitored 24/7",
+      "pos": "verbo",
+      "ipa": "/ˈmɒnɪtər/",
+      "example_en": "If we ship the update on Friday afternoon, our support engineers will have to monitor alerts throughout the weekend.",
       "syllables": "mo-NI-to",
-      "respelling": "mo-NI-to"
+      "respelling": "mo-NI-to · /ˈmɒnɪtər/"
+    },
+    "monolith": {
+      "w": "monolith",
+      "es": "monolito",
+      "pos": "sust.",
+      "ipa": "/ˈmɒnəlɪθ/",
+      "example_en": "Freezing new features for eighteen months to rewrite a nine-year-old monolith almost always stalls business momentum while reproducing legacy bugs under a shinier interface.",
+      "source": "speaking-vocab",
+      "syllables": "mo-NO-lit",
+      "respelling": "mo-NO-lit · /ˈmɒnəlɪθ/ ('th' con lengua entre dientes)"
     },
     "month": {
       "w": "month",
@@ -10724,6 +12212,16 @@
       "syllables": "mul-ti-TU-de",
       "respelling": "mul-ti-TU-de"
     },
+    "municipal": {
+      "w": "municipal",
+      "es": "municipal",
+      "pos": "adj.",
+      "ipa": "/mjuːˈnɪsɪpl/",
+      "example_en": "Expanding highways rarely reduces congestion for long, whereas dedicated bus lanes move far more people per dollar of municipal infrastructure spending.",
+      "source": "speaking-vocab",
+      "syllables": "mu-ni-CI-pa",
+      "respelling": "mu-ni-CI-pa · /mjuːˈnɪsɪpl/"
+    },
     "murmurous": {
       "w": "murmurous",
       "es": "susurrante",
@@ -10766,6 +12264,16 @@
       "colloc": "a musk-rose in flower",
       "syllables": "mus-KRO-se",
       "respelling": "mus-KRO-se"
+    },
+    "mute": {
+      "w": "mute",
+      "es": "silenciar",
+      "pos": "verbo",
+      "ipa": "/mjuːt/",
+      "example_en": "Whenever I mute group chats for ninety minutes, I finish twice as much reading with fewer mistakes.",
+      "source": "speaking-vocab",
+      "syllables": "MUTE",
+      "respelling": "MUTE · /mjuːt/"
     },
     "mystery": {
       "w": "mystery",
@@ -10810,6 +12318,16 @@
       "syllables": "nar-RO-we",
       "respelling": "nar-RO-we"
     },
+    "narrowing": {
+      "w": "narrowing",
+      "es": "acotar / reducir",
+      "pos": "verbo",
+      "ipa": "/ˈnæroʊɪŋ/",
+      "example_en": "If the board deadline is genuinely immovable, the only responsible path is narrowing phase-one scope before committing to production.",
+      "source": "speaking-vocab",
+      "syllables": "nar-RO-win",
+      "respelling": "nar-RO-win · /ˈnæroʊɪŋ/"
+    },
     "national": {
       "w": "national",
       "pos": "cognado",
@@ -10845,6 +12363,16 @@
       "syllables": "NEAR",
       "respelling": "near → 'níer' (r suave sin vibrar la punta)"
     },
+    "near-misses": {
+      "w": "near-misses",
+      "es": "casi incidentes",
+      "pos": "sust.",
+      "ipa": "/nɪr ˈmɪsɪz/",
+      "example_en": "Teams surface near-misses before outages happen, document operational blind spots candidly, and invest proactively in automated safeguards rather than defensive cover-ups.",
+      "source": "speaking-vocab",
+      "syllables": "near-MIS-se",
+      "respelling": "near-MIS-se · /nɪr ˈmɪsɪz/ (vocal larga)"
+    },
     "nearby": {
       "w": "nearby",
       "es": "cercano",
@@ -10872,6 +12400,16 @@
       "syllables": "NEED",
       "respelling": "NEED · /niːd/ (vocal larga)"
     },
+    "negligence": {
+      "w": "negligence",
+      "es": "negligencia",
+      "pos": "sust.",
+      "ipa": "/ˈneɡlɪdʒəns/",
+      "example_en": "If a single human mistake can bring down production with one click, the underlying flaw is a system design gap rather than negligence.",
+      "source": "speaking-vocab",
+      "syllables": "neg-li-GEN-ce",
+      "respelling": "neg-li-GEN-ce · /ˈneɡlɪdʒəns/"
+    },
     "neighbor": {
       "w": "neighbor",
       "es": "vecina",
@@ -10879,6 +12417,17 @@
       "colloc": "kind neighbor",
       "syllables": "NEIG-hbo",
       "respelling": "NEIG-hbo"
+    },
+    "neighborhood": {
+      "w": "neighborhood",
+      "es": "barrio",
+      "pos": "sust.",
+      "ipa": "/ˈneɪbərhʊd/",
+      "example_en": "I&#x27;d compare neighborhood transit links, confirm scholarship payment dates, and arrive early enough to handle paperwork.",
+      "source": "speaking-vocab",
+      "baseWord": true,
+      "syllables": "neig-HBOR-hoo",
+      "respelling": "neig-HBOR-hoo · /ˈneɪbərhʊd/"
     },
     "neighbour": {
       "w": "neighbour",
@@ -10906,11 +12455,14 @@
     },
     "network": {
       "w": "network",
-      "es": "red",
-      "source": "reading-vocab",
+      "es": "red de apoyo",
+      "source": "speaking-vocab",
       "colloc": "alert network",
+      "pos": "sust.",
+      "ipa": "/ˈnetwɜːrk/",
+      "example_en": "Moving to Melbourne means leaving my support network behind, yet the research program opens doors I can&#x27;t ignore.",
       "syllables": "NET-wor",
-      "respelling": "NET-wor"
+      "respelling": "NET-wor · /ˈnetwɜːrk/"
     },
     "never": {
       "w": "never",
@@ -11056,6 +12608,16 @@
       "syllables": "no-TI-ce",
       "respelling": "no-TI-ce · /ˈnoʊtɪs/"
     },
+    "noticeably": {
+      "w": "noticeably",
+      "es": "notablemente",
+      "pos": "adv.",
+      "ipa": "/ˈnoʊtɪsəbli/",
+      "example_en": "Contributing proportionally to shared utilities feels much fairer whenever two roommates have noticeably different salaries.",
+      "source": "speaking-vocab",
+      "syllables": "no-ti-CEAB-ly",
+      "respelling": "no-ti-CEAB-ly · /ˈnoʊtɪsəbli/ (vocal larga)"
+    },
     "noticed": {
       "w": "noticed",
       "es": "notó",
@@ -11077,11 +12639,14 @@
     },
     "notifications": {
       "w": "notifications",
-      "pos": "cognado",
+      "es": "notificaciones",
+      "pos": "sust.",
+      "ipa": "/ˌnoʊtɪfɪˈkeɪʃənz/",
+      "example_en": "Constant phone notifications after seven p.m. make it nearly impossible for your brain to switch off properly.",
+      "source": "speaking-vocab",
       "cognate": true,
-      "source": "cognates",
       "syllables": "no-ti-fi-CA-tion",
-      "respelling": "no-ti-fi-CA-tion"
+      "respelling": "no-ti-fi-CA-tion · /ˌnoʊtɪfɪˈkeɪʃənz/"
     },
     "notified": {
       "w": "notified",
@@ -11374,6 +12939,16 @@
       "syllables": "o-pe-ra-TIO-na",
       "respelling": "o-pe-ra-TIO-na"
     },
+    "operations": {
+      "w": "operations",
+      "es": "operaciones",
+      "pos": "sust.",
+      "ipa": "/ˌɒpəˈreɪʃənz/",
+      "example_en": "If someone from operations could handle the weekly exports, I&#x27;d be able to finish the forecast by Thursday.",
+      "source": "speaking-vocab",
+      "syllables": "o-pe-RA-tion",
+      "respelling": "o-pe-RA-tion · /ˌɒpəˈreɪʃənz/"
+    },
     "opiate": {
       "w": "opiate",
       "es": "opiáceo",
@@ -11465,6 +13040,16 @@
       "syllables": "or-GA-ni",
       "respelling": "or-GA-ni"
     },
+    "organically": {
+      "w": "organically",
+      "es": "orgánicamente",
+      "pos": "adv.",
+      "ipa": "/ɔːrˈɡænɪkli/",
+      "example_en": "Patient pacing and respectful representation allow contradictions to emerge organically instead of reducing complex human stories to manipulative emotional shorthand.",
+      "source": "speaking-vocab",
+      "syllables": "or-ga-ni-CAL-ly",
+      "respelling": "or-ga-ni-CAL-ly · /ɔːrˈɡænɪkli/"
+    },
     "organiser": {
       "w": "organiser",
       "es": "organizador",
@@ -11480,6 +13065,16 @@
       "colloc": "organize files",
       "syllables": "or-ga-NI-ze",
       "respelling": "or-ga-NI-ze"
+    },
+    "orientation": {
+      "w": "orientation",
+      "es": "inducción",
+      "pos": "sust.",
+      "ipa": "/ˌɔːriənˈteɪʃən/",
+      "example_en": "Arriving two weeks before orientation lets you set up a bank account and learn local transit routes calmly.",
+      "source": "speaking-vocab",
+      "syllables": "o-rien-TA-tio",
+      "respelling": "o-rien-TA-tio · /ˌɔːriənˈteɪʃən/"
     },
     "original": {
       "w": "original",
@@ -11505,6 +13100,16 @@
       "source": "cognates",
       "syllables": "OS-ca",
       "respelling": "OS-ca"
+    },
+    "outages": {
+      "w": "outages",
+      "es": "caídas / interrupciones",
+      "pos": "sust.",
+      "ipa": "/ˈaʊtɪdʒɪz/",
+      "example_en": "When engineers aren&#x27;t afraid of punishment, they share honest timeline details early, allowing teams to fix fragile tooling before bigger outages happen.",
+      "source": "speaking-vocab",
+      "syllables": "ou-TA-ge",
+      "respelling": "ou-TA-ge · /ˈaʊtɪdʒɪz/"
     },
     "outcome": {
       "w": "outcome",
@@ -11540,6 +13145,16 @@
       "syllables": "out-STRET-che",
       "respelling": "out-STRET-che"
     },
+    "outweighs": {
+      "w": "outweighs",
+      "es": "supera en peso",
+      "pos": "verbo",
+      "ipa": "/ˌaʊtˈweɪz/",
+      "example_en": "On balance, strong academic mentorship outweighs short-term moving costs if the program accelerates my long-term goals.",
+      "source": "speaking-vocab",
+      "syllables": "OUT-weig",
+      "respelling": "OUT-weig · /ˌaʊtˈweɪz/"
+    },
     "overhang": {
       "w": "overhang",
       "es": "saliente",
@@ -11555,6 +13170,16 @@
       "colloc": "processing overhead",
       "syllables": "o-VER-hea",
       "respelling": "o-VER-hea ('v' labiodental (no 'b'), vocal larga)"
+    },
+    "overlapping": {
+      "w": "overlapping",
+      "es": "coincidentes",
+      "pos": "adj.",
+      "ipa": "/ˌoʊvərˈlæpɪŋ/",
+      "example_en": "Reserving two overlapping office days for architecture workshops while keeping deep implementation remote gives teams both spontaneous energy and quiet focus.",
+      "source": "speaking-vocab",
+      "syllables": "o-ver-LAP-pin",
+      "respelling": "o-ver-LAP-pin · /ˌoʊvərˈlæpɪŋ/ ('v' labiodental (no 'b'))"
     },
     "overlooks": {
       "w": "overlooks",
@@ -11598,6 +13223,16 @@
       "syllables": "o-VER-weig",
       "respelling": "o-VER-weig ('v' labiodental (no 'b'))"
     },
+    "overwhelm": {
+      "w": "overwhelm",
+      "es": "abrumar",
+      "pos": "verbo",
+      "ipa": "/ˌoʊvərˈwelm/",
+      "example_en": "Although the interface looks ready, releasing before fixing those memory leaks would overwhelm our on-call team.",
+      "source": "speaking-vocab",
+      "syllables": "o-VER-whel",
+      "respelling": "o-VER-whel · /ˌoʊvərˈwelm/ ('v' labiodental (no 'b'))"
+    },
     "overwrite": {
       "w": "overwrite",
       "es": "sobrescribir",
@@ -11630,6 +13265,16 @@
       "syllables": "PACE",
       "respelling": "PACE"
     },
+    "pacing": {
+      "w": "pacing",
+      "es": "ritmo narrativo",
+      "pos": "sust.",
+      "ipa": "/ˈpeɪsɪŋ/",
+      "example_en": "Good editing relies on subtle pacing shifts that let viewers settle into a scene before any narrator explains what is unfolding.",
+      "source": "speaking-vocab",
+      "syllables": "PA-cin",
+      "respelling": "PA-cin · /ˈpeɪsɪŋ/"
+    },
     "pack": {
       "w": "pack",
       "es": "empacar",
@@ -11644,6 +13289,16 @@
       "colloc": "original packaging",
       "syllables": "pac-KA-gin",
       "respelling": "pac-KA-gin"
+    },
+    "packed": {
+      "w": "packed",
+      "es": "abarrotado",
+      "pos": "adj.",
+      "ipa": "/pækt/",
+      "example_en": "Articulating decisions in written asynchronous threads forces teams to clarify assumptions early instead of mistaking packed meeting calendars for measurable alignment.",
+      "source": "speaking-vocab",
+      "syllables": "PAC-ke",
+      "respelling": "PAC-ke · /pækt/"
     },
     "page": {
       "w": "page",
@@ -11702,6 +13357,16 @@
       "source": "cognates",
       "syllables": "pa-PER-rea",
       "respelling": "pa-PER-rea (vocal larga)"
+    },
+    "paperwork": {
+      "w": "paperwork",
+      "es": "trámites",
+      "pos": "sust.",
+      "ipa": "/ˈpeɪpərwɜːrk/",
+      "example_en": "I&#x27;d compare neighborhood transit links, confirm scholarship payment dates, and arrive early enough to handle paperwork.",
+      "source": "speaking-vocab",
+      "syllables": "pa-PER-wor",
+      "respelling": "pa-PER-wor · /ˈpeɪpərwɜːrk/"
     },
     "parameter": {
       "w": "parameter",
@@ -11978,6 +13643,16 @@
       "syllables": "pea-CE-fu",
       "respelling": "pea-CE-fu · /ˈpiːsfl/ (vocal larga)"
     },
+    "peak": {
+      "w": "peak",
+      "es": "pico / máximo",
+      "pos": "adj.",
+      "ipa": "/piːk/",
+      "example_en": "Without upgrading our servers now, peak campaign traffic will slow checkout pages and hurt conversion rates.",
+      "source": "speaking-vocab",
+      "syllables": "PEAK",
+      "respelling": "PEAK · /piːk/ (vocal larga)"
+    },
     "peanuts": {
       "w": "peanuts",
       "es": "maní",
@@ -12133,6 +13808,16 @@
       "syllables": "per-SON-hoo",
       "respelling": "per-SON-hoo"
     },
+    "persuade": {
+      "w": "persuade",
+      "es": "persuadir",
+      "pos": "verbo",
+      "ipa": "/pərˈsweɪd/",
+      "example_en": "How do you persuade non-technical stakeholders to fund refactoring when they&#x27;re naturally focused on visible quarterly features?",
+      "source": "speaking-vocab",
+      "syllables": "per-SUA-de",
+      "respelling": "per-SUA-de · /pərˈsweɪd/"
+    },
     "persuasive": {
       "w": "persuasive",
       "es": "persuasivo",
@@ -12271,6 +13956,16 @@
       "syllables": "PIP",
       "respelling": "PIP"
     },
+    "pipeline": {
+      "w": "pipeline",
+      "es": "flujo de despliegue",
+      "pos": "sust.",
+      "ipa": "/ˈpaɪplaɪn/",
+      "example_en": "Blaming an individual operator is a false shortcut; the real fault lay in missing automated lock-timeout checks inside our deployment pipeline.",
+      "source": "speaking-vocab",
+      "syllables": "pi-pe-LI-ne",
+      "respelling": "pi-pe-LI-ne · /ˈpaɪplaɪn/"
+    },
     "pirate": {
       "w": "pirate",
       "es": "pirata",
@@ -12334,6 +14029,16 @@
       "syllables": "PLA-ne",
       "respelling": "PLA-ne"
     },
+    "planners": {
+      "w": "planners",
+      "es": "planificadores",
+      "pos": "sust.",
+      "ipa": "/ˈplænərz/",
+      "example_en": "Walkable neighborhoods fail working families unless municipal planners pair frequent transit corridors with genuinely affordable housing near employment centers.",
+      "source": "speaking-vocab",
+      "syllables": "PLAN-ner",
+      "respelling": "PLAN-ner · /ˈplænərz/"
+    },
     "plastic": {
       "w": "plastic",
       "pos": "cognado",
@@ -12360,6 +14065,16 @@
       "colloc": "play music",
       "syllables": "PLAY",
       "respelling": "PLAY"
+    },
+    "playback": {
+      "w": "playback",
+      "es": "reproducción",
+      "pos": "sust.",
+      "ipa": "/ˈpleɪbæk/",
+      "example_en": "Practical peer projects push participants past passive playback toward permanent skill retention.",
+      "source": "speaking-vocab",
+      "syllables": "PLAY-bac",
+      "respelling": "PLAY-bac · /ˈpleɪbæk/"
     },
     "played": {
       "w": "played",
@@ -12398,6 +14113,16 @@
       "syllables": "PLOT",
       "respelling": "PLOT"
     },
+    "plumber": {
+      "w": "plumber",
+      "es": "gasfíter / plomero",
+      "pos": "sust.",
+      "ipa": "/ˈplʌmər/",
+      "example_en": "The landlord has already hired a plumber for Wednesday, and I&#x27;ll include that clause in the updated contract.",
+      "source": "speaking-vocab",
+      "syllables": "PLUM-be",
+      "respelling": "PLUM-be · /ˈplʌmər/"
+    },
     "pm": {
       "w": "pm",
       "pos": "cognado",
@@ -12421,6 +14146,26 @@
       "syllables": "POE-sy",
       "respelling": "POE-sy"
     },
+    "pointless": {
+      "w": "pointless",
+      "es": "sin sentido",
+      "pos": "adj.",
+      "ipa": "/ˈpɔɪntləs/",
+      "example_en": "Anchoring two shared office days for architecture reviews while pairing junior hires with dedicated mentors preserves intuition without forcing pointless daily commutes.",
+      "source": "speaking-vocab",
+      "syllables": "POIN-tles",
+      "respelling": "POIN-tles · /ˈpɔɪntləs/"
+    },
+    "policing": {
+      "w": "policing",
+      "es": "vigilar / fiscalizar",
+      "pos": "verbo",
+      "ipa": "/pəˈliːsɪŋ/",
+      "example_en": "Rather than policing every draft for hidden automation, faculty should redesign assessments around oral defenses, iterative feedback, and primary-source verification in class.",
+      "source": "speaking-vocab",
+      "syllables": "po-LI-cin",
+      "respelling": "po-LI-cin · /pəˈliːsɪŋ/"
+    },
     "policy": {
       "w": "policy",
       "es": "política / normativa",
@@ -12428,6 +14173,16 @@
       "colloc": "return policy",
       "syllables": "po-LI-cy",
       "respelling": "po-LI-cy"
+    },
+    "polish": {
+      "w": "polish",
+      "es": "pulido superficial",
+      "pos": "sust.",
+      "ipa": "/ˈpɒlɪʃ/",
+      "example_en": "I&#x27;d require transparent disclosure of any tool used, pair written work with live discussion, and grade reasoning depth rather than surface polish.",
+      "source": "speaking-vocab",
+      "syllables": "PO-lis",
+      "respelling": "PO-lis · /ˈpɒlɪʃ/ ('sh' como pedir silencio)"
     },
     "pollards": {
       "w": "pollards",
@@ -12475,6 +14230,16 @@
       "source": "reading-vocab",
       "syllables": "POS-te",
       "respelling": "POS-te"
+    },
+    "postpone": {
+      "w": "postpone",
+      "es": "posponer",
+      "pos": "verbo",
+      "ipa": "/poʊstˈpoʊn/",
+      "example_en": "If we postpone the release until Monday, we&#x27;ll avoid having the team work over the weekend.",
+      "source": "speaking-vocab",
+      "syllables": "pos-TPO-ne",
+      "respelling": "pos-TPO-ne · /poʊstˈpoʊn/"
     },
     "power": {
       "w": "power",
@@ -12614,10 +14379,13 @@
     "pressure": {
       "w": "pressure",
       "es": "presión",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "pressure to score",
+      "pos": "sust.",
+      "ipa": "/ˈpreʃər/",
+      "example_en": "I always test water pressure, check window seals against street noise, and ask about average heating bills.",
       "syllables": "pres-SU-re",
-      "respelling": "pres-SU-re"
+      "respelling": "pres-SU-re · /ˈpreʃər/"
     },
     "pretend": {
       "w": "pretend",
@@ -12654,6 +14422,26 @@
       "example_en": "That is a good price.",
       "syllables": "PRI-ce",
       "respelling": "PRI-ce · /praɪs/"
+    },
+    "priorities": {
+      "w": "priorities",
+      "es": "prioridades",
+      "pos": "sust.",
+      "ipa": "/praɪˈɒrətiz/",
+      "example_en": "Could we review my priorities for this week so we can decide what can wait?",
+      "source": "speaking-vocab",
+      "syllables": "prio-RI-tie",
+      "respelling": "prio-RI-tie · /praɪˈɒrətiz/"
+    },
+    "prioritize": {
+      "w": "prioritize",
+      "es": "priorizar",
+      "pos": "verbo",
+      "ipa": "/praɪˈɒrətaɪz/",
+      "example_en": "Although the budget is tight, we can prioritize the projects that generate revenue this quarter.",
+      "source": "speaking-vocab",
+      "syllables": "prio-ri-TI-ze",
+      "respelling": "prio-ri-TI-ze · /praɪˈɒrətaɪz/"
     },
     "priority": {
       "w": "priority",
@@ -12698,6 +14486,16 @@
       "syllables": "PRO",
       "respelling": "PRO"
     },
+    "proactively": {
+      "w": "proactively",
+      "es": "proactivamente",
+      "pos": "adv.",
+      "ipa": "/proʊˈæktɪvli/",
+      "example_en": "Teams surface near-misses before outages happen, document operational blind spots candidly, and invest proactively in automated safeguards rather than defensive cover-ups.",
+      "source": "speaking-vocab",
+      "syllables": "proac-ti-VE-ly",
+      "respelling": "proac-ti-VE-ly · /proʊˈæktɪvli/ ('v' labiodental (no 'b'))"
+    },
     "procedural": {
       "w": "procedural",
       "es": "procesal",
@@ -12721,6 +14519,16 @@
       "source": "cognates",
       "syllables": "PRO-duc",
       "respelling": "PRO-duc"
+    },
+    "productive": {
+      "w": "productive",
+      "es": "productivo",
+      "pos": "adj.",
+      "ipa": "/prəˈdʌktɪv/",
+      "example_en": "Being reachable twenty-four hours a day doesn&#x27;t mean you&#x27;re actually being more productive.",
+      "source": "speaking-vocab",
+      "syllables": "pro-duc-TI-ve",
+      "respelling": "pro-duc-TI-ve · /prəˈdʌktɪv/ ('v' labiodental (no 'b'))"
     },
     "professions": {
       "w": "professions",
@@ -12762,13 +14570,26 @@
       "syllables": "PROG-ra",
       "respelling": "PROG-ra"
     },
+    "progress": {
+      "w": "progress",
+      "es": "progreso",
+      "pos": "sust.",
+      "ipa": "/ˈprɒɡres/",
+      "example_en": "Watching ten hours of video tutorials gives you a false sense of progress unless you build something yourself.",
+      "source": "speaking-vocab",
+      "syllables": "PROG-res",
+      "respelling": "PROG-res · /ˈprɒɡres/"
+    },
     "project": {
       "w": "project",
-      "pos": "cognado",
+      "es": "proyecto",
+      "pos": "sust.",
+      "ipa": "/ˈprɒdʒekt/",
+      "example_en": "Instead of buying another course, you should finish one small project this week.",
+      "source": "speaking-vocab",
       "cognate": true,
-      "source": "cognates",
       "syllables": "PRO-jec",
-      "respelling": "PRO-jec"
+      "respelling": "PRO-jec · /ˈprɒdʒekt/"
     },
     "promise": {
       "w": "promise",
@@ -12809,6 +14630,16 @@
       "syllables": "prop-HE-sy",
       "respelling": "prop-HE-sy"
     },
+    "proportionally": {
+      "w": "proportionally",
+      "es": "proporcionalmente",
+      "pos": "adv.",
+      "ipa": "/prəˈpɔːrʃənəli/",
+      "example_en": "Contributing proportionally to shared utilities feels much fairer whenever two roommates have noticeably different salaries.",
+      "source": "speaking-vocab",
+      "syllables": "pro-por-tio-NAL-ly",
+      "respelling": "pro-por-tio-NAL-ly · /prəˈpɔːrʃənəli/"
+    },
     "proposal": {
       "w": "proposal",
       "es": "propuesta",
@@ -12840,6 +14671,16 @@
       "source": "cognates",
       "syllables": "pros-TU-dio",
       "respelling": "pros-TU-dio"
+    },
+    "protected": {
+      "w": "protected",
+      "es": "protegido",
+      "pos": "adj.",
+      "ipa": "/prəˈtektɪd/",
+      "example_en": "Before signing the lease, attach a dated checklist of minor defects so your deposit stays protected.",
+      "source": "speaking-vocab",
+      "syllables": "pro-TEC-te",
+      "respelling": "pro-TEC-te · /prəˈtektɪd/"
     },
     "protein": {
       "w": "protein",
@@ -13007,6 +14848,16 @@
       "syllables": "QUIET-nes",
       "respelling": "QUIET-nes"
     },
+    "quite": {
+      "w": "quite",
+      "es": "bastante",
+      "pos": "adv.",
+      "ipa": "/kwaɪt/",
+      "example_en": "Turning off desktop popups is quite simple, yet it creates a remarkably quiet workspace.",
+      "source": "speaking-vocab",
+      "syllables": "QUI-te",
+      "respelling": "QUI-te · /kwaɪt/"
+    },
     "quorum": {
       "w": "quorum",
       "es": "cuórum",
@@ -13070,6 +14921,16 @@
       "syllables": "ra-ve-NOUS-ly",
       "respelling": "ra-ve-NOUS-ly ('v' labiodental (no 'b'))"
     },
+    "raw": {
+      "w": "raw",
+      "es": "en bruto",
+      "pos": "adj.",
+      "ipa": "/rɔː/",
+      "example_en": "We can still personalize recommendations locally on the user&#x27;s own device instead of shipping raw behavioral profiles to external advertising servers.",
+      "source": "speaking-vocab",
+      "syllables": "RAW",
+      "respelling": "RAW · /rɔː/"
+    },
     "reach": {
       "w": "reach",
       "es": "llegar",
@@ -13079,6 +14940,16 @@
       "source": "speaking-vocab",
       "syllables": "REACH",
       "respelling": "REACH · /riːtʃ/ (vocal larga)"
+    },
+    "reachable": {
+      "w": "reachable",
+      "es": "localizable",
+      "pos": "adj.",
+      "ipa": "/ˈriːtʃəbl/",
+      "example_en": "Being reachable twenty-four hours a day doesn&#x27;t mean you&#x27;re actually being more productive.",
+      "source": "speaking-vocab",
+      "syllables": "reac-HAB-le",
+      "respelling": "reac-HAB-le · /ˈriːtʃəbl/ (vocal larga)"
     },
     "read": {
       "w": "read",
@@ -13148,6 +15019,16 @@
       "syllables": "rea-na-LY-se",
       "respelling": "rea-na-LY-se (vocal larga)"
     },
+    "reassuring": {
+      "w": "reassuring",
+      "es": "tranquilizador",
+      "pos": "adj.",
+      "ipa": "/ˌriːəˈʃʊrɪŋ/",
+      "example_en": "Calling location histories anonymous sounds reassuring, yet combining three daily check-ins easily re-identifies almost any commuter within minutes.",
+      "source": "speaking-vocab",
+      "syllables": "reas-SU-rin",
+      "respelling": "reas-SU-rin · /ˌriːəˈʃʊrɪŋ/ (vocal larga)"
+    },
     "rebooked": {
       "w": "rebooked",
       "es": "reubicó",
@@ -13157,6 +15038,16 @@
       "source": "speaking-vocab",
       "syllables": "re-BOO-ke",
       "respelling": "re-BOO-ke · /ˌriːˈbʊkt/"
+    },
+    "rebuild": {
+      "w": "rebuild",
+      "es": "reconstruir",
+      "pos": "verbo",
+      "ipa": "/ˌriːˈbɪld/",
+      "example_en": "After each lesson, I close the tab and rebuild a small example from scratch without looking at notes.",
+      "source": "speaking-vocab",
+      "syllables": "RE-buil",
+      "respelling": "RE-buil · /ˌriːˈbɪld/"
     },
     "rebuke": {
       "w": "rebuke",
@@ -13313,9 +15204,19 @@
       "colloc": "recover from a mistake",
       "pos": "verbo",
       "ipa": "/rɪˈkʌvər/",
-      "example_en": "If they don&#x27;t recover the parcel tomorrow, I&#x27;d prefer a full refund.",
+      "example_en": "Turning off non-urgent notifications after work hours helps people recover focus without hurting team responsiveness.",
       "syllables": "re-CO-ve",
       "respelling": "re-CO-ve · /rɪˈkʌvər/ ('v' labiodental (no 'b'))"
+    },
+    "recovery": {
+      "w": "recovery",
+      "es": "recuperación",
+      "pos": "sust.",
+      "ipa": "/rɪˈkʌvəri/",
+      "example_en": "Adding automated latency alerts alongside one-click rollback scripts should cut recovery time from forty-seven minutes down to under five.",
+      "source": "speaking-vocab",
+      "syllables": "re-co-VE-ry",
+      "respelling": "re-co-VE-ry · /rɪˈkʌvəri/ ('v' labiodental (no 'b'))"
     },
     "red": {
       "w": "red",
@@ -13403,6 +15304,16 @@
       "syllables": "re-FU-sa",
       "respelling": "re-FU-sa"
     },
+    "regain": {
+      "w": "regain",
+      "es": "recuperar",
+      "pos": "verbo",
+      "ipa": "/rɪˈɡeɪn/",
+      "example_en": "If you disable non-essential notifications, you&#x27;ll regain your focus much faster.",
+      "source": "speaking-vocab",
+      "syllables": "RE-gai",
+      "respelling": "RE-gai · /rɪˈɡeɪn/"
+    },
     "regards": {
       "w": "regards",
       "es": "saludos cordiales",
@@ -13436,6 +15347,16 @@
       "baseWord": true,
       "syllables": "re-gis-TRA-tio",
       "respelling": "re-gis-TRA-tio"
+    },
+    "regularly": {
+      "w": "regularly",
+      "es": "con frecuencia",
+      "pos": "adv.",
+      "ipa": "/ˈreɡjələrli/",
+      "example_en": "Before I leave home to live abroad for two years, I want to visit my grandparents regularly.",
+      "source": "speaking-vocab",
+      "syllables": "re-gu-LAR-ly",
+      "respelling": "re-gu-LAR-ly · /ˈreɡjələrli/"
     },
     "rehearsing": {
       "w": "rehearsing",
@@ -13495,11 +15416,14 @@
     },
     "reliability": {
       "w": "reliability",
-      "es": "fiabilidad",
-      "source": "reading-vocab",
+      "es": "confiabilidad",
+      "source": "speaking-vocab",
       "colloc": "inter-rater reliability",
+      "pos": "sust.",
+      "ipa": "/rɪˌlaɪəˈbɪləti/",
+      "example_en": "If the board presentation date is genuinely immovable, the only responsible way to protect reliability is trimming non-critical reporting widgets from phase one.",
       "syllables": "re-lia-bi-LI-ty",
-      "respelling": "re-lia-bi-LI-ty"
+      "respelling": "re-lia-bi-LI-ty · /rɪˌlaɪəˈbɪləti/"
     },
     "reliable": {
       "w": "reliable",
@@ -13516,6 +15440,16 @@
       "colloc": "remand a case",
       "syllables": "RE-man",
       "respelling": "RE-man"
+    },
+    "remarkably": {
+      "w": "remarkably",
+      "es": "notablemente",
+      "pos": "adv.",
+      "ipa": "/rɪˈmɑːrkəbli/",
+      "example_en": "Turning off desktop popups is quite simple, yet it creates a remarkably quiet workspace.",
+      "source": "speaking-vocab",
+      "syllables": "re-mar-KAB-ly",
+      "respelling": "re-mar-KAB-ly · /rɪˈmɑːrkəbli/"
     },
     "remedy": {
       "w": "remedy",
@@ -13554,11 +15488,14 @@
     },
     "rent": {
       "w": "rent",
-      "es": "arriendo / alquiler",
-      "source": "reading-vocab",
+      "es": "arriendo",
+      "source": "speaking-vocab",
       "colloc": "for rent",
+      "pos": "sust.",
+      "ipa": "/rent/",
+      "example_en": "If we sign a twenty-four-month agreement, would you keep the rent at twelve hundred fifty dollars?",
       "syllables": "RENT",
-      "respelling": "RENT"
+      "respelling": "RENT · /rent/"
     },
     "repair": {
       "w": "repair",
@@ -13567,6 +15504,16 @@
       "colloc": "a repair table",
       "syllables": "RE-pai",
       "respelling": "RE-pai"
+    },
+    "repayment": {
+      "w": "repayment",
+      "es": "pago / amortización",
+      "pos": "sust.",
+      "ipa": "/ˌriːˈpeɪmənt/",
+      "example_en": "Not every piece of technical debt deserves immediate repayment; what truly matters is isolating the bottlenecks that slow down daily delivery.",
+      "source": "speaking-vocab",
+      "syllables": "re-PAY-men",
+      "respelling": "re-PAY-men · /ˌriːˈpeɪmənt/"
     },
     "repetition": {
       "w": "repetition",
@@ -13620,11 +15567,14 @@
     },
     "reporting": {
       "w": "reporting",
-      "es": "cobertura informativa",
-      "source": "reading-vocab",
+      "es": "elaboración de informes",
+      "source": "speaking-vocab",
       "colloc": "local reporting",
+      "pos": "sust.",
+      "ipa": "/rɪˈpɔːrtɪŋ/",
+      "example_en": "Delegating weekly reporting would free up enough focus time for me to finish the quarterly audit cleanly.",
       "syllables": "re-POR-tin",
-      "respelling": "re-POR-tin"
+      "respelling": "re-POR-tin · /rɪˈpɔːrtɪŋ/"
     },
     "reports": {
       "w": "reports",
@@ -13692,6 +15642,16 @@
       "syllables": "RE-quie",
       "respelling": "RE-quie"
     },
+    "requires": {
+      "w": "requires",
+      "es": "requiere",
+      "pos": "verbo",
+      "ipa": "/rɪˈkwaɪərz/",
+      "example_en": "Finishing an online course requires steady practice rather than just collecting digital certificates.",
+      "source": "speaking-vocab",
+      "syllables": "re-QUI-re",
+      "respelling": "re-QUI-re · /rɪˈkwaɪərz/"
+    },
     "reschedule": {
       "w": "reschedule",
       "es": "reagendar",
@@ -13717,6 +15677,16 @@
       "colloc": "university researchers",
       "syllables": "re-SEAR-che",
       "respelling": "re-SEAR-che (vocal larga)"
+    },
+    "resembles": {
+      "w": "resembles",
+      "es": "se asemeja a",
+      "pos": "verbo",
+      "ipa": "/rɪˈzemblz/",
+      "example_en": "Oral check-ins assess whether students genuinely grasp underlying arguments, whereas automated detectors punish anyone whose phrasing resembles generic templates.",
+      "source": "speaking-vocab",
+      "syllables": "re-SEM-ble",
+      "respelling": "re-SEM-ble · /rɪˈzemblz/"
     },
     "resend": {
       "w": "resend",
@@ -13780,6 +15750,16 @@
       "syllables": "re-SI-dua",
       "respelling": "re-SI-dua"
     },
+    "resilience": {
+      "w": "resilience",
+      "es": "resiliencia",
+      "pos": "sust.",
+      "ipa": "/rɪˈzɪliəns/",
+      "example_en": "Focusing postmortems on missing guardrails rather than human blame encourages candid reporting, which turns painful outages into durable operational resilience.",
+      "source": "speaking-vocab",
+      "syllables": "re-si-LIEN-ce",
+      "respelling": "re-si-LIEN-ce · /rɪˈzɪliəns/"
+    },
     "resistance": {
       "w": "resistance",
       "es": "resistencia",
@@ -13811,6 +15791,16 @@
       "colloc": "remain responsive",
       "syllables": "res-pon-SI-ve",
       "respelling": "res-pon-SI-ve ('v' labiodental (no 'b'))"
+    },
+    "responsiveness": {
+      "w": "responsiveness",
+      "es": "capacidad de respuesta",
+      "pos": "sust.",
+      "ipa": "/rɪˈspɒnsɪvnəs/",
+      "example_en": "Turning off non-urgent notifications after work hours helps people recover focus without hurting team responsiveness.",
+      "source": "speaking-vocab",
+      "syllables": "res-pon-si-VE-nes",
+      "respelling": "res-pon-si-VE-nes · /rɪˈspɒnsɪvnəs/ ('v' labiodental (no 'b'))"
     },
     "rest": {
       "w": "rest",
@@ -13853,6 +15843,16 @@
       "colloc": "restore the theatre",
       "syllables": "res-TO-re",
       "respelling": "res-TO-re"
+    },
+    "restraint": {
+      "w": "restraint",
+      "es": "contención",
+      "pos": "sust.",
+      "ipa": "/rɪˈstreɪnt/",
+      "example_en": "What makes Glass Harbor compelling is its deliberate restraint: instead of forcing melodrama with heavy music, the director lets long silences carry emotional weight.",
+      "source": "speaking-vocab",
+      "syllables": "RES-train",
+      "respelling": "RES-train · /rɪˈstreɪnt/"
     },
     "restricted": {
       "w": "restricted",
@@ -13913,11 +15913,14 @@
     },
     "retention": {
       "w": "retention",
-      "es": "conservación",
-      "source": "reading-vocab",
+      "es": "retención",
+      "source": "speaking-vocab",
       "colloc": "a data retention period",
+      "pos": "sust.",
+      "ipa": "/rɪˈtenʃən/",
+      "example_en": "I look for transparent data retention limits, clear opt-out toggles without dark patterns, and verifiable end-to-end encryption for private messages.",
       "syllables": "re-TEN-tio",
-      "respelling": "re-TEN-tio"
+      "respelling": "re-TEN-tio · /rɪˈtenʃən/"
     },
     "retraction": {
       "w": "retraction",
@@ -13992,10 +15995,13 @@
     "revenue": {
       "w": "revenue",
       "es": "ingresos",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "sales revenue",
+      "pos": "sust.",
+      "ipa": "/ˈrevənuː/",
+      "example_en": "Although the budget is tight, we can prioritize the projects that generate revenue this quarter.",
       "syllables": "re-VE-nue",
-      "respelling": "re-VE-nue ('v' labiodental (no 'b'))"
+      "respelling": "re-VE-nue · /ˈrevənuː/ ('v' labiodental (no 'b'))"
     },
     "reversed": {
       "w": "reversed",
@@ -14053,6 +16059,26 @@
       "syllables": "re-WAR-de",
       "respelling": "re-WAR-de"
     },
+    "rewards": {
+      "w": "rewards",
+      "es": "recompensa",
+      "pos": "verbo",
+      "ipa": "/rɪˈwɔːrdz/",
+      "example_en": "Although the unhurried pacing demands patience early on, the closing sequence more than rewards that quiet investment.",
+      "source": "speaking-vocab",
+      "syllables": "RE-war",
+      "respelling": "RE-war · /rɪˈwɔːrdz/"
+    },
+    "rewrite": {
+      "w": "rewrite",
+      "es": "reescritura",
+      "pos": "sust.",
+      "ipa": "/ˌriːˈraɪt/",
+      "example_en": "Carving high-value services out behind clean interfaces lets product teams ship weekly improvements rather than freezing everything for a risky rewrite.",
+      "source": "speaking-vocab",
+      "syllables": "rew-RI-te",
+      "respelling": "rew-RI-te · /ˌriːˈraɪt/"
+    },
     "rhetorical": {
       "w": "rhetorical",
       "es": "retórico",
@@ -14076,6 +16102,16 @@
       "colloc": "bag of rice",
       "syllables": "RICE",
       "respelling": "RICE"
+    },
+    "riders": {
+      "w": "riders",
+      "es": "pasajeros",
+      "pos": "sust.",
+      "ipa": "/ˈraɪdərz/",
+      "example_en": "Removing twelve curb parking spots on a busy avenue often speeds up twelve thousand daily bus riders who previously sat stuck behind delivery vans.",
+      "source": "speaking-vocab",
+      "syllables": "RI-der",
+      "respelling": "RI-der · /ˈraɪdərz/"
     },
     "ridicule": {
       "w": "ridicule",
@@ -14160,6 +16196,26 @@
       "syllables": "ROLE",
       "respelling": "ROLE · /roʊl/"
     },
+    "rollback": {
+      "w": "rollback",
+      "es": "reversión",
+      "pos": "sust.",
+      "ipa": "/ˈroʊlbæk/",
+      "example_en": "Before approving any release, I check error logs, confirm rollback steps, and ensure support coverage is ready.",
+      "source": "speaking-vocab",
+      "syllables": "ROL-lbac",
+      "respelling": "ROL-lbac · /ˈroʊlbæk/"
+    },
+    "rollout": {
+      "w": "rollout",
+      "es": "despliegue",
+      "pos": "sust.",
+      "ipa": "/ˈroʊlaʊt/",
+      "example_en": "Rather than rushing into production on Friday, running a staged rollout on Monday protects user confidence.",
+      "source": "speaking-vocab",
+      "syllables": "ROL-lou",
+      "respelling": "ROL-lou · /ˈroʊlaʊt/"
+    },
     "room": {
       "w": "room",
       "es": "habitación",
@@ -14170,6 +16226,16 @@
       "example_en": "Room thirty-two on the third floor.",
       "syllables": "ROOM",
       "respelling": "ROOM · /ruːm/"
+    },
+    "roughly": {
+      "w": "roughly",
+      "es": "aproximadamente",
+      "pos": "adv.",
+      "ipa": "/ˈrʌfli/",
+      "example_en": "Splitting fixed bills fifty-fifty works well when both roommates earn roughly similar monthly incomes.",
+      "source": "speaking-vocab",
+      "syllables": "ROUG-hly",
+      "respelling": "ROUG-hly · /ˈrʌfli/"
     },
     "roused": {
       "w": "roused",
@@ -14200,11 +16266,14 @@
     },
     "routine": {
       "w": "routine",
-      "es": "rutina",
-      "source": "reading-vocab",
+      "es": "rutinario",
+      "source": "speaking-vocab",
       "colloc": "daily routine",
+      "pos": "adj.",
+      "ipa": "/ruːˈtiːn/",
+      "example_en": "When senior staff take on too much routine stuff, quality drops across every department.",
       "syllables": "rou-TI-ne",
-      "respelling": "rou-TI-ne"
+      "respelling": "rou-TI-ne · /ruːˈtiːn/"
     },
     "rule": {
       "w": "rule",
@@ -14229,6 +16298,16 @@
       "colloc": "no rush",
       "syllables": "RUSH",
       "respelling": "RUSH ('sh' como pedir silencio)"
+    },
+    "rushing": {
+      "w": "rushing",
+      "es": "apresurar",
+      "pos": "verbo",
+      "ipa": "/ˈrʌʃɪŋ/",
+      "example_en": "On the one hand, marketing announced the date; on the other hand, rushing a broken checkout hurts user trust.",
+      "source": "speaking-vocab",
+      "syllables": "RUS-hin",
+      "respelling": "RUS-hin · /ˈrʌʃɪŋ/ ('sh' como pedir silencio)"
     },
     "ruth": {
       "w": "ruth",
@@ -14352,6 +16431,16 @@
       "colloc": "a satisfying ending",
       "syllables": "sa-TIS-fyin",
       "respelling": "sa-TIS-fyin"
+    },
+    "saturated": {
+      "w": "saturated",
+      "es": "se saturaron",
+      "pos": "verbo",
+      "ipa": "/ˈsætʃəreɪtɪd/",
+      "example_en": "Within four minutes of the schema change, connection pools saturated across all checkout nodes, causing cascading timeouts that lasted forty-seven minutes.",
+      "source": "speaking-vocab",
+      "syllables": "sa-tu-RA-te",
+      "respelling": "sa-tu-RA-te · /ˈsætʃəreɪtɪd/"
     },
     "saturday": {
       "w": "saturday",
@@ -14510,6 +16599,16 @@
       "syllables": "SCREEN",
       "respelling": "SCREEN · /skriːn/ (sin 'e-' inicial, vocal larga)"
     },
+    "screenings": {
+      "w": "screenings",
+      "es": "funciones / proyecciones",
+      "pos": "sust.",
+      "ipa": "/ˈskriːnɪŋz/",
+      "example_en": "Giving subjects editorial review before festival screenings respects their agency without necessarily sacrificing artistic independence or narrative tension.",
+      "source": "speaking-vocab",
+      "syllables": "SCREE-nin",
+      "respelling": "SCREE-nin · /ˈskriːnɪŋz/ (sin 'e-' inicial, vocal larga)"
+    },
     "screenshot": {
       "w": "screenshot",
       "es": "captura de pantalla",
@@ -14541,6 +16640,16 @@
       "syllables": "SEA-foo",
       "respelling": "SEA-foo (vocal larga)"
     },
+    "seals": {
+      "w": "seals",
+      "es": "sellos",
+      "pos": "sust.",
+      "ipa": "/siːlz/",
+      "example_en": "I always test water pressure, check window seals against street noise, and ask about average heating bills.",
+      "source": "speaking-vocab",
+      "syllables": "SEALS",
+      "respelling": "SEALS · /siːlz/ (vocal larga)"
+    },
     "season": {
       "w": "season",
       "es": "estación del año (NO estación de tren)",
@@ -14549,6 +16658,16 @@
       "note": "Estación de tren o metro se dice &#x27;station&#x27;.",
       "syllables": "SEA-so",
       "respelling": "SEA-so (vocal larga)"
+    },
+    "seasoned": {
+      "w": "seasoned",
+      "es": "experimentado",
+      "pos": "adj.",
+      "ipa": "/ˈsiːznd/",
+      "example_en": "That works well for seasoned engineers, yet junior hires often absorb subtle judgment calls faster when they can lean over and ask quick questions in person.",
+      "source": "speaking-vocab",
+      "syllables": "sea-SO-ne",
+      "respelling": "sea-SO-ne · /ˈsiːznd/ (vocal larga)"
     },
     "seat": {
       "w": "seat",
@@ -14727,10 +16846,13 @@
     "sessions": {
       "w": "sessions",
       "es": "sesiones",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "two public sessions",
+      "pos": "sust.",
+      "ipa": "/ˈseʃənz/",
+      "example_en": "I leave my phone in another room during study sessions and check messages only during scheduled breaks.",
       "syllables": "SES-sion",
-      "respelling": "SES-sion"
+      "respelling": "SES-sion · /ˈseʃənz/"
     },
     "settings": {
       "w": "settings",
@@ -14860,6 +16982,16 @@
       "syllables": "SHIFT",
       "respelling": "SHIFT (sin 'e-' inicial, 'sh' como pedir silencio)"
     },
+    "shifting": {
+      "w": "shifting",
+      "es": "reasignando",
+      "pos": "verbo",
+      "ipa": "/ˈʃɪftɪŋ/",
+      "example_en": "By shifting twelve thousand dollars from events to cloud storage, we stay under our quarterly ceiling.",
+      "source": "speaking-vocab",
+      "syllables": "SHIF-tin",
+      "respelling": "SHIF-tin · /ˈʃɪftɪŋ/ (sin 'e-' inicial, 'sh' como pedir silencio)"
+    },
     "shipping": {
       "w": "shipping",
       "es": "envío / despacho",
@@ -14903,13 +17035,26 @@
       "syllables": "shop-KEE-pe",
       "respelling": "shop-KEE-pe (sin 'e-' inicial, 'sh' como pedir silencio, vocal larga)"
     },
+    "shortcut": {
+      "w": "shortcut",
+      "es": "atajo",
+      "pos": "sust.",
+      "ipa": "/ˈʃɔːrtkʌt/",
+      "example_en": "Blaming an individual operator is a false shortcut; the real fault lay in missing automated lock-timeout checks inside our deployment pipeline.",
+      "source": "speaking-vocab",
+      "syllables": "SHOR-tcu",
+      "respelling": "SHOR-tcu · /ˈʃɔːrtkʌt/ (sin 'e-' inicial, 'sh' como pedir silencio)"
+    },
     "shorthand": {
       "w": "shorthand",
-      "es": "forma abreviada",
-      "source": "reading-vocab",
+      "es": "reduccionismo / atajo",
+      "source": "speaking-vocab",
       "colloc": "shorthand for a route",
+      "pos": "sust.",
+      "ipa": "/ˈʃɔːrthænd/",
+      "example_en": "Patient pacing and respectful representation allow contradictions to emerge organically instead of reducing complex human stories to manipulative emotional shorthand.",
       "syllables": "SHOR-than",
-      "respelling": "SHOR-than (sin 'e-' inicial, 'th' con lengua entre dientes, 'sh' como pedir silencio)"
+      "respelling": "SHOR-than · /ˈʃɔːrthænd/ (sin 'e-' inicial, 'th' con lengua entre dientes, 'sh' como pedir silencio)"
     },
     "should": {
       "w": "should",
@@ -14959,6 +17104,16 @@
       "syllables": "SHUT-tle",
       "respelling": "SHUT-tle · /ˈʃʌtl/ (sin 'e-' inicial, 'sh' como pedir silencio)"
     },
+    "sidewalks": {
+      "w": "sidewalks",
+      "es": "veredas / aceras",
+      "pos": "sust.",
+      "ipa": "/ˈsaɪdwɔːks/",
+      "example_en": "Shaded sidewalks, level boarding platforms, and predictable evening lighting make public transit genuinely usable for older residents and parents with strollers.",
+      "source": "speaking-vocab",
+      "syllables": "si-DE-wal",
+      "respelling": "si-DE-wal · /ˈsaɪdwɔːks/"
+    },
     "sign": {
       "w": "sign",
       "es": "letrero / señal",
@@ -14985,6 +17140,26 @@
       "example_en": "The modem drops the signal every evening; actually, it happens mostly after eight.",
       "syllables": "SIG-na",
       "respelling": "SIG-na · /ˈsɪɡnəl/"
+    },
+    "signups": {
+      "w": "signups",
+      "es": "registros",
+      "pos": "sust.",
+      "ipa": "/ˈsaɪnʌps/",
+      "example_en": "Even though paid ads look expensive upfront, they brought in forty percent of our new signups last quarter.",
+      "source": "speaking-vocab",
+      "syllables": "SIG-nup",
+      "respelling": "SIG-nup · /ˈsaɪnʌps/"
+    },
+    "silencing": {
+      "w": "silencing",
+      "es": "silenciando",
+      "pos": "verbo",
+      "ipa": "/ˈsaɪlənsɪŋ/",
+      "example_en": "I keep phone calls enabled for true emergencies while silencing routine chat messages after work.",
+      "source": "speaking-vocab",
+      "syllables": "si-LEN-cin",
+      "respelling": "si-LEN-cin · /ˈsaɪlənsɪŋ/"
     },
     "silva": {
       "w": "silva",
@@ -15248,6 +17423,16 @@
       "source": "reading-vocab",
       "syllables": "SNACK",
       "respelling": "SNACK (sin 'e-' inicial)"
+    },
+    "snapshots": {
+      "w": "snapshots",
+      "es": "instantáneas",
+      "pos": "sust.",
+      "ipa": "/ˈsnæpʃɒts/",
+      "example_en": "Starting Monday, every database migration will require dual peer approval plus an automatic dry run against anonymized production snapshots before execution.",
+      "source": "speaking-vocab",
+      "syllables": "SNAP-shot",
+      "respelling": "SNAP-shot · /ˈsnæpʃɒts/ (sin 'e-' inicial, 'sh' como pedir silencio)"
     },
     "social": {
       "w": "social",
@@ -15518,6 +17703,26 @@
       "syllables": "SPI-ne",
       "respelling": "SPI-ne (sin 'e-' inicial)"
     },
+    "splitting": {
+      "w": "splitting",
+      "es": "dividir",
+      "pos": "verbo",
+      "ipa": "/ˈsplɪtɪŋ/",
+      "example_en": "Splitting fixed bills fifty-fifty works well when both roommates earn roughly similar monthly incomes.",
+      "source": "speaking-vocab",
+      "syllables": "SPLIT-tin",
+      "respelling": "SPLIT-tin · /ˈsplɪtɪŋ/ (sin 'e-' inicial)"
+    },
+    "spontaneous": {
+      "w": "spontaneous",
+      "es": "espontáneo",
+      "pos": "adj.",
+      "ipa": "/spɒnˈteɪniəs/",
+      "example_en": "Reserving two overlapping office days for architecture workshops while keeping deep implementation remote gives teams both spontaneous energy and quiet focus.",
+      "source": "speaking-vocab",
+      "syllables": "spon-TA-neou",
+      "respelling": "spon-TA-neou · /spɒnˈteɪniəs/ (sin 'e-' inicial)"
+    },
     "spoon": {
       "w": "spoon",
       "es": "cuchara / cucharada",
@@ -15546,11 +17751,14 @@
     },
     "spreadsheet": {
       "w": "spreadsheet",
-      "es": "hoja de cálculo",
-      "source": "reading-vocab",
+      "es": "planilla",
+      "source": "speaking-vocab",
       "colloc": "open a file in a spreadsheet",
+      "pos": "sust.",
+      "ipa": "/ˈspredʃiːt/",
+      "example_en": "We log every grocery bill in a shared spreadsheet before the electricity bill arrives.",
       "syllables": "SPREAD-shee",
-      "respelling": "SPREAD-shee (sin 'e-' inicial, 'sh' como pedir silencio, vocal larga)"
+      "respelling": "SPREAD-shee · /ˈspredʃiːt/ (sin 'e-' inicial, 'sh' como pedir silencio, vocal larga)"
     },
     "square": {
       "w": "square",
@@ -15562,11 +17770,14 @@
     },
     "staff": {
       "w": "staff",
-      "es": "personal / equipo",
-      "source": "reading-vocab",
+      "es": "personal",
+      "source": "speaking-vocab",
       "colloc": "support staff",
+      "pos": "sust.",
+      "ipa": "/stæf/",
+      "example_en": "When senior staff take on too much routine stuff, quality drops across every department.",
       "syllables": "STAFF",
-      "respelling": "STAFF (sin 'e-' inicial)"
+      "respelling": "STAFF · /stæf/ (sin 'e-' inicial)"
     },
     "stage": {
       "w": "stage",
@@ -15576,6 +17787,16 @@
       "syllables": "STA-ge",
       "respelling": "STA-ge (sin 'e-' inicial)"
     },
+    "staging": {
+      "w": "staging",
+      "es": "entorno de pruebas",
+      "pos": "sust.",
+      "ipa": "/ˈsteɪdʒɪŋ/",
+      "example_en": "Although our automated tests passed this morning, we still noticed two intermittent payment timeouts in the staging environment.",
+      "source": "speaking-vocab",
+      "syllables": "STA-gin",
+      "respelling": "STA-gin · /ˈsteɪdʒɪŋ/ (sin 'e-' inicial)"
+    },
     "stairs": {
       "w": "stairs",
       "es": "escaleras",
@@ -15583,6 +17804,16 @@
       "colloc": "next to the stairs",
       "syllables": "STAIRS",
       "respelling": "STAIRS (sin 'e-' inicial)"
+    },
+    "stakeholders": {
+      "w": "stakeholders",
+      "es": "interesados / directivos",
+      "pos": "sust.",
+      "ipa": "/ˈsteɪkhoʊldərz/",
+      "example_en": "How do you persuade non-technical stakeholders to fund refactoring when they&#x27;re naturally focused on visible quarterly features?",
+      "source": "speaking-vocab",
+      "syllables": "sta-ke-HOL-der",
+      "respelling": "sta-ke-HOL-der · /ˈsteɪkhoʊldərz/ (sin 'e-' inicial)"
     },
     "stale": {
       "w": "stale",
@@ -15599,6 +17830,16 @@
       "colloc": "stalk one's prey",
       "syllables": "STAL-ke",
       "respelling": "STAL-ke (sin 'e-' inicial)"
+    },
+    "stalls": {
+      "w": "stalls",
+      "es": "estanca",
+      "pos": "verbo",
+      "ipa": "/stɔːlz/",
+      "example_en": "Freezing new features for eighteen months to rewrite a nine-year-old monolith almost always stalls business momentum while reproducing legacy bugs under a shinier interface.",
+      "source": "speaking-vocab",
+      "syllables": "STALLS",
+      "respelling": "STALLS · /stɔːlz/ (sin 'e-' inicial)"
     },
     "standard": {
       "w": "standard",
@@ -15643,6 +17884,16 @@
       "source": "speaking-vocab",
       "syllables": "STARTS",
       "respelling": "STARTS · /stɑːrts/ (sin 'e-' inicial)"
+    },
+    "static": {
+      "w": "static",
+      "es": "estático",
+      "pos": "adj.",
+      "ipa": "/ˈstætɪk/",
+      "example_en": "We can cut hosting costs by moving static files closer to users along the east coast.",
+      "source": "speaking-vocab",
+      "syllables": "STA-ti",
+      "respelling": "STA-ti · /ˈstætɪk/ (sin 'e-' inicial)"
     },
     "station": {
       "w": "station",
@@ -15826,6 +18077,16 @@
       "syllables": "STRAIGHT",
       "respelling": "STRAIGHT · /streɪt/ (sin 'e-' inicial)"
     },
+    "strategic": {
+      "w": "strategic",
+      "es": "estratégico",
+      "pos": "adj.",
+      "ipa": "/strəˈtiːdʒɪk/",
+      "example_en": "Let&#x27;s protect your mornings for strategic modeling and delegate the routine status updates to Sam.",
+      "source": "speaking-vocab",
+      "syllables": "stra-TE-gi",
+      "respelling": "stra-TE-gi · /strəˈtiːdʒɪk/ (sin 'e-' inicial)"
+    },
     "street": {
       "w": "street",
       "es": "calle",
@@ -15844,6 +18105,26 @@
       "colloc": "go on strike",
       "syllables": "STRI-ke",
       "respelling": "STRI-ke (sin 'e-' inicial)"
+    },
+    "stripped": {
+      "w": "stripped",
+      "es": "eliminado / anonimizado",
+      "pos": "verbo",
+      "ipa": "/strɪpt/",
+      "example_en": "From a product perspective, minimal telemetry helps us diagnose crashes quickly, provided that sensitive identifiers are stripped locally before anything leaves the device.",
+      "source": "speaking-vocab",
+      "syllables": "STRIP-pe",
+      "respelling": "STRIP-pe · /strɪpt/ (sin 'e-' inicial)"
+    },
+    "strollers": {
+      "w": "strollers",
+      "es": "coches de bebé",
+      "pos": "sust.",
+      "ipa": "/ˈstroʊlərz/",
+      "example_en": "Shaded sidewalks, level boarding platforms, and predictable evening lighting make public transit genuinely usable for older residents and parents with strollers.",
+      "source": "speaking-vocab",
+      "syllables": "STROL-ler",
+      "respelling": "STROL-ler · /ˈstroʊlərz/ (sin 'e-' inicial)"
     },
     "stronger": {
       "w": "stronger",
@@ -15948,6 +18229,16 @@
       "syllables": "sub-sti-TU-te",
       "respelling": "sub-sti-TU-te"
     },
+    "subtle": {
+      "w": "subtle",
+      "es": "sutil",
+      "pos": "adj.",
+      "ipa": "/ˈsʌtl/",
+      "example_en": "That works well for seasoned engineers, yet junior hires often absorb subtle judgment calls faster when they can lean over and ask quick questions in person.",
+      "source": "speaking-vocab",
+      "syllables": "SUB-tle",
+      "respelling": "SUB-tle · /ˈsʌtl/"
+    },
     "subtotal": {
       "w": "subtotal",
       "es": "subtotal",
@@ -15955,6 +18246,16 @@
       "colloc": "subtotal: $60",
       "syllables": "sub-TO-ta",
       "respelling": "sub-TO-ta"
+    },
+    "suburb": {
+      "w": "suburb",
+      "es": "suburbio / periferia",
+      "pos": "sust.",
+      "ipa": "/ˈsʌbɜːrb/",
+      "example_en": "Painting bike lanes alone won&#x27;t persuade outer-suburb commuters to abandon cars until bus headways drop below ten minutes throughout the entire day.",
+      "source": "speaking-vocab",
+      "syllables": "SU-bur",
+      "respelling": "SU-bur · /ˈsʌbɜːrb/"
     },
     "success": {
       "w": "success",
@@ -16015,6 +18316,17 @@
       "colloc": "that suited me",
       "syllables": "SUI-te",
       "respelling": "SUI-te"
+    },
+    "summary": {
+      "w": "summary",
+      "es": "resumen",
+      "pos": "sust.",
+      "ipa": "/ˈsʌməri/",
+      "example_en": "I&#x27;d use a simple expense app that sends a monthly summary so nobody has to chase receipts.",
+      "source": "speaking-vocab",
+      "baseWord": true,
+      "syllables": "sum-MA-ry",
+      "respelling": "sum-MA-ry · /ˈsʌməri/"
     },
     "summer": {
       "w": "summer",
@@ -16096,6 +18408,16 @@
       "syllables": "sur-FA-ce",
       "respelling": "sur-FA-ce"
     },
+    "surge": {
+      "w": "surge",
+      "es": "aumento brusco",
+      "pos": "sust.",
+      "ipa": "/sɜːrdʒ/",
+      "example_en": "Without upgrading our database cluster now, any marketing surge could slow down checkout speeds for paying customers.",
+      "source": "speaking-vocab",
+      "syllables": "SUR-ge",
+      "respelling": "SUR-ge · /sɜːrdʒ/"
+    },
     "surmised": {
       "w": "surmised",
       "es": "conjeturó",
@@ -16111,6 +18433,16 @@
       "colloc": "food surplus",
       "syllables": "SUR-plu",
       "respelling": "SUR-plu"
+    },
+    "surrendering": {
+      "w": "surrendering",
+      "es": "ceder / entregar",
+      "pos": "verbo",
+      "ipa": "/səˈrendərɪŋ/",
+      "example_en": "Meaningful consent requires clear privacy-preserving defaults rather than forty-page legal notices engineered to exhaust users into surrendering behavioral data.",
+      "source": "speaking-vocab",
+      "syllables": "sur-ren-DE-rin",
+      "respelling": "sur-ren-DE-rin · /səˈrendərɪŋ/"
     },
     "survey": {
       "w": "survey",
@@ -16143,6 +18475,16 @@
       "colloc": "a suspensive condition",
       "syllables": "sus-pen-SI-ve",
       "respelling": "sus-pen-SI-ve ('v' labiodental (no 'b'))"
+    },
+    "sustainable": {
+      "w": "sustainable",
+      "es": "sostenible",
+      "pos": "adj.",
+      "ipa": "/səˈsteɪnəbl/",
+      "example_en": "I appreciate you flagging this early because keeping your workload sustainable matters far more than hitting arbitrary dates.",
+      "source": "speaking-vocab",
+      "syllables": "sus-tai-NAB-le",
+      "respelling": "sus-tai-NAB-le · /səˈsteɪnəbl/"
     },
     "sustained": {
       "w": "sustained",
@@ -16436,6 +18778,16 @@
       "syllables": "tec-HNI-cia",
       "respelling": "tec-HNI-cia · /tekˈnɪʃən/"
     },
+    "telemetry": {
+      "w": "telemetry",
+      "es": "telemetría",
+      "pos": "sust.",
+      "ipa": "/təˈlemətri/",
+      "example_en": "From a product perspective, minimal telemetry helps us diagnose crashes quickly, provided that sensitive identifiers are stripped locally before anything leaves the device.",
+      "source": "speaking-vocab",
+      "syllables": "te-le-MET-ry",
+      "respelling": "te-le-MET-ry · /təˈlemətri/"
+    },
     "temperature": {
       "w": "temperature",
       "es": "temperatura",
@@ -16691,6 +19043,16 @@
       "syllables": "THROAT",
       "respelling": "THROAT ('th' con lengua entre dientes)"
     },
+    "throughout": {
+      "w": "throughout",
+      "es": "durante todo",
+      "pos": "prep.",
+      "ipa": "/θruːˈaʊt/",
+      "example_en": "If we ship the update on Friday afternoon, our support engineers will have to monitor alerts throughout the weekend.",
+      "source": "speaking-vocab",
+      "syllables": "THROUG-hou",
+      "respelling": "THROUG-hou · /θruːˈaʊt/ ('th' con lengua entre dientes)"
+    },
     "throughput": {
       "w": "throughput",
       "es": "tasa de procesamiento",
@@ -16809,6 +19171,16 @@
       "colloc": "connection timeout",
       "syllables": "TI-meou",
       "respelling": "TI-meou"
+    },
+    "timeouts": {
+      "w": "timeouts",
+      "es": "tiempos agotados",
+      "pos": "sust.",
+      "ipa": "/ˈtaɪmaʊts/",
+      "example_en": "Although our automated tests passed this morning, we still noticed two intermittent payment timeouts in the staging environment.",
+      "source": "speaking-vocab",
+      "syllables": "TI-meout",
+      "respelling": "TI-meout · /ˈtaɪmaʊts/"
     },
     "timer": {
       "w": "timer",
@@ -17040,6 +19412,16 @@
       "syllables": "TRAC-kin",
       "respelling": "TRAC-kin · /ˈtrækɪŋ/"
     },
+    "tradeoff": {
+      "w": "tradeoff",
+      "es": "compromiso / concesión",
+      "pos": "sust.",
+      "ipa": "/ˈtreɪdɒf/",
+      "example_en": "I&#x27;d rather flag this tradeoff candidly today than surprise your leadership team with unstable dashboards forty-eight hours before the keynote.",
+      "source": "speaking-vocab",
+      "syllables": "TRA-deof",
+      "respelling": "TRA-deof · /ˈtreɪdɒf/"
+    },
     "traffic": {
       "w": "traffic",
       "es": "tráfico",
@@ -17094,11 +19476,14 @@
     },
     "transfer": {
       "w": "transfer",
-      "es": "conexión / transbordo",
-      "source": "reading-vocab",
+      "es": "transferir",
+      "source": "speaking-vocab",
       "colloc": "airport transfer",
+      "pos": "verbo",
+      "ipa": "/trænsˈfɜːr/",
+      "example_en": "We transfer three hundred fifty dollars each on the first Monday to cover shared groceries.",
       "syllables": "TRAN-sfe",
-      "respelling": "TRAN-sfe"
+      "respelling": "TRAN-sfe · /trænsˈfɜːr/"
     },
     "transient": {
       "w": "transient",
@@ -17107,6 +19492,16 @@
       "colloc": "a transient increase",
       "syllables": "TRAN-sien",
       "respelling": "TRAN-sien"
+    },
+    "transit": {
+      "w": "transit",
+      "es": "transporte",
+      "pos": "sust.",
+      "ipa": "/ˈtrænzɪt/",
+      "example_en": "Arriving two weeks before orientation lets you set up a bank account and learn local transit routes calmly.",
+      "source": "speaking-vocab",
+      "syllables": "TRAN-si",
+      "respelling": "TRAN-si · /ˈtrænzɪt/"
     },
     "transition": {
       "w": "transition",
@@ -17131,6 +19526,16 @@
       "colloc": "a transparent comparison",
       "syllables": "tran-SPA-ren",
       "respelling": "tran-SPA-ren"
+    },
+    "transparently": {
+      "w": "transparently",
+      "es": "transparentemente",
+      "pos": "adv.",
+      "ipa": "/trænsˈpærəntli/",
+      "example_en": "The key isn&#x27;t where people sit, but whether teams document their decisions transparently so remote colleagues aren&#x27;t left out.",
+      "source": "speaking-vocab",
+      "syllables": "tran-spa-REN-tly",
+      "respelling": "tran-spa-REN-tly · /trænsˈpærəntli/"
     },
     "transport": {
       "w": "transport",
@@ -17198,6 +19603,16 @@
       "syllables": "TRIED",
       "respelling": "TRIED · /traɪd/"
     },
+    "trim": {
+      "w": "trim",
+      "es": "recortar",
+      "pos": "verbo",
+      "ipa": "/trɪm/",
+      "example_en": "Provided that both teams trim non-essential software licenses, we can fund the upgrade without freezing campaigns.",
+      "source": "speaking-vocab",
+      "syllables": "TRIM",
+      "respelling": "TRIM · /trɪm/"
+    },
     "trimeter": {
       "w": "trimeter",
       "es": "trímetro",
@@ -17241,6 +19656,16 @@
       "syllables": "troub-LES-hoo",
       "respelling": "troub-LES-hoo ('sh' como pedir silencio)"
     },
+    "trust": {
+      "w": "trust",
+      "es": "confianza",
+      "pos": "sust.",
+      "ipa": "/trʌst/",
+      "example_en": "On the one hand, marketing announced the date; on the other hand, rushing a broken checkout hurts user trust.",
+      "source": "speaking-vocab",
+      "syllables": "TRUST",
+      "respelling": "TRUST · /trʌst/"
+    },
     "tuesday": {
       "w": "tuesday",
       "es": "martes",
@@ -17248,6 +19673,16 @@
       "colloc": "on Tuesday",
       "syllables": "TUES-day",
       "respelling": "TUES-day"
+    },
+    "tuition": {
+      "w": "tuition",
+      "es": "arancel / matrícula",
+      "pos": "sust.",
+      "ipa": "/tjuːˈɪʃən/",
+      "example_en": "Even if tuition is covered by a scholarship, finding affordable housing near campus can take several stressful weeks.",
+      "source": "speaking-vocab",
+      "syllables": "TUI-tio",
+      "respelling": "TUI-tio · /tjuːˈɪʃən/"
     },
     "tune-up": {
       "w": "tune-up",
@@ -17282,6 +19717,16 @@
       "colloc": "free tutoring",
       "syllables": "tu-TO-rin",
       "respelling": "tu-TO-rin"
+    },
+    "unaddressed": {
+      "w": "unaddressed",
+      "es": "sin atender",
+      "pos": "adj.",
+      "ipa": "/ˌʌnəˈdrest/",
+      "example_en": "Leaving technical debt unaddressed never keeps old modules dead and quiet; it steadily slows every feature release across adjacent teams.",
+      "source": "speaking-vocab",
+      "syllables": "u-nad-DRES-se",
+      "respelling": "u-nad-DRES-se · /ˌʌnəˈdrest/"
     },
     "unanswered": {
       "w": "unanswered",
@@ -17350,6 +19795,36 @@
       "syllables": "un-der-gra-DUA-te",
       "respelling": "un-der-gra-DUA-te"
     },
+    "underlying": {
+      "w": "underlying",
+      "es": "subyacente",
+      "pos": "adj.",
+      "ipa": "/ˌʌndərˈlaɪɪŋ/",
+      "example_en": "If a single human mistake can bring down production with one click, the underlying flaw is a system design gap rather than negligence.",
+      "source": "speaking-vocab",
+      "syllables": "un-DER-lyin",
+      "respelling": "un-DER-lyin · /ˌʌndərˈlaɪɪŋ/"
+    },
+    "undermines": {
+      "w": "undermines",
+      "es": "socava",
+      "pos": "verbo",
+      "ipa": "/ˌʌndərˈmaɪnz/",
+      "example_en": "Admittedly, banning generative tools altogether is unenforceable; however, treating unverified summaries as original scholarship undermines the analytical habits universities are meant to cultivate.",
+      "source": "speaking-vocab",
+      "syllables": "un-der-MI-ne",
+      "respelling": "un-der-MI-ne · /ˌʌndərˈmaɪnz/"
+    },
+    "understandably": {
+      "w": "understandably",
+      "es": "comprensiblemente",
+      "pos": "adv.",
+      "ipa": "/ˌʌndərˈstændəbli/",
+      "example_en": "Until bus headways drop to ten minutes or less, outer-suburb residents will understandably continue relying on private cars for daily errands.",
+      "source": "speaking-vocab",
+      "syllables": "un-der-stan-DAB-ly",
+      "respelling": "un-der-stan-DAB-ly · /ˌʌndərˈstændəbli/"
+    },
     "undertaking": {
       "w": "undertaking",
       "es": "compromiso",
@@ -17366,6 +19841,16 @@
       "syllables": "un-der-WRI-te",
       "respelling": "un-der-WRI-te"
     },
+    "unenforceable": {
+      "w": "unenforceable",
+      "es": "inaplicable",
+      "pos": "adj.",
+      "ipa": "/ˌʌnɪnˈfɔːrsəbl/",
+      "example_en": "Admittedly, banning generative tools altogether is unenforceable; however, treating unverified summaries as original scholarship undermines the analytical habits universities are meant to cultivate.",
+      "source": "speaking-vocab",
+      "syllables": "u-nen-for-CEAB-le",
+      "respelling": "u-nen-for-CEAB-le · /ˌʌnɪnˈfɔːrsəbl/ (vocal larga)"
+    },
     "uneven": {
       "w": "uneven",
       "es": "irregular",
@@ -17374,6 +19859,16 @@
       "syllables": "u-NE-ve",
       "respelling": "u-NE-ve ('v' labiodental (no 'b'))"
     },
+    "unfamiliar": {
+      "w": "unfamiliar",
+      "es": "desconocido",
+      "pos": "adj.",
+      "ipa": "/ˌʌnfəˈmɪliər/",
+      "example_en": "As soon as you close the video and try solving an unfamiliar problem, you discover what you actually understood.",
+      "source": "speaking-vocab",
+      "syllables": "un-fa-MI-lia",
+      "respelling": "un-fa-MI-lia · /ˌʌnfəˈmɪliər/"
+    },
     "unfinished": {
       "w": "unfinished",
       "es": "inconcluso",
@@ -17381,6 +19876,16 @@
       "colloc": "unfinished work",
       "syllables": "un-fi-NIS-he",
       "respelling": "un-fi-NIS-he ('sh' como pedir silencio)"
+    },
+    "unfolding": {
+      "w": "unfolding",
+      "es": "desarrollándose",
+      "pos": "verbo",
+      "ipa": "/ʌnˈfoʊldɪŋ/",
+      "example_en": "Good editing relies on subtle pacing shifts that let viewers settle into a scene before any narrator explains what is unfolding.",
+      "source": "speaking-vocab",
+      "syllables": "un-FOL-din",
+      "respelling": "un-FOL-din · /ʌnˈfoʊldɪŋ/"
     },
     "unforgettable": {
       "w": "unforgettable",
@@ -17408,6 +19913,16 @@
       "syllables": "UN-hear",
       "respelling": "UN-hear (vocal larga)"
     },
+    "unhurried": {
+      "w": "unhurried",
+      "es": "pausado",
+      "pos": "adj.",
+      "ipa": "/ʌnˈhɜːrid/",
+      "example_en": "Although the unhurried pacing demands patience early on, the closing sequence more than rewards that quiet investment.",
+      "source": "speaking-vocab",
+      "syllables": "un-HUR-rie",
+      "respelling": "un-HUR-rie · /ʌnˈhɜːrid/"
+    },
     "uniform": {
       "w": "uniform",
       "pos": "cognado",
@@ -17416,6 +19931,16 @@
       "syllables": "u-NI-for",
       "respelling": "u-NI-for"
     },
+    "uninterrupted": {
+      "w": "uninterrupted",
+      "es": "sin interrupciones",
+      "pos": "adj.",
+      "ipa": "/ˌʌnɪntəˈrʌptɪd/",
+      "example_en": "I group similar requests into two afternoon blocks so my mornings remain uninterrupted for complex tasks.",
+      "source": "speaking-vocab",
+      "syllables": "u-nin-ter-RUP-te",
+      "respelling": "u-nin-ter-RUP-te · /ˌʌnɪntəˈrʌptɪd/"
+    },
     "university": {
       "w": "university",
       "pos": "cognado",
@@ -17423,6 +19948,16 @@
       "source": "cognates",
       "syllables": "u-ni-ver-SI-ty",
       "respelling": "u-ni-ver-SI-ty ('v' labiodental (no 'b'))"
+    },
+    "unless": {
+      "w": "unless",
+      "es": "a menos que",
+      "pos": "conj.",
+      "ipa": "/ənˈles/",
+      "example_en": "We won&#x27;t sign the contract unless the repair date is included in writing.",
+      "source": "speaking-vocab",
+      "syllables": "UN-les",
+      "respelling": "UN-les · /ənˈles/"
     },
     "unmodified": {
       "w": "unmodified",
@@ -17474,6 +20009,16 @@
       "syllables": "un-PLUG-ge",
       "respelling": "un-PLUG-ge · /ʌnˈplʌɡd/"
     },
+    "unrelated": {
+      "w": "unrelated",
+      "es": "no relacionado",
+      "pos": "adj.",
+      "ipa": "/ˌʌnrɪˈleɪtɪd/",
+      "example_en": "When minor bug fixes routinely break unrelated screens and take days of manual testing, decoupling that module becomes an urgent business priority.",
+      "source": "speaking-vocab",
+      "syllables": "un-re-LA-te",
+      "respelling": "un-re-LA-te · /ˌʌnrɪˈleɪtɪd/"
+    },
     "unreliable": {
       "w": "unreliable",
       "es": "poco fiable",
@@ -17481,6 +20026,16 @@
       "colloc": "an unreliable order list",
       "syllables": "un-re-LIAB-le",
       "respelling": "un-re-LIAB-le"
+    },
+    "unreviewed": {
+      "w": "unreviewed",
+      "es": "sin revisar",
+      "pos": "adj.",
+      "ipa": "/ˌʌnrɪˈvjuːd/",
+      "example_en": "Our goal today isn&#x27;t identifying who ran the migration, but understanding why our production guardrails allowed an unreviewed script to lock the primary database.",
+      "source": "speaking-vocab",
+      "syllables": "un-re-VIE-we",
+      "respelling": "un-re-VIE-we · /ˌʌnrɪˈvjuːd/ ('v' labiodental (no 'b'))"
     },
     "until": {
       "w": "until",
@@ -17534,6 +20089,16 @@
       "source": "speaking-vocab",
       "syllables": "up-DA-te",
       "respelling": "up-DA-te · /ˈʌpdeɪts/"
+    },
+    "upfront": {
+      "w": "upfront",
+      "es": "inicial / por adelantado",
+      "pos": "adv.",
+      "ipa": "/ʌpˈfrʌnt/",
+      "example_en": "Even though paid ads look expensive upfront, they brought in forty percent of our new signups last quarter.",
+      "source": "speaking-vocab",
+      "syllables": "UP-fron",
+      "respelling": "UP-fron · /ʌpˈfrʌnt/"
     },
     "upgrade": {
       "w": "upgrade",
@@ -17649,6 +20214,16 @@
       "colloc": "room utilisation",
       "syllables": "u-ti-li-SA-tio",
       "respelling": "u-ti-li-SA-tio"
+    },
+    "utilities": {
+      "w": "utilities",
+      "es": "servicios básicos",
+      "pos": "sust.",
+      "ipa": "/juːˈtɪlətiz/",
+      "example_en": "Setting up a joint account just for rent and utilities prevents awkward reminders at the end of the month.",
+      "source": "speaking-vocab",
+      "syllables": "u-ti-LI-tie",
+      "respelling": "u-ti-LI-tie · /juːˈtɪlətiz/"
     },
     "vague": {
       "w": "vague",
@@ -17983,6 +20558,16 @@
       "syllables": "WALK",
       "respelling": "WALK · /wɔːk/"
     },
+    "walkable": {
+      "w": "walkable",
+      "es": "caminable",
+      "pos": "adj.",
+      "ipa": "/ˈwɔːkəbl/",
+      "example_en": "The fifteen-minute city slogan falls flat unless local zoning actually pairs walkable neighborhoods with affordable housing for essential service workers.",
+      "source": "speaking-vocab",
+      "syllables": "wal-KAB-le",
+      "respelling": "wal-KAB-le · /ˈwɔːkəbl/"
+    },
     "walked": {
       "w": "walked",
       "es": "caminó",
@@ -18197,6 +20782,16 @@
       "syllables": "WHAT",
       "respelling": "WHAT · /wɒt/"
     },
+    "whatsoever": {
+      "w": "whatsoever",
+      "es": "en absoluto",
+      "pos": "adv.",
+      "ipa": "/ˌwɒtsoʊˈevər/",
+      "example_en": "Dark patterns trick hurried users into accepting ad tracking that has nothing whatsoever to do with the core service.",
+      "source": "speaking-vocab",
+      "syllables": "what-SOE-ve",
+      "respelling": "what-SOE-ve · /ˌwɒtsoʊˈevər/ ('v' labiodental (no 'b'))"
+    },
     "wheel": {
       "w": "wheel",
       "es": "rueda",
@@ -18241,6 +20836,16 @@
       "colloc": "the means wherewith",
       "syllables": "whe-RE-wit",
       "respelling": "whe-RE-wit ('th' con lengua entre dientes)"
+    },
+    "whether": {
+      "w": "whether",
+      "es": "si (condición)",
+      "pos": "conj.",
+      "ipa": "/ˈweðər/",
+      "example_en": "We need to confirm whether pets are allowed before paying the booking fee.",
+      "source": "speaking-vocab",
+      "syllables": "WHET-he",
+      "respelling": "WHET-he · /ˈweðər/ ('th' con lengua entre dientes)"
     },
     "while": {
       "w": "while",
@@ -18558,6 +21163,17 @@
       "syllables": "WRI-te",
       "respelling": "WRI-te"
     },
+    "written": {
+      "w": "written",
+      "es": "escrito",
+      "pos": "adj.",
+      "ipa": "/ˈrɪtn/",
+      "example_en": "That works, as long as the exact completion date is written into the lease before we sign.",
+      "source": "speaking-vocab",
+      "baseWord": true,
+      "syllables": "WRIT-te",
+      "respelling": "WRIT-te · /ˈrɪtn/"
+    },
     "wrong": {
       "w": "wrong",
       "es": "equivocado",
@@ -18660,6 +21276,16 @@
       "source": "speaking-vocab",
       "syllables": "ZIP-pe",
       "respelling": "ZIP-pe · /ˈzɪpər/"
+    },
+    "zoning": {
+      "w": "zoning",
+      "es": "zonificación",
+      "pos": "sust.",
+      "ipa": "/ˈzoʊnɪŋ/",
+      "example_en": "The fifteen-minute city slogan falls flat unless local zoning actually pairs walkable neighborhoods with affordable housing for essential service workers.",
+      "source": "speaking-vocab",
+      "syllables": "ZO-nin",
+      "respelling": "ZO-nin · /ˈzoʊnɪŋ/"
     }
   }
 }

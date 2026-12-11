@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inglés · Speaking C1 · Postmortem sin culpas</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="../../css/themes.css" />
+  <link rel="stylesheet" href="../../css/base.css" />
+  <link rel="stylesheet" href="../../css/speaking.css" />
+  <script defer src="../../js/storage.js"></script>
+  <script defer src="../../js/eval.js"></script>
+  <script defer src="../../js/tts-voices.js"></script>
+  <script defer src="../../js/speech-recognition.js"></script>
+  <script defer src="../../js/speaking-score.js"></script>
+  <script defer src="../../js/speaking-engine.js"></script>
+</head>
+<body data-speaking-standalone>
+  <main class="reading-main">
+    <article class="lesson-article">
+      <div class="speaking-lesson" data-speaking-lesson="speaking-c1-u2-l1">
+        <header class="lesson-header">
+          <p class="stage-badge">Speaking · C1 · Acentos modelo en-IN, en-US, en-GB y en-AU</p>
+          <h1>Reunión postmortem sin culpar personas tras una caída</h1>
+          <p>Reutiliza la reunión de Ananya, Marcus y Gareth: reconstruye la línea de tiempo de una caída de 47 minutos buscando fallas sistémicas y no culpables.</p>
+        </header>
+
+        <div
+          data-speaking-session
+          data-pass-threshold="80"
+          data-exercises='[
+  {
+    &quot;id&quot;: &quot;sp-c1-u2-l1-e1&quot;,
+    &quot;type&quot;: &quot;repeat&quot;,
+    &quot;prompt_es&quot;: &quot;Escucha la apertura de Ananya fijando el marco sin culpas y repite.&quot;,
+    &quot;target_en&quot;: &quot;Our goal today isn&#x27;t identifying who ran the migration, but understanding why our production guardrails allowed an unreviewed script to lock the primary database.&quot;,
+    &quot;accent&quot;: &quot;en-IN&quot;,
+    &quot;ipa&quot;: &quot;/aʊər ɡoʊl təˈdeɪ ˈɪznt aɪˈdentɪfaɪɪŋ huː ræn ðə maɪˈɡreɪʃən bʌt ˌʌndərˈstændɪŋ waɪ aʊər prəˈdʌkʃən ˈɡɑːrdreɪlz əˈlaʊd ən ˌʌnrɪˈvjuːd skrɪpt tə lɒk ðə ˈpraɪmeri ˈdeɪtəbeɪs/&quot;,
+    &quot;hints_es&quot;: &quot;Contrasta «WHO ran» con «WHY our guardrails».&quot;,
+    &quot;vocab&quot;: [
+      {
+        &quot;w&quot;: &quot;guardrails&quot;,
+        &quot;es&quot;: &quot;salvaguardas / barreras&quot;,
+        &quot;ipa&quot;: &quot;/ˈɡɑːrdreɪlz/&quot;,
+        &quot;pos&quot;: &quot;sust.&quot;
+      },
+      {
+        &quot;w&quot;: &quot;unreviewed&quot;,
+        &quot;es&quot;: &quot;sin revisar&quot;,
+        &quot;ipa&quot;: &quot;/ˌʌnrɪˈvjuːd/&quot;,
+        &quot;pos&quot;: &quot;adj.&quot;
+      }
+    ],
+    &quot;slow_rate&quot;: 0.85,
+    &quot;pass_threshold&quot;: 80,
+    &quot;audio_models&quot;: [
+      &quot;en-IN&quot;,
+      &quot;en-US&quot;,
+      &quot;en-GB&quot;,
+      &quot;en-AU&quot;
+    ]
+  },
+  {
+    &quot;id&quot;: &quot;sp-c1-u2-l1-e2&quot;,
+    &quot;type&quot;: &quot;read-aloud&quot;,
+    &quot;prompt_es&quot;: &quot;Lee en voz alta el relato cronológico de Marcus sobre la caída.&quot;,
+    &quot;target_en&quot;: &quot;Within four minutes of the schema change, connection pools saturated across all checkout nodes, causing cascading timeouts that lasted forty-seven minutes.&quot;,
+    &quot;accent&quot;: &quot;en-US&quot;,
+    &quot;ipa&quot;: &quot;/wɪˈðɪn fɔːr ˈmɪnɪts əv ðə ˈskiːmə tʃeɪndʒ kəˈnekʃən puːlz ˈsætʃəreɪtɪd əˈkrɒs ɔːl ˈtʃekaʊt noʊdz ˈkɔːzɪŋ kæˈskeɪdɪŋ ˈtaɪmaʊts ðæt ˈlæstɪd ˈfɔːrti ˈsevən ˈmɪnɪts/&quot;,
+    &quot;hints_es&quot;: &quot;Acentúa «SATurated» y «casCADing»; pronuncia «schema» como /ˈskiːmə/.&quot;,
+    &quot;vocab&quot;: [
+      {
+        &quot;w&quot;: &quot;saturated&quot;,
+        &quot;es&quot;: &quot;se saturaron&quot;,
+        &quot;ipa&quot;: &quot;/ˈsætʃəreɪtɪd/&quot;,
+        &quot;pos&quot;: &quot;verbo&quot;
+      },
+      {
+        &quot;w&quot;: &quot;cascading&quot;,
+        &quot;es&quot;: &quot;en cascada&quot;,
+        &quot;ipa&quot;: &quot;/kæˈskeɪdɪŋ/&quot;,
+        &quot;pos&quot;: &quot;adj.&quot;
+      }
+    ],
+    &quot;slow_rate&quot;: 0.85,
+    &quot;pass_threshold&quot;: 80,
+    &quot;audio_models&quot;: [
+      &quot;en-US&quot;,
+      &quot;en-IN&quot;,
+      &quot;en-GB&quot;,
+      &quot;en-AU&quot;
+    ]
+  },
+  {
+    &quot;id&quot;: &quot;sp-c1-u2-l1-e3&quot;,
+    &quot;type&quot;: &quot;minimal-pair&quot;,
+    &quot;prompt_es&quot;: &quot;Distingue «fault» (culpa/falla) de «false» (falso) en una revisión técnica.&quot;,
+    &quot;target_en&quot;: &quot;Blaming an individual operator is a false shortcut; the real fault lay in missing automated lock-timeout checks inside our deployment pipeline.&quot;,
+    &quot;accent&quot;: &quot;en-GB&quot;,
+    &quot;ipa&quot;: &quot;/ˈbleɪmɪŋ ən ˌɪndɪˈvɪdʒuəl ˈɒpəreɪtər ɪz ə fɔːls ˈʃɔːrtkʌt ðə rɪəl fɔːlt leɪ ɪn ˈmɪsɪŋ ˈɔːtəmeɪtɪd lɒk ˈtaɪmaʊt tʃeks ɪnˈsaɪd aʊər dɪˈplɔɪmənt ˈpaɪplaɪn/&quot;,
+    &quot;hints_es&quot;: &quot;Cierra «false» con /s/ y «fault» con /t/ nítida.&quot;,
+    &quot;vocab&quot;: [
+      {
+        &quot;w&quot;: &quot;shortcut&quot;,
+        &quot;es&quot;: &quot;atajo&quot;,
+        &quot;ipa&quot;: &quot;/ˈʃɔːrtkʌt/&quot;,
+        &quot;pos&quot;: &quot;sust.&quot;
+      },
+      {
+        &quot;w&quot;: &quot;pipeline&quot;,
+        &quot;es&quot;: &quot;flujo de despliegue&quot;,
+        &quot;ipa&quot;: &quot;/ˈpaɪplaɪn/&quot;,
+        &quot;pos&quot;: &quot;sust.&quot;
+      }
+    ],
+    &quot;slow_rate&quot;: 0.85,
+    &quot;pass_threshold&quot;: 80,
+    &quot;audio_models&quot;: [
+      &quot;en-GB&quot;,
+      &quot;en-IN&quot;,
+      &quot;en-US&quot;,
+      &quot;en-AU&quot;
+    ],
+    &quot;pairs&quot;: [
+      &quot;fault&quot;,
+      &quot;false&quot;
+    ]
+  },
+  {
+    &quot;id&quot;: &quot;sp-c1-u2-l1-e4&quot;,
+    &quot;type&quot;: &quot;shadowing&quot;,
+    &quot;prompt_es&quot;: &quot;Imita al instante la perspectiva de producto de Gareth.&quot;,
+    &quot;target_en&quot;: &quot;From the customer perspective, clear status updates every ten minutes matter almost as much as the technical fix because silence amplifies frustration.&quot;,
+    &quot;accent&quot;: &quot;en-GB&quot;,
+    &quot;ipa&quot;: &quot;/frəm ðə ˈkʌstəmər pərˈspektɪv klɪr ˈsteɪtəs ˈʌpdeɪts ˈevri ten ˈmɪnɪts ˈmætər ˈɔːlmoʊst əz mʌtʃ əz ðə ˈteknɪkl fɪks bɪˈkɒz ˈsaɪləns ˈæmplɪfaɪz frʌˈstreɪʃən/&quot;,
+    &quot;hints_es&quot;: &quot;Acentúa «AMplifies» y «frusTRAtion».&quot;,
+    &quot;vocab&quot;: [
+      {
+        &quot;w&quot;: &quot;amplifies&quot;,
+        &quot;es&quot;: &quot;amplifica&quot;,
+        &quot;ipa&quot;: &quot;/ˈæmplɪfaɪz/&quot;,
+        &quot;pos&quot;: &quot;verbo&quot;
+      },
+      {
+        &quot;w&quot;: &quot;frustration&quot;,
+        &quot;es&quot;: &quot;frustración&quot;,
+        &quot;ipa&quot;: &quot;/frʌˈstreɪʃən/&quot;,
+        &quot;pos&quot;: &quot;sust.&quot;
+      }
+    ],
+    &quot;slow_rate&quot;: 0.85,
+    &quot;pass_threshold&quot;: 80,
+    &quot;audio_models&quot;: [
+      &quot;en-GB&quot;,
+      &quot;en-US&quot;,
+      &quot;en-IN&quot;,
+      &quot;en-AU&quot;
+    ]
+  },
+  {
+    &quot;id&quot;: &quot;sp-c1-u2-l1-e5&quot;,
+    &quot;type&quot;: &quot;stress-intonation&quot;,
+    &quot;prompt_es&quot;: &quot;Enfatiza las dos salvaguardas concretas acordadas para evitar reincidencia.&quot;,
+    &quot;target_en&quot;: &quot;Starting Monday, every database migration will require dual peer approval plus an automatic dry run against anonymized production snapshots before execution.&quot;,
+    &quot;accent&quot;: &quot;en-IN&quot;,
+    &quot;ipa&quot;: &quot;/ˈstɑːrtɪŋ ˈmʌndeɪ ˈevri ˈdeɪtəbeɪs maɪˈɡreɪʃən wɪl rɪˈkwaɪər ˈdjuːəl pɪr əˈpruːvl plʌs ən ˌɔːtəˈmætɪk draɪ rʌn əˈɡenst əˈnɒnɪmaɪzd prəˈdʌkʃən ˈsnæpʃɒts bɪˈfɔːr ˌeksɪˈkjuːʃən/&quot;,
+    &quot;hints_es&quot;: &quot;Acentúa «DUal peer apPROval» y «aNONymized».&quot;,
+    &quot;vocab&quot;: [
+      {
+        &quot;w&quot;: &quot;dry run&quot;,
+        &quot;es&quot;: &quot;simulacro / prueba en seco&quot;,
+        &quot;ipa&quot;: &quot;/draɪ rʌn/&quot;,
+        &quot;pos&quot;: &quot;sust.&quot;
+      },
+      {
+        &quot;w&quot;: &quot;snapshots&quot;,
+        &quot;es&quot;: &quot;instantáneas&quot;,
+        &quot;ipa&quot;: &quot;/ˈsnæpʃɒts/&quot;,
+        &quot;pos&quot;: &quot;sust.&quot;
+      }
+    ],
+    &quot;slow_rate&quot;: 0.85,
+    &quot;pass_threshold&quot;: 80,
+    &quot;audio_models&quot;: [
+      &quot;en-IN&quot;,
+      &quot;en-GB&quot;,
+      &quot;en-US&quot;,
+      &quot;en-AU&quot;
+    ]
+  },
+  {
+    &quot;id&quot;: &quot;sp-c1-u2-l1-e6&quot;,
+    &quot;type&quot;: &quot;translate-say&quot;,
+    &quot;prompt_es&quot;: &quot;Di en inglés: «Si un error humano puede tumbar producción con un solo clic, el problema real es de diseño del sistema.»&quot;,
+    &quot;target_en&quot;: &quot;If a single human mistake can bring down production with one click, the underlying flaw is a system design gap rather than negligence.&quot;,
+    &quot;accent&quot;: &quot;en-US&quot;,
+    &quot;ipa&quot;: &quot;/ɪf ə ˈsɪŋɡl ˈhjuːmən mɪˈsteɪk kən brɪŋ daʊn prəˈdʌkʃən wɪð wʌn klɪk ðə ˌʌndərˈlaɪɪŋ flɔː ɪz ə ˈsɪstəm dɪˈzaɪn ɡæp ˈræðər ðæn ˈneɡlɪdʒəns/&quot;,
+    &quot;hints_es&quot;: &quot;Acentúa «underLYing» y «NEGligence».&quot;,
+    &quot;vocab&quot;: [
+      {
+        &quot;w&quot;: &quot;underlying&quot;,
+        &quot;es&quot;: &quot;subyacente&quot;,
+        &quot;ipa&quot;: &quot;/ˌʌndərˈlaɪɪŋ/&quot;,
+        &quot;pos&quot;: &quot;adj.&quot;
+      },
+      {
+        &quot;w&quot;: &quot;negligence&quot;,
+        &quot;es&quot;: &quot;negligencia&quot;,
+        &quot;ipa&quot;: &quot;/ˈneɡlɪdʒəns/&quot;,
+        &quot;pos&quot;: &quot;sust.&quot;
+      }
+    ],
+    &quot;slow_rate&quot;: 0.85,
+    &quot;pass_threshold&quot;: 80,
+    &quot;audio_models&quot;: [
+      &quot;en-US&quot;,
+      &quot;en-GB&quot;,
+      &quot;en-IN&quot;,
+      &quot;en-AU&quot;
+    ],
+    &quot;accepted_variants&quot;: [
+      &quot;If a single human mistake can bring down production with one click, the underlying flaw is a system design gap rather than negligence.|If one human mistake can take down production with a single click, the real issue is system design rather than negligence.&quot;
+    ]
+  },
+  {
+    &quot;id&quot;: &quot;sp-c1-u2-l1-e7&quot;,
+    &quot;type&quot;: &quot;roleplay&quot;,
+    &quot;prompt_es&quot;: &quot;Gareth pide una medida que reduzca el tiempo de recuperación si vuelve a fallar. Propón alertas tempranas y rollback automático.&quot;,
+    &quot;target_en&quot;: &quot;Adding automated latency alerts alongside one-click rollback scripts should cut recovery time from forty-seven minutes down to under five.&quot;,
+    &quot;accent&quot;: &quot;en-IN&quot;,
+    &quot;ipa&quot;: &quot;/ˈædɪŋ ˈɔːtəmeɪtɪd ˈleɪtənsi əˈlɜːrts əˈlɒŋsaɪd wʌn klɪk ˈroʊlbæk skrɪpts ʃʊd kʌt rɪˈkʌvəri taɪm frəm ˈfɔːrti ˈsevən ˈmɪnɪts daʊn tə ˈʌndər faɪv/&quot;,
+    &quot;hints_es&quot;: &quot;Contrasta «FORty-seven minutes» con «UNder five».&quot;,
+    &quot;vocab&quot;: [
+      {
+        &quot;w&quot;: &quot;latency&quot;,
+        &quot;es&quot;: &quot;latencia&quot;,
+        &quot;ipa&quot;: &quot;/ˈleɪtənsi/&quot;,
+        &quot;pos&quot;: &quot;sust.&quot;
+      },
+      {
+        &quot;w&quot;: &quot;recovery&quot;,
+        &quot;es&quot;: &quot;recuperación&quot;,
+        &quot;ipa&quot;: &quot;/rɪˈkʌvəri/&quot;,
+        &quot;pos&quot;: &quot;sust.&quot;
+      }
+    ],
+    &quot;slow_rate&quot;: 0.85,
+    &quot;pass_threshold&quot;: 80,
+    &quot;audio_models&quot;: [
+      &quot;en-IN&quot;,
+      &quot;en-US&quot;,
+      &quot;en-GB&quot;,
+      &quot;en-AU&quot;
+    ],
+    &quot;partner_line_en&quot;: &quot;If a similar lock ever happens again, how do we shorten our recovery time?&quot;,
+    &quot;partner_line_es&quot;: &quot;Si vuelve a ocurrir un bloqueo similar, ¿cómo acortamos el tiempo de recuperación?&quot;,
+    &quot;expected_keywords&quot;: [
+      &quot;alerts&quot;,
+      &quot;rollback&quot;
+    ]
+  },
+  {
+    &quot;id&quot;: &quot;sp-c1-u2-l1-e8&quot;,
+    &quot;type&quot;: &quot;answer&quot;,
+    &quot;prompt_es&quot;: &quot;Explica por qué los postmortems sin culpas mejoran la confiabilidad a largo plazo.&quot;,
+    &quot;target_en&quot;: &quot;When engineers aren&#x27;t afraid of punishment, they share honest timeline details early, allowing teams to fix fragile tooling before bigger outages happen.&quot;,
+    &quot;accent&quot;: &quot;en-AU&quot;,
+    &quot;ipa&quot;: &quot;/wen ˌendʒɪˈnɪrz ɑːrnt əˈfreɪd əv ˈpʌnɪʃmənt ðeɪ ʃer ˈɒnɪst ˈtaɪmlaɪn ˈdiːteɪlz ˈɜːrli əˈlaʊɪŋ tiːmz tə fɪks ˈfrædʒaɪl ˈtuːlɪŋ bɪˈfɔːr ˈbɪɡər ˈaʊtɪdʒɪz ˈhæpən/&quot;,
+    &quot;hints_es&quot;: &quot;Acentúa «PUNishment», «FRAGile» y «OUtages».&quot;,
+    &quot;vocab&quot;: [
+      {
+        &quot;w&quot;: &quot;fragile&quot;,
+        &quot;es&quot;: &quot;frágil&quot;,
+        &quot;ipa&quot;: &quot;/ˈfrædʒaɪl/&quot;,
+        &quot;pos&quot;: &quot;adj.&quot;
+      },
+      {
+        &quot;w&quot;: &quot;outages&quot;,
+        &quot;es&quot;: &quot;caídas / interrupciones&quot;,
+        &quot;ipa&quot;: &quot;/ˈaʊtɪdʒɪz/&quot;,
+        &quot;pos&quot;: &quot;sust.&quot;
+      }
+    ],
+    &quot;slow_rate&quot;: 0.85,
+    &quot;pass_threshold&quot;: 80,
+    &quot;audio_models&quot;: [
+      &quot;en-AU&quot;,
+      &quot;en-GB&quot;,
+      &quot;en-US&quot;,
+      &quot;en-IN&quot;
+    ],
+    &quot;expected_keywords&quot;: [
+      &quot;honest&quot;,
+      &quot;tooling&quot;
+    ]
+  }
+]'
+        ></div>
+
+        <section class="speaking-self-check" aria-label="Autoevaluación final">
+          <h2>Autoevaluación final</h2>
+          <ul>
+            <li>¿Mantuviste un tono objetivo y no punitivo al describir el error humano como síntoma sistémico?</li>
+            <li>¿Acentuaste «safe-guards», «autoMAted» y «reSILience»?</li>
+            <li>¿Articulaste las acciones preventivas con verbos de diseño concretos?</li>
+          </ul>
+        </section>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

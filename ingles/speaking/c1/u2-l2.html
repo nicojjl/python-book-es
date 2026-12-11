@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inglés · Speaking C1 · Deuda técnica y migraciones</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="../../css/themes.css" />
+  <link rel="stylesheet" href="../../css/base.css" />
+  <link rel="stylesheet" href="../../css/speaking.css" />
+  <script defer src="../../js/storage.js"></script>
+  <script defer src="../../js/eval.js"></script>
+  <script defer src="../../js/tts-voices.js"></script>
+  <script defer src="../../js/speech-recognition.js"></script>
+  <script defer src="../../js/speaking-score.js"></script>
+  <script defer src="../../js/speaking-engine.js"></script>
+</head>
+<body data-speaking-standalone>
+  <main class="reading-main">
+    <article class="lesson-article">
+      <div class="speaking-lesson" data-speaking-lesson="speaking-c1-u2-l2">
+        <header class="lesson-header">
+          <p class="stage-badge">Speaking · C1 · Acentos modelo en-IE, en-AU, en-GB y en-US</p>
+          <h1>Entrevista sobre deuda técnica y migraciones de arquitectura</h1>
+          <p>Reutiliza la entrevista de Rory a Tamsin: defiende migraciones incrementales frente a reescrituras totales usando metáforas claras y tono ejecutivo.</p>
+        </header>
+
+        <div
+          data-speaking-session
+          data-pass-threshold="80"
+          data-exercises='[
+  {
+    &quot;id&quot;: &quot;sp-c1-u2-l2-e1&quot;,
+    &quot;type&quot;: &quot;repeat&quot;,
+    &quot;prompt_es&quot;: &quot;Escucha la advertencia de Tamsin sobre reescribir sistemas desde cero y repite.&quot;,
+    &quot;target_en&quot;: &quot;Freezing new features for eighteen months to rewrite a nine-year-old monolith almost always stalls business momentum while reproducing legacy bugs under a shinier interface.&quot;,
+    &quot;accent&quot;: &quot;en-AU&quot;,
+    &quot;ipa&quot;: &quot;/ˈfriːzɪŋ njuː ˈfiːtʃərz fər ˌeɪˈtiːn mʌnθs tə ˌriːˈraɪt ə naɪn jɪr oʊld ˈmɒnəlɪθ ˈɔːlmoʊst ˈɔːlweɪz stɔːlz ˈbɪznəs məˈmentəm waɪl ˌriːprəˈduːsɪŋ ˈleɡəsi bʌɡz ˈʌndər ə ˈʃaɪniər ˈɪntərfeɪs/&quot;,
+    &quot;hints_es&quot;: &quot;Acentúa «MONolith», «moMENtum» y «LEGacy».&quot;,
+    &quot;vocab&quot;: [
+      {
+        &quot;w&quot;: &quot;monolith&quot;,
+        &quot;es&quot;: &quot;monolito&quot;,
+        &quot;ipa&quot;: &quot;/ˈmɒnəlɪθ/&quot;,
+        &quot;pos&quot;: &quot;sust.&quot;
+      },
+      {
+        &quot;w&quot;: &quot;stalls&quot;,
+        &quot;es&quot;: &quot;estanca&quot;,
+        &quot;ipa&quot;: &quot;/stɔːlz/&quot;,
+        &quot;pos&quot;: &quot;verbo&quot;
+      }
+    ],
+    &quot;slow_rate&quot;: 0.85,
+    &quot;pass_threshold&quot;: 80,
+    &quot;audio_models&quot;: [
+      &quot;en-AU&quot;,
+      &quot;en-IE&quot;,
+      &quot;en-GB&quot;,
+      &quot;en-US&quot;
+    ]
+  },
+  {
+    &quot;id&quot;: &quot;sp-c1-u2-l2-e2&quot;,
+    &quot;type&quot;: &quot;read-aloud&quot;,
+    &quot;prompt_es&quot;: &quot;Lee en voz alta describiendo una extracción gradual de módulos.&quot;,
+    &quot;target_en&quot;: &quot;Instead, we carved out billing first behind a clean API boundary, allowing traffic to shift gradually while keeping the core product shipping weekly.&quot;,
+    &quot;accent&quot;: &quot;en-IE&quot;,
+    &quot;ipa&quot;: &quot;/ɪnˈsted wiː kɑːrvd aʊt ˈbɪlɪŋ fɜːrst bɪˈhaɪnd ə kliːn eɪ piː aɪ ˈbaʊndəri əˈlaʊɪŋ ˈtræfɪk tə ʃɪft ˈɡrædʒuəli waɪl ˈkiːpɪŋ ðə kɔːr ˈprɒdʌkt ˈʃɪpɪŋ ˈwiːkli/&quot;,
+    &quot;hints_es&quot;: &quot;Enlaza «carved_out» y acentúa «BOUNDary» y «GRADually».&quot;,
+    &quot;vocab&quot;: [
+      {
+        &quot;w&quot;: &quot;carved out&quot;,
+        &quot;es&quot;: &quot;extrajo / separó&quot;,
+        &quot;ipa&quot;: &quot;/kɑːrvd aʊt/&quot;,
+        &quot;pos&quot;: &quot;verbo&quot;
+      },
+      {
+        &quot;w&quot;: &quot;boundary&quot;,
+        &quot;es&quot;: &quot;límite / frontera&quot;,
+        &quot;ipa&quot;: &quot;/ˈbaʊndəri/&quot;,
+        &quot;pos&quot;: &quot;sust.&quot;
+      }
+    ],
+    &quot;slow_rate&quot;: 0.85,
+    &quot;pass_threshold&quot;: 80,
+    &quot;audio_models&quot;: [
+      &quot;en-IE&quot;,
+      &quot;en-AU&quot;,
+      &quot;en-GB&quot;,
+      &quot;en-US&quot;
+    ]
+  },
+  {
+    &quot;id&quot;: &quot;sp-c1-u2-l2-e3&quot;,
+    &quot;type&quot;: &quot;minimal-pair&quot;,
+    &quot;prompt_es&quot;: &quot;Distingue «debt» (deuda) de «dead» (muerto) en una conversación de ingeniería.&quot;,
+    &quot;target_en&quot;: &quot;Ignoring technical debt doesn&#x27;t leave code dead and harmless; it quietly compounds interest every time a team touches a fragile module.&quot;,
+    &quot;accent&quot;: &quot;en-US&quot;,
+    &quot;ipa&quot;: &quot;/ɪɡˈnɔːrɪŋ ˈteknɪkl det ˈdʌznt liːv koʊd ded ənd ˈhɑːrmləs ɪt ˈkwaɪətli ˈkɒmpaʊndz ˈɪntrəst ˈevri taɪm ə tiːm ˈtʌtʃɪz ə ˈfrædʒaɪl ˈmɒdjuːl/&quot;,
+    &quot;hints_es&quot;: &quot;La «b» de «debt» es muda (/det/); «dead» cierra en /d/ (/ded/).&quot;,
+    &quot;vocab&quot;: [
+      {
+        &quot;w&quot;: &quot;debt&quot;,
+        &quot;es&quot;: &quot;deuda&quot;,
+        &quot;ipa&quot;: &quot;/det/&quot;,
+        &quot;pos&quot;: &quot;sust.&quot;
+      },
+      {
+        &quot;w&quot;: &quot;compounds&quot;,
+        &quot;es&quot;: &quot;multiplica / acumula&quot;,
+        &quot;ipa&quot;: &quot;/ˈkɒmpaʊndz/&quot;,
+        &quot;pos&quot;: &quot;verbo&quot;
+      }
+    ],
+    &quot;slow_rate&quot;: 0.85,
+    &quot;pass_threshold&quot;: 80,
+    &quot;audio_models&quot;: [
+      &quot;en-US&quot;,
+      &quot;en-GB&quot;,
+      &quot;en-AU&quot;,
+      &quot;en-IE&quot;
+    ],
+    &quot;pairs&quot;: [
+      &quot;debt&quot;,
+      &quot;dead&quot;
+    ]
+  },
+  {
+    &quot;id&quot;: &quot;sp-c1-u2-l2-e4&quot;,
+    &quot;type&quot;: &quot;shadowing&quot;,
+    &quot;prompt_es&quot;: &quot;Imita al instante la pregunta estratégica de Rory sobre presupuesto.&quot;,
+    &quot;target_en&quot;: &quot;How do you persuade non-technical stakeholders to fund refactoring when they&#x27;re naturally focused on visible quarterly features?&quot;,
+    &quot;accent&quot;: &quot;en-IE&quot;,
+    &quot;ipa&quot;: &quot;/haʊ duː juː pərˈsweɪd nɒn ˈteknɪkl ˈsteɪkhoʊldərz tə fʌnd ˌriːˈfæktərɪŋ wen ðer ˈnætʃrəli ˈfoʊkəst ɒn ˈvɪzəbl ˈkwɔːrtərli ˈfiːtʃərz/&quot;,
+    &quot;hints_es&quot;: &quot;Acentúa «perSUADE», «STAKEholders» y «reFACtoring».&quot;,
+    &quot;vocab&quot;: [
+      {
+        &quot;w&quot;: &quot;persuade&quot;,
+        &quot;es&quot;: &quot;persuadir&quot;,
+        &quot;ipa&quot;: &quot;/pərˈsweɪd/&quot;,
+        &quot;pos&quot;: &quot;verbo&quot;
+      },
+      {
+        &quot;w&quot;: &quot;stakeholders&quot;,
+        &quot;es&quot;: &quot;interesados / directivos&quot;,
+        &quot;ipa&quot;: &quot;/ˈsteɪkhoʊldərz/&quot;,
+        &quot;pos&quot;: &quot;sust.&quot;
+      }
+    ],
+    &quot;slow_rate&quot;: 0.85,
+    &quot;pass_threshold&quot;: 80,
+    &quot;audio_models&quot;: [
+      &quot;en-IE&quot;,
+      &quot;en-AU&quot;,
+      &quot;en-GB&quot;,
+      &quot;en-US&quot;
+    ]
+  },
+  {
+    &quot;id&quot;: &quot;sp-c1-u2-l2-e5&quot;,
+    &quot;type&quot;: &quot;stress-intonation&quot;,
+    &quot;prompt_es&quot;: &quot;Enfatiza cómo traducir deuda técnica a impacto de negocio.&quot;,
+    &quot;target_en&quot;: &quot;Rather than asking for a generic cleanup sprint, tie every architectural improvement directly to faster onboarding, lower cloud costs, or fewer customer incidents.&quot;,
+    &quot;accent&quot;: &quot;en-GB&quot;,
+    &quot;ipa&quot;: &quot;/ˈræðər ðæn ˈɑːskɪŋ fər ə dʒəˈnerɪk ˈkliːnʌp sprɪnt taɪ ˈevri ˌɑːrkɪˈtektʃərəl ɪmˈpruːvmənt dəˈrektli tə ˈfæstər ˈɒnbɔːrdɪŋ ˈloʊər klaʊd kɒsts ɔːr ˈfjuːər ˈkʌstəmər ˈɪnsɪdənts/&quot;,
+    &quot;hints_es&quot;: &quot;Marca el ritmo de los tres beneficios: «FASTer», «LOWer», «FEWer».&quot;,
+    &quot;vocab&quot;: [
+      {
+        &quot;w&quot;: &quot;generic&quot;,
+        &quot;es&quot;: &quot;genérico&quot;,
+        &quot;ipa&quot;: &quot;/dʒəˈnerɪk/&quot;,
+        &quot;pos&quot;: &quot;adj.&quot;
+      },
+      {
+        &quot;w&quot;: &quot;incidents&quot;,
+        &quot;es&quot;: &quot;incidentes&quot;,
+        &quot;ipa&quot;: &quot;/ˈɪnsɪdənts/&quot;,
+        &quot;pos&quot;: &quot;sust.&quot;
+      }
+    ],
+    &quot;slow_rate&quot;: 0.85,
+    &quot;pass_threshold&quot;: 80,
+    &quot;audio_models&quot;: [
+      &quot;en-GB&quot;,
+      &quot;en-AU&quot;,
+      &quot;en-US&quot;,
+      &quot;en-IE&quot;
+    ]
+  },
+  {
+    &quot;id&quot;: &quot;sp-c1-u2-l2-e6&quot;,
+    &quot;type&quot;: &quot;translate-say&quot;,
+    &quot;prompt_es&quot;: &quot;Di en inglés: «No toda deuda técnica merece pagarse de inmediato; lo crítico es aislar los cuellos de botella que frenan al equipo.»&quot;,
+    &quot;target_en&quot;: &quot;Not every piece of technical debt deserves immediate repayment; what truly matters is isolating the bottlenecks that slow down daily delivery.&quot;,
+    &quot;accent&quot;: &quot;en-AU&quot;,
+    &quot;ipa&quot;: &quot;/nɒt ˈevri piːs əv ˈteknɪkl det dɪˈzɜːrvz ɪˈmiːdiət ˌriːˈpeɪmənt wɒt ˈtruːli ˈmætərz ɪz ˈaɪsəleɪtɪŋ ðə ˈbɒtlneks ðæt sloʊ daʊn ˈdeɪli dɪˈlɪvəri/&quot;,
+    &quot;hints_es&quot;: &quot;Acentúa «rePAYment» y «Isolating».&quot;,
+    &quot;vocab&quot;: [
+      {
+        &quot;w&quot;: &quot;repayment&quot;,
+        &quot;es&quot;: &quot;pago / amortización&quot;,
+        &quot;ipa&quot;: &quot;/ˌriːˈpeɪmənt/&quot;,
+        &quot;pos&quot;: &quot;sust.&quot;
+      },
+      {
+        &quot;w&quot;: &quot;isolating&quot;,
+        &quot;es&quot;: &quot;aislando&quot;,
+        &quot;ipa&quot;: &quot;/ˈaɪsəleɪtɪŋ/&quot;,
+        &quot;pos&quot;: &quot;verbo&quot;
+      }
+    ],
+    &quot;slow_rate&quot;: 0.85,
+    &quot;pass_threshold&quot;: 80,
+    &quot;audio_models&quot;: [
+      &quot;en-AU&quot;,
+      &quot;en-GB&quot;,
+      &quot;en-US&quot;,
+      &quot;en-IE&quot;
+    ],
+    &quot;accepted_variants&quot;: [
+      &quot;Not every piece of technical debt deserves immediate repayment; what truly matters is isolating the bottlenecks that slow down daily delivery.|Not all technical debt needs immediate fixing; what matters is isolating the bottlenecks slowing down delivery.&quot;
+    ]
+  },
+  {
+    &quot;id&quot;: &quot;sp-c1-u2-l2-e7&quot;,
+    &quot;type&quot;: &quot;roleplay&quot;,
+    &quot;prompt_es&quot;: &quot;Rory pregunta cómo evitas que la migración quede a medias. Explica el uso de métricas de retiro.&quot;,
+    &quot;target_en&quot;: &quot;We track legacy route traffic weekly and schedule a firm sunset date so old code paths are actually deleted rather than abandoned indefinitely.&quot;,
+    &quot;accent&quot;: &quot;en-AU&quot;,
+    &quot;ipa&quot;: &quot;/wiː træk ˈleɡəsi ruːt ˈtræfɪk ˈwiːkli ənd ˈskedʒuːl ə fɜːrm ˈsʌnset deɪt soʊ oʊld koʊd pɑːθs ɑːr ˈæktʃuəli dɪˈliːtɪd ˈræðər ðæn əˈbændənd ɪnˈdefɪnətli/&quot;,
+    &quot;hints_es&quot;: &quot;Acentúa «SUNset», «deLEted» e «inDEFinitely».&quot;,
+    &quot;vocab&quot;: [
+      {
+        &quot;w&quot;: &quot;sunset date&quot;,
+        &quot;es&quot;: &quot;fecha de retiro&quot;,
+        &quot;ipa&quot;: &quot;/ˈsʌnset deɪt/&quot;,
+        &quot;pos&quot;: &quot;sust.&quot;
+      },
+      {
+        &quot;w&quot;: &quot;indefinitely&quot;,
+        &quot;es&quot;: &quot;indefinidamente&quot;,
+        &quot;ipa&quot;: &quot;/ɪnˈdefɪnətli/&quot;,
+        &quot;pos&quot;: &quot;adv.&quot;
+      }
+    ],
+    &quot;slow_rate&quot;: 0.85,
+    &quot;pass_threshold&quot;: 80,
+    &quot;audio_models&quot;: [
+      &quot;en-AU&quot;,
+      &quot;en-IE&quot;,
+      &quot;en-GB&quot;,
+      &quot;en-US&quot;
+    ],
+    &quot;partner_line_en&quot;: &quot;Many teams start migrating and end up maintaining two systems forever; how did you avoid that?&quot;,
+    &quot;partner_line_es&quot;: &quot;Muchos equipos empiezan a migrar y terminan manteniendo dos sistemas para siempre; ¿cómo lo evitaron?&quot;,
+    &quot;expected_keywords&quot;: [
+      &quot;traffic&quot;,
+      &quot;deleted&quot;
+    ]
+  },
+  {
+    &quot;id&quot;: &quot;sp-c1-u2-l2-e8&quot;,
+    &quot;type&quot;: &quot;answer&quot;,
+    &quot;prompt_es&quot;: &quot;Resume qué señal indica que un módulo sí requiere refactorización urgente.&quot;,
+    &quot;target_en&quot;: &quot;When minor bug fixes routinely break unrelated screens and take days of manual testing, decoupling that module becomes an urgent business priority.&quot;,
+    &quot;accent&quot;: &quot;en-US&quot;,
+    &quot;ipa&quot;: &quot;/wen ˈmaɪnər bʌɡ ˈfɪksɪz ruːˈtiːnli breɪk ˌʌnrɪˈleɪtɪd skriːnz ənd teɪk deɪz əv ˈmænjuəl ˈtestɪŋ diːˈkʌplɪŋ ðæt ˈmɒdjuːl bɪˈkʌmz ən ˈɜːrdʒənt ˈbɪznəs praɪˈɒrəti/&quot;,
+    &quot;hints_es&quot;: &quot;Acentúa «rouTINEly», «unreLAted» y «deCOUPling».&quot;,
+    &quot;vocab&quot;: [
+      {
+        &quot;w&quot;: &quot;decoupling&quot;,
+        &quot;es&quot;: &quot;desacoplar&quot;,
+        &quot;ipa&quot;: &quot;/diːˈkʌplɪŋ/&quot;,
+        &quot;pos&quot;: &quot;verbo&quot;
+      },
+      {
+        &quot;w&quot;: &quot;unrelated&quot;,
+        &quot;es&quot;: &quot;no relacionado&quot;,
+        &quot;ipa&quot;: &quot;/ˌʌnrɪˈleɪtɪd/&quot;,
+        &quot;pos&quot;: &quot;adj.&quot;
+      }
+    ],
+    &quot;slow_rate&quot;: 0.85,
+    &quot;pass_threshold&quot;: 80,
+    &quot;audio_models&quot;: [
+      &quot;en-US&quot;,
+      &quot;en-GB&quot;,
+      &quot;en-AU&quot;,
+      &quot;en-IE&quot;
+    ],
+    &quot;expected_keywords&quot;: [
+      &quot;break&quot;,
+      &quot;decoupling&quot;
+    ]
+  }
+]'
+        ></div>
+
+        <section class="speaking-self-check" aria-label="Autoevaluación final">
+          <h2>Autoevaluación final</h2>
+          <ul>
+            <li>¿Explicaste conceptos técnicos complejos con claridad ejecutiva para audiencias mixtas?</li>
+            <li>¿Contrastaste «incremental migration» frente a «big-bang rewrite»?</li>
+            <li>¿Acentuaste «ar-chi-TEC-tu-ral», «deCOUple» y «inCREmental»?</li>
+          </ul>
+        </section>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

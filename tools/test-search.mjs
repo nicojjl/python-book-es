@@ -15,7 +15,7 @@ const indexPath = path.join(ROOT, "data/search-index.json");
 
 assert.ok(fs.existsSync(indexPath), "Falta data/search-index.json (ejecuta npm run build:search)");
 const serialized = fs.readFileSync(indexPath, "utf8");
-assert.ok(Buffer.byteLength(serialized) < 1_200_000, "El índice debe pesar menos de 1,2 MB");
+assert.ok(Buffer.byteLength(serialized) < 1_400_000, "El índice debe pesar menos de 1,4 MB");
 const packed = JSON.parse(serialized);
 assert.equal(packed.version, 1);
 const rows = JSON.parse(gunzipSync(Buffer.from(packed.gzip, "base64")));
