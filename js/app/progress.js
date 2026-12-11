@@ -67,7 +67,6 @@
     els.progressSummary.textContent = `Python: ${count} / ${total} (${pct}%)`;
     const englishLessons = [...(ctx.inglesLessons || []), ...(ctx.listeningLessons || []), ...(ctx.speakingLessons || [])];
     window.ReadBookListening?.refreshProgress?.();
-    window.ReadBookSpeaking?.refreshProgress?.();
     const lessonIds = manifest?.englishLessonIds || {
       texto: (ctx.inglesLessons || []).map(({ lessonId }) => lessonId),
       listening: (ctx.listeningLessons || []).map(({ lessonId }) => lessonId),
@@ -85,12 +84,6 @@
       els.inglesProgressSummary.textContent = `Inglés: ${ingCount}/${ingTotal}`;
       els.inglesProgressPercent.textContent = `${percentage}%`;
       els.inglesProgressBar.style.width = `${percentage}%`;
-    }
-    if (els.speakingProgressSummary) {
-      const spIds = Array.isArray(lessonIds.speaking) ? lessonIds.speaking : [];
-      const spDoneSet = getInglesCompletedSet("speaking");
-      const spCount = spIds.filter((id) => spDoneSet.has(id)).length;
-      els.speakingProgressSummary.textContent = spIds.length ? `Speaking: ${spCount}/${spIds.length}` : "Speaking: —";
     }
     els.progressBar.style.width = `${pct}%`;
 

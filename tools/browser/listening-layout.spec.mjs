@@ -44,7 +44,7 @@ test("la portada muestra el progreso conjunto y herramientas con etiquetas breve
   await page.goto("./index.html");
   await expect(page.locator("#ingles-progress-summary")).toHaveText("Inglés: 2/341");
   await expect(page.locator("#ingles-progress-percent")).toHaveText("1%");
-  await expect(page.locator(".sidebar-course-stats")).toContainText("Speaking:");
+  await expect(page.locator(".sidebar-course-stats")).not.toContainText("Speaking:");
   const tools = page.locator(".sidebar-tools-content");
   await expect(tools.locator(".tool-tile")).toHaveCount(8);
   await expect(tools.getByRole("link", { name: "Glosario" })).toBeVisible();

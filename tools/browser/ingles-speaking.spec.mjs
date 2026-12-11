@@ -205,7 +205,7 @@ test("Speaking repeat/read-aloud evalúa palabras verde/amarillo/rojo, ficha acc
   await speed.getByRole("button", { name: "0.6×" }).click();
   await expect(speed.getByRole("button", { name: "0.6×" })).toHaveAttribute("aria-pressed", "true");
   await mainPanel.getByRole("button", { name: "Escuchar modelo" }).click();
-  await expect(card.locator(".speaking-vocab-list")).not.toContainText("[object HTMLSpanElement]");
+  await expect(card.locator(".speaking-vocab-list")).toHaveCount(0);
 
   // Re-evaluar y probar "Solo palabras rojas"
   await micBtn.click();
@@ -289,7 +289,7 @@ test("Flujo de práctica: 8 tipos, transcripción, lógica adaptativa, Leitner y
   await expect(card.locator(".sp-session-progress")).toBeVisible();
 
   await expect(card.locator(".sp-gamif-bar, .sp-sentence-progress, .speaking-type-badge, .speaking-prompt-es")).toHaveCount(0);
-  await expect(card.locator(".speaking-progress-row")).toContainText("Intentos: 0 · Mejor: 0%");
+  await expect(card.locator(".speaking-progress-row")).not.toContainText(/Intentos|Mejor/);
   const controls = card.locator(".speaking-controls");
   await controls.getByLabel("Volumen del modelo").click();
   await page.locator("body").press("m");
@@ -480,7 +480,7 @@ test("Fallback sin SpeechRecognition (con MediaRecorder y SpeechSynthesis): grab
   await expect(page.locator(".sp-summary")).toBeHidden();
 });
 
-test("Fallback sin SpeechRecognition, sin MediaRecorder y sin SpeechSynthesis muestra transcripción y vocabulario", async ({ page }) => {
+test("Fallback sin SpeechRecognition, sin MediaRecorder y sin SpeechSynthesis muestra la transcripción", async ({ page }) => {
   await page.addInitScript(() => {
     delete window.SpeechRecognition;
     delete window.webkitSpeechRecognition;
@@ -496,7 +496,7 @@ test("Fallback sin SpeechRecognition, sin MediaRecorder y sin SpeechSynthesis mu
   await expect(page.locator('[data-fallback-mode="record-compare"]')).toBeDisabled();
   await expect(page.locator(".sp-self-eval-box")).toBeVisible();
   await expect(page.locator(".sp-words")).toBeVisible();
-  await expect(page.locator(".speaking-vocab-list li").first()).toBeVisible();
+  await expect(page.locator(".speaking-vocab-list")).toHaveCount(0);
 });
 
 test("Permiso de micrófono denegado activa mensaje amable y modos alternativos", async ({ page }) => {
@@ -531,7 +531,7 @@ test("Permiso de micrófono denegado activa mensaje amable y modos alternativos"
   await expect(page.locator(".sp-fallback-msg")).toContainText("Chrome");
 });
 
-test("Con SpeechRecognition pero sin SpeechSynthesis muestra transcripción y vocabulario sin bloquear el micrófono", async ({ page }) => {
+test("Con SpeechRecognition pero sin SpeechSynthesis muestra la transcripción sin bloquear el micrófono", async ({ page }) => {
   await page.addInitScript(() => {
     class OkSpeechRec {
       start() {}
@@ -549,12 +549,12 @@ test("Con SpeechRecognition pero sin SpeechSynthesis muestra transcripción y vo
   await expect(page.locator(".sp-fallback-msg")).toContainText("síntesis de voz no está disponible");
   await expect(page.locator(".sp-mic-btn")).toBeEnabled();
   await expect(page.locator(".sp-words")).toBeVisible();
-  await expect(page.locator(".speaking-vocab-list li").first()).toBeVisible();
+  await expect(page.locator(".speaking-vocab-list")).toHaveCount(0);
 });
 
 test("Integración SPA: carga diferida, navegación anterior/siguiente, ruta desconocida, buscador y Mi progreso", async ({ page }) => {
   await page.goto("/#portada");
-  await expect(page.locator("#speaking-progress-summary")).toHaveText("Speaking: 0/61");
+  await expect(page.locator("#speaking-progress-summary")).toHaveCount(0);
   await expect(page.locator("#ingles-progress-summary")).toHaveText("Inglés: 0/341");
 
   const loadedBefore = await page.evaluate(() =>
@@ -950,12 +950,22 @@ test("Speaking A1–C2 comparte el diseño compacto en móvil", async ({ page })
     await page.goto("/ingles/speaking/" + level + "/u1-l1.html");
     const card = page.locator(".speaking-card");
     await expect(card.locator(".sp-session-progress")).toBeVisible();
-    await expect(card.locator(".speaking-progress-row")).toContainText("Intentos:");
+    await expect(card.locator(".speaking-progress-row")).not.toContainText(/Intentos|Mejor/);
+    await expect(page.locator(".speaking-self-check, .speaking-ipa, .speaking-vocab-list")).toHaveCount(0);
     await expect(card.locator(".speaking-input-row textarea")).toBeVisible();
     await expect(card.locator(".sp-sentence-progress, .sp-hint-btn, .sp-say-compare-btn, .sp-gamif-bar, .sp-session-summary")).toHaveCount(0);
-    const audio = card.getByRole("group", { name: "Audio del modelo" });
+    const audio = card.locator(".speaking-controls").getByRole("group", { name: "Audio del modelo" });
     await audio.getByLabel("Velocidad del modelo").click();
     await expect(audio.getByRole("group", { name: "Velocidad", exact: true }).getByRole("button")).toHaveText(["0.6×", "0.8×", "1×"]);
     expect(await card.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+    const progress = card.locator(".sp-session-progress");
+    const width = await progress.evaluate(node => ({ bar: node.clientWidth, row: node.parentElement.querySelector(".speaking-progress-row").clientWidth }));
+    expect(width.bar).toBe(width.row);
+    if (level === "a1") {
+      for (const [theme, color] of [["paper", "rgb(150, 63, 14)"], ["light", "rgb(9, 105, 218)"], ["coal", "rgb(250, 204, 21)"], ["ayu", "rgb(255, 180, 84)"]]) {
+        await page.evaluate(theme => { document.documentElement.dataset.theme = theme; }, theme);
+        await expect(progress).toHaveCSS("color", color);
+      }
+    }
   }
 });

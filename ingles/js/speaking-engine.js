@@ -224,7 +224,6 @@
 
   let activeAbort = null;
   let activeRecognizer = null;
-  let activeRefresh = null;
   const activeTimers = new Set();
 
   function el(doc, tag, attrs = {}, text = "") {
@@ -284,10 +283,6 @@
       activeAbort = null;
     }
     stopMediaAndSpeech();
-  }
-
-  function refreshProgress() {
-    if (typeof activeRefresh === "function") activeRefresh();
   }
 
   function splitSentences(text) {
@@ -508,8 +503,7 @@
     const progressRow = el(doc, "div", { className: "speaking-progress-row" });
     const counterSpan = el(doc, "span", { className: "sp-ex-counter" });
     const adaptiveBadge = el(doc, "span", { className: "sp-adaptive-badge", hidden: true }, "Repaso adaptativo");
-    const statusSpan = el(doc, "span", { role: "status", "aria-live": "polite" });
-    progressRow.append(counterSpan, adaptiveBadge, statusSpan);
+    progressRow.append(counterSpan, adaptiveBadge);
 
     const sessionProgressBar = el(doc, "progress", {
       className: "sp-session-progress",
@@ -522,7 +516,6 @@
     const taskContext = el(doc, "p", { className: "sp-task-context", hidden: true });
     const paragraphPreview = el(doc, "div", { className: "sp-paragraph-context", lang: "en", hidden: true });
     const wordsContainer = el(doc, "p", { className: "speaking-target-en sp-words", lang: "en" });
-    const targetIpa = el(doc, "p", { className: "speaking-ipa" });
     const translationRow = el(doc, "div", { className: "sp-translation-row" });
     const translationBtn = el(
       doc,
@@ -544,7 +537,6 @@
       paragraphPreview,
       wordsContainer,
       revealModelBtn,
-      targetIpa,
       translationRow
     );
 
@@ -611,8 +603,6 @@
     summaryActions.append(retryBtn, retryRedBtn, listenModelBtn, summaryNextBtn);
     summaryBox.append(feedbackEl, summaryStats, tipsList, summaryActions);
 
-    const vocabHeading = el(doc, "h3", {}, "Vocabulario clave");
-    const vocabList = el(doc, "ul", { className: "speaking-vocab-list" });
 
     const navRow = el(doc, "div", { className: "speaking-nav-row" });
     const prevBtn = el(doc, "button", { type: "button" }, "← Anterior");
@@ -703,8 +693,6 @@
       volumeMeter,
       privacyEl,
       summaryBox,
-      vocabHeading,
-      vocabList,
       navRow
     );
     const wordPopover = el(doc, "div", {
@@ -924,14 +912,6 @@
       }
     }
 
-    function updateCompletionBanner() {
-      const done = storage?.getSpeakingCompleted?.() || [];
-      const isDone = done.includes(lessonId);
-      const stats = storage?.getSpeakingStats?.()?.[lessonId];
-      statusSpan.textContent = `${isDone ? "✓ " : ""}Intentos: ${stats?.attempts || 0} · Mejor: ${stats?.bestScore || 0}%`;
-    }
-    activeRefresh = updateCompletionBanner;
-
     const mainSayPanel = createSayItPanel(doc, { signal });
     controlsRow.appendChild(mainSayPanel.element);
 
@@ -1119,7 +1099,7 @@
       }
       if (!hasSynthesis) {
         parts.push(
-          "La síntesis de voz no está disponible en este navegador; consulta la transcripción en inglés, la guía fonética y el vocabulario clave."
+          "La síntesis de voz no está disponible en este navegador; consulta la transcripción y abre la ficha de cada palabra."
         );
         wordsContainer.hidden = false;
         revealModelBtn.hidden = true;
@@ -1327,7 +1307,6 @@
           wordStats: result.wordStats,
           passThreshold: scoresByEx.size >= exercises.length ? lessonPassThreshold : 101,
         });
-        updateCompletionBanner();
         if (typeof onProgressChange === "function") onProgressChange();
       }
       return result;
@@ -1474,8 +1453,6 @@
       adaptiveBadge.hidden = !ex._isAdaptiveRetry;
       sessionProgressBar.max = String(sessionQueue.length);
       sessionProgressBar.value = String(currentIdx + 1);
-      targetIpa.textContent = ex.ipa ? `IPA: ${ex.ipa}` : "";
-      targetIpa.hidden = !ex.ipa;
 
       const translationText = ex.translation_es || ex.es || ex.prompt_es || "";
       translationBox.textContent = translationText;
@@ -1483,18 +1460,6 @@
       translationBtn.hidden = !translationText;
       translationBtn.setAttribute("aria-expanded", "false");
       translationBtn.textContent = "Mostrar traducción";
-
-      clearNode(vocabList);
-      const vocab = Array.isArray(ex.vocab) ? ex.vocab : [];
-      vocabHeading.hidden = vocabList.hidden = getEnvCapabilities().hasSynthesis || vocab.length === 0;
-      for (const v of vocab) {
-        const chip = el(doc, "li", { className: "speaking-vocab-chip" });
-        chip.append(
-          el(doc, "span", { lang: "en" }, v.w || ""),
-          ` (${v.pos || "pal."}) — ${v.es}${v.ipa ? ` ${v.ipa}` : ""}`,
-        );
-        vocabList.appendChild(chip);
-      }
 
       const caps = recMod?.capabilities
         ? recMod.capabilities()
@@ -1515,7 +1480,6 @@
       recCmpStatus.textContent = "";
       renderActiveTarget();
       updateFallbackUi();
-      updateCompletionBanner();
     }
 
     translationBtn.addEventListener(
@@ -1970,7 +1934,7 @@
     root.addEventListener("pagehide", stop, { signal });
 
     renderExercise();
-    return { stop, refreshProgress };
+    return { stop };
   }
 
   if (root.document && root.document.body?.hasAttribute("data-speaking-standalone")) {
@@ -1984,7 +1948,6 @@
   return {
     mount,
     stop,
-    refreshProgress,
     createSayItPanel,
   };
 });

@@ -156,6 +156,27 @@
   transition: border-color .15s ease, background-color .15s ease, color .15s ease;
 }
 
+.sp-session-progress {
+  appearance: none;
+  display: block;
+  inline-size: 100%;
+  block-size: .55rem;
+  margin-block: .4rem .75rem;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--border);
+  color: var(--accent);
+}
+
+[data-theme="coal"] .sp-session-progress {
+  color: var(--warn);
+}
+
+.sp-session-progress::-webkit-progress-bar { background: var(--border); }
+.sp-session-progress::-webkit-progress-value { background: currentColor; }
+.sp-session-progress::-moz-progress-bar { background: currentColor; }
+
 .sp-word[data-state="pending"],
 .sp-word.is-pending {
   border-color: var(--border);

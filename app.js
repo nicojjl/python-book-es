@@ -46,8 +46,7 @@
     progressBar: document.getElementById("progress-bar"),
     resetProgressBtn: document.getElementById("reset-progress-btn"),
     inglesProgressPercent: document.getElementById("ingles-progress-percent"),
-    inglesProgressBar: document.getElementById("ingles-progress-bar"),
-    speakingProgressSummary: document.getElementById("speaking-progress-summary")
+    inglesProgressBar: document.getElementById("ingles-progress-bar")
   };
 
   const ctx = (PyBook._ctx = {
