@@ -18,11 +18,20 @@
     warn: "mejorable",
     bad: "no se entendió",
     current: "palabra actual",
+    spoken: "leída, pendiente de evaluar",
     pending: "pendiente",
   });
 
-  const VALID_STATES = new Set(["ok", "warn", "bad", "current", "pending"]);
+  const VALID_STATES = new Set(["ok", "warn", "bad", "current", "pending", "spoken"]);
   const SVG_NS = "http://www.w3.org/2000/svg";
+  const COMMON_WORD_GLOSSES = Object.freeze({
+    a: "un; una", an: "un; una", the: "el; la; los; las", when: "cuándo; cuando",
+    where: "dónde; donde", what: "qué; lo que", who: "quién; quien", why: "por qué",
+    how: "cómo; como", which: "cuál; que", we: "nosotros; nosotras", they: "ellos; ellas",
+    us: "nos; nosotros", them: "los; las; les", it: "eso; lo; la", is: "es; está",
+    are: "son; están", was: "era; estaba; fue", were: "eran; estaban; fueron",
+    of: "de", to: "a; para", for: "para; por", as: "como; mientras",
+  });
 
   let lexiconPromise = null;
   let lexiconCache = null;
@@ -126,6 +135,8 @@
     "en-in": "Consonantes 't/d' retroflejas marcadas; ritmo silábico uniforme en cada palabra.",
   });
 
+  let nextAudioPanel = 0;
+
   function createSayItPanel(doc, opts = {}) {
     const voices = root.ReadBookVoices;
     const listener = opts.signal ? { signal: opts.signal } : undefined;
@@ -135,35 +146,54 @@
     let rate = 1;
     let previousVolume = "100";
     let handle;
-    const volumeMenu = el(doc, "details", { className: "sp-audio-menu" });
-    volumeMenu.append(el(doc, "summary", { "aria-label": "Volumen del modelo" }, "🔊"));
+    const panelId = ++nextAudioPanel;
+    const toolbar = el(doc, "div", { className: "sp-audio-toolbar" });
     const volume = el(doc, "input", { type: "range", min: "0", max: "100", value: "100", "aria-label": "Volumen" });
     const volumeValue = el(doc, "output", { "aria-hidden": "true" }, "100%");
+    const volumeMenu = el(doc, "div", { className: "sp-audio-options sp-audio-volume", hidden: true });
     volumeMenu.append(volume, volumeValue);
     volume.addEventListener("input", () => { volumeValue.textContent = volume.value + "%"; }, listener);
 
-    const speedMenu = el(doc, "details", { className: "sp-audio-menu" });
-    speedMenu.append(el(doc, "summary", { "aria-label": "Velocidad del modelo" }, "⏩"));
-    const speed = el(doc, "select", { "aria-label": "Velocidad" });
-    for (const option of [0.6, 0.8, 1]) speed.append(el(doc, "option", { value: option }, option + "×"));
-    speed.value = "1";
-    speed.addEventListener("change", () => { rate = Number(speed.value); }, listener);
-    speedMenu.append(speed);
+    const speedMenu = el(doc, "div", { className: "sp-audio-options sp-audio-speed", role: "group", "aria-label": "Velocidad", hidden: true });
+    for (const option of [0.6, 0.8, 1]) {
+      const button = el(doc, "button", { type: "button", "aria-pressed": String(option === rate) }, option + "×");
+      button.addEventListener("click", () => {
+        rate = option;
+        for (const control of speedMenu.children) control.setAttribute("aria-pressed", String(control === button));
+      }, listener);
+      speedMenu.append(button);
+    }
 
+    const menus = [
+      [volumeMenu, "volumen", "Volumen del modelo", "🔊"],
+      [speedMenu, "velocidad", "Velocidad del modelo", "⏩"],
+    ].map(([menu, key, label, icon]) => {
+      menu.id = "sp-audio-" + key + "-" + panelId;
+      const button = el(doc, "button", { type: "button", "aria-label": label, "aria-controls": menu.id, "aria-expanded": "false" }, icon);
+      toolbar.append(button);
+      return { menu, button };
+    });
+    for (const entry of menus) {
+      entry.button.addEventListener("click", () => {
+        const opening = entry.menu.hidden;
+        for (const { menu, button } of menus) {
+          menu.hidden = !opening || menu !== entry.menu;
+          button.setAttribute("aria-expanded", String(!menu.hidden));
+        }
+        opts.onLayout?.();
+      }, listener);
+    }
     const playBtn = el(doc, "button", { type: "button", className: "sp-say-play-btn", "aria-label": "Escuchar modelo" }, "🎧");
-    const stopBtn = el(doc, "button", { type: "button", className: "sp-say-stop-btn", "aria-label": "Detener audio", hidden: true }, "⏹");
-    panel.append(volumeMenu, speedMenu, playBtn, stopBtn);
+    toolbar.append(playBtn);
+    panel.append(toolbar, volumeMenu, speedMenu);
     function stop() {
       handle?.cancel?.();
       handle = null;
-      stopBtn.hidden = true;
     }
     function play({ onEnd } = {}) {
       stop();
       if (!targetText || !voices?.speakText) return null;
-      stopBtn.hidden = false;
       function done() {
-        stopBtn.hidden = true;
         handle = null;
       }
       handle = voices.speakText(targetText, {
@@ -174,7 +204,6 @@
       return handle;
     }
     playBtn.addEventListener("click", () => play(), listener);
-    stopBtn.addEventListener("click", stop, listener);
     return {
       element: panel, play, stop,
       update({ text, defaultAccent }) {
@@ -386,7 +415,7 @@
       else span.removeAttribute("data-heard");
     }
 
-    if (state === "ok" || state === "warn" || state === "bad") {
+    if (state !== "spoken" && state !== "current") {
       span.setAttribute("tabindex", "0");
       span.setAttribute("role", "button");
       span.setAttribute("aria-haspopup", "dialog");
@@ -436,7 +465,8 @@
     let sentences = [];
     let activeTargetText = "";
     let redOnlyWords = null;
-    let singleWordDrill = null;
+    let recording = false;
+    let evaluateOnStop = false;
     let wordSpans = [];
     let activePopoverAnchor = null;
     let popCloseTimer = null;
@@ -490,10 +520,6 @@
 
     const targetBox = el(doc, "div", { className: "speaking-target-box" });
     const taskContext = el(doc, "p", { className: "sp-task-context", hidden: true });
-    const drillBanner = el(doc, "div", { className: "sp-word-drill-banner", hidden: true });
-    const drillBannerText = el(doc, "span", { className: "sp-word-drill-text" });
-    const drillExitBtn = el(doc, "button", { type: "button", className: "sp-word-drill-exit" }, "Volver a la frase");
-    drillBanner.append(drillBannerText, drillExitBtn);
     const paragraphPreview = el(doc, "div", { className: "sp-paragraph-context", lang: "en", hidden: true });
     const wordsContainer = el(doc, "p", { className: "speaking-target-en sp-words", lang: "en" });
     const targetIpa = el(doc, "p", { className: "speaking-ipa" });
@@ -512,7 +538,6 @@
     const revealModelBtn = el(doc, "button", { type: "button", className: "sp-reveal-model-btn", hidden: true }, "Mostrar modelo en inglés");
     targetBox.append(
       taskContext,
-      drillBanner,
       minimalPairBox,
       shadowingBox,
       roleplayBox,
@@ -766,10 +791,11 @@
       const ex = sessionQueue[currentIdx] || {};
       const vocabMatch = (ex.vocab || []).find((v) => normalizeLexKey(v.w) === wordKey);
       const lexEntry = lexiconCache && lexiconCache[wordKey] ? lexiconCache[wordKey] : null;
-      if (!vocabMatch && !lexEntry) return null;
+      const commonGloss = Object.hasOwn(COMMON_WORD_GLOSSES, wordKey) ? COMMON_WORD_GLOSSES[wordKey] : "";
+      if (!vocabMatch && !lexEntry && !commonGloss) return null;
       return {
         w: vocabMatch?.w || lexEntry?.w || wordKey,
-        es: vocabMatch?.es || lexEntry?.es || "",
+        es: vocabMatch?.es || lexEntry?.es || commonGloss,
         pos: vocabMatch?.pos || lexEntry?.pos || "",
         ipa: vocabMatch?.ipa || lexEntry?.ipa || "",
         syllables: lexEntry?.syllables || fallbackSyllables(wordKey),
@@ -781,20 +807,12 @@
       };
     }
 
-    function startSingleWordDrill(wordDisplay) {
-      const clean = String(wordDisplay || "").replace(/[.,!?;:"'()¡¿]+$/g, "").trim();
-      if (!clean) return;
-      closeWordPopover();
-      stopMediaAndSpeech();
-      redOnlyWords = null;
-      singleWordDrill = { word: clean, target: 3, done: 0 };
-      renderActiveTarget();
-    }
-
     function openWordPopover(anchor) {
-      if (!anchor) return;
-      const state = anchor.getAttribute("data-state");
-      if (state !== "ok" && state !== "warn" && state !== "bad") return;
+      if (!anchor || recording || activeFallbackMode === "self-eval") return;
+      if (activePopoverAnchor === anchor && !wordPopover.hidden) {
+        clearPopCloseTimer();
+        return;
+      }
       clearPopCloseTimer();
       if (activePopoverAnchor && activePopoverAnchor !== anchor) {
         activePopoverAnchor.setAttribute("aria-expanded", "false");
@@ -817,7 +835,7 @@
         const esText = entry?.es || "";
 
         const wordState = anchor.getAttribute("data-state") || "warn";
-        const stateLabel = wordState === "ok" ? "✓ Bien" : wordState === "bad" ? "✕ No se entendió" : "≈ Mejorable";
+        const stateLabel = { ok: "✓ Bien", bad: "✕ No se entendió", warn: "≈ Mejorable" }[wordState] || "Sin evaluar";
 
         const header = el(doc, "div", { className: "sp-pop-header" });
         const titleWrap = el(doc, "div", { className: "sp-pop-title-wrap" });
@@ -887,24 +905,13 @@
         const heardP = el(doc, "p", { className: "sp-pop-heard" });
         heardP.appendChild(el(doc, "span", { className: "sp-pop-heard-icon", "aria-hidden": "true" }, "⚠ "));
         heardP.appendChild(doc.createTextNode(heardText));
-        diagramWrap.appendChild(heardP);
+        if (wordState !== "pending") diagramWrap.appendChild(heardP);
         wordPopover.appendChild(diagramWrap);
-
-        const actions = el(doc, "div", { className: "sp-pop-actions" });
-        const drillBtn = el(
-          doc,
-          "button",
-          { type: "button", className: "is-primary sp-pop-drill-btn" },
-          "🔁 Practicar solo esta palabra"
-        );
-        actions.append(drillBtn);
-        wordPopover.appendChild(actions);
 
         diagramWrap.prepend(createSayItPanel(doc, {
           text: wordDisplay, defaultAccent: ex.accent || "en-US", signal,
+          onLayout: () => positionWordPopover(anchor),
         }).element);
-
-        drillBtn.addEventListener("click", () => startSingleWordDrill(wordDisplay), { signal });
 
         wordPopover.hidden = false;
         positionWordPopover(anchor);
@@ -1136,26 +1143,13 @@
       }
     }
 
-    function renderLiveTokens(interimText) {
-      if (!scoreMod || typeof scoreMod.scoreLive !== "function") return;
-      const live = scoreMod.scoreLive(activeTargetText, interimText, { level: lessonLevel });
-      if (!Array.isArray(live.words)) return;
-      if (live.words.length !== wordSpans.length) {
-        clearNode(wordsContainer);
-        wordSpans = live.words.map((item, idx) => {
-          const text = item.target || item.word || "";
-          const span = el(doc, "span", { className: "sp-word" }, text);
-          applyWordState(span, text, item.state || item.status, item.reason_es, item.heard || "");
-          wordsContainer.appendChild(span);
-          if (idx < live.words.length - 1) wordsContainer.appendChild(doc.createTextNode(" "));
-          return span;
-        });
-        return;
-      }
-      live.words.forEach((item, idx) => {
-        const span = wordSpans[idx];
-        const wordText = currentWordItems[idx]?.display || item.target || item.word || "";
-        applyWordState(span, wordText, item.state || item.status, item.reason_es);
+    function renderLiveTokens(transcript) {
+      const reached = scoreMod?.tokenize(transcript).length || 0;
+      wordSpans.forEach((span, idx) => {
+        const state = idx < reached ? "spoken" : "pending";
+        if (span.dataset.state !== state) {
+          applyWordState(span, currentWordItems[idx]?.display || span.textContent, state, "", "");
+        }
       });
     }
 
@@ -1188,7 +1182,6 @@
       if (sentenceIdx < sentences.length - 1) {
         sentenceIdx += 1;
         redOnlyWords = null;
-        singleWordDrill = null;
         renderActiveTarget();
       } else if (currentIdx < sessionQueue.length - 1) {
         currentIdx += 1;
@@ -1211,7 +1204,7 @@
         ? scoreMod.scoreUtterance(evalTarget, recognitionInput, { passThreshold: threshold, level: lessonLevel })
         : { score: 0, passed: false, words: [], wordStats: {}, tips_es: [] };
 
-      if (ex.type === "translate-say" && !singleWordDrill && !redOnlyWords) {
+      if (ex.type === "translate-say" && !redOnlyWords) {
         const variants = getTranslateVariants(ex);
         if (variants.length > 1 && scoreMod) {
           let bestVariant = variants[0];
@@ -1232,7 +1225,7 @@
       }
 
       let keywordNote = "";
-      if ((ex.type === "answer" || ex.type === "describe") && !singleWordDrill && !redOnlyWords) {
+      if ((ex.type === "answer" || ex.type === "describe") && !redOnlyWords) {
         const keywords = extractExpectedKeywords(ex, evalTarget);
         const normSpoken = scoreMod?.normalizeText ? scoreMod.normalizeText(transcriptStr) : transcriptStr.toLowerCase();
         if (keywords.length > 0) {
@@ -1272,12 +1265,6 @@
       }
 
       const okCount = words.filter((w) => (w.state || w.status) === "ok").length;
-      if (singleWordDrill) {
-        singleWordDrill.done = Math.min(singleWordDrill.target, okCount);
-        drillBannerText.textContent = singleWordDrill.done >= singleWordDrill.target
-          ? `¡Excelente! Repetiste «${singleWordDrill.word}» ${singleWordDrill.done}/${singleWordDrill.target} veces.`
-          : `Mini práctica: repite «${singleWordDrill.word}» 3 veces seguidas · Progreso: ${singleWordDrill.done}/${singleWordDrill.target}`;
-      }
       const totalCount = words.length;
       const badWords = words
         .filter((w) => (w.state || w.status) === "bad")
@@ -1310,7 +1297,7 @@
       syncWordsToLeitner(storage, evalMod, result.wordStats);
 
       // Adaptive retry: queue failed exercise at the end of session once
-      if (!result.passed && !ex._isAdaptiveRetry && !adaptiveQueuedIds.has(ex.id) && !singleWordDrill && !redOnlyWords) {
+      if (!result.passed && !ex._isAdaptiveRetry && !adaptiveQueuedIds.has(ex.id) && !redOnlyWords) {
         adaptiveQueuedIds.add(ex.id);
         sessionQueue.push({ ...ex, _isAdaptiveRetry: true });
         sessionProgressBar.max = String(sessionQueue.length);
@@ -1440,19 +1427,15 @@
     }
 
     function renderActiveTarget() {
+      recording = false;
+      evaluateOnStop = false;
+      evalBtn.disabled = false;
       closeWordPopover();
       const currentEx = sessionQueue[currentIdx];
       const baseSentence = sentences[sentenceIdx] || currentEx?.target_en || "";
-      if (singleWordDrill && singleWordDrill.word) {
-        activeTargetText = `${singleWordDrill.word} ${singleWordDrill.word} ${singleWordDrill.word}`;
-        drillBanner.hidden = false;
-        drillBannerText.textContent = `Mini práctica: repite «${singleWordDrill.word}» 3 veces seguidas · Progreso: ${singleWordDrill.done}/${singleWordDrill.target}`;
-      } else {
-        drillBanner.hidden = true;
-        activeTargetText = Array.isArray(redOnlyWords) && redOnlyWords.length > 0
-          ? redOnlyWords.join(" ")
-          : baseSentence;
-      }
+      activeTargetText = Array.isArray(redOnlyWords) && redOnlyWords.length > 0
+        ? redOnlyWords.join(" ")
+        : baseSentence;
 
       renderParagraphContext();
       renderInitialWords(activeTargetText);
@@ -1477,7 +1460,6 @@
       const ex = sessionQueue[currentIdx];
       sentenceIdx = 0;
       redOnlyWords = null;
-      singleWordDrill = null;
       const rawTarget = ex.type === "translate-say"
         ? getTranslateVariants(ex)[0]
         : String(ex.target_en || "").trim();
@@ -1578,7 +1560,6 @@
       () => {
         stopMediaAndSpeech();
         redOnlyWords = null;
-        singleWordDrill = null;
         renderActiveTarget();
       },
       { signal }
@@ -1600,7 +1581,9 @@
         }
         if (activeRecognizer && typeof activeRecognizer.getState === "function") {
           const st = activeRecognizer.getState();
+          if (st === "processing") return;
           if (st === "listening" || st === "requesting-permission") {
+            evaluateOnStop = true;
             activeRecognizer.stop();
             return;
           }
@@ -1612,6 +1595,15 @@
         }
 
         const ex = sessionQueue[currentIdx];
+        closeWordPopover();
+        summaryBox.hidden = true;
+        volumeMeter.hidden = true;
+        showResponse("");
+        let draft = "";
+        let final = null;
+        recording = true;
+        evaluateOnStop = false;
+        evalBtn.disabled = true;
         activeRecognizer = recMod.createListener({
           lang: ex.accent || "en-US",
           onPrivacyNotice: (msg) => {
@@ -1622,18 +1614,21 @@
             volumeMeter.value = Math.round(Math.max(0, Math.min(1, level)) * 100);
           },
           onInterim: ({ transcript }) => {
+            draft = transcript;
             showResponse(transcript);
             renderLiveTokens(transcript);
           },
           onFinal: ({ transcript, alternatives }) => {
+            draft = transcript;
+            // El navegador devuelve alternativas del último fragmento, no de toda la grabación.
+            const wholeResponse = alternatives?.[0]?.text === transcript;
+            final = {
+              transcript,
+              alternatives: wholeResponse ? alternatives : [],
+              finalConfidence: wholeResponse ? alternatives[0].confidence : null,
+            };
             showResponse(transcript);
-            const finalConfidence = Array.isArray(alternatives) && alternatives[0] && typeof alternatives[0].confidence === "number"
-              ? alternatives[0].confidence
-              : null;
-            const res = evaluateText({ transcript, alternatives: alternatives || [], finalConfidence });
-            if (res && res.score >= 100 && activeRecognizer && typeof activeRecognizer.stop === "function") {
-              activeRecognizer.stop();
-            }
+            renderLiveTokens(transcript);
           },
           onState: (nextState) => {
             micBtn.setAttribute("data-mic-state", nextState);
@@ -1642,13 +1637,20 @@
             } else if (nextState === "listening") {
               micBtn.textContent = "⏹ Detener";
               volumeMeter.hidden = false;
-              renderLiveTokens("");
+              renderLiveTokens(draft);
             } else if (nextState === "processing") {
               micBtn.textContent = "⏳ Procesando...";
             } else if (nextState === "done" || nextState === "error" || nextState === "idle") {
               micBtn.textContent = "🎙️ Grabar respuesta";
               volumeMeter.hidden = true;
               volumeMeter.value = 0;
+              const shouldEvaluate = recording && evaluateOnStop;
+              recording = false;
+              evaluateOnStop = false;
+              evalBtn.disabled = false;
+              if (shouldEvaluate && nextState === "done" && draft.trim()) {
+                evaluateText(final?.transcript === draft ? final : draft);
+              }
             }
           },
           onError: ({ code, message }) => {
@@ -1698,20 +1700,10 @@
       { signal }
     );
 
-    drillExitBtn.addEventListener(
-      "click",
-      () => {
-        stopMediaAndSpeech();
-        singleWordDrill = null;
-        renderActiveTarget();
-      },
-      { signal }
-    );
-
     wordsContainer.addEventListener(
       "mouseover",
       (e) => {
-        const wordEl = e.target?.closest?.('.sp-word[data-state="ok"], .sp-word[data-state="warn"], .sp-word[data-state="bad"]');
+        const wordEl = e.target?.closest?.('.sp-word');
         if (wordEl && wordsContainer.contains(wordEl)) {
           openWordPopover(wordEl);
         }
@@ -1722,7 +1714,7 @@
     wordsContainer.addEventListener(
       "mouseout",
       (e) => {
-        const wordEl = e.target?.closest?.('.sp-word[data-state="ok"], .sp-word[data-state="warn"], .sp-word[data-state="bad"]');
+        const wordEl = e.target?.closest?.('.sp-word');
         if (!wordEl) return;
         const related = e.relatedTarget;
         if (related && (wordPopover.contains(related) || wordEl.contains(related))) return;
@@ -1734,7 +1726,7 @@
     wordsContainer.addEventListener(
       "focusin",
       (e) => {
-        const wordEl = e.target?.closest?.('.sp-word[data-state="ok"], .sp-word[data-state="warn"], .sp-word[data-state="bad"]');
+        const wordEl = e.target?.closest?.('.sp-word');
         if (wordEl && wordsContainer.contains(wordEl)) {
           openWordPopover(wordEl);
         }
@@ -1759,7 +1751,7 @@
           }
           return;
         }
-        const wordEl = e.target?.closest?.('.sp-word[data-state="ok"], .sp-word[data-state="warn"], .sp-word[data-state="bad"]');
+        const wordEl = e.target?.closest?.('.sp-word');
         if (wordEl && wordsContainer.contains(wordEl)) {
           openWordPopover(wordEl);
         }
@@ -1778,7 +1770,7 @@
           }
           return;
         }
-        const wordEl = e.target?.closest?.('.sp-word[data-state="ok"], .sp-word[data-state="warn"], .sp-word[data-state="bad"]');
+        const wordEl = e.target?.closest?.('.sp-word');
         if (!wordEl) return;
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();

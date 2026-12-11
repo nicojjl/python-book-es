@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test.use({ serviceWorkers: "block" });
 
-test("Speaking repeat/read-aloud evalúa palabras verde/amarillo/rojo, popover accesible y mini práctica x3", async ({ page }) => {
+test("Speaking repeat/read-aloud evalúa palabras verde/amarillo/rojo, ficha accesible y evaluación al detener", async ({ page }) => {
   await page.addInitScript(() => {
     if (navigator.mediaDevices) {
       navigator.mediaDevices.getUserMedia = async () => ({
@@ -51,10 +51,11 @@ test("Speaking repeat/read-aloud evalúa palabras verde/amarillo/rojo, popover a
           this._emit("result", { resultIndex: 0, results: [interimRes] });
         }, 40));
         this._timers.push(setTimeout(() => {
-          const finalRes = { isFinal: true, length: 1, 0: { transcript: "Hello my nane Sam", confidence: 0.9 } };
-          this._emit("result", { resultIndex: 0, results: [finalRes] });
-          this._emit("end", {});
-        }, 120));
+          const first = { isFinal: true, length: 1, 0: { transcript: "Hello my", confidence: 0.9 } };
+          const second = { isFinal: true, length: 1, 0: { transcript: "nane Sam", confidence: 0.9 } };
+          this._emit("result", { resultIndex: 0, results: [first] });
+          this._emit("result", { resultIndex: 1, results: [first, second] });
+        }, 400));
       }
       stop() {
         this._clearTimers();
@@ -107,6 +108,9 @@ test("Speaking repeat/read-aloud evalúa palabras verde/amarillo/rojo, popover a
   }
 
   await expect(card.locator(".sp-legend")).toBeVisible();
+  await words.first().hover();
+  await expect(card.getByRole("dialog")).toContainText("Sin evaluar");
+  await page.keyboard.press("Escape");
 
   const transBtn = card.locator(".sp-translation-toggle");
   const transBox = card.locator(".sp-translation");
@@ -123,6 +127,12 @@ test("Speaking repeat/read-aloud evalúa palabras verde/amarillo/rojo, popover a
   await micBtn.click();
 
   const summary = card.locator(".sp-summary");
+  await expect(words.nth(0)).toHaveAttribute("data-state", "spoken");
+  await expect(words.last()).toHaveAttribute("data-state", "pending");
+  await expect(card.locator(".speaking-input-row textarea")).toHaveValue("Hello my nane Sam");
+  await expect(summary).toBeHidden();
+  await expect(wordsWrap.locator('[data-state="bad"], [data-state="warn"]')).toHaveCount(0);
+  await micBtn.click();
   await expect(summary).toBeVisible();
 
   await expect(words.nth(0)).toHaveAttribute("data-state", "ok");
@@ -149,7 +159,7 @@ test("Speaking repeat/read-aloud evalúa palabras verde/amarillo/rojo, popover a
   await words.nth(3).focus();
   await expect(pop).toBeVisible();
   await expect(pop).toHaveAttribute("aria-modal", "false");
-  await expect(pop).toContainText("Sin traducción en el glosario");
+  await expect(pop).toContainText("Traducción: es; está");
   await expect(pop).toContainText("Lo que entendió el navegador: (no se escuchó)");
   await expect(pop.locator("svg.sp-pop-diagram-svg")).toBeVisible();
 
@@ -178,17 +188,8 @@ test("Speaking repeat/read-aloud evalúa palabras verde/amarillo/rojo, popover a
   await page.keyboard.press("Escape");
   await words.nth(2).click();
 
-  // Mini ejercicio: practicar solo esta palabra (3 veces seguidas)
-  await pop.locator(".sp-pop-drill-btn").click();
-  await expect(pop).toBeHidden();
-  await expect(card.locator(".sp-word-drill-banner")).toBeVisible();
-  await expect(card.locator(".sp-word-drill-banner")).toContainText("0/3");
-  await expect(words).toHaveCount(3);
-  await card.locator(".speaking-input-row textarea").fill("name name name");
-  await card.locator(".sp-eval-btn").click();
-  await expect(card.locator(".sp-word-drill-banner")).toContainText("3/3");
-  await card.locator(".sp-word-drill-exit").click();
-  await expect(card.locator(".sp-word-drill-banner")).toBeHidden();
+  await expect(pop.locator(".sp-pop-drill-btn")).toHaveCount(0);
+  await page.keyboard.press("Escape");
   await expect(words).toHaveCount(5);
 
   const mainPanel = card.getByRole("group", { name: "Audio del modelo" });
@@ -198,13 +199,17 @@ test("Speaking repeat/read-aloud evalúa palabras verde/amarillo/rojo, popover a
   await mainPanel.getByRole("slider", { name: "Volumen" }).fill("40");
   await expect(mainPanel.locator("output")).toHaveText("40%");
   await mainPanel.getByLabel("Velocidad del modelo").click();
-  const speed = mainPanel.getByRole("combobox", { name: "Velocidad" });
-  await expect(speed.locator("option")).toHaveText(["0.6×", "0.8×", "1×"]);
-  await speed.selectOption("0.6");
+  const speed = mainPanel.getByRole("group", { name: "Velocidad", exact: true });
+  await expect(speed.getByRole("button")).toHaveText(["0.6×", "0.8×", "1×"]);
+  await expect(mainPanel.locator('input[type="range"]')).toBeHidden();
+  await speed.getByRole("button", { name: "0.6×" }).click();
+  await expect(speed.getByRole("button", { name: "0.6×" })).toHaveAttribute("aria-pressed", "true");
   await mainPanel.getByRole("button", { name: "Escuchar modelo" }).click();
   await expect(card.locator(".speaking-vocab-list")).not.toContainText("[object HTMLSpanElement]");
 
   // Re-evaluar y probar "Solo palabras rojas"
+  await micBtn.click();
+  await expect(card.locator(".speaking-input-row textarea")).toHaveValue("Hello my nane Sam");
   await micBtn.click();
   await expect(summary).toBeVisible();
   const redBtn = summary.locator(".sp-retry-red-btn");
@@ -219,6 +224,19 @@ test("Speaking repeat/read-aloud evalúa palabras verde/amarillo/rojo, popover a
   await expect(card).toHaveCount(0);
   await expect.poll(() => page.evaluate(() => speechSynthesis.cancels)).toBeGreaterThan(cancelsBeforeNav);
   await expect(card).toHaveCount(0);
+
+  await page.goto("/index.html#ingles-speaking-c2-u1-l1");
+  await expect.poll(() => words.count()).toBeGreaterThan(20);
+  await words.first().hover();
+  await expect(pop).toContainText("Traducción: cuándo; cuando");
+  await page.keyboard.press("Escape");
+  await micBtn.click();
+  await expect(words.nth(1)).toHaveAttribute("data-state", "spoken");
+  await expect(words.nth(10)).toHaveAttribute("data-state", "pending");
+  await expect(words.last()).toHaveAttribute("data-state", "pending");
+  await expect(summary).toBeHidden();
+  await micBtn.click();
+  await expect(words.last()).toHaveAttribute("data-state", "bad");
 });
 
 test("Flujo de práctica: 8 tipos, transcripción, lógica adaptativa, Leitner y teclado", async ({ page }) => {
@@ -745,7 +763,6 @@ test("SpeechRecognition falso evalúa los 11 tipos de ejercicio de Speaking de p
             resultIndex: 0,
             results: [{ isFinal: true, length: 1, 0: { transcript, confidence: 0.96 } }],
           });
-          this._emit("end", {});
         }, 30);
       }
       stop() { this._emit("end", {}); }
@@ -778,6 +795,9 @@ test("SpeechRecognition falso evalúa los 11 tipos de ejercicio de Speaking de p
       await expect(card.locator(".sp-roleplay-box")).toBeVisible();
     }
 
+    await card.locator(".sp-mic-btn").click();
+    await expect(card.locator(".speaking-input-row textarea")).not.toHaveValue("");
+    await expect(card.locator(".sp-summary")).toBeHidden();
     await card.locator(".sp-mic-btn").click();
     await expect(card.locator(".sp-summary")).toBeVisible();
     await expect(card.locator(".sp-summary .speaking-feedback")).toContainText("100/100");
@@ -935,7 +955,7 @@ test("Speaking A1–C2 comparte el diseño compacto en móvil", async ({ page })
     await expect(card.locator(".sp-sentence-progress, .sp-hint-btn, .sp-say-compare-btn, .sp-gamif-bar, .sp-session-summary")).toHaveCount(0);
     const audio = card.getByRole("group", { name: "Audio del modelo" });
     await audio.getByLabel("Velocidad del modelo").click();
-    await expect(audio.getByRole("combobox").locator("option")).toHaveText(["0.6×", "0.8×", "1×"]);
+    await expect(audio.getByRole("group", { name: "Velocidad", exact: true }).getByRole("button")).toHaveText(["0.6×", "0.8×", "1×"]);
     expect(await card.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
   }
 });
