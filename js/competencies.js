@@ -120,6 +120,37 @@
     return { done, total, pct, status, nextLesson: nextPendingLesson };
   }
 
+  function getEnglishTrackProgress() {
+    const manifestIds = PyBook._ctx?.manifest?.englishLessonIds;
+    if (!manifestIds || typeof manifestIds !== "object") return [];
+    const getDoneSet = (track, fallbackKey) => {
+      if (typeof PyBook.progress?.getInglesCompletedSet === "function") {
+        return PyBook.progress.getInglesCompletedSet(track);
+      }
+      const raw = PyBook.storage?.get(fallbackKey, []);
+      return new Set(Array.isArray(raw) ? raw : []);
+    };
+    const tracks = [
+      { id: "texto", name: "Inglés · Lectura (Texto)", key: "readbook_completed_v1", href: "#ingles-diagnostico" },
+      { id: "listening", name: "Inglés · Listening", key: "readbook_listening_completed_v1", href: "#ingles-listening-a1-u1-l1" },
+      { id: "speaking", name: "Inglés · Speaking", key: "readbook_speaking_completed_v1", href: "#ingles-speaking-a1-u1-l1" }
+    ];
+    return tracks.map((t) => {
+      const ids = Array.isArray(manifestIds[t.id]) ? manifestIds[t.id] : [];
+      const doneSet = getDoneSet(t.id, t.key);
+      const done = ids.filter((id) => doneSet.has(id)).length;
+      const total = ids.length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      const nextId = ids.find((id) => !doneSet.has(id));
+      const href = nextId
+        ? (t.id === "texto" ? (nextId === "diagnostico" ? "#ingles-diagnostico" : `#ingles-${nextId}`)
+          : t.id === "listening" ? `#ingles-listening-${nextId.replace(/^listening-/, "")}`
+          : `#ingles-speaking-${nextId.replace(/^speaking-/, "")}`)
+        : t.href;
+      return { ...t, done, total, pct, href };
+    }).filter((t) => t.total > 0);
+  }
+
   function getWeeklyStats() {
     const st = PyBook.storage;
     const goalKey = st?.KEYS?.WEEKLY_GOAL?.key || "pybook_weekly_goal_v1";
@@ -309,7 +340,49 @@
     table.append(thead, tbody);
     tableWrap.append(tableH2, table);
 
-    article.append(h1, intro, goalCard, cardsSection, tableWrap);
+    const engTracks = getEnglishTrackProgress();
+    const engSection = document.createElement("section");
+    engSection.className = "comp-english-section";
+    engSection.setAttribute("aria-label", "Progreso en el curso de inglés");
+    if (engTracks.length) {
+      const engH2 = document.createElement("h2");
+      engH2.textContent = "Curso de inglés (A1–C2)";
+      const engGrid = document.createElement("div");
+      engGrid.className = "comp-cards-grid";
+      for (const tr of engTracks) {
+        const card = document.createElement("article");
+        card.className = "comp-card";
+        const levelSpan = document.createElement("span");
+        levelSpan.className = "comp-card-level";
+        levelSpan.textContent = "Inglés · A1–C2";
+        const title = document.createElement("h3");
+        title.className = "comp-card-title";
+        title.textContent = tr.name;
+        const meta = document.createElement("div");
+        meta.className = "comp-card-meta";
+        meta.textContent = `${tr.pct}% (${tr.done}/${tr.total})`;
+        const track = document.createElement("div");
+        track.className = "comp-bar-track";
+        track.setAttribute("aria-hidden", "true");
+        const fill = document.createElement("div");
+        fill.className = "comp-bar-fill";
+        fill.style.width = `${tr.pct}%`;
+        track.appendChild(fill);
+        const nextA = document.createElement("a");
+        nextA.href = tr.href;
+        nextA.className = "comp-card-link";
+        nextA.textContent = tr.done > 0 ? "Continuar aquí" : "Comenzar";
+        card.append(levelSpan, title, meta, track, nextA);
+        engGrid.appendChild(card);
+      }
+      engSection.append(engH2, engGrid);
+    }
+
+    if (engTracks.length) {
+      article.append(h1, intro, goalCard, cardsSection, engSection, tableWrap);
+    } else {
+      article.append(h1, intro, goalCard, cardsSection, tableWrap);
+    }
     h1.focus({ preventScroll: true });
   }
 

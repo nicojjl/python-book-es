@@ -554,3 +554,46 @@ test("Con SpeechRecognition pero sin SpeechSynthesis muestra transcripción y vo
   await expect(page.locator(".sp-words")).toBeVisible();
   await expect(page.locator(".speaking-vocab-list li").first()).toBeVisible();
 });
+
+test("Integración SPA: carga diferida, navegación anterior/siguiente, ruta desconocida, buscador y Mi progreso", async ({ page }) => {
+  await page.goto("/#portada");
+  await expect(page.locator("#speaking-progress-summary")).toHaveText("Speaking: 0/61");
+  await expect(page.locator("#ingles-progress-summary")).toHaveText("Inglés: 0/341");
+
+  const loadedBefore = await page.evaluate(() =>
+    Array.from(document.scripts).some((s) => s.src.includes("speaking-engine.js"))
+  );
+  expect(loadedBefore).toBe(false);
+
+  // Mi progreso muestra el resumen de Speaking
+  await page.goto("/#mi-progreso");
+  await expect(page.locator(".comp-english-section")).toContainText("Inglés · Speaking");
+  await expect(page.locator(".comp-english-section")).toContainText("0% (0/61)");
+
+  // Buscador encuentra Speaking y navega a la lección
+  await page.locator("#search-toggle").click();
+  await page.locator("#search-input").fill("Nuevo vecino en el edificio");
+  const spResult = page.locator('.search-result-item[href="#ingles-speaking-a1-u1-l1"]');
+  await expect(spResult).toBeVisible();
+  await spResult.click();
+
+  await expect(page).toHaveURL(/#ingles-speaking-a1-u1-l1$/);
+  await expect(page.locator(".speaking-lesson")).toBeVisible();
+
+  const loadedAfter = await page.evaluate(() =>
+    Array.from(document.scripts).some((s) => s.src.includes("speaking-engine.js"))
+  );
+  expect(loadedAfter).toBe(true);
+
+  // Navegación siguiente / anterior entre lecciones de Speaking
+  await expect(page.locator("#next-chapter")).toBeVisible();
+  await page.locator("#next-chapter").click();
+  await expect(page).toHaveURL(/#ingles-speaking-a1-u1-l2$/);
+  await expect(page.locator("#prev-chapter")).toBeVisible();
+  await page.locator("#prev-chapter").click();
+  await expect(page).toHaveURL(/#ingles-speaking-a1-u1-l1$/);
+
+  // Ruta desconocida de Speaking muestra 'Lección no encontrada'
+  await page.goto("/#ingles-speaking-ruta-inexistente");
+  await expect(page.locator("#chapter-article")).toContainText("Lección no encontrada");
+});

@@ -2,6 +2,12 @@
 
 El formato sigue la convención [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y [Versionado Semántico](https://semver.org/lang/es/).
 
+## [1.1.0] — 2026-12-10
+
+### Añadido
+- **Curso de inglés — Listening y Speaking (A1–C2):** `61` páginas de Listening multipersonaje y `61` páginas de Speaking con léxico fonético (`2572` palabras), puntuación palabra por palabra (`ingles/js/speaking-score.js`), `SpeechRecognition` (`ingles/js/speech-recognition.js`) y modos alternativos sin reconocimiento o síntesis de voz (*Graba y compara* en memoria, autoevaluación manual y solo escucha).
+- **Integración completa de Speaking:** caché opcional en `sw.js`, inclusión en `sitemap.xml` y `data/search-index.json`, contadores de progreso (`Speaking: X/61` y resumen en *Mi progreso*), respaldo de `SPEAKING_COMPLETED` y `SPEAKING_STATS` (`js/backup.js` + `ingles/js/storage.js`) y carga diferida de `ingles/js/speaking-engine.js`.
+
 ## [1.0.0] — 2026-12-01
 
 ### Añadido

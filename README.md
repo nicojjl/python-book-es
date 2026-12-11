@@ -7,7 +7,7 @@ Plataforma gratuita de cursos para estudiar de forma autónoma. Elige un curso, 
 ## Cursos disponibles
 
 - [Python 3](https://nicojjl.github.io/python-book-es/#m0-leccion-1) · Desde los fundamentos hasta proyectos y rutas de especialización, con código ejecutable en el navegador y ejercicios autocorregibles.
-- [Comprensión lectora en inglés](https://nicojjl.github.io/python-book-es/#ingles-diagnostico) · Itinerario de A1 a C2 con diagnóstico, lecturas graduadas y evaluaciones.
+- [Inglés (Texto, Listening y Speaking, A1–C2)](https://nicojjl.github.io/python-book-es/#ingles-diagnostico) · Diagnóstico adaptativo, 218 páginas de lectura graduada, 61 lecciones de Listening y 61 lecciones de Speaking con reconocimiento de voz y modos alternativos.
 
 ## Plan de estudios de Python (26 módulos: 19 del núcleo + 4 rutas + cierre)
 
@@ -47,7 +47,12 @@ El segundo curso desarrolla la lectura de textos cotidianos y técnicos. Incluye
 
 El catálogo abarca **A1, A2, B1 completo (L1–L40 con evaluaciones A y B), B2 completo (L1–L40 con evaluaciones A y B), C1 completo (L1–L36 con evaluaciones A y B) y C2 completo (L1–L30 con evaluaciones A y B)**. El curso suma **212 lecciones numeradas**. Cada evaluación final cuenta como una lección con dos versiones, por lo que el catálogo contiene 218 páginas de lección, además del diagnóstico.
 
-[Entrar al curso de inglés](https://nicojjl.github.io/python-book-es/#ingles-diagnostico) · [Consultar el catálogo](ingles/data/lessons.json) · [Ver el plan pedagógico](ingles/PEDAGOGIA.md)
+Además de lectura, el curso incluye dos pistas complementarias de **A1 a C2**:
+
+- **Listening (`61` páginas):** 51 lecciones de unidad, 4 repasos y 6 evaluaciones finales (versiones A y B) con diálogos multipersonaje mediante síntesis de voz (`ingles/data/listening.json`).
+- **Speaking (`61` páginas):** 51 lecciones de unidad, 4 repasos y 6 evaluaciones finales (versiones A y B) alineadas con Listening, léxico fonético de `2572` palabras, evaluación palabra por palabra con `SpeechRecognition` y modos alternativos sin reconocimiento o síntesis de voz (*Graba y compara* en memoria, autoevaluación manual y solo escucha) (`ingles/data/speaking.json`).
+
+[Entrar al curso de inglés](https://nicojjl.github.io/python-book-es/#ingles-diagnostico) · [Catálogo Texto](ingles/data/lessons.json) · [Catálogo Listening](ingles/data/listening.json) · [Catálogo Speaking](ingles/data/speaking.json) · [Ver el plan pedagógico](ingles/PEDAGOGIA.md)
 
 ## Funcionalidades del libro de Python
 
