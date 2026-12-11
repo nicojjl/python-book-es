@@ -159,7 +159,6 @@
     "en-in": "Consonantes 't/d' retroflejas marcadas; ritmo silábico uniforme en cada palabra.",
   });
 
-  let nextAudioPanel = 0;
 
   function audioLabel(doc, label, path) {
     const wrapper = el(doc, "span", { className: "sp-audio-label" });
@@ -176,24 +175,23 @@
   function createSayItPanel(doc, opts = {}) {
     const voices = root.ReadBookVoices;
     const listener = opts.signal ? { signal: opts.signal } : undefined;
-    const panel = el(doc, "div", { className: "sp-say-panel", role: "group", "aria-label": "Audio del modelo" });
+    const panel = el(doc, "div", { className: "sp-say-panel sp-say-inline", role: "group", "aria-label": "Audio del modelo" });
     let targetText = opts.text || "";
     let accent = opts.defaultAccent || "en-US";
     let rate = 1;
     let previousVolume = "100";
     let handle;
-    const toolbar = el(doc, "div", { className: "sp-audio-toolbar" });
     const volume = el(doc, "input", { type: "range", min: "0", max: "100", value: "100", "aria-label": "Volumen" });
-    const percentMark = opts.inline ? " %" : "%";
+    const percentMark = "\u00a0%";
     const volumeValue = el(doc, "output", { "aria-hidden": "true" }, volume.value + percentMark);
-    const volumeMenu = el(doc, "div", { className: "sp-audio-options sp-audio-volume", hidden: true });
+    const volumeMenu = el(doc, "div", { className: "sp-audio-options sp-audio-volume" });
     volumeMenu.append(volume, volumeValue);
     const syncVolume = () => { volumeValue.textContent = volume.value + percentMark; };
     volume.addEventListener("input", syncVolume, listener);
 
-    const speedMenu = el(doc, "div", { className: "sp-audio-options sp-audio-speed", role: "group", "aria-label": "Velocidad", hidden: true });
+    const speedMenu = el(doc, "div", { className: "sp-audio-options sp-audio-speed", role: "group", "aria-label": "Velocidad" });
     for (const option of [0.6, 0.8, 1]) {
-      const label = (opts.inline ? String(option).replace(".", ",") : option) + "×";
+      const label = String(option).replace(".", ",") + "×";
       const button = el(doc, "button", { type: "button", "aria-pressed": String(option === rate) }, label);
       button.addEventListener("click", () => {
         rate = option;
@@ -203,41 +201,13 @@
     }
 
     const playBtn = el(doc, "button", { type: "button", className: "sp-say-play-btn", "aria-label": "Escuchar modelo" });
-    if (opts.inline) {
-      panel.classList.add("sp-say-inline");
-      playBtn.classList.add("is-primary");
-      playBtn.append(audioLabel(doc, "Escuchar", "M11 4 6 8H3v8h3l5 4V4Zm4 5a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"));
-      volumeMenu.hidden = speedMenu.hidden = false;
-      const speedGroup = el(doc, "div", { className: "sp-audio-setting" });
-      const volumeGroup = el(doc, "div", { className: "sp-audio-setting" });
-      speedGroup.append(audioLabel(doc, "Velocidad", "m4 6 7 6-7 6V6Zm9 0 7 6-7 6V6Z"), speedMenu);
-      volumeGroup.append(audioLabel(doc, "Volumen", "M3 7h18M3 17h18M8 4v6m8 4v6"), volumeMenu);
-      panel.append(playBtn, speedGroup, volumeGroup);
-    } else {
-      playBtn.append(el(doc, "span", { "aria-hidden": "true" }, "🎧"));
-      const panelId = ++nextAudioPanel;
-      const menus = [
-        [volumeMenu, "volumen", "Volumen del modelo", "🔊"],
-        [speedMenu, "velocidad", "Velocidad del modelo", "⏩"],
-      ].map(([menu, key, label, icon]) => {
-        menu.id = "sp-audio-" + key + "-" + panelId;
-        const button = el(doc, "button", { type: "button", "aria-label": label, "aria-controls": menu.id, "aria-expanded": "false" }, icon);
-        toolbar.append(button);
-        return { menu, button };
-      });
-      for (const entry of menus) {
-        entry.button.addEventListener("click", () => {
-          const opening = entry.menu.hidden;
-          for (const { menu, button } of menus) {
-            menu.hidden = !opening || menu !== entry.menu;
-            button.setAttribute("aria-expanded", String(!menu.hidden));
-          }
-          opts.onLayout?.();
-        }, listener);
-      }
-      toolbar.append(playBtn);
-      panel.append(toolbar, volumeMenu, speedMenu);
-    }
+    playBtn.classList.add("is-primary");
+    playBtn.append(audioLabel(doc, "Escuchar", "M11 4 6 8H3v8h3l5 4V4Zm4 5a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"));
+    const speedGroup = el(doc, "div", { className: "sp-audio-setting" });
+    const volumeGroup = el(doc, "div", { className: "sp-audio-setting" });
+    speedGroup.append(audioLabel(doc, "Velocidad", "m4 6 7 6-7 6V6Zm9 0 7 6-7 6V6Z"), speedMenu);
+    volumeGroup.append(audioLabel(doc, "Volumen", "M3 7h18M3 17h18M8 4v6m8 4v6"), volumeMenu);
+    panel.append(playBtn, speedGroup, volumeGroup);
     function stop() {
       handle?.cancel?.();
       handle = null;
@@ -951,7 +921,6 @@
 
         diagramWrap.prepend(createSayItPanel(doc, {
           text: wordDisplay, defaultAccent: ex.accent || "en-US", signal,
-          onLayout: () => positionWordPopover(anchor),
         }).element);
 
         wordPopover.hidden = false;
@@ -970,7 +939,7 @@
       else loadLexicon(doc).then(showWord);
     }
 
-    const mainSayPanel = createSayItPanel(doc, { signal, inline: true });
+    const mainSayPanel = createSayItPanel(doc, { signal });
     controlsRow.appendChild(mainSayPanel.element);
 
     function speakCurrentModel(accentOverride, rate = 1) {

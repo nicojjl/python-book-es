@@ -182,6 +182,16 @@ test("Speaking repeat/read-aloud evalúa palabras verde/amarillo/rojo, ficha acc
   await expect(pop.locator("svg.sp-pop-diagram-svg .sp-diag-node")).toHaveCount(3);
 
   await expect(pop.getByRole("button", { name: "Escuchar modelo" })).toBeVisible();
+  const wordSpeed = pop.getByRole("group", { name: "Velocidad", exact: true });
+  await expect(wordSpeed.getByRole("button")).toHaveText(["0,6×", "0,8×", "1×"]);
+  await wordSpeed.getByRole("button", { name: "0,8×" }).click();
+  await pop.getByRole("slider", { name: "Volumen" }).fill("85");
+  await expect(pop.locator("output")).toHaveText("85 %");
+  await pop.getByRole("button", { name: "Escuchar modelo" }).click();
+  await expect.poll(() => page.evaluate(() => {
+    const utterance = speechSynthesis.calls.at(-1);
+    return [utterance?.text.toLowerCase(), utterance?.rate, utterance?.volume];
+  })).toEqual(["name", 0.8, 0.85]);
   await page.keyboard.press("Escape");
   await words.nth(1).hover();
   await expect(pop).toContainText("✓ Bien");
@@ -963,6 +973,13 @@ test("Speaking A1–C2 comparte el diseño compacto en móvil", async ({ page })
     const progress = card.locator(".sp-session-progress");
     const width = await progress.evaluate(node => ({ bar: node.clientWidth, row: node.parentElement.querySelector(".speaking-progress-row").clientWidth }));
     expect(width.bar).toBe(width.row);
+    await card.locator(".sp-word").first().focus();
+    const wordAudio = card.locator(".sp-word-popover").getByRole("group", { name: "Audio del modelo" });
+    await expect(wordAudio.getByRole("button", { name: "Escuchar modelo" })).toBeVisible();
+    await expect(wordAudio.getByRole("group", { name: "Velocidad", exact: true })).toBeVisible();
+    await expect(wordAudio.getByRole("slider", { name: "Volumen" })).toBeVisible();
+    expect(await wordAudio.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+    await page.keyboard.press("Escape");
     if (level === "a1") {
       for (const [theme, color] of [["paper", "rgb(150, 63, 14)"], ["light", "rgb(9, 105, 218)"], ["coal", "rgb(250, 204, 21)"], ["ayu", "rgb(255, 180, 84)"]]) {
         await page.evaluate(theme => { document.documentElement.dataset.theme = theme; }, theme);

@@ -807,14 +807,38 @@
   inline-size: min(10rem, 100%);
 }
 
-.sp-audio-toolbar, .sp-audio-speed {
+.sp-pop-diagram .sp-say-inline {
+  margin-block: .25rem .55rem;
+  padding-block-start: .45rem;
+  border-block-start: 1px solid var(--border);
+  gap: .15rem .55rem;
+  font-size: .82rem;
+}
+
+.sp-pop-diagram .sp-audio-setting,
+.sp-pop-diagram .sp-audio-label {
+  gap: .3rem;
+}
+
+.speaking-lesson .sp-pop-diagram .sp-say-inline .sp-say-play-btn,
+.speaking-lesson .sp-pop-diagram .sp-say-inline .sp-audio-speed button {
+  padding-inline: .38rem;
+}
+
+.sp-pop-diagram .sp-audio-setting:last-child {
+  flex: 1 1 100%;
+}
+
+.sp-pop-diagram .sp-audio-volume {
+  flex: 1;
+  min-inline-size: 5rem;
+  inline-size: auto;
+}
+
+.sp-audio-speed {
   display: flex;
   flex-wrap: wrap;
   gap: .4rem;
-}
-
-.sp-audio-toolbar button {
-  min-inline-size: 2.75rem;
 }
 
 .sp-audio-options {
