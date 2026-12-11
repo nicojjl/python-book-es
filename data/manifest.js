@@ -336,7 +336,17 @@ window.BOOK_MANIFEST = {
       "speaking-c1-u3-l1",
       "speaking-c1-u3-l2",
       "speaking-c1-evaluacion-a",
-      "speaking-c1-evaluacion-b"
+      "speaking-c1-evaluacion-b",
+      "speaking-c2-u1-l1",
+      "speaking-c2-u1-l2",
+      "speaking-c2-u1-l3",
+      "speaking-c2-u2-l1",
+      "speaking-c2-u2-l2",
+      "speaking-c2-u2-l3",
+      "speaking-c2-u3-l1",
+      "speaking-c2-u3-l2",
+      "speaking-c2-evaluacion-a",
+      "speaking-c2-evaluacion-b"
     ]
   },
   "totalExercises": 376,
@@ -7661,7 +7671,7 @@ window.BOOK_MANIFEST = {
     "data/mod_evaluacion.js": "3b0cfb46",
     "data/mod_portafolio.js": "4ff98032",
     "data/mod_web.js": "b01fa03f",
-    "data/search-index.json": "cedc3676",
+    "data/search-index.json": "ab6a96f2",
     "data/solutions/mauto.js": "fbfe1094",
     "data/solutions/mdatos.js": "0f583876",
     "data/solutions/mdb.js": "db6491f0",
