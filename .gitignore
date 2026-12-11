@@ -22,3 +22,7 @@ vendor/pyodide/
 
 # Resultados de Playwright
 /test-results/
+
+.env
+.env.*
+!.env.example
