@@ -387,6 +387,19 @@ function validateLessonHtml(lesson, levelCode, commonWords) {
   validateHtmlIdsAndAria(html, lesson.file);
   validateNoUntaggedEnglishBlocks(html, lesson.file);
 
+  if (lesson.lessonId === "speaking-a1-simulacro-movers") {
+    const parts = [...html.matchAll(/<section\b[^>]*data-movers-speaking-part="(\d)"[^>]*>([\s\S]*?)<\/section>/g)];
+    assert.deepEqual(parts.map(([, number]) => Number(number)), [1, 2, 3, 4]);
+    for (const [, , body] of parts) {
+      for (const required of ["data-movers-say", 'lang="en" data-movers-prompt',
+        "data-movers-mic", "<textarea", "<details>", "data-movers-reviewed"]) {
+        assert.ok(body.includes(required), `Movers Speaking requiere ${required}`);
+      }
+    }
+    assert.ok(html.includes("data-movers-finish"));
+    return [];
+  }
+
   const sessionMatch = html.match(/<div\b[^>]*data-speaking-session[^>]*>/i);
   assert.ok(sessionMatch, `${lesson.file}: falta [data-speaking-session]`);
   const attrs = parseAttrs(sessionMatch[0]);

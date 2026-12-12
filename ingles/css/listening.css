@@ -224,6 +224,17 @@
   margin-block: .8rem;
 }
 
+[data-movers-listening] .movers-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+
+[data-movers-listening] .movers-choices label {
+  min-height: 2.75rem;
+  margin: 0;
+}
+
 .listening-exercises legend {
   font-weight: 700;
 }

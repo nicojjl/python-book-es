@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "0d18d22970";
+const CACHE_VERSION = "f38177ea56";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -53,7 +53,7 @@ const PRECACHE_SHELL = [
   "data/certamenes/mportafolio.js",
   "data/certamenes/mweb.js",
   "data/glossary.json",
-  "data/manifest.js?v=b4b3910d",
+  "data/manifest.js?v=a50ddc97",
   "index.html",
   "js/algo-sorter-logic.js?v=6fc51e3c",
   "js/app/certamen.js?v=3de0b7fa",
@@ -329,6 +329,7 @@ const OFFLINE_ENGLISH_ASSETS = [
   "ingles/listening/a1/evaluacion-a.html",
   "ingles/listening/a1/evaluacion-b.html",
   "ingles/listening/a1/repaso-1.html",
+  "ingles/listening/a1/simulacro-movers.html",
   "ingles/listening/a1/u1-l1.html",
   "ingles/listening/a1/u1-l2.html",
   "ingles/listening/a1/u1-l3.html",
@@ -390,6 +391,7 @@ const OFFLINE_ENGLISH_ASSETS = [
   "ingles/speaking/a1/evaluacion-a.html",
   "ingles/speaking/a1/evaluacion-b.html",
   "ingles/speaking/a1/repaso-1.html",
+  "ingles/speaking/a1/simulacro-movers.html",
   "ingles/speaking/a1/u1-l1.html",
   "ingles/speaking/a1/u1-l2.html",
   "ingles/speaking/a1/u1-l3.html",
@@ -537,7 +539,7 @@ const OFFLINE_DATA_ASSETS = [
   "data/mod_evaluacion.js?v=3b0cfb46",
   "data/mod_portafolio.js?v=4ff98032",
   "data/mod_web.js?v=b01fa03f",
-  "data/search-index.json?v=57e8b30f",
+  "data/search-index.json?v=24cf912b",
   "data/solutions/mauto.js?v=fbfe1094",
   "data/solutions/mdatos.js?v=0f583876",
   "data/solutions/mdb.js?v=db6491f0",

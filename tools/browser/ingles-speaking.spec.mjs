@@ -566,7 +566,7 @@ test("Con SpeechRecognition pero sin SpeechSynthesis muestra la transcripción s
 test("Integración SPA: carga diferida, navegación anterior/siguiente, ruta desconocida, buscador y Mi progreso", async ({ page }) => {
   await page.goto("/#portada");
   await expect(page.locator("#speaking-progress-summary")).toHaveCount(0);
-  await expect(page.locator("#ingles-progress-summary")).toHaveText("Inglés: 0/341");
+  await expect(page.locator("#ingles-progress-summary")).toHaveText("Inglés: 0/343");
 
   const loadedBefore = await page.evaluate(() =>
     Array.from(document.scripts).some((s) => s.src.includes("speaking-engine.js"))
@@ -576,7 +576,7 @@ test("Integración SPA: carga diferida, navegación anterior/siguiente, ruta des
   // Mi progreso muestra el resumen de Speaking
   await page.goto("/#mi-progreso");
   await expect(page.locator(".comp-english-section")).toContainText("Inglés · Speaking");
-  await expect(page.locator(".comp-english-section")).toContainText("0% (0/61)");
+  await expect(page.locator(".comp-english-section")).toContainText("0% (0/62)");
 
   // Buscador encuentra Speaking y navega a la lección
   await page.locator("#search-toggle").click();

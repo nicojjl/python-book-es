@@ -1129,3 +1129,40 @@
     outline-offset: 2px;
   }
 }
+.speaking-lesson[data-movers-speaking] .speaking-stage {
+  margin-block: 1rem;
+  padding: clamp(.8rem, 3vw, 1.5rem);
+  border: 1px solid var(--border);
+  border-radius: .8rem;
+  background: var(--code-card-bg);
+}
+
+.speaking-lesson .movers-panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: .7rem;
+  margin-block: 1rem;
+}
+
+.speaking-lesson .movers-panels figure {
+  margin: 0;
+  padding: .7rem;
+  border: 1px solid var(--border);
+  border-radius: .5rem;
+  background: var(--bg);
+}
+
+.speaking-lesson .movers-panels figure p {
+  margin: .3rem 0 0;
+  font-size: 1.3rem;
+  overflow-wrap: anywhere;
+}
+
+[data-movers-speaking] textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--control-border);
+}

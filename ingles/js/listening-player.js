@@ -181,6 +181,13 @@
     const dictationCheckBtn = player.querySelector("[data-dictation-check]");
     const dictationClearBtn = player.querySelector("[data-dictation-clear]");
     const dictationResult = player.querySelector(".listening-dictation-result");
+    const moversExam = player.hasAttribute("data-movers-audio");
+    let starts = 0;
+    if (moversExam) {
+      for (const control of [restart, repeat, loopBtn, player.querySelector("[data-listening-dictation]")]) {
+        if (control) control.hidden = true;
+      }
+    }
 
     const transcript = transcriptPanel?.querySelector("ol") || player.querySelector("ol");
     transcript?.replaceChildren();
@@ -266,6 +273,12 @@
 
     function render() {
       play.textContent = state === "playing" ? "⏸ Pausar" : "▶ Reproducir";
+      if (moversExam) {
+        play.disabled = !supported || (starts >= 2 && (state === "idle" || state === "ended"));
+        if (state === "idle" || state === "ended") {
+          play.textContent = ["▶ Escuchar (2 disponibles)", "▶ Escuchar (1 disponible)", "Dos escuchas utilizadas"][starts];
+        }
+      }
       progress.value = state === "idle" ? 0 : state === "ended" ? turns.length : turnIndex + 1;
       const turn = turns[turnIndex];
       const position = `Turno ${turnIndex + 1} de ${turns.length}`;
@@ -407,6 +420,7 @@
     for (const control of [play, restart, repeat, loopBtn, speed, mute, volume, dictationPlayBtn]) {
       if (control) control.disabled = !supported;
     }
+    if (moversExam) speed.disabled = true;
 
     if (supported) {
       play.addEventListener("click", () => {
@@ -427,6 +441,10 @@
         } else if (state === "paused") {
           speakTurn(turnIndex, { singleOnly: singleTurnOnly, startChunk: pausedChunkIndex });
         } else {
+          if (moversExam) {
+            if (starts >= 2) return;
+            starts++;
+          }
           speakTurn(state === "ended" ? 0 : turnIndex);
         }
       }, options);
@@ -559,7 +577,9 @@
         const link = lesson.ownerDocument.createElement("a");
         link.className = "listening-to-speaking-btn";
         link.href = speakingHref;
-        link.textContent = "🎙️ Pasar a Speaking (shadowing)";
+        link.textContent = lesson.querySelector("[data-movers-listening]")
+          ? "🎙️ Ir al simulacro de Speaking"
+          : "🎙️ Pasar a Speaking (shadowing)";
         linkWrap.append(link);
         targetContainer.append(linkWrap);
       }

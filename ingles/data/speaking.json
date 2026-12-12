@@ -114,6 +114,15 @@
               "shortTitle": "Evaluación A1 · Versión B",
               "file": "ingles/speaking/a1/evaluacion-b.html",
               "description": "Evaluación paralela A1 (Versión B): registro en hotel, habitaciones, pisos y horarios de desayuno (en-US, en-AU, en-GB y en-IE)."
+            },
+            {
+              "id": "ingles-speaking-a1-simulacro-movers",
+              "lessonId": "speaking-a1-simulacro-movers",
+              "kind": "evaluation",
+              "title": "Inglés · Speaking A1 · Simulacro Movers",
+              "shortTitle": "Simulacro Movers A1",
+              "file": "ingles/speaking/a1/simulacro-movers.html",
+              "description": "Cuatro tareas orales originales con autoevaluación."
             }
           ]
         }

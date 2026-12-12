@@ -114,6 +114,15 @@
               "shortTitle": "Evaluación A1 · Versión B",
               "file": "ingles/listening/a1/evaluacion-b.html",
               "description": "Evaluación paralela A1 para reintento con 2 conversaciones nuevas, temporizador de 15 min y 10 preguntas."
+            },
+            {
+              "id": "ingles-listening-a1-simulacro-movers",
+              "lessonId": "listening-a1-simulacro-movers",
+              "kind": "evaluation",
+              "title": "Inglés · Listening A1 · Simulacro Movers",
+              "shortTitle": "Simulacro Movers A1",
+              "file": "ingles/listening/a1/simulacro-movers.html",
+              "description": "Cinco partes y 25 preguntas originales de comprensión auditiva."
             }
           ]
         }

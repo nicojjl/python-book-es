@@ -175,6 +175,32 @@ function validateLessonHtml(lesson, levelCode) {
     `${lesson.file}: se requieren >= 2 acentos distintos en los turnos (encontrados: ${[...accents].join(", ") || "ninguno"})`
   );
 
+  if (lesson.lessonId === "listening-a1-simulacro-movers") {
+    const parts = [...html.matchAll(/<section\b[^>]*data-movers-part="(\d)"[^>]*>([\s\S]*?)<\/section>/g)];
+    assert.deepEqual(parts.map(([, number]) => Number(number)), [1, 2, 3, 4, 5]);
+    for (const [, number, body] of parts) {
+      const fields = [...body.matchAll(/<fieldset\b([^>]*)>([\s\S]*?)<\/fieldset>/g)];
+      assert.equal(fields.length, 5, `Movers Listening: parte ${number}`);
+      assert.equal([...body.matchAll(/data-movers-audio/g)].length, number === "4" ? 5 : 1);
+      for (const [, rawAttrs, question] of fields) {
+        const answer = parseAttrs(rawAttrs)["data-answer"];
+        assert.ok(answer && question.includes("data-listening-feedback"));
+        const options = [...question.matchAll(/<input\b[^>]*type="radio"[^>]*value="([^"]+)"/g)];
+        if (options.length) {
+          assert.equal(options.length, ({ 1: 7, 3: 7, 4: 3, 5: 4 })[number]);
+          assert.equal(options.filter(([, value]) => value === answer).length, 1);
+          assert.equal([...question.matchAll(/data-feedback="/g)].length, options.length);
+        } else {
+          assert.ok(number === "2" || number === "5");
+          assert.ok(/type="text"/.test(question));
+          assert.ok(answer.split("|").some(variant => dialogueLower.includes(variant)));
+        }
+      }
+    }
+    assert.ok(html.includes("data-listening-quiz") && html.includes("data-listening-result"));
+    return;
+  }
+
   // 2. Panel de resumen abajo a la izquierda (.listening-summary-drawer)
   assert.ok(
     /class="[^"]*\blistening-summary-drawer\b[^"]*"/i.test(html),

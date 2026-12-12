@@ -448,10 +448,88 @@
     else span.removeAttribute("title");
   }
 
+  function mountMovers(lesson, onProgressChange) {
+    const controller = new AbortController();
+    activeAbort = controller;
+    const options = { signal: controller.signal };
+    const storage = root.ReadBook?.storage;
+    const completed = lesson.querySelector("[data-movers-finish-status]");
+    const id = lesson.dataset.speakingLesson;
+    let recordingButton = null;
+    root.addEventListener("pagehide", stop, options);
+    if (storage?.getSpeakingCompleted().includes(id)) completed.textContent = "Práctica revisada.";
+
+    for (const part of lesson.querySelectorAll("[data-movers-speaking-part]")) {
+      const prompt = part.querySelector("[data-movers-prompt]");
+      const audio = part.querySelector("[data-movers-say]");
+      const mic = part.querySelector("[data-movers-mic]");
+      const answer = part.querySelector("textarea");
+      const status = part.querySelector("[data-movers-status]");
+      const restore = () => {
+        mic.textContent = "Grabar respuesta";
+        if (recordingButton === mic) recordingButton = null;
+      };
+      function resetMedia() {
+        if (recordingButton) recordingButton.textContent = "Grabar respuesta";
+        recordingButton = null;
+        stopMediaAndSpeech();
+      }
+      audio.addEventListener("click", () => {
+        resetMedia();
+        root.ReadBookVoices?.speakText(prompt.textContent, {
+          accent: "en-GB", rate: 0.88,
+          onError: () => { status.textContent = "Audio no disponible. Puedes leer la consigna."; },
+        });
+      }, options);
+      if (!root.ReadBookSpeechRec?.isSupported()) {
+        mic.disabled = true;
+        status.textContent = "Micrófono no disponible. Responde en voz alta y escribe si quieres revisar tu respuesta.";
+        continue;
+      }
+      mic.addEventListener("click", () => {
+        if (recordingButton === mic) {
+          activeRecognizer.stop();
+          return;
+        }
+        resetMedia();
+        activeRecognizer = root.ReadBookSpeechRec.createRecognizer({
+          lang: "en-GB",
+          onResult: ({ transcript }) => {
+            answer.value = [answer.value.trim(), transcript].filter(Boolean).join(" ");
+          },
+          onError: error => {
+            status.textContent = error?.message || "El reconocimiento se interrumpió.";
+            restore();
+          },
+          onEnd: restore,
+        });
+        recordingButton = mic;
+        mic.textContent = "Detener grabación";
+        status.textContent = "";
+        activeRecognizer.start();
+      }, options);
+    }
+    lesson.querySelector("[data-movers-finish]").addEventListener("click", () => {
+      if (lesson.querySelector("[data-movers-reviewed]:not(:checked)")) {
+        completed.textContent = "Revisa las cuatro partes antes de guardar.";
+        return;
+      }
+      if (storage) {
+        const ids = new Set(storage.getSpeakingCompleted());
+        ids.add(id);
+        storage.set(storage.KEYS.SPEAKING_COMPLETED.key, [...ids]);
+      }
+      completed.textContent = "Práctica revisada.";
+      onProgressChange?.();
+    }, options);
+    return { stop };
+  }
+
   function mount(container = root.document, onProgressChange) {
     stop();
     const doc = container.ownerDocument || root.document;
     const lessonEl = container.querySelector("[data-speaking-lesson]");
+    if (lessonEl?.hasAttribute("data-movers-speaking")) return mountMovers(lessonEl, onProgressChange);
     const sessionEl = container.querySelector("[data-speaking-session]");
     if (!lessonEl || !sessionEl) return null;
 
