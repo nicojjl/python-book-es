@@ -8374,7 +8374,7 @@ window.BOOK_MANIFEST = {
     "data/mod_evaluacion.js": "3b0cfb46",
     "data/mod_portafolio.js": "4ff98032",
     "data/mod_web.js": "b01fa03f",
-    "data/search-index.json": "089b45f4",
+    "data/search-index.json": "57e8b30f",
     "data/solutions/mauto.js": "fbfe1094",
     "data/solutions/mdatos.js": "0f583876",
     "data/solutions/mdb.js": "db6491f0",

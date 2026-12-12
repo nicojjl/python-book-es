@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "08452964bd";
+const CACHE_VERSION = "58f3f26ee9";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -53,21 +53,21 @@ const PRECACHE_SHELL = [
   "data/certamenes/mportafolio.js",
   "data/certamenes/mweb.js",
   "data/glossary.json",
-  "data/manifest.js?v=a44cff79",
+  "data/manifest.js?v=b4b3910d",
   "index.html",
   "js/algo-sorter-logic.js?v=6fc51e3c",
-  "js/app/certamen.js?v=de58ee24",
+  "js/app/certamen.js?v=d3016662",
   "js/app/html.js?v=0f1fdb13",
-  "js/app/nav.js?v=62f09a9b",
-  "js/app/progress.js?v=6baaf1a0",
+  "js/app/nav.js?v=19000124",
+  "js/app/progress.js?v=a32dae1e",
   "js/app/render.js?v=0037dc2d",
   "js/app/search.js?v=90ca70ff",
   "js/app/theme.js?v=ce82f99a",
   "js/app/toast.js?v=220d1015",
   "js/backup.js?v=142fda31",
-  "js/certamen-access.js?v=f05c94cc",
-  "js/certamen-grade.js?v=b86872e5",
-  "js/certamen-session.js?v=eecd0703",
+  "js/certamen-access.js?v=83e34160",
+  "js/certamen-grade.js?v=54648465",
+  "js/certamen-session.js?v=84fad162",
   "js/competencies.js?v=382b0f3e",
   "js/eval.js?v=9c2f6ffe",
   "js/glossary.js?v=70344122",
@@ -80,7 +80,7 @@ const PRECACHE_SHELL = [
   "js/storage.js?v=e6423f45",
   "js/widgets/core.js?v=b62f3599",
   "manifest.webmanifest?v=062ac110",
-  "styles.css?v=21c3b700"
+  "styles.css?v=dba52242"
 ];
 
 const OFFLINE_ENGLISH_ASSETS = [
@@ -537,7 +537,7 @@ const OFFLINE_DATA_ASSETS = [
   "data/mod_evaluacion.js?v=3b0cfb46",
   "data/mod_portafolio.js?v=4ff98032",
   "data/mod_web.js?v=b01fa03f",
-  "data/search-index.json?v=089b45f4",
+  "data/search-index.json?v=57e8b30f",
   "data/solutions/mauto.js?v=fbfe1094",
   "data/solutions/mdatos.js?v=0f583876",
   "data/solutions/mdb.js?v=db6491f0",

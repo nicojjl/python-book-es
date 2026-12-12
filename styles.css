@@ -536,11 +536,16 @@ a:hover {
   font-weight: 550;
 }
 
-.nav-row.is-certamen-prep > .nav-label {
+.nav-row.is-certamen-entry > .nav-label {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 6px;
 }
+
+.nav-module-btn:has(> .sidebar-icon) { display: flex; align-items: center; gap: .45rem; }
+.nav-course-btn .sidebar-icon:has(use[href$="#python"]) { inline-size: 1.125rem; block-size: 1.125rem; }
+.sidebar .brand-link { display: inline-flex; align-items: center; gap: .45rem; }
 
 .nav-entry-icon {
   inline-size: 0.95rem;
@@ -3162,7 +3167,26 @@ details[open] > *:not(summary) {
   margin-top: 8px;
   color: var(--fg-muted);
 }
-.certamen-frame { max-inline-size: 66rem; margin-inline: auto; }
+.certamen-frame { max-inline-size: 96rem; margin-inline: auto; }
+body:has(.certamen-frame) .chapter-article { max-inline-size: none; }
+.certamen-workspace { display: grid; gap: 1rem; }
+.certamen-workspace > *, .certamen-execution { min-inline-size: 0; }
+.certamen-workspace .certamen-problem { padding: 1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--code-card-bg); align-self: start; }
+.certamen-workspace .certamen-panel:first-child { margin-block-start: 0; }
+.certamen-execution [role="log"] { background: #272725; color: #f4f0eb; }
+.certamen-header .external-link { flex: none; }
+.certamen-score { display: grid; gap: .4rem; }
+.certamen-score > strong { font-size: 2rem; color: var(--accent); }
+.certamen-score > progress { inline-size: 100%; accent-color: var(--accent); }
+.certamen-outcome { padding: .6rem .85rem; border-radius: .45rem; background: var(--code-header-bg); font-weight: 700; }
+.certamen-outcome[data-outcome="passed"] { border-inline-start: .25rem solid var(--accent); }
+.certamen-result-problem { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; flex-wrap: wrap; }
+.certamen-result-problem h2 { margin: 0; }
+.certamen-result-footer { display: flex; justify-content: flex-end; border-block-start: 1px solid var(--border); padding-block-start: 1rem; margin-block-start: 1rem; }
+.certamen-result-footer button { display: inline-flex; gap: .4rem; align-items: center; }
+@media (min-width: 900px) {
+  .certamen-workspace { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 body:has(.certamen-frame) :is(.sidebar, .topbar) { display: none; }
 body:has(.certamen-frame) .content-area { padding-block-start: 0; }
 .certamen-header {

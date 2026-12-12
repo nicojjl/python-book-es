@@ -84,7 +84,28 @@
             history.textContent = "Ver historial del certamen";
             history.addEventListener("click", showAccess, { signal });
             actions.append(history);
-            article.append(actions);
+            const footer = document.createElement("footer");
+            footer.className = "certamen-result-footer";
+            const complete = document.createElement("button");
+            complete.type = "button";
+            complete.className = "code-btn";
+            const completed = PyBook.progress.getCompletedSet();
+            const completionId = routeFor(module.id);
+            const paint = () => {
+              const done = completed.has(completionId);
+              const icon = document.querySelector(".brand-link .sidebar-icon")?.cloneNode(true);
+              complete.replaceChildren(done ? "✓ Marcada como completada" : "Marcar completada");
+              if (icon) complete.prepend(icon);
+              complete.disabled = done || !PyBook.certamenAccess.isPassing(result.total);
+            };
+            complete.addEventListener("click", () => {
+              completed.add(completionId);
+              PyBook.progress.saveCompletedSet(completed);
+              paint();
+            }, { signal });
+            paint();
+            footer.append(complete);
+            article.append(actions, footer);
             PyBook.progress.updateProgressUI();
           }
         },

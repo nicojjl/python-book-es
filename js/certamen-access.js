@@ -7,6 +7,11 @@
 
   const CERTAMEN_REQUISITOS = Object.freeze({ lecciones: true, ejercicios: false });
   const MAX_ATTEMPTS = 3;
+  const PASS_BOUNDARY = 55;
+  const isPassing = score => score > PASS_BOUNDARY;
+  const scoreLabel = score => score === 100 ? "Puntaje perfecto"
+    : score >= 95 ? "Excelente" : isPassing(score) ? "Aprobado"
+      : score >= 50 ? "Repechaje" : "No aprobado";
 
   function getAccess({ lessons = [], completed = new Set(), attempts = [], requirements = CERTAMEN_REQUISITOS }) {
     const checklist = lessons.map(lesson => ({
@@ -19,7 +24,7 @@
     const doneCount = checklist.filter(item => item.done).length;
     const totalCount = checklist.length;
     const active = attempts.find(attempt => attempt.estado === "en_curso");
-    const passed = attempts.some(attempt => attempt.estado === "entregado" && attempt.total >= 60);
+    const passed = attempts.some(attempt => attempt.estado === "entregado" && isPassing(attempt.total));
     const available = Math.max(0, MAX_ATTEMPTS - attempts.length);
     return {
       checklist,
@@ -58,7 +63,7 @@
     metaRow.className = "lesson-meta-row";
     metaRow.append(
       Object.assign(node(doc, "span", `⏱ ${duration} minutos`), { className: "lesson-meta-pill" }),
-      Object.assign(node(doc, "span", "🎯 Aprobación: 60/100"), { className: "lesson-meta-pill" }),
+      Object.assign(node(doc, "span", "🎯 Aprobación: más de 55/100"), { className: "lesson-meta-pill" }),
       Object.assign(node(doc, "span", `🔓 Intentos usados: ${options.attempts.length}/3`), { className: "lesson-meta-pill" })
     );
     if (options.prepHref) {
@@ -132,7 +137,7 @@
     attemptsCard.append(message);
 
     if (state.passed) {
-      const passNote = node(doc, "p", "✓ Certamen aprobado (60/100 o más). El módulo ya figura como completado.");
+      const passNote = node(doc, "p", "✓ Certamen aprobado (más de 55/100). El módulo ya figura como completado.");
       passNote.className = "certamen-state-note is-passed";
       attemptsCard.append(passNote);
     }
@@ -143,7 +148,7 @@
       history.className = "certamen-history-list";
       for (const attempt of delivered) {
         const date = new Date(attempt.inicio).toLocaleDateString("es-CL");
-        const outcome = attempt.total >= 60 ? "Aprobado" : "No aprobado";
+        const outcome = scoreLabel(attempt.total);
         history.append(node(doc, "li", `${date} · ${attempt.total}/100 · ${outcome}`));
       }
       attemptsCard.append(history);
@@ -212,7 +217,7 @@
         confirm.textContent = "Rendir de todas formas";
       } else if (nextStep === "confirm1") {
         title.textContent = "Solo tienes 3 oportunidades. ¿Seguro?";
-        dialogBody.append(node(doc, "p", `El certamen dura ${duration} minutos y se aprueba con 60/100. Este paso aún no consume intentos.`));
+        dialogBody.append(node(doc, "p", `El certamen dura ${duration} minutos y se aprueba con más de 55/100. Este paso aún no consume intentos.`));
         cancel.textContent = "Cancelar";
         confirm.textContent = "Continuar";
       } else if (nextStep === "confirm2") {
@@ -561,5 +566,5 @@
     }
   }
 
-  return { CERTAMEN_REQUISITOS, MAX_ATTEMPTS, getAccess, renderAccess, renderPreparation };
+  return { PASS_BOUNDARY, isPassing, scoreLabel, CERTAMEN_REQUISITOS, MAX_ATTEMPTS, getAccess, renderAccess, renderPreparation };
 });

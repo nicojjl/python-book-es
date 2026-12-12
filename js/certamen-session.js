@@ -93,8 +93,10 @@
     const live = make("span", undefined, "certamen-live");
     live.setAttribute("aria-live", "polite");
     const submit = button("Entregar");
+    const github = doc.querySelector('.topbar a[href="https://github.com/nicojjl/python-book-es"]')?.cloneNode(true);
     timeBox.append(timer);
     header.append(brand, status, timeBox, live, submit);
+    if (github) header.append(github);
     const title = make("h1", exam.titulo);
     const choices = make("div", undefined, "certamen-choices");
     choices.setAttribute("role", "group");
@@ -132,7 +134,11 @@
     const terminalPanel = make("section", undefined, "certamen-panel");
     terminalPanel.append(make("h2", "Terminal", "certamen-panel-title"), terminal);
     editorPanel.append(editorBar, editor, inputLabel, input);
-    frame.append(header, title, choices, body, editorPanel, terminalPanel, dialog);
+    const workspace = make("div", undefined, "certamen-workspace");
+    const execution = make("div", undefined, "certamen-execution");
+    execution.append(editorPanel, terminalPanel);
+    workspace.append(body, execution);
+    frame.append(header, title, choices, workspace, dialog);
     container.replaceChildren(frame);
     const highlighted = root.PyBook?.setupHighlightedEditor?.(editor);
 

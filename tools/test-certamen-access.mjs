@@ -34,14 +34,20 @@ assert.equal(fullState.canStart, true);
 // 4. Intento en curso
 assert.equal(access.getAccess({ ...fullInput, attempts: [{ estado: "en_curso" }] }).canStart, false);
 
-// 5. Tres oportunidades agotadas y aprobación con >= 60 aunque falten lecciones
-const failedAttempts = Array.from({ length: 3 }, () => ({ estado: "entregado", total: 59 }));
+// 5. Tres oportunidades agotadas y aprobación con > 55 aunque falten lecciones
+const failedAttempts = Array.from({ length: 3 }, () => ({ estado: "entregado", total: 55 }));
+assert.equal(access.scoreLabel(49.99), "No aprobado");
+assert.equal(access.scoreLabel(50), "Repechaje");
+assert.equal(access.scoreLabel(55), "Repechaje");
+assert.equal(access.scoreLabel(55.01), "Aprobado");
+assert.equal(access.scoreLabel(95), "Excelente");
+assert.equal(access.scoreLabel(100), "Puntaje perfecto");
 const exhaustedState = access.getAccess({ ...zeroInput, attempts: failedAttempts });
 assert.equal(exhaustedState.available, 0);
 assert.equal(exhaustedState.canStart, false);
 assert.equal(exhaustedState.passed, false);
 
-const passedWithPending = [...failedAttempts.slice(0, 2), { estado: "entregado", total: 60 }];
+const passedWithPending = [...failedAttempts.slice(0, 2), { estado: "entregado", total: 56 }];
 const passedState = access.getAccess({ ...zeroInput, attempts: passedWithPending });
 assert.equal(passedState.passed, true);
 assert.equal(passedState.missing.length, 2);

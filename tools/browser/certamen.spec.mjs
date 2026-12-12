@@ -76,7 +76,7 @@ test("Certamen: acceso con 0 lecciones, Rendir de todas formas, cancelación, re
   await dialog.getByRole("button", { name: "Entregar certamen" }).click();
 
   await expect(page.getByRole("heading", { name: "Resultado del certamen" })).toBeVisible();
-  await expect(page.getByText("Aprobado · 100/100")).toBeVisible();
+  await expect(page.getByText("Puntaje perfecto · 100/100")).toBeVisible();
 
   // Módulo figura como completado (check) aunque queden lecciones pendientes, y el avance de lecciones sigue separado
   await expect(page.locator('[data-module-status="mod-1"] svg path')).toHaveCount(1);
@@ -208,8 +208,8 @@ for (const vp of [{ name: "escritorio", width: 1280, height: 800 }, { name: "mó
   });
 }
 
-test("Preparación del certamen: diseño de lección normal, cuestionario, Python y capturas (M1, M18, mdb)", async ({ page }) => {
-  const shotDir = "/working_dir/c_873aea11ff601153/artifacts/file_generation/ttl=63d/output";
+test("Preparación del certamen: diseño de lección normal, cuestionario, Python y capturas (M1, M18, mdb)", async ({ page }, testInfo) => {
+  const shotDir = testInfo.outputPath();
   const cases = [
     { id: "m1", vp: { width: 1280, height: 800 }, shot: `${shotDir}/prep-m1-desktop.png`, checkInteractive: true },
     { id: "m1", vp: { width: 390, height: 850 }, shot: `${shotDir}/prep-m1-mobile.png`, checkInteractive: false },

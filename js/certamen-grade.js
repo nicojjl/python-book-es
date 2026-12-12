@@ -52,10 +52,23 @@
     const format = value => value.toLocaleString("es-CL", { maximumFractionDigits: 2 });
     const heading = make("h1", "Resultado del certamen");
     heading.tabIndex = -1;
-    const summaryBox = doc.createElement("div");
-    summaryBox.className = `callout ${attempt.total >= 60 ? "tldr-box" : ""}`;
-    const summaryText = make("p", `${attempt.total >= 60 ? "Aprobado" : "Por debajo de la nota de aprobación"} · ${format(attempt.total)}/100`);
-    summaryBox.append(summaryText);
+    const { isPassing, scoreLabel, PASS_BOUNDARY } = root.PyBook.certamenAccess;
+    const passed = isPassing(attempt.total);
+    const summaryBox = make("section");
+    summaryBox.className = "prep-card certamen-score";
+    const points = make("strong", `${format(attempt.total)} / 100`);
+    const progress = make("progress");
+    progress.max = 100;
+    progress.value = attempt.total;
+    progress.setAttribute("aria-label", "Puntos obtenidos");
+    const summaryText = make("p", `${scoreLabel(attempt.total)} · ${format(attempt.total)}/100`);
+    summaryText.className = "certamen-outcome";
+    summaryText.dataset.outcome = passed ? "passed" : "review";
+    const feedback = passed ? "Cumpliste el criterio de aprobación del módulo."
+      : attempt.total >= 50 ? "Estuviste cerca. Revisa tus soluciones y vuelve a rendir si te quedan intentos."
+        : "Revisa las soluciones de referencia y practica antes de tu próximo intento.";
+    summaryBox.append(points, make("span", "Puntos obtenidos"), progress,
+      make("small", `Aprobación: más de ${PASS_BOUNDARY}/100`), summaryText, make("p", feedback));
     container.replaceChildren(heading, summaryBox);
     for (const [i, problem] of exam.problemas.entries()) {
       const card = doc.createElement("section");
@@ -65,8 +78,11 @@
       const body = doc.createElement("div");
       body.className = "predict-body";
       body.append(make("pre", problem.solucionReferencia));
-      solution.append(make("summary", "Solución de referencia"), body);
-      card.append(make("h2", problem.titulo), make("p", `${format(attempt.puntajes[i])}/50`), solution);
+      solution.append(make("summary", "Ver solución de referencia"), body);
+      const problemHeader = make("header");
+      problemHeader.className = "certamen-result-problem";
+      problemHeader.append(make("h2", problem.titulo), make("strong", `${format(attempt.puntajes[i])} / 50 pts`));
+      card.append(problemHeader, make("p", `Problema ${i + 1} · 50 puntos máx.`), solution);
       container.append(card);
     }
     heading.focus();

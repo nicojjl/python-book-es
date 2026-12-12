@@ -163,11 +163,16 @@
   font-weight: 550;
 }
 
-.nav-row.is-certamen-prep > .nav-label {
+.nav-row.is-certamen-entry > .nav-label {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 6px;
 }
+
+.nav-module-btn:has(> .sidebar-icon) { display: flex; align-items: center; gap: .45rem; }
+.nav-course-btn .sidebar-icon:has(use[href$="#python"]) { inline-size: 1.125rem; block-size: 1.125rem; }
+.sidebar .brand-link { display: inline-flex; align-items: center; gap: .45rem; }
 
 .nav-entry-icon {
   inline-size: 0.95rem;

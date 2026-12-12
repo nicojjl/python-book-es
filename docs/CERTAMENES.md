@@ -1,12 +1,12 @@
 # Certámenes de módulo de Python
 
-Cada módulo de M1 a M18 y las rutas `mauto`, `mdatos`, `mdb`, `mweb` y `mportafolio` tendrán un certamen al final: dos problemas originales en 90 minutos, tres oportunidades y aprobación con 60 de 100 puntos. Se conservan los exámenes acumulativos de `mexam`, su historial y sus claves de almacenamiento.
+Cada módulo de M1 a M18 y las rutas `mauto`, `mdatos`, `mdb`, `mweb` y `mportafolio` tendrán un certamen al final: dos problemas originales en 90 minutos, tres oportunidades y aprobación con más de 55 de 100 puntos. Se conservan los exámenes acumulativos de `mexam`, su historial y sus claves de almacenamiento.
 
 ## Recorrido de evaluación en Python
 
 - **M0.** Su única actividad de evaluación es el diagnóstico inicial, ubicado dentro del propio módulo. M0 no incorpora ejercicios de preparación ni certamen.
 - **M1–M18 y rutas opcionales.** Tras la última lección aparece «Preparación del certamen». El orden es repaso rápido de verificación, ejercicio breve, repaso frecuente, cuestionario de práctica con preguntas de verdadero o falso y otros formatos del examen, y un ejercicio práctico de Python. A continuación aparece «Certamen del módulo».
-- **Cierre del módulo.** Terminar la última lección deja visible el tramo de preparación. El módulo figura como completado al aprobar su certamen con al menos 60 puntos. El progreso de las lecciones y el estado del certamen se muestran por separado.
+- **Cierre del módulo.** Terminar la última lección deja visible el tramo de preparación. El módulo figura como completado al aprobar su certamen con más de 55 puntos. El progreso de las lecciones y el estado del certamen se muestran por separado.
 - **Menú.** En C6 se retira la carpeta «Evaluación, Diagnóstico y Repaso» del índice de Python. El diagnóstico queda en M0 y el repaso espaciado conserva su acceso independiente. Se preservan las rutas de los exámenes acumulativos y su historial.
 
 ## Diseño aprobado
@@ -40,7 +40,7 @@ En una sesión activa, la confirmación, el reloj y la reanudación comparten un
 
 - Problema 1 de dificultad ★★ y problema 2 de dificultad ★★★. Los enunciados son originales, con requisitos evaluables y ejemplos coherentes. Solo usan conceptos del módulo y de los módulos anteriores según `test-concept-order`.
 - Cada problema incluye al menos cinco casos ocultos, con casos normales y de borde. Los normales aportan el 70 % del puntaje del problema, y los de borde el 30 %. Cada grupo reparte su peso entre sus casos. El estilo no puntúa.
-- La propuesta distribuye el total por igual entre ambos problemas. Se conserva la precisión al calcular si se llegó a 60 puntos.
+- La propuesta distribuye el total por igual entre ambos problemas. Se conserva la precisión al calcular si se superaron 55 puntos. De 50 a 55, inclusive, el resultado es «Repechaje» y el alumno puede volver a rendir si le quedan intentos. Desde 95 se distingue «Excelente» y a los 100 se muestra «Puntaje perfecto».
 
 ## Seguridad y funcionamiento sin conexión
 
