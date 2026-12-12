@@ -1,3 +1,9 @@
+@font-face {
+  font-family: "STIX Two Text";
+  src: url("../../assets/fonts/stix-two-text-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 1rem/1.55 system-ui, sans-serif; }
 a { color: var(--accent-link); }
@@ -39,3 +45,114 @@ progress { margin-block: .25rem .85rem; }
 .exam-review li { margin-block: .75rem; }
 .exam-verdict { margin-block: 1rem; }
 @media (max-width: 44rem) { .exam-columns { grid-template-columns: minmax(0, 1fr); } }
+.exam-top { border-top: 2px solid var(--accent); padding: 0 1rem; }
+.exam-top-inner {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  width: min(100%, 47rem);
+  min-height: 2.85rem;
+  margin-inline: auto;
+  font-size: .75rem;
+}
+.exam-top-inner a {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  font: bold 1.1rem "STIX Two Text", Georgia, serif;
+  text-decoration: none;
+}
+.exam-top-inner select { min-height: 2rem; padding: .2rem .55rem; }
+.exam-icon { flex: none; width: 1.1em; height: 1.1em; color: var(--accent-link); }
+#exam-app:has(.exam-hero) {
+  max-width: 87rem;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+.exam-hero {
+  text-align: center;
+  padding-block: clamp(1.5rem, 3vw, 2rem) clamp(2rem, 4.2vw, 3.7rem);
+}
+.exam-hero h1 {
+  margin: .55rem 0 .7rem;
+  font: bold clamp(1.9rem, 3.2vw, 2.55rem)/1.15 "STIX Two Text", Georgia, serif;
+}
+.exam-hero p {
+  max-width: 43rem;
+  margin: auto;
+  color: var(--fg-muted);
+  font-size: .9rem;
+  line-height: 1.65;
+}
+.exam-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  color: var(--accent-link);
+  font-size: .72rem;
+  font-weight: 650;
+  letter-spacing: .035em;
+  text-transform: uppercase;
+}
+.exam-levels {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(.85rem, 1.3vw, 1.2rem);
+}
+.exam-levels .exam-card {
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 8%);
+}
+.exam-levels h2 {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  margin: 0;
+  font: bold 1.3rem/1.25 "STIX Two Text", Georgia, serif;
+}
+.exam-level-badge {
+  border-radius: 999px;
+  background: var(--accent-hover);
+  color: var(--bg);
+  padding: .2rem .68rem;
+  font: 750 .9rem/1.3 system-ui, sans-serif;
+}
+.exam-completion { margin: 1.15rem 0 .35rem; font-size: .75rem; }
+.exam-card-meter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .8rem;
+  color: var(--fg-muted);
+  font-size: .72rem;
+}
+.exam-card-meter progress {
+  height: .55rem;
+  margin: 0;
+  border: 0;
+  border-radius: 1rem;
+  overflow: hidden;
+  color: var(--accent);
+  background: var(--border);
+}
+.exam-card-meter progress::-webkit-progress-bar { background: var(--border); }
+.exam-card-meter progress::-webkit-progress-value { background: var(--accent); }
+.exam-card-meter progress::-moz-progress-bar { background: var(--accent); }
+.exam-card-details {
+  margin-block: 1.05rem;
+  flex: 1;
+  padding: .72rem;
+  border: 1px solid var(--border);
+  border-radius: .45rem;
+  background: var(--bg);
+  font-size: .73rem;
+}
+.exam-card-details span .exam-icon { width: 1.2em; height: 1.2em; }
+.exam-card-details span { display: inline-flex; align-items: center; gap: .25rem; }
+.exam-card-skills { display: flex; flex-wrap: wrap; gap: .3rem .6rem; margin-top: .45rem; }
+.exam-versions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
+.exam-versions button { font-size: .8rem; padding: .42rem .3rem; background: transparent; }
+.exam-versions button::after { content: " →" / ""; }
+.exam-versions button:hover { background: var(--callout-bg); border-color: var(--accent); }
+@media (max-width: 68rem) { .exam-levels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 36rem) { .exam-levels { grid-template-columns: minmax(0, 1fr); } }

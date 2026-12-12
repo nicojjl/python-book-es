@@ -67,18 +67,46 @@
   const attempt = () => records[selection.key];
   const finished = key => records[key]?.status === "passed";
 
+  function iconLabel(icon, label, className) {
+    const item = element("span", "", className);
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    const use = document.createElementNS(svg.namespaceURI, "use");
+    svg.setAttribute("class", "exam-icon");
+    svg.setAttribute("aria-hidden", "true");
+    use.setAttribute("href", "../../assets/sidebar-icons.svg#" + icon);
+    svg.append(use);
+    item.append(svg, label);
+    return item;
+  }
+
   function catalog() {
     stop();
     selection = null;
     const title = heading("Certámenes de Inglés B1–C2");
     const intro = element("p", "Practica con material original inspirado en Cambridge. Completa A, B y C para cerrar el nivel en este panel. Cada versión requiere todas sus destrezas.");
+    const hero = element("div", "", "exam-hero");
+    hero.append(iconLabel("diploma", "Simulacros · Estilo Cambridge English", "exam-eyebrow"), title, intro);
     const cards = element("div", "", "exam-levels");
     for (const [level, info] of Object.entries(levels)) {
       const card = element("section", "", "exam-card");
       const completed = versions.filter(version => finished(keyOf(level, version))).length;
-      card.append(element("h2", level + " · " + info.title), element("p",
-        completed === 3 ? "Nivel completado · 3 de 3 versiones" : completed + " de 3 versiones completadas"));
-      card.append(element("p", `${info.minutes} min · ${level === "B1" ? "Reading (incluye gramática)" : "Use of English · Reading"} · Listening · Writing · Speaking`));
+      const levelTitle = element("h2");
+      levelTitle.setAttribute("aria-label", level + " · " + info.title);
+      levelTitle.append(element("span", level, "exam-level-badge"), info.title);
+      const completion = element("p", completed === 3 ? "Nivel completado · 3 de 3 versiones" : completed + " de 3 versiones completadas", "exam-completion");
+      const meter = element("div", "", "exam-card-meter");
+      const progress = element("progress");
+      progress.max = 3;
+      progress.value = completed;
+      progress.setAttribute("aria-label", "Versiones completadas de " + level);
+      meter.append(progress, element("span", completed + "/3"));
+      const details = element("div", "", "exam-card-details");
+      const skills = element("div", "", "exam-card-skills");
+      skills.append(iconLabel("book", level === "B1" ? "Reading (incluye gramática)" : "Reading"));
+      if (level !== "B1") skills.append(iconLabel("glossary", "Use of English"));
+      skills.append(iconLabel("speaker", "Listening"), iconLabel("certamen-prep", "Writing"), iconLabel("microphone", "Speaking"));
+      details.append(iconLabel("review", info.minutes + " min"), skills);
+      card.append(levelTitle, completion, meter, details);
       const links = element("div", "", "exam-versions");
       for (const [i, version] of versions.entries()) {
         const state = records[keyOf(level, version)]?.status;
@@ -88,7 +116,7 @@
       card.append(links);
       cards.append(card);
     }
-    app.replaceChildren(title, intro, cards);
+    app.replaceChildren(hero, cards);
   }
 
   function questions(level, spec) {

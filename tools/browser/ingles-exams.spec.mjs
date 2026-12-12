@@ -1,13 +1,20 @@
 import { expect, test } from "@playwright/test";
 
 test("El catálogo ofrece A, B y C en B1–C2", async ({ page }) => {
+  await page.setViewportSize({ width: 1472, height: 700 });
   await page.goto("/ingles/examenes/index.html");
   await expect(page.getByRole("heading", { name: /Certámenes de Inglés/ })).toBeVisible();
   for (const level of ["B1", "B2", "C1", "C2"]) {
     const card = page.locator(".exam-levels section").filter({ has: page.getByRole("heading", { name: new RegExp("^" + level) }) });
     await expect(card.getByRole("button")).toHaveText(["Versión A", "Versión B", "Versión C"]);
     await expect(card).toContainText("0 de 3 versiones completadas");
+    await expect(card.getByRole("progressbar")).toHaveJSProperty("max", 3);
   }
+  const cards = page.locator(".exam-levels section");
+  const verticalPositions = await cards.evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().top));
+  expect(new Set(verticalPositions).size).toBe(1);
+  await page.setViewportSize({ width: 390, height: 850 });
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
 
 test("Un certamen C2 se reanuda, exige todas las tareas y guarda la revisión", async ({ page }) => {
@@ -47,4 +54,5 @@ test("Un certamen C2 se reanuda, exige todas las tareas y guarda la revisión", 
   await expect(page.getByRole("status")).toHaveText("Versión completada.");
   await page.getByRole("button", { name: "Volver al catálogo" }).click();
   await expect(c2).toContainText("1 de 3 versiones completadas");
+  await expect(c2.getByRole("progressbar")).toHaveJSProperty("value", 1);
 });
