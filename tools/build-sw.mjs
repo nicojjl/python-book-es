@@ -57,6 +57,10 @@ export function computeSwPayload({ extraHashSalt = "" } = {}) {
   }
 
   const assetHashes = manifest.assetHashes || {};
+  for (const id of manifest.certamenModules || []) {
+    const file = `data/certamenes/${id}.js`;
+    shellSet.add(file);
+  }
   const dataList = Object.keys(assetHashes)
     .sort()
     .map((rel) => `${rel}?v=${assetHashes[rel]}`);
@@ -69,6 +73,8 @@ export function computeSwPayload({ extraHashSalt = "" } = {}) {
     .createHash("sha256")
     .update(JSON.stringify({ shellList, englishList, dataList, extraHashSalt }))
     .update(indexHtml)
+    .update(JSON.stringify((manifest.certamenModules || []).map(id =>
+      fs.readFileSync(path.join(ROOT, "data/certamenes", `${id}.js`), "utf8"))))
     .update(fs.readFileSync(path.join(ROOT, "js/pyodide.worker.js")))
     .update(fs.readFileSync(path.join(ROOT, "ingles/js/speaking-engine.js")))
     .update(fs.readFileSync(path.join(ROOT, "ingles/data/speaking-dictionary.json")))

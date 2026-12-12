@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execSync } from "node:child_process";
 import { loadAllBookData } from "./load-book.mjs";
+import { readCertamenCatalog } from "./validate-certamenes.mjs";
 import { fileURLToPath } from "node:url";
 
 export const BASE_URL = "https://nicojjl.github.io/python-book-es/";
@@ -47,10 +48,15 @@ function getLastModDate() {
 
 const lastMod = getLastModDate();
 const leccionesDir = path.join(ROOT, "lecciones");
+const certamenPages = readCertamenCatalog().map(exam => ({
+  id: `certamen-${exam.moduleId}`, title: exam.titulo,
+  html: "<p>Preparación y certamen de módulo del curso de Python.</p>",
+}));
+const pages = [...chapters, ...certamenPages];
 fs.mkdirSync(leccionesDir, { recursive: true });
 
 // Limpiar lecciones obsoletas si existieran
-const validFiles = new Set(chapters.map((c) => `${c.id}.html`));
+const validFiles = new Set(pages.map((c) => `${c.id}.html`));
 for (const f of fs.readdirSync(leccionesDir)) {
   if (f.endsWith(".html") && !validFiles.has(f)) {
     fs.unlinkSync(path.join(leccionesDir, f));
@@ -59,7 +65,7 @@ for (const f of fs.readdirSync(leccionesDir)) {
 
 const modTitleById = new Map(modules.map((m) => [m.id, m.title]));
 
-for (const ch of chapters) {
+for (const ch of pages) {
   const modTitle = modTitleById.get(ch.moduleId) || "LibroInteractivo";
   const plain = stripTags(ch.html);
   const desc = (plain.slice(0, 155).trim() || `${ch.title} — ${modTitle}.`).replace(/\s+\S*$/, "") + "...";
@@ -155,7 +161,7 @@ function listInglesSitemapFiles() {
 const inglesFiles = listInglesSitemapFiles();
 const urls = [
   { loc: BASE_URL, priority: "1.0" },
-  ...chapters.map((c) => ({
+  ...pages.map((c) => ({
     loc: `${BASE_URL}lecciones/${c.id}.html`,
     priority: "0.7",
   })),
@@ -178,7 +184,7 @@ ${urls
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"), sitemapXml, "utf8");
 
 // 404.html
-const knownIdsJson = JSON.stringify(chapters.map((c) => c.id));
+const knownIdsJson = JSON.stringify(pages.map((c) => c.id));
 const notFoundHtml = `<!DOCTYPE html>
 <html lang="es" data-theme="paper">
 <head>

@@ -38,8 +38,7 @@
       if (item.done) row.append(doc.createTextNode(item.title));
       else {
         const link = node(doc, "a", item.title);
-        link.href = "#" + encodeURIComponent(item.chapterId);
-        if (item.exerciseId) link.dataset.exerciseId = item.exerciseId;
+        link.href = "#" + encodeURIComponent(item.chapterId) + (item.exerciseId ? "~" + encodeURIComponent(item.exerciseId) : "");
         row.append(link);
       }
       check.append(row);

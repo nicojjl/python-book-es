@@ -7,6 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { gzipSync } from "node:zlib";
 import { loadAllBookData } from "./load-book.mjs";
+import { readCertamenCatalog } from "./validate-certamenes.mjs";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -54,6 +55,9 @@ function indexEntry(id, title, html, metadata = "") {
 export function buildSearchIndex({ write = true } = {}) {
   const { chapters } = loadAllBookData(ROOT);
   const index = chapters.map((ch) => indexEntry(ch.id, ch.title || "", ch.html || ""));
+  for (const exam of readCertamenCatalog()) {
+    index.push(indexEntry(`certamen-${exam.moduleId}`, exam.titulo, "", "Preparación y certamen del módulo de Python"));
+  }
 
   for (const [file, courseTitle] of [
     ["lessons.json", "Inglés (A1–C2)"],

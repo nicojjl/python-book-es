@@ -3133,6 +3133,57 @@ details[open] > *:not(summary) {
   margin-top: 8px;
   color: var(--fg-muted);
 }
+.certamen-frame { max-inline-size: 66rem; margin-inline: auto; }
+.certamen-header {
+  position: sticky;
+  inset-block-start: var(--topbar-height, 3.5rem);
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: .8rem;
+  padding-block: .6rem;
+  background: var(--bg);
+  border-block-end: 1px solid var(--border);
+}
+.certamen-header time { font: 700 1.25rem monospace; }
+.certamen-live { position: absolute; clip-path: inset(50%); inline-size: 1px; block-size: 1px; overflow: hidden; }
+.certamen-choices { display: flex; flex-wrap: wrap; gap: .5rem; }
+.certamen-frame button[aria-pressed="true"] { outline: 2px solid var(--accent); }
+.certamen-frame textarea {
+  display: block;
+  inline-size: 100%;
+  min-block-size: 13rem;
+  margin-block: .5rem;
+  padding: 1rem;
+  resize: vertical;
+  font-family: monospace;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+.certamen-frame .certamen-input { min-block-size: 3rem; }
+.certamen-frame pre { overflow: auto; white-space: pre-wrap; }
+.certamen-problem svg { max-inline-size: 100%; }
+.certamen-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  text-align: center;
+  color: var(--fg);
+  background: var(--bg);
+  font-size: clamp(1.8rem, 6vw, 4rem);
+  pointer-events: none;
+  animation: certamen-apertura 2s ease both;
+}
+@keyframes certamen-apertura {
+  0%, 100% { opacity: 0; }
+  15%, 75% { opacity: 1; }
+}
 
 /* ==========================================================================
    Widgets interactivos del Módulo 2 (Listas)
@@ -4357,6 +4408,7 @@ legend.quiz-question-title {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .certamen-intro { display: none; }
   :root:not([data-motion-on]) {
     scroll-behavior: auto;
   }

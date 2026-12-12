@@ -244,11 +244,6 @@
         id: "track-portafolio",
         title: "📁 Proyecto Final de Portafolio",
         mods: modules.filter((m) => isPortafolioMod(m.id))
-      },
-      {
-        id: "track-evaluacion",
-        title: "📁 Evaluación, Diagnóstico y Repaso",
-        mods: modules.filter((m) => isEvalMod(m.id))
       }
     ].filter((t) => t.mods.length > 0);
 
@@ -308,6 +303,10 @@
             </div>
             <ul id="${modListId}" class="nav-list nav-children">
               ${chaptersHtml}
+              ${mod.id === "mod-0" ? html`<li><a href="#mdiag-inicial" class="nav-label">Evaluación diagnóstica</a></li>` : raw("")}
+              ${PyBook.certamen?.routeFor(mod.id)
+                ? html`<li><a href="#${PyBook.certamen.routeFor(mod.id)}" class="nav-label">Preparación y certamen</a></li>`
+                : raw("")}
             </ul>
           </li>
         `;

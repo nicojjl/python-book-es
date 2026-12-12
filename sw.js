@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "1df1bfefcb";
+const CACHE_VERSION = "fbaf93de17";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -9,7 +9,7 @@ const CRITICAL_SHELL = new Set(["index.html", "app.js", "data/manifest.js", "sty
 const SHELL_PENDING = new URL(".sw-shell-pending", self.registration.scope).href;
 const PRECACHE_SHELL = [
   "./",
-  "app.js?v=14741af7",
+  "app.js?v=4d96e105",
   "assets/fonts/jetbrains-mono-latin-400-normal.woff2",
   "assets/fonts/jetbrains-mono-latin-500-normal.woff2",
   "assets/fonts/jetbrains-mono-latin-600-normal.woff2",
@@ -29,17 +29,21 @@ const PRECACHE_SHELL = [
   "assets/icon-512.png",
   "assets/python-logo.png",
   "data/glossary.json",
-  "data/manifest.js?v=fe9704c1",
+  "data/manifest.js?v=22e5705e",
   "index.html",
   "js/algo-sorter-logic.js?v=6fc51e3c",
+  "js/app/certamen.js?v=f0fa8f1a",
   "js/app/html.js?v=0f1fdb13",
-  "js/app/nav.js?v=32f56f24",
-  "js/app/progress.js?v=10b7ff4b",
-  "js/app/render.js?v=2098be41",
+  "js/app/nav.js?v=252edc9a",
+  "js/app/progress.js?v=76af5863",
+  "js/app/render.js?v=689cbfc1",
   "js/app/search.js?v=90ca70ff",
   "js/app/theme.js?v=ce82f99a",
   "js/app/toast.js?v=220d1015",
-  "js/backup.js?v=7c8a4db2",
+  "js/backup.js?v=142fda31",
+  "js/certamen-access.js?v=5675ccff",
+  "js/certamen-grade.js?v=a36dc7ad",
+  "js/certamen-session.js?v=2d4461a9",
   "js/competencies.js?v=382b0f3e",
   "js/eval.js?v=9c2f6ffe",
   "js/glossary.js?v=70344122",
@@ -52,7 +56,7 @@ const PRECACHE_SHELL = [
   "js/storage.js?v=e6423f45",
   "js/widgets/core.js?v=b62f3599",
   "manifest.webmanifest?v=062ac110",
-  "styles.css?v=9114c2f8"
+  "styles.css?v=52e03e47"
 ];
 
 const OFFLINE_ENGLISH_ASSETS = [

@@ -1,4 +1,5 @@
 window.BOOK_MANIFEST = {
+  "certamenModules": [],
   "totalChapters": 165,
   "englishLessonIds": {
     "texto": [
@@ -1410,6 +1411,7 @@ window.BOOK_MANIFEST = {
         "data/intro.js"
       ],
       "exerciseCount": 0,
+      "exerciseIds": [],
       "widgets": [],
       "headings": [
         {
@@ -1441,6 +1443,11 @@ window.BOOK_MANIFEST = {
         "data/mod0.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-m0-1-1",
+        "ej-m0-1-2",
+        "ej-m0-1-3"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -1480,6 +1487,7 @@ window.BOOK_MANIFEST = {
         "data/mod0.js"
       ],
       "exerciseCount": 0,
+      "exerciseIds": [],
       "widgets": [
         "mod0",
         "stepper"
@@ -1518,6 +1526,7 @@ window.BOOK_MANIFEST = {
         "data/mod0.js"
       ],
       "exerciseCount": 0,
+      "exerciseIds": [],
       "widgets": [],
       "headings": [
         {
@@ -1553,6 +1562,11 @@ window.BOOK_MANIFEST = {
         "data/mod0.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-m0-4-1",
+        "ej-m0-4-2",
+        "ej-m0-4-3"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -1592,6 +1606,11 @@ window.BOOK_MANIFEST = {
         "data/mod0.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-m0-5-1",
+        "ej-m0-5-2",
+        "ej-m0-5-3"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -1631,6 +1650,7 @@ window.BOOK_MANIFEST = {
         "data/mod0.js"
       ],
       "exerciseCount": 0,
+      "exerciseIds": [],
       "widgets": [],
       "headings": [
         {
@@ -1655,6 +1675,11 @@ window.BOOK_MANIFEST = {
         "data/mod1_part2.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-m1-1-1",
+        "ej-m1-1-2",
+        "ej-m1-1-3"
+      ],
       "widgets": [
         "mod1"
       ],
@@ -1701,6 +1726,11 @@ window.BOOK_MANIFEST = {
         "data/mod1_part2.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-m1-p1",
+        "ej-m1-p2",
+        "ej-m1-2-3"
+      ],
       "widgets": [
         "mod1",
         "stepper"
@@ -1744,6 +1774,13 @@ window.BOOK_MANIFEST = {
         "data/mod1_part2.js"
       ],
       "exerciseCount": 5,
+      "exerciseIds": [
+        "ej-m1-p3",
+        "ej-m1-p4",
+        "ej-m1-p5",
+        "ej-m1-p6",
+        "ej-m1-p7"
+      ],
       "widgets": [
         "mod1",
         "stepper"
@@ -1787,6 +1824,11 @@ window.BOOK_MANIFEST = {
         "data/mod1_part2.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-m1-p8",
+        "ej-m1-p9",
+        "ej-suma-input"
+      ],
       "widgets": [
         "mod1",
         "stepper"
@@ -1830,6 +1872,10 @@ window.BOOK_MANIFEST = {
         "data/mod1_part2.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-m1-p10",
+        "ej-m1-5-2"
+      ],
       "widgets": [
         "mod1"
       ],
@@ -1872,6 +1918,10 @@ window.BOOK_MANIFEST = {
         "data/mod1_part2.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-m1-p11",
+        "ej-m1-6-2"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -1912,6 +1962,7 @@ window.BOOK_MANIFEST = {
         "data/mod1_part2.js"
       ],
       "exerciseCount": 0,
+      "exerciseIds": [],
       "widgets": [],
       "headings": [
         {
@@ -1940,6 +1991,11 @@ window.BOOK_MANIFEST = {
         "data/mod2_part2.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-m2-p1",
+        "ej-m2-p2",
+        "ej-m2-p3"
+      ],
       "widgets": [
         "stepper"
       ],
@@ -1982,6 +2038,12 @@ window.BOOK_MANIFEST = {
         "data/mod2_part2.js"
       ],
       "exerciseCount": 4,
+      "exerciseIds": [
+        "ej-m2-p4",
+        "ej-m2-p5",
+        "ej-m2-p6",
+        "ej-m2-p7"
+      ],
       "widgets": [
         "mod2"
       ],
@@ -2024,6 +2086,11 @@ window.BOOK_MANIFEST = {
         "data/mod2_part2.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-m2-p8",
+        "ej-m2-p9",
+        "ej-m2-p10"
+      ],
       "widgets": [
         "mod2",
         "stepper"
@@ -2063,6 +2130,10 @@ window.BOOK_MANIFEST = {
         "data/mod2_part2.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-m2-p11",
+        "ej-m2-4-2"
+      ],
       "widgets": [
         "mod2"
       ],
@@ -2101,6 +2172,7 @@ window.BOOK_MANIFEST = {
         "data/mod2_part2.js"
       ],
       "exerciseCount": 0,
+      "exerciseIds": [],
       "widgets": [
         "mod2"
       ],
@@ -2131,6 +2203,10 @@ window.BOOK_MANIFEST = {
         "data/mod3_part2.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-m3-1-1",
+        "ej-m3-1-2"
+      ],
       "widgets": [
         "mod3",
         "stepper"
@@ -2170,6 +2246,10 @@ window.BOOK_MANIFEST = {
         "data/mod3_part2.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-m3-p1",
+        "ej-m3-p2"
+      ],
       "widgets": [
         "mod3"
       ],
@@ -2208,6 +2288,15 @@ window.BOOK_MANIFEST = {
         "data/mod3_part2.js"
       ],
       "exerciseCount": 7,
+      "exerciseIds": [
+        "ej-m3-p3",
+        "ej-m3-p4",
+        "ej-m3-p5",
+        "ej-m3-p6",
+        "ej-m3-p7",
+        "ej-m3-p8",
+        "ej-m3-p9"
+      ],
       "widgets": [
         "mod3",
         "stepper"
@@ -2247,6 +2336,11 @@ window.BOOK_MANIFEST = {
         "data/mod3_part2.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-m3-p10",
+        "ej-m3-p11",
+        "ej-m3-p12"
+      ],
       "widgets": [
         "mod3",
         "stepper"
@@ -2286,6 +2380,10 @@ window.BOOK_MANIFEST = {
         "data/mod3_part2.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-m3-p13",
+        "ej-m3-5-2"
+      ],
       "widgets": [
         "mod3"
       ],
@@ -2324,6 +2422,10 @@ window.BOOK_MANIFEST = {
         "data/mod3_part2.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-m3-p14",
+        "ej-m3-p15"
+      ],
       "widgets": [
         "mod3"
       ],
@@ -2358,6 +2460,7 @@ window.BOOK_MANIFEST = {
         "data/mod3_part2.js"
       ],
       "exerciseCount": 0,
+      "exerciseIds": [],
       "widgets": [
         "mod3"
       ],
@@ -2388,6 +2491,11 @@ window.BOOK_MANIFEST = {
         "data/mod3_part2.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-m3-p1-1",
+        "ej-m3-p1-2",
+        "ej-m3-p1-3"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -2424,6 +2532,10 @@ window.BOOK_MANIFEST = {
         "data/mod4_part2.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-m4-1-1",
+        "ej-m4-1-2"
+      ],
       "widgets": [
         "mod4"
       ],
@@ -2462,6 +2574,10 @@ window.BOOK_MANIFEST = {
         "data/mod4_part2.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-m4-p1",
+        "ej-m4-p2"
+      ],
       "widgets": [
         "mod4"
       ],
@@ -2500,6 +2616,13 @@ window.BOOK_MANIFEST = {
         "data/mod4_part2.js"
       ],
       "exerciseCount": 5,
+      "exerciseIds": [
+        "ej-m4-p3",
+        "ej-m4-p4",
+        "ej-m4-p5",
+        "ej-m4-p6",
+        "ej-m4-p7"
+      ],
       "widgets": [
         "mod4",
         "stepper"
@@ -2539,6 +2662,12 @@ window.BOOK_MANIFEST = {
         "data/mod4_part2.js"
       ],
       "exerciseCount": 4,
+      "exerciseIds": [
+        "ej-m4-p8",
+        "ej-m4-p9",
+        "ej-m4-p10",
+        "ej-m4-p11"
+      ],
       "widgets": [
         "mod4"
       ],
@@ -2577,6 +2706,10 @@ window.BOOK_MANIFEST = {
         "data/mod4_part2.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-m4-p12",
+        "ej-m4-p13"
+      ],
       "widgets": [
         "mod4"
       ],
@@ -2615,6 +2748,7 @@ window.BOOK_MANIFEST = {
         "data/mod4_part2.js"
       ],
       "exerciseCount": 0,
+      "exerciseIds": [],
       "widgets": [
         "mod4"
       ],
@@ -2645,6 +2779,10 @@ window.BOOK_MANIFEST = {
         "data/mod5_part2.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-m5-1-1",
+        "ej-m5-1-2"
+      ],
       "widgets": [
         "mod5",
         "stepper"
@@ -2684,6 +2822,11 @@ window.BOOK_MANIFEST = {
         "data/mod5_part2.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-m5-p1",
+        "ej-m5-p2",
+        "ej-m5-p3"
+      ],
       "widgets": [
         "mod5",
         "stepper"
@@ -2723,6 +2866,11 @@ window.BOOK_MANIFEST = {
         "data/mod5_part2.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-m5-p4",
+        "ej-m5-p5",
+        "ej-m5-p6"
+      ],
       "widgets": [
         "mod5"
       ],
@@ -2761,6 +2909,14 @@ window.BOOK_MANIFEST = {
         "data/mod5_part2.js"
       ],
       "exerciseCount": 6,
+      "exerciseIds": [
+        "ej-m5-p7",
+        "ej-m5-p8",
+        "ej-m5-p9",
+        "ej-m5-p10",
+        "ej-m5-p11",
+        "ej-m5-p12"
+      ],
       "widgets": [
         "mod5",
         "stepper"
@@ -2800,6 +2956,7 @@ window.BOOK_MANIFEST = {
         "data/mod5_part2.js"
       ],
       "exerciseCount": 0,
+      "exerciseIds": [],
       "widgets": [
         "mod5"
       ],
@@ -2830,6 +2987,11 @@ window.BOOK_MANIFEST = {
         "data/mod6_part2.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-m6-p1",
+        "ej-m6-p2",
+        "ej-m6-p3"
+      ],
       "widgets": [
         "mod6",
         "stepper"
@@ -2873,6 +3035,12 @@ window.BOOK_MANIFEST = {
         "data/mod6_part2.js"
       ],
       "exerciseCount": 4,
+      "exerciseIds": [
+        "ej-m6-p4",
+        "ej-m6-p5",
+        "ej-m6-p6",
+        "ej-m6-p7"
+      ],
       "widgets": [
         "mod6",
         "stepper"
@@ -2920,6 +3088,11 @@ window.BOOK_MANIFEST = {
         "data/mod6_part2.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-m6-p8",
+        "ej-m6-p9",
+        "ej-m6-p10"
+      ],
       "widgets": [
         "mod6"
       ],
@@ -2962,6 +3135,7 @@ window.BOOK_MANIFEST = {
         "data/mod6_part2.js"
       ],
       "exerciseCount": 0,
+      "exerciseIds": [],
       "widgets": [
         "mod6"
       ],
@@ -2996,6 +3170,11 @@ window.BOOK_MANIFEST = {
         "data/mod6_part2.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-m6-p2-1",
+        "ej-m6-p2-2",
+        "ej-m6-p2-3"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -3036,6 +3215,10 @@ window.BOOK_MANIFEST = {
         "data/mod7_part2.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-m7-p1",
+        "ej-m7-p2"
+      ],
       "widgets": [
         "mod7",
         "stepper"
@@ -3079,6 +3262,11 @@ window.BOOK_MANIFEST = {
         "data/mod7_part2.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-m7-p3",
+        "ej-m7-p4",
+        "ej-m7-p5"
+      ],
       "widgets": [
         "mod7",
         "stepper"
@@ -3122,6 +3310,11 @@ window.BOOK_MANIFEST = {
         "data/mod7_part2.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-m7-p6",
+        "ej-m7-p7",
+        "ej-m7-p8"
+      ],
       "widgets": [
         "mod7",
         "stepper"
@@ -3165,6 +3358,11 @@ window.BOOK_MANIFEST = {
         "data/mod7_part2.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-m7-p9",
+        "ej-m7-p10",
+        "ej-m7-p11"
+      ],
       "widgets": [
         "mod7"
       ],
@@ -3207,6 +3405,11 @@ window.BOOK_MANIFEST = {
         "data/mod7_part2.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-m7-p12",
+        "ej-m7-p13",
+        "ej-m7-p14"
+      ],
       "widgets": [
         "mod7"
       ],
@@ -3249,6 +3452,10 @@ window.BOOK_MANIFEST = {
         "data/mod7_part2.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-m7-p15",
+        "ej-m7-p16"
+      ],
       "widgets": [
         "mod7"
       ],
@@ -3291,6 +3498,10 @@ window.BOOK_MANIFEST = {
         "data/mod7_part2.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-m7-p17",
+        "ej-m7-7-2"
+      ],
       "widgets": [
         "mod7"
       ],
@@ -3333,6 +3544,7 @@ window.BOOK_MANIFEST = {
         "data/mod7_part2.js"
       ],
       "exerciseCount": 0,
+      "exerciseIds": [],
       "widgets": [
         "mod7"
       ],
@@ -3367,6 +3579,11 @@ window.BOOK_MANIFEST = {
         "data/mod8_part2.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-m8-p1",
+        "ej-m8-p2",
+        "ej-m8-p3"
+      ],
       "widgets": [
         "mod8"
       ],
@@ -3409,6 +3626,10 @@ window.BOOK_MANIFEST = {
         "data/mod8_part2.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-m8-p4",
+        "ej-m8-p5"
+      ],
       "widgets": [
         "mod8",
         "stepper"
@@ -3452,6 +3673,12 @@ window.BOOK_MANIFEST = {
         "data/mod8_part2.js"
       ],
       "exerciseCount": 4,
+      "exerciseIds": [
+        "ej-m8-p6",
+        "ej-m8-p7",
+        "ej-m8-p8",
+        "ej-m8-p9"
+      ],
       "widgets": [
         "mod8"
       ],
@@ -3494,6 +3721,11 @@ window.BOOK_MANIFEST = {
         "data/mod8_part2.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-m8-p10",
+        "ej-m8-p11",
+        "ej-m8-p12"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -3534,6 +3766,11 @@ window.BOOK_MANIFEST = {
         "data/mod8_part2.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-m8-p13",
+        "ej-m8-p14",
+        "ej-m8-p15"
+      ],
       "widgets": [
         "mod8"
       ],
@@ -3576,6 +3813,10 @@ window.BOOK_MANIFEST = {
         "data/mod8_part2.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-m8-6-1",
+        "ej-m8-6-2"
+      ],
       "widgets": [
         "mod8"
       ],
@@ -3618,6 +3859,7 @@ window.BOOK_MANIFEST = {
         "data/mod8_part2.js"
       ],
       "exerciseCount": 0,
+      "exerciseIds": [],
       "widgets": [
         "mod8"
       ],
@@ -3652,6 +3894,10 @@ window.BOOK_MANIFEST = {
         "data/mod9_part2.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-m9-p1",
+        "ej-m9-p2"
+      ],
       "widgets": [
         "mod9"
       ],
@@ -3690,6 +3936,11 @@ window.BOOK_MANIFEST = {
         "data/mod9_part2.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-m9-p3",
+        "ej-m9-p4",
+        "ej-m9-p5"
+      ],
       "widgets": [
         "mod9"
       ],
@@ -3728,6 +3979,13 @@ window.BOOK_MANIFEST = {
         "data/mod9_part2.js"
       ],
       "exerciseCount": 5,
+      "exerciseIds": [
+        "ej-m9-p6",
+        "ej-m9-p7",
+        "ej-m9-p8",
+        "ej-m9-p9",
+        "ej-m9-p10"
+      ],
       "widgets": [
         "mod9",
         "stepper"
@@ -3771,6 +4029,11 @@ window.BOOK_MANIFEST = {
         "data/mod9_part2.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-m9-p11",
+        "ej-m9-p12",
+        "ej-m9-p13"
+      ],
       "widgets": [
         "mod9"
       ],
@@ -3809,6 +4072,7 @@ window.BOOK_MANIFEST = {
         "data/mod9_part2.js"
       ],
       "exerciseCount": 0,
+      "exerciseIds": [],
       "widgets": [
         "mod9"
       ],
@@ -3855,6 +4119,12 @@ window.BOOK_MANIFEST = {
         "data/mod9_part2.js"
       ],
       "exerciseCount": 4,
+      "exerciseIds": [
+        "ej-m9-p3-1",
+        "ej-m9-p3-2",
+        "ej-m9-p3-3",
+        "ej-pset-m9"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -3891,6 +4161,11 @@ window.BOOK_MANIFEST = {
         "data/mod10_part2.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-m10-p1",
+        "ej-m10-p2",
+        "ej-m10-1-3"
+      ],
       "widgets": [
         "mod10",
         "stepper"
@@ -3934,6 +4209,11 @@ window.BOOK_MANIFEST = {
         "data/mod10_part2.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-m10-p3",
+        "ej-m10-2-2",
+        "ej-m10-2-3"
+      ],
       "widgets": [
         "mod10"
       ],
@@ -3976,6 +4256,11 @@ window.BOOK_MANIFEST = {
         "data/mod10_part2.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-m10-3-1",
+        "ej-m10-3-2",
+        "ej-m10-3-3"
+      ],
       "widgets": [
         "mod10",
         "stepper"
@@ -4019,6 +4304,7 @@ window.BOOK_MANIFEST = {
         "data/mod10_part2.js"
       ],
       "exerciseCount": 0,
+      "exerciseIds": [],
       "widgets": [
         "mod10"
       ],
@@ -4052,6 +4338,10 @@ window.BOOK_MANIFEST = {
         "data/mod11.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-e11-1",
+        "ej-e11-2"
+      ],
       "widgets": [
         "mod11",
         "stepper"
@@ -4090,6 +4380,11 @@ window.BOOK_MANIFEST = {
         "data/mod11.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-e11-3",
+        "ej-e11-4",
+        "ej-e11-5"
+      ],
       "widgets": [
         "mod11",
         "stepper"
@@ -4128,6 +4423,10 @@ window.BOOK_MANIFEST = {
         "data/mod11.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-e11-6",
+        "ej-e11-7"
+      ],
       "widgets": [
         "mod11"
       ],
@@ -4165,6 +4464,10 @@ window.BOOK_MANIFEST = {
         "data/mod11.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-e11-8",
+        "ej-m11-4-2"
+      ],
       "widgets": [
         "mod11"
       ],
@@ -4202,6 +4505,7 @@ window.BOOK_MANIFEST = {
         "data/mod11.js"
       ],
       "exerciseCount": 0,
+      "exerciseIds": [],
       "widgets": [
         "mod11"
       ],
@@ -4247,6 +4551,10 @@ window.BOOK_MANIFEST = {
         "data/mod12.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-e12-1",
+        "ej-e12-2"
+      ],
       "widgets": [
         "stepper"
       ],
@@ -4288,6 +4596,10 @@ window.BOOK_MANIFEST = {
         "data/mod12.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-e12-3",
+        "ej-e12-4"
+      ],
       "widgets": [
         "mod12"
       ],
@@ -4329,6 +4641,11 @@ window.BOOK_MANIFEST = {
         "data/mod12.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-e12-5",
+        "ej-e12-6",
+        "ej-e12-7"
+      ],
       "widgets": [
         "mod12"
       ],
@@ -4370,6 +4687,10 @@ window.BOOK_MANIFEST = {
         "data/mod12.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-e12-8",
+        "ej-e12-9"
+      ],
       "widgets": [
         "mod12"
       ],
@@ -4411,6 +4732,10 @@ window.BOOK_MANIFEST = {
         "data/mod12.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-e12-10",
+        "ej-e12-11"
+      ],
       "widgets": [
         "mod12"
       ],
@@ -4452,6 +4777,7 @@ window.BOOK_MANIFEST = {
         "data/mod12.js"
       ],
       "exerciseCount": 0,
+      "exerciseIds": [],
       "widgets": [
         "mod12"
       ],
@@ -4485,6 +4811,12 @@ window.BOOK_MANIFEST = {
         "data/mod12.js"
       ],
       "exerciseCount": 4,
+      "exerciseIds": [
+        "ej-m12-p4-1",
+        "ej-m12-p4-2",
+        "ej-m12-p4-3",
+        "ej-pset-m12"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -4528,6 +4860,10 @@ window.BOOK_MANIFEST = {
         "data/mod13.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-e13-1",
+        "ej-m13-1-2"
+      ],
       "widgets": [
         "mod13"
       ],
@@ -4565,6 +4901,10 @@ window.BOOK_MANIFEST = {
         "data/mod13.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-e13-2",
+        "ej-m13-2-2"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -4600,6 +4940,10 @@ window.BOOK_MANIFEST = {
         "data/mod13.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-e13-3",
+        "ej-e13-4"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -4635,6 +4979,10 @@ window.BOOK_MANIFEST = {
         "data/mod13.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-e13-5",
+        "ej-m13-4-2"
+      ],
       "widgets": [
         "mod13"
       ],
@@ -4672,6 +5020,10 @@ window.BOOK_MANIFEST = {
         "data/mod13.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-e13-6",
+        "ej-m13-5-2"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -4707,6 +5059,10 @@ window.BOOK_MANIFEST = {
         "data/mod13.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-e13-7",
+        "ej-m13-6-2"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -4742,6 +5098,7 @@ window.BOOK_MANIFEST = {
         "data/mod13.js"
       ],
       "exerciseCount": 0,
+      "exerciseIds": [],
       "widgets": [
         "mod13"
       ],
@@ -4783,6 +5140,12 @@ window.BOOK_MANIFEST = {
         "data/mod13.js"
       ],
       "exerciseCount": 4,
+      "exerciseIds": [
+        "ej-m13-mb-1",
+        "ej-m13-mb-2",
+        "ej-m13-mb-3",
+        "ej-pset-m13"
+      ],
       "widgets": [
         "stepper"
       ],
@@ -4824,6 +5187,10 @@ window.BOOK_MANIFEST = {
         "data/mod14.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-m14-1-1",
+        "ej-m14-1-2"
+      ],
       "widgets": [
         "mod14"
       ],
@@ -4861,6 +5228,10 @@ window.BOOK_MANIFEST = {
         "data/mod14.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-e14-1",
+        "ej-e14-2"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -4896,6 +5267,10 @@ window.BOOK_MANIFEST = {
         "data/mod14.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-e14-3",
+        "ej-e14-4"
+      ],
       "widgets": [
         "stepper"
       ],
@@ -4933,6 +5308,10 @@ window.BOOK_MANIFEST = {
         "data/mod14.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-e14-5",
+        "ej-m14-4-2"
+      ],
       "widgets": [
         "stepper"
       ],
@@ -4970,6 +5349,10 @@ window.BOOK_MANIFEST = {
         "data/mod14.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-e14-6",
+        "ej-m14-5-2"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -5005,6 +5388,10 @@ window.BOOK_MANIFEST = {
         "data/mod14.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-e14-7",
+        "ej-m14-6-2"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -5040,6 +5427,7 @@ window.BOOK_MANIFEST = {
         "data/mod14.js"
       ],
       "exerciseCount": 0,
+      "exerciseIds": [],
       "widgets": [
         "mod14"
       ],
@@ -5081,6 +5469,12 @@ window.BOOK_MANIFEST = {
         "data/mod14.js"
       ],
       "exerciseCount": 4,
+      "exerciseIds": [
+        "ej-m14-mb-1",
+        "ej-m14-mb-2",
+        "ej-m14-mb-3",
+        "ej-pset-m14"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -5120,6 +5514,10 @@ window.BOOK_MANIFEST = {
         "data/mod15.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-e15-1",
+        "ej-e15-2"
+      ],
       "widgets": [
         "mod15"
       ],
@@ -5157,6 +5555,10 @@ window.BOOK_MANIFEST = {
         "data/mod15.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-m15-2-1",
+        "ej-m15-2-2"
+      ],
       "widgets": [
         "mod15"
       ],
@@ -5194,6 +5596,10 @@ window.BOOK_MANIFEST = {
         "data/mod15.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-e15-3",
+        "ej-e15-4"
+      ],
       "widgets": [
         "mod15"
       ],
@@ -5231,6 +5637,10 @@ window.BOOK_MANIFEST = {
         "data/mod15.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-e15-5",
+        "ej-e15-6"
+      ],
       "widgets": [
         "mod15"
       ],
@@ -5268,6 +5678,11 @@ window.BOOK_MANIFEST = {
         "data/mod15.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-e15-7",
+        "ej-e15-8",
+        "ej-e15-9"
+      ],
       "widgets": [
         "mod15"
       ],
@@ -5305,6 +5720,11 @@ window.BOOK_MANIFEST = {
         "data/mod15.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-e15-10",
+        "ej-e15-11",
+        "ej-e15-12"
+      ],
       "widgets": [
         "mod15",
         "stepper"
@@ -5343,6 +5763,7 @@ window.BOOK_MANIFEST = {
         "data/mod15.js"
       ],
       "exerciseCount": 0,
+      "exerciseIds": [],
       "widgets": [
         "mod15"
       ],
@@ -5384,6 +5805,11 @@ window.BOOK_MANIFEST = {
         "data/mod15.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-m15-mb-1",
+        "ej-m15-mb-2",
+        "ej-m15-mb-3"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -5419,6 +5845,10 @@ window.BOOK_MANIFEST = {
         "data/mod16.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-e16-1",
+        "ej-e16-2"
+      ],
       "widgets": [
         "mod16",
         "stepper"
@@ -5457,6 +5887,11 @@ window.BOOK_MANIFEST = {
         "data/mod16.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-e16-3",
+        "ej-e16-4",
+        "ej-e16-5"
+      ],
       "widgets": [
         "mod16"
       ],
@@ -5494,6 +5929,10 @@ window.BOOK_MANIFEST = {
         "data/mod16.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-e16-6",
+        "ej-m16-3-2"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -5529,6 +5968,12 @@ window.BOOK_MANIFEST = {
         "data/mod16.js"
       ],
       "exerciseCount": 4,
+      "exerciseIds": [
+        "ej-e16-7",
+        "ej-e16-8",
+        "ej-e16-9",
+        "ej-e16-10"
+      ],
       "widgets": [
         "mod16",
         "stepper"
@@ -5567,6 +6012,11 @@ window.BOOK_MANIFEST = {
         "data/mod16.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-e16-11",
+        "ej-e16-12",
+        "ej-e16-13"
+      ],
       "widgets": [
         "mod16"
       ],
@@ -5604,6 +6054,11 @@ window.BOOK_MANIFEST = {
         "data/mod16.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-e16-14",
+        "ej-e16-15",
+        "ej-e16-16"
+      ],
       "widgets": [
         "mod16"
       ],
@@ -5641,6 +6096,10 @@ window.BOOK_MANIFEST = {
         "data/mod16.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-e16-20",
+        "ej-m16-7-2"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -5676,6 +6135,11 @@ window.BOOK_MANIFEST = {
         "data/mod16.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-e16-17",
+        "ej-e16-18",
+        "ej-e16-19"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -5711,6 +6175,7 @@ window.BOOK_MANIFEST = {
         "data/mod16.js"
       ],
       "exerciseCount": 0,
+      "exerciseIds": [],
       "widgets": [
         "mod16"
       ],
@@ -5752,6 +6217,12 @@ window.BOOK_MANIFEST = {
         "data/mod16.js"
       ],
       "exerciseCount": 4,
+      "exerciseIds": [
+        "ej-m16-mb-1",
+        "ej-m16-mb-2",
+        "ej-m16-mb-3",
+        "ej-pset-m16"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -5795,6 +6266,10 @@ window.BOOK_MANIFEST = {
         "data/mod17.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-e17-2",
+        "ej-m17-1-2"
+      ],
       "widgets": [
         "stepper"
       ],
@@ -5832,6 +6307,10 @@ window.BOOK_MANIFEST = {
         "data/mod17.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-e17-1",
+        "ej-m17-2-2"
+      ],
       "widgets": [
         "mod17"
       ],
@@ -5869,6 +6348,11 @@ window.BOOK_MANIFEST = {
         "data/mod17.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-e17-3",
+        "ej-e17-4",
+        "ej-m17-3-3"
+      ],
       "widgets": [
         "mod17"
       ],
@@ -5906,6 +6390,12 @@ window.BOOK_MANIFEST = {
         "data/mod17.js"
       ],
       "exerciseCount": 4,
+      "exerciseIds": [
+        "ej-e17-5",
+        "ej-e17-6",
+        "ej-e17-7",
+        "ej-m17-4-4"
+      ],
       "widgets": [
         "stepper"
       ],
@@ -5943,6 +6433,10 @@ window.BOOK_MANIFEST = {
         "data/mod17.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-e17-8",
+        "ej-m17-5-2"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -5982,6 +6476,7 @@ window.BOOK_MANIFEST = {
         "data/mod17.js"
       ],
       "exerciseCount": 0,
+      "exerciseIds": [],
       "widgets": [
         "mod17"
       ],
@@ -6019,6 +6514,11 @@ window.BOOK_MANIFEST = {
         "data/mod17.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-m17-mb-1",
+        "ej-m17-mb-2",
+        "ej-m17-mb-3"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -6062,6 +6562,10 @@ window.BOOK_MANIFEST = {
         "data/mod18.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-m18-1-1",
+        "ej-m18-1-2"
+      ],
       "widgets": [
         "mod18",
         "stepper"
@@ -6100,6 +6604,10 @@ window.BOOK_MANIFEST = {
         "data/mod18.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-e18-1",
+        "ej-m18-2-2"
+      ],
       "widgets": [
         "mod18"
       ],
@@ -6137,6 +6645,10 @@ window.BOOK_MANIFEST = {
         "data/mod18.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-e18-2",
+        "ej-m18-3-2"
+      ],
       "widgets": [
         "mod18"
       ],
@@ -6174,6 +6686,10 @@ window.BOOK_MANIFEST = {
         "data/mod18.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-e18-3",
+        "ej-m18-4-2"
+      ],
       "widgets": [
         "mod18",
         "stepper"
@@ -6212,6 +6728,11 @@ window.BOOK_MANIFEST = {
         "data/mod18.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-e18-4",
+        "ej-e18-5",
+        "ej-e18-6"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -6247,6 +6768,10 @@ window.BOOK_MANIFEST = {
         "data/mod18.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-e18-7",
+        "ej-e18-8"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -6282,6 +6807,7 @@ window.BOOK_MANIFEST = {
         "data/mod18.js"
       ],
       "exerciseCount": 0,
+      "exerciseIds": [],
       "widgets": [
         "mod18"
       ],
@@ -6319,6 +6845,11 @@ window.BOOK_MANIFEST = {
         "data/mod18.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-m18-mb-1",
+        "ej-m18-mb-2",
+        "ej-m18-mb-3"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -6358,6 +6889,10 @@ window.BOOK_MANIFEST = {
         "data/mod_db.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-mdb-1-1",
+        "ej-mdb-1-2"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -6393,6 +6928,11 @@ window.BOOK_MANIFEST = {
         "data/mod_db.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-mdb-2-1",
+        "ej-mdb-2-2",
+        "ej-mdb-2-3"
+      ],
       "widgets": [
         "stepper"
       ],
@@ -6430,6 +6970,11 @@ window.BOOK_MANIFEST = {
         "data/mod_db.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-mdb-3-1",
+        "ej-mdb-3-2",
+        "ej-mdb-3-3"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -6461,6 +7006,10 @@ window.BOOK_MANIFEST = {
         "data/mod_db.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-mdb-4-1",
+        "ej-mdb-4-2"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -6492,6 +7041,11 @@ window.BOOK_MANIFEST = {
         "data/mod_db.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-mdb-5-1",
+        "ej-mdb-5-2",
+        "ej-mdb-5-3"
+      ],
       "widgets": [
         "stepper"
       ],
@@ -6529,6 +7083,7 @@ window.BOOK_MANIFEST = {
         "data/mod_db.js"
       ],
       "exerciseCount": 0,
+      "exerciseIds": [],
       "widgets": [],
       "headings": [
         {
@@ -6556,6 +7111,12 @@ window.BOOK_MANIFEST = {
         "data/mod_db.js"
       ],
       "exerciseCount": 4,
+      "exerciseIds": [
+        "ej-mdb-mb-1",
+        "ej-mdb-mb-2",
+        "ej-mdb-mb-3",
+        "ej-pset-mdb"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -6599,6 +7160,10 @@ window.BOOK_MANIFEST = {
         "data/mod_auto.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-mauto-1-1",
+        "ej-mauto-1-2"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -6634,6 +7199,11 @@ window.BOOK_MANIFEST = {
         "data/mod_auto.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-mauto-2-1",
+        "ej-mauto-2-2",
+        "ej-mauto-2-3"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -6669,6 +7239,11 @@ window.BOOK_MANIFEST = {
         "data/mod_auto.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-mauto-3-1",
+        "ej-mauto-3-2",
+        "ej-mauto-3-3"
+      ],
       "widgets": [
         "stepper"
       ],
@@ -6706,6 +7281,10 @@ window.BOOK_MANIFEST = {
         "data/mod_auto.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-mauto-4-1",
+        "ej-mauto-4-2"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -6741,6 +7320,11 @@ window.BOOK_MANIFEST = {
         "data/mod_auto.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-mauto-5-1",
+        "ej-mauto-5-2",
+        "ej-mauto-5-3"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -6776,6 +7360,7 @@ window.BOOK_MANIFEST = {
         "data/mod_auto.js"
       ],
       "exerciseCount": 0,
+      "exerciseIds": [],
       "widgets": [],
       "headings": [
         {
@@ -6803,6 +7388,12 @@ window.BOOK_MANIFEST = {
         "data/mod_auto.js"
       ],
       "exerciseCount": 4,
+      "exerciseIds": [
+        "ej-mauto-mb-1",
+        "ej-mauto-mb-2",
+        "ej-mauto-mb-3",
+        "ej-pset-mauto"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -6846,6 +7437,10 @@ window.BOOK_MANIFEST = {
         "data/mod_web.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-mweb-1-1",
+        "ej-mweb-1-2"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -6881,6 +7476,11 @@ window.BOOK_MANIFEST = {
         "data/mod_web.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-mweb-2-1",
+        "ej-mweb-2-2",
+        "ej-mweb-2-3"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -6916,6 +7516,11 @@ window.BOOK_MANIFEST = {
         "data/mod_web.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-mweb-3-1",
+        "ej-mweb-3-2",
+        "ej-mweb-3-3"
+      ],
       "widgets": [
         "stepper"
       ],
@@ -6953,6 +7558,11 @@ window.BOOK_MANIFEST = {
         "data/mod_web.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-mweb-4-1",
+        "ej-mweb-4-2",
+        "ej-mweb-4-3"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -6988,6 +7598,10 @@ window.BOOK_MANIFEST = {
         "data/mod_web.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-mweb-5-1",
+        "ej-mweb-5-2"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -7023,6 +7637,7 @@ window.BOOK_MANIFEST = {
         "data/mod_web.js"
       ],
       "exerciseCount": 0,
+      "exerciseIds": [],
       "widgets": [],
       "headings": [
         {
@@ -7050,6 +7665,12 @@ window.BOOK_MANIFEST = {
         "data/mod_web.js"
       ],
       "exerciseCount": 4,
+      "exerciseIds": [
+        "ej-mweb-mb-1",
+        "ej-mweb-mb-2",
+        "ej-mweb-mb-3",
+        "ej-pset-mweb"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -7093,6 +7714,10 @@ window.BOOK_MANIFEST = {
         "data/mod_datos.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-mdatos-1-1",
+        "ej-mdatos-1-2"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -7128,6 +7753,11 @@ window.BOOK_MANIFEST = {
         "data/mod_datos.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-mdatos-2-1",
+        "ej-mdatos-2-2",
+        "ej-mdatos-2-3"
+      ],
       "widgets": [
         "stepper"
       ],
@@ -7165,6 +7795,11 @@ window.BOOK_MANIFEST = {
         "data/mod_datos.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-mdatos-3-1",
+        "ej-mdatos-3-2",
+        "ej-mdatos-3-3"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -7200,6 +7835,11 @@ window.BOOK_MANIFEST = {
         "data/mod_datos.js"
       ],
       "exerciseCount": 3,
+      "exerciseIds": [
+        "ej-mdatos-4-1",
+        "ej-mdatos-4-2",
+        "ej-mdatos-4-3"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -7235,6 +7875,10 @@ window.BOOK_MANIFEST = {
         "data/mod_datos.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-mdatos-5-1",
+        "ej-mdatos-5-2"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -7270,6 +7914,7 @@ window.BOOK_MANIFEST = {
         "data/mod_datos.js"
       ],
       "exerciseCount": 0,
+      "exerciseIds": [],
       "widgets": [],
       "headings": [
         {
@@ -7297,6 +7942,12 @@ window.BOOK_MANIFEST = {
         "data/mod_datos.js"
       ],
       "exerciseCount": 4,
+      "exerciseIds": [
+        "ej-mdatos-mb-1",
+        "ej-mdatos-mb-2",
+        "ej-mdatos-mb-3",
+        "ej-pset-mdatos"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -7340,6 +7991,12 @@ window.BOOK_MANIFEST = {
         "data/mod_portafolio.js"
       ],
       "exerciseCount": 4,
+      "exerciseIds": [
+        "ej-mportafolio-1",
+        "ej-mportafolio-2",
+        "ej-mportafolio-3",
+        "ej-pset-portafolio"
+      ],
       "widgets": [
         "stepper"
       ],
@@ -7385,6 +8042,7 @@ window.BOOK_MANIFEST = {
         "data/mod_evaluacion.js"
       ],
       "exerciseCount": 0,
+      "exerciseIds": [],
       "widgets": [],
       "headings": [
         {
@@ -7416,6 +8074,10 @@ window.BOOK_MANIFEST = {
         "data/mod_evaluacion.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-mexam-fundamentos-1",
+        "ej-mexam-fundamentos-2"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -7447,6 +8109,10 @@ window.BOOK_MANIFEST = {
         "data/mod_evaluacion.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-mexam-programador-1",
+        "ej-mexam-programador-2"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -7478,6 +8144,10 @@ window.BOOK_MANIFEST = {
         "data/mod_evaluacion.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-mexam-profesional-1",
+        "ej-mexam-profesional-2"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -7509,6 +8179,10 @@ window.BOOK_MANIFEST = {
         "data/mod_evaluacion.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-mexam-algoritmico-1",
+        "ej-mexam-algoritmico-2"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -7540,6 +8214,10 @@ window.BOOK_MANIFEST = {
         "data/mod_evaluacion.js"
       ],
       "exerciseCount": 2,
+      "exerciseIds": [
+        "ej-mexam-experto-1",
+        "ej-mexam-experto-2"
+      ],
       "widgets": [],
       "headings": [
         {
@@ -7571,6 +8249,7 @@ window.BOOK_MANIFEST = {
         "data/mod_evaluacion.js"
       ],
       "exerciseCount": 0,
+      "exerciseIds": [],
       "widgets": [],
       "headings": [
         {

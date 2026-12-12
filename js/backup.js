@@ -240,6 +240,13 @@
         }
       }
 
+      const certamenKey = storage.KEYS.CERTAMEN_ATTEMPTS?.key;
+      const certamenes = certamenKey ? storage.get(certamenKey) : null;
+      if (certamenes) {
+        const payload = JSON.parse(jsonStr);
+        payload.certamenes = certamenes;
+        jsonStr = JSON.stringify(payload, null, 2);
+      }
       const dateTag = new Date().toISOString().slice(0, 10);
       const blob = new Blob([jsonStr], { type: "application/json;charset=utf-8" });
       const url = URL.createObjectURL(blob);
@@ -275,6 +282,18 @@
         return evalMod.importProgressSnapshot(rawJson, buildStorageAdapterForEval());
       }
       const englishWrites = new Map();
+      const certamenKey = storage.KEYS.CERTAMEN_ATTEMPTS?.key;
+      const hasCertamenes = data?.schema === "pybook_progress_export_v1" &&
+        data.version === 1 && Object.hasOwn(data, "certamenes");
+      if (hasCertamenes) {
+        if (!certamenKey || !storage.isCertamenAttempts(data.certamenes)) {
+          return { ok: false, error: "El historial de certámenes del respaldo es inválido." };
+        }
+        storage.get(certamenKey);
+        if (storage.getCorruptedRaw(certamenKey) !== undefined) {
+          return { ok: false, error: "El historial local de certámenes está dañado." };
+        }
+      }
       const englishStorage = window.ReadBook?.storage;
       if (data?.schema === "pybook_progress_export_v1" && data.version === 1 && Object.hasOwn(data, "readbook")) {
         const readbook = window.ReadBookEval;
@@ -286,6 +305,9 @@
         if (!result.ok) return result;
       }
       const res = evalMod.importProgressSnapshot(rawJson, buildStorageAdapterForEval());
+      if (res.ok && hasCertamenes && !storage.set(certamenKey, data.certamenes)) {
+        return { ok: false, error: "No se pudo guardar el historial de certámenes." };
+      }
       if (res.ok && englishWrites.size) {
         const adapter = englishStorage.createEvalAdapter();
         for (const [key, value] of englishWrites) adapter.setItem(key, value);

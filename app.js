@@ -180,14 +180,22 @@
     }
 
     const handleHash = () => {
-      const hashId = window.location.hash.replace(/^#/, "");
+      const [hashId, exerciseId] = window.location.hash.replace(/^#/, "").split("~");
       let targetId = hashId;
       if (!targetId && new URLSearchParams(window.location.search).get("continue") === "1") {
         const last = PyBook.storage.get("pybook_last_chapter_v1", "");
         const completed = PyBook.storage.get("pybook_progress", []);
         targetId = last || (Array.isArray(completed) && completed[completed.length - 1]) || "";
       }
-      PyBook.render.renderChapter(targetId || chapters[0]?.id);
+      PyBook.render.renderChapter(targetId || chapters[0]?.id).then(() => {
+        if (!exerciseId || window.location.hash !== `#${hashId}~${exerciseId}`) return;
+        const exercise = Array.from(els.article.querySelectorAll("[data-exercise-id]"))
+          .find(node => node.dataset.exerciseId === exerciseId);
+        if (!exercise) return;
+        exercise.tabIndex = -1;
+        exercise.focus();
+        exercise.scrollIntoView({ block: "start" });
+      });
     };
 
     window.addEventListener("hashchange", handleHash);

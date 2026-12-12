@@ -587,6 +587,26 @@
     if (pop) pop.classList.add("hidden");
 
 
+    if (chapterId?.startsWith("certamen-")) {
+      ctx.currentChapterId = chapterId;
+      document.body.dataset.course = "python";
+      delete document.body.dataset.lessonId;
+      els.topbarTitle.textContent = "Certamen del módulo";
+      document.title = "Certamen del módulo — LibroInteractivo";
+      els.prevLink.classList.add("hidden");
+      els.nextLink.classList.add("hidden");
+      els.markCompleteBtn.hidden = true;
+      els.article.textContent = "Cargando certamen…";
+      PyBook.nav.closeMobileSidebar();
+      try {
+        await PyBook.certamen.renderRoute(chapterId, els.article, signal);
+      } catch {
+        if (!signal.aborted) els.article.textContent = "No se pudo abrir el certamen. Intenta recargar la página.";
+      }
+      if (!signal.aborted) window.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
+
     if (chapterId === "glosario" || chapterId === "mi-progreso") {
       ctx.currentChapterId = chapterId;
       document.body.dataset.course = "python";
@@ -730,6 +750,7 @@
     if (!chapter) return;
 
     els.article.innerHTML = chapter.html;
+    PyBook.certamen?.appendModuleLink(els.article, chapterMeta);
     els.article.querySelectorAll("h2").forEach((h2, i) => {
       if (!h2.id) h2.id = `sec-${chapter.id}-${i + 1}`;
     });

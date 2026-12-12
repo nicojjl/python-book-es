@@ -2,12 +2,14 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { loadAllBookData } from "./load-book.mjs";
+import { readCertamenCatalog } from "./validate-certamenes.mjs";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const BASE_URL = "https://nicojjl.github.io/python-book-es/";
 const { chapters } = loadAllBookData(ROOT);
-const chapterIds = new Set(chapters.map((c) => c.id));
+const certamenIds = readCertamenCatalog().map(exam => `certamen-${exam.moduleId}`);
+const chapterIds = new Set([...chapters.map(c => c.id), ...certamenIds]);
 
 console.log("=== TESTS DE SEO, SITEMAP, CANONICALS Y JSON-LD ===");
 
@@ -82,7 +84,7 @@ const sitemap = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
 const locs = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
 assert.equal(
   locs.length,
-  chapters.length + 1 + expectedInglesFiles.size,
+  chapters.length + certamenIds.length + 1 + expectedInglesFiles.size,
   "sitemap.xml debe contener portada + todas las lecciones de Python e Inglés"
 );
 for (const loc of locs) {

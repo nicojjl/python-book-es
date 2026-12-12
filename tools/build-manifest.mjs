@@ -237,6 +237,7 @@ export function buildAll({ write = true } = {}) {
       order,
       files: g ? g.files : [],
       exerciseCount: mounted.length,
+      exerciseIds: mounted,
       widgets: extractWidgetKeys(ch.html),
       headings: extractHeadingsFromHtml(ch.html, ch.id),
     };
@@ -264,6 +265,8 @@ export function buildAll({ write = true } = {}) {
   );
 
   const manifestObj = {
+    certamenModules: fs.readdirSync(path.join(ROOT, "data/certamenes"))
+      .filter(file => file.endsWith(".js")).map(file => path.basename(file, ".js")).sort(),
     totalChapters: manifestChapters.length,
     englishLessonIds,
     totalExercises: Object.keys(exercises).length,

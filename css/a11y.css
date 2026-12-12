@@ -42,6 +42,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .certamen-intro { display: none; }
   :root:not([data-motion-on]) {
     scroll-behavior: auto;
   }

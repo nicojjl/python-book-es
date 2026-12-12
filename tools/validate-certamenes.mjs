@@ -96,17 +96,18 @@ export function parseCertamen(source, moduleId) {
   return data;
 }
 
-function main() {
+export function readCertamenCatalog() {
   const directory = path.join(root, "data/certamenes");
   const files = fs.readdirSync(directory).filter(name => name.endsWith(".js")).sort();
-  for (const file of files) {
+  return files.map(file => {
     try {
-      parseCertamen(fs.readFileSync(path.join(directory, file), "utf8"), path.basename(file, ".js"));
+      return parseCertamen(fs.readFileSync(path.join(directory, file), "utf8"), path.basename(file, ".js"));
     } catch (error) {
       throw new Error(`${file}: ${error.message}`, { cause: error });
     }
-  }
-  console.log(`✅ validate-certamenes OK (${files.length} certámenes publicados en el catálogo).`);
+  });
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  console.log(`✅ validate-certamenes OK (${readCertamenCatalog().length} certámenes publicados en el catálogo).`);
+}

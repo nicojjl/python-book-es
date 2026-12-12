@@ -208,5 +208,5 @@ Alcance: `app.js` y todos los JavaScript bajo `js/`, incluidos `js/widgets/`. Se
 
 
 | `js/app/render.js:487` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:a2d065dad4056ca1ad7b --> |
-| `js/app/render.js:729` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:a41d83daf761e4c2e9bf --> |
+| `js/app/render.js:752` | A | HTML propio compilado desde las lecciones. El enlace al certamen se agrega por separado mediante nodos DOM. <!-- revisión:49cb9871de4d07791f12 --> |
 | `js/mexam.js:142` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:23eff8077f0634e785a9 --> |

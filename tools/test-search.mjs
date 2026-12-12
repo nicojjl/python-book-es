@@ -4,6 +4,7 @@
  */
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { readCertamenCatalog } from "./validate-certamenes.mjs";
 import path from "node:path";
 import { gunzipSync } from "node:zlib";
 import { normalizeSearchText, prepareSearchIndex, searchIndex } from "../js/search.worker.mjs";
@@ -35,9 +36,11 @@ for (const file of ["lessons.json", "listening.json", "speaking.json"]) {
     }
   }
 }
-const pyEntries = committed.filter((e) => !String(e.id).startsWith("ingles-"));
+const pyEntries = committed.filter((e) => !/^(ingles|certamen)-/.test(e.id));
 const inglesEntries = committed.filter((e) => String(e.id).startsWith("ingles-"));
 assert.equal(pyEntries.length, 165, `Se esperaban 165 capítulos de Python en search-index.json, encontrados ${pyEntries.length}`);
+assert.deepEqual(committed.filter(e => e.id.startsWith("certamen-")).map(e => e.id),
+  readCertamenCatalog().map(exam => `certamen-${exam.moduleId}`));
 assert.equal(inglesEntries.length, expectedIngles, `Se esperaban ${expectedIngles} entradas de Inglés en search-index.json, encontradas ${inglesEntries.length}`);
 assert.equal(new Set(committed.map(({ id }) => id)).size, committed.length);
 

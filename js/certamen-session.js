@@ -87,7 +87,7 @@
     const timer = make("time");
     timer.setAttribute("role", "timer");
     timer.setAttribute("aria-label", "Tiempo restante");
-    const live = make("span", undefined, "sr-only");
+    const live = make("span", undefined, "certamen-live");
     live.setAttribute("aria-live", "polite");
     const submit = button("Entregar");
     header.append(status, timer, live, submit);
@@ -102,6 +102,11 @@
     label.htmlFor = editor.id;
     editor.spellcheck = false;
     const runButton = button("Ejecutar");
+    const inputLabel = make("label", "Entrada de prueba");
+    const input = make("textarea", undefined, "certamen-input");
+    input.id = "certamen-stdin";
+    inputLabel.htmlFor = input.id;
+    input.rows = 2;
     const terminal = make("pre", "La salida aparecerá aquí.");
     terminal.setAttribute("aria-label", "Terminal");
     terminal.setAttribute("role", "log");
@@ -112,8 +117,9 @@
     const cancel = button("Seguir trabajando");
     const confirm = button("Entregar certamen");
     dialog.append(confirmTitle, cancel, confirm);
-    frame.append(header, title, choices, body, label, runButton, editor, make("h2", "Terminal"), terminal, dialog);
+    frame.append(header, title, choices, body, label, runButton, editor, inputLabel, input, make("h2", "Terminal"), terminal, dialog);
     container.replaceChildren(frame);
+    const highlighted = root.PyBook?.setupHighlightedEditor?.(editor);
 
     let index = 0;
     let codes = attempt.codigos.slice();
@@ -135,7 +141,7 @@
       if (submitting) return;
       submitting = true;
       if (dialog.open) dialog.close();
-      [editor, runButton, submit].forEach(node => { node.disabled = true; });
+      [editor, input, runButton, submit].forEach(node => { node.disabled = true; });
       codes[index] = editor.value;
       Promise.resolve().then(() => session.freeze(attempt.id, codes)).then(onSubmit).catch(error => {
         if (signal.aborted) return;
@@ -170,6 +176,8 @@
         body.append(doc.importNode(svg, true));
       }
       editor.value = codes[index];
+      highlighted?.sync();
+      input.value = (problem.entradaEjemplo || []).join("\n");
       buttons.forEach((control, i) => control.setAttribute("aria-pressed", String(index === i)));
     }
     buttons.forEach((control, i) => control.addEventListener("click", () => select(i), { signal }));
@@ -184,12 +192,18 @@
       const token = ++lastRun;
       runButton.disabled = true;
       try {
-        const result = await run(editor.value, exam.problemas[index], terminal);
+        const result = await run(editor.value, input.value ? input.value.split(/\r?\n/) : []);
         if (!signal.aborted && token === lastRun && !submitting) terminal.textContent = result;
       } catch (error) {
         if (!signal.aborted && token === lastRun) terminal.textContent = error.message;
       } finally {
         if (token === lastRun && !submitting) runButton.disabled = false;
+      }
+    }, { signal });
+    editor.addEventListener("keydown", event => {
+      if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
+        event.preventDefault();
+        runButton.click();
       }
     }, { signal });
     submit.addEventListener("click", () => {
@@ -204,7 +218,7 @@
     view.addEventListener("pagehide", save, { signal });
     const clock = view.setInterval(tick, 250);
     const autosave = view.setInterval(save, 2000);
-    if (animate && !view.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (animate && !view.matchMedia("(prefers-reduced-motion: reduce)").matches && !doc.documentElement.hasAttribute("data-motion-off")) {
       const overlay = make("div", exam.titulo, "certamen-intro");
       overlay.setAttribute("aria-hidden", "true");
       frame.append(overlay);
