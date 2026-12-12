@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
+import grade from "../js/certamen-grade.js";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const window = {};
@@ -122,5 +123,23 @@ export function readCertamenCatalog() {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  console.log(`✅ validate-certamenes OK (${readCertamenCatalog().length} certámenes publicados en el catálogo).`);
+  const catalog = readCertamenCatalog();
+  // Umbral provisional de publicación. El criterio de aprobación se calibra aparte.
+  const minimumPerProblem = 25;
+  for (const exam of catalog) {
+    for (const [index, problem] of exam.problemas.entries()) {
+      const outputs = new Set(problem.testsOcultos.map(test => test.expectedOutput));
+      // Una salida fija que no coincide con ningún caso siempre obtiene cero.
+      const scores = await Promise.all([...outputs].map(rawOutput =>
+        grade.gradeProblem(problem, "", async () => ({ ok: true, rawOutput }))));
+      const max = Math.max(...scores);
+      const label = `${exam.moduleId} P${index + 1}`;
+      console.log(`${label} · máximo con salida fija: ${max.toFixed(2)}/50`);
+      if (max >= minimumPerProblem) {
+        console.error(`${label} · la salida fija alcanza el umbral de ${minimumPerProblem}/50.`);
+        process.exitCode = 1;
+      }
+    }
+  }
+  if (!process.exitCode) console.log(`✅ validate-certamenes OK (${catalog.length} certámenes publicados en el catálogo).`);
 }
