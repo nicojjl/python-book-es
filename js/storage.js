@@ -3,7 +3,7 @@
 
   const PyBook = (window.PyBook = window.PyBook || {});
 
-  const SCHEMA_VERSION = 1;
+  const SCHEMA_VERSION = 2;
 
   const KEYS = {
     ANIMATION_PROGRESS: { key: "pybook_animation_progress_v1", group: "progress", exportable: true },
@@ -29,6 +29,7 @@
     WEEKLY_GOAL: { key: "pybook_weekly_goal_v1", group: "progress", exportable: true },
     PROJECT_CHECKS: { key: "pybook_project_checks_v1", group: "progress", exportable: true },
     MEXAM_HISTORY: { key: "pybook_mexam_history_v1", group: "progress", exportable: true },
+    CERTAMEN_ATTEMPTS: { key: "pybook_certamen_v1", group: "progress", exportable: true },
     SCHEMA_VERSION: { key: "pybook_schema_version", group: "misc", exportable: false },
     BACKUP_META: { key: "pybook_backup_meta_v1", group: "misc", exportable: false },
   };
@@ -42,6 +43,13 @@
       version: 1,
       up: function () {
         // Migración inicial vacía: preserva los datos existentes sin alterarlos
+      },
+    },
+    {
+      version: 2,
+      up(storage) {
+        // La clave es opcional hasta el primer intento. No se reescriben datos previos.
+        storage.get(KEYS.CERTAMEN_ATTEMPTS.key);
       },
     },
   ];
@@ -101,6 +109,35 @@
     );
   }
 
+  function isCertamenModuleId(id) {
+    return /^(?:m(?:[1-9]|1[0-8])|mauto|mdatos|mdb|mweb|mportafolio)$/.test(id);
+  }
+
+  function isRecord(value) {
+    return Object.prototype.toString.call(value) === "[object Object]";
+  }
+
+  function isCertamenAttempts(value) {
+    if (!isRecord(value)) return false;
+    return Object.entries(value).every(([moduleId, attempts]) => {
+      if (!isCertamenModuleId(moduleId) || !Array.isArray(attempts) || attempts.length > 3) return false;
+      const ids = new Set();
+      let active = 0;
+      return [...attempts].every(attempt => {
+        if (!isRecord(attempt) || typeof attempt.id !== "string" || !attempt.id.trim() || ids.has(attempt.id)) return false;
+        ids.add(attempt.id);
+        const { inicio, fin_absoluto, estado, codigos, puntajes, total, entrega_iniciada } = attempt;
+        if (!Number.isSafeInteger(inicio) || inicio < 0 || !Number.isSafeInteger(fin_absoluto) || fin_absoluto <= inicio) return false;
+        if (!Array.isArray(codigos) || codigos.length !== 2 || ![...codigos].every(code => typeof code === "string")) return false;
+        if (entrega_iniciada !== undefined && typeof entrega_iniciada !== "boolean") return false;
+        if (estado === "en_curso") return ++active <= 1 && puntajes === null && total === null;
+        return estado === "entregado" && Array.isArray(puntajes) && puntajes.length === 2 &&
+          [...puntajes].every(score => Number.isFinite(score) && score >= 0 && score <= 50) &&
+          Number.isFinite(total) && Math.abs(total - (puntajes[0] + puntajes[1])) < 1e-8;
+      });
+    });
+  }
+
   function get(key, fallback = null) {
     if (memStore.has(key)) {
       return cloneFallback(memStore.get(key));
@@ -120,7 +157,12 @@
       return cloneFallback(fallback);
     }
     try {
-      return JSON.parse(raw);
+      const value = JSON.parse(raw);
+      if (key === KEYS.CERTAMEN_ATTEMPTS.key && !isCertamenAttempts(value)) {
+        throw new Error("Registro de certámenes inválido");
+      }
+      if (key === KEYS.CERTAMEN_ATTEMPTS.key) corruptedRaw.delete(key);
+      return value;
     } catch (err) {
       if (LEGACY_PLAIN_KEYS.has(key) && typeof raw === "string") {
         if (key === "pybook_theme" && /^(paper|light|coal|ayu)$/.test(raw)) {
@@ -138,6 +180,14 @@
   }
 
   function set(key, value) {
+    if (key === KEYS.CERTAMEN_ATTEMPTS.key) {
+      if (!isCertamenAttempts(value)) {
+        notifyError({ type: "invalid", key, error: new Error("Registro de certámenes inválido") });
+        return false;
+      }
+      get(key);
+      if (corruptedRaw.has(key)) return false;
+    }
     memStore.set(key, cloneFallback(value));
     const ls = getNativeStorage();
     if (!ls) {
@@ -146,6 +196,7 @@
     }
     try {
       ls.setItem(key, JSON.stringify(value));
+      if (key === KEYS.CERTAMEN_ATTEMPTS.key) memStore.delete(key);
       corruptedRaw.delete(key);
       return true;
     } catch (err) {
@@ -232,6 +283,8 @@
     onError,
     clearGroups,
     getCorruptedRaw,
+    isCertamenModuleId,
+    isCertamenAttempts,
     runMigrations,
   };
 

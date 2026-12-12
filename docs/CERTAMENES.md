@@ -2,6 +2,13 @@
 
 Cada módulo de M1 a M18 y las rutas `mauto`, `mdatos`, `mdb`, `mweb` y `mportafolio` tendrán un certamen al final: dos problemas originales en 90 minutos, tres oportunidades y aprobación con 60 de 100 puntos. Se conservan los exámenes acumulativos de `mexam`, su historial y sus claves de almacenamiento.
 
+## Recorrido de evaluación en Python
+
+- **M0.** Su única actividad de evaluación es el diagnóstico inicial, ubicado dentro del propio módulo. M0 no incorpora ejercicios de preparación ni certamen.
+- **M1–M18 y rutas opcionales.** Tras la última lección aparece «Preparación del certamen». El orden es repaso rápido de verificación, ejercicio breve, repaso frecuente, cuestionario de práctica con preguntas de verdadero o falso y otros formatos del examen, y un ejercicio práctico de Python. A continuación aparece «Certamen del módulo».
+- **Cierre del módulo.** Terminar la última lección deja visible el tramo de preparación. El módulo figura como completado al aprobar su certamen con al menos 60 puntos. El progreso de las lecciones y el estado del certamen se muestran por separado.
+- **Menú.** En C6 se retira la carpeta «Evaluación, Diagnóstico y Repaso» del índice de Python. El diagnóstico queda en M0 y el repaso espaciado conserva su acceso independiente. Se preservan las rutas de los exámenes acumulativos y su historial.
+
 ## Diseño aprobado
 
 La pantalla en curso sigue el boceto aprobado. Usa una columna central, fondo en tono papel, títulos serif, código monoespaciado y el acento del tema para el problema seleccionado y las acciones principales. La cabecera reúne «Guardado», «Tiempo restante» y «Entregar», con el reloj arriba a la derecha. En pantallas estrechas, los controles se reordenan sin perder su orden de lectura y el editor y la terminal conservan un ancho útil.
@@ -20,9 +27,9 @@ Debajo de «Certamen 1 · Variables», las pestañas «Problema 1» y «Problema
 
 | Dato | Contrato |
 | --- | --- |
-| Contenido | `data/certamenes/<moduleId>.js`, una fuente editable por módulo, con título, duración de 90 minutos y dos problemas. Cada problema incluye `enunciado_html_seguro`, `imagenSvg` opcional, `codigoInicial`, `testsOcultos` y `solucionReferencia`. |
+| Contenido | `data/certamenes/<moduleId>.js`, una fuente editable por módulo que usa `export default` con un objeto JSON: `{moduleId, titulo, duracion: 90, problemas}`. Cada problema incluye `titulo`, `enunciado_html_seguro`, `imagenSvg` opcional, `codigoInicial`, `testsOcultos` y `solucionReferencia`. Cada caso declara `tipo` (`normal` o `borde`), `inputs` como lista de textos y `expectedOutput` como texto. |
 | Registro | `CERTAMEN_ATTEMPTS` en `js/storage.js`, clave `pybook_certamen_v1`, grupo `progress`, exportable. El valor es un objeto con listas de intentos indexadas por `moduleId`. |
-| Intento | `{id, inicio, fin_absoluto, estado, codigos, puntajes, total}`. Las fechas son milisegundos desde Unix epoch, los arreglos siguen el orden de los problemas y `estado` es `en_curso` o `entregado`. Los puntajes y el total están pendientes hasta que se guarda la calificación. |
+| Intento | `{id, inicio, fin_absoluto, estado, codigos, puntajes, total, entrega_iniciada?}`. Las fechas son milisegundos desde Unix epoch y los arreglos siguen el orden de los problemas. Con `estado: "en_curso"`, `puntajes` y `total` son `null`. Con `estado: "entregado"`, `puntajes` contiene dos números de 0 a 50 y `total` es su suma. Cada módulo puede tener hasta tres intentos y uno en curso. |
 | Migración y respaldo | La versión de esquema pasa de 1 a 2 al registrar la clave. Los respaldos anteriores siguen siendo válidos. La validación rechaza un registro de certámenes corrupto y lo avisa, sin reemplazarlo en silencio. |
 
 El tiempo restante se calcula desde `fin_absoluto` al montar la pantalla, al recuperar el foco y en cada actualización del reloj. Los borradores se guardan cada pocos segundos, al cambiar de problema y antes de una entrega manual válida. La interfaz indica si falla el guardado.

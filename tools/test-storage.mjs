@@ -73,7 +73,7 @@ console.log("=== TESTS UNITARIOS: MÓDULO ÚNICO DE ALMACENAMIENTO (js/storage.j
   for (const k of EXPECTED_ORIGINAL_KEYS) {
     assert.ok(actualKeys.includes(k), `Falta la clave original '${k}' en PyBook.storage.KEYS`);
   }
-  assert.equal(st.get(st.KEYS.SCHEMA_VERSION.key, 0), 1);
+  assert.equal(st.get(st.KEYS.SCHEMA_VERSION.key, 0), 2);
   console.log("  ✅ Registro KEYS mantiene intactas todas las claves originales + schemaVersion");
 }
 
@@ -171,7 +171,9 @@ console.log("=== TESTS UNITARIOS: MÓDULO ÚNICO DE ALMACENAMIENTO (js/storage.j
   assert.deepEqual(st.get("pybook_pomodoro_cfg", {}), { focusMin: 50 });
 
   for (const entry of Object.values(st.KEYS)) {
-    const sample = entry.key === "pybook_schema_version" ? 1 : { testKey: entry.key, ok: true };
+    let sample = { testKey: entry.key, ok: true };
+    if (entry.key === st.KEYS.SCHEMA_VERSION.key) sample = st.SCHEMA_VERSION;
+    if (entry.key === st.KEYS.CERTAMEN_ATTEMPTS.key) sample = {};
     assert.equal(st.set(entry.key, sample), true);
     assert.equal(st.has(entry.key), true);
     assert.deepEqual(st.get(entry.key, null), sample);
@@ -185,9 +187,44 @@ console.log("=== TESTS UNITARIOS: MÓDULO ÚNICO DE ALMACENAMIENTO (js/storage.j
   assert.equal(st.has(st.KEYS.EXERCISE_DRAFTS.key), false);
   assert.equal(st.has(st.KEYS.HINTS_USED.key), false);
   assert.equal(st.has(st.KEYS.VFS.key), false);
+  assert.equal(st.has(st.KEYS.CERTAMEN_ATTEMPTS.key), false);
   assert.equal(st.get(st.KEYS.THEME.key, "paper"), "ayu");
   assert.deepEqual(st.get(st.KEYS.POMODORO_CFG.key, {}), { focusMin: 30 });
   console.log("  ✅ Round-trip completo, datos legados y clearGroups verificados");
 }
 
-console.log("\n✅ 5/5 pruebas unitarias de js/storage.js pasaron.");
+{
+  const key = "pybook_certamen_v1";
+  const attempt = { id: "uno", inicio: 1, fin_absoluto: 5400001, estado: "en_curso",
+    codigos: ["print(1)", ""], puntajes: null, total: null };
+  const legacy = { pybook_schema_version: "1", pybook_progress: '["m1-leccion-1"]',
+    pybook_mexam_history_v1: '{"mexam-fundamentos":[]}' };
+  const mock = createMemoryMock(legacy);
+  const st = loadStorageWithMock(mock);
+  assert.equal(mock.getItem("pybook_schema_version"), "2");
+  assert.equal(mock.getItem("pybook_progress"), legacy.pybook_progress);
+  assert.equal(mock.getItem("pybook_mexam_history_v1"), legacy.pybook_mexam_history_v1);
+  assert.equal(mock.getItem(key), null);
+  assert.equal(st.KEYS.CERTAMEN_ATTEMPTS.exportable, true);
+  assert.equal(st.set(key, { m1: [attempt] }), true);
+  assert.deepEqual(loadStorageWithMock(mock).get(key), { m1: [attempt] });
+  assert.equal(st.set(key, { m0: [attempt] }), false);
+  assert.equal(st.set(key, { m1: [attempt, { ...attempt, id: "dos" }] }), false);
+  const submitted = { ...attempt, estado: "entregado", puntajes: [32, 28], total: 60 };
+  assert.equal(st.set(key, { m1: [submitted] }), true);
+  assert.equal(st.set(key, { m1: [{ ...submitted, total: 61 }] }), false);
+  for (const corrupt of ["{", '{"m1":[{}]}']) {
+    const broken = createMemoryMock({ ...legacy, [key]: corrupt });
+    const migrated = loadStorageWithMock(broken);
+    const events = [];
+    migrated.onError(event => events.push(event));
+    assert.deepEqual(migrated.get(key, {}), {});
+    assert.equal(migrated.set(key, { m1: [attempt] }), false);
+    assert.equal(broken.getItem(key), corrupt);
+    assert.equal(migrated.getCorruptedRaw(key), corrupt);
+    assert.ok(events.some(event => event.type === "corrupt"));
+  }
+  console.log("  ✅ Migración v2 y persistencia de certámenes verificadas");
+}
+
+console.log("\n✅ 6/6 pruebas unitarias de js/storage.js pasaron.");

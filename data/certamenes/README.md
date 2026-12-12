@@ -1,0 +1,1 @@
+El primer certamen del catálogo se incorpora en C7. Cada archivo `<moduleId>.js` exporta por defecto un objeto JSON. El [contrato y el recorrido](../../docs/CERTAMENES.md) describen los datos. Ejecuta `npm run test:certamenes` para validar el catálogo y el esquema.

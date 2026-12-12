@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "88e1063043";
+const CACHE_VERSION = "1df1bfefcb";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -49,7 +49,7 @@ const PRECACHE_SHELL = [
   "js/loader.js?v=908e553b",
   "js/pyodide.js?v=1abaffb8",
   "js/seo-redirect.js",
-  "js/storage.js?v=f4fb6ce8",
+  "js/storage.js?v=e6423f45",
   "js/widgets/core.js?v=b62f3599",
   "manifest.webmanifest?v=062ac110",
   "styles.css?v=9114c2f8"
