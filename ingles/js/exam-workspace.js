@@ -4,6 +4,9 @@
   const theme = document.querySelector("#exam-theme");
   const bank = window.ReadBookExamBank;
   const versions = ["A", "B", "C"];
+  const skills = ["Reading", "Listening", "Writing", "Speaking", "Use of English"];
+  const frame = new URLSearchParams(location.search).has("embedded") ? window.frameElement : null;
+  let mode = frame ? null : "complete";
   const levels = {
     B1: { title: "Preliminary", minutes: 35 },
     B2: { title: "First", minutes: 40 },
@@ -58,12 +61,32 @@
   const preferred = window.ReadBook?.storage?.get("readbook_theme_v1");
   if (Array.from(theme.options).some(option => option.value === preferred)) theme.value = preferred;
   document.documentElement.dataset.theme = theme.value;
+  if (frame) {
+    document.querySelector(".exam-top").hidden = true;
+    const parentRoot = frame.ownerDocument.documentElement;
+    const syncTheme = () => {
+      document.documentElement.dataset.theme = parentRoot.dataset.theme || "paper";
+      const zoom = parentRoot.style.getPropertyValue("--reading-fov");
+      document.documentElement.style.setProperty("--reading-fov", zoom || "1");
+    };
+    const settings = new MutationObserver(syncTheme);
+    settings.observe(parentRoot, { attributes: true, attributeFilter: ["data-theme", "style"] });
+    syncTheme();
+    const size = new ResizeObserver(() => {
+      frame.style.height = Math.ceil(document.body.getBoundingClientRect().height) + "px";
+    });
+    size.observe(document.body);
+    window.addEventListener("pagehide", () => {
+      settings.disconnect();
+      size.disconnect();
+    }, { once: true });
+  }
   theme.addEventListener("change", () => {
     document.documentElement.dataset.theme = theme.value;
     window.ReadBook?.storage?.set("readbook_theme_v1", theme.value);
   });
 
-  const keyOf = (level, version) => level + "-" + version;
+  const keyOf = (level, version) => [level, version, ...(mode === "complete" ? [] : [mode])].join("-");
   const attempt = () => records[selection.key];
   const finished = key => records[key]?.status === "passed";
 
@@ -83,17 +106,36 @@
     stop();
     selection = null;
     const title = heading("Certámenes de Inglés B1–C2");
-    const intro = element("p", "Practica con material original inspirado en Cambridge. Completa A, B y C para cerrar el nivel en este panel. Cada versión requiere todas sus destrezas.");
+    const intro = element("p", "Elige una destreza para practicarla por separado o combina todas en un simulacro completo.");
     const hero = element("div", "", "exam-hero");
     hero.append(iconLabel("diploma", "Simulacros · Estilo Cambridge English", "exam-eyebrow"), title, intro);
+    const modes = element("nav", "", "exam-sections exam-modes");
+    modes.setAttribute("aria-label", "Elegir destreza");
+    for (const choice of [...skills, "complete"]) {
+      const option = button(choice === "complete" ? "Simulacro completo" : choice, () => {
+        mode = choice;
+        catalog();
+        modesForFocus();
+      });
+      if (choice === mode) option.setAttribute("aria-current", "true");
+      modes.append(option);
+    }
+    function modesForFocus() { app.querySelector(".exam-modes [aria-current]")?.focus(); }
+    if (!mode) {
+      app.replaceChildren(hero, modes);
+      return;
+    }
     const cards = element("div", "", "exam-levels");
     for (const [level, info] of Object.entries(levels)) {
+      if (level === "B1" && mode === "Use of English") continue;
       const card = element("section", "", "exam-card");
       const completed = versions.filter(version => finished(keyOf(level, version))).length;
       const levelTitle = element("h2");
       levelTitle.setAttribute("aria-label", level + " · " + info.title);
       levelTitle.append(element("span", level, "exam-level-badge"), info.title);
-      const completion = element("p", completed === 3 ? "Nivel completado · 3 de 3 versiones" : completed + " de 3 versiones completadas", "exam-completion");
+      const completion = element("p", completed === 3
+        ? (mode === "complete" ? "Nivel completado" : "Destreza practicada") + " · 3 de 3 versiones"
+        : completed + " de 3 versiones completadas", "exam-completion");
       const meter = element("div", "", "exam-card-meter");
       const progress = element("progress");
       progress.max = 3;
@@ -102,10 +144,13 @@
       meter.append(progress, element("span", completed + "/3"));
       const details = element("div", "", "exam-card-details");
       const skills = element("div", "", "exam-card-skills");
-      skills.append(iconLabel("book", level === "B1" ? "Reading (incluye gramática)" : "Reading"));
-      if (level !== "B1") skills.append(iconLabel("glossary", "Use of English"));
-      skills.append(iconLabel("speaker", "Listening"), iconLabel("certamen-prep", "Writing"), iconLabel("microphone", "Speaking"));
-      details.append(iconLabel("review", info.minutes + " min"), skills);
+      for (const [name, icon] of [["Reading", "book"], ["Use of English", "glossary"], ["Listening", "speaker"], ["Writing", "certamen-prep"], ["Speaking", "microphone"]]) {
+        if (name === "Use of English" && level === "B1") continue;
+        if (mode === "complete" || mode === name) {
+          skills.append(iconLabel(icon, name === "Reading" && level === "B1" ? "Reading (incluye gramática)" : name));
+        }
+      }
+      details.append(iconLabel("review", mode === "complete" ? info.minutes + " min" : "A tu ritmo"), skills);
       card.append(levelTitle, completion, meter, details);
       const links = element("div", "", "exam-versions");
       for (const [i, version] of versions.entries()) {
@@ -116,7 +161,7 @@
       card.append(links);
       cards.append(card);
     }
-    app.replaceChildren(hero, cards);
+    app.replaceChildren(hero, modes, cards);
   }
 
   function questions(level, spec) {
@@ -154,7 +199,9 @@
   function open(level, version, i) {
     stop();
     const spec = bank[level][i];
-    selection = { level, version, key: keyOf(level, version), spec, items: questions(level, spec) };
+    const items = questions(level, spec);
+    selection = { level, version, key: keyOf(level, version), spec,
+      items: mode === "complete" ? items : items.filter(item => item.section === mode) };
     index = 0;
     if (!attempt()?.status || !Array.isArray(attempt().answers)) return introduction();
     index = Math.max(0, Math.min(attempt().index || 0, selection.items.length - 1));
@@ -164,21 +211,32 @@
   function introduction() {
     const { level, version, spec } = selection;
     const title = heading(`${level} · Versión ${version}`);
+    const duration = element("select");
+    duration.id = "exam-duration";
+    const label = element("label", "Tiempo ");
+    label.htmlFor = duration.id;
+    for (const minutes of [0, 10, 20, levels[level].minutes]) {
+      const option = element("option", minutes ? `${minutes} min` : "Sin límite");
+      option.value = String(minutes);
+      duration.append(option);
+    }
+    duration.value = String(mode === "complete" ? levels[level].minutes : 0);
     const start = button("Empezar certamen", () => {
       const previous = attempt();
       records[selection.key] = {
         status: "active", answers: [], plays: 0, index: 0,
         attempts: (previous?.attempts || 0) + 1,
-        deadline: Date.now() + levels[level].minutes * 60000,
+        deadline: Number(duration.value) ? Date.now() + Number(duration.value) * 60000 : null,
       };
       index = 0;
       save();
       render();
     }, "exam-primary");
     app.replaceChildren(title, element("p", spec.title),
-      element("p", "Todas las secciones son obligatorias. Las respuestas objetivas se corrigen al entregar. Writing y Speaking se completan con una revisión de tus respuestas. El reloj sigue corriendo al salir."),
+      element("p", mode === "complete" ? "Todas las destrezas son obligatorias. El reloj sigue corriendo al salir." :
+        `Práctica de ${mode}. Puedes elegir el tiempo o trabajar a tu ritmo. El avance se guarda por separado del simulacro completo.`),
       element("p", "Cada versión es una práctica abreviada, con material original y criterios propios del curso."),
-      button("Volver al catálogo", catalog), start);
+      label, duration, button("Volver al catálogo", catalog), start);
     title.focus();
   }
 
@@ -198,7 +256,7 @@
   function render() {
     stop();
     const state = attempt();
-    if (state.deadline <= Date.now()) return expire();
+    if (state.deadline !== null && state.deadline <= Date.now()) return expire();
     const { level, version, spec, items } = selection;
     const item = items[index];
     const title = heading(`${level} · Versión ${version}`);
@@ -355,6 +413,10 @@
     notice.dataset.examNotice = "";
     app.replaceChildren(header, progress, location, tabbar, columns, actions, notice);
     title.focus();
+    if (state.deadline === null) {
+      timer.textContent = "Sin límite";
+      return;
+    }
     const tick = () => {
       const seconds = Math.max(0, Math.ceil((state.deadline - Date.now()) / 1000));
       timer.textContent = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
@@ -386,7 +448,7 @@
     const title = heading(`Resultado · ${level} · Versión ${version}`);
     const objective = items.filter(item => !item.open).length;
     const hits = items.reduce((total, item, i) => total + Number(!item.open && grade(item, state.answers[i])), 0);
-    const score = element("p", `${hits} de ${objective} respuestas objetivas correctas`);
+    const score = element("p", objective ? `${hits} de ${objective} respuestas objetivas correctas` : "Práctica de respuesta libre · revisión guiada");
     const reviewList = element("ol", "", "exam-review");
     for (const [i, item] of items.entries()) {
       const row = element("li");
@@ -403,18 +465,21 @@
     const controls = element("div", "", "exam-actions");
     controls.append(button("Volver al catálogo", catalog));
     const outcome = clearText();
+    const needsRetry = objective > 0 && hits / objective < .75;
     if (state.status === "passed") outcome.textContent = "Versión completada.";
     else if (state.status === "expired") outcome.textContent = "Se acabó el tiempo. Puedes revisar e iniciar un nuevo intento.";
-    else if (hits / objective < .75) outcome.textContent = "Para completar la versión necesitas al menos el 75 % en las preguntas objetivas.";
+    else if (needsRetry) outcome.textContent = "Para completar la versión necesitas al menos el 75 % en las preguntas objetivas.";
     else {
-      controls.append(button("Confirmar revisión de Writing y Speaking", () => {
+      const confirmLabel = mode === "complete" ? "Confirmar revisión de Writing y Speaking" : "Guardar práctica revisada";
+      controls.append(button(confirmLabel, () => {
         state.status = "passed";
         save();
         review();
       }, "exam-primary"));
     }
-    if (state.status === "expired" || hits / objective < .75) controls.append(button("Nuevo intento", introduction));
-    app.replaceChildren(title, score, outcome, controls, reviewList, transcript);
+    if (state.status === "expired" || needsRetry) controls.append(button("Nuevo intento", introduction));
+    app.replaceChildren(title, score, outcome, controls, reviewList,
+      ...(items.some(item => item.audio) ? [transcript] : []));
     title.focus();
   }
 

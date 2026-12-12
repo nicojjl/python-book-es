@@ -156,3 +156,6 @@ progress { margin-block: .25rem .85rem; }
 .exam-versions button:hover { background: var(--callout-bg); border-color: var(--accent); }
 @media (max-width: 68rem) { .exam-levels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 36rem) { .exam-levels { grid-template-columns: minmax(0, 1fr); } }
+.exam-top[hidden] { display: none; }
+.exam-modes { justify-content: center; }
+#exam-app { zoom: var(--reading-fov, 1); }

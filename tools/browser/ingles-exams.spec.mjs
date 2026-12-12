@@ -1,5 +1,34 @@
 import { expect, test } from "@playwright/test";
 
+test("La carpeta Cambridge abre práctica por destreza dentro del libro", async ({ page }) => {
+  await page.goto("/#ingles-certamenes");
+  const tracks = page.locator("#nav-children-course-ingles > .nav-group");
+  await expect(tracks.last()).toHaveAttribute("data-node-id", "ingles-track-examenes");
+  await expect(page.locator("#search-toggle")).toBeHidden();
+  await expect(page.locator("#fov-toggle")).toBeVisible();
+  const exam = page.frameLocator(".english-exam-frame");
+  await page.locator("#theme-toggle").click();
+  await page.locator("#theme-menu [data-theme-value='coal']").click();
+  await expect(exam.locator("html")).toHaveAttribute("data-theme", "coal");
+  await exam.getByRole("button", { name: "Reading", exact: true }).click();
+  const card = exam.locator(".exam-levels section").filter({ has: exam.getByRole("heading", { name: "C2 · Proficiency" }) });
+  await card.getByRole("button", { name: "Versión A" }).click();
+  await expect(exam.getByLabel("Tiempo")).toHaveValue("0");
+  await exam.getByRole("button", { name: "Empezar certamen" }).click();
+  await expect(exam.getByText("Pregunta 1 de 1")).toBeVisible();
+  await expect(exam.getByText("Sin límite")).toBeVisible();
+  await exam.getByRole("radio", { name: /always counts as a cost/ }).check();
+  await exam.getByRole("button", { name: "Entregar" }).click();
+  await exam.getByRole("button", { name: "Guardar práctica revisada" }).click();
+  await exam.getByRole("button", { name: "Volver al catálogo" }).click();
+  await expect(card).toContainText("1 de 3 versiones completadas");
+  await exam.getByRole("button", { name: "Simulacro completo" }).click();
+  await expect(card).toContainText("0 de 3 versiones completadas");
+  await page.evaluate(() => { location.hash = "mi-progreso"; });
+  await expect(page.locator(".english-exam-frame")).toHaveCount(0);
+  await expect(page.locator("#search-toggle")).toBeVisible();
+});
+
 test("El catálogo ofrece A, B y C en B1–C2", async ({ page }) => {
   await page.setViewportSize({ width: 1472, height: 700 });
   await page.goto("/ingles/examenes/index.html");
