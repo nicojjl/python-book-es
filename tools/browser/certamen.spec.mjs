@@ -18,6 +18,24 @@ function mockM1Certamen(page) {
   }));
 }
 
+test("Certamen: abrir un intento anterior conserva sus problemas y su borrador", async ({ page }) => {
+  await page.goto("/#certamen-m2");
+  await expect(page.getByRole("button", { name: "Rendir certamen" })).toBeVisible();
+  const editor = page.getByLabel("Python", { exact: true });
+  for (const [revision, titulo] of [[undefined, "Pizarras de la feria"], [2, "Programación de una feria vecinal"]]) {
+    await page.evaluate(revision => {
+      const inicio = Date.now();
+      localStorage.setItem("pybook_certamen_v1", JSON.stringify({ m2: [{
+        id: "intento-prueba", inicio, fin_absoluto: inicio + 90 * 60_000, revision,
+        estado: "en_curso", codigos: ["# Mi borrador", ""], puntajes: null, total: null,
+      }] }));
+    }, revision);
+    await page.reload();
+    await expect(page.getByRole("heading", { name: titulo, exact: true })).toBeVisible();
+    await expect(editor).toHaveValue("# Mi borrador");
+  }
+});
+
 test("Certamen: acceso con 0 lecciones, Rendir de todas formas, cancelación, reanudación y aprobación con pendientes", async ({ page }) => {
   await mockM1Certamen(page);
   await page.goto("/#certamen-m1");
