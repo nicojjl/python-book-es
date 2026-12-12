@@ -19,7 +19,8 @@ window.BOOK_MANIFEST = {
     "m8",
     "m9",
     "mauto",
-    "mdb"
+    "mdb",
+    "mweb"
   ],
   "totalChapters": 165,
   "englishLessonIds": {
@@ -8371,7 +8372,7 @@ window.BOOK_MANIFEST = {
     "data/mod_evaluacion.js": "3b0cfb46",
     "data/mod_portafolio.js": "4ff98032",
     "data/mod_web.js": "b01fa03f",
-    "data/search-index.json": "acada230",
+    "data/search-index.json": "86662b2a",
     "data/solutions/mauto.js": "fbfe1094",
     "data/solutions/mdatos.js": "0f583876",
     "data/solutions/mdb.js": "db6491f0",
