@@ -42,7 +42,7 @@
     pending.set(key, task);
     return task;
   }
-  function renderResult(container, attempt, exam) {
+  function renderResult(container, attempt, exam, lessonHref) {
     const doc = container.ownerDocument;
     const make = (tag, text) => {
       const element = doc.createElement(tag);
@@ -52,6 +52,19 @@
     const format = value => value.toLocaleString("es-CL", { maximumFractionDigits: 2 });
     const heading = make("h1", "Resultado del certamen");
     heading.tabIndex = -1;
+    const result = make("section");
+    result.className = "certamen-results";
+    const breadcrumb = make("nav");
+    breadcrumb.setAttribute("aria-label", "Ruta del resultado");
+    breadcrumb.className = "certamen-result-breadcrumb";
+    const back = make("a", `← ${/^m\d+$/.test(exam.moduleId) ? "Módulo " + exam.moduleId.slice(1) : exam.titulo.split(" · ").at(-1)}`);
+    back.href = lessonHref;
+    breadcrumb.append(back, make("span", "/"), make("span", "Resultados"));
+    const titleRow = make("header");
+    titleRow.className = "certamen-result-heading";
+    const badge = make("span", "Completado");
+    badge.className = "certamen-result-badge";
+    titleRow.append(heading, badge);
     const { isPassing, scoreLabel, PASS_BOUNDARY } = root.PyBook.certamenAccess;
     const passed = isPassing(attempt.total);
     const summaryBox = make("section");
@@ -61,31 +74,52 @@
     progress.max = 100;
     progress.value = attempt.total;
     progress.setAttribute("aria-label", "Puntos obtenidos");
-    const summaryText = make("p", `${scoreLabel(attempt.total)} · ${format(attempt.total)}/100`);
-    summaryText.className = "certamen-outcome";
-    summaryText.dataset.outcome = passed ? "passed" : "review";
+    const summaryText = make("strong", `${scoreLabel(attempt.total)} · ${format(attempt.total)}/100`);
     const feedback = passed ? "Cumpliste el criterio de aprobación del módulo."
       : attempt.total >= 50 ? "Estuviste cerca. Revisa tus soluciones y vuelve a rendir si te quedan intentos."
         : "Revisa las soluciones de referencia y practica antes de tu próximo intento.";
-    summaryBox.append(points, make("span", "Puntos obtenidos"), progress,
-      make("small", `Aprobación: más de ${PASS_BOUNDARY}/100`), summaryText, make("p", feedback));
-    container.replaceChildren(heading, summaryBox);
+    const scoreRow = make("div");
+    scoreRow.className = "certamen-score-row";
+    const tally = make("div");
+    tally.className = "certamen-score-tally";
+    tally.append(points, make("span", "Puntos obtenidos"));
+    const meter = make("div");
+    meter.className = "certamen-score-meter";
+    meter.append(make("strong", `${format(attempt.total)}/100`), progress,
+      make("small", `Nota de aprobación: más de ${PASS_BOUNDARY}/100`));
+    scoreRow.append(tally, meter);
+    const outcome = make("div");
+    outcome.className = "certamen-result-notice";
+    outcome.dataset.outcome = passed ? "passed" : "review";
+    const mark = make("span", passed ? "✓" : "△");
+    mark.setAttribute("aria-hidden", "true");
+    const description = make("div");
+    description.append(summaryText, make("p", feedback));
+    outcome.append(mark, description);
+    summaryBox.append(scoreRow, outcome);
+    result.append(breadcrumb, titleRow, summaryBox);
+    container.replaceChildren(result);
     for (const [i, problem] of exam.problemas.entries()) {
       const card = doc.createElement("section");
-      card.className = "prep-card";
+      card.className = "prep-card certamen-result-card";
       const solution = make("details", "");
       solution.className = "predict-box";
       const body = doc.createElement("div");
       body.className = "predict-body";
       body.append(make("pre", problem.solucionReferencia));
-      solution.append(make("summary", "Ver solución de referencia"), body);
+      const solutionLabel = make("summary");
+      const codeIcon = make("span", "‹/›");
+      codeIcon.setAttribute("aria-hidden", "true");
+      solutionLabel.append(codeIcon, make("span", "Ver solución de referencia"));
+      solution.append(solutionLabel, body);
       const problemHeader = make("header");
       problemHeader.className = "certamen-result-problem";
       problemHeader.append(make("h2", problem.titulo), make("strong", `${format(attempt.puntajes[i])} / 50 pts`));
       card.append(problemHeader, make("p", `Problema ${i + 1} · 50 puntos máx.`), solution);
-      container.append(card);
+      result.append(card);
     }
     heading.focus();
+    return result;
   }
   return { execution, gradeProblem, submitAttempt, renderResult };
 });

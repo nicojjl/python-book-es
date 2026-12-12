@@ -154,6 +154,18 @@
     workspace.append(reading, execution);
     frame.append(header, breadcrumb, title, choices, workspace, dialog);
     container.replaceChildren(frame);
+    // Move the existing controls so their listeners, labels and stored preferences are shared.
+    const restoreControls = ["theme-toggle", "fov-toggle"].flatMap(id => {
+      const control = doc.getElementById(id)?.parentElement;
+      if (!control) return [];
+      const place = doc.createComment(id);
+      control.before(place);
+      header.insertBefore(control, github || null);
+      if (id === "theme-toggle") {
+        control.querySelector("button").addEventListener("click", () => root.PyBook.theme.closeFovMenu(), { signal });
+      }
+      return [() => place.replaceWith(control)];
+    });
     const highlighted = root.PyBook?.setupHighlightedEditor?.(editor);
 
     let index = 0;
@@ -284,7 +296,15 @@
       signal.addEventListener("abort", () => view.clearTimeout(opening), { once: true });
     }
     tick();
-    return () => { save(); abort.abort(); view.clearInterval(clock); view.clearInterval(autosave); };
+    return () => {
+      save();
+      abort.abort();
+      view.clearInterval(clock);
+      view.clearInterval(autosave);
+      root.PyBook?.theme?.closeThemeMenu();
+      root.PyBook?.theme?.closeFovMenu();
+      restoreControls.forEach(restore => restore());
+    };
   }
 
   return { createSession, mountSession, remaining };

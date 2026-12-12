@@ -73,10 +73,15 @@
           const result = await PyBook.certamenGrade.submitAttempt({ attempt: frozen, exam, session, run: runGrade });
           if (!signal.aborted) {
             dispose();
-            PyBook.certamenGrade.renderResult(article, result, exam);
+            const lessonHref = `#${module.chapters.at(-1).id}`;
+            if (window.matchMedia("(min-width: 901px)").matches) {
+              document.body.classList.add("sidebar-collapsed");
+              PyBook._ctx.els.sidebarToggle?.setAttribute("aria-expanded", "false");
+            }
+            const results = PyBook.certamenGrade.renderResult(article, result, exam, lessonHref);
             const actions = document.createElement("div");
             actions.className = "certamen-result-actions";
-            const back = appendLink(actions, `#${module.chapters.at(-1).id}`, "Volver a la última lección");
+            const back = appendLink(actions, lessonHref, "← Volver a la última lección");
             back.className = "code-btn";
             const history = document.createElement("button");
             history.type = "button";
@@ -84,7 +89,7 @@
             history.textContent = "Ver historial del certamen";
             history.addEventListener("click", showAccess, { signal });
             actions.append(history);
-            article.append(actions);
+            results.append(actions);
             PyBook.progress.updateProgressUI();
           }
         },

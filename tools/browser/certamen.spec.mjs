@@ -56,6 +56,16 @@ test("Certamen: acceso con 0 lecciones, Rendir de todas formas, cancelación, re
   await dialog.getByRole("button", { name: "Empezar certamen" }).click();
 
   await expect(page.getByRole("timer")).toBeVisible();
+  const controls = page.locator(".certamen-header");
+  await controls.locator("#fov-toggle").click();
+  await controls.locator('[data-fov="1.5"]').click();
+  await expect(controls.locator("#fov-pill")).toHaveText("1.5×");
+  await controls.locator("#theme-toggle").click();
+  await expect(controls.locator("#fov-menu")).toBeHidden();
+  await controls.locator('[data-theme-value="coal"]').click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "coal");
+  await controls.locator("#theme-toggle").click();
+  await controls.locator('[data-theme-value="paper"]').click();
   await expect(page.locator(".certamen-intro")).toHaveCount(0);
   const editor = page.getByLabel("Python", { exact: true });
   await editor.fill("print(input())");
@@ -76,6 +86,9 @@ test("Certamen: acceso con 0 lecciones, Rendir de todas formas, cancelación, re
   await dialog.getByRole("button", { name: "Entregar certamen" }).click();
 
   await expect(page.getByRole("heading", { name: "Resultado del certamen" })).toBeVisible();
+  await expect(page.locator(".topbar #fov-toggle")).toBeVisible();
+  await expect(page.locator(".topbar #theme-toggle")).toBeVisible();
+  await expect(page.locator("#mark-complete-btn")).toBeHidden();
   await expect(page.getByText("Puntaje perfecto · 100/100")).toBeVisible();
 
   // Módulo figura como completado (check) aunque queden lecciones pendientes, y el avance de lecciones sigue separado
