@@ -2,8 +2,8 @@
   <symbol id="book" viewBox="0 0 24 24">
     <path d="M12 5.8C9.3 3.7 6 3.4 2.5 4.5v14.2c3.5-1 6.8-.7 9.5 1.5 2.7-2.2 6-2.5 9.5-1.5V4.5c-3.5-1.1-6.8-.8-9.5 1.3Zm0 0v14.4" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/>
   </symbol>
-  <symbol id="python" viewBox="0 0 1024 1024">
-    <g fill="none" stroke="currentColor" stroke-width="36" stroke-linejoin="round">
+  <symbol id="python" viewBox="-20 -20 1064 1064">
+    <g fill="none" stroke="currentColor" stroke-width="60" stroke-linejoin="round">
       <path d="M300 99C390 29 592 18 680 81c42 30 55 79 55 171 0 103-14 180-52 210-39 31-156 20-247 18-149-4-203 64-222 245C95 716 17 623 17 491c0-116 56-203 132-203h423v-52H294V169c0-28 1-52 6-70Z"/>
       <path d="M300 99C390 29 592 18 680 81c42 30 55 79 55 171 0 103-14 180-52 210-39 31-156 20-247 18-149-4-203 64-222 245C95 716 17 623 17 491c0-116 56-203 132-203h423v-52H294V169c0-28 1-52 6-70Z" transform="rotate(180 512 512)"/>
     </g>

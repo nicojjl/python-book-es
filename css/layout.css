@@ -344,6 +344,11 @@
   block-size: 1.3rem;
 }
 
+.nav-course-btn .sidebar-icon:has(use[href$="#python"]) {
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+}
+
 .tool-tile .sidebar-icon {
   inline-size: 1rem;
   block-size: 1rem;
