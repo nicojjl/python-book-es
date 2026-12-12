@@ -37,62 +37,6 @@
     article.append(section);
   }
 
-  function showPreparation(container, exam, { standalone = false } = {}) {
-    if (!exam.preparacion) return;
-    const wrapper = standalone ? document.createElement("div") : document.createElement("details");
-    if (!standalone) {
-      const summary = document.createElement("summary");
-      summary.textContent = "Preparación del certamen";
-      wrapper.append(summary);
-    }
-    for (const item of exam.preparacion) {
-      const block = document.createElement("section");
-      const title = document.createElement("h3");
-      title.textContent = item.titulo;
-      const prompt = document.createElement("p");
-      prompt.textContent = item.enunciado;
-      block.append(title, prompt);
-      if (item.preguntas) {
-        for (const question of item.preguntas) {
-          const check = document.createElement("details");
-          const label = document.createElement("summary");
-          label.textContent = question.pregunta;
-          const answer = document.createElement("p");
-          answer.textContent = question.respuesta;
-          check.append(label, answer);
-          block.append(check);
-        }
-      }
-      if (item.practica) {
-        const editor = document.createElement("textarea");
-        editor.setAttribute("aria-label", `Código: ${item.titulo}`);
-        editor.value = item.practica.codigoInicial;
-        const run = document.createElement("button");
-        run.className = "code-btn";
-        run.type = "button";
-        run.textContent = "Comprobar práctica";
-        const output = document.createElement("pre");
-        output.setAttribute("role", "status");
-        run.addEventListener("click", async () => {
-          run.disabled = true;
-          try {
-            const sample = PyBook.certamenGrade.execution(item.practica, editor.value, item.practica.entradaEjemplo);
-            const result = await PyBook.runPythonCode(sample.code, sample.inputs);
-            const actual = String(result.rawOutput ?? result.output).trim();
-            output.textContent = result.ok && actual === item.practica.salidaEjemplo
-              ? `Correcto.\n${actual}` : `Revisa la salida.\n${result.output}`;
-          } catch (error) {
-            output.textContent = error.message;
-          } finally { run.disabled = false; }
-        });
-        block.append(editor, run, output);
-      }
-      wrapper.append(block);
-    }
-    if (standalone) container.append(wrapper);
-    else container.prepend(wrapper);
-  }
-
   async function renderRoute(route, article, signal) {
     const parsed = parseRoute(route);
     const id = parsed?.id || "";
@@ -104,21 +48,7 @@
     const { default: exam } = await import(`../../data/certamenes/${id}.js`);
     if (signal.aborted) return;
     if (parsed.kind === "prep") {
-      article.textContent = "";
-      const heading = document.createElement("h1");
-      heading.textContent = `Preparación · ${exam.titulo}`;
-      const nav = document.createElement("p");
-      nav.className = "certamen-nav-links";
-      const lastChapter = module?.chapters?.at(-1);
-      if (lastChapter) {
-        appendLink(nav, `#${lastChapter.id}`, `← Volver a ${lastChapter.title}`);
-        nav.append(" · ");
-      }
-      appendLink(nav, `#certamen-${id}`, `${navTitleFor(module)} →`);
-      article.append(heading, nav);
-      showPreparation(article, exam, { standalone: true });
-      const footerNav = nav.cloneNode(true);
-      article.append(footerNav);
+      PyBook.certamenAccess.renderPreparation(article, { exam, module, id, navTitle: navTitleFor(module), signal });
       return;
     }
     const session = PyBook.certamenSession.createSession({ storage: PyBook.storage, moduleId: id, exam });

@@ -145,3 +145,62 @@ for (const vp of [{ name: "escritorio", width: 1280, height: 800 }, { name: "mó
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });
 }
+
+test("Preparación del certamen: diseño de lección normal, cuestionario, Python y capturas (M1, M18, mdb)", async ({ page }) => {
+  const shotDir = "/working_dir/c_873aea11ff601153/artifacts/file_generation/ttl=63d/output";
+  const cases = [
+    { id: "m1", vp: { width: 1280, height: 800 }, shot: `${shotDir}/prep-m1-desktop.png`, checkInteractive: true },
+    { id: "m1", vp: { width: 390, height: 850 }, shot: `${shotDir}/prep-m1-mobile.png`, checkInteractive: false },
+    { id: "m18", vp: { width: 1280, height: 800 }, shot: `${shotDir}/prep-m18-desktop.png`, checkInteractive: false },
+    { id: "mdb", vp: { width: 390, height: 850 }, shot: `${shotDir}/prep-mdb-mobile.png`, checkInteractive: false },
+  ];
+
+  for (const c of cases) {
+    await page.setViewportSize(c.vp);
+    await page.goto(`/#preparacion-certamen-${c.id}`);
+    await expect(page.locator("#chapter-article h1")).toContainText("Preparación");
+    await expect(page.locator("#chapter-article .lesson-meta")).toBeVisible();
+    await expect(page.locator("#chapter-article .callout.tldr-box")).toBeVisible();
+
+    const h2Texts = await page.locator("#chapter-article h2.prep-section-title").allTextContents();
+    expect(h2Texts).toEqual([
+      "1. Repaso rápido de verificación",
+      "2. Ejercicio breve",
+      "3. Repaso frecuente",
+      "4. Cuestionario de práctica",
+      "5. Ejercicio práctico para el certamen",
+    ]);
+    await expect(page.locator('#chapter-article .chapter-pager a[href="#certamen-' + c.id + '"]')).toContainText("Ir al certamen del módulo →");
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+
+    if (c.checkInteractive) {
+      // Responder pregunta V/F del cuestionario de práctica
+      const vfFieldset = page.locator('#chapter-article .prep-quiz fieldset[data-kind="vf"]').first();
+      await vfFieldset.locator('input[value="falso"]').check();
+      await page.locator('#chapter-article .prep-quiz .quiz-submit-btn').click();
+      await expect(vfFieldset).toHaveClass(/is-correct/);
+      await expect(page.locator('#chapter-article .prep-quiz .quiz-result')).toContainText("sin intentos consumidos");
+
+      // Ejecutar y comprobar Python en el ejercicio práctico
+      await page.evaluate(() => {
+        window.PyBook.ensurePyodide = async () => ({ ok: true });
+        window.PyBook.runPythonCode = async (code) => ({
+          ok: code.includes("47 // 8") && code.includes("47 % 8"),
+          output: "5\n7",
+          rawOutput: "5\n7"
+        });
+      });
+      const editor = page.locator('#chapter-article .code-playground .code-editor');
+      await editor.fill("print(47 // 8)\nprint(47 % 8)");
+      await page.locator('#chapter-article .code-playground .prep-check-btn').click();
+      await expect(page.locator('#chapter-article .prep-practice-feedback')).toHaveClass(/is-correct/);
+      await expect(page.locator('#chapter-article .code-playground .code-output')).toContainText("5\n7");
+
+      // Verificar que no se consumieron intentos de certamen
+      const attempts = await page.evaluate(() => JSON.parse(localStorage.getItem("pybook_certamen_m1_v1") || "[]"));
+      expect(attempts).toHaveLength(0);
+    }
+
+    await page.screenshot({ path: c.shot, fullPage: true });
+  }
+});

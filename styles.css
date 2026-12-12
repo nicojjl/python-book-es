@@ -3231,6 +3231,116 @@ body:has(.certamen-frame) .content-area { padding-block-start: 0; }
 }
 
 /* ==========================================================================
+   Preparación del certamen (estilo lección normal)
+   ========================================================================== */
+.prep-section {
+  margin: 2.2rem 0 0;
+}
+
+.prep-section-title {
+  font-size: 1.62rem;
+  font-weight: 700;
+  line-height: 1.28;
+  margin: 0 0 0.55rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.prep-section-lead {
+  color: var(--fg-muted);
+  margin: 0 0 1.1rem;
+}
+
+.prep-card {
+  margin-bottom: 1rem;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--code-card-bg);
+}
+
+.prep-card-q {
+  font-size: 1.04rem;
+  font-weight: 700;
+  line-height: 1.45;
+  margin: 0 0 0.75rem;
+}
+
+.prep-card .predict-box,
+.prep-quiz .predict-box {
+  margin: 0.6rem 0 0;
+}
+
+.prep-open-label {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--fg-muted);
+  margin-bottom: 0.35rem;
+}
+
+.prep-quiz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.prep-examples {
+  margin: 0.9rem 0 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--code-card-bg);
+}
+
+.prep-examples-title {
+  margin: 0;
+  padding: 0.5rem 0.85rem;
+  background: var(--code-header-bg);
+  border-bottom: 1px solid var(--border);
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.prep-examples pre {
+  margin: 0;
+  padding: 0.6rem 0.85rem;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.84rem;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+
+.prep-practice-feedback {
+  padding: 0.65rem 1rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.92rem;
+  font-weight: 600;
+  background: var(--callout-bg);
+}
+
+.prep-practice-feedback.is-correct {
+  color: #047857;
+  border-left: 4px solid #10b981;
+}
+
+.prep-practice-feedback.is-wrong {
+  color: #b91c1c;
+  border-left: 4px solid #ef4444;
+}
+
+[data-theme="coal"] .prep-practice-feedback.is-correct,
+[data-theme="ayu"] .prep-practice-feedback.is-correct {
+  color: #6ee7b7;
+}
+
+[data-theme="coal"] .prep-practice-feedback.is-wrong,
+[data-theme="ayu"] .prep-practice-feedback.is-wrong {
+  color: #fca5a5;
+}
+
+/* ==========================================================================
    Widgets interactivos del Módulo 2 (Listas)
    ========================================================================== */
 .interactive-widget {
