@@ -54,6 +54,13 @@
         return update(id, current => current.estado !== "en_curso" || current.entrega_iniciada
           ? current : { ...current, entrega_iniciada: true, codigos: remaining(current, now()) > 0 ? codes.slice() : current.codigos });
       },
+      recordGrade(id, scores) {
+        return update(id, current => {
+          if (current.estado === "entregado") return current;
+          if (!current.entrega_iniciada) throw new Error("La entrega aún no se ha iniciado.");
+          return { ...current, estado: "entregado", puntajes: scores.slice(), total: scores[0] + scores[1] };
+        });
+      },
     };
   }
 
