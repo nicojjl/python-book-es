@@ -195,7 +195,7 @@
       const token = ++lastRun;
       runButton.disabled = true;
       try {
-        const result = await run(editor.value, input.value ? input.value.split(/\r?\n/) : [], exam.problemas[index]);
+        const result = await run(editor.value, input.value.split(/\r?\n/), exam.problemas[index]);
         if (!signal.aborted && token === lastRun && !submitting) terminal.textContent = result;
       } catch (error) {
         if (!signal.aborted && token === lastRun) terminal.textContent = error.message;
