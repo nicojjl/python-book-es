@@ -23,4 +23,13 @@ assert.deepEqual(results[0], results[1]);
 assert.equal(runs, 6);
 assert.equal((await grade.submitAttempt(options)).total, 100);
 assert.equal(runs, 6);
+const withVerifier = {
+  ...problem, verificador: "verificar()",
+  testsOcultos: problem.testsOcultos.map((test, i) => ({ ...test, obligatorio: i === 0 })),
+};
+assert.equal(await grade.gradeProblem(withVerifier, "pass", async (code, [value]) => {
+  assert.equal(code, "pass\n\nverificar()");
+  return { ok: value !== "1", output: value };
+}), 0);
+assert.equal(await grade.gradeProblem(withVerifier, "pass", async (_, [value]) => ({ ok: true, output: value })), 50);
 console.log("✅ test-certamen-grade OK.");

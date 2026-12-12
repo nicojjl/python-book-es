@@ -7,6 +7,7 @@
   const pending = new Map();
   const normalize = text => String(text ?? "").replace(/\r\n/g, "\n").trim();
   function execution(problem, code, inputs) {
+    if (problem.verificador) code += "\n\n" + problem.verificador;
     if (!problem.variables?.length) return { code, inputs };
     const setup = problem.variables.map((name, i) => `${name} = ${JSON.stringify(inputs[i] ?? "")}`);
     return { code: [...setup, code].join("\n"), inputs: [] };
@@ -19,7 +20,9 @@
       const sample = execution(problem, code, test.inputs);
       const result = await run(sample.code, sample.inputs);
       if (result.infraError) throw new Error("No pudimos calificar el intento. Puedes reintentar la entrega.");
-      if (result.ok && normalize(result.rawOutput ?? result.output) === normalize(test.expectedOutput)) passed[test.tipo]++;
+      const correct = result.ok && normalize(result.rawOutput ?? result.output) === normalize(test.expectedOutput);
+      if (correct) passed[test.tipo]++;
+      else if (test.obligatorio) return 0;
     }
     return 35 * passed.normal / counts.normal + 15 * passed.borde / counts.borde;
   }

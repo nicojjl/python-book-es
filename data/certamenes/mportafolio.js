@@ -126,6 +126,18 @@ export default {
             "{\"id\":\"x\",\"producto\":\"A\",\"unidades\":1,\"costo\":2}"
           ],
           "expectedOutput": "x STOCK\n{\"saldo\": 0, \"stock\": {\"A\": 0}, \"aceptados\": []}"
+        },
+        {
+          "tipo": "borde",
+          "inputs": [
+            "{\"stock\":{\"A\":3,\"B\":2},\"presupuesto\":3}",
+            "4",
+            "{\"id\":\"r\",\"producto\":\"A\",\"unidades\":1,\"costo\":1}",
+            "{\"id\":\"s\",\"producto\":\"B\",\"unidades\":2,\"costo\":2}",
+            "{\"id\":\"r\",\"producto\":\"B\",\"unidades\":1,\"costo\":3}",
+            "{\"id\":\"t\",\"producto\":\"A\",\"unidades\":1,\"costo\":0}"
+          ],
+          "expectedOutput": "r OK\ns STOCK\nt OK\n{\"saldo\": 0, \"stock\": {\"A\": 2, \"B\": 1}, \"aceptados\": [\"r\", \"t\"]}"
         }
       ]
     },
@@ -349,7 +361,166 @@ export default {
           }
         ]
       }
+    ],
+    "2": [
+      {
+        "titulo": "Conciliación de pedidos desde un catálogo JSON",
+        "enunciado_html_seguro": "<p>Entrega un componente que resuelve revisiones de pedidos, valida contra stock y presupuesto y deja un reporte reproducible en JSON. Trabaja íntegramente con entradas locales.</p><h3>Contrato</h3><ol><li>Lee JSON con stock por producto y presupuesto no negativo. Después N y N objetos JSON con id, producto, unidades y costo unitario. Unidades son positivas, costo no negativo. Los ids de texto repetidos sustituyen datos pero conservan su primera posición.</li><li>Procesa pedidos por primera aparición de id. Rechaza en orden de prioridad por PRODUCTO, STOCK o PRESUPUESTO. Confirma solo si ambas capacidades alcanzan y descuenta stock y costo total en conjunto.</li><li>Por cada pedido imprime id y código (OK o motivo). Al final imprime un objeto JSON con las claves saldo, stock, aceptados, en ese orden. Ordena las claves internas de stock por nombre; aceptados tiene ids en orden de procesamiento. Usa el separador estándar de json.dumps.</li></ol><p>Lee la entrada sin mostrar mensajes adicionales. Verifica con tus propios ejemplos los límites especificados.</p><p><strong>Entrada</strong></p><pre>{\"stock\":{\"B\":2,\"A\":4},\"presupuesto\":10}\n3\n{\"id\":\"x\",\"producto\":\"A\",\"unidades\":3,\"costo\":4}\n{\"id\":\"y\",\"producto\":\"A\",\"unidades\":2,\"costo\":2}\n{\"id\":\"x\",\"producto\":\"A\",\"unidades\":3,\"costo\":2}</pre><p><strong>Salida</strong></p><pre>x OK\ny STOCK\n{\"saldo\": 4, \"stock\": {\"A\": 1, \"B\": 2}, \"aceptados\": [\"x\"]}</pre>",
+        "entradaEjemplo": [
+          "{\"stock\":{\"B\":2,\"A\":4},\"presupuesto\":10}",
+          "3",
+          "{\"id\":\"x\",\"producto\":\"A\",\"unidades\":3,\"costo\":4}",
+          "{\"id\":\"y\",\"producto\":\"A\",\"unidades\":2,\"costo\":2}",
+          "{\"id\":\"x\",\"producto\":\"A\",\"unidades\":3,\"costo\":2}"
+        ],
+        "codigoInicial": "# Escribe tu solución aquí.\n",
+        "solucionReferencia": "import json\n\nconfig = json.loads(input())\nstock = config[\"stock\"]\nsaldo = config[\"presupuesto\"]\npedidos = {}\nfor _ in range(int(input())):\n    pedido = json.loads(input())\n    pedidos[pedido[\"id\"]] = pedido\naceptados = []\nfor ident, pedido in pedidos.items():\n    producto, n = pedido[\"producto\"], pedido[\"unidades\"]\n    gasto = n * pedido[\"costo\"]\n    if producto not in stock:\n        estado = \"PRODUCTO\"\n    elif n > stock[producto]:\n        estado = \"STOCK\"\n    elif gasto > saldo:\n        estado = \"PRESUPUESTO\"\n    else:\n        saldo -= gasto\n        stock[producto] -= n\n        aceptados.append(ident)\n        estado = \"OK\"\n    print(ident, estado)\nprint(json.dumps({\"saldo\": saldo, \"stock\": dict(sorted(stock.items())), \"aceptados\": aceptados}))\n",
+        "testsOcultos": [
+          {
+            "tipo": "normal",
+            "inputs": [
+              "{\"stock\":{\"B\":2,\"A\":4},\"presupuesto\":10}",
+              "3",
+              "{\"id\":\"x\",\"producto\":\"A\",\"unidades\":3,\"costo\":4}",
+              "{\"id\":\"y\",\"producto\":\"A\",\"unidades\":2,\"costo\":2}",
+              "{\"id\":\"x\",\"producto\":\"A\",\"unidades\":3,\"costo\":2}"
+            ],
+            "expectedOutput": "x OK\ny STOCK\n{\"saldo\": 4, \"stock\": {\"A\": 1, \"B\": 2}, \"aceptados\": [\"x\"]}"
+          },
+          {
+            "tipo": "normal",
+            "inputs": [
+              "{\"stock\":{\"A\":3},\"presupuesto\":1}",
+              "2",
+              "{\"id\":\"x\",\"producto\":\"A\",\"unidades\":2,\"costo\":1}",
+              "{\"id\":\"y\",\"producto\":\"A\",\"unidades\":1,\"costo\":1}"
+            ],
+            "expectedOutput": "x PRESUPUESTO\ny OK\n{\"saldo\": 0, \"stock\": {\"A\": 2}, \"aceptados\": [\"y\"]}"
+          },
+          {
+            "tipo": "normal",
+            "inputs": [
+              "{\"stock\":{},\"presupuesto\":4}",
+              "1",
+              "{\"id\":\"x\",\"producto\":\"A\",\"unidades\":1,\"costo\":0}"
+            ],
+            "expectedOutput": "x PRODUCTO\n{\"saldo\": 4, \"stock\": {}, \"aceptados\": []}"
+          },
+          {
+            "tipo": "borde",
+            "inputs": [
+              "{\"stock\":{},\"presupuesto\":0}",
+              "0"
+            ],
+            "expectedOutput": "{\"saldo\": 0, \"stock\": {}, \"aceptados\": []}"
+          },
+          {
+            "tipo": "borde",
+            "inputs": [
+              "{\"stock\":{\"A\":1},\"presupuesto\":0}",
+              "1",
+              "{\"id\":\"x\",\"producto\":\"A\",\"unidades\":1,\"costo\":0}"
+            ],
+            "expectedOutput": "x OK\n{\"saldo\": 0, \"stock\": {\"A\": 0}, \"aceptados\": [\"x\"]}"
+          },
+          {
+            "tipo": "borde",
+            "inputs": [
+              "{\"stock\":{\"A\":0},\"presupuesto\":0}",
+              "1",
+              "{\"id\":\"x\",\"producto\":\"A\",\"unidades\":1,\"costo\":2}"
+            ],
+            "expectedOutput": "x STOCK\n{\"saldo\": 0, \"stock\": {\"A\": 0}, \"aceptados\": []}"
+          }
+        ]
+      },
+      {
+        "titulo": "Registro de incidentes exportable",
+        "enunciado_html_seguro": "<p>Implementa una bitácora de incidentes con transiciones válidas, resumen por equipo y preservación del historial ante entradas inválidas.</p><h3>Contrato</h3><ol><li>Lee N y N líneas: equipo id separados por espacio. Los ids iniciales son únicos y todos parten ABIERTOS. Lee M y M órdenes CERRAR id, REABRIR id o MOVER id equipo.</li><li>Rechaza con FALTA si el id no existe. CERRAR abierto lo cierra y REABRIR cerrado lo abre. Repetir su estado o mover a su mismo equipo imprime SIN CAMBIO. Mover a un equipo distinto cambia solo el equipo. Cada cambio imprime OK y aumenta la cantidad de cambios del incidente.</li><li>Al final imprime equipo y cantidad de abiertos, solo para equipos con abiertos, ordenados por mayor cantidad y luego nombre. Después imprime TOTAL y número de cambios válidos. Incluye en este total los cambios de incidentes ya cerrados.</li></ol><p>Lee la entrada sin mostrar mensajes adicionales. Verifica con tus propios ejemplos los límites especificados.</p><p><strong>Entrada</strong></p><pre>2\nA x\nB y\n5\nCERRAR x\nMOVER x B\nREABRIR x\nMOVER y B\nCERRAR z</pre><p><strong>Salida</strong></p><pre>OK\nOK\nOK\nSIN CAMBIO\nFALTA\nB 2\nTOTAL 3</pre>",
+        "entradaEjemplo": [
+          "2",
+          "A x",
+          "B y",
+          "5",
+          "CERRAR x",
+          "MOVER x B",
+          "REABRIR x",
+          "MOVER y B",
+          "CERRAR z"
+        ],
+        "codigoInicial": "# Escribe tu solución aquí.\n",
+        "solucionReferencia": "incidentes = {}\nfor _ in range(int(input())):\n    equipo, ident = input().split()\n    incidentes[ident] = {\"equipo\": equipo, \"abierto\": True, \"cambios\": 0}\nfor _ in range(int(input())):\n    accion, ident, *args = input().split()\n    if ident not in incidentes:\n        print(\"FALTA\")\n        continue\n    incidente = incidentes[ident]\n    campo, valor = (\"equipo\", args[0]) if accion == \"MOVER\" else (\"abierto\", accion == \"REABRIR\")\n    if incidente[campo] == valor:\n        print(\"SIN CAMBIO\")\n    else:\n        incidente[campo] = valor\n        incidente[\"cambios\"] += 1\n        print(\"OK\")\nabiertos = {}\nfor incidente in incidentes.values():\n    if incidente[\"abierto\"]:\n        equipo = incidente[\"equipo\"]\n        abiertos[equipo] = abiertos.get(equipo, 0) + 1\nfor equipo, n in sorted(abiertos.items(), key=lambda item: (-item[1], item[0])):\n    print(equipo, n)\nprint(\"TOTAL\", sum(incidente[\"cambios\"] for incidente in incidentes.values()))\n",
+        "testsOcultos": [
+          {
+            "tipo": "normal",
+            "inputs": [
+              "2",
+              "A x",
+              "B y",
+              "5",
+              "CERRAR x",
+              "MOVER x B",
+              "REABRIR x",
+              "MOVER y B",
+              "CERRAR z"
+            ],
+            "expectedOutput": "OK\nOK\nOK\nSIN CAMBIO\nFALTA\nB 2\nTOTAL 3"
+          },
+          {
+            "tipo": "normal",
+            "inputs": [
+              "2",
+              "B x",
+              "A y",
+              "0"
+            ],
+            "expectedOutput": "A 1\nB 1\nTOTAL 0"
+          },
+          {
+            "tipo": "normal",
+            "inputs": [
+              "1",
+              "A x",
+              "2",
+              "CERRAR x",
+              "CERRAR x"
+            ],
+            "expectedOutput": "OK\nSIN CAMBIO\nTOTAL 1"
+          },
+          {
+            "tipo": "borde",
+            "inputs": [
+              "0",
+              "0"
+            ],
+            "expectedOutput": "TOTAL 0"
+          },
+          {
+            "tipo": "borde",
+            "inputs": [
+              "1",
+              "A z",
+              "1",
+              "REABRIR z"
+            ],
+            "expectedOutput": "SIN CAMBIO\nA 1\nTOTAL 0"
+          },
+          {
+            "tipo": "borde",
+            "inputs": [
+              "3",
+              "A x",
+              "B y",
+              "C z",
+              "2",
+              "MOVER x C",
+              "CERRAR y"
+            ],
+            "expectedOutput": "OK\nOK\nC 2\nTOTAL 2"
+          }
+        ]
+      }
     ]
   },
-  "revision": 2
+  "revision": 3
 };

@@ -81,6 +81,7 @@ export function parseCertamen(source, moduleId) {
   }
   check(Array.isArray(data.problemas) && data.problemas.length === 2, "Se requieren dos problemas");
   for (const [index, problem] of data.problemas.entries()) {
+    check(problem?.verificador === undefined || nonempty(problem.verificador), "Verificador inválido");
     const label = `Problema ${index + 1}`;
     check(problem && nonempty(problem.titulo), `${label}: falta titulo`);
     check(safeMarkup(problem.enunciado_html_seguro), `${label}: enunciado HTML vacío o fuera de la lista permitida`);
@@ -96,6 +97,7 @@ export function parseCertamen(source, moduleId) {
     const inputs = new Set();
     const kinds = new Set();
     for (const test of cases) {
+      check(test?.obligatorio === undefined || typeof test.obligatorio === "boolean", `${label}: caso obligatorio inválido`);
       check(test && ["normal", "borde"].includes(test.tipo), `${label}: tipo de caso inválido`);
       check(Array.isArray(test.inputs) && test.inputs.every(value => typeof value === "string") &&
         typeof test.expectedOutput === "string", `${label}: entrada o salida esperada inválida`);
