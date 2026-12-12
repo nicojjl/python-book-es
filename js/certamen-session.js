@@ -1,0 +1,212 @@
+(function (root, factory) {
+  const api = factory(root);
+  if (typeof module === "object" && module.exports) module.exports = api;
+  else (root.PyBook ||= {}).certamenSession = api;
+})(globalThis, function (root) {
+  "use strict";
+  const warnings = [30, 10, 5, 1].map(minutes => minutes * 60);
+
+  function remaining(attempt, now) {
+    return Math.max(0, Math.ceil((attempt.fin_absoluto - now) / 1000));
+  }
+
+  function createSession({ storage, moduleId, exam, now = Date.now, makeId = () => root.crypto.randomUUID() }) {
+    const key = storage.KEYS.CERTAMEN_ATTEMPTS.key;
+    const read = () => storage.get(key, {});
+    function insert(record, list, index, attempt) {
+      const attempts = list.slice();
+      attempts[index] = attempt;
+      if (!storage.set(key, { ...record, [moduleId]: attempts })) {
+        throw new Error("No pudimos guardar el intento en este navegador.");
+      }
+      return attempt;
+    }
+    function start() {
+      const record = read();
+      const list = record[moduleId] || [];
+      const active = list.find(attempt => attempt.estado === "en_curso");
+      if (active) return active;
+      if (list.length >= 3) throw new Error("Ya usaste tus tres oportunidades.");
+      const inicio = now();
+      return insert(record, list, list.length, {
+        id: makeId(), inicio, fin_absoluto: inicio + exam.duracion * 60000,
+        estado: "en_curso", codigos: exam.problemas.map(problem => problem.codigoInicial),
+        puntajes: null, total: null,
+      });
+    }
+    function update(id, transform) {
+      const record = read();
+      const list = record[moduleId] || [];
+      const index = list.findIndex(attempt => attempt.id === id);
+      if (index < 0) throw new Error("El intento ya no está disponible.");
+      const current = list[index];
+      const changed = transform(current);
+      return changed === current ? current : insert(record, list, index, changed);
+    }
+    return {
+      attempts: () => read()[moduleId] || [],
+      start,
+      save(id, codes) {
+        return update(id, current => current.estado !== "en_curso" || current.entrega_iniciada || remaining(current, now()) === 0
+          ? current : { ...current, codigos: codes.slice() });
+      },
+      freeze(id, codes) {
+        return update(id, current => current.estado !== "en_curso" || current.entrega_iniciada
+          ? current : { ...current, entrega_iniciada: true, codigos: remaining(current, now()) > 0 ? codes.slice() : current.codigos });
+      },
+    };
+  }
+
+  function mountSession(container, { attempt, exam, session, onSubmit, run, animate = false, now = Date.now }) {
+    const doc = container.ownerDocument;
+    const view = doc.defaultView;
+    const abort = new AbortController();
+    const { signal } = abort;
+    function make(tag, text, css) {
+      const node = doc.createElement(tag);
+      if (text !== undefined) node.textContent = text;
+      if (css) node.className = css;
+      return node;
+    }
+    function button(text) {
+      const control = make("button", text, "code-btn");
+      control.type = "button";
+      return control;
+    }
+    const frame = make("section", undefined, "certamen-frame");
+    const header = make("header", undefined, "certamen-header");
+    const status = make("span", "Guardado");
+    status.setAttribute("role", "status");
+    const timer = make("time");
+    timer.setAttribute("role", "timer");
+    timer.setAttribute("aria-label", "Tiempo restante");
+    const live = make("span", undefined, "sr-only");
+    live.setAttribute("aria-live", "polite");
+    const submit = button("Entregar");
+    header.append(status, timer, live, submit);
+    const title = make("h1", exam.titulo);
+    const choices = make("div", undefined, "certamen-choices");
+    choices.setAttribute("role", "group");
+    choices.setAttribute("aria-label", "Problemas");
+    const body = make("div", undefined, "certamen-problem");
+    const label = make("label", "Python");
+    const editor = make("textarea");
+    editor.id = "certamen-editor";
+    label.htmlFor = editor.id;
+    editor.spellcheck = false;
+    const runButton = button("Ejecutar");
+    const terminal = make("pre", "La salida aparecerá aquí.");
+    terminal.setAttribute("aria-label", "Terminal");
+    terminal.setAttribute("role", "log");
+    const dialog = make("dialog");
+    const confirmTitle = make("h2", "¿Entregar el certamen?");
+    confirmTitle.id = "certamen-submit-title";
+    dialog.setAttribute("aria-labelledby", confirmTitle.id);
+    const cancel = button("Seguir trabajando");
+    const confirm = button("Entregar certamen");
+    dialog.append(confirmTitle, cancel, confirm);
+    frame.append(header, title, choices, body, label, runButton, editor, make("h2", "Terminal"), terminal, dialog);
+    container.replaceChildren(frame);
+
+    let index = 0;
+    let codes = attempt.codigos.slice();
+    let last = remaining(attempt, now());
+    let submitting = false;
+    let automaticSubmission = false;
+    let dirty = false;
+    let lastRun = 0;
+    function save() {
+      if (!dirty || submitting || remaining(attempt, now()) === 0) return;
+      codes[index] = editor.value;
+      try {
+        session.save(attempt.id, codes);
+        dirty = false;
+        status.textContent = "Guardado";
+      } catch (error) { status.textContent = error.message; }
+    }
+    function finish() {
+      if (submitting) return;
+      submitting = true;
+      if (dialog.open) dialog.close();
+      [editor, runButton, submit].forEach(node => { node.disabled = true; });
+      codes[index] = editor.value;
+      Promise.resolve().then(() => session.freeze(attempt.id, codes)).then(onSubmit).catch(error => {
+        if (signal.aborted) return;
+        status.textContent = error.message;
+        submitting = false;
+        submit.disabled = false;
+      });
+    }
+    function tick() {
+      const seconds = remaining(attempt, now());
+      timer.textContent = `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
+      const warning = warnings.filter(value => last > value && seconds <= value).at(-1);
+      if (warning && seconds) live.textContent = `Quedan ${warning / 60} minutos.`;
+      last = seconds;
+      if ((seconds === 0 || attempt.entrega_iniciada) && !automaticSubmission) {
+        automaticSubmission = true;
+        finish();
+      }
+    }
+    const buttons = exam.problemas.map((_, number) => button(`Problema ${number + 1}`));
+    function select(next) {
+      save();
+      index = next;
+      lastRun += 1;
+      runButton.disabled = submitting;
+      terminal.textContent = "La salida aparecerá aquí.";
+      const problem = exam.problemas[index];
+      const markup = new view.DOMParser().parseFromString(problem.enunciado_html_seguro, "text/html");
+      body.replaceChildren(make("h2", problem.titulo), ...markup.body.childNodes);
+      if (problem.imagenSvg) {
+        const svg = new view.DOMParser().parseFromString(problem.imagenSvg, "image/svg+xml").documentElement;
+        body.append(doc.importNode(svg, true));
+      }
+      editor.value = codes[index];
+      buttons.forEach((control, i) => control.setAttribute("aria-pressed", String(index === i)));
+    }
+    buttons.forEach((control, i) => control.addEventListener("click", () => select(i), { signal }));
+    choices.append(...buttons);
+    select(0);
+    editor.addEventListener("input", () => {
+      codes[index] = editor.value;
+      dirty = true;
+      status.textContent = "Pendiente de guardar";
+    }, { signal });
+    runButton.addEventListener("click", async () => {
+      const token = ++lastRun;
+      runButton.disabled = true;
+      try {
+        const result = await run(editor.value, exam.problemas[index], terminal);
+        if (!signal.aborted && token === lastRun && !submitting) terminal.textContent = result;
+      } catch (error) {
+        if (!signal.aborted && token === lastRun) terminal.textContent = error.message;
+      } finally {
+        if (token === lastRun && !submitting) runButton.disabled = false;
+      }
+    }, { signal });
+    submit.addEventListener("click", () => {
+      if (attempt.entrega_iniciada || !remaining(attempt, now())) finish();
+      else { dialog.showModal(); cancel.focus(); }
+    }, { signal });
+    cancel.addEventListener("click", () => dialog.close(), { signal });
+    confirm.addEventListener("click", finish, { signal });
+    dialog.addEventListener("close", () => { if (!submitting) submit.focus(); }, { signal });
+    view.addEventListener("focus", tick, { signal });
+    doc.addEventListener("visibilitychange", tick, { signal });
+    view.addEventListener("pagehide", save, { signal });
+    const clock = view.setInterval(tick, 250);
+    const autosave = view.setInterval(save, 2000);
+    if (animate && !view.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const overlay = make("div", exam.titulo, "certamen-intro");
+      overlay.setAttribute("aria-hidden", "true");
+      frame.append(overlay);
+      const opening = view.setTimeout(() => overlay.remove(), 2000);
+      signal.addEventListener("abort", () => view.clearTimeout(opening), { once: true });
+    }
+    tick();
+    return () => { save(); abort.abort(); view.clearInterval(clock); view.clearInterval(autosave); };
+  }
+
+  return { createSession, mountSession, remaining };
+});
