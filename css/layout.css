@@ -332,6 +332,18 @@
   flex: none;
 }
 
+.nav-module-btn:has(> .sidebar-icon) {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+}
+
+.brand-link .sidebar-icon,
+.nav-course-btn .sidebar-icon {
+  inline-size: 1.3rem;
+  block-size: 1.3rem;
+}
+
 .tool-tile .sidebar-icon {
   inline-size: 1rem;
   block-size: 1rem;
@@ -424,6 +436,9 @@
 }
 
 .sidebar .brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
   font: 800 1.08rem system-ui, sans-serif;
 }
 
