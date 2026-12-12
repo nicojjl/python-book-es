@@ -112,6 +112,10 @@
       if (modIcon) {
         PyBook.setSafeHtml(modIcon, buildStatusIcon(modRatio));
       }
+      const certIcon = document.querySelector(`[data-certamen-status="${CSS.escape(mod.id)}"]`);
+      if (certIcon) {
+        PyBook.setSafeHtml(certIcon, buildStatusIcon(passed ? 1 : 0));
+      }
 
       for (const ch of mod.chapters) {
         const chRow = document.querySelector(`[data-chapter-row="${CSS.escape(ch.id)}"]`);

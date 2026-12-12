@@ -63,3 +63,85 @@ test("Certamen de módulo: requisitos, doble confirmación, reanudación y entre
   await expect(page.getByText("Aprobado · 100/100")).toBeVisible();
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
+
+for (const vp of [{ name: "escritorio", width: 1280, height: 800 }, { name: "móvil 390px", width: 390, height: 850 }]) {
+  test(`Índice lateral y rutas de preparación/certamen en M1 y ruta opcional (${vp.name})`, async ({ page }) => {
+    await page.setViewportSize({ width: vp.width, height: vp.height });
+    await page.goto("/");
+
+    const openSidebarIfMobile = async () => {
+      if (vp.width <= 900) {
+        const toggle = page.locator("#sidebar-toggle");
+        if ((await toggle.getAttribute("aria-expanded")) !== "true") {
+          await toggle.click();
+        }
+      }
+    };
+    const closeSidebarIfMobile = async () => {
+      if (vp.width <= 900) {
+        const toggle = page.locator("#sidebar-toggle");
+        if ((await toggle.getAttribute("aria-expanded")) === "true") {
+          await page.locator("#sidebar-close").click();
+        }
+      }
+    };
+
+    await openSidebarIfMobile();
+    await expect(page.locator("#chapter-nav")).not.toContainText("Preparación y certamen");
+
+    // Verificar orden e indentación en M1
+    for (const id of ["course-python", "track-basico", "mod-1"]) {
+      const btn = page.locator(`[data-node-id="${id}"] > .nav-row > .nav-module-btn`);
+      if ((await btn.getAttribute("aria-expanded")) !== "true") await btn.click();
+    }
+    const m1Labels = await page.locator('#nav-children-mod-1 > li > .nav-row > .nav-label').allTextContents();
+    expect(m1Labels.slice(-2).map(s => s.trim())).toEqual(["Preparación del certamen", "Certamen del Módulo 1"]);
+
+    // Verificar alineación y pictograma discreto en M1
+    const prepIcon = page.locator('#nav-children-mod-1 .is-certamen-prep svg.nav-entry-icon');
+    await expect(prepIcon).toHaveCount(1);
+    const lessonRowBox = await page.locator('#nav-children-mod-1 > li > .nav-row:not(.is-certamen-entry)').first().boundingBox();
+    const prepRowBox = await page.locator('#nav-children-mod-1 .is-certamen-prep').boundingBox();
+    const certRowBox = await page.locator('#nav-children-mod-1 [data-chapter-row="certamen-m1"]').boundingBox();
+    expect(Math.abs(prepRowBox.x - lessonRowBox.x)).toBeLessThanOrEqual(1);
+    expect(Math.abs(certRowBox.x - lessonRowBox.x)).toBeLessThanOrEqual(1);
+
+    // Navegación por clic desde M1: Preparación -> Certamen -> Atrás
+    await page.locator('#nav-children-mod-1 a[href="#preparacion-certamen-m1"]').click();
+    await expect(page).toHaveURL(/#preparacion-certamen-m1$/);
+    await expect(page.locator("h1")).toContainText("Preparación");
+    await openSidebarIfMobile();
+    await expect(page.locator('#chapter-nav a[href="#preparacion-certamen-m1"]')).toHaveAttribute("aria-current", "page");
+    await expect(page.locator('#chapter-nav a[href="#certamen-m1"]')).not.toHaveAttribute("aria-current", "page");
+    await closeSidebarIfMobile();
+
+    await page.locator('#chapter-article a[href="#certamen-m1"]').first().click();
+    await expect(page).toHaveURL(/#certamen-m1$/);
+    await expect(page.locator("h1")).toContainText("Certamen 1");
+    await expect(page.locator('#chapter-article a[href="#preparacion-certamen-m1"]')).toBeVisible();
+    await openSidebarIfMobile();
+    await expect(page.locator('#chapter-nav a[href="#certamen-m1"]')).toHaveAttribute("aria-current", "page");
+    await expect(page.locator('#chapter-nav a[href="#preparacion-certamen-m1"]')).not.toHaveAttribute("aria-current", "page");
+
+    await page.goBack();
+    await expect(page).toHaveURL(/#preparacion-certamen-m1$/);
+    await expect(page.locator("h1")).toContainText("Preparación");
+    await openSidebarIfMobile();
+    await expect(page.locator('#chapter-nav a[href="#preparacion-certamen-m1"]')).toHaveAttribute("aria-current", "page");
+
+    // Enlace directo a ruta opcional (mdb)
+    await page.goto("/#preparacion-certamen-mdb");
+    await expect(page.locator("h1")).toContainText("Preparación");
+    await openSidebarIfMobile();
+    const mdbLabels = await page.locator('#nav-children-mdb > li > .nav-row > .nav-label').allTextContents();
+    expect(mdbLabels.slice(-2).map(s => s.trim())).toEqual(["Preparación del certamen", "Certamen de Bases de datos"]);
+    await expect(page.locator('#chapter-nav a[href="#preparacion-certamen-mdb"]')).toHaveAttribute("aria-current", "page");
+
+    await page.goto("/#certamen-mdb");
+    await expect(page.locator("h1")).toContainText("Bases de datos");
+    await openSidebarIfMobile();
+    await expect(page.locator('#chapter-nav a[href="#certamen-mdb"]')).toHaveAttribute("aria-current", "page");
+    await closeSidebarIfMobile();
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  });
+}

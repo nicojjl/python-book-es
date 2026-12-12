@@ -159,6 +159,23 @@
   font-size: 0.93rem;
 }
 
+.nav-row.is-certamen-entry > .nav-label {
+  font-weight: 550;
+}
+
+.nav-row.is-certamen-prep > .nav-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-entry-icon {
+  inline-size: 0.95rem;
+  block-size: 0.95rem;
+  flex-shrink: 0;
+  opacity: 0.82;
+}
+
 .nav-toggle-caret {
   display: inline-flex;
   align-items: center;
@@ -332,23 +349,6 @@
   flex: none;
 }
 
-.nav-module-btn:has(> .sidebar-icon) {
-  display: flex;
-  align-items: center;
-  gap: .45rem;
-}
-
-.brand-link .sidebar-icon,
-.nav-course-btn .sidebar-icon {
-  inline-size: 1.3rem;
-  block-size: 1.3rem;
-}
-
-.nav-course-btn .sidebar-icon:has(use[href$="#python"]) {
-  inline-size: 1.125rem;
-  block-size: 1.125rem;
-}
-
 .tool-tile .sidebar-icon {
   inline-size: 1rem;
   block-size: 1rem;
@@ -441,9 +441,6 @@
 }
 
 .sidebar .brand-link {
-  display: inline-flex;
-  align-items: center;
-  gap: .45rem;
   font: 800 1.08rem system-ui, sans-serif;
 }
 

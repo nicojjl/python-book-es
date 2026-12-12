@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "b475769140";
+const CACHE_VERSION = "1964a91f27";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -53,14 +53,14 @@ const PRECACHE_SHELL = [
   "data/certamenes/mportafolio.js",
   "data/certamenes/mweb.js",
   "data/glossary.json",
-  "data/manifest.js?v=b4b3910d",
+  "data/manifest.js?v=a44cff79",
   "index.html",
   "js/algo-sorter-logic.js?v=6fc51e3c",
-  "js/app/certamen.js?v=91f5c745",
+  "js/app/certamen.js?v=62e5eb07",
   "js/app/html.js?v=0f1fdb13",
-  "js/app/nav.js?v=e31d5fc1",
-  "js/app/progress.js?v=76af5863",
-  "js/app/render.js?v=689cbfc1",
+  "js/app/nav.js?v=62f09a9b",
+  "js/app/progress.js?v=0ae91d72",
+  "js/app/render.js?v=0037dc2d",
   "js/app/search.js?v=90ca70ff",
   "js/app/theme.js?v=ce82f99a",
   "js/app/toast.js?v=220d1015",
@@ -80,7 +80,7 @@ const PRECACHE_SHELL = [
   "js/storage.js?v=e6423f45",
   "js/widgets/core.js?v=b62f3599",
   "manifest.webmanifest?v=062ac110",
-  "styles.css?v=ebc3f389"
+  "styles.css?v=9e055c3a"
 ];
 
 const OFFLINE_ENGLISH_ASSETS = [
@@ -537,7 +537,7 @@ const OFFLINE_DATA_ASSETS = [
   "data/mod_evaluacion.js?v=3b0cfb46",
   "data/mod_portafolio.js?v=4ff98032",
   "data/mod_web.js?v=b01fa03f",
-  "data/search-index.json?v=57e8b30f",
+  "data/search-index.json?v=089b45f4",
   "data/solutions/mauto.js?v=fbfe1094",
   "data/solutions/mdatos.js?v=0f583876",
   "data/solutions/mdb.js?v=db6491f0",

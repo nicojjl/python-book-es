@@ -172,10 +172,6 @@
     return raw(parts.map((p) => p.value).join(""));
   }
 
-  function sidebarIcon(name) {
-    return PyBook.html`<svg class="sidebar-icon" aria-hidden="true" focusable="false"><use href="assets/sidebar-icons.svg#${name}"></use></svg>`;
-  }
-
   function renderInglesTrack(id, title, children, { icon = "", badge = "" } = {}) {
     const ctx = PyBook._ctx;
     const { expandedNodes, html, raw } = ctx;
@@ -185,7 +181,7 @@
       <li class="nav-group ${expanded ? "is-expanded" : ""}" data-node-id="${id}">
         <div class="nav-row is-module nav-track-row">
           <button type="button" class="nav-toggle-caret" aria-expanded="${expanded ? "true" : "false"}" aria-controls="${listId}" aria-label="Expandir o colapsar ${title}">▸</button>
-          <button type="button" class="nav-module-btn" aria-expanded="${expanded ? "true" : "false"}" aria-controls="${listId}" aria-label="${title}"${badge ? html` aria-describedby="${id}-badge"` : ""}>${icon ? sidebarIcon(icon) : ""}<span>${title}</span>${badge ? html` <span id="${id}-badge" class="nav-extra-badge">${badge}</span>` : ""}</button>
+          <button type="button" class="nav-module-btn" aria-expanded="${expanded ? "true" : "false"}" aria-controls="${listId}" aria-label="${title}"${badge ? html` aria-describedby="${id}-badge"` : ""}>${icon ? raw(`<span aria-hidden="true">${icon}</span> `) : ""}${title}${badge ? html` <span id="${id}-badge" class="nav-extra-badge">${badge}</span>` : ""}</button>
         </div>
         <ul id="${listId}" class="nav-list nav-children">
           ${children}
@@ -201,8 +197,11 @@
     const escapeHtml = PyBook.escapeHtml;
 
     const activeChapter = chapters.find((c) => c.id === ctx.currentChapterId) || chapters[0];
-    if (activeChapter?.moduleId) {
-      expandedNodes.add(activeChapter.moduleId);
+    const certamenMod = PyBook.certamen?.moduleForRoute?.(ctx.currentChapterId);
+    const activeModId = certamenMod?.id || activeChapter?.moduleId;
+    if (activeModId) {
+      expandedNodes.add(activeModId);
+      if (activeModId !== "intro") expandedNodes.add("course-python");
     }
 
     const isIntermediateMod = (modId) => ["mod-11", "mod-12", "mod-13", "mod-14"].includes(modId);
@@ -210,15 +209,15 @@
     const isSpecialtyRoute = (modId) => ["mdb", "mauto", "mweb", "mdatos"].includes(modId);
     const isPortafolioMod = (modId) => modId === "mportafolio";
     const isEvalMod = (modId) => ["mdiag", "mexam"].includes(modId);
-    const activeTrack = isEvalMod(activeChapter?.moduleId)
+    const activeTrack = isEvalMod(activeModId)
       ? "track-evaluacion"
-      : isPortafolioMod(activeChapter?.moduleId)
+      : isPortafolioMod(activeModId)
         ? "track-portafolio"
-        : isSpecialtyRoute(activeChapter?.moduleId)
+        : isSpecialtyRoute(activeModId)
           ? "track-rutas"
-          : isProMod(activeChapter?.moduleId)
+          : isProMod(activeModId)
             ? "track-profesional"
-            : isIntermediateMod(activeChapter?.moduleId)
+            : isIntermediateMod(activeModId)
               ? "track-intermedio"
               : "track-basico";
     expandedNodes.add(activeTrack);
@@ -226,31 +225,34 @@
     const tracks = [
       {
         id: "track-basico",
-        title: "Python - Básico",
+        title: "📁 Python - Básico",
         mods: modules.filter((m) => !isIntermediateMod(m.id) && !isProMod(m.id) && !isSpecialtyRoute(m.id) && !isPortafolioMod(m.id) && !isEvalMod(m.id))
       },
       {
         id: "track-intermedio",
-        title: "Python - Intermedio",
+        title: "📁 Python - Intermedio",
         mods: modules.filter((m) => isIntermediateMod(m.id))
       },
       {
         id: "track-profesional",
-        title: "Python - Profesional y Experto",
+        title: "📁 Python - Profesional y Experto",
         mods: modules.filter((m) => isProMod(m.id))
       },
       {
         id: "track-rutas",
-        title: "Rutas de Especialización",
+        title: "📁 Rutas de Especialización",
         mods: modules.filter((m) => isSpecialtyRoute(m.id))
       },
       {
         id: "track-portafolio",
-        title: "Proyecto Final de Portafolio",
+        title: "📁 Proyecto Final de Portafolio",
         mods: modules.filter((m) => isPortafolioMod(m.id))
       }
     ].filter((t) => t.mods.length > 0);
 
+    const pythonIcon = raw('<svg class="sidebar-icon" aria-hidden="true" focusable="false"><use href="assets/sidebar-icons.svg#python"></use></svg>');
+    const englishIcon = raw('<svg class="sidebar-icon" aria-hidden="true" focusable="false"><use href="assets/sidebar-icons.svg#english"></use></svg>');
+    const prepIcon = raw('<svg class="nav-entry-icon" aria-hidden="true" focusable="false"><use href="assets/sidebar-icons.svg#certamen-prep"></use></svg>');
 
     const tracksHtml = tracks.map((track) => {
       const trackExpanded = expandedNodes.has(track.id);
@@ -307,9 +309,16 @@
             <ul id="${modListId}" class="nav-list nav-children">
               ${chaptersHtml}
               ${mod.id === "mod-0" ? html`<li><a href="#mdiag-inicial" class="nav-label">Evaluación diagnóstica</a></li>` : raw("")}
-              ${PyBook.certamen?.routeFor(mod.id)
-                ? html`<li><a href="#${PyBook.certamen.routeFor(mod.id)}" class="nav-label">Preparación y certamen</a></li>`
-                : raw("")}
+              ${(() => {
+                const certRoute = PyBook.certamen?.routeFor(mod.id);
+                const prepRoute = PyBook.certamen?.prepRouteFor?.(mod.id);
+                if (!certRoute || !prepRoute) return raw("");
+                const entry = (r, txt, cls, ico, st) => {
+                  const cur = r === ctx.currentChapterId;
+                  return html`<li class="nav-group" data-node-id="${r}"><div class="nav-row is-certamen-entry ${cls} ${cur ? "active" : ""}" data-chapter-row="${r}"><span class="nav-caret-spacer" aria-hidden="true"></span><a href="#${r}" class="nav-label" data-id="${r}"${raw(cur ? ' aria-current="page"' : "")}>${ico || ""}${txt}</a><span class="nav-status-icon"${raw(st ? ` data-certamen-status="${st}"` : "")} aria-hidden="true"></span></div></li>`;
+                };
+                return html`${entry(prepRoute, html`<span>Preparación del certamen</span>`, "is-certamen-prep", prepIcon)}${entry(certRoute, PyBook.certamen.navTitleFor(mod), "", "", mod.id)}`;
+              })()}
             </ul>
           </li>
         `;
@@ -319,7 +328,7 @@
         <li class="nav-group ${trackExpanded ? "is-expanded" : ""}" data-node-id="${track.id}">
           <div class="nav-row is-module nav-track-row">
             <button type="button" class="nav-toggle-caret" aria-expanded="${trackExpanded ? "true" : "false"}" aria-controls="${trackListId}" aria-label="Expandir o colapsar bloque">▸</button>
-            <button type="button" class="nav-module-btn" aria-expanded="${trackExpanded ? "true" : "false"}" aria-controls="${trackListId}">${sidebarIcon("folder")}<span>${track.title}</span></button>
+            <button type="button" class="nav-module-btn" aria-expanded="${trackExpanded ? "true" : "false"}" aria-controls="${trackListId}">${track.title}</button>
           </div>
           <ul id="${trackListId}" class="nav-list nav-children">
             ${modsHtml}
@@ -344,7 +353,7 @@
           <li class="nav-group ${courseExpanded ? "is-expanded" : ""}" data-node-id="course-python">
             <div class="nav-row is-module nav-track-row nav-course-root">
               <button type="button" class="nav-toggle-caret" aria-expanded="${courseExpanded ? "true" : "false"}" aria-controls="nav-children-course-python" aria-label="Expandir o colapsar curso Python">▸</button>
-              <button type="button" class="nav-module-btn nav-course-btn" aria-expanded="${courseExpanded ? "true" : "false"}" aria-controls="nav-children-course-python">${sidebarIcon("python")}<span>Python</span></button>
+              <button type="button" class="nav-module-btn nav-course-btn" aria-expanded="${courseExpanded ? "true" : "false"}" aria-controls="nav-children-course-python">${pythonIcon}<span>Python</span></button>
             </div>
             <ul id="nav-children-course-python" class="nav-list nav-children">
               ${tracksHtml}
@@ -353,12 +362,12 @@
           <li class="nav-group ${inglesExpanded ? "is-expanded" : ""}" data-node-id="course-ingles">
             <div class="nav-row is-module nav-track-row nav-course-root">
               <button type="button" class="nav-toggle-caret" aria-expanded="${inglesExpanded ? "true" : "false"}" aria-controls="nav-children-course-ingles" aria-label="Expandir o colapsar curso Inglés">▸</button>
-              <button type="button" class="nav-module-btn nav-course-btn" aria-expanded="${inglesExpanded ? "true" : "false"}" aria-controls="nav-children-course-ingles">${sidebarIcon("english")}<span>Inglés</span></button>
+              <button type="button" class="nav-module-btn nav-course-btn" aria-expanded="${inglesExpanded ? "true" : "false"}" aria-controls="nav-children-course-ingles">${englishIcon}<span>Inglés</span></button>
             </div>
             <ul id="nav-children-course-ingles" class="nav-list nav-children">
-              ${renderInglesTrack("ingles-track-texto", "Inglés · Texto (A1–C2)", textoHtml.value ? textoHtml : navMessage("Cargando temario..."), { icon: "book" })}
-              ${renderInglesTrack("ingles-track-listening", "Inglés · Listening (A1–C2)", listeningHtml.value ? listeningHtml : navMessage(ctx.listeningManifest ? "Las lecciones de Listening estarán disponibles próximamente." : "Cargando temario..."), { icon: "speaker" })}
-              ${renderInglesTrack("ingles-track-speaking", "Inglés · Speaking (A1–C2)", speakingHtml.value ? speakingHtml : navMessage(ctx.speakingManifest ? "Las lecciones de Speaking estarán disponibles próximamente." : "Cargando temario..."), { icon: "microphone" })}
+              ${renderInglesTrack("ingles-track-texto", "Inglés · Texto (A1–C2)", textoHtml.value ? textoHtml : navMessage("Cargando temario..."), { icon: "📖" })}
+              ${renderInglesTrack("ingles-track-listening", "Inglés · Listening (A1–C2)", listeningHtml.value ? listeningHtml : navMessage(ctx.listeningManifest ? "Las lecciones de Listening estarán disponibles próximamente." : "Cargando temario..."), { icon: "🔊" })}
+              ${renderInglesTrack("ingles-track-speaking", "Inglés · Speaking (A1–C2)", speakingHtml.value ? speakingHtml : navMessage(ctx.speakingManifest ? "Las lecciones de Speaking estarán disponibles próximamente." : "Cargando temario..."), { icon: "🎙️" })}
             </ul>
           </li>
         </ul>

@@ -587,17 +587,21 @@
     if (pop) pop.classList.add("hidden");
 
 
-    if (chapterId?.startsWith("certamen-")) {
+    if (PyBook.certamen?.isRoute?.(chapterId)) {
+      const isPrep = chapterId.startsWith("preparacion-certamen-");
       ctx.currentChapterId = chapterId;
       document.body.dataset.course = "python";
       delete document.body.dataset.lessonId;
-      els.topbarTitle.textContent = "Certamen del módulo";
-      document.title = "Certamen del módulo — LibroInteractivo";
+      const routeTitle = isPrep ? "Preparación del certamen" : "Certamen del módulo";
+      els.topbarTitle.textContent = routeTitle;
+      document.title = `${routeTitle} — LibroInteractivo`;
       els.prevLink.classList.add("hidden");
       els.nextLink.classList.add("hidden");
       els.markCompleteBtn.hidden = true;
-      els.article.textContent = "Cargando certamen…";
+      els.article.textContent = isPrep ? "Cargando preparación…" : "Cargando certamen…";
       PyBook.nav.closeMobileSidebar();
+      PyBook.nav.renderSidebar();
+      PyBook.progress.updateProgressUI();
       try {
         await PyBook.certamen.renderRoute(chapterId, els.article, signal);
       } catch {
