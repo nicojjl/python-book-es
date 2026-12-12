@@ -71,6 +71,13 @@ export function parseCertamen(source, moduleId) {
   const data = JSON.parse(match[1]);
   check(data.moduleId === moduleId && nonempty(data.titulo), "moduleId o titulo inválido");
   check(data.duracion === 90, "La duración debe ser 90 minutos");
+  check(data.revision === undefined || Number.isSafeInteger(data.revision) && data.revision >= 1, "Revisión inválida");
+  const prior = Object.entries(data.revisiones || {});
+  check(prior.length === (data.revision ?? 1) - 1, "Faltan revisiones anteriores");
+  for (const [revision, problemas] of prior) {
+    check(/^[1-9]\d*$/.test(revision) && Number(revision) < data.revision, "Revisión anterior inválida");
+    parseCertamen("export default " + JSON.stringify({ moduleId, titulo: data.titulo, duracion: 90, problemas }), moduleId);
+  }
   check(Array.isArray(data.problemas) && data.problemas.length === 2, "Se requieren dos problemas");
   for (const [index, problem] of data.problemas.entries()) {
     const label = `Problema ${index + 1}`;

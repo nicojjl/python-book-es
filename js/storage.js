@@ -126,7 +126,8 @@
       return [...attempts].every(attempt => {
         if (!isRecord(attempt) || typeof attempt.id !== "string" || !attempt.id.trim() || ids.has(attempt.id)) return false;
         ids.add(attempt.id);
-        const { inicio, fin_absoluto, estado, codigos, puntajes, total, entrega_iniciada } = attempt;
+        const { inicio, fin_absoluto, estado, codigos, puntajes, total, entrega_iniciada, revision } = attempt;
+        if (revision !== undefined && (!Number.isSafeInteger(revision) || revision < 1)) return false;
         if (!Number.isSafeInteger(inicio) || inicio < 0 || !Number.isSafeInteger(fin_absoluto) || fin_absoluto <= inicio) return false;
         if (!Array.isArray(codigos) || codigos.length !== 2 || ![...codigos].every(code => typeof code === "string")) return false;
         if (entrega_iniciada !== undefined && typeof entrega_iniciada !== "boolean") return false;

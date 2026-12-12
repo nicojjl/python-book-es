@@ -61,8 +61,15 @@
       return PyBook.runPythonCode(code, inputs);
     };
     function showAttempt(attempt, animate) {
+      const revision = attempt.revision ?? 1;
+      const previous = exam.revisiones?.[revision];
+      const attemptExam = revision === (exam.revision ?? 1) ? exam : previous && { ...exam, problemas: previous };
+      if (!attemptExam) {
+        article.textContent = "La versión de este intento no está disponible. El intento queda guardado.";
+        return;
+      }
       const dispose = PyBook.certamenSession.mountSession(article, {
-        attempt, exam, session, animate,
+        attempt, exam: attemptExam, session, animate,
         async run(code, inputs, problem) {
           const sample = PyBook.certamenGrade.execution(problem, code, inputs);
           const start = performance.now();
@@ -70,7 +77,7 @@
           return `${result.output}\n\nTiempo: ${Math.round(performance.now() - start)} ms`;
         },
         async onSubmit(frozen) {
-          const result = await PyBook.certamenGrade.submitAttempt({ attempt: frozen, exam, session, run: runGrade });
+          const result = await PyBook.certamenGrade.submitAttempt({ attempt: frozen, exam: attemptExam, session, run: runGrade });
           if (!signal.aborted) {
             dispose();
             const lessonHref = `#${module.chapters.at(-1).id}`;
@@ -78,7 +85,7 @@
               document.body.classList.add("sidebar-collapsed");
               PyBook._ctx.els.sidebarToggle?.setAttribute("aria-expanded", "false");
             }
-            const results = PyBook.certamenGrade.renderResult(article, result, exam, lessonHref);
+            const results = PyBook.certamenGrade.renderResult(article, result, attemptExam, lessonHref);
             const actions = document.createElement("div");
             actions.className = "certamen-result-actions";
             const back = appendLink(actions, lessonHref, "← Volver a la última lección");

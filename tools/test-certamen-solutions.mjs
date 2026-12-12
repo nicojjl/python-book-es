@@ -11,7 +11,7 @@ const selected = process.argv.slice(2);
 const catalog = readCertamenCatalog().filter(exam => !selected.length || selected.includes(exam.moduleId));
 assert.ok(!selected.length || catalog.length === new Set(selected).size, "Algún certamen seleccionado no existe");
 const cases = catalog.flatMap(exam =>
-  exam.problemas.flatMap(problem => problem.testsOcultos.map((test, index) => ({
+  [exam.problemas, ...Object.values(exam.revisiones || {})].flat().flatMap(problem => problem.testsOcultos.map((test, index) => ({
     ...grade.execution(problem, problem.solucionReferencia, test.inputs),
     expected: test.expectedOutput, label: `${exam.moduleId} · ${problem.titulo} · caso ${index + 1}`,
   }))));

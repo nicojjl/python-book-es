@@ -30,6 +30,7 @@
       const inicio = now();
       return insert(record, list, list.length, {
         id: makeId(), inicio, fin_absoluto: inicio + exam.duracion * 60000,
+        revision: exam.revision ?? 1,
         estado: "en_curso", codigos: exam.problemas.map(problem => problem.codigoInicial),
         puntajes: null, total: null,
       });

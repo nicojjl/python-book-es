@@ -11,9 +11,11 @@ const options = { storage, moduleId: "m1", now: () => now, makeId: () => "id",
   exam: { duracion: 90, problemas: [{ codigoInicial: "a" }, { codigoInicial: "b" }] } };
 const session = sessionApi.createSession(options);
 const attempt = session.start();
+assert.equal(attempt.revision, 1);
 assert.equal(attempt.fin_absoluto, 5400500);
 session.save("id", ["x", "y"]);
-const resumed = sessionApi.createSession(options);
+const resumed = sessionApi.createSession({ ...options, exam: { ...options.exam, revision: 2 } });
+assert.equal(resumed.start().revision, 1);
 assert.deepEqual(resumed.start().codigos, ["x", "y"]);
 assert.equal(resumed.attempts().length, 1);
 now = attempt.fin_absoluto;

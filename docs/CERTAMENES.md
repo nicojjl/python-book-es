@@ -38,6 +38,19 @@ En una sesión activa, la confirmación, el reloj y la reanudación comparten un
 
 ## Contenido y calificación
 
+### Problemas largos y realistas
+
+Cada sesión tiene dos problemas originales. Como hipótesis de calibración, se destinan 35 minutos al primero, 45 al segundo y 10 a revisar bordes y formato. Los tiempos deben contrastarse con estudiantes que ya completaron los módulos pertinentes.
+
+1. Vincular cada problema a una destreza del módulo y explicitar qué recursos anteriores requiere.
+2. Plantear una sola situación con requisitos que interactúan. El estudiante debe decidir qué conservar, cómo transformar los datos y cómo verificar el resultado.
+3. Especificar tipos, límites, orden, duplicados, empates y formato exacto cuando sean relevantes. Incluir un ejemplo trabajado y al menos un borde que el alumno pueda reproducir.
+4. Probar la solución de referencia y también variantes incorrectas verosímiles. Un caso debe detectar un error de razonamiento, una regla omitida o un límite incorrecto.
+
+La separación de requisitos, ejemplos y pruebas toma como referencia los [problem sets de CS50P](https://cs50.harvard.edu/python/psets/) y su [práctica de probar implementaciones deliberadamente incorrectas](https://cs50.harvard.edu/python/psets/5/test_fuel/). El contenido de estos certámenes es original.
+
+Al reemplazar problemas, el archivo guarda el número de `revision` y los problemas anteriores bajo `revisiones`. Los intentos iniciados sin número retoman la revisión 1. La calificación y las soluciones de referencia se resuelven con la misma revisión que el alumno rindió.
+
 - Problema 1 de dificultad ★★ y problema 2 de dificultad ★★★. Los enunciados son originales, con requisitos evaluables y ejemplos coherentes. Solo usan conceptos del módulo y de los módulos anteriores según `test-concept-order`.
 - Cada problema incluye al menos cinco casos ocultos, con casos normales y de borde. Los normales aportan el 70 % del puntaje del problema, y los de borde el 30 %. Cada grupo reparte su peso entre sus casos. El estilo no puntúa.
 - La propuesta distribuye el total por igual entre ambos problemas. Se conserva la precisión al calcular si se superaron 55 puntos. De 50 a 55, inclusive, el resultado es «Repechaje» y el alumno puede volver a rendir si le quedan intentos. Desde 95 se distingue «Excelente» y a los 100 se muestra «Puntaje perfecto».
