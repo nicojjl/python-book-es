@@ -1,0 +1,394 @@
+(function () {
+  "use strict";
+  const app = document.querySelector("#exam-app");
+  const theme = document.querySelector("#exam-theme");
+  const bank = window.ReadBookExamBank;
+  const versions = ["A", "B", "C"];
+  const levels = {
+    B1: { title: "Preliminary", minutes: 35 },
+    B2: { title: "First", minutes: 40 },
+    C1: { title: "Advanced", minutes: 45 },
+    C2: { title: "Proficiency", minutes: 45 },
+  };
+  const storageKey = "readbook_exam_practice_v1";
+  const normalize = text => text.trim().toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, " ");
+  const heard = new Map();
+  let records = {};
+  let selection = null;
+  let index = 0;
+  let clock = null;
+  let recognizer = null;
+  try { records = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch { /* Use session state. */ }
+  if (typeof records !== "object" || Array.isArray(records)) records = {};
+
+  function save() {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(records));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function element(tag, text, className) {
+    const node = document.createElement(tag);
+    if (text) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  }
+
+  function button(text, action, className) {
+    const node = element("button", text, className);
+    node.type = "button";
+    node.addEventListener("click", action);
+    return node;
+  }
+
+  const heading = text => Object.assign(element("h1", text), { tabIndex: -1 });
+
+  function stop() {
+    window.ReadBookVoices?.cancelAll();
+    recognizer?.destroy();
+    recognizer = null;
+    clearInterval(clock);
+    clock = null;
+  }
+
+  window.addEventListener("pagehide", stop);
+  const preferred = window.ReadBook?.storage?.get("readbook_theme_v1");
+  if (Array.from(theme.options).some(option => option.value === preferred)) theme.value = preferred;
+  document.documentElement.dataset.theme = theme.value;
+  theme.addEventListener("change", () => {
+    document.documentElement.dataset.theme = theme.value;
+    window.ReadBook?.storage?.set("readbook_theme_v1", theme.value);
+  });
+
+  const keyOf = (level, version) => level + "-" + version;
+  const attempt = () => records[selection.key];
+  const finished = key => records[key]?.status === "passed";
+
+  function catalog() {
+    stop();
+    selection = null;
+    const title = heading("Certámenes de Inglés B1–C2");
+    const intro = element("p", "Practica con material original inspirado en Cambridge. Completa A, B y C para cerrar el nivel en este panel. Cada versión requiere todas sus destrezas.");
+    const cards = element("div", "", "exam-levels");
+    for (const [level, info] of Object.entries(levels)) {
+      const card = element("section", "", "exam-card");
+      const completed = versions.filter(version => finished(keyOf(level, version))).length;
+      card.append(element("h2", level + " · " + info.title), element("p",
+        completed === 3 ? "Nivel completado · 3 de 3 versiones" : completed + " de 3 versiones completadas"));
+      card.append(element("p", `${info.minutes} min · ${level === "B1" ? "Reading (incluye gramática)" : "Use of English · Reading"} · Listening · Writing · Speaking`));
+      const links = element("div", "", "exam-versions");
+      for (const [i, version] of versions.entries()) {
+        const state = records[keyOf(level, version)]?.status;
+        const label = state === "passed" ? " · Completada" : state === "active" ? " · Continuar" : "";
+        links.append(button("Versión " + version + label, () => open(level, version, i)));
+      }
+      card.append(links);
+      cards.append(card);
+    }
+    app.replaceChildren(title, intro, cards);
+  }
+
+  function questions(level, spec) {
+    const grammarSection = level === "B1" ? "Reading" : "Use of English";
+    const [sentence, options, correct] = spec.grammar;
+    const [cloze, gap] = spec.cloze;
+    const [passage, prompt, choices, right] = spec.read;
+    const reading = { section: "Reading", title: "Comprensión de lectura", text: passage, prompt,
+      options: choices, expected: [choices[right]] };
+    const items = [
+      { section: grammarSection, title: `Parte ${level === "B1" ? 5 : 1} · Opción múltiple`, text: sentence, options, expected: [options[correct]] },
+      { section: grammarSection, title: `Parte ${level === "B1" ? 6 : 2} · Completar sin opciones`, text: cloze, expected: gap.split("|") },
+    ];
+    if (spec.formation) {
+      const [text, keyword, answer] = spec.formation;
+      items.push({ section: grammarSection, title: "Parte 3 · Formación de palabras", text, keyword, expected: [answer] });
+    }
+    if (spec.transform) {
+      const [before, keyword, after, expected] = spec.transform;
+      const range = { B2: [2, 5], C1: [3, 6], C2: [3, 8] }[level];
+      items.push({ section: grammarSection, title: "Parte 4 · Transformación", text: before, keyword, after, expected, range });
+    }
+    if (level === "B1") items.unshift(reading);
+    else items.push(reading);
+    const [audio, question, answers, answerIndex, detail, detailAnswers] = spec.listen;
+    items.push(
+      { section: "Listening", title: "Intención e idea principal", audio, prompt: question, options: answers, expected: [answers[answerIndex]] },
+      { section: "Listening", title: "Completar un dato", audio, prompt: detail, expected: detailAnswers },
+    );
+    spec.write.forEach((text, i) => items.push({ section: "Writing", title: "Tarea escrita " + (i + 1), text, open: true }));
+    spec.speak.forEach((text, i) => items.push({ section: "Speaking", title: "Consigna oral " + (i + 1), text, open: true }));
+    return items;
+  }
+
+  function open(level, version, i) {
+    stop();
+    const spec = bank[level][i];
+    selection = { level, version, key: keyOf(level, version), spec, items: questions(level, spec) };
+    index = 0;
+    if (!attempt()?.status || !Array.isArray(attempt().answers)) return introduction();
+    index = Math.max(0, Math.min(attempt().index || 0, selection.items.length - 1));
+    return attempt().status === "active" ? render() : review();
+  }
+
+  function introduction() {
+    const { level, version, spec } = selection;
+    const title = heading(`${level} · Versión ${version}`);
+    const start = button("Empezar certamen", () => {
+      const previous = attempt();
+      records[selection.key] = {
+        status: "active", answers: [], plays: 0, index: 0,
+        attempts: (previous?.attempts || 0) + 1,
+        deadline: Date.now() + levels[level].minutes * 60000,
+      };
+      index = 0;
+      save();
+      render();
+    }, "exam-primary");
+    app.replaceChildren(title, element("p", spec.title),
+      element("p", "Todas las secciones son obligatorias. Las respuestas objetivas se corrigen al entregar. Writing y Speaking se completan con una revisión de tus respuestas. El reloj sigue corriendo al salir."),
+      element("p", "Cada versión es una práctica abreviada, con material original y criterios propios del curso."),
+      button("Volver al catálogo", catalog), start);
+    title.focus();
+  }
+
+  function move(next) {
+    index = next;
+    attempt().index = index;
+    save();
+    render();
+  }
+
+  function clearText() {
+    const notice = element("p");
+    notice.setAttribute("role", "status");
+    return notice;
+  }
+
+  function render() {
+    stop();
+    const state = attempt();
+    if (state.deadline <= Date.now()) return expire();
+    const { level, version, spec, items } = selection;
+    const item = items[index];
+    const title = heading(`${level} · Versión ${version}`);
+    const timer = element("time", "", "exam-clock");
+    timer.setAttribute("aria-label", "Tiempo restante");
+    const header = element("div", "", "exam-bar");
+    header.append(button("Volver al catálogo", catalog), title, timer);
+    const progress = element("progress");
+    progress.max = items.length;
+    progress.value = index + 1;
+    progress.setAttribute("aria-label", "Pregunta " + (index + 1) + " de " + items.length);
+    const location = element("p", `Pregunta ${index + 1} de ${items.length}`);
+    const tabbar = element("nav", "", "exam-sections");
+    tabbar.setAttribute("aria-label", "Secciones del certamen");
+    for (const section of new Set(items.map(q => q.section))) {
+      const link = button(section, () => move(items.findIndex(q => q.section === section)));
+      if (section === item.section) link.setAttribute("aria-current", "true");
+      tabbar.append(link);
+    }
+
+    const columns = element("div", "", "exam-columns");
+    const prompt = element("section", "", "exam-card exam-prompt");
+    prompt.append(element("h2", item.title));
+    if (item.text) {
+      const text = element("p", item.text);
+      text.lang = "en";
+      prompt.append(text);
+    }
+    if (item.keyword) prompt.append(element("strong", item.keyword));
+    if (item.after) {
+      const text = element("p", item.after);
+      text.lang = "en";
+      prompt.append(text);
+    }
+    if (item.range) prompt.append(element("p", `Usa de ${item.range[0]} a ${item.range[1]} palabras, incluida la palabra clave sin modificar.`));
+    const notice = clearText();
+    if (item.audio) {
+      const audioGuide = element("ul");
+      for (const question of items.filter(question => question.audio === item.audio)) {
+        const text = element("li", question.prompt);
+        text.lang = "en";
+        audioGuide.append(text);
+      }
+      prompt.append(element("p", "Lee ambas preguntas antes de escuchar."), audioGuide);
+      const start = button("Escuchar audio", () => {
+        if (state.plays >= 2) return;
+        const handle = window.ReadBookVoices?.speakText(item.audio, {
+          accent: "en-GB", rate: level === "B1" ? 0.9 : 1,
+          onError: () => { notice.textContent = "El navegador no pudo reproducir el audio."; },
+        });
+        if (handle) {
+          state.plays++;
+          save();
+          playbackLabel();
+        }
+      });
+      function playbackLabel() {
+        start.disabled = state.plays >= 2;
+        start.textContent = ["Escuchar audio · 2 disponibles", "Escuchar audio · 1 disponible", "Dos escuchas utilizadas"][state.plays];
+      }
+      playbackLabel();
+      prompt.append(start);
+    }
+    if (item.section === "Speaking") {
+      prompt.append(button("Escuchar consigna", () => window.ReadBookVoices?.speakText(item.text, { accent: "en-GB" })));
+    }
+
+    const form = element("section", "", "exam-card");
+    const fieldTitle = element("h2", item.prompt || "Respuesta");
+    if (item.prompt) fieldTitle.lang = "en";
+    form.append(fieldTitle);
+    const remember = value => {
+      state.answers[index] = value;
+      if (!save()) notice.textContent = "El navegador no pudo guardar el borrador.";
+    };
+    if (item.options) {
+      for (const [i, option] of item.options.entries()) {
+        const label = element("label", "", "exam-option");
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = "exam-answer";
+        radio.value = option;
+        radio.checked = state.answers[index] === option;
+        radio.addEventListener("change", () => remember(option));
+        const optionText = element("span", String.fromCharCode(65 + i) + " · " + option);
+        optionText.lang = "en";
+        label.append(radio, optionText);
+        form.append(label);
+      }
+    } else {
+      const input = document.createElement(item.open ? "textarea" : "input");
+      if (item.open) input.rows = 7;
+      else input.type = "text";
+      input.lang = "en";
+      input.autocomplete = "off";
+      input.setAttribute("aria-label", item.section === "Speaking" ? "Transcripción o respuesta oral anotada" : "Respuesta en inglés");
+      input.value = state.answers[index] || "";
+      input.addEventListener("input", () => remember(input.value));
+      form.append(input);
+      if (item.section === "Writing") {
+        const words = element("p");
+        const count = () => { words.textContent = `${input.value.trim().split(/\s+/).filter(Boolean).length} palabras`; };
+        input.addEventListener("input", count);
+        count();
+        form.append(words);
+      }
+      if (item.section === "Speaking") {
+        form.append(element("p", "Tu navegador puede enviar el audio a su proveedor de reconocimiento."));
+        const mic = button("Grabar respuesta", () => {
+          if (recognizer) {
+            recognizer.stop();
+            return;
+          }
+          window.ReadBookVoices?.cancelAll();
+          recognizer = window.ReadBookSpeechRec.createRecognizer({
+            lang: "en-GB",
+            onResult: ({ transcript }) => {
+              input.value = [input.value.trim(), transcript].filter(Boolean).join(" ");
+              remember(input.value);
+            },
+            onError: error => { notice.textContent = error?.message || "No se pudo transcribir."; },
+            onEnd() {
+              recognizer?.destroy();
+              recognizer = null;
+              mic.textContent = "Grabar respuesta";
+            },
+          });
+          mic.textContent = "Detener grabación";
+          recognizer.start();
+        });
+        mic.disabled = !window.ReadBookSpeechRec?.isSupported();
+        if (mic.disabled) form.append(element("p", "Responde en voz alta y anota tu respuesta si el navegador no admite micrófono."));
+        form.append(mic);
+      }
+    }
+    columns.append(prompt, form);
+
+    const actions = element("div", "", "exam-actions");
+    const previous = button("Anterior", () => move(index - 1));
+    const next = button("Siguiente", () => move(index + 1));
+    previous.disabled = index === 0;
+    next.disabled = index === items.length - 1;
+    actions.append(previous, next, button("Entregar", () => {
+      const missing = items.findIndex((_, i) => !state.answers[i]?.trim());
+      if (missing !== -1) {
+        move(missing);
+        app.querySelector("[data-exam-notice]").textContent = "Completa todas las preguntas y tareas antes de entregar.";
+        return;
+      }
+      state.status = "submitted";
+      save();
+      review();
+    }, "exam-primary"));
+    notice.dataset.examNotice = "";
+    app.replaceChildren(header, progress, location, tabbar, columns, actions, notice);
+    title.focus();
+    const tick = () => {
+      const seconds = Math.max(0, Math.ceil((state.deadline - Date.now()) / 1000));
+      timer.textContent = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+      if (!seconds) expire();
+    };
+    clock = setInterval(tick, 1000);
+    tick();
+  }
+
+  function expire() {
+    attempt().status = "expired";
+    save();
+    review();
+  }
+
+  function grade(item, value) {
+    const normalized = normalize(value || "");
+    if (item.range) {
+      const words = normalized.split(" ");
+      if (words.length < item.range[0] || words.length > item.range[1] || !words.includes(normalize(item.keyword))) return false;
+    }
+    return item.expected.some(answer => normalize(answer) === normalized);
+  }
+
+  function review() {
+    stop();
+    const state = attempt();
+    const { level, version, items, spec } = selection;
+    const title = heading(`Resultado · ${level} · Versión ${version}`);
+    const objective = items.filter(item => !item.open).length;
+    const hits = items.reduce((total, item, i) => total + Number(!item.open && grade(item, state.answers[i])), 0);
+    const score = element("p", `${hits} de ${objective} respuestas objetivas correctas`);
+    const reviewList = element("ol", "", "exam-review");
+    for (const [i, item] of items.entries()) {
+      const row = element("li");
+      row.append(element("strong", item.title), element("p", "Tu respuesta: " + (state.answers[i] || "Sin respuesta")));
+      if (!item.open) row.append(element("p", "Respuesta esperada: " + item.expected.join(" / ")));
+      else row.append(element("p", item.section === "Writing"
+        ? "Revisa si respondiste todas las consignas, organizaste el texto y usaste el registro adecuado."
+        : "Revisa si desarrollaste la consigna con claridad, detalle y un lenguaje comprensible."));
+      reviewList.append(row);
+    }
+    const transcript = element("details");
+    transcript.append(element("summary", "Transcripción de Listening"), element("p", spec.listen[0]));
+    transcript.lastChild.lang = "en";
+    const controls = element("div", "", "exam-actions");
+    controls.append(button("Volver al catálogo", catalog));
+    const outcome = clearText();
+    if (state.status === "passed") outcome.textContent = "Versión completada.";
+    else if (state.status === "expired") outcome.textContent = "Se acabó el tiempo. Puedes revisar e iniciar un nuevo intento.";
+    else if (hits / objective < .75) outcome.textContent = "Para completar la versión necesitas al menos el 75 % en las preguntas objetivas.";
+    else {
+      controls.append(button("Confirmar revisión de Writing y Speaking", () => {
+        state.status = "passed";
+        save();
+        review();
+      }, "exam-primary"));
+    }
+    if (state.status === "expired" || hits / objective < .75) controls.append(button("Nuevo intento", introduction));
+    app.replaceChildren(title, score, outcome, controls, reviewList, transcript);
+    title.focus();
+  }
+
+  catalog();
+})();

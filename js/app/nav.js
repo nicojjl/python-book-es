@@ -369,6 +369,7 @@
               <button type="button" class="nav-module-btn nav-course-btn" aria-expanded="${inglesExpanded ? "true" : "false"}" aria-controls="nav-children-course-ingles">${englishIcon}<span>Inglés</span></button>
             </div>
             <ul id="nav-children-course-ingles" class="nav-list nav-children">
+              <li><div class="nav-row"><span class="nav-caret-spacer" aria-hidden="true"></span><a href="ingles/examenes/index.html" class="nav-label">Certámenes B1–C2</a></div></li>
               ${renderInglesTrack("ingles-track-texto", "Inglés · Texto (A1–C2)", textoHtml.value ? textoHtml : navMessage("Cargando temario..."), { icon: "book" })}
               ${renderInglesTrack("ingles-track-listening", "Inglés · Listening (A1–C2)", listeningHtml.value ? listeningHtml : navMessage(ctx.listeningManifest ? "Las lecciones de Listening estarán disponibles próximamente." : "Cargando temario..."), { icon: "speaker" })}
               ${renderInglesTrack("ingles-track-speaking", "Inglés · Speaking (A1–C2)", speakingHtml.value ? speakingHtml : navMessage(ctx.speakingManifest ? "Las lecciones de Speaking estarán disponibles próximamente." : "Cargando temario..."), { icon: "microphone" })}

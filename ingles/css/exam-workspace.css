@@ -1,0 +1,41 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 1rem/1.55 system-ui, sans-serif; }
+a { color: var(--accent-link); }
+button, select, input, textarea { font: inherit; color: inherit; }
+button, select, input, textarea {
+  border: 1px solid var(--control-border);
+  border-radius: .55rem;
+  background: var(--bg);
+  padding: .65rem .85rem;
+}
+button, select { min-height: 2.75rem; }
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: .65; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.exam-top, .exam-bar, .exam-actions, .exam-versions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+.exam-top { padding: .65rem max(1rem, calc((100% - 68rem) / 2)); border-bottom: 1px solid var(--border); }
+.exam-top a { margin-inline-end: auto; font-weight: 700; }
+#exam-app { max-width: 70rem; padding: clamp(.9rem, 3vw, 1.6rem); margin-inline: auto; }
+.exam-levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
+.exam-card { padding: clamp(.9rem, 2.7vw, 1.4rem); min-width: 0; border: 1px solid var(--border); border-radius: .8rem; background: var(--code-card-bg); }
+.exam-card h2 { margin-block: 0 .6rem; }
+.exam-bar { margin-bottom: 1rem; }
+.exam-bar h1 { margin: 0 auto 0 0; font-size: clamp(1.25rem, 3vw, 1.65rem); }
+.exam-clock { font-variant-numeric: tabular-nums; font-weight: 650; }
+.exam-sections { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
+.exam-sections button[aria-current] { border-color: var(--accent); font-weight: 700; }
+.exam-columns { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; gap: 1rem; }
+.exam-prompt { font-size: 1.08rem; overflow-wrap: anywhere; }
+.exam-prompt p { margin-block: .65rem; }
+.exam-option { display: flex; align-items: center; gap: .65rem; min-height: 2.75rem; margin-block: .5rem; padding: .55rem; border: 1px solid var(--border); border-radius: .5rem; }
+.exam-option:has(:checked) { border-color: var(--accent); background: var(--callout-bg); }
+.exam-option input, progress { accent-color: var(--accent); }
+.exam-card input[type="text"], .exam-card textarea, progress { width: 100%; }
+progress { margin-block: .25rem .85rem; }
+.exam-actions { margin-top: 1rem; }
+.exam-actions .exam-primary { margin-inline-start: auto; }
+.exam-primary { background: var(--accent-hover); color: var(--code-card-bg); font-weight: 700; }
+.exam-review { padding-inline-start: 1.5rem; }
+.exam-review li { margin-block: .75rem; }
+.exam-verdict { margin-block: 1rem; }
+@media (max-width: 44rem) { .exam-columns { grid-template-columns: minmax(0, 1fr); } }

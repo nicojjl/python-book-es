@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "f38177ea56";
+const CACHE_VERSION = "8c2eb09113";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -53,12 +53,12 @@ const PRECACHE_SHELL = [
   "data/certamenes/mportafolio.js",
   "data/certamenes/mweb.js",
   "data/glossary.json",
-  "data/manifest.js?v=a50ddc97",
+  "data/manifest.js?v=ffcde83a",
   "index.html",
   "js/algo-sorter-logic.js?v=6fc51e3c",
   "js/app/certamen.js?v=3de0b7fa",
   "js/app/html.js?v=0f1fdb13",
-  "js/app/nav.js?v=19000124",
+  "js/app/nav.js?v=28051bef",
   "js/app/progress.js?v=a32dae1e",
   "js/app/render.js?v=0037dc2d",
   "js/app/search.js?v=90ca70ff",
@@ -305,6 +305,7 @@ const OFFLINE_ENGLISH_ASSETS = [
   "ingles/c2/u9-l2.html",
   "ingles/c2/u9-l3.html",
   "ingles/css/base.css",
+  "ingles/css/exam-workspace.css",
   "ingles/css/lectura-inline.css",
   "ingles/css/lectura.css",
   "ingles/css/listening.css",
@@ -317,8 +318,11 @@ const OFFLINE_ENGLISH_ASSETS = [
   "ingles/data/speaking-lexicon.json",
   "ingles/data/speaking.json",
   "ingles/diagnostico.html",
+  "ingles/examenes/index.html",
   "ingles/index.html",
   "ingles/js/eval.js",
+  "ingles/js/exam-bank.js",
+  "ingles/js/exam-workspace.js",
   "ingles/js/lectura-glosas.js",
   "ingles/js/listening-player.js",
   "ingles/js/speaking-engine.js",
@@ -539,7 +543,7 @@ const OFFLINE_DATA_ASSETS = [
   "data/mod_evaluacion.js?v=3b0cfb46",
   "data/mod_portafolio.js?v=4ff98032",
   "data/mod_web.js?v=b01fa03f",
-  "data/search-index.json?v=24cf912b",
+  "data/search-index.json?v=ea96c619",
   "data/solutions/mauto.js?v=fbfe1094",
   "data/solutions/mdatos.js?v=0f583876",
   "data/solutions/mdb.js?v=db6491f0",

@@ -131,9 +131,14 @@ function question([label, answer, options], index) {
   return `<fieldset data-listening-question data-answer="${answer}" data-correct-feedback="Coincide con el audio." data-incorrect-feedback="${escape(solution)}"><legend>${index}. ${escape(label)}</legend><div class="movers-choices">${fields}</div><p data-listening-feedback></p></fieldset>`;
 }
 
+function partsMenu(titles, detail) {
+  return `<nav class="movers-parts" aria-label="Partes del simulacro">${titles.map((title, i) =>
+    `<button type="button" data-movers-jump="${i + 1}"><small>Parte ${i + 1}</small><strong>${escape(title)}</strong>${detail ? `<span>${detail}</span>` : ""}</button>`).join("")}</nav>`;
+}
+
 let index = 0;
 const listeningBody = listening.map((part, i) => `<section class="listening-audio-card" data-movers-part="${i + 1}">
-<h2>Parte ${i + 1} · ${part.title}</h2><p>${part.intro}</p>
+<h2 tabindex="-1">Parte ${i + 1} · ${part.title}</h2><p>${part.intro}</p>
 ${part.scene ? `<ul class="listening-key-phrases">${part.scene.map(item => `<li>${escape(item)}</li>`).join("")}</ul>` : ""}
 ${part.turns ? player(part.turns, part.title) : ""}
 ${part.questions.map((item, j) => (part.clips ? player(part.clips[j], `Conversación ${j + 1}`) : "") + question(item, ++index)).join("\n")}
@@ -141,7 +146,7 @@ ${part.questions.map((item, j) => (part.clips ? player(part.clips[j], `Conversac
 
 const pictures = panels => `<div class="movers-panels">${panels.map(([label, ...rows]) => `<figure><figcaption>${label}</figcaption>${rows.map(row => `<p>${row}</p>`).join("")}</figure>`).join("")}</div>`;
 const speakingBody = speaking.map(([title, intro, prompt, panels, feedback], i) => `<section class="speaking-stage" data-movers-speaking-part="${i + 1}">
-<h2>Parte ${i + 1} · ${title}</h2><p>${intro}</p>${pictures(panels)}
+<h2 tabindex="-1">Parte ${i + 1} · ${title}</h2><p>${intro}</p>${pictures(panels)}
 <button type="button" data-movers-say>Escuchar al examinador</button>
 <p lang="en" data-movers-prompt>${escape(prompt)}</p>
 <button type="button" data-movers-mic>Grabar respuesta</button>
@@ -159,7 +164,10 @@ for (const track of ["listening", "speaking"]) {
   const body = isListening
     ? `<div class="listening-lesson" data-listening-lesson="${id}">
 <header class="lesson-header"><h1>Listening A1 · Simulacro Movers</h1><p>Práctica original de 25 preguntas. Dedica unos 25 minutos y escucha dos veces cada audio. La corrección aparece al entregar.</p></header>
-<form class="listening-exercises" data-movers-listening data-listening-quiz novalidate>${listeningBody}
+${partsMenu(listening.map(part => part.title), "5 preguntas")}
+<form class="listening-exercises" data-movers-listening data-listening-quiz novalidate>
+<p data-movers-answered>0 de 25 respondidas</p>
+${listeningBody}
 <button type="submit" class="ctrl-btn">Corregir mis respuestas</button><p data-listening-result role="status"></p><p data-listening-completion></p>
 </form>
 <div class="listening-summary-drawer"><button type="button" data-listening-review data-lock-until-submit disabled aria-disabled="true" aria-expanded="false" aria-controls="movers-review">Revisar transcripción</button>
@@ -168,6 +176,7 @@ ${listening.map((part, index) => `<details data-listening-transcript><summary>Pa
 </div></div></div>`
     : `<div class="speaking-lesson" data-speaking-lesson="${id}" data-movers-speaking>
 <header class="lesson-header"><h1>Speaking A1 · Simulacro Movers</h1><p>Cuatro tareas para responder en voz alta en 5 a 7 minutos. Usa la transcripción como apoyo. Revisa el contenido de tu respuesta con la pauta, con un compañero o con un profesor.</p><p>Tu navegador puede enviar el audio a su proveedor de reconocimiento.</p></header>
+${partsMenu(speaking.map(part => part[0]))}
 ${speakingBody}<button type="button" data-movers-finish>Guardar práctica revisada</button><p data-movers-finish-status role="status"></p></div>`;
   const footer = '<footer><p>Práctica independiente con materiales propios. <a href="https://www.cambridgeenglish.org/exams-and-tests/qualifications/young-learners/paper/movers/format/">Formato oficial A1 Movers</a>.</p></footer>';
   const file = `ingles/${track}/a1/simulacro-movers.html`;

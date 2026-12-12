@@ -628,6 +628,21 @@
     const quiz = lesson.querySelector("[data-listening-quiz]");
     if (quiz) {
       const questions = [...quiz.querySelectorAll("[data-listening-question]")];
+      const answered = quiz.querySelector("[data-movers-answered]");
+      if (answered) {
+        const updateAnswered = () => {
+          const count = questions.filter(question =>
+            question.querySelector("input:checked, input[type='text']")?.value.trim()).length;
+          answered.textContent = `${count} de ${questions.length} respondidas`;
+        };
+        quiz.addEventListener("input", updateAnswered, options);
+        updateAnswered();
+        for (const button of lesson.querySelectorAll("[data-movers-jump]")) {
+          button.addEventListener("click", () => {
+            lesson.querySelector(`[data-movers-part="${button.dataset.moversJump}"] h2`)?.focus();
+          }, options);
+        }
+      }
       const result = quiz.querySelector("[data-listening-result]");
       const completion = quiz.querySelector("[data-listening-completion]");
       const storage = root.ReadBook?.storage;

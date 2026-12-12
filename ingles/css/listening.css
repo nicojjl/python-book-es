@@ -462,3 +462,37 @@
     border: 2px solid LinkText;
   }
 }
+.movers-parts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: .6rem;
+  margin-block: 1rem 1.5rem;
+}
+
+.movers-parts button {
+  display: grid;
+  align-content: start;
+  gap: .25rem;
+  padding: .8rem;
+  text-align: start;
+  font: inherit;
+  color: var(--fg);
+  background: var(--code-card-bg);
+  border: 1px solid var(--control-border);
+  border-radius: .6rem;
+  cursor: pointer;
+}
+
+.movers-parts button:hover {
+  border-color: var(--accent);
+}
+
+.movers-parts button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.movers-parts small, .movers-parts span {
+  color: var(--fg-muted);
+  font-size: .875em;
+}

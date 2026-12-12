@@ -458,6 +458,11 @@
     let recordingButton = null;
     root.addEventListener("pagehide", stop, options);
     if (storage?.getSpeakingCompleted().includes(id)) completed.textContent = "Práctica revisada.";
+    for (const button of lesson.querySelectorAll("[data-movers-jump]")) {
+      button.addEventListener("click", () => {
+        lesson.querySelector(`[data-movers-speaking-part="${button.dataset.moversJump}"] h2`)?.focus();
+      }, options);
+    }
 
     for (const part of lesson.querySelectorAll("[data-movers-speaking-part]")) {
       const prompt = part.querySelector("[data-movers-prompt]");
