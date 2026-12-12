@@ -169,6 +169,9 @@
       runButton.disabled = submitting;
       terminal.textContent = "La salida aparecerá aquí.";
       const problem = exam.problemas[index];
+      inputLabel.textContent = problem.variables?.length
+        ? `Valores de prueba (uno por línea: ${problem.variables.join(", ")})`
+        : "Entrada de prueba";
       const markup = new view.DOMParser().parseFromString(problem.enunciado_html_seguro, "text/html");
       body.replaceChildren(make("h2", problem.titulo), ...markup.body.childNodes);
       if (problem.imagenSvg) {
@@ -192,7 +195,7 @@
       const token = ++lastRun;
       runButton.disabled = true;
       try {
-        const result = await run(editor.value, input.value ? input.value.split(/\r?\n/) : []);
+        const result = await run(editor.value, input.value ? input.value.split(/\r?\n/) : [], exam.problemas[index]);
         if (!signal.aborted && token === lastRun && !submitting) terminal.textContent = result;
       } catch (error) {
         if (!signal.aborted && token === lastRun) terminal.textContent = error.message;

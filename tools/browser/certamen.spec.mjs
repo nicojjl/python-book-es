@@ -56,7 +56,7 @@ test("Certamen de módulo: requisitos, doble confirmación, reanudación y entre
     window.PyBook.runPythonCode = async (code, inputs) => ({ ok: Boolean(code), output: inputs[0] });
   });
   await page.getByRole("button", { name: "Ejecutar", exact: true }).click();
-  await expect(page.getByRole("log")).toHaveText("0");
+  await expect(page.getByRole("log")).toHaveText(/^0\s+Tiempo: \d+ ms$/);
   await page.getByRole("button", { name: "Entregar", exact: true }).click();
   await dialog.getByRole("button", { name: "Entregar certamen" }).click();
   await expect(page.getByRole("heading", { name: "Resultado del certamen" })).toBeVisible();

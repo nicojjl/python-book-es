@@ -50,6 +50,30 @@
           block.append(check);
         }
       }
+      if (item.practica) {
+        const editor = document.createElement("textarea");
+        editor.setAttribute("aria-label", `Código: ${item.titulo}`);
+        editor.value = item.practica.codigoInicial;
+        const run = document.createElement("button");
+        run.className = "code-btn";
+        run.type = "button";
+        run.textContent = "Comprobar práctica";
+        const output = document.createElement("pre");
+        output.setAttribute("role", "status");
+        run.addEventListener("click", async () => {
+          run.disabled = true;
+          try {
+            const sample = PyBook.certamenGrade.execution(item.practica, editor.value, item.practica.entradaEjemplo);
+            const result = await PyBook.runPythonCode(sample.code, sample.inputs);
+            const actual = String(result.rawOutput ?? result.output).trim();
+            output.textContent = result.ok && actual === item.practica.salidaEjemplo
+              ? `Correcto.\n${actual}` : `Revisa la salida.\n${result.output}`;
+          } catch (error) {
+            output.textContent = error.message;
+          } finally { run.disabled = false; }
+        });
+        block.append(editor, run, output);
+      }
       details.append(block);
     }
     container.prepend(details);
@@ -76,9 +100,11 @@
     function showAttempt(attempt, animate) {
       const dispose = PyBook.certamenSession.mountSession(article, {
         attempt, exam, session, animate,
-        async run(code, inputs) {
-          const result = await PyBook.runPythonCode(code, inputs);
-          return result.output;
+        async run(code, inputs, problem) {
+          const sample = PyBook.certamenGrade.execution(problem, code, inputs);
+          const start = performance.now();
+          const result = await PyBook.runPythonCode(sample.code, sample.inputs);
+          return `${result.output}\n\nTiempo: ${Math.round(performance.now() - start)} ms`;
         },
         async onSubmit(frozen) {
           const result = await PyBook.certamenGrade.submitAttempt({ attempt: frozen, exam, session, run: runGrade });

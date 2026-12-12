@@ -6,12 +6,18 @@
   "use strict";
   const pending = new Map();
   const normalize = text => String(text ?? "").replace(/\r\n/g, "\n").trim();
+  function execution(problem, code, inputs) {
+    if (!problem.variables?.length) return { code, inputs };
+    const setup = problem.variables.map((name, i) => `${name} = ${JSON.stringify(inputs[i] ?? "")}`);
+    return { code: [...setup, code].join("\n"), inputs: [] };
+  }
   async function gradeProblem(problem, code, run) {
     const counts = { normal: 0, borde: 0 };
     const passed = { normal: 0, borde: 0 };
     for (const test of problem.testsOcultos) {
       counts[test.tipo]++;
-      const result = await run(code, test.inputs);
+      const sample = execution(problem, code, test.inputs);
+      const result = await run(sample.code, sample.inputs);
       if (result.infraError) throw new Error("No pudimos calificar el intento. Puedes reintentar la entrega.");
       if (result.ok && normalize(result.rawOutput ?? result.output) === normalize(test.expectedOutput)) passed[test.tipo]++;
     }
@@ -54,5 +60,5 @@
     }
     heading.focus();
   }
-  return { gradeProblem, submitAttempt, renderResult };
+  return { execution, gradeProblem, submitAttempt, renderResult };
 });

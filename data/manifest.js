@@ -1,5 +1,7 @@
 window.BOOK_MANIFEST = {
-  "certamenModules": [],
+  "certamenModules": [
+    "m1"
+  ],
   "totalChapters": 165,
   "englishLessonIds": {
     "texto": [
@@ -8350,7 +8352,7 @@ window.BOOK_MANIFEST = {
     "data/mod_evaluacion.js": "3b0cfb46",
     "data/mod_portafolio.js": "4ff98032",
     "data/mod_web.js": "b01fa03f",
-    "data/search-index.json": "04b90781",
+    "data/search-index.json": "8dd6b2f6",
     "data/solutions/mauto.js": "fbfe1094",
     "data/solutions/mdatos.js": "0f583876",
     "data/solutions/mdb.js": "db6491f0",

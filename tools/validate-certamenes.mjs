@@ -78,6 +78,11 @@ export function parseCertamen(source, moduleId) {
     check(safeMarkup(problem.enunciado_html_seguro), `${label}: enunciado HTML vacío o fuera de la lista permitida`);
     check(problem.imagenSvg === undefined || safeMarkup(problem.imagenSvg, true), `${label}: SVG fuera de la lista permitida`);
     check(typeof problem.codigoInicial === "string" && nonempty(problem.solucionReferencia), `${label}: código inicial o solución inválidos`);
+    if (problem.variables !== undefined) {
+      check(Array.isArray(problem.variables) && problem.variables.length > 0 &&
+        problem.variables.every(name => typeof name === "string" && /^[a-z][a-z0-9_]*$/.test(name)) &&
+        new Set(problem.variables).size === problem.variables.length, `${label}: variables de prueba inválidas`);
+    }
     const cases = problem.testsOcultos;
     check(Array.isArray(cases) && cases.length >= 5, `${label}: se requieren al menos cinco casos`);
     const inputs = new Set();
@@ -86,6 +91,7 @@ export function parseCertamen(source, moduleId) {
       check(test && ["normal", "borde"].includes(test.tipo), `${label}: tipo de caso inválido`);
       check(Array.isArray(test.inputs) && test.inputs.every(value => typeof value === "string") &&
         typeof test.expectedOutput === "string", `${label}: entrada o salida esperada inválida`);
+      check(!problem.variables || test.inputs.length === problem.variables.length, `${label}: faltan valores para las variables`);
       const key = JSON.stringify(test.inputs);
       check(!inputs.has(key), `${label}: entradas duplicadas`);
       inputs.add(key);
