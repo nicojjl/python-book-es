@@ -51,7 +51,7 @@ La separación de requisitos, ejemplos y pruebas toma como referencia los [probl
 
 Al reemplazar problemas, el archivo guarda el número de `revision` y los problemas anteriores bajo `revisiones`. Los intentos iniciados sin número retoman la revisión 1. La calificación y las soluciones de referencia se resuelven con la misma revisión que el alumno rindió.
 
-- Problema 1 de dificultad ★★ y problema 2 de dificultad ★★★. Los enunciados son originales, con requisitos evaluables y ejemplos coherentes. Solo usan conceptos del módulo y de los módulos anteriores según `test-concept-order`.
+- El primer problema combina varias reglas del módulo. El segundo añade estados, restricciones o una etapa de consolidación. La revisión editorial contrasta los requisitos con las lecciones del módulo y sus prerrequisitos. El validador comprueba el esquema y las pruebas en Python comprueban las soluciones de referencia.
 - Cada problema incluye al menos cinco casos ocultos, con casos normales y de borde. Los normales aportan el 70 % del puntaje del problema, y los de borde el 30 %. Cada grupo reparte su peso entre sus casos. El estilo no puntúa.
 - La propuesta distribuye el total por igual entre ambos problemas. Se conserva la precisión al calcular si se superaron 55 puntos. De 50 a 55, inclusive, el resultado es «Repechaje» y el alumno puede volver a rendir si le quedan intentos. Desde 95 se distingue «Excelente» y a los 100 se muestra «Puntaje perfecto».
 
