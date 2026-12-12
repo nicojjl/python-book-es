@@ -59,110 +59,253 @@ export default {
   ],
   "problemas": [
     {
-      "titulo": "Aserciones para el turno",
-      "enunciado_html_seguro": "<p>Lee los datos desde la entrada del programa, sin imprimir indicaciones de entrada.</p><ol><li>Define cobro(minutos), que devuelve 20 más 3 por minuto.</li><li>Escribe aserciones para un turno de cero y uno positivo.</li><li>Lee minutos enteros no negativos e imprime el cobro.</li></ol><p><strong>Entrada de ejemplo</strong></p><pre>2</pre><p><strong>Salida esperada</strong></p><pre>26</pre>",
+      "titulo": "Detectar errores en la tarifa de una biblioteca",
+      "enunciado_html_seguro": "<p>Una biblioteca quiere saber qué pruebas detectan tres implementaciones defectuosas de sus recargos, y si dos pruebas bastan para cubrirlas.</p><h3>Contrato</h3><ol><li>Lee N, seguido de N líneas días tipo. Tipo es N (normal) o E (exento); días es un entero no negativo.</li><li>La tarifa correcta cobra 0 si es E o hasta 2 días. Si no, cobra 3 por día después del segundo, con tope 12.</li><li>Mutante A aplica la tarifa aun para E. B conserva la gracia hasta dos días, pero al superarla cobra por todos los días desde el primero. C elimina el tope. B conserva exención, pero tampoco aplica tope; C conserva exención y gracia.</li><li>Por cada prueba imprime la tarifa correcta y las letras en orden ABC de los mutantes detectados (o -). Imprime luego SI si uno o dos casos cubren los tres, NO en otro caso.</li></ol><p>Lee la entrada sin mostrar mensajes adicionales. Verifica con tus propios ejemplos los límites especificados.</p><p><strong>Entrada</strong></p><pre>3\n4 E\n3 N\n7 N</pre><p><strong>Salida</strong></p><pre>0 A\n3 B\n12 BC\nSI</pre>",
       "entradaEjemplo": [
-        "2"
+        "3",
+        "4 E",
+        "3 N",
+        "7 N"
       ],
       "codigoInicial": "# Escribe tu solución aquí.\n",
-      "solucionReferencia": "# Resuelve el caso con los datos de entrada de esta ejecución.\ndef cobro(minutos):\n    return 20 + 3 * minutos\n\nassert cobro(0) == 20\nassert cobro(3) == 29\nprint(cobro(int(input())))",
+      "solucionReferencia": "def tarifa(dias, tipo, mutante=\"\"):\n    if (tipo == \"E\" and mutante != \"A\") or dias <= 2:\n        return 0\n    base = dias if mutante == \"B\" else dias - 2\n    monto = 3 * base\n    return monto if mutante in (\"B\", \"C\") else min(12, monto)\n\nvistos = []\nfor _ in range(int(input())):\n    texto, tipo = input().split()\n    dias = int(texto)\n    esperado = tarifa(dias, tipo)\n    detectados = {letra for letra in \"ABC\" if tarifa(dias, tipo, letra) != esperado}\n    vistos.append(detectados)\n    print(esperado, \"\".join(sorted(detectados)) or \"-\")\ntodos = set(\"ABC\")\nprint(\"SI\" if any(a | b == todos for a in vistos for b in vistos) else \"NO\")\n",
       "testsOcultos": [
         {
           "tipo": "normal",
           "inputs": [
-            "2"
+            "3",
+            "4 E",
+            "3 N",
+            "7 N"
           ],
-          "expectedOutput": "26"
+          "expectedOutput": "0 A\n3 B\n12 BC\nSI"
         },
         {
           "tipo": "normal",
           "inputs": [
-            "9"
+            "2",
+            "5 N",
+            "3 E"
           ],
-          "expectedOutput": "47"
+          "expectedOutput": "9 B\n0 A\nNO"
         },
         {
           "tipo": "normal",
           "inputs": [
-            "12"
+            "1",
+            "10 N"
           ],
-          "expectedOutput": "56"
+          "expectedOutput": "12 BC\nNO"
         },
         {
           "tipo": "borde",
           "inputs": [
             "0"
           ],
-          "expectedOutput": "20"
+          "expectedOutput": "NO"
         },
         {
           "tipo": "borde",
           "inputs": [
-            "1"
+            "2",
+            "2 E",
+            "6 N"
           ],
-          "expectedOutput": "23"
+          "expectedOutput": "0 -\n12 B\nNO"
         },
         {
           "tipo": "borde",
           "inputs": [
-            "999"
+            "3",
+            "3 N",
+            "7 E",
+            "7 N"
           ],
-          "expectedOutput": "3017"
+          "expectedOutput": "3 B\n0 A\n12 BC\nSI"
         }
       ]
     },
     {
-      "titulo": "Especificar una frontera",
-      "enunciado_html_seguro": "<p>Lee los datos desde la entrada del programa, sin imprimir indicaciones de entrada.</p><ol><li>Escribe un conjunto de pruebas con assert para estado(nivel) con los niveles 39, 40, 79 y 80.</li><li>El contrato es BAJO hasta 39, MEDIO de 40 a 79 y ALTO desde 80.</li><li>Lee niveles enteros en una línea e imprime un estado por nivel.</li></ol><p><strong>Entrada de ejemplo</strong></p><pre>20 51 98</pre><p><strong>Salida esperada</strong></p><pre>BAJO\nMEDIO\nALTO</pre>",
+      "titulo": "Elegir pruebas para un parser de inventario",
+      "enunciado_html_seguro": "<p>El parser oficial rechaza cantidades inválidas. Tres versiones candidatas corrigen un defecto a la vez y el equipo necesita los primeros contraejemplos.</p><h3>Contrato</h3><ol><li>Lee N y luego N líneas, que pueden estar vacías. El resultado válido es un entero decimal de 0 a 999 tras quitar espacios; la cadena debe contener solo dígitos ASCII. Imprime X cuando no es válida.</li><li>A omite quitar espacios. B acepta un signo + inicial, además de los formatos válidos. C omite el límite superior.</li><li>Muestra el resultado de referencia para cada línea. Al final imprime tres índices desde 1, separados por espacios: primer caso que distingue a A, B y C (0 si no existe).</li></ol><p>Lee la entrada sin mostrar mensajes adicionales. Verifica con tus propios ejemplos los límites especificados.</p><p><strong>Entrada</strong></p><pre>4\n 004\n+12\n1000\n12</pre><p><strong>Salida</strong></p><pre>4\nX\nX\n12\n1 2 3</pre>",
       "entradaEjemplo": [
-        "20 51 98"
+        "4",
+        " 004",
+        "+12",
+        "1000",
+        "12"
       ],
       "codigoInicial": "# Escribe tu solución aquí.\n",
-      "solucionReferencia": "# Resuelve el caso con los datos de entrada de esta ejecución.\ndef estado(nivel):\n    if nivel < 40:\n        return 'BAJO'\n    if nivel < 80:\n        return 'MEDIO'\n    return 'ALTO'\n\nassert estado(39) == 'BAJO'\nassert estado(40) == 'MEDIO'\nassert estado(79) == 'MEDIO'\nassert estado(80) == 'ALTO'\nfor x in input().split():\n    print(estado(int(x)))",
+      "solucionReferencia": "def interpretar(texto, modo=\"\"):\n    if modo != \"A\":\n        texto = texto.strip()\n    if modo == \"B\" and texto.startswith(\"+\"):\n        texto = texto[1:]\n    if not texto or any(c not in \"0123456789\" for c in texto):\n        return \"X\"\n    numero = int(texto)\n    return str(numero) if numero <= 999 or modo == \"C\" else \"X\"\n\nprimeros = dict.fromkeys(\"ABC\", 0)\nfor i in range(1, int(input()) + 1):\n    linea = input()\n    esperado = interpretar(linea)\n    print(esperado)\n    for modo in primeros:\n        if not primeros[modo] and interpretar(linea, modo) != esperado:\n            primeros[modo] = i\nprint(*primeros.values())\n",
       "testsOcultos": [
         {
           "tipo": "normal",
           "inputs": [
-            "20 51 98"
+            "4",
+            " 004",
+            "+12",
+            "1000",
+            "12"
           ],
-          "expectedOutput": "BAJO\nMEDIO\nALTO"
+          "expectedOutput": "4\nX\nX\n12\n1 2 3"
         },
         {
           "tipo": "normal",
           "inputs": [
-            "62 25"
+            "2",
+            "-1",
+            "999"
           ],
-          "expectedOutput": "MEDIO\nBAJO"
+          "expectedOutput": "X\n999\n0 0 0"
         },
         {
           "tipo": "normal",
           "inputs": [
-            "1 88"
+            "3",
+            " +0 ",
+            " 0 ",
+            "9999"
           ],
-          "expectedOutput": "BAJO\nALTO"
-        },
-        {
-          "tipo": "borde",
-          "inputs": [
-            "39 40 79 80"
-          ],
-          "expectedOutput": "BAJO\nMEDIO\nMEDIO\nALTO"
+          "expectedOutput": "X\n0\nX\n2 1 3"
         },
         {
           "tipo": "borde",
           "inputs": [
             "0"
           ],
-          "expectedOutput": "BAJO"
+          "expectedOutput": "0 0 0"
         },
         {
           "tipo": "borde",
           "inputs": [
-            ""
+            "2",
+            "",
+            "١"
           ],
-          "expectedOutput": ""
+          "expectedOutput": "X\nX\n0 0 0"
+        },
+        {
+          "tipo": "borde",
+          "inputs": [
+            "3",
+            "+1000",
+            "+999",
+            " 0000"
+          ],
+          "expectedOutput": "X\nX\n0\n3 2 0"
         }
       ]
     }
-  ]
+  ],
+  "revisiones": {
+    "1": [
+      {
+        "titulo": "Aserciones para el turno",
+        "enunciado_html_seguro": "<p>Lee los datos desde la entrada del programa, sin imprimir indicaciones de entrada.</p><ol><li>Define cobro(minutos), que devuelve 20 más 3 por minuto.</li><li>Escribe aserciones para un turno de cero y uno positivo.</li><li>Lee minutos enteros no negativos e imprime el cobro.</li></ol><p><strong>Entrada de ejemplo</strong></p><pre>2</pre><p><strong>Salida esperada</strong></p><pre>26</pre>",
+        "entradaEjemplo": [
+          "2"
+        ],
+        "codigoInicial": "# Escribe tu solución aquí.\n",
+        "solucionReferencia": "# Resuelve el caso con los datos de entrada de esta ejecución.\ndef cobro(minutos):\n    return 20 + 3 * minutos\n\nassert cobro(0) == 20\nassert cobro(3) == 29\nprint(cobro(int(input())))",
+        "testsOcultos": [
+          {
+            "tipo": "normal",
+            "inputs": [
+              "2"
+            ],
+            "expectedOutput": "26"
+          },
+          {
+            "tipo": "normal",
+            "inputs": [
+              "9"
+            ],
+            "expectedOutput": "47"
+          },
+          {
+            "tipo": "normal",
+            "inputs": [
+              "12"
+            ],
+            "expectedOutput": "56"
+          },
+          {
+            "tipo": "borde",
+            "inputs": [
+              "0"
+            ],
+            "expectedOutput": "20"
+          },
+          {
+            "tipo": "borde",
+            "inputs": [
+              "1"
+            ],
+            "expectedOutput": "23"
+          },
+          {
+            "tipo": "borde",
+            "inputs": [
+              "999"
+            ],
+            "expectedOutput": "3017"
+          }
+        ]
+      },
+      {
+        "titulo": "Especificar una frontera",
+        "enunciado_html_seguro": "<p>Lee los datos desde la entrada del programa, sin imprimir indicaciones de entrada.</p><ol><li>Escribe un conjunto de pruebas con assert para estado(nivel) con los niveles 39, 40, 79 y 80.</li><li>El contrato es BAJO hasta 39, MEDIO de 40 a 79 y ALTO desde 80.</li><li>Lee niveles enteros en una línea e imprime un estado por nivel.</li></ol><p><strong>Entrada de ejemplo</strong></p><pre>20 51 98</pre><p><strong>Salida esperada</strong></p><pre>BAJO\nMEDIO\nALTO</pre>",
+        "entradaEjemplo": [
+          "20 51 98"
+        ],
+        "codigoInicial": "# Escribe tu solución aquí.\n",
+        "solucionReferencia": "# Resuelve el caso con los datos de entrada de esta ejecución.\ndef estado(nivel):\n    if nivel < 40:\n        return 'BAJO'\n    if nivel < 80:\n        return 'MEDIO'\n    return 'ALTO'\n\nassert estado(39) == 'BAJO'\nassert estado(40) == 'MEDIO'\nassert estado(79) == 'MEDIO'\nassert estado(80) == 'ALTO'\nfor x in input().split():\n    print(estado(int(x)))",
+        "testsOcultos": [
+          {
+            "tipo": "normal",
+            "inputs": [
+              "20 51 98"
+            ],
+            "expectedOutput": "BAJO\nMEDIO\nALTO"
+          },
+          {
+            "tipo": "normal",
+            "inputs": [
+              "62 25"
+            ],
+            "expectedOutput": "MEDIO\nBAJO"
+          },
+          {
+            "tipo": "normal",
+            "inputs": [
+              "1 88"
+            ],
+            "expectedOutput": "BAJO\nALTO"
+          },
+          {
+            "tipo": "borde",
+            "inputs": [
+              "39 40 79 80"
+            ],
+            "expectedOutput": "BAJO\nMEDIO\nMEDIO\nALTO"
+          },
+          {
+            "tipo": "borde",
+            "inputs": [
+              "0"
+            ],
+            "expectedOutput": "BAJO"
+          },
+          {
+            "tipo": "borde",
+            "inputs": [
+              ""
+            ],
+            "expectedOutput": ""
+          }
+        ]
+      }
+    ]
+  },
+  "revision": 2
 };
