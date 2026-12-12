@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "98659ca0e6";
+const CACHE_VERSION = "3142b2e1d6";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -29,8 +29,9 @@ const PRECACHE_SHELL = [
   "assets/icon-512.png",
   "assets/python-logo.png",
   "data/certamenes/m1.js",
+  "data/certamenes/m2.js",
   "data/glossary.json",
-  "data/manifest.js?v=2418bbb0",
+  "data/manifest.js?v=95c12e5c",
   "index.html",
   "js/algo-sorter-logic.js?v=6fc51e3c",
   "js/app/certamen.js?v=91f5c745",
@@ -514,7 +515,7 @@ const OFFLINE_DATA_ASSETS = [
   "data/mod_evaluacion.js?v=3b0cfb46",
   "data/mod_portafolio.js?v=4ff98032",
   "data/mod_web.js?v=b01fa03f",
-  "data/search-index.json?v=8dd6b2f6",
+  "data/search-index.json?v=bc4570b4",
   "data/solutions/mauto.js?v=fbfe1094",
   "data/solutions/mdatos.js?v=0f583876",
   "data/solutions/mdb.js?v=db6491f0",
