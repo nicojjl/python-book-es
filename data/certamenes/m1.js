@@ -167,12 +167,24 @@ export default {
             "100"
           ],
           "expectedOutput": "A: 6 | cajas=1 | sueltas=0\nB: 6 | cajas=1 | sueltas=0\nCOSTO: 110"
+        },
+        {
+          "tipo": "borde",
+          "inputs": [
+            "49",
+            "1",
+            "48",
+            "5",
+            "100",
+            "10"
+          ],
+          "expectedOutput": "A: 1 | cajas=0 | sueltas=1\nB: 48 | cajas=9 | sueltas=3\nCOSTO: 910"
         }
       ]
     },
     {
       "titulo": "Registro de muestras y código de comprobación",
-      "enunciado_html_seguro": "<p>Un laboratorio importa registros antiguos. La etiqueta impresa debe combinar texto normalizado y cantidades, conservando los ceros iniciales que identifican a la muestra.</p><h3>Contrato</h3><ol><li>sede y sector son nombres de al menos una letra ASCII; pueden incluir guiones y espacios al inicio y al final. Quita los espacios externos y pasa ambos nombres a mayúsculas. Sus guiones internos deben conservarse en las dos líneas descriptivas.</li><li>Construye el ID con las primeras tres letras de sede y las últimas dos de sector, después de quitar los guiones al construir el ID. Si quedan menos letras, úsalas todas. Agrega los últimos cuatro caracteres del folio, un texto de al menos cuatro dígitos. Separa las tres partes por guiones.</li><li>gramos es la masa entera total, cero o positiva. cajas es un entero positivo. Muestra cuántos gramos puede recibir cada caja si todas se llenan por igual y cuántos quedan sin repartir.</li><li>El dígito de comprobación es el último dígito de la suma de gramos, cajas y el valor entero de las últimas dos cifras del folio. Añade el dígito separado por un guion al ID. Imprime las cuatro líneas como en el ejemplo.</li></ol><p>Las variables de prueba se entregan como texto. Verifica con tus propios ejemplos los límites especificados.</p><p><strong>Entrada</strong></p><pre>sede = \"  sur-este  \"\nsector = \" a-bc \"\nfolio = \"820047\"\ngramos = \"103\"\ncajas = \"8\"</pre><p><strong>Salida</strong></p><pre>ID: SUR-BC-0047-8\nSEDE: SUR-ESTE\nSECTOR: A-BC\nGRAMOS: 12 | RESTO: 7</pre>",
+      "enunciado_html_seguro": "<p>Un laboratorio importa registros antiguos. La etiqueta impresa debe combinar texto normalizado y cantidades, conservando los ceros iniciales que identifican a la muestra.</p><h3>Contrato</h3><ol><li>sede y sector son nombres de al menos una letra ASCII; pueden incluir guiones y espacios al inicio y al final. Quita los espacios externos y pasa ambos nombres a mayúsculas. Sus guiones internos deben conservarse en las dos líneas descriptivas.</li><li>Construye el ID con las primeras tres letras de sede y las últimas dos de sector, después de quitar los guiones al construir el ID. Si quedan menos letras, úsalas todas. Agrega los últimos cuatro caracteres del folio, un texto de al menos cuatro dígitos. Separa las tres partes por guiones.</li><li>gramos es la masa entera total, cero o positiva. cajas es un entero positivo. Muestra cuántos gramos puede recibir cada caja si todas se llenan por igual y cuántos quedan sin repartir.</li><li>El dígito de comprobación es el último dígito de la suma de gramos, cajas y cada una de las dos últimas cifras del folio, interpretadas como dígitos separados. Añade el dígito separado por un guion al ID. Imprime las cuatro líneas como en el ejemplo.</li></ol><p>Las variables de prueba se entregan como texto. Verifica con tus propios ejemplos los límites especificados.</p><p><strong>Entrada</strong></p><pre>sede = \"  sur-este  \"\nsector = \" a-bc \"\nfolio = \"820047\"\ngramos = \"103\"\ncajas = \"8\"</pre><p><strong>Salida</strong></p><pre>ID: SUR-BC-0047-2\nSEDE: SUR-ESTE\nSECTOR: A-BC\nGRAMOS: 12 | RESTO: 7</pre>",
       "variables": [
         "sede",
         "sector",
@@ -188,7 +200,7 @@ export default {
         "8"
       ],
       "codigoInicial": "# Escribe tu solución aquí.\n",
-      "solucionReferencia": "sede_limpia = sede.strip().upper()\nsector_limpio = sector.strip().upper()\nprefijo = sede_limpia.replace(\"-\", \"\")[:3]\nsufijo = sector_limpio.replace(\"-\", \"\")[-2:]\nmasa, unidades = int(gramos), int(cajas)\ncontrol = (masa + unidades + int(folio[-2:])) % 10\n# El folio se corta como texto para conservar ceros iniciales.\nprint(f\"ID: {prefijo}-{sufijo}-{folio[-4:]}-{control}\")\nprint(f\"SEDE: {sede_limpia}\")\nprint(f\"SECTOR: {sector_limpio}\")\nprint(f\"GRAMOS: {masa // unidades} | RESTO: {masa % unidades}\")",
+      "solucionReferencia": "sede_limpia = sede.strip().upper()\nsector_limpio = sector.strip().upper()\nprefijo = sede_limpia.replace(\"-\", \"\")[:3]\nsufijo = sector_limpio.replace(\"-\", \"\")[-2:]\nmasa, unidades = int(gramos), int(cajas)\ncontrol = (masa + unidades + int(folio[-2]) + int(folio[-1])) % 10\n# El folio se corta como texto para conservar ceros iniciales.\nprint(f\"ID: {prefijo}-{sufijo}-{folio[-4:]}-{control}\")\nprint(f\"SEDE: {sede_limpia}\")\nprint(f\"SECTOR: {sector_limpio}\")\nprint(f\"GRAMOS: {masa // unidades} | RESTO: {masa % unidades}\")",
       "testsOcultos": [
         {
           "tipo": "normal",
@@ -199,7 +211,7 @@ export default {
             "103",
             "8"
           ],
-          "expectedOutput": "ID: SUR-BC-0047-8\nSEDE: SUR-ESTE\nSECTOR: A-BC\nGRAMOS: 12 | RESTO: 7"
+          "expectedOutput": "ID: SUR-BC-0047-2\nSEDE: SUR-ESTE\nSECTOR: A-BC\nGRAMOS: 12 | RESTO: 7"
         },
         {
           "tipo": "normal",
@@ -210,7 +222,7 @@ export default {
             "90",
             "6"
           ],
-          "expectedOutput": "ID: ISL-TE-6789-5\nSEDE: ISLA\nSECTOR: NORTE\nGRAMOS: 15 | RESTO: 0"
+          "expectedOutput": "ID: ISL-TE-6789-3\nSEDE: ISLA\nSECTOR: NORTE\nGRAMOS: 15 | RESTO: 0"
         },
         {
           "tipo": "normal",
@@ -221,7 +233,7 @@ export default {
             "26",
             "5"
           ],
-          "expectedOutput": "ID: ABC-YZ-3456-7\nSEDE: A-B-C\nSECTOR: X-Y-Z\nGRAMOS: 5 | RESTO: 1"
+          "expectedOutput": "ID: ABC-YZ-3456-2\nSEDE: A-B-C\nSECTOR: X-Y-Z\nGRAMOS: 5 | RESTO: 1"
         },
         {
           "tipo": "borde",
@@ -254,7 +266,7 @@ export default {
             "1",
             "1"
           ],
-          "expectedOutput": "ID: NOR-RR-0011-3\nSEDE: NORTE\nSECTOR: RR\nGRAMOS: 1 | RESTO: 0"
+          "expectedOutput": "ID: NOR-RR-0011-4\nSEDE: NORTE\nSECTOR: RR\nGRAMOS: 1 | RESTO: 0"
         }
       ]
     }
@@ -405,7 +417,193 @@ export default {
           }
         ]
       }
+    ],
+    "2": [
+      {
+        "titulo": "Empaque para dos destinos",
+        "enunciado_html_seguro": "<p>Una cooperativa prepara un despacho con dos destinos. Antes de cerrar el manifiesto debe repartir unidades, calcular embalajes completos y dejar identificados los excedentes de cada destino.</p><h3>Contrato</h3><ol><li>total y tam representan enteros: total puede ser cero y tam es positivo. Las cuotas son enteros positivos que forman una proporción cuota_a:cuota_b. Por redondeo, asigna a A la parte entera de total × cuota_a dividida por la suma de las cuotas. B recibe todas las unidades restantes.</li><li>Calcula cajas completas y unidades sueltas por destino sin mezclar los destinos. No cuentes una caja adicional para los sobrantes.</li><li>El costo del despacho es base más tarifa por cada caja completa, contando ambos destinos. Ambas tarifas son montos enteros en pesos.</li><li>Imprime tres líneas exactamente como el ejemplo. Conserva la igualdad A + B = total incluso cuando la división no es exacta.</li></ol><p>Las variables de prueba se entregan como texto. Verifica con tus propios ejemplos los límites especificados.</p><p><strong>Entrada</strong></p><pre>total = \"27\"\ncuota_a = \"2\"\ncuota_b = \"3\"\ntam = \"4\"\ntarifa = \"150\"\nbase = \"500\"</pre><p><strong>Salida</strong></p><pre>A: 10 | cajas=2 | sueltas=2\nB: 17 | cajas=4 | sueltas=1\nCOSTO: 1400</pre>",
+        "variables": [
+          "total",
+          "cuota_a",
+          "cuota_b",
+          "tam",
+          "tarifa",
+          "base"
+        ],
+        "entradaEjemplo": [
+          "27",
+          "2",
+          "3",
+          "4",
+          "150",
+          "500"
+        ],
+        "codigoInicial": "# Escribe tu solución aquí.\n",
+        "solucionReferencia": "n = int(total)\nq_a, q_b = int(cuota_a), int(cuota_b)\ncupo = int(tam)\n# B recibe lo que queda, incluida la fracción que no puede asignarse a A.\na = n * q_a // (q_a + q_b)\nb = n - a\ncajas_a, cajas_b = a // cupo, b // cupo\ncosto = int(base) + int(tarifa) * (cajas_a + cajas_b)\nprint(f\"A: {a} | cajas={cajas_a} | sueltas={a % cupo}\")\nprint(f\"B: {b} | cajas={cajas_b} | sueltas={b % cupo}\")\nprint(f\"COSTO: {costo}\")",
+        "testsOcultos": [
+          {
+            "tipo": "normal",
+            "inputs": [
+              "27",
+              "2",
+              "3",
+              "4",
+              "150",
+              "500"
+            ],
+            "expectedOutput": "A: 10 | cajas=2 | sueltas=2\nB: 17 | cajas=4 | sueltas=1\nCOSTO: 1400"
+          },
+          {
+            "tipo": "normal",
+            "inputs": [
+              "38",
+              "3",
+              "1",
+              "6",
+              "25",
+              "40"
+            ],
+            "expectedOutput": "A: 28 | cajas=4 | sueltas=4\nB: 10 | cajas=1 | sueltas=4\nCOSTO: 165"
+          },
+          {
+            "tipo": "normal",
+            "inputs": [
+              "21",
+              "1",
+              "2",
+              "3",
+              "0",
+              "75"
+            ],
+            "expectedOutput": "A: 7 | cajas=2 | sueltas=1\nB: 14 | cajas=4 | sueltas=2\nCOSTO: 75"
+          },
+          {
+            "tipo": "borde",
+            "inputs": [
+              "0",
+              "9",
+              "2",
+              "5",
+              "17",
+              "8"
+            ],
+            "expectedOutput": "A: 0 | cajas=0 | sueltas=0\nB: 0 | cajas=0 | sueltas=0\nCOSTO: 8"
+          },
+          {
+            "tipo": "borde",
+            "inputs": [
+              "1",
+              "1",
+              "9",
+              "1",
+              "7",
+              "0"
+            ],
+            "expectedOutput": "A: 0 | cajas=0 | sueltas=0\nB: 1 | cajas=1 | sueltas=0\nCOSTO: 7"
+          },
+          {
+            "tipo": "borde",
+            "inputs": [
+              "12",
+              "1",
+              "1",
+              "6",
+              "5",
+              "100"
+            ],
+            "expectedOutput": "A: 6 | cajas=1 | sueltas=0\nB: 6 | cajas=1 | sueltas=0\nCOSTO: 110"
+          }
+        ]
+      },
+      {
+        "titulo": "Registro de muestras y código de comprobación",
+        "enunciado_html_seguro": "<p>Un laboratorio importa registros antiguos. La etiqueta impresa debe combinar texto normalizado y cantidades, conservando los ceros iniciales que identifican a la muestra.</p><h3>Contrato</h3><ol><li>sede y sector son nombres de al menos una letra ASCII; pueden incluir guiones y espacios al inicio y al final. Quita los espacios externos y pasa ambos nombres a mayúsculas. Sus guiones internos deben conservarse en las dos líneas descriptivas.</li><li>Construye el ID con las primeras tres letras de sede y las últimas dos de sector, después de quitar los guiones al construir el ID. Si quedan menos letras, úsalas todas. Agrega los últimos cuatro caracteres del folio, un texto de al menos cuatro dígitos. Separa las tres partes por guiones.</li><li>gramos es la masa entera total, cero o positiva. cajas es un entero positivo. Muestra cuántos gramos puede recibir cada caja si todas se llenan por igual y cuántos quedan sin repartir.</li><li>El dígito de comprobación es el último dígito de la suma de gramos, cajas y el valor entero de las últimas dos cifras del folio. Añade el dígito separado por un guion al ID. Imprime las cuatro líneas como en el ejemplo.</li></ol><p>Las variables de prueba se entregan como texto. Verifica con tus propios ejemplos los límites especificados.</p><p><strong>Entrada</strong></p><pre>sede = \"  sur-este  \"\nsector = \" a-bc \"\nfolio = \"820047\"\ngramos = \"103\"\ncajas = \"8\"</pre><p><strong>Salida</strong></p><pre>ID: SUR-BC-0047-8\nSEDE: SUR-ESTE\nSECTOR: A-BC\nGRAMOS: 12 | RESTO: 7</pre>",
+        "variables": [
+          "sede",
+          "sector",
+          "folio",
+          "gramos",
+          "cajas"
+        ],
+        "entradaEjemplo": [
+          "  sur-este  ",
+          " a-bc ",
+          "820047",
+          "103",
+          "8"
+        ],
+        "codigoInicial": "# Escribe tu solución aquí.\n",
+        "solucionReferencia": "sede_limpia = sede.strip().upper()\nsector_limpio = sector.strip().upper()\nprefijo = sede_limpia.replace(\"-\", \"\")[:3]\nsufijo = sector_limpio.replace(\"-\", \"\")[-2:]\nmasa, unidades = int(gramos), int(cajas)\ncontrol = (masa + unidades + int(folio[-2:])) % 10\n# El folio se corta como texto para conservar ceros iniciales.\nprint(f\"ID: {prefijo}-{sufijo}-{folio[-4:]}-{control}\")\nprint(f\"SEDE: {sede_limpia}\")\nprint(f\"SECTOR: {sector_limpio}\")\nprint(f\"GRAMOS: {masa // unidades} | RESTO: {masa % unidades}\")",
+        "testsOcultos": [
+          {
+            "tipo": "normal",
+            "inputs": [
+              "  sur-este  ",
+              " a-bc ",
+              "820047",
+              "103",
+              "8"
+            ],
+            "expectedOutput": "ID: SUR-BC-0047-8\nSEDE: SUR-ESTE\nSECTOR: A-BC\nGRAMOS: 12 | RESTO: 7"
+          },
+          {
+            "tipo": "normal",
+            "inputs": [
+              " isla ",
+              " norte ",
+              "126789",
+              "90",
+              "6"
+            ],
+            "expectedOutput": "ID: ISL-TE-6789-5\nSEDE: ISLA\nSECTOR: NORTE\nGRAMOS: 15 | RESTO: 0"
+          },
+          {
+            "tipo": "normal",
+            "inputs": [
+              "a-b-c",
+              "x-y-z",
+              "123456",
+              "26",
+              "5"
+            ],
+            "expectedOutput": "ID: ABC-YZ-3456-7\nSEDE: A-B-C\nSECTOR: X-Y-Z\nGRAMOS: 5 | RESTO: 1"
+          },
+          {
+            "tipo": "borde",
+            "inputs": [
+              " a ",
+              " z ",
+              "0000",
+              "0",
+              "1"
+            ],
+            "expectedOutput": "ID: A-Z-0000-1\nSEDE: A\nSECTOR: Z\nGRAMOS: 0 | RESTO: 0"
+          },
+          {
+            "tipo": "borde",
+            "inputs": [
+              "e-o",
+              "q",
+              "1001",
+              "2",
+              "7"
+            ],
+            "expectedOutput": "ID: EO-Q-1001-0\nSEDE: E-O\nSECTOR: Q\nGRAMOS: 0 | RESTO: 2"
+          },
+          {
+            "tipo": "borde",
+            "inputs": [
+              "norte",
+              "rr",
+              "0011",
+              "1",
+              "1"
+            ],
+            "expectedOutput": "ID: NOR-RR-0011-3\nSEDE: NORTE\nSECTOR: RR\nGRAMOS: 1 | RESTO: 0"
+          }
+        ]
+      }
     ]
   },
-  "revision": 2
+  "revision": 3
 };

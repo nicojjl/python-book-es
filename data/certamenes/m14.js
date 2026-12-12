@@ -203,6 +203,15 @@ export default {
             "A,50"
           ],
           "expectedOutput": "A:50\nFORMATO 1 RANGO 0"
+        },
+        {
+          "tipo": "borde",
+          "inputs": [
+            "2",
+            "\"   \",5",
+            "R,8"
+          ],
+          "expectedOutput": "R:8\nFORMATO 1 RANGO 0"
         }
       ]
     }
@@ -335,7 +344,157 @@ export default {
           }
         ]
       }
+    ],
+    "2": [
+      {
+        "titulo": "Conciliar lotes de un archivo JSON",
+        "enunciado_html_seguro": "<p>Cada lote de movimientos debe aplicarse entero. Informa el primer error y revierte el lote afectado sin modificar los lotes previos.</p><h3>Contrato</h3><ol><li>Primera línea: saldo entero no negativo. Después N y N líneas JSON. Guarda el saldo confirmado en saldo.json después de cada lote exitoso.</li><li>Cada línea debe ser una lista de enteros (los booleanos no cuentan). Si falla el JSON o la estructura, imprime FORMATO.</li><li>Aplica en orden las variaciones. Si el saldo se volvería negativo en algún punto, imprime SALDO índice (desde 1) y conserva el saldo previo al lote. Si termina bien, imprime OK saldo.</li><li>Al final, vuelve a leer saldo.json e imprime FINAL seguido del saldo confirmado.</li></ol><p>Lee la entrada sin mostrar mensajes adicionales. Verifica con tus propios ejemplos los límites especificados.</p><p><strong>Entrada</strong></p><pre>5\n4\n[4,-2]\n[-4,-5,6]\n[true]\n[-7]</pre><p><strong>Salida</strong></p><pre>OK 7\nSALDO 2\nFORMATO\nOK 0\nFINAL 0</pre>",
+        "entradaEjemplo": [
+          "5",
+          "4",
+          "[4,-2]",
+          "[-4,-5,6]",
+          "[true]",
+          "[-7]"
+        ],
+        "codigoInicial": "# Escribe tu solución aquí.\n",
+        "solucionReferencia": "import json\n\ndef guardar(saldo):\n    with open(\"saldo.json\", \"w\", encoding=\"utf8\") as archivo:\n        json.dump(saldo, archivo)\n\nsaldo = int(input())\nguardar(saldo)\nfor _ in range(int(input())):\n    try:\n        lote = json.loads(input())\n        if not isinstance(lote, list) or any(type(n) is not int for n in lote):\n            raise ValueError()\n    except ValueError:\n        print(\"FORMATO\")\n        continue\n    candidato = saldo\n    for indice, variacion in enumerate(lote, 1):\n        candidato += variacion\n        if candidato < 0:\n            print(\"SALDO\", indice)\n            break\n    else:\n        guardar(candidato)\n        saldo = candidato\n        print(\"OK\", saldo)\nwith open(\"saldo.json\", encoding=\"utf8\") as archivo:\n    print(\"FINAL\", json.load(archivo))\n",
+        "testsOcultos": [
+          {
+            "tipo": "normal",
+            "inputs": [
+              "5",
+              "4",
+              "[4,-2]",
+              "[-4,-5,6]",
+              "[true]",
+              "[-7]"
+            ],
+            "expectedOutput": "OK 7\nSALDO 2\nFORMATO\nOK 0\nFINAL 0"
+          },
+          {
+            "tipo": "normal",
+            "inputs": [
+              "0",
+              "2",
+              "[3,-3]",
+              "{"
+            ],
+            "expectedOutput": "OK 0\nFORMATO\nFINAL 0"
+          },
+          {
+            "tipo": "normal",
+            "inputs": [
+              "8",
+              "1",
+              "[]"
+            ],
+            "expectedOutput": "OK 8\nFINAL 8"
+          },
+          {
+            "tipo": "borde",
+            "inputs": [
+              "0",
+              "0"
+            ],
+            "expectedOutput": "FINAL 0"
+          },
+          {
+            "tipo": "borde",
+            "inputs": [
+              "4",
+              "2",
+              "[0,-5,10]",
+              "[1,2.0]"
+            ],
+            "expectedOutput": "SALDO 2\nFORMATO\nFINAL 4"
+          },
+          {
+            "tipo": "borde",
+            "inputs": [
+              "9",
+              "2",
+              "null",
+              "[-9,0]"
+            ],
+            "expectedOutput": "FORMATO\nOK 0\nFINAL 0"
+          }
+        ]
+      },
+      {
+        "titulo": "Diagnóstico de un lote CSV de mediciones",
+        "enunciado_html_seguro": "<p>El mismo equipo puede reportar más de una vez. Un informe debe preservar los datos correctos y contar por separado error de formato y dato fuera de rango.</p><h3>Contrato</h3><ol><li>Lee N y N líneas CSV con dos campos por fila: identificador y entero entre -20 y 50 inclusive. Usa el módulo csv, pues el identificador puede contener comas entre comillas.</li><li>Las filas con cantidad de campos distinta de dos, identificador vacío tras quitar espacios o entero inválido cuentan como FORMATO. Un entero fuera de rango cuenta como RANGO.</li><li>Solo una fila válida puede sustituir una lectura previa. Imprime identificador:lectura en orden alfabético y en la última línea los contadores FORMATO n RANGO m.</li></ol><p>Lee la entrada sin mostrar mensajes adicionales. Verifica con tus propios ejemplos los límites especificados.</p><p><strong>Entrada</strong></p><pre>5\nB,4\n\"A, norte\",20\nB,51\nB,2\nX,no</pre><p><strong>Salida</strong></p><pre>A, norte:20\nB:2\nFORMATO 1 RANGO 1</pre>",
+        "entradaEjemplo": [
+          "5",
+          "B,4",
+          "\"A, norte\",20",
+          "B,51",
+          "B,2",
+          "X,no"
+        ],
+        "codigoInicial": "# Escribe tu solución aquí.\n",
+        "solucionReferencia": "import csv\n\nfilas = [input() for _ in range(int(input()))]\nlecturas = {}\nformato = rango = 0\nfor linea in filas:\n    try:\n        nombre, valor = next(csv.reader([linea], strict=True))\n        nombre = nombre.strip()\n        lectura = int(valor)\n        if not nombre:\n            raise ValueError()\n    except (ValueError, csv.Error):\n        formato += 1\n        continue\n    if not -20 <= lectura <= 50:\n        rango += 1\n    else:\n        lecturas[nombre] = lectura\nfor nombre in sorted(lecturas):\n    print(f\"{nombre}:{lecturas[nombre]}\")\nprint(\"FORMATO\", formato, \"RANGO\", rango)\n",
+        "testsOcultos": [
+          {
+            "tipo": "normal",
+            "inputs": [
+              "5",
+              "B,4",
+              "\"A, norte\",20",
+              "B,51",
+              "B,2",
+              "X,no"
+            ],
+            "expectedOutput": "A, norte:20\nB:2\nFORMATO 1 RANGO 1"
+          },
+          {
+            "tipo": "normal",
+            "inputs": [
+              "3",
+              "S,-20",
+              "T,50",
+              "S,-21"
+            ],
+            "expectedOutput": "S:-20\nT:50\nFORMATO 0 RANGO 1"
+          },
+          {
+            "tipo": "normal",
+            "inputs": [
+              "2",
+              "A,7",
+              "A,"
+            ],
+            "expectedOutput": "A:7\nFORMATO 1 RANGO 0"
+          },
+          {
+            "tipo": "borde",
+            "inputs": [
+              "0"
+            ],
+            "expectedOutput": "FORMATO 0 RANGO 0"
+          },
+          {
+            "tipo": "borde",
+            "inputs": [
+              "2",
+              "\"R,2",
+              ",100"
+            ],
+            "expectedOutput": "FORMATO 2 RANGO 0"
+          },
+          {
+            "tipo": "borde",
+            "inputs": [
+              "3",
+              "Y,1,2",
+              "\"A\",7",
+              "A,50"
+            ],
+            "expectedOutput": "A:50\nFORMATO 1 RANGO 0"
+          }
+        ]
+      }
     ]
   },
-  "revision": 2
+  "revision": 3
 };
