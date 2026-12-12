@@ -1601,12 +1601,35 @@ details[open] > *:not(summary) {
   margin-top: 8px;
   color: var(--fg-muted);
 }
-.certamen-frame { max-inline-size: 96rem; margin-inline: auto; }
+.certamen-frame { max-inline-size: 74rem; margin-inline: auto; font: .875rem/1.55 system-ui, sans-serif; }
+.chapter-article .certamen-frame :is(h1, h2) { font-family: inherit; }
+body:has(.certamen-frame) .content-area { max-inline-size: 58rem; }
 body:has(.certamen-frame) .chapter-article { max-inline-size: none; }
 .certamen-workspace { display: grid; gap: 1rem; }
-.certamen-workspace > *, .certamen-execution { min-inline-size: 0; }
-.certamen-workspace .certamen-problem { padding: 1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--code-card-bg); align-self: start; }
-.certamen-workspace .certamen-panel:first-child { margin-block-start: 0; }
+.certamen-workspace > * { min-inline-size: 0; }
+.certamen-workspace :is(.certamen-problem, .certamen-example-card) { padding: 1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--code-card-bg); }
+.certamen-example-card { margin-block-start: .8rem; }
+.chapter-article .certamen-frame .certamen-example-card > h2 { margin: 0 0 .65rem; font-size: 1rem; }
+.chapter-article .certamen-frame .certamen-problem > h2 { margin: 0 0 .4rem; font-size: 1.25rem; }
+.certamen-problem-tag { display: inline-block; margin-block-end: .55rem; padding: .1rem .4rem; border: 1px solid var(--border); border-radius: .35rem; background: var(--code-header-bg); font-size: .75rem; }
+.certamen-problem p { text-align: start; hyphens: none; }
+.certamen-problem ol { counter-reset: certamen-step; padding-inline-start: 0; margin-block-end: 0; }
+.certamen-problem ol > li { list-style: none; counter-increment: certamen-step; position: relative; padding-inline-start: 1.75rem; }
+.certamen-problem ol > li::before {
+  content: counter(certamen-step);
+  position: absolute;
+  inset-inline-start: 0;
+  display: grid;
+  place-items: center;
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: .72rem;
+}
+.certamen-workspace .certamen-panel { margin: 0 0 .8rem; }
+.certamen-terminal h2.certamen-panel-title { background: #342d29; color: #f4f0eb; border-block-end: 1px solid #554a43; }
 .certamen-execution [role="log"] { background: #272725; color: #f4f0eb; }
 .certamen-header .external-link { flex: none; }
 .certamen-score { display: grid; gap: .4rem; }
@@ -1616,8 +1639,8 @@ body:has(.certamen-frame) .chapter-article { max-inline-size: none; }
 .certamen-outcome[data-outcome="passed"] { border-inline-start: .25rem solid var(--accent); }
 .certamen-result-problem { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; flex-wrap: wrap; }
 .certamen-result-problem h2 { margin: 0; }
-.certamen-result-footer { display: flex; justify-content: flex-end; border-block-start: 1px solid var(--border); padding-block-start: 1rem; margin-block-start: 1rem; }
-.certamen-result-footer button { display: inline-flex; gap: .4rem; align-items: center; }
+#mark-complete-btn[hidden],
+body:has(.certamen-frame, .certamen-score) #mark-complete-btn { display: none; }
 @media (min-width: 900px) {
   .certamen-workspace { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -1636,15 +1659,19 @@ body:has(.certamen-frame) .content-area { padding-block-start: 0; }
   background: var(--bg);
   border-block-end: 1px solid var(--border);
 }
-.certamen-brand { margin-inline-end: auto; font-weight: 750; font-size: 1.25rem; }
+.certamen-brand { display: inline-flex; align-items: center; gap: .5rem; margin-inline-end: auto; font-weight: 750; font-size: 1.1rem; }
+.certamen-brand svg { color: var(--accent); }
+.certamen-save-status { border: 1px solid var(--border); border-radius: 1rem; padding: .12rem .55rem; font-size: .8rem; }
+.chapter-article .certamen-breadcrumb { text-align: start; margin-block: 1rem .5rem; font-size: .82rem; }
 .certamen-clock { display: grid; text-align: center; font-size: .8rem; line-height: 1.25; }
 .certamen-header time { font: 700 1.25rem monospace; }
 .certamen-live { position: absolute; clip-path: inset(50%); inline-size: 1px; block-size: 1px; overflow: hidden; }
-.certamen-choices { display: flex; flex-wrap: wrap; gap: .5rem; border-block-end: 1px solid var(--border); }
+.certamen-choices { display: inline-flex; flex-wrap: wrap; gap: .25rem; padding: .2rem; margin-block-end: .9rem; border-radius: .55rem; background: var(--code-header-bg); }
+.certamen-choices .code-btn { border-color: transparent; }
 .certamen-header .code-btn,
+.certamen-execution #certamen-editor-run,
 .certamen-choices button[aria-pressed="true"] { color: var(--accent-contrast, var(--bg)); background: var(--accent); }
-.certamen-frame button[aria-pressed="true"] { outline: 2px solid var(--accent); }
-.certamen-examples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); gap: 1px; }
+.certamen-examples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); gap: .7rem; }
 .certamen-examples > section,
 .certamen-panel { overflow: hidden; border: 1px solid var(--border); border-radius: .5rem; }
 .certamen-panel { margin-block: 1rem; background: var(--code-card-bg); }
@@ -1660,7 +1687,9 @@ body:has(.certamen-frame) .content-area { padding-block-start: 0; }
   min-block-size: 3rem;
   margin: .4rem .85rem .75rem;
   padding: .55rem .75rem;
-  resize: vertical;
+  field-sizing: content;
+  resize: none;
+  border-radius: .4rem;
   font-family: monospace;
   color: var(--fg);
   background: var(--bg);
@@ -1943,8 +1972,10 @@ body:has(.certamen-frame) .content-area { padding-block-start: 0; }
 }
 
 .certamen-frame > h1 {
-  font-size: clamp(1.5rem, 2.5vw, 2rem);
-  margin: 1rem 0 0.75rem;
+  font-size: clamp(1.45rem, 2vw, 1.65rem);
+  margin: .65rem 0 .65rem;
+  padding: 0;
+  border: 0;
 }
 
 .certamen-problem > h2 {

@@ -83,7 +83,10 @@
     const frame = make("section", undefined, "certamen-frame");
     const header = make("header", undefined, "certamen-header");
     const brand = make("span", "LibroInteractivo", "certamen-brand");
+    const book = doc.querySelector(".brand-link .sidebar-icon")?.cloneNode(true);
+    if (book) brand.prepend(book);
     const status = make("span", "Guardado");
+    status.className = "certamen-save-status";
     status.setAttribute("role", "status");
     const timeBox = make("div", undefined, "certamen-clock");
     timeBox.append(make("span", "Tiempo restante"));
@@ -98,6 +101,7 @@
     header.append(brand, status, timeBox, live, submit);
     if (github) header.append(github);
     const title = make("h1", exam.titulo);
+    const breadcrumb = make("p", `Certámenes / ${exam.titulo}`, "certamen-breadcrumb");
     const choices = make("div", undefined, "certamen-choices");
     choices.setAttribute("role", "group");
     choices.setAttribute("aria-label", "Problemas");
@@ -108,14 +112,20 @@
     label.htmlFor = editor.id;
     editor.spellcheck = false;
     const runButton = button("Ejecutar");
+    runButton.id = "certamen-editor-run";
     const editorBar = make("div", undefined, "certamen-panel-title");
     editorBar.append(label, runButton);
     const editorPanel = make("section", undefined, "certamen-panel");
     const inputLabel = make("label", "Entrada de prueba");
+    const testPanel = make("section", undefined, "certamen-panel certamen-test-panel");
     const input = make("textarea", undefined, "certamen-input");
     input.id = "certamen-stdin";
     inputLabel.htmlFor = input.id;
     input.rows = 2;
+    function fitInput() {
+      input.rows = Math.max(2, input.value.split("\n").length);
+    }
+    input.addEventListener("input", fitInput, { signal });
     const terminal = make("pre", "La salida aparecerá aquí.");
     terminal.setAttribute("aria-label", "Terminal");
     terminal.setAttribute("role", "log");
@@ -131,14 +141,18 @@
     confirm.classList.add("run-btn");
     dialogActions.append(cancel, confirm);
     dialog.append(confirmTitle, dialogBody, dialogActions);
-    const terminalPanel = make("section", undefined, "certamen-panel");
+    const terminalPanel = make("section", undefined, "certamen-panel certamen-terminal");
     terminalPanel.append(make("h2", "Terminal", "certamen-panel-title"), terminal);
-    editorPanel.append(editorBar, editor, inputLabel, input);
+    editorPanel.append(editorBar, editor);
+    testPanel.append(inputLabel, input);
     const workspace = make("div", undefined, "certamen-workspace");
     const execution = make("div", undefined, "certamen-execution");
-    execution.append(editorPanel, terminalPanel);
-    workspace.append(body, execution);
-    frame.append(header, title, choices, workspace, dialog);
+    execution.append(editorPanel, testPanel, terminalPanel);
+    const reading = make("div", undefined, "certamen-reading");
+    const exampleCard = make("section", undefined, "certamen-example-card");
+    reading.append(body, exampleCard);
+    workspace.append(reading, execution);
+    frame.append(header, breadcrumb, title, choices, workspace, dialog);
     container.replaceChildren(frame);
     const highlighted = root.PyBook?.setupHighlightedEditor?.(editor);
 
@@ -194,8 +208,12 @@
         ? `Valores de prueba (uno por línea: ${problem.variables.join(", ")})`
         : "Entrada de prueba";
       const markup = new view.DOMParser().parseFromString(problem.enunciado_html_seguro, "text/html");
-      body.replaceChildren(make("h2", problem.titulo), ...markup.body.childNodes);
+      body.replaceChildren(make("h2", problem.titulo),
+        make("span", `Problema ${index + 1} · ${exam.titulo.split(" · ").at(-1)}`, "certamen-problem-tag"),
+        ...markup.body.childNodes);
       const examples = Array.from(body.children).slice(-4);
+      exampleCard.replaceChildren();
+      exampleCard.hidden = examples.map(node => node.tagName).join(" ") !== "P PRE P PRE";
       if (examples.map(node => node.tagName).join(" ") === "P PRE P PRE") {
         const pair = make("div", undefined, "certamen-examples");
         for (let j = 0; j < 4; j += 2) {
@@ -203,7 +221,7 @@
           column.append(examples[j], examples[j + 1]);
           pair.append(column);
         }
-        body.append(pair);
+        exampleCard.append(make("h2", "Ejemplo de entrada y salida"), pair);
       }
       if (problem.imagenSvg) {
         const svg = new view.DOMParser().parseFromString(problem.imagenSvg, "image/svg+xml").documentElement;
@@ -212,6 +230,7 @@
       editor.value = codes[index];
       highlighted?.sync();
       input.value = (problem.entradaEjemplo || []).join("\n");
+      fitInput();
       buttons.forEach((control, i) => control.setAttribute("aria-pressed", String(index === i)));
     }
     buttons.forEach((control, i) => control.addEventListener("click", () => select(i), { signal }));
