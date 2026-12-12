@@ -21,6 +21,7 @@ export function computeSwPayload({ extraHashSalt = "" } = {}) {
 
   const shellSet = new Set(["./", "index.html", "js/seo-redirect.js", "data/glossary.json", "assets/python-logo.png", "assets/icon-192.png", "assets/icon-512.png", "assets/icon-512-maskable.png"]);
   const fontsDir = path.join(ROOT, "assets/fonts");
+  shellSet.add("assets/sidebar-icons.svg");
   if (fs.existsSync(fontsDir)) {
     for (const f of fs.readdirSync(fontsDir).sort()) {
       if (f.endsWith(".woff2")) shellSet.add(`assets/fonts/${f}`);
@@ -73,6 +74,7 @@ export function computeSwPayload({ extraHashSalt = "" } = {}) {
     .createHash("sha256")
     .update(JSON.stringify({ shellList, englishList, dataList, extraHashSalt }))
     .update(indexHtml)
+    .update(fs.readFileSync(path.join(ROOT, "assets/sidebar-icons.svg")))
     .update(JSON.stringify((manifest.certamenModules || []).map(id =>
       fs.readFileSync(path.join(ROOT, "data/certamenes", `${id}.js`), "utf8"))))
     .update(fs.readFileSync(path.join(ROOT, "js/pyodide.worker.js")))

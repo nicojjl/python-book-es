@@ -247,7 +247,8 @@
       }
     ].filter((t) => t.mods.length > 0);
 
-    const pythonLogoSvg = raw(`<img src="assets/python-logo.png?v=5e2" class="nav-course-logo" alt="" />`);
+    const pythonIcon = raw('<svg class="sidebar-icon" aria-hidden="true" focusable="false"><use href="assets/sidebar-icons.svg#python"></use></svg>');
+    const englishIcon = raw('<svg class="sidebar-icon" aria-hidden="true" focusable="false"><use href="assets/sidebar-icons.svg#english"></use></svg>');
 
     const tracksHtml = tracks.map((track) => {
       const trackExpanded = expandedNodes.has(track.id);
@@ -341,7 +342,7 @@
           <li class="nav-group ${courseExpanded ? "is-expanded" : ""}" data-node-id="course-python">
             <div class="nav-row is-module nav-track-row nav-course-root">
               <button type="button" class="nav-toggle-caret" aria-expanded="${courseExpanded ? "true" : "false"}" aria-controls="nav-children-course-python" aria-label="Expandir o colapsar curso Python">▸</button>
-              <button type="button" class="nav-module-btn nav-course-btn" aria-expanded="${courseExpanded ? "true" : "false"}" aria-controls="nav-children-course-python">${pythonLogoSvg}<span>Python</span></button>
+              <button type="button" class="nav-module-btn nav-course-btn" aria-expanded="${courseExpanded ? "true" : "false"}" aria-controls="nav-children-course-python">${pythonIcon}<span>Python</span></button>
             </div>
             <ul id="nav-children-course-python" class="nav-list nav-children">
               ${tracksHtml}
@@ -350,7 +351,7 @@
           <li class="nav-group ${inglesExpanded ? "is-expanded" : ""}" data-node-id="course-ingles">
             <div class="nav-row is-module nav-track-row nav-course-root">
               <button type="button" class="nav-toggle-caret" aria-expanded="${inglesExpanded ? "true" : "false"}" aria-controls="nav-children-course-ingles" aria-label="Expandir o colapsar curso Inglés">▸</button>
-              <button type="button" class="nav-module-btn nav-course-btn" aria-expanded="${inglesExpanded ? "true" : "false"}" aria-controls="nav-children-course-ingles">${raw('<span class="nav-course-logo" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;font-size:1rem;">📖</span>')}<span>Inglés</span></button>
+              <button type="button" class="nav-module-btn nav-course-btn" aria-expanded="${inglesExpanded ? "true" : "false"}" aria-controls="nav-children-course-ingles">${englishIcon}<span>Inglés</span></button>
             </div>
             <ul id="nav-children-course-ingles" class="nav-list nav-children">
               ${renderInglesTrack("ingles-track-texto", "Inglés · Texto (A1–C2)", textoHtml.value ? textoHtml : navMessage("Cargando temario..."), { icon: "📖" })}

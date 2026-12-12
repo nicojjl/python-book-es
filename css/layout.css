@@ -325,6 +325,18 @@
   font-size: 1rem;
 }
 
+.sidebar-icon {
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  display: block;
+  flex: none;
+}
+
+.tool-tile .sidebar-icon {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
 .tool-tile:hover {
   background: var(--sidebar-active-bg);
   color: var(--sidebar-active-fg);
