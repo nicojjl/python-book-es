@@ -1,0 +1,59 @@
+# Certámenes de módulo de Python
+
+Cada módulo de M1 a M18 y las rutas `mauto`, `mdatos`, `mdb`, `mweb` y `mportafolio` tendrán un certamen al final: dos problemas originales en 90 minutos, tres oportunidades y aprobación con 60 de 100 puntos. Se conservan los exámenes acumulativos de `mexam`, su historial y sus claves de almacenamiento.
+
+## Diseño aprobado
+
+La pantalla en curso sigue el boceto aprobado. Usa una columna central, fondo en tono papel, títulos serif, código monoespaciado y el acento del tema para el problema seleccionado y las acciones principales. La cabecera reúne «Guardado», «Tiempo restante» y «Entregar», con el reloj arriba a la derecha. En pantallas estrechas, los controles se reordenan sin perder su orden de lectura y el editor y la terminal conservan un ancho útil.
+
+Debajo de «Certamen 1 · Variables», las pestañas «Problema 1» y «Problema 2» permiten alternar por teclado y mantener el código de ambos. Cada problema presenta un título, contexto, requisitos numerados y un ejemplo de entrada y salida en dos columnas. Sigue el editor Python con «Ejecutar» y, debajo, la terminal. Un diagrama SVG local solo se añade si aclara el enunciado. El ejercicio de consumo de agua del boceto ilustra la disposición. Los dos ejercicios del piloto se redactan en C7.
+
+## Flujo
+
+1. **Preparación.** «¿Estás listo?» lista cada lección y ejercicio con su estado en texto y una marca visual. Los pendientes enlazan al contenido correspondiente. La elegibilidad usa el progreso real de Python y los IDs de lección y ejercicio del manifiesto. El propio certamen queda fuera de ese conjunto. `CERTAMEN_REQUISITOS` exige por defecto todas las lecciones completadas y todos los ejercicios resueltos. Un texto visible explica por qué «Rendir certamen» está deshabilitado.
+2. **Inicio.** Al cumplir los requisitos, se ven las tres oportunidades, el contador de intentos usados y la nota y fecha de los anteriores. «Rendir certamen» abre «Solo tienes 3 oportunidades. ¿Seguro?» y luego «Última confirmación: ¿estás seguro?». Ambos diálogos retienen el foco, cancelan con Escape y devuelven el foco al control de origen. El intento se registra tras la segunda confirmación. La transición a pantalla completa dura aproximadamente dos segundos y se omite con `prefers-reduced-motion`.
+3. **Resolución.** Cada problema sugiere 45 minutos. El alumno puede alternar entre ambos durante los 90 minutos. «Ejecutar» reutiliza el editor y `PyBook.runPythonCode` para mostrar salida, errores y tiempo de ejecución. El contador emplea `role="timer"` y una región viva separada anuncia solo los umbrales de 30, 10, 5 y 1 minutos. En esta pantalla quedan fuera pistas, soluciones, pruebas y veredictos.
+4. **Entrega.** «Entregar» pide confirmación. A las 00:00 se entrega automáticamente aunque el diálogo esté abierto. Ambos caminos usan la misma operación por ID de intento y el mismo código congelado. La calificación guarda el resultado y muestra el puntaje por problema, nota total, condición de aprobación y las soluciones comentadas. En el historial quedan la fecha y la nota.
+5. **Reanudación.** Si existe un intento en curso para el módulo, se retoma con sus borradores y su hora de término original. Si venció, se entrega al volver, con el último código guardado. Si se usaron las tres oportunidades, queda disponible el historial.
+
+## Datos y persistencia
+
+| Dato | Contrato |
+| --- | --- |
+| Contenido | `data/certamenes/<moduleId>.js`, una fuente editable por módulo, con título, duración de 90 minutos y dos problemas. Cada problema incluye `enunciado_html_seguro`, `imagenSvg` opcional, `codigoInicial`, `testsOcultos` y `solucionReferencia`. |
+| Registro | `CERTAMEN_ATTEMPTS` en `js/storage.js`, clave `pybook_certamen_v1`, grupo `progress`, exportable. El valor es un objeto con listas de intentos indexadas por `moduleId`. |
+| Intento | `{id, inicio, fin_absoluto, estado, codigos, puntajes, total}`. Las fechas son milisegundos desde Unix epoch, los arreglos siguen el orden de los problemas y `estado` es `en_curso` o `entregado`. Los puntajes y el total están pendientes hasta que se guarda la calificación. |
+| Migración y respaldo | La versión de esquema pasa de 1 a 2 al registrar la clave. Los respaldos anteriores siguen siendo válidos. La validación rechaza un registro de certámenes corrupto y lo avisa, sin reemplazarlo en silencio. |
+
+El tiempo restante se calcula desde `fin_absoluto` al montar la pantalla, al recuperar el foco y en cada actualización del reloj. Los borradores se guardan cada pocos segundos, al cambiar de problema y antes de una entrega manual válida. La interfaz indica si falla el guardado.
+
+En una sesión activa, la confirmación, el reloj y la reanudación comparten una guarda por ID para evitar entregas concurrentes. Antes de ejecutar una sola batería por problema, la entrega guarda el código congelado en `codigos` junto con una marca persistente de entrega iniciada. Si se interrumpe la calificación, al volver se reanuda con ese código sin habilitar los editores ni consumir otro intento. El registro pasa a `entregado` al guardar el resultado. Un fallo de infraestructura queda distinguido de una respuesta incorrecta. Si el navegador se cierra entre la ejecución y el guardado de resultados, la siguiente sesión puede necesitar repetir la calificación del mismo intento congelado. C4–C5 deben comprobar ese caso y la apertura simultánea en dos pestañas.
+
+## Contenido y calificación
+
+- Problema 1 de dificultad ★★ y problema 2 de dificultad ★★★. Los enunciados son originales, con requisitos evaluables y ejemplos coherentes. Solo usan conceptos del módulo y de los módulos anteriores según `test-concept-order`.
+- Cada problema incluye al menos cinco casos ocultos, con casos normales y de borde. Los normales aportan el 70 % del puntaje del problema, y los de borde el 30 %. Cada grupo reparte su peso entre sus casos. El estilo no puntúa.
+- La propuesta distribuye el total por igual entre ambos problemas. Se conserva la precisión al calcular si se llegó a 60 puntos.
+
+## Seguridad y funcionamiento sin conexión
+
+Los textos dinámicos se asignan con `textContent`. El HTML del enunciado y el SVG opcional son contenido local controlado, validados antes de publicarse y renderizados mediante elementos permitidos. El código, el respaldo importado y la salida de Python se manejan como datos. La ejecución usa el Worker de Pyodide y sus límites de tiempo. Se conserva la CSP y se prueban teclado, foco, anuncios y movimiento reducido.
+
+En un sitio estático y sin servidor, una persona con acceso a DevTools puede inspeccionar recursos, cambiar el almacenamiento o ajustar el reloj de su dispositivo. «Oculto» significa que la interfaz reserva las pruebas y soluciones hasta la entrega. El resultado sirve como evaluación autónoma y carece de garantías de supervisión institucional.
+
+El Service Worker incluye el motor y el contenido local. Las pruebas offline comprueban que el entorno Pyodide ya preparado, junto con sus recursos requeridos, permite comenzar, reanudar y calificar sin red. Una primera visita sin conexión requiere que la instalación previa haya terminado. C6 comprueba también navegación, búsqueda, sitemap y respaldo.
+
+## Fases
+
+| Fase | Entrega |
+| --- | --- |
+| C1 | Diseño, flujo, datos y límites descritos en este documento. |
+| C2 | Clave, migración, esquema y validador integrado en `npm test`. |
+| C3 | Checklist, intentos y doble confirmación, con pruebas de la lógica de acceso. |
+| C4 | Transición, reloj absoluto, guardado, reanudación y vencimiento. |
+| C5 | Calificación, soluciones e historial. |
+| C6 | Integración, accesibilidad, funcionamiento offline y recorrido completo con Playwright. |
+| C7 | Piloto de M1 con dos problemas. Revisión del usuario antes de ampliar. |
+| C8+ | Módulos restantes, uno por commit tras aprobar el piloto. |
+
+Cada fase se valida con `npm run build && npm test` y se publica con un commit `certamen-Cn: descripción` en `mejoras-ia`.
