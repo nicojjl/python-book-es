@@ -5,22 +5,32 @@
 })(globalThis, function () {
   "use strict";
 
-  const CERTAMEN_REQUISITOS = Object.freeze({ lecciones: true, ejercicios: true });
+  const CERTAMEN_REQUISITOS = Object.freeze({ lecciones: true, ejercicios: false });
   const MAX_ATTEMPTS = 3;
 
-  function getAccess({ lessons, completed, solved, attempts, requirements = CERTAMEN_REQUISITOS }) {
-    const checklist = lessons.flatMap(lesson => [
-      { title: lesson.title, chapterId: lesson.id, done: completed.has(lesson.id), required: requirements.lecciones },
-      ...lesson.exercises.map(exercise => ({
-        title: exercise.title, chapterId: lesson.id, exerciseId: exercise.id,
-        done: solved.has(exercise.id), required: requirements.ejercicios,
-      })),
-    ]);
+  function getAccess({ lessons = [], completed = new Set(), attempts = [], requirements = CERTAMEN_REQUISITOS }) {
+    const checklist = lessons.map(lesson => ({
+      title: lesson.title,
+      chapterId: lesson.id,
+      done: completed.has(lesson.id),
+      required: requirements.lecciones !== false,
+    }));
     const missing = checklist.filter(item => item.required && !item.done);
+    const doneCount = checklist.filter(item => item.done).length;
+    const totalCount = checklist.length;
     const active = attempts.find(attempt => attempt.estado === "en_curso");
     const passed = attempts.some(attempt => attempt.estado === "entregado" && attempt.total >= 60);
     const available = Math.max(0, MAX_ATTEMPTS - attempts.length);
-    return { checklist, missing, active, passed, available, canStart: !active && available > 0 && missing.length === 0 };
+    return {
+      checklist,
+      missing,
+      doneCount,
+      totalCount,
+      active,
+      passed,
+      available,
+      canStart: !active && available > 0,
+    };
   }
 
   function node(doc, tag, text) {
@@ -32,46 +42,193 @@
   function renderAccess(container, options) {
     const doc = container.ownerDocument;
     const state = getAccess(options);
+    const frag = doc.createDocumentFragment();
+
+    if (options.examTitle) {
+      const h1 = node(doc, "h1", options.examTitle);
+      h1.className = "certamen-access-title";
+      frag.append(h1);
+    }
+
+    const duration = options.durationMinutes || 90;
+    const meta = node(doc, "section");
+    meta.className = "lesson-meta certamen-access-meta";
+    meta.setAttribute("aria-label", "Información del certamen");
+    const metaRow = node(doc, "div");
+    metaRow.className = "lesson-meta-row";
+    metaRow.append(
+      Object.assign(node(doc, "span", `⏱ ${duration} minutos`), { className: "lesson-meta-pill" }),
+      Object.assign(node(doc, "span", "🎯 Aprobación: 60/100"), { className: "lesson-meta-pill" }),
+      Object.assign(node(doc, "span", `🔓 Intentos usados: ${options.attempts.length}/3`), { className: "lesson-meta-pill" })
+    );
+    if (options.prepHref) {
+      const prepPill = node(doc, "span");
+      prepPill.className = "lesson-meta-pill";
+      prepPill.append("📝 ", makeLink(doc, options.prepHref, "Ir a la preparación del certamen →"));
+      metaRow.append(prepPill);
+    }
+    meta.append(metaRow);
+    frag.append(meta);
+
+    // Sección 1: ¿Estás listo? (solo lecciones del módulo)
+    const readySection = node(doc, "section");
+    readySection.className = "prep-section certamen-access-section";
+    const readyH2 = node(doc, "h2", "¿Estás listo?");
+    readyH2.className = "prep-section-title";
+    readySection.append(readyH2);
+
+    const statusBox = node(doc, "div");
+    statusBox.className = `callout certamen-ready-status ${state.missing.length === 0 ? "is-ready" : "is-pending"}`;
+    const statusTitle = node(
+      doc,
+      "div",
+      state.missing.length === 0
+        ? "✓ Listo para rendir"
+        : `○ Faltan ${state.missing.length} ${state.missing.length === 1 ? "lección" : "lecciones"} por completar`
+    );
+    statusTitle.className = "callout-title";
+    const statusCopy = node(
+      doc,
+      "p",
+      state.missing.length === 0
+        ? `Completaste ${state.doneCount} de ${state.totalCount} lecciones del módulo.`
+        : `Llevas ${state.doneCount} de ${state.totalCount} lecciones completadas. Puedes repasar las pendientes o rendir el certamen de todas formas.`
+    );
+    statusBox.append(statusTitle, statusCopy);
+    readySection.append(statusBox);
+
+    const checkCard = node(doc, "div");
+    checkCard.className = "prep-card certamen-checklist-card";
     const check = node(doc, "ul");
+    check.className = "certamen-checklist";
     for (const item of state.checklist) {
-      const row = node(doc, "li", item.done ? "✓ Completado · " : "□ Pendiente · ");
-      if (item.done) row.append(doc.createTextNode(item.title));
-      else {
-        const link = node(doc, "a", item.title);
-        link.href = "#" + encodeURIComponent(item.chapterId) + (item.exerciseId ? "~" + encodeURIComponent(item.exerciseId) : "");
+      const row = node(doc, "li");
+      row.className = `certamen-check-item ${item.done ? "is-done" : "is-pending"}`;
+      const badge = node(doc, "span", item.done ? "✓ Completada" : "○ Pendiente");
+      badge.className = "certamen-status-badge";
+      row.append(badge);
+      if (item.done) {
+        const titleSpan = node(doc, "span", item.title);
+        titleSpan.className = "certamen-lesson-label";
+        row.append(titleSpan);
+      } else {
+        const link = makeLink(doc, "#" + encodeURIComponent(item.chapterId), item.title, "certamen-lesson-link");
         row.append(link);
       }
       check.append(row);
     }
-    const history = node(doc, "ul");
-    for (const attempt of options.attempts.filter(item => item.estado === "entregado")) {
-      const date = new Date(attempt.inicio).toLocaleDateString("es-CL");
-      history.append(node(doc, "li", `${date} · ${attempt.total}/100`));
-    }
+    checkCard.append(check);
+    readySection.append(checkCard);
+    frag.append(readySection);
+
+    // Sección 2: Oportunidades, historial y acción principal
+    const attemptsSection = node(doc, "section");
+    attemptsSection.className = "prep-section certamen-access-section";
+    const attemptsH2 = node(doc, "h2", "Oportunidades e historial");
+    attemptsH2.className = "prep-section-title";
+    const attemptsCard = node(doc, "div");
+    attemptsCard.className = "prep-card certamen-attempts-card";
     const message = node(doc, "p", `Tienes 3 oportunidades. Intentos usados: ${options.attempts.length}/3.`);
-    const reason = state.active ? "" : state.missing.length
-      ? "Completa los requisitos pendientes para rendir."
-      : state.available === 0 ? "Ya usaste las tres oportunidades." : "";
+    attemptsCard.append(message);
+
+    if (state.passed) {
+      const passNote = node(doc, "p", "✓ Certamen aprobado (60/100 o más). El módulo ya figura como completado.");
+      passNote.className = "certamen-state-note is-passed";
+      attemptsCard.append(passNote);
+    }
+
+    const delivered = options.attempts.filter(item => item.estado === "entregado");
+    if (delivered.length) {
+      const history = node(doc, "ul");
+      history.className = "certamen-history-list";
+      for (const attempt of delivered) {
+        const date = new Date(attempt.inicio).toLocaleDateString("es-CL");
+        const outcome = attempt.total >= 60 ? "Aprobado" : "No aprobado";
+        history.append(node(doc, "li", `${date} · ${attempt.total}/100 · ${outcome}`));
+      }
+      attemptsCard.append(history);
+    }
+
+    const reasonText = state.active
+      ? "Tienes un intento en curso. Puedes retomarlo donde lo dejaste."
+      : state.available === 0
+        ? "Ya usaste las tres oportunidades."
+        : "";
+    if (reasonText) {
+      const reason = node(doc, "p", reasonText);
+      reason.className = "certamen-reason-note";
+      attemptsCard.append(reason);
+    }
+
+    const actionsRow = node(doc, "div");
+    actionsRow.className = "certamen-access-actions";
     const start = node(doc, "button", state.active ? "Retomar certamen" : "Rendir certamen");
     start.type = "button";
+    start.className = "code-btn run-btn certamen-start-btn";
     start.disabled = !state.active && !state.canStart;
+    actionsRow.append(start);
+    attemptsCard.append(actionsRow);
+    attemptsSection.append(attemptsCard);
+    frag.append(attemptsSection);
+
+    // Diálogo accesible con estilos del sitio
     const dialog = node(doc, "dialog");
+    dialog.className = "certamen-dialog";
     const title = node(doc, "h3");
     title.id = "certamen-confirm-title";
+    title.className = "certamen-dialog-title";
     dialog.setAttribute("aria-labelledby", title.id);
+    const dialogBody = node(doc, "div");
+    dialogBody.className = "certamen-dialog-body";
+    const dialogActions = node(doc, "div");
+    dialogActions.className = "certamen-dialog-actions";
     const cancel = node(doc, "button", "Cancelar");
     const confirm = node(doc, "button", "Continuar");
     cancel.type = confirm.type = "button";
-    dialog.append(title, cancel, confirm);
-    let step = 0;
+    cancel.className = "code-btn";
+    confirm.className = "code-btn run-btn";
+    dialogActions.append(cancel, confirm);
+    dialog.append(title, dialogBody, dialogActions);
+
+    let step = "";
+    function setDialogStep(nextStep) {
+      step = nextStep;
+      dialogBody.replaceChildren();
+      if (nextStep === "missing") {
+        const n = state.missing.length;
+        title.textContent = n === 1 ? "Te falta 1 lección" : `Te faltan ${n} lecciones`;
+        dialogBody.append(node(doc, "p", "Aún tienes lecciones pendientes en este módulo:"));
+        const missingList = node(doc, "ul");
+        missingList.className = "certamen-dialog-list";
+        for (const item of state.missing) {
+          const li = node(doc, "li");
+          const link = makeLink(doc, "#" + encodeURIComponent(item.chapterId), item.title);
+          link.addEventListener("click", () => dialog.close());
+          li.append(link);
+          missingList.append(li);
+        }
+        dialogBody.append(missingList);
+        cancel.textContent = "Volver a estudiar";
+        confirm.textContent = "Rendir de todas formas";
+      } else if (nextStep === "confirm1") {
+        title.textContent = "Solo tienes 3 oportunidades. ¿Seguro?";
+        dialogBody.append(node(doc, "p", `El certamen dura ${duration} minutos y se aprueba con 60/100. Este paso aún no consume intentos.`));
+        cancel.textContent = "Cancelar";
+        confirm.textContent = "Continuar";
+      } else if (nextStep === "confirm2") {
+        title.textContent = "Última confirmación: ¿estás seguro?";
+        dialogBody.append(node(doc, "p", "Al confirmar comenzará el reloj de 90 minutos y se registrará 1 de tus 3 oportunidades."));
+        cancel.textContent = "Cancelar";
+        confirm.textContent = "Empezar certamen";
+      }
+    }
+
     start.addEventListener("click", () => {
       if (state.active) {
         options.onResume(state.active);
         return;
       }
-      step = 1;
-      title.textContent = "Solo tienes 3 oportunidades. ¿Seguro?";
-      confirm.textContent = "Continuar";
+      setDialogStep(state.missing.length > 0 ? "missing" : "confirm1");
       dialog.showModal();
       cancel.focus();
     });
@@ -79,22 +236,32 @@
     dialog.addEventListener("close", () => start.focus());
     dialog.addEventListener("keydown", event => {
       if (event.key !== "Tab") return;
+      const focusables = Array.from(dialog.querySelectorAll("a[href], button:not([disabled])"));
+      if (!focusables.length) return;
       event.preventDefault();
-      (doc.activeElement === cancel ? confirm : cancel).focus();
+      const idx = focusables.indexOf(doc.activeElement);
+      const nextIdx = event.shiftKey
+        ? (idx <= 0 ? focusables.length - 1 : idx - 1)
+        : (idx < 0 || idx >= focusables.length - 1 ? 0 : idx + 1);
+      focusables[nextIdx].focus();
     });
     confirm.addEventListener("click", () => {
-      if (step === 1) {
-        step = 2;
-        title.textContent = "Última confirmación: ¿estás seguro?";
-        confirm.textContent = "Empezar certamen";
+      if (step === "missing") {
+        setDialogStep("confirm1");
+        cancel.focus();
+        return;
+      }
+      if (step === "confirm1") {
+        setDialogStep("confirm2");
         cancel.focus();
         return;
       }
       dialog.close();
       options.onStart();
     });
-    container.replaceChildren(node(doc, "h2", "¿Estás listo?"), check, message, history,
-      node(doc, "p", reason), start, dialog);
+
+    frag.append(dialog);
+    container.replaceChildren(frag);
     return state;
   }
 

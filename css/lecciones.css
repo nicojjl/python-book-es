@@ -1778,3 +1778,157 @@ body:has(.certamen-frame) .content-area { padding-block-start: 0; }
 [data-theme="ayu"] .prep-practice-feedback.is-wrong {
   color: #fca5a5;
 }
+
+/* ==========================================================================
+   Pantalla previa al certamen y diálogos del sitio
+   ========================================================================== */
+.certamen-access-title {
+  margin-bottom: 0.75rem;
+}
+
+.certamen-ready-status {
+  margin: 0 0 1rem;
+}
+
+.certamen-ready-status.is-ready {
+  border-left-color: #10b981;
+}
+
+.certamen-ready-status.is-pending {
+  border-left-color: var(--accent);
+}
+
+.certamen-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.certamen-check-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.certamen-status-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--callout-bg);
+  color: var(--fg);
+  white-space: nowrap;
+}
+
+.certamen-check-item.is-done .certamen-status-badge {
+  border-color: #10b981;
+  color: #047857;
+}
+
+[data-theme="coal"] .certamen-check-item.is-done .certamen-status-badge,
+[data-theme="ayu"] .certamen-check-item.is-done .certamen-status-badge {
+  color: #6ee7b7;
+}
+
+.certamen-lesson-link {
+  font-weight: 600;
+}
+
+.certamen-history-list {
+  margin: 0.5rem 0 0.9rem;
+  padding-left: 1.25rem;
+}
+
+.certamen-state-note,
+.certamen-reason-note {
+  margin: 0.5rem 0 0.75rem;
+  font-weight: 600;
+}
+
+.certamen-access-actions,
+.certamen-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+}
+
+.certamen-start-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.certamen-dialog {
+  width: min(92vw, 500px);
+  max-height: 84vh;
+  overflow-y: auto;
+  background: var(--code-card-bg);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 20px 22px;
+  margin: auto;
+}
+
+.certamen-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.certamen-dialog-title {
+  margin: 0 0 0.65rem;
+  font-size: 1.22rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--fg);
+}
+
+.certamen-dialog-body p {
+  margin: 0 0 0.75rem;
+  color: var(--fg);
+}
+
+.certamen-dialog-list {
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.certamen-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+}
+
+.certamen-dialog :is(button, a):focus-visible,
+.certamen-access-actions button:focus-visible,
+.certamen-result-actions :is(button, a):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.certamen-frame > h1 {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  margin: 1rem 0 0.75rem;
+}
+
+.certamen-problem > h2 {
+  font-size: 1.3rem;
+  margin: 1rem 0 0.6rem;
+}

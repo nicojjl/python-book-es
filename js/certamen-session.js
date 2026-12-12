@@ -117,13 +117,18 @@
     const terminal = make("pre", "La salida aparecerá aquí.");
     terminal.setAttribute("aria-label", "Terminal");
     terminal.setAttribute("role", "log");
-    const dialog = make("dialog");
-    const confirmTitle = make("h2", "¿Entregar el certamen?");
+    const dialog = make("dialog", undefined, "certamen-dialog");
+    const confirmTitle = make("h2", "¿Entregar el certamen?", "certamen-dialog-title");
     confirmTitle.id = "certamen-submit-title";
     dialog.setAttribute("aria-labelledby", confirmTitle.id);
+    const dialogBody = make("div", undefined, "certamen-dialog-body");
+    dialogBody.append(make("p", "Al entregar se calificarán ambos problemas y finalizará este intento."));
+    const dialogActions = make("div", undefined, "certamen-dialog-actions");
     const cancel = button("Seguir trabajando");
     const confirm = button("Entregar certamen");
-    dialog.append(confirmTitle, cancel, confirm);
+    confirm.classList.add("run-btn");
+    dialogActions.append(cancel, confirm);
+    dialog.append(confirmTitle, dialogBody, dialogActions);
     const terminalPanel = make("section", undefined, "certamen-panel");
     terminalPanel.append(make("h2", "Terminal", "certamen-panel-title"), terminal);
     editorPanel.append(editorBar, editor, inputLabel, input);
@@ -236,6 +241,11 @@
     cancel.addEventListener("click", () => dialog.close(), { signal });
     confirm.addEventListener("click", finish, { signal });
     dialog.addEventListener("close", () => { if (!submitting) submit.focus(); }, { signal });
+    dialog.addEventListener("keydown", event => {
+      if (event.key !== "Tab") return;
+      event.preventDefault();
+      (doc.activeElement === cancel ? confirm : cancel).focus();
+    }, { signal });
     view.addEventListener("focus", tick, { signal });
     doc.addEventListener("visibilitychange", tick, { signal });
     view.addEventListener("pagehide", save, { signal });

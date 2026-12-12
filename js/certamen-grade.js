@@ -52,11 +52,22 @@
     const format = value => value.toLocaleString("es-CL", { maximumFractionDigits: 2 });
     const heading = make("h1", "Resultado del certamen");
     heading.tabIndex = -1;
-    container.replaceChildren(heading, make("p", `${attempt.total >= 60 ? "Aprobado" : "Por debajo de la nota de aprobación"} · ${format(attempt.total)}/100`));
+    const summaryBox = doc.createElement("div");
+    summaryBox.className = `callout ${attempt.total >= 60 ? "tldr-box" : ""}`;
+    const summaryText = make("p", `${attempt.total >= 60 ? "Aprobado" : "Por debajo de la nota de aprobación"} · ${format(attempt.total)}/100`);
+    summaryBox.append(summaryText);
+    container.replaceChildren(heading, summaryBox);
     for (const [i, problem] of exam.problemas.entries()) {
+      const card = doc.createElement("section");
+      card.className = "prep-card";
       const solution = make("details", "");
-      solution.append(make("summary", "Solución de referencia"), make("pre", problem.solucionReferencia));
-      container.append(make("h2", problem.titulo), make("p", `${format(attempt.puntajes[i])}/50`), solution);
+      solution.className = "predict-box";
+      const body = doc.createElement("div");
+      body.className = "predict-body";
+      body.append(make("pre", problem.solucionReferencia));
+      solution.append(make("summary", "Solución de referencia"), body);
+      card.append(make("h2", problem.titulo), make("p", `${format(attempt.puntajes[i])}/50`), solution);
+      container.append(card);
     }
     heading.focus();
   }

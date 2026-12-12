@@ -2,14 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test.use({ serviceWorkers: "block", reducedMotion: "reduce", viewport: { width: 390, height: 850 } });
 
-test("Certamen de módulo: requisitos, doble confirmación, reanudación y entrega", async ({ page }) => {
-  await page.addInitScript(() => {
-    let manifest;
-    Object.defineProperty(window, "BOOK_MANIFEST", {
-      get: () => manifest,
-      set(value) { manifest = value; value.certamenModules = ["m1"]; },
-    });
-  });
+function mockM1Certamen(page) {
   const problem = {
     titulo: "Caso de prueba", enunciado_html_seguro: "<p>Escribe un valor.</p>",
     codigoInicial: "", solucionReferencia: "print(input())", entradaEjemplo: ["0"],
@@ -17,30 +10,51 @@ test("Certamen de módulo: requisitos, doble confirmación, reanudación y entre
       tipo: i ? "normal" : "borde", inputs: [String(i)], expectedOutput: String(i),
     })),
   };
-  await page.route("**/data/certamenes/m1.js", route => route.fulfill({
+  return page.route("**/data/certamenes/m1.js", route => route.fulfill({
     contentType: "application/javascript",
     body: "export default " + JSON.stringify({
-      moduleId: "m1", titulo: "Certamen de prueba", duracion: 1, problemas: [problem, problem],
+      moduleId: "m1", titulo: "Certamen de prueba", duracion: 90, problemas: [problem, problem],
     }),
   }));
+}
+
+test("Certamen: acceso con 0 lecciones, Rendir de todas formas, cancelación, reanudación y aprobación con pendientes", async ({ page }) => {
+  await mockM1Certamen(page);
   await page.goto("/#certamen-m1");
+
+  // 0 lecciones completadas: solo lecciones en checklist, sin ejercicios, botón habilitado
   const start = page.getByRole("button", { name: "Rendir certamen" });
-  await expect(start).toBeDisabled();
-  await page.evaluate(() => {
-    const chapters = window.BOOK_MANIFEST.chapters.filter(ch => ch.moduleId === "mod-1");
-    localStorage.setItem("pybook_progress", JSON.stringify(chapters.map(ch => ch.id)));
-    localStorage.setItem("pybook_solved_exercises", JSON.stringify(chapters.flatMap(ch => ch.exerciseIds)));
-  });
-  await page.reload();
+  await expect(start).toBeEnabled();
+  await expect(page.locator("#chapter-article")).toContainText("0 de 7 lecciones completadas");
+  await expect(page.locator(".certamen-checklist li")).toHaveCount(7);
+  await expect(page.locator(".certamen-checklist")).not.toContainText("Ejercicio 1");
+
+  // Cancelar en aviso de lecciones pendientes no consume intento y devuelve el foco
   await start.click();
   const dialog = page.getByRole("dialog");
-  await expect(dialog).toContainText("Solo tienes 3 oportunidades");
+  await expect(dialog).toContainText("Te faltan 7 lecciones");
+  await expect(dialog.locator(".certamen-dialog-list li")).toHaveCount(7);
+  await dialog.getByRole("button", { name: "Volver a estudiar" }).click();
+  await expect(dialog).toBeHidden();
+  await expect(start).toBeFocused();
+  expect(await page.evaluate(() => (JSON.parse(localStorage.getItem("pybook_certamen_v1") || "{}").m1 || []))).toHaveLength(0);
+
+  // Cerrar con Escape tampoco consume intento
+  await start.click();
+  await expect(dialog).toContainText("Te faltan 7 lecciones");
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
+  await expect(start).toBeFocused();
+  expect(await page.evaluate(() => (JSON.parse(localStorage.getItem("pybook_certamen_v1") || "{}").m1 || []))).toHaveLength(0);
+
+  // «Rendir de todas formas» -> doble confirmación -> editor -> reanudación -> entrega y aprobación con pendientes
   await start.click();
+  await dialog.getByRole("button", { name: "Rendir de todas formas" }).click();
+  await expect(dialog).toContainText("Solo tienes 3 oportunidades");
   await dialog.getByRole("button", { name: "Continuar" }).click();
   await expect(dialog).toContainText("Última confirmación");
   await dialog.getByRole("button", { name: "Empezar certamen" }).click();
+
   await expect(page.getByRole("timer")).toBeVisible();
   await expect(page.locator(".certamen-intro")).toHaveCount(0);
   const editor = page.getByLabel("Python", { exact: true });
@@ -51,6 +65,7 @@ test("Certamen de módulo: requisitos, doble confirmación, reanudación y entre
   await expect(editor).toHaveValue("print(input())");
   await page.reload();
   await expect(editor).toHaveValue("print(input())");
+
   await page.evaluate(() => {
     window.PyBook.ensurePyodide = async () => ({ ok: true });
     window.PyBook.runPythonCode = async (code, inputs) => ({ ok: Boolean(code), output: inputs[0] });
@@ -59,9 +74,56 @@ test("Certamen de módulo: requisitos, doble confirmación, reanudación y entre
   await expect(page.getByRole("log")).toHaveText(/^0\s+Tiempo: \d+ ms$/);
   await page.getByRole("button", { name: "Entregar", exact: true }).click();
   await dialog.getByRole("button", { name: "Entregar certamen" }).click();
+
   await expect(page.getByRole("heading", { name: "Resultado del certamen" })).toBeVisible();
   await expect(page.getByText("Aprobado · 100/100")).toBeVisible();
+
+  // Módulo figura como completado (check) aunque queden lecciones pendientes, y el avance de lecciones sigue separado
+  await expect(page.locator('[data-module-status="mod-1"] svg path')).toHaveCount(1);
+  await expect(page.locator("#progress-summary")).toHaveText("Python: 0 / 165 (0%)");
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+});
+
+test("Certamen: algunas pendientes, todas completadas y tres oportunidades agotadas", async ({ page }) => {
+  await mockM1Certamen(page);
+
+  // Algunas lecciones pendientes (3 de 7)
+  await page.goto("/#certamen-m1");
+  await page.evaluate(() => {
+    localStorage.setItem("pybook_progress", JSON.stringify(["m1-leccion-1", "m1-leccion-2", "m1-leccion-3"]));
+  });
+  await page.reload();
+  await expect(page.locator("#chapter-article")).toContainText("3 de 7 lecciones completadas");
+  const start = page.getByRole("button", { name: "Rendir certamen" });
+  await start.click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toContainText("Te faltan 4 lecciones");
+  await expect(dialog.locator(".certamen-dialog-list li")).toHaveCount(4);
+  await dialog.getByRole("button", { name: "Volver a estudiar" }).click();
+
+  // Todas las lecciones completadas -> Listo para rendir -> confirmación habitual directa
+  await page.evaluate(() => {
+    const chapters = window.BOOK_MANIFEST.chapters.filter(ch => ch.moduleId === "mod-1");
+    localStorage.setItem("pybook_progress", JSON.stringify(chapters.map(ch => ch.id)));
+  });
+  await page.reload();
+  await expect(page.locator("#chapter-article")).toContainText("Listo para rendir");
+  await start.click();
+  await expect(dialog).toContainText("Solo tienes 3 oportunidades");
+  await dialog.getByRole("button", { name: "Cancelar" }).click();
+  expect(await page.evaluate(() => (JSON.parse(localStorage.getItem("pybook_certamen_v1") || "{}").m1 || []))).toHaveLength(0);
+
+  // Tres oportunidades agotadas -> botón deshabilitado
+  await page.evaluate(() => {
+    const failed = [1, 2, 3].map(n => ({
+      id: `a${n}`, inicio: Date.now() - n * 100000, fin_absoluto: Date.now(),
+      estado: "entregado", codigos: ["", ""], puntajes: [20, 20], total: 40,
+    }));
+    localStorage.setItem("pybook_certamen_v1", JSON.stringify({ m1: failed }));
+  });
+  await page.reload();
+  await expect(start).toBeDisabled();
+  await expect(page.locator("#chapter-article")).toContainText("Ya usaste las tres oportunidades");
 });
 
 for (const vp of [{ name: "escritorio", width: 1280, height: 800 }, { name: "móvil 390px", width: 390, height: 850 }]) {
@@ -197,7 +259,7 @@ test("Preparación del certamen: diseño de lección normal, cuestionario, Pytho
       await expect(page.locator('#chapter-article .code-playground .code-output')).toContainText("5\n7");
 
       // Verificar que no se consumieron intentos de certamen
-      const attempts = await page.evaluate(() => JSON.parse(localStorage.getItem("pybook_certamen_m1_v1") || "[]"));
+      const attempts = await page.evaluate(() => (JSON.parse(localStorage.getItem("pybook_certamen_v1") || "{}").m1 || []));
       expect(attempts).toHaveLength(0);
     }
 

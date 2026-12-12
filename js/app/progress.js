@@ -105,9 +105,9 @@
     for (const mod of modules) {
       const modDone = mod.chapters.filter((c) => completed.has(c.id)).length;
       const requiresCertamen = Boolean(PyBook.certamen?.routeFor(mod.id));
-      const passed = certamenes[mod.id.replace(/^mod-/, "m")]?.some(attempt => attempt.estado === "entregado" && attempt.total >= 60);
+      const passed = Boolean(certamenes[mod.id.replace(/^mod-/, "m")]?.some(attempt => attempt.estado === "entregado" && attempt.total >= 60));
       const total = mod.chapters.length + Number(requiresCertamen);
-      const modRatio = total ? (modDone + Number(requiresCertamen && Boolean(passed))) / total : 0;
+      const modRatio = requiresCertamen && passed ? 1 : (total ? modDone / total : 0);
       const modIcon = document.querySelector(`[data-module-status="${CSS.escape(mod.id)}"]`);
       if (modIcon) {
         PyBook.setSafeHtml(modIcon, buildStatusIcon(modRatio));

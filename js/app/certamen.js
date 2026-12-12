@@ -74,12 +74,17 @@
           if (!signal.aborted) {
             dispose();
             PyBook.certamenGrade.renderResult(article, result, exam);
-            appendLink(article, `#${module.chapters.at(-1).id}`, "Volver a la última lección");
+            const actions = document.createElement("div");
+            actions.className = "certamen-result-actions";
+            const back = appendLink(actions, `#${module.chapters.at(-1).id}`, "Volver a la última lección");
+            back.className = "code-btn";
             const history = document.createElement("button");
-            history.className = "code-btn";
+            history.type = "button";
+            history.className = "code-btn run-btn";
             history.textContent = "Ver historial del certamen";
             history.addEventListener("click", showAccess, { signal });
-            article.append(history);
+            actions.append(history);
+            article.append(actions);
             PyBook.progress.updateProgressUI();
           }
         },
@@ -89,22 +94,20 @@
     function showAccess() {
       const lessons = module.chapters.map(chapter => ({
         id: chapter.id, title: chapter.title,
-        exercises: (chapter.exerciseIds || []).map((exerciseId, index) => ({ id: exerciseId, title: `Ejercicio ${index + 1} · ${chapter.title}` })),
       }));
       PyBook.certamenAccess.renderAccess(article, {
-        lessons, completed: PyBook.progress.getCompletedSet(), solved: PyBook.getSolvedSet(), attempts: session.attempts(),
+        lessons,
+        completed: PyBook.progress.getCompletedSet(),
+        attempts: session.attempts(),
+        examTitle: exam.titulo,
+        durationMinutes: exam.duracion || 90,
+        prepHref: `#${PREP}${id}`,
         onStart() {
           try { showAttempt(session.start(), true); }
           catch (error) { PyBook.announce(error.message); }
         },
         onResume: attempt => showAttempt(attempt, false),
       });
-      const heading = document.createElement("h1");
-      heading.textContent = exam.titulo;
-      const prepNav = document.createElement("p");
-      prepNav.className = "certamen-nav-links";
-      appendLink(prepNav, `#${PREP}${id}`, "Ir a la preparación del certamen →");
-      article.prepend(heading, prepNav);
     }
     const active = session.attempts().find(attempt => attempt.estado === "en_curso");
     if (active) showAttempt(active, false);
