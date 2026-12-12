@@ -159,3 +159,12 @@ progress { margin-block: .25rem .85rem; }
 .exam-top[hidden] { display: none; }
 .exam-modes { justify-content: center; }
 #exam-app { zoom: var(--reading-fov, 1); }
+.exam-reading-question {
+  min-width: 0;
+  margin: .9rem 0 0;
+  padding: .65rem;
+  border: 1px solid var(--border);
+  border-radius: .5rem;
+}
+.exam-reading-question legend { padding: 0 .25rem; font-weight: 650; overflow-wrap: anywhere; }
+.exam-reading-passage h3 { margin: .4rem 0; }

@@ -164,7 +164,7 @@
     app.replaceChildren(hero, modes, cards);
   }
 
-  function questions(level, spec) {
+  function questions(level, spec, versionIndex, usePartFive) {
     const grammarSection = level === "B1" ? "Reading" : "Use of English";
     const [sentence, options, correct] = spec.grammar;
     const [cloze, gap] = spec.cloze;
@@ -185,7 +185,13 @@
       items.push({ section: grammarSection, title: "Parte 4 · Transformación", text: before, keyword, after, expected, range });
     }
     if (level === "B1") items.unshift(reading);
-    else items.push(reading);
+    else if (usePartFive) {
+      const paper = window.ReadBookPartFive[level][versionIndex];
+      items.push(...paper.questions.map(([question, options, correct]) => ({
+        section: "Reading", title: "Parte 5 · Comprensión de lectura", readingPart5: paper,
+        prompt: question, options, expected: [options[correct]],
+      })));
+    } else items.push(reading);
     const [audio, question, answers, answerIndex, detail, detailAnswers] = spec.listen;
     items.push(
       { section: "Listening", title: "Intención e idea principal", audio, prompt: question, options: answers, expected: [answers[answerIndex]] },
@@ -196,12 +202,18 @@
     return items;
   }
 
+  function selectItems(level, spec, versionIndex, usePartFive) {
+    const items = questions(level, spec, versionIndex, usePartFive);
+    return mode === "complete" ? items : items.filter(item => item.section === mode);
+  }
+
   function open(level, version, i) {
     stop();
     const spec = bank[level][i];
-    const items = questions(level, spec);
-    selection = { level, version, key: keyOf(level, version), spec,
-      items: mode === "complete" ? items : items.filter(item => item.section === mode) };
+    const key = keyOf(level, version);
+    const previous = records[key];
+    selection = { level, version, key, spec, versionIndex: i,
+      items: selectItems(level, spec, i, !previous || previous.contentRevision === 1) };
     index = 0;
     if (!attempt()?.status || !Array.isArray(attempt().answers)) return introduction();
     index = Math.max(0, Math.min(attempt().index || 0, selection.items.length - 1));
@@ -224,10 +236,11 @@
     const start = button("Empezar certamen", () => {
       const previous = attempt();
       records[selection.key] = {
-        status: "active", answers: [], plays: 0, index: 0,
+        status: "active", answers: [], plays: 0, index: 0, contentRevision: 1,
         attempts: (previous?.attempts || 0) + 1,
         deadline: Number(duration.value) ? Date.now() + Number(duration.value) * 60000 : null,
       };
+      selection.items = selectItems(level, spec, selection.versionIndex, true);
       index = 0;
       save();
       render();
@@ -253,12 +266,31 @@
     return notice;
   }
 
+  function optionsFor(question, index, state, remember) {
+    return question.options.map((option, i) => {
+      const label = element("label", "", "exam-option");
+      const radio = document.createElement("input");
+      radio.type = "radio";
+      radio.name = "exam-answer-" + index;
+      radio.value = option;
+      radio.checked = state.answers[index] === option;
+      radio.addEventListener("change", () => remember(option, index));
+      const optionText = element("span", String.fromCharCode(65 + i) + " · " + option);
+      optionText.lang = "en";
+      label.append(radio, optionText);
+      return label;
+    });
+  }
+
   function render() {
     stop();
     const state = attempt();
     if (state.deadline !== null && state.deadline <= Date.now()) return expire();
     const { level, version, spec, items } = selection;
     const item = items[index];
+    const paper = item.readingPart5;
+    const first = paper ? items.findIndex(question => question.readingPart5 === paper) : index;
+    const last = paper ? first + paper.questions.length - 1 : index;
     const title = heading(`${level} · Versión ${version}`);
     const timer = element("time", "", "exam-clock");
     timer.setAttribute("aria-label", "Tiempo restante");
@@ -268,7 +300,7 @@
     progress.max = items.length;
     progress.value = index + 1;
     progress.setAttribute("aria-label", "Pregunta " + (index + 1) + " de " + items.length);
-    const location = element("p", `Pregunta ${index + 1} de ${items.length}`);
+    const location = element("p", paper ? `Preguntas ${first + 1}–${last + 1} de ${items.length}` : `Pregunta ${index + 1} de ${items.length}`);
     const tabbar = element("nav", "", "exam-sections");
     tabbar.setAttribute("aria-label", "Secciones del certamen");
     for (const section of new Set(items.map(q => q.section))) {
@@ -280,6 +312,12 @@
     const columns = element("div", "", "exam-columns");
     const prompt = element("section", "", "exam-card exam-prompt");
     prompt.append(element("h2", item.title));
+    if (paper) {
+      const passage = element("div", "", "exam-reading-passage");
+      passage.lang = "en";
+      passage.append(element("h3", paper.title), ...paper.passage.map(text => element("p", text)));
+      prompt.append(passage);
+    }
     if (item.text) {
       const text = element("p", item.text);
       text.lang = "en";
@@ -325,27 +363,33 @@
     }
 
     const form = element("section", "", "exam-card");
-    const fieldTitle = element("h2", item.prompt || "Respuesta");
-    if (item.prompt) fieldTitle.lang = "en";
+    const fieldTitle = element("h2", paper ? "Preguntas de comprensión" : item.prompt || "Respuesta");
+    if (!paper && item.prompt) fieldTitle.lang = "en";
     form.append(fieldTitle);
-    const remember = value => {
-      state.answers[index] = value;
+    const answered = paper ? element("p") : null;
+    function updateReadingCount() {
+      if (!answered) return;
+      const count = items.slice(first, last + 1).filter((_, offset) => state.answers[first + offset]?.trim()).length;
+      answered.textContent = `${count} de ${paper.questions.length} respondidas`;
+    }
+    const remember = (value, position = index) => {
+      state.answers[position] = value;
+      updateReadingCount();
       if (!save()) notice.textContent = "El navegador no pudo guardar el borrador.";
     };
-    if (item.options) {
-      for (const [i, option] of item.options.entries()) {
-        const label = element("label", "", "exam-option");
-        const radio = document.createElement("input");
-        radio.type = "radio";
-        radio.name = "exam-answer";
-        radio.value = option;
-        radio.checked = state.answers[index] === option;
-        radio.addEventListener("change", () => remember(option));
-        const optionText = element("span", String.fromCharCode(65 + i) + " · " + option);
-        optionText.lang = "en";
-        label.append(radio, optionText);
-        form.append(label);
+    if (paper) {
+      updateReadingCount();
+      form.append(answered);
+      for (let i = first; i <= last; i++) {
+        const question = items[i];
+        const field = element("fieldset", "", "exam-reading-question");
+        const legend = element("legend", `${i - first + 1}. ${question.prompt}`);
+        legend.lang = "en";
+        field.append(legend, ...optionsFor(question, i, state, remember));
+        form.append(field);
       }
+    } else if (item.options) {
+      form.append(...optionsFor(item, index, state, remember));
     } else {
       const input = document.createElement(item.open ? "textarea" : "input");
       if (item.open) input.rows = 7;
@@ -395,10 +439,10 @@
     columns.append(prompt, form);
 
     const actions = element("div", "", "exam-actions");
-    const previous = button("Anterior", () => move(index - 1));
-    const next = button("Siguiente", () => move(index + 1));
-    previous.disabled = index === 0;
-    next.disabled = index === items.length - 1;
+    const previous = button("Anterior", () => move(first - 1));
+    const next = button("Siguiente", () => move(last + 1));
+    previous.disabled = first === 0;
+    next.disabled = last === items.length - 1;
     actions.append(previous, next, button("Entregar", () => {
       const missing = items.findIndex((_, i) => !state.answers[i]?.trim());
       if (missing !== -1) {
@@ -452,7 +496,7 @@
     const reviewList = element("ol", "", "exam-review");
     for (const [i, item] of items.entries()) {
       const row = element("li");
-      row.append(element("strong", item.title), element("p", "Tu respuesta: " + (state.answers[i] || "Sin respuesta")));
+      row.append(element("strong", item.prompt || item.title), element("p", "Tu respuesta: " + (state.answers[i] || "Sin respuesta")));
       if (!item.open) row.append(element("p", "Respuesta esperada: " + item.expected.join(" / ")));
       else row.append(element("p", item.section === "Writing"
         ? "Revisa si respondiste todas las consignas, organizaste el texto y usaste el registro adecuado."

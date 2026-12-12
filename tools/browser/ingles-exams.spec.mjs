@@ -1,5 +1,17 @@
 import { expect, test } from "@playwright/test";
 
+async function answerPartFive(scope) {
+  const questions = scope.locator(".exam-reading-question");
+  await expect(questions).toHaveCount(6);
+  const answers = [2, 0, 3, 1, 2, 0];
+  for (const [i, answer] of answers.entries()) {
+    const radios = questions.nth(i).getByRole("radio");
+    await expect(radios).toHaveCount(4);
+    await radios.nth(answer).check();
+  }
+  await expect(scope.getByText("6 de 6 respondidas")).toBeVisible();
+}
+
 test("La carpeta Cambridge abre práctica por destreza dentro del libro", async ({ page }) => {
   await page.goto("/#ingles-certamenes");
   const tracks = page.locator("#nav-children-course-ingles > .nav-group");
@@ -15,9 +27,9 @@ test("La carpeta Cambridge abre práctica por destreza dentro del libro", async 
   await card.getByRole("button", { name: "Versión A" }).click();
   await expect(exam.getByLabel("Tiempo")).toHaveValue("0");
   await exam.getByRole("button", { name: "Empezar certamen" }).click();
-  await expect(exam.getByText("Pregunta 1 de 1")).toBeVisible();
+  await expect(exam.getByText("Preguntas 1–6 de 6")).toBeVisible();
   await expect(exam.getByText("Sin límite")).toBeVisible();
-  await exam.getByRole("radio", { name: /always counts as a cost/ }).check();
+  await answerPartFive(exam);
   await exam.getByRole("button", { name: "Entregar" }).click();
   await exam.getByRole("button", { name: "Guardar práctica revisada" }).click();
   await exam.getByRole("button", { name: "Volver al catálogo" }).click();
@@ -46,6 +58,30 @@ test("El catálogo ofrece A, B y C en B1–C2", async ({ page }) => {
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
 
+test("Parte 5 publica nueve textos y conserva la lectura de borradores anteriores", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("readbook_exam_practice_v1", JSON.stringify({
+    "C2-A": { status: "active", deadline: Date.now() + 600000, index: 4, plays: 0, answers: [] },
+  })));
+  await page.goto("/ingles/examenes/index.html");
+  const papers = await page.evaluate(() => window.ReadBookPartFive);
+  expect(Object.keys(papers)).toEqual(["B2", "C1", "C2"]);
+  for (const versions of Object.values(papers)) {
+    expect(versions).toHaveLength(3);
+    for (const paper of versions) {
+      expect(paper.passage).toHaveLength(4);
+      expect(paper.questions).toHaveLength(6);
+      for (const [, options, answer] of paper.questions) {
+        expect(new Set(options).size).toBe(4);
+        expect(options[answer]).toBeTruthy();
+      }
+    }
+  }
+  const c2 = page.locator(".exam-levels section").filter({ has: page.getByRole("heading", { name: "C2 · Proficiency" }) });
+  await c2.getByRole("button", { name: /Versión A · Continuar/ }).click();
+  await expect(page.getByText("Pregunta 5 de 12")).toBeVisible();
+  await expect(page.getByRole("radio", { name: /always counts as a cost/ })).toBeVisible();
+});
+
 test("Un certamen C2 se reanuda, exige todas las tareas y guarda la revisión", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 850 });
   await page.goto("/ingles/examenes/index.html");
@@ -67,7 +103,7 @@ test("Un certamen C2 se reanuda, exige todas las tareas y guarda la revisión", 
   await expect(page.getByText(/Usa de 3 a 8 palabras/)).toBeVisible();
   await page.getByRole("textbox").fill("did it come to light");
   await page.getByRole("button", { name: "Siguiente" }).click();
-  await page.getByRole("radio", { name: /always counts as a cost/ }).check();
+  await answerPartFive(page);
   await page.getByRole("button", { name: "Siguiente" }).click();
   await page.getByRole("radio", { name: /remained unequal/ }).check();
   await page.getByRole("button", { name: "Siguiente" }).click();
@@ -78,7 +114,7 @@ test("Un certamen C2 se reanuda, exige todas las tareas y guarda la revisión", 
   }
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   await page.getByRole("button", { name: "Entregar" }).click();
-  await expect(page.getByText("7 de 7 respuestas objetivas correctas")).toBeVisible();
+  await expect(page.getByText("12 de 12 respuestas objetivas correctas")).toBeVisible();
   await page.getByRole("button", { name: "Confirmar revisión de Writing y Speaking" }).click();
   await expect(page.getByRole("status")).toHaveText("Versión completada.");
   await page.getByRole("button", { name: "Volver al catálogo" }).click();
