@@ -3,7 +3,6 @@
 
   const PyBook = (window.PyBook = window.PyBook || {});
 
-  let inglesAssetsPromise = null;
   let renderAbortController = null;
   let delegationInitialized = false;
 
@@ -99,6 +98,8 @@
             if (!misc) return;
             if (PyBook.backup && typeof PyBook.backup.recordMisconception === "function") {
               PyBook.backup.recordMisconception(misc, opt?.dataset.feedback || "", activeChapter);
+            } else if (typeof PyBook.ensureBackup === "function") {
+              PyBook.ensureBackup().then(() => PyBook.backup?.recordMisconception?.(misc, opt?.dataset.feedback || "", activeChapter)).catch(() => {});
             }
             const fbEl = qEl.querySelector(".quiz-feedback");
             if (fbEl && !fbEl.querySelector(".quiz-misconception-badge")) {
@@ -392,136 +393,6 @@
     loadInglesScript("ingles/js/eval.js"),
   ]);
 
-  function ensureInglesAssets() {
-    if (inglesAssetsPromise) return inglesAssetsPromise;
-    inglesAssetsPromise = (async () => {
-      if (!document.getElementById("ingles-inline-css")) {
-        const link = document.createElement("link");
-        link.id = "ingles-inline-css";
-        link.rel = "stylesheet";
-        link.href = "ingles/css/lectura-inline.css";
-        document.head.appendChild(link);
-      }
-      await PyBook.ensureInglesProgressAssets();
-      await loadInglesScript("ingles/js/lectura-glosas.js");
-    })().catch((err) => {
-      inglesAssetsPromise = null;
-      throw err;
-    });
-    return inglesAssetsPromise;
-  }
-
-  async function renderInglesChapter(meta, lessonsArg, idxArg, tokenArg) {
-    const ctx = PyBook._ctx;
-    const { els, expandedNodes, html, setSafeHtml } = ctx;
-    const lessons = Array.isArray(lessonsArg) ? lessonsArg : ctx.inglesLessons || [];
-    const idx = Array.isArray(lessonsArg) ? idxArg : lessonsArg;
-    const myToken = Array.isArray(lessonsArg) ? tokenArg : idxArg;
-    const track = meta.track || "texto";
-
-    ctx.currentChapterId = meta.id;
-    if (meta.levelCode) document.body.dataset.level = meta.levelCode;
-    else delete document.body.dataset.level;
-    els.topbarTitle.textContent = meta.title;
-    document.title = `${meta.title} — LibroInteractivo`;
-
-    expandedNodes.add("course-ingles");
-    const nodePrefix = track === "listening" ? "ingles-listening" : track === "speaking" ? "ingles-speaking" : "ingles";
-    expandedNodes.add(`ingles-track-${track}`);
-    if (meta.levelId) expandedNodes.add(`${nodePrefix}-level-${meta.levelId}`);
-    if (meta.unitId) expandedNodes.add(PyBook.nav.inglesUnitNodeId(nodePrefix, meta.unitId));
-    PyBook.nav.renderSidebar();
-
-    const prev = lessons[idx - 1];
-    const next = lessons[idx + 1];
-    if (prev) {
-      els.prevLink.href = `#${prev.id}`;
-      els.prevTitle.textContent = prev.shortTitle;
-      els.prevLink.classList.remove("hidden");
-    } else {
-      els.prevLink.classList.add("hidden");
-    }
-    if (next) {
-      els.nextLink.href = `#${next.id}`;
-      els.nextTitle.textContent = next.shortTitle;
-      els.nextLink.classList.remove("hidden");
-    } else {
-      els.nextLink.classList.add("hidden");
-    }
-
-    clearWidgetTimers();
-    initArticleDelegation(els.article);
-
-    els.article.innerHTML =
-      '<div class="module-loading" role="status" aria-live="polite"><span class="module-loading-spinner" aria-hidden="true"></span><span>Cargando lección de inglés...</span></div>';
-
-    try {
-      await ensureInglesAssets();
-      if (track === "listening") {
-        if (!document.getElementById("ingles-listening-css")) {
-          const link = document.createElement("link");
-          link.id = "ingles-listening-css";
-          link.rel = "stylesheet";
-          link.href = "ingles/css/listening.css";
-          document.head.appendChild(link);
-        }
-        await loadInglesScript("ingles/js/listening-player.js");
-      } else if (track === "speaking") {
-        if (!document.getElementById("ingles-speaking-css")) {
-          const link = document.createElement("link");
-          link.id = "ingles-speaking-css";
-          link.rel = "stylesheet";
-          link.href = "ingles/css/speaking.css";
-          document.head.appendChild(link);
-        }
-        await loadInglesScript("ingles/js/tts-voices.js");
-        await loadInglesScript("ingles/js/speech-recognition.js");
-        await loadInglesScript("ingles/js/speaking-score.js");
-        await loadInglesScript("ingles/js/speaking-engine.js");
-      }
-      const resp = await fetch(meta.file);
-      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      const rawHtml = await resp.text();
-      if (myToken !== ctx.activeRenderToken) return;
-      const doc = new DOMParser().parseFromString(rawHtml, "text/html");
-      const art = doc.querySelector("article.lesson-article");
-      if (!art) throw new Error("No se encontró el contenido de la lección.");
-      art.querySelectorAll('nav[aria-label="Navegación entre lecciones"]').forEach((n) => n.remove());
-      els.article.innerHTML = art.innerHTML;
-      if (window.ReadBook && typeof window.ReadBook.mountLesson === "function") {
-        window.ReadBook.mountLesson(meta.lessonId, () => {
-          PyBook.nav.renderSidebar();
-          PyBook.progress.updateProgressUI();
-        });
-      }
-      if (track === "listening") {
-        window.ReadBookListening?.mount?.(els.article, () => {
-          PyBook.nav.renderSidebar();
-          PyBook.progress.updateProgressUI();
-        });
-      } else if (track === "speaking") {
-        window.ReadBookSpeaking?.mount?.(els.article, () => {
-          PyBook.nav.renderSidebar();
-          PyBook.progress.updateProgressUI();
-        });
-      }
-      PyBook.progress.updateProgressUI();
-      window.scrollTo({ top: 0, behavior: "auto" });
-      PyBook.nav.closeMobileSidebar();
-      PyBook.announce(`Lección cargada: ${meta.title}`);
-    } catch (err) {
-      if (myToken !== ctx.activeRenderToken) return;
-      setSafeHtml(
-        els.article,
-        html`<div class="module-load-error" role="alert">
-          <p>No se pudo cargar la lección de inglés (${err?.message || String(err)}).</p>
-          <button type="button" class="module-retry-btn" data-retry-chapter="${meta.id}">Reintentar</button>
-        </div>`
-      );
-    }
-  }
-
-
   function wireProjectReviewKit(article) {
     if (!article) return;
     const kit = article.querySelector(".project-review-kit");
@@ -616,17 +487,13 @@
       ctx.currentChapterId = chapterId;
       document.body.dataset.course = "python";
       const isGloss = chapterId === "glosario";
-      if (els.headerBreadcrumb) {
-        els.headerBreadcrumb.textContent = isGloss ? "Glosario contextual" : "Mi progreso";
-      }
       document.title = (isGloss ? "Glosario contextual" : "Mi progreso") + " — LibroInteractivo";
-      if (els.completeBtn) els.completeBtn.classList.add("hidden");
-      if (els.prevBtn) els.prevBtn.disabled = true;
-      if (els.nextBtn) els.nextBtn.disabled = true;
-      if (isGloss && PyBook.glossary?.renderPage) {
-        PyBook.glossary.renderPage(els.article);
-      } else if (!isGloss && PyBook.competencies?.renderPage) {
-        PyBook.competencies.renderPage(els.article);
+      if (isGloss) {
+        await PyBook.ensureGlossary?.();
+        if (!signal.aborted) PyBook.glossary?.renderPage?.(els.article);
+      } else {
+        await Promise.all([PyBook.ensureCompetencies?.(), PyBook.ensureBackup?.()]);
+        if (!signal.aborted) PyBook.competencies?.renderPage?.(els.article);
       }
       PyBook.nav.closeMobileSidebar();
       PyBook.nav.renderSidebar();
@@ -667,19 +534,19 @@
       const inglesLessons = ctx.inglesLessons || [];
       const inglesIdx = inglesLessons.findIndex((l) => l.id === chapterId);
       if (inglesIdx >= 0) {
-        await renderInglesChapter(inglesLessons[inglesIdx], inglesLessons, inglesIdx, myToken);
+        await PyBook.ensureInglesRoute(); await PyBook._renderInglesChapter(inglesLessons[inglesIdx], inglesLessons, inglesIdx, myToken);
         return;
       }
       const listeningLessons = ctx.listeningLessons || [];
       const listeningIdx = listeningLessons.findIndex((l) => l.id === chapterId);
       if (listeningIdx >= 0) {
-        await renderInglesChapter(listeningLessons[listeningIdx], listeningLessons, listeningIdx, myToken);
+        await PyBook.ensureInglesRoute(); await PyBook._renderInglesChapter(listeningLessons[listeningIdx], listeningLessons, listeningIdx, myToken);
         return;
       }
       const speakingLessons = ctx.speakingLessons || [];
       const speakingIdx = speakingLessons.findIndex((l) => l.id === chapterId);
       if (speakingIdx >= 0) {
-        await renderInglesChapter(speakingLessons[speakingIdx], speakingLessons, speakingIdx, myToken);
+        await PyBook.ensureInglesRoute(); await PyBook._renderInglesChapter(speakingLessons[speakingIdx], speakingLessons, speakingIdx, myToken);
         return;
       }
       ctx.currentChapterId = chapterId;
@@ -784,21 +651,28 @@
     });
 
     clearWidgetTimers();
+    const widgetKeys = Array.isArray(chapterMeta.widgets) ? chapterMeta.widgets : [];
+    const hasPlaygrounds = Boolean(els.article.querySelector(".code-playground, .exercise-mount"));
+    const hasExercises = Boolean(els.article.querySelector(".exercise-mount"));
+    const hasCodeBlocks = Boolean(els.article.querySelector(".code-block"));
+    const hasQuizOrLeitner = Boolean(els.article.querySelector(".quiz-question, #eval-leitner-widget"));
+    const preloads = [];
+    if ((hasCodeBlocks || hasPlaygrounds || widgetKeys.length) && PyBook.ensureHighlighter) preloads.push(PyBook.ensureHighlighter());
+    if (hasPlaygrounds && PyBook.ensurePyodideRuntime) preloads.push(PyBook.ensurePyodideRuntime());
+    if (hasExercises && PyBook.ensureJudge) preloads.push(PyBook.ensureJudge());
+    if (preloads.length) await Promise.all(preloads);
+    if (myToken !== ctx.activeRenderToken) return;
+
     enhanceCodeBlocks();
     enhancePredictBoxes();
     enhanceCodePlaygrounds(signal);
     if (typeof PyBook.enhanceExerciseJudges === "function") {
       PyBook.enhanceExerciseJudges();
     }
-    if (
-      chapter.id !== "portada" &&
-      els.article.querySelector(".code-playground, .exercise-mount") &&
-      typeof PyBook.ensurePyodide === "function"
-    ) {
+    if (chapter.id !== "portada" && hasPlaygrounds && typeof PyBook.ensurePyodide === "function") {
       PyBook.ensurePyodide().catch(() => {});
     }
-    const widgetKeys = Array.isArray(chapterMeta.widgets) ? chapterMeta.widgets : [];
-    if (widgetKeys.length && typeof PyBook.ensureWidgets === "function") {
+    if ((widgetKeys.length || hasQuizOrLeitner) && typeof PyBook.ensureWidgets === "function") {
       try {
         await PyBook.ensureWidgets(widgetKeys);
       } catch (err) {
@@ -822,7 +696,10 @@
     if (typeof window.initEvalLeitnerWidget === "function") window.initEvalLeitnerWidget();
     if (typeof PyBook.initQuiz === "function") PyBook.initQuiz();
     PyBook.theme?.applyAdvancedCollapse?.(els.article);
-    PyBook.glossary?.enhanceArticle?.(els.article);
+    if (chapter.id !== "portada") {
+      if (PyBook.glossary?.enhanceArticle) PyBook.glossary.enhanceArticle(els.article);
+      else PyBook.ensureGlossary?.().then(() => { if (!signal.aborted) PyBook.glossary?.enhanceArticle?.(els.article); }).catch(() => {});
+    }
     wireProjectReviewKit(els.article);
     PyBook.mexam?.enhanceExam?.(els.article, chapter.id);
     PyBook.progress.updateProgressUI();
@@ -851,12 +728,13 @@
     }
   }
 
+  PyBook._loadInglesScript = loadInglesScript;
+  PyBook._clearWidgetTimers = clearWidgetTimers;
+  PyBook._initArticleDelegation = initArticleDelegation;
   PyBook.render = {
     enhancePredictBoxes,
     enhanceCodeBlocks,
     enhanceCodePlaygrounds,
-    ensureInglesAssets,
-    renderInglesChapter,
     renderChapter,
     initArticleDelegation
   };

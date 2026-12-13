@@ -143,9 +143,31 @@
     PyBook.theme.initMotion();
     PyBook.theme.initTheme();
     PyBook.theme.initReadingFov();
-    if (PyBook.backup && typeof PyBook.backup.createUiController === "function") {
-      ctx.backupCtrl = PyBook.backup.createUiController();
-      if (ctx.backupCtrl) ctx.backupCtrl.renderUnavailableBanner();
+    const toolsBox = document.querySelector(".sidebar-tools");
+    if (toolsBox && typeof PyBook.ensureBackup === "function") {
+      const warmBackup = () => PyBook.ensureBackup().catch(() => {});
+      toolsBox.addEventListener("pointerenter", warmBackup, { once: true });
+      toolsBox.addEventListener("focusin", warmBackup, { once: true });
+      for (const id of ["export-progress-btn", "import-progress-btn", "leitner-review-btn", "certificate-btn"]) {
+        const btn = document.getElementById(id);
+        if (btn) {
+          btn.addEventListener("click", (e) => {
+            if (!ctx.backupCtrl) {
+              e.preventDefault();
+              PyBook.ensureBackup().then(() => btn.click()).catch(() => {});
+            }
+          });
+        }
+      }
+      const needsIdleBackup =
+        !PyBook.storage?.isAvailable?.() ||
+        PyBook.storage.get(PyBook.storage.KEYS.SOLVED_EXERCISES.key, []).length >= 5 ||
+        Boolean(PyBook.storage.get(PyBook.storage.KEYS.BACKUP_META.key, null));
+      if (needsIdleBackup) {
+        const run = () => PyBook.ensureBackup().catch(() => {});
+        if (typeof window.requestIdleCallback === "function") window.requestIdleCallback(run, { timeout: 2500 });
+        else setTimeout(run, 1200);
+      }
     }
     initPomodoroLazy();
     PyBook.nav.renderSidebar();

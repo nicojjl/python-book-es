@@ -26,7 +26,26 @@ export function getLazyAssetList(manifest) {
   }
   if (manifest.extraExerciseFile) set.add(manifest.extraExerciseFile);
   for (const wf of Object.values(manifest.widgetFiles || {})) set.add(wf);
-  for (const extra of ["css/pomodoro.css", "js/pomodoro/logic.js", "js/pomodoro/ui.js"]) {
+  for (const extra of [
+    "css/pomodoro.css",
+    "js/pomodoro/logic.js",
+    "js/pomodoro/ui.js",
+    "js/certamen-access.js",
+    "js/certamen-session.js",
+    "js/certamen-grade.js",
+    "js/certamen-route.js",
+    "js/ingles-route.js",
+    "js/eval.js",
+    "js/backup.js",
+    "js/glossary.js",
+    "js/competencies.js",
+    "js/widgets/core.js",
+    "js/algo-sorter-logic.js",
+    "js/highlighter.js",
+    "js/hints-logic.js",
+    "js/judge.js",
+    "js/pyodide.js",
+  ]) {
     if (fs.existsSync(path.join(ROOT, extra))) set.add(extra);
   }
   if (fs.existsSync(path.join(ROOT, "data/search-index.json"))) {

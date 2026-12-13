@@ -802,8 +802,11 @@
           const allTestsOk = testResults.every((r) => r.passed);
           const allAstOk = astResults.every((r) => r.ok);
 
+          const _ok = Boolean(allTestsOk && allAstOk);
           if (PyBook.backup && typeof PyBook.backup.recordLeitner === "function") {
-            PyBook.backup.recordLeitner(`ej:${ex.id}`, Boolean(allTestsOk && allAstOk));
+            PyBook.backup.recordLeitner(`ej:${ex.id}`, _ok);
+          } else if (typeof PyBook.ensureBackup === "function") {
+            PyBook.ensureBackup().then(() => PyBook.backup?.recordLeitner?.(`ej:${ex.id}`, _ok)).catch(() => {});
           }
           if (allTestsOk && allAstOk) {
             markExerciseSolved(ex.id);

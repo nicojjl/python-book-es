@@ -330,7 +330,13 @@
   }
 
   PyBook.escapeHtml = escapeHtml;
-  PyBook.html = html;
+  if (typeof PyBook.html === "function" && typeof PyBook.raw === "function") {
+    for (const h of ["python", "codeMessage", "exerciseText"]) {
+      PyBook.html[h] = (value) => PyBook.raw(html[h](value));
+    }
+  } else {
+    PyBook.html = html;
+  }
   PyBook.highlightPython = highlightPython;
   PyBook.autoResizeTextarea = autoResizeTextarea;
   PyBook.setupHighlightedEditor = setupHighlightedEditor;

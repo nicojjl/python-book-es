@@ -461,7 +461,7 @@
           const optFeedback = selectedOpt?.dataset.feedback || selected?.dataset.feedback || "";
 
           const isCorrectAns = Boolean(selected && selected.value === expected);
-          if (selected && PyBook.backup && typeof PyBook.backup.recordLeitner === "function") {
+          if (selected) {
             const activeChapter =
               (typeof window !== "undefined" && window.location && window.location.hash
                 ? window.location.hash.replace(/^#/, "")
@@ -471,7 +471,11 @@
               qEl.id ||
               (qEl.dataset.lesson ? `${qEl.dataset.lesson}-p${qIdx + 1}` : `p${qIdx + 1}`);
             const qCardId = `quiz:${activeChapter}:${rawQId}`;
-            PyBook.backup.recordLeitner(qCardId, isCorrectAns);
+            if (PyBook.backup && typeof PyBook.backup.recordLeitner === "function") {
+              PyBook.backup.recordLeitner(qCardId, isCorrectAns);
+            } else if (typeof PyBook.ensureBackup === "function") {
+              PyBook.ensureBackup().then(() => PyBook.backup?.recordLeitner?.(qCardId, isCorrectAns)).catch(() => {});
+            }
           }
 
           if (isCorrectAns) {

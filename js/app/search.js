@@ -3,13 +3,6 @@
 
   const PyBook = (window.PyBook = window.PyBook || {});
 
-  function normalizeSearchText(str) {
-    return String(str || "")
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase();
-  }
-
   function findNormalizedRange(text, normQuery) {
     if (!normQuery) return null;
     const raw = String(text || "");
@@ -262,7 +255,6 @@
   }
 
   PyBook.search = {
-    normalizeSearchText,
     findNormalizedRange,
     highlightMatch,
     initSearch

@@ -202,11 +202,11 @@ Alcance: `app.js` y todos los JavaScript bajo `js/`, incluidos `js/widgets/`. Se
 
 
 
-| `js/judge.js:389` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:4f711af73be0bc9fd4eb --> |
-| `js/judge.js:898` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:4c2a8f54cb042a8c8282 --> |
+| `js/judge.js:389` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:db53cba20d0b9c941cb3 --> |
+| `js/judge.js:898` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:d8119cdba2135cec3fc1 --> |
 
 
 
-| `js/app/render.js:487` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:a2d065dad4056ca1ad7b --> |
-| `js/app/render.js:780` | A | HTML propio compilado desde las lecciones. La ruta de práctica de Inglés y el enlace al certamen usan nodos DOM. <!-- revisión:209e756fa4d5cb3a696b --> |
+| `js/ingles-route.js:101` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:989f7adf5544959d155a --> |
+| `js/app/render.js:647` | A | HTML propio compilado desde las lecciones. La ruta de práctica de Inglés y el enlace al certamen usan nodos DOM. <!-- revisión:4ea697e4c1099a7a5e5b --> |
 | `js/mexam.js:142` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:23eff8077f0634e785a9 --> |

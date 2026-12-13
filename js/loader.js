@@ -80,14 +80,30 @@
   }
 
 
+  const groupPromises = new Map();
+  function ensureGroup(key, files, after) {
+    if (groupPromises.has(key)) return groupPromises.get(key);
+    const p = Promise.all(files.map((f) => loadScript(f)))
+      .then(() => (after ? after() : undefined))
+      .catch((err) => {
+        groupPromises.delete(key);
+        throw err;
+      });
+    groupPromises.set(key, p);
+    return p;
+  }
+
   function ensureWidgets(widgetKeys) {
     const keys = Array.isArray(widgetKeys) ? widgetKeys : [];
-    if (!keys.length) return Promise.resolve();
     const manifest = getManifest();
     const widgetFiles = manifest.widgetFiles || {};
-    const files = keys
-      .map((k) => widgetFiles[k])
-      .filter((f) => Boolean(f));
+    const files = [];
+    if (!PyBook.widgets) files.push("js/widgets/core.js");
+    if (keys.includes("mod0") && !PyBook.AlgoSorterLogic) files.push("js/algo-sorter-logic.js");
+    for (const k of keys) {
+      if (widgetFiles[k]) files.push(widgetFiles[k]);
+    }
+    if (!files.length) return Promise.resolve();
     return Promise.all(files.map((f) => loadScript(f)));
   }
 
@@ -168,6 +184,24 @@
 
   PyBook.ensureModule = ensureModule;
   PyBook.ensureWidgets = ensureWidgets;
+  PyBook.ensureHighlighter = () => (PyBook.highlightPython ? Promise.resolve() : ensureGroup("hl", ["js/highlighter.js"]));
+  PyBook.ensurePyodideRuntime = () => (PyBook.ensurePyodide ? Promise.resolve() : ensureGroup("py", ["js/pyodide.js"]));
+  PyBook.ensureJudge = () => (PyBook.enhanceExerciseJudges ? Promise.resolve() : ensureGroup("jd", ["js/hints-logic.js", "js/judge.js"]));
+  PyBook.ensureGlossary = () => (PyBook.glossary ? Promise.resolve() : ensureGroup("gl", ["js/glossary.js"]));
+  PyBook.ensureCompetencies = () => (PyBook.competencies ? Promise.resolve() : ensureGroup("co", ["js/competencies.js"]));
+  PyBook.ensureCertamen = () => (PyBook._renderCertamenRoute && PyBook.certamenAccess && PyBook.certamenSession && PyBook.certamenGrade ? Promise.resolve() : ensureGroup("ce", ["js/certamen-access.js", "js/certamen-session.js", "js/certamen-grade.js", "js/certamen-route.js"]));
+  PyBook.ensureInglesRoute = () => (PyBook._renderInglesChapter ? Promise.resolve() : ensureGroup("ir", ["js/ingles-route.js"]));
+  PyBook.ensureBackup = () => {
+    const ctrl = PyBook._ctx?.backupCtrl;
+    if (ctrl) return Promise.resolve(ctrl);
+    return ensureGroup("bk", ["js/eval.js", "js/backup.js"], () => {
+      if (PyBook._ctx && !PyBook._ctx.backupCtrl && PyBook.backup?.createUiController) {
+        PyBook._ctx.backupCtrl = PyBook.backup.createUiController();
+        PyBook._ctx.backupCtrl?.renderUnavailableBanner();
+      }
+      return PyBook._ctx?.backupCtrl;
+    });
+  };
   PyBook.ensurePomodoro = ensurePomodoro;
   PyBook.ensureAllModules = ensureAllModules;
   PyBook.getChapterData = getChapterData;
