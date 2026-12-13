@@ -29,6 +29,12 @@ jobs:
       - name: Ejecutar suite completa (npm test)
         run: npm test
 
+      - name: Verificar que npm run build no deja cambios sin commitear
+        run: |
+          npm run build
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
+
   browser:
     name: Prueba de navegador (Chromium)
 
