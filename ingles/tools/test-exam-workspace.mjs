@@ -14,6 +14,7 @@ import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const STORAGE_CODE = fs.readFileSync(path.join(ROOT, "ingles/js/storage.js"), "utf8");
 const BANK_CODE = fs.readFileSync(path.join(ROOT, "ingles/js/exam-bank.js"), "utf8");
 const PART5_CODE = fs.readFileSync(path.join(ROOT, "ingles/js/exam-reading-part5.js"), "utf8");
 const WORKSPACE_CODE = fs.readFileSync(path.join(ROOT, "ingles/js/exam-workspace.js"), "utf8");
@@ -181,11 +182,20 @@ function createMockDOM() {
   return { document, appEl, themeEl };
 }
 
-function mountWorkspace({ storageStore = {}, initialTime = 1_700_000_000_000 } = {}) {
+function mountWorkspace({
+  storageStore = {},
+  initialTime = 1_700_000_000_000,
+  blockStorage = false,
+  quotaOnWrite = false,
+  recSupported = false,
+} = {}) {
   const { document, appEl } = createMockDOM();
   let now = initialTime;
   let nextTimerId = 1;
   const intervals = new Map();
+  const windowListeners = {};
+  let voiceCancelCount = 0;
+  let recDestroyCount = 0;
 
   class MockDate extends Date {
     constructor(...args) {
@@ -197,14 +207,26 @@ function mountWorkspace({ storageStore = {}, initialTime = 1_700_000_000_000 } =
   }
 
   const localStorage = {
-    getItem: (k) => (Object.prototype.hasOwnProperty.call(storageStore, k) ? storageStore[k] : null),
-    setItem: (k, v) => { storageStore[k] = String(v); },
-    removeItem: (k) => { delete storageStore[k]; },
+    getItem: (k) => {
+      if (blockStorage) throw new Error("SecurityError: storage blocked");
+      return Object.prototype.hasOwnProperty.call(storageStore, k) ? storageStore[k] : null;
+    },
+    setItem: (k, v) => {
+      if (blockStorage) throw new Error("SecurityError: storage blocked");
+      if (quotaOnWrite && k === "readbook_exam_practice_v1") {
+        throw new Error("QuotaExceededError");
+      }
+      storageStore[k] = String(v);
+    },
+    removeItem: (k) => {
+      if (blockStorage) throw new Error("SecurityError: storage blocked");
+      delete storageStore[k];
+    },
   };
 
   const sandbox = {
     document,
-    location: { search: "" },
+    location: { search: "", href: "https://example.test/ingles/examenes/index.html" },
     URLSearchParams,
     localStorage,
     Date: MockDate,
@@ -216,8 +238,18 @@ function mountWorkspace({ storageStore = {}, initialTime = 1_700_000_000_000 } =
     clearInterval: (id) => {
       intervals.delete(id);
     },
-    ReadBookVoices: { cancelAll() {}, speakText: () => ({}) },
-    ReadBookSpeechRec: { isSupported: () => false },
+    ReadBookVoices: {
+      cancelAll() { voiceCancelCount++; },
+      speakText: () => ({}),
+    },
+    ReadBookSpeechRec: {
+      isSupported: () => recSupported,
+      createRecognizer: () => ({
+        start() {},
+        stop() {},
+        destroy() { recDestroyCount++; },
+      }),
+    },
     Map,
     Set,
     Array,
@@ -228,10 +260,13 @@ function mountWorkspace({ storageStore = {}, initialTime = 1_700_000_000_000 } =
     Math,
     MutationObserver: class { observe() {} disconnect() {} },
     ResizeObserver: class { observe() {} disconnect() {} },
-    addEventListener() {},
+    addEventListener(ev, fn) {
+      (windowListeners[ev] = windowListeners[ev] || []).push(fn);
+    },
   };
   sandbox.window = sandbox;
 
+  vm.runInNewContext(STORAGE_CODE, sandbox, { filename: "ingles/js/storage.js" });
   vm.runInNewContext(BANK_CODE, sandbox, { filename: "ingles/js/exam-bank.js" });
   vm.runInNewContext(PART5_CODE, sandbox, { filename: "ingles/js/exam-reading-part5.js" });
   vm.runInNewContext(WORKSPACE_CODE, sandbox, { filename: "ingles/js/exam-workspace.js" });
@@ -280,6 +315,10 @@ function mountWorkspace({ storageStore = {}, initialTime = 1_700_000_000_000 } =
       for (const { fn } of intervals.values()) fn();
     },
     activeIntervalCount: () => intervals.size,
+    dispatchWindow: (ev, eventObj = {}) => {
+      for (const fn of windowListeners[ev] || []) fn(eventObj);
+    },
+    getCleanupCounts: () => ({ voiceCancelCount, recDestroyCount }),
     findButtons,
     clickButton,
     setInput,
@@ -501,6 +540,221 @@ console.log("=== TEST DE EXAM-WORKSPACE.JS ===");
   ctxLegacy.clickButton("Continuar Versión A");
   assert.ok(ctxLegacy.appEl.textContent.includes("Pregunta 5 de 12"));
   console.log("  ✅ Reanudación sin contentRevision=1 mantiene flujo legado de 12 preguntas (spec.read)");
+}
+
+
+// 6. Reglas detalladas de grade(): punto/coma final, mayúsculas, apóstrofos, espacios dobles, contracciones declaradas y rechazo de parciales
+{
+  // 6a. Punto final, coma final y espacios dobles en Cloze y Transform
+  const ctx = mountWorkspace();
+  ctx.selectModeAndLevel("Use of English", "C2");
+  ctx.clickButton("Iniciar Versión A");
+  ctx.clickButton("Empezar certamen");
+  const spec = ctx.sandbox.ReadBookExamBank.C2[0];
+  // 0: Grammar MC
+  ctx.appEl.querySelectorAll("input").filter((r) => r.type === "radio")[spec.grammar[2]].click();
+  ctx.clickButton("Siguiente");
+  // 1: Cloze con punto final y espacios dobles
+  ctx.setInput("  " + spec.cloze[1].split("|")[0].toUpperCase() + ".  ");
+  ctx.clickButton("Siguiente");
+  // 2: Formation con coma final
+  ctx.setInput(spec.formation[2] + ",");
+  ctx.clickButton("Siguiente");
+  // 3: Transform con espacios dobles y punto final
+  ctx.setInput(spec.transform[3][0].replace(/\s+/g, "   ") + ".");
+  ctx.clickButton("Entregar");
+  assert.ok(ctx.appEl.textContent.includes("4 de 4 respuestas objetivas correctas"));
+  console.log("  ✅ grade() ignora punto/coma final, mayúsculas y espacios dobles");
+
+  // 6b. Rechazo de respuestas parciales y contracciones no declaradas
+  const ctxPartial = mountWorkspace();
+  ctxPartial.selectModeAndLevel("Use of English", "C2");
+  ctxPartial.clickButton("Iniciar Versión A");
+  ctxPartial.clickButton("Empezar certamen");
+  ctxPartial.appEl.querySelectorAll("input").filter((r) => r.type === "radio")[spec.grammar[2]].click();
+  ctxPartial.clickButton("Siguiente");
+  ctxPartial.setInput(spec.cloze[1].split("|")[0] + " extra"); // parcial/extra
+  ctxPartial.clickButton("Siguiente");
+  ctxPartial.setInput(spec.formation[2].slice(0, -1)); // parcial
+  ctxPartial.clickButton("Siguiente");
+  ctxPartial.setInput(spec.transform[3][0].split(" ").slice(0, -1).join(" ")); // parcial
+  ctxPartial.clickButton("Entregar");
+  assert.ok(ctxPartial.appEl.textContent.includes("1 de 4 respuestas objetivas correctas"));
+  console.log("  ✅ grade() rechaza respuestas parciales");
+
+  // 6c. Contracciones aceptadas SOLO si están declaradas en expected (C1-B declara wasn't; C1-C no declara I'd)
+  const ctxContraction = mountWorkspace();
+  const c1B = ctxContraction.sandbox.ReadBookExamBank.C1[1];
+  assert.ok(c1B.transform[3].includes("wasn't until she checked"));
+  ctxContraction.selectModeAndLevel("Use of English", "C1");
+  ctxContraction.clickButton("Iniciar Versión B");
+  ctxContraction.clickButton("Empezar certamen");
+  ctxContraction.appEl.querySelectorAll("input").filter((r) => r.type === "radio")[c1B.grammar[2]].click();
+  ctxContraction.clickButton("Siguiente");
+  ctxContraction.setInput(c1B.cloze[1].split("|")[0]);
+  ctxContraction.clickButton("Siguiente");
+  ctxContraction.setInput(c1B.formation[2]);
+  ctxContraction.clickButton("Siguiente");
+  ctxContraction.setInput("WASN’T UNTIL SHE CHECKED.");
+  ctxContraction.clickButton("Entregar");
+  assert.ok(ctxContraction.appEl.textContent.includes("4 de 4 respuestas objetivas correctas"));
+
+  const ctxNoContraction = mountWorkspace();
+  const c1C = ctxNoContraction.sandbox.ReadBookExamBank.C1[2];
+  assert.deepEqual(Array.from(c1C.transform[3]), ["wish i had turned"]);
+  ctxNoContraction.selectModeAndLevel("Use of English", "C1");
+  ctxNoContraction.clickButton("Iniciar Versión C");
+  ctxNoContraction.clickButton("Empezar certamen");
+  ctxNoContraction.appEl.querySelectorAll("input").filter((r) => r.type === "radio")[c1C.grammar[2]].click();
+  ctxNoContraction.clickButton("Siguiente");
+  ctxNoContraction.setInput(c1C.cloze[1].split("|")[0]);
+  ctxNoContraction.clickButton("Siguiente");
+  ctxNoContraction.setInput(c1C.formation[2]);
+  ctxNoContraction.clickButton("Siguiente");
+  ctxNoContraction.setInput("wish I'd turned"); // contracción NO declarada en expected
+  ctxNoContraction.clickButton("Entregar");
+  assert.ok(ctxNoContraction.appEl.textContent.includes("3 de 4 respuestas objetivas correctas"));
+  console.log("  ✅ grade() acepta contracciones solo si están declaradas en expected");
+}
+
+// 7. Dos pestañas abiertas con el mismo intento (sincronización y no sobrescribir otras claves)
+{
+  const sharedStore = {};
+  const tabA = mountWorkspace({ storageStore: sharedStore });
+  const tabB = mountWorkspace({ storageStore: sharedStore });
+
+  tabA.selectModeAndLevel("Listening", "A1");
+  tabA.clickButton("Iniciar Versión A");
+  tabA.clickButton("Empezar certamen");
+
+  // Tab B ve el intento activo tras el evento storage del navegador
+  tabB.selectModeAndLevel("Listening", "A1");
+  tabB.dispatchWindow("storage", {
+    key: "readbook_exam_practice_v1",
+    newValue: sharedStore.readbook_exam_practice_v1,
+  });
+  tabB.clickButton("Continuar Versión A");
+
+  // Tab A reproduce audio 2 veces y entrega
+  tabA.clickButton(/Escuchar audio/);
+  tabA.clickButton(/Escuchar audio/);
+  const a1Spec = tabA.sandbox.ReadBookExamBank.A1[0];
+  tabA.appEl.querySelectorAll("input").filter((r) => r.type === "radio")[a1Spec.listen[3]].click();
+  tabA.clickButton("Siguiente");
+  tabA.setInput(a1Spec.listen[5][0]);
+  tabA.clickButton("Entregar");
+  tabA.clickButton("Guardar práctica revisada");
+
+  // Simula el evento storage en Tab B
+  tabB.dispatchWindow("storage", {
+    key: "readbook_exam_practice_v1",
+    newValue: sharedStore.readbook_exam_practice_v1,
+  });
+  assert.ok(tabB.appEl.textContent.includes("Versión completada."), "Tab B debe sincronizarse a review() al completarse en Tab A");
+  console.log("  ✅ Dos pestañas abiertas sincronizan estado via evento storage sin sobrescribir");
+}
+
+// 8. Almacenamiento bloqueado y almacenamiento lleno (QuotaExceededError)
+{
+  const blockedCtx = mountWorkspace({ blockStorage: true });
+  blockedCtx.selectModeAndLevel("Reading", "A1");
+  blockedCtx.clickButton("Iniciar Versión A");
+  blockedCtx.clickButton("Empezar certamen");
+  blockedCtx.setInput("test");
+  assert.ok(blockedCtx.appEl.textContent.includes("A1 · Versión A"), "Con storage bloqueado la sesión sigue funcionando en memoria");
+
+  const quotaCtx = mountWorkspace({ quotaOnWrite: true });
+  quotaCtx.selectModeAndLevel("Use of English", "B2");
+  quotaCtx.clickButton("Iniciar Versión A");
+  quotaCtx.clickButton("Empezar certamen");
+  quotaCtx.clickButton("Siguiente"); // Cloze input
+  quotaCtx.setInput("since");
+  assert.equal(
+    quotaCtx.appEl.querySelector("[data-exam-notice]").textContent,
+    "El navegador no pudo guardar el borrador.",
+    "QuotaExceededError debe avisar al usuario"
+  );
+  console.log("  ✅ Almacenamiento bloqueado funciona en memoria y cuota llena muestra aviso");
+}
+
+// 9. Pulsar "Entregar" con preguntas vacías dentro de un grupo Parte 5
+{
+  const ctx = mountWorkspace();
+  ctx.selectModeAndLevel("Reading", "B2");
+  ctx.clickButton("Iniciar Versión A");
+  ctx.clickButton("Empezar certamen");
+  const paper = ctx.sandbox.ReadBookPartFive.B2[0];
+  const fieldsets = ctx.appEl.querySelectorAll("fieldset");
+  // Responde 5 de 6, dejando la pregunta 3 (índice 2) vacía
+  for (let i = 0; i < 6; i++) {
+    if (i === 2) continue;
+    const radios = fieldsets[i].querySelectorAll("input").filter((r) => r.type === "radio");
+    radios[paper.questions[i][2]].click();
+  }
+  ctx.clickButton("Entregar");
+  assert.equal(
+    ctx.appEl.querySelector("[data-exam-notice]").textContent,
+    "Completa todas las preguntas y tareas antes de entregar."
+  );
+  assert.ok(ctx.appEl.textContent.includes("5 de 6 respondidas"));
+  console.log("  ✅ Entregar con pregunta vacía dentro de Parte 5 mantiene grupo y muestra aviso");
+}
+
+// 10. Reproducir audio dos veces y recargar conserva límite de 2 escuchas
+{
+  const store = {};
+  const ctx1 = mountWorkspace({ storageStore: store });
+  ctx1.selectModeAndLevel("Listening", "A1");
+  ctx1.clickButton("Iniciar Versión A");
+  ctx1.clickButton("Empezar certamen");
+  const play1 = ctx1.findButtons(/Escuchar audio/)[0];
+  assert.equal(play1.textContent, "Escuchar audio · 2 disponibles");
+  play1.click();
+  assert.equal(ctx1.findButtons(/Escuchar audio/)[0].textContent, "Escuchar audio · 1 disponible");
+  ctx1.findButtons(/Escuchar audio/)[0].click();
+  const exhausted = ctx1.findButtons(/Dos escuchas utilizadas/)[0];
+  assert.ok(exhausted && exhausted.disabled, "Tras 2 escuchas el botón debe deshabilitarse");
+
+  // Recarga
+  const ctx2 = mountWorkspace({ storageStore: store });
+  ctx2.selectModeAndLevel("Listening", "A1");
+  ctx2.clickButton("Continuar Versión A");
+  const afterReload = ctx2.findButtons(/Dos escuchas utilizadas/)[0];
+  assert.ok(afterReload && afterReload.disabled, "Tras recargar debe seguir en Dos escuchas utilizadas");
+  console.log("  ✅ Reproducir audio dos veces y recargar conserva botón deshabilitado");
+}
+
+// 11. stop() limpia temporizador, síntesis de voz y micrófono en todas las salidas
+{
+  const ctx = mountWorkspace({ recSupported: true });
+  ctx.selectModeAndLevel("Simulacro completo", "A1");
+  ctx.clickButton("Iniciar Versión A");
+  ctx.setDuration(10);
+  ctx.clickButton("Empezar certamen");
+  assert.equal(ctx.activeIntervalCount(), 1);
+  // Navegar a Speaking para activar micrófono
+  ctx.clickButton("Speaking");
+  ctx.clickButton("Grabar respuesta");
+  const before = ctx.getCleanupCounts();
+  // Salir al catálogo
+  ctx.clickButton("Volver al catálogo");
+  assert.equal(ctx.activeIntervalCount(), 0, "catalog() debe limpiar el temporizador");
+  const afterCatalog = ctx.getCleanupCounts();
+  assert.ok(afterCatalog.voiceCancelCount > before.voiceCancelCount, "catalog() debe cancelar TTS");
+  assert.ok(afterCatalog.recDestroyCount > before.recDestroyCount, "catalog() debe destruir recognizer");
+
+  // Reabrir y probar pagehide
+  ctx.clickButton("Continuar Versión A");
+  ctx.clickButton("Speaking");
+  ctx.clickButton("Grabar respuesta");
+  assert.equal(ctx.activeIntervalCount(), 1);
+  const beforePagehide = ctx.getCleanupCounts();
+  ctx.dispatchWindow("pagehide");
+  assert.equal(ctx.activeIntervalCount(), 0, "pagehide debe limpiar el temporizador");
+  const afterPagehide = ctx.getCleanupCounts();
+  assert.ok(afterPagehide.voiceCancelCount > beforePagehide.voiceCancelCount, "pagehide debe cancelar TTS");
+  assert.ok(afterPagehide.recDestroyCount > beforePagehide.recDestroyCount, "pagehide debe destruir recognizer");
+  console.log("  ✅ stop() limpia temporizador, TTS y micrófono en todas las salidas");
 }
 
 console.log("✅ test-exam-workspace OK (todas las pruebas pasaron).");

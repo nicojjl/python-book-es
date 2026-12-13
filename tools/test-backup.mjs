@@ -274,4 +274,40 @@ assert.deepEqual(JSON.parse(JSON.stringify(enStorage.getSpeakingCompleted())), [
 assert.equal(enStorage.getSpeakingStats()["speaking-a1-u1-l1"].bestScore, 88);
 console.log("  ✅ Respaldo de Inglés incluye SPEAKING_COMPLETED y SPEAKING_STATS");
 
-console.log("\n✅ 8/8 pruebas unitarias de respaldo proactivo, enlaces Leitner, Speaking y simetría pasaron.");
+// 9. Respaldo de ReadBook Exam Practice (readbook_exam_practice_v1): exportar, limpiar, importar y validar
+const origExamPractice = {
+  "B2-A": {
+    status: "passed",
+    answers: ["C", "only", "legitimacy"],
+    plays: 2,
+    index: 0,
+    contentRevision: 1,
+    attempts: 1,
+    deadline: null,
+  },
+};
+enStorage.set(enStorage.KEYS.EXAM_PRACTICE.key, origExamPractice);
+const enExamSnap = enEval.exportProgressSnapshot(enAdapter);
+enStorage.clearGroups("progress");
+assert.equal(enStorage.get(enStorage.KEYS.EXAM_PRACTICE.key, null), null);
+assert.equal(enEval.importProgressSnapshot(enExamSnap, enAdapter).ok, true);
+assert.deepEqual(
+  JSON.parse(JSON.stringify(enStorage.get(enStorage.KEYS.EXAM_PRACTICE.key))),
+  origExamPractice,
+  "EXAM_PRACTICE debe restaurarse tras exportar → limpiar → importar"
+);
+
+const parsedSnap = JSON.parse(enExamSnap);
+const badExamStatus = JSON.stringify({
+  ...parsedSnap,
+  examPractice: { "B2-A": { status: "unknown", answers: [] } },
+});
+assert.equal(enEval.importProgressSnapshot(badExamStatus, enAdapter).ok, false, "Debe rechazar estado de examen inválido");
+const badExamAnswers = JSON.stringify({
+  ...parsedSnap,
+  examPractice: { "B2-A": { status: "active", answers: "not-an-array" } },
+});
+assert.equal(enEval.importProgressSnapshot(badExamAnswers, enAdapter).ok, false, "Debe rechazar answers no array");
+console.log("  ✅ Respaldo de Inglés exporta, importa y valida readbook_exam_practice_v1");
+
+console.log("\n✅ 9/9 pruebas unitarias de respaldo proactivo, enlaces Leitner, Speaking, Exámenes y simetría pasaron.");

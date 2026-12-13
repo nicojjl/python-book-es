@@ -29,6 +29,7 @@
     SPEAKING_COMPLETED: { key: "readbook_speaking_completed_v1", group: "progress", schemaVersion: 1 },
     SPEAKING_STATS: { key: "readbook_speaking_stats_v1", group: "progress", schemaVersion: 1 },
     DIAGNOSTIC: { key: "readbook_diagnostic_v1", group: "progress", schemaVersion: 1 },
+    EXAM_PRACTICE: { key: "readbook_exam_practice_v1", group: "progress", schemaVersion: 1 },
     THEME: { key: "readbook_theme_v1", group: "prefs", schemaVersion: 1 },
     FOV: { key: "readbook_fov_v1", group: "prefs", schemaVersion: 1 },
   });

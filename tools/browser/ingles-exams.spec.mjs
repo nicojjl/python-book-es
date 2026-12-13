@@ -264,3 +264,39 @@ test("Completa una versión B2 de principio a fin en simulacro completo y por de
   await page.getByRole("button", { name: "Volver al catálogo" }).click();
   await expect(picker).toContainText("1 de 3 versiones completadas");
 });
+
+test("Sincroniza dos pestañas abiertas y exige completar Parte 5 antes de entregar", async ({ context, page }) => {
+  await page.goto("/ingles/examenes/index.html");
+  const spec = await page.evaluate(() => window.ReadBookExamBank.B2[0]);
+  const part5 = await page.evaluate(() => window.ReadBookPartFive.B2[0]);
+
+  await page.getByRole("button", { name: "Reading", exact: true }).click();
+  const picker = page.locator(".exam-picker");
+  await picker.getByLabel("Nivel").selectOption("B2");
+  await picker.getByRole("button", { name: "Iniciar Versión B" }).click();
+  await page.getByRole("button", { name: "Empezar certamen" }).click();
+
+  // Responder 5 de 6 en Parte 5 (dejar pregunta 3 vacía) y pulsar Entregar
+  const p5Questions = page.locator(".exam-reading-question");
+  for (let i = 0; i < 6; i++) {
+    if (i === 2) continue;
+    await p5Questions.nth(i).getByRole("radio").nth(part5.questions[i][2]).check();
+  }
+  await page.getByRole("button", { name: "Entregar" }).click();
+  await expect(page.getByRole("status")).toContainText("Completa todas las preguntas y tareas antes de entregar.");
+
+  // Abrir segunda pestaña en el mismo intento
+  const page2 = await context.newPage();
+  await page2.goto("/ingles/examenes/index.html");
+  await page2.getByRole("button", { name: "Reading", exact: true }).click();
+  const picker2 = page2.locator(".exam-picker");
+  await picker2.getByLabel("Nivel").selectOption("B2");
+  await picker2.getByRole("button", { name: "Continuar Versión B" }).click();
+  await expect(page2.getByText("5 de 6 respondidas")).toBeVisible();
+
+  // Completar y entregar en la pestaña 1 -> la pestaña 2 sincroniza automáticamente
+  await p5Questions.nth(2).getByRole("radio").nth(part5.questions[2][2]).check();
+  await page.getByRole("button", { name: "Entregar" }).click();
+  await expect(page2.getByRole("heading", { name: /Resultado · B2 · Versión B/ })).toBeVisible();
+  await page2.close();
+});

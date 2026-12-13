@@ -24,24 +24,36 @@
     C2: { title: "Proficiency", minutes: 45 },
   };
   const integratedGrammar = level => level === "A1" || level === "A2" || level === "B1";
-  const storageKey = "readbook_exam_practice_v1";
-  const normalize = text => text.trim().toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, " ");
+  const store = window.ReadBook?.storage;
+  const storageKey = store?.KEYS?.EXAM_PRACTICE?.key || "readbook_exam_practice_v1";
+  const normalize = text => String(text || "").trim().toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, " ").replace(/[.,]$/, "").trim();
   const heard = new Map();
-  let records = {};
   let selection = null;
   let index = 0;
   let clock = null;
   let recognizer = null;
-  try { records = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch { /* Use session state. */ }
-  if (typeof records !== "object" || Array.isArray(records)) records = {};
+
+  function loadRecords() {
+    const raw = store ? store.get(storageKey, {}) : {};
+    return raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+  }
+
+  let records = loadRecords();
 
   function save() {
-    try {
-      localStorage.setItem(storageKey, JSON.stringify(records));
-      return true;
-    } catch {
-      return false;
+    if (!store) return false;
+    const latest = loadRecords();
+    if (selection && records[selection.key]) {
+      const currentEntry = records[selection.key];
+      const latestEntry = latest[selection.key];
+      if (latestEntry && latestEntry.attempts === currentEntry.attempts) {
+        currentEntry.plays = Math.max(latestEntry.plays || 0, currentEntry.plays || 0);
+      }
+      records = { ...latest, [selection.key]: currentEntry };
+    } else {
+      records = { ...latest, ...records };
     }
+    return store.set(storageKey, records);
   }
 
   function element(tag, text, className) {
@@ -69,6 +81,35 @@
   }
 
   window.addEventListener("pagehide", stop);
+  window.addEventListener("storage", event => {
+    if (event.key !== storageKey) return;
+    const prevStatus = selection ? records[selection.key]?.status : null;
+    const prevPlays = selection ? records[selection.key]?.plays || 0 : 0;
+    records = loadRecords();
+    if (!selection) {
+      if (mode) catalog();
+      return;
+    }
+    const current = attempt();
+    if (!current) {
+      introduction();
+      return;
+    }
+    if (current.status !== "active") {
+      if (prevStatus === "active" || current.status !== prevStatus) {
+        review();
+      }
+      return;
+    }
+    if (current.plays !== prevPlays) {
+      const playBtn = app.querySelector("[data-exam-play]");
+      if (playBtn) {
+        const count = Math.min(current.plays || 0, 2);
+        playBtn.disabled = count >= 2;
+        playBtn.textContent = ["Escuchar audio · 2 disponibles", "Escuchar audio · 1 disponible", "Dos escuchas utilizadas"][count];
+      }
+    }
+  });
   const preferred = window.ReadBook?.storage?.get("readbook_theme_v1");
   if (Array.from(theme.options).some(option => option.value === preferred)) theme.value = preferred;
   document.documentElement.dataset.theme = theme.value;
@@ -186,7 +227,7 @@
         card.append(tags, element("h3", title),
           element("p", full ? "Todas las destrezas · Simulacro completo" : "Práctica de " + mode),
           element("span", status, "exam-version-status"),
-          button(action + " " + title, () => open(level, version, i)));
+          button(action + " " + title, () => openExam(level, version, i)));
         return card;
       }));
     }
@@ -244,7 +285,7 @@
     return mode === "complete" ? items : items.filter(item => item.section === mode);
   }
 
-  function open(level, version, i) {
+  function openExam(level, version, i) {
     stop();
     const spec = bank[level][i];
     const key = keyOf(level, version);
@@ -258,6 +299,7 @@
   }
 
   function introduction() {
+    stop();
     const { level, version, spec } = selection;
     const title = heading(`${level} · Versión ${version}`);
     const duration = element("select");
@@ -297,7 +339,7 @@
     render();
   }
 
-  function clearText() {
+  function statusNotice() {
     const notice = element("p");
     notice.setAttribute("role", "status");
     return notice;
@@ -367,7 +409,7 @@
       prompt.append(text);
     }
     if (item.range) prompt.append(element("p", `Usa de ${item.range[0]} a ${item.range[1]} palabras, incluida la palabra clave sin modificar.`));
-    const notice = clearText();
+    const notice = statusNotice();
     if (item.audio) {
       const audioGuide = element("ul");
       for (const question of items.filter(question => question.audio === item.audio)) {
@@ -388,9 +430,11 @@
           playbackLabel();
         }
       });
+      start.dataset.examPlay = "";
       function playbackLabel() {
-        start.disabled = state.plays >= 2;
-        start.textContent = ["Escuchar audio · 2 disponibles", "Escuchar audio · 1 disponible", "Dos escuchas utilizadas"][state.plays];
+        const count = Math.min(state.plays || 0, 2);
+        start.disabled = count >= 2;
+        start.textContent = ["Escuchar audio · 2 disponibles", "Escuchar audio · 1 disponible", "Dos escuchas utilizadas"][count];
       }
       playbackLabel();
       prompt.append(start);
@@ -515,6 +559,7 @@
 
   function grade(item, value) {
     const normalized = normalize(value || "");
+    if (!normalized) return false;
     if (item.range) {
       const words = normalized.split(" ");
       if (words.length < item.range[0] || words.length > item.range[1] || !words.includes(normalize(item.keyword))) return false;
@@ -545,7 +590,7 @@
     transcript.lastChild.lang = "en";
     const controls = element("div", "", "exam-actions");
     controls.append(button("Volver al catálogo", catalog));
-    const outcome = clearText();
+    const outcome = statusNotice();
     const needsRetry = objective > 0 && hits / objective < .75;
     if (state.status === "passed") outcome.textContent = "Versión completada.";
     else if (state.status === "expired") outcome.textContent = "Se acabó el tiempo. Puedes revisar e iniciar un nuevo intento.";

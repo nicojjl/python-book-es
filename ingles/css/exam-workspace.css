@@ -42,7 +42,6 @@ progress { margin-block: .25rem .85rem; }
 .exam-primary { background: var(--accent-hover); color: var(--code-card-bg); font-weight: 700; }
 .exam-review { padding-inline-start: 1.5rem; }
 .exam-review li { margin-block: .75rem; }
-.exam-verdict { margin-block: 1rem; }
 @media (max-width: 44rem) { .exam-columns { grid-template-columns: minmax(0, 1fr); } }
 .exam-top { border-top: 2px solid var(--accent); padding: 0 1rem; }
 .exam-top-inner {

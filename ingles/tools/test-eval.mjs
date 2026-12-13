@@ -23,6 +23,7 @@ test("ReadBook.storage usa únicamente claves readbook_* sin claves de Python", 
   assert.deepEqual(keys.sort(), [
     "readbook_completed_v1",
     "readbook_diagnostic_v1",
+    "readbook_exam_practice_v1",
     "readbook_fov_v1",
     "readbook_leitner_v1",
     "readbook_listening_completed_v1",
