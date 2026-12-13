@@ -1,0 +1,2058 @@
+{
+  "schemaVersion": 1,
+  "totalFiles": 513,
+  "files": {
+    "404.html": {
+      "sha256": "92e7b0104fd42e3a1796af6f93cf6271deab7efe4512ce790a6de02b261428a5",
+      "length": 158
+    },
+    "content/intro/portada.html": {
+      "sha256": "095a8f449d1cf306af6c0acaab7facba774eb7178d565b8a7c4d786875638a64",
+      "length": 793
+    },
+    "content/mauto/mauto-leccion-1.html": {
+      "sha256": "b0fa65cf0da2bf6825d5a685d566df6f7f1edb5bd786407f5474692220599a65",
+      "length": 8289
+    },
+    "content/mauto/mauto-leccion-2.html": {
+      "sha256": "7c2e90557581d755f74c5687cb90305e6b3dcffe2b82c6bc8488acab7ec34c03",
+      "length": 9332
+    },
+    "content/mauto/mauto-leccion-3.html": {
+      "sha256": "783c8e032d7bf486d366f78508549ba02538858a6a1d78ec34831c9541c94e41",
+      "length": 9490
+    },
+    "content/mauto/mauto-leccion-4.html": {
+      "sha256": "d3b98c2afee02a9b46bb477ed12deff3d93167d3f1c1cce528b30892600492bd",
+      "length": 8991
+    },
+    "content/mauto/mauto-leccion-5.html": {
+      "sha256": "5d309c2d20938dd12ee823ce4ea22265b8a12eebc80b91884d34890ba7fb23cc",
+      "length": 9792
+    },
+    "content/mauto/mauto-proyecto-minibanco-v8.html": {
+      "sha256": "fa843595c687888f810d6dd30207298c582008dcaed59bf03abd0609b41e0fd0",
+      "length": 10245
+    },
+    "content/mauto/mauto-resumen.html": {
+      "sha256": "92e301f441924863b5232c1f70f6c08d3b8bdd12e5e64da8487a96a73f561106",
+      "length": 3466
+    },
+    "content/mdatos/mdatos-leccion-1.html": {
+      "sha256": "24a7a27543e40a85d857a2c5759333fb49253d63174149e4e08d29f46b0410a7",
+      "length": 8014
+    },
+    "content/mdatos/mdatos-leccion-2.html": {
+      "sha256": "57cfbf407bb760e5f454629c184551d924a77e8770af77a7fcd89933ffc3651f",
+      "length": 8608
+    },
+    "content/mdatos/mdatos-leccion-3.html": {
+      "sha256": "0abda5b7335198e158308e83b72c4db0e398a5a99d4aaf9e071e325b984a6626",
+      "length": 7973
+    },
+    "content/mdatos/mdatos-leccion-4.html": {
+      "sha256": "40af5864267c4cd5054be2f8089722bec8dcf31c880f5ad2c000a9131d53bd17",
+      "length": 8637
+    },
+    "content/mdatos/mdatos-leccion-5.html": {
+      "sha256": "2bee0a17e8c7dfb13d80c56d744b48c10b6a817670e86ff340fb6a1546b49274",
+      "length": 8338
+    },
+    "content/mdatos/mdatos-proyecto-minibanco-v10.html": {
+      "sha256": "2b68e63048b5f6bc423543842cfa3c5cb52e274f516f6e01354ee09488f3fb50",
+      "length": 10087
+    },
+    "content/mdatos/mdatos-resumen.html": {
+      "sha256": "bc59666b0e2ac863eb56bd8200f08ded2b4b5719b7f0e19cb154602a79c9e725",
+      "length": 3247
+    },
+    "content/mdb/mdb-leccion-1.html": {
+      "sha256": "e1c41c8a21fea314f374340d2adb49ccbc45b6c56c516a11a92d2a8abd6799bf",
+      "length": 8957
+    },
+    "content/mdb/mdb-leccion-2.html": {
+      "sha256": "9114c93b91f2f6d5815ece72ee4a63a14dea8c2c4cd39380ac319d0c7b93492f",
+      "length": 9384
+    },
+    "content/mdb/mdb-leccion-3.html": {
+      "sha256": "1f99797b8054c1b303efc065fe562e0d870e048b590065bb242507543e274bc2",
+      "length": 9231
+    },
+    "content/mdb/mdb-leccion-4.html": {
+      "sha256": "b8425ca346c876fc8885a9bbd9c88827e082e29d4ee3ada3c5cebbcc9ddcdb7e",
+      "length": 10022
+    },
+    "content/mdb/mdb-leccion-5.html": {
+      "sha256": "7cce0624900135f201b6887d894e2d9316bffda030845a5eff5f832c00386b04",
+      "length": 9460
+    },
+    "content/mdb/mdb-proyecto-minibanco-v7.html": {
+      "sha256": "27979736be3f5b8681f64a1e35efbfb652f135fab0ac9c222159ce445c3b852c",
+      "length": 10787
+    },
+    "content/mdb/mdb-resumen.html": {
+      "sha256": "95dfe0b90046aef237dd91d13abb62c0ac67e59b1575024872b2ca214d9e6be3",
+      "length": 3444
+    },
+    "content/mdiag/mdiag-inicial.html": {
+      "sha256": "58344a0cbd12d1cd3f2b8660dd8345f8c2f90ff08ad4d0db5af7929fbf2c9583",
+      "length": 7310
+    },
+    "content/mexam/mexam-algoritmico.html": {
+      "sha256": "00ac528319b873f393875a18e5576059aead1dad99f5cb68bfb43b3438049c88",
+      "length": 7413
+    },
+    "content/mexam/mexam-competencias.html": {
+      "sha256": "9e1fce10e8852d0c195b5911590d9df752e20a6009d82ffa17cac59c3030a52c",
+      "length": 2140
+    },
+    "content/mexam/mexam-experto.html": {
+      "sha256": "7ee71bbc64032f8f5d6ee6233abeccd009e14513286b1b063f1b7cc1485e4297",
+      "length": 8258
+    },
+    "content/mexam/mexam-fundamentos.html": {
+      "sha256": "4a342760fcfb5f203c7d82d429b429975d86fee8872ebbfcc1f4a9497212f31d",
+      "length": 6952
+    },
+    "content/mexam/mexam-profesional.html": {
+      "sha256": "24ccbc8f0d57196a1128f83cd0620b42e312bc7526b6b6a7f736e13866527e25",
+      "length": 7597
+    },
+    "content/mexam/mexam-programador.html": {
+      "sha256": "dffcb5424ce6e1662837f2546068509d0786f77ccc793c25e4e4367571045ade",
+      "length": 7360
+    },
+    "content/mod-0/m0-diagnostico.html": {
+      "sha256": "0677d87203d94902b1a0e731acf5ba6bf15e76ca87f079e90d25f1da1b8b7fa3",
+      "length": 1899
+    },
+    "content/mod-0/m0-leccion-1.html": {
+      "sha256": "c830665c990a36084668be6ca07c170ce91154d749923bd696ab024ba9a0ee08",
+      "length": 7110
+    },
+    "content/mod-0/m0-leccion-2.html": {
+      "sha256": "a742913cf7ed40852177480d8aa84093f56366ef4f9115cb364fab87cc6ff7ea",
+      "length": 7000
+    },
+    "content/mod-0/m0-leccion-3.html": {
+      "sha256": "3428c8fe82a6077de039757d208fc29b8a3d455e8e1b89a83db91e42ab2cbcb4",
+      "length": 7126
+    },
+    "content/mod-0/m0-leccion-4.html": {
+      "sha256": "5c961bffe4f2a598b4c24e3e12c68930851df7b9580685f941e3a87ba4c2a629",
+      "length": 6985
+    },
+    "content/mod-0/m0-leccion-5.html": {
+      "sha256": "4af0b9d98f4745e7e4217179a98b2383a93701c07e0907d075fd05e908f2d580",
+      "length": 6566
+    },
+    "content/mod-1/m1-leccion-1.html": {
+      "sha256": "32b17bde79b25a9d330bcb7a1342bfb73e8f6a90b44f61105f5791c928bf5273",
+      "length": 8592
+    },
+    "content/mod-1/m1-leccion-2.html": {
+      "sha256": "1f7677a3a1aea5586e8833beaa50820f43b3e497dc34f46272c4d3ff15983b61",
+      "length": 7361
+    },
+    "content/mod-1/m1-leccion-3.html": {
+      "sha256": "05c5b8e33edd21a886b63f4d43f3c6a9669cc630489333d4a6a6bec55e034b34",
+      "length": 7751
+    },
+    "content/mod-1/m1-leccion-4.html": {
+      "sha256": "1975929778c905db79f8bd686e692387c6a89d0510a3a8f3469c95786a9cda57",
+      "length": 8559
+    },
+    "content/mod-1/m1-leccion-5.html": {
+      "sha256": "2e298b281887e6be2927e751270fc2c63b2b884cb23bd91ee224dcd61e1ccc8b",
+      "length": 7230
+    },
+    "content/mod-1/m1-leccion-6.html": {
+      "sha256": "8095a7ee948796d7bf3fecb4a3c025188eaa59bbaa13b679cf29ef8fa09ade4f",
+      "length": 7080
+    },
+    "content/mod-1/m1-resumen.html": {
+      "sha256": "c24a053420bcddbeb098a4ba5e1c3f66f50299ae1c1b5f6f8490a96d43fce21a",
+      "length": 5483
+    },
+    "content/mod-10/m10-leccion-1.html": {
+      "sha256": "2a9d5f24efe120631510a1ccfcb2bf27774416ea539cba8889db5f4e1f1db2c2",
+      "length": 8465
+    },
+    "content/mod-10/m10-leccion-2.html": {
+      "sha256": "6de581d046352d92557b11fd7f3be127e35902da319b8ac3e7e17dd728a805aa",
+      "length": 8695
+    },
+    "content/mod-10/m10-leccion-3.html": {
+      "sha256": "4105ee6f4168e047f64bc60ba63f45c949f1d34c2f660afc371628586148dea6",
+      "length": 7768
+    },
+    "content/mod-10/m10-resumen.html": {
+      "sha256": "dbea2340761e78e4e32e634d25b9490630affc4c693476eff2666561839b4109",
+      "length": 5669
+    },
+    "content/mod-11/m11-leccion-1.html": {
+      "sha256": "25643b367fab78b88f23d4c83e6ea6a1d8df4a3fe610051fbf3ac2cc875b296c",
+      "length": 9045
+    },
+    "content/mod-11/m11-leccion-2.html": {
+      "sha256": "e5164924f890af57581185ce674a6a4d663832209474e23f8e2b7dd4efe9e3d0",
+      "length": 9156
+    },
+    "content/mod-11/m11-leccion-3.html": {
+      "sha256": "e54b1f20e4a092175ad4c5981ac1151f153166ac220ce82c61a6edef251d0457",
+      "length": 9136
+    },
+    "content/mod-11/m11-leccion-4.html": {
+      "sha256": "d0b4ef6d2204308a8400518ac036ed1dce192adc745459fccdbb3b93ae91f411",
+      "length": 9424
+    },
+    "content/mod-11/m11-resumen.html": {
+      "sha256": "fecacf43b77e833c66717646042f8f015d874bfaa4da0e6657b19c9038f2f9f6",
+      "length": 4772
+    },
+    "content/mod-12/m12-leccion-1.html": {
+      "sha256": "fd021f99471be676331709e79b98556ec6b972a14e0b3062a324ef891c3a0c95",
+      "length": 7516
+    },
+    "content/mod-12/m12-leccion-2.html": {
+      "sha256": "1e3237654eb643c03a3c3d52487b97d6ec1152c626ce8c4dc49ba5337215f88d",
+      "length": 7226
+    },
+    "content/mod-12/m12-leccion-3.html": {
+      "sha256": "da8f0c53f8355c1cc3993732a10b2c26161e3e1b31dd5faf02d1029cbe75e95a",
+      "length": 7579
+    },
+    "content/mod-12/m12-leccion-4.html": {
+      "sha256": "fba82a4de9595add4b64c0691826467231ca36766923c3a0e8efcdfff8093cb4",
+      "length": 6960
+    },
+    "content/mod-12/m12-leccion-5.html": {
+      "sha256": "d5116eff866afd6edaeaf54158734666472fb59c5ca696f77b6fa82f76629da5",
+      "length": 6906
+    },
+    "content/mod-12/m12-proyecto-4.html": {
+      "sha256": "05c7e823af8a5392a5250b8d5c5d484befe51dc008742ea6db94171e6870ec6d",
+      "length": 8200
+    },
+    "content/mod-12/m12-resumen.html": {
+      "sha256": "4319c183490e12da8f66a56a25b51976a56bcc4b3898744447fdff5de0672e96",
+      "length": 3648
+    },
+    "content/mod-13/m13-l2.html": {
+      "sha256": "9be59fc60684867b78a5ec88292cd7631a2e50077a36b8a6151f2dd9ef442963",
+      "length": 9805
+    },
+    "content/mod-13/m13-l5.html": {
+      "sha256": "26a5ec0bfd3e55e3b707890743386d2220aa739b250332cebe4dec0c091dfd23",
+      "length": 8978
+    },
+    "content/mod-13/m13-leccion-1.html": {
+      "sha256": "cdf9eed99dc37906dd3447c7cd92f6d8e91fde39070e849e09035a65473f36bd",
+      "length": 9724
+    },
+    "content/mod-13/m13-leccion-2.html": {
+      "sha256": "9f5bbe75148c9db479cadbec7d8dfc6d79f6e3e320f05681c76f087b99dddd74",
+      "length": 9017
+    },
+    "content/mod-13/m13-leccion-3.html": {
+      "sha256": "5e6655eb1b7c7e634009269e856f2e10cc4304703e6bed2a6bd1b65a237668d0",
+      "length": 8053
+    },
+    "content/mod-13/m13-leccion-4.html": {
+      "sha256": "b98cc25fb85381b1eb7b5c1145c8594a21baf7aee5ff59dab1359f3fb1191122",
+      "length": 8606
+    },
+    "content/mod-13/m13-proyecto-minibanco.html": {
+      "sha256": "a034b16de55b36313ce3f5cf1b984d560f41619cc57bf0f2dab8d94b2621045f",
+      "length": 11043
+    },
+    "content/mod-13/m13-resumen.html": {
+      "sha256": "49d92d2bbc9a7a90d97c312a10a1cf87036ef25e5521764011f631d05a955209",
+      "length": 4106
+    },
+    "content/mod-14/m14-l2.html": {
+      "sha256": "9c24a78d1e3bed6272ee6b090c0c1fce5e246dce56a52836e3ca9a09e1e77924",
+      "length": 8945
+    },
+    "content/mod-14/m14-l6.html": {
+      "sha256": "615ea7f0d61e9478efe175026ad77518652bcccc6100872709f0b3c5ba27ff7a",
+      "length": 9156
+    },
+    "content/mod-14/m14-leccion-1.html": {
+      "sha256": "ee7b125822fcc08e15e67b09ea05d714740ecef121610353db7f387a8722f7ea",
+      "length": 8098
+    },
+    "content/mod-14/m14-leccion-2.html": {
+      "sha256": "977be39c63449bb02db9ba5b34087aa0f60198a4fce45af578b9b018c1cb9b1f",
+      "length": 8527
+    },
+    "content/mod-14/m14-leccion-3.html": {
+      "sha256": "bf3859111108a613b117a3db422fc85107b259f7abd9b85dd1098cd65cc4dbe9",
+      "length": 8660
+    },
+    "content/mod-14/m14-leccion-4.html": {
+      "sha256": "fd685a21b85289cdf3bf29472bbdbd7485855a66937e209d600e76443a826a7d",
+      "length": 9009
+    },
+    "content/mod-14/m14-proyecto-minibanco-v2.html": {
+      "sha256": "6742aa80ae16da5ca107a7c02d205137440afdf30c33cd03aefdea0f285ee926",
+      "length": 11402
+    },
+    "content/mod-14/m14-resumen.html": {
+      "sha256": "f020ed5a7e2d36a4fc0869823cf51b0c9b34559583400d528637b4be758c72a7",
+      "length": 3682
+    },
+    "content/mod-15/m15-l2.html": {
+      "sha256": "b5b52600ab326755d3ea65de88fc85a5bf4bda0559e1144a26d36f468f5a75d0",
+      "length": 9014
+    },
+    "content/mod-15/m15-leccion-1.html": {
+      "sha256": "25716081201f09435b3df9ec217666f13cca616d3d9940f60c94f5c801cbee5d",
+      "length": 7900
+    },
+    "content/mod-15/m15-leccion-2.html": {
+      "sha256": "5c6e99b35f8d5636103b27116dce1d991c902da22fd7fe2d27e6743bda0e998d",
+      "length": 8367
+    },
+    "content/mod-15/m15-leccion-3.html": {
+      "sha256": "029264cfa3d29316b8fe41d047e37d9028fdacaac7859964912c1c8e8fb26329",
+      "length": 8986
+    },
+    "content/mod-15/m15-leccion-4.html": {
+      "sha256": "1ddaea89842693471815fa4d0c469aa5f6a6c561ed64dfacea153e147508e1e5",
+      "length": 8885
+    },
+    "content/mod-15/m15-leccion-5.html": {
+      "sha256": "4f8bd00a39fcc893b962fbe66d8cc9cefcc01d36578a21cc2f2fb601f4b09afa",
+      "length": 9027
+    },
+    "content/mod-15/m15-proyecto-minibanco-v3.html": {
+      "sha256": "658e4c02e0c1b0a6ff5cb067bf4a123b16f3bde21725499c6221b59f05d4b0ee",
+      "length": 9883
+    },
+    "content/mod-15/m15-resumen.html": {
+      "sha256": "90ab481ce7614065a35f163f35505feb4e822c3d00687083fe01fe42c26dba66",
+      "length": 3561
+    },
+    "content/mod-16/m16-l3.html": {
+      "sha256": "e45e526d556d843615f2b9c0fc5996158432edb0ac2cceca009ce9cc5949936f",
+      "length": 9116
+    },
+    "content/mod-16/m16-l7.html": {
+      "sha256": "ed7c0bc7f98171d64aef4fed3ec087cb6297b9698d9cc1e8811cecd3057d54ba",
+      "length": 7641
+    },
+    "content/mod-16/m16-leccion-1.html": {
+      "sha256": "652ce2df5e4bcc3baf196d115ab3b796584d62dcf317823c128bcc5107177ee2",
+      "length": 8221
+    },
+    "content/mod-16/m16-leccion-2.html": {
+      "sha256": "4c02184da9199be869a7fffb359460b0e77c89e274e56fc3827a29c672fb5383",
+      "length": 9437
+    },
+    "content/mod-16/m16-leccion-3.html": {
+      "sha256": "bd019cbd583848da5e4edb8acfeb2c7962ab2af9be2c9535423e4a5733466d2d",
+      "length": 7975
+    },
+    "content/mod-16/m16-leccion-4.html": {
+      "sha256": "e273740d82d2c62eeda2aca94bf847d54baa990a5c580a0d581a79ddc5bd137d",
+      "length": 8091
+    },
+    "content/mod-16/m16-leccion-5.html": {
+      "sha256": "6e38f6dea28495f2f82912e6124b95b2386de69286a933c6fdbd191701e09874",
+      "length": 8368
+    },
+    "content/mod-16/m16-leccion-6.html": {
+      "sha256": "1030dd0b37105953c18808d0b4171cb2f6e6737c4430da11ce4f5ead6326938e",
+      "length": 8289
+    },
+    "content/mod-16/m16-proyecto-minibanco-v4.html": {
+      "sha256": "55924237538cbe529562deb56d275eb7ea8e0c3acf4d25bc473c86532192f79d",
+      "length": 9398
+    },
+    "content/mod-16/m16-resumen.html": {
+      "sha256": "353e5bb441b8266fb9964db4ffa6bec0cce1fdfff578b156088e9e971ed5c879",
+      "length": 3654
+    },
+    "content/mod-17/m17-l2.html": {
+      "sha256": "b9fd39792d50e8b2978cd7259fc1ea1448dcee48914fc0811091f87ea1cc20b5",
+      "length": 8536
+    },
+    "content/mod-17/m17-l4.html": {
+      "sha256": "c3271977f5d7cd7d65cf5a70dc70c5fe630f40e976f080adf9104e3a841d3f38",
+      "length": 8856
+    },
+    "content/mod-17/m17-leccion-1.html": {
+      "sha256": "26e86fd477a84448bc77628afe8c22eb0307e578b938a1837d85f4ee9ad1669e",
+      "length": 9113
+    },
+    "content/mod-17/m17-leccion-2.html": {
+      "sha256": "5f27a43ecef8336ef3525882991d858d8da28ccd501078e7e5391ad442a44f92",
+      "length": 8366
+    },
+    "content/mod-17/m17-leccion-3.html": {
+      "sha256": "ff703e370dbb372334e0854bb76e00065bd04b410a3e6118308e0799a6c78580",
+      "length": 9117
+    },
+    "content/mod-17/m17-proyecto-minibanco-v5.html": {
+      "sha256": "28520116bdba560ff0ff15c901a6867d12865d0118a3f00e64ef25b551245204",
+      "length": 10720
+    },
+    "content/mod-17/m17-resumen.html": {
+      "sha256": "0aac2bd5719745d23c748d92e6a65f77030e3286a9698d903d3e5431102f9fde",
+      "length": 3652
+    },
+    "content/mod-18/m18-l5.html": {
+      "sha256": "034dd6d981a30d4add94ae967715ad2092ba66bf7033268ef1397d10b187299a",
+      "length": 8728
+    },
+    "content/mod-18/m18-leccion-1.html": {
+      "sha256": "24ebd233c55a1a7f386dd78768935d553197bc68625f934df7976628e6357791",
+      "length": 8506
+    },
+    "content/mod-18/m18-leccion-2.html": {
+      "sha256": "407aa98b74c930e83552641d4de49ae0182d0e20f53ab47fafd7de5a7515c30f",
+      "length": 8367
+    },
+    "content/mod-18/m18-leccion-3.html": {
+      "sha256": "1bff3f7dfa01279435237c323de043aaba000b87c8c7aded26330aeac33a5429",
+      "length": 8537
+    },
+    "content/mod-18/m18-leccion-4.html": {
+      "sha256": "8d9778c40bac1b12ff38dd9f9aca1644bee58d2aedb54efd7bef10be2853b5e6",
+      "length": 8783
+    },
+    "content/mod-18/m18-leccion-5.html": {
+      "sha256": "ea79c79877a552fc3a7b23ea2c68a4d0222b15f564a9da94dc1a3e7105c272d4",
+      "length": 8462
+    },
+    "content/mod-18/m18-proyecto-minibanco-v6.html": {
+      "sha256": "dea680ffea9b4d2a1338148db4cdf533c37ccd970eb2fe04fed24fb6262e6d18",
+      "length": 10821
+    },
+    "content/mod-18/m18-resumen.html": {
+      "sha256": "0a9fd110facdc6eac976540ff7e841639d9c4ec2e4a3d9cfbaa3ee162d18acd5",
+      "length": 4211
+    },
+    "content/mod-2/m2-leccion-1.html": {
+      "sha256": "08e098f29bd65c7189fae2a4ded7dc00b69cacc661c89426a0af24465a2bccaf",
+      "length": 8130
+    },
+    "content/mod-2/m2-leccion-2.html": {
+      "sha256": "6524849f367c10946574dd3fcf5e83a8cb417c348a7531b39ded4a00372695b7",
+      "length": 7523
+    },
+    "content/mod-2/m2-leccion-3.html": {
+      "sha256": "915b5aa0f9366c5ce6f44013224835a3481cda643e8189c6b66b23399910e08f",
+      "length": 7462
+    },
+    "content/mod-2/m2-leccion-4.html": {
+      "sha256": "e79dbee5f4ae1980d9f7de2be0bb74a37eaff68505248c1e45d2468a77f97bf5",
+      "length": 7411
+    },
+    "content/mod-2/m2-resumen.html": {
+      "sha256": "935692d96995baca6a77775daff925c0325469f13cca895c5c36145929a12f23",
+      "length": 5605
+    },
+    "content/mod-3/m3-leccion-1.html": {
+      "sha256": "2b45092915e9a42b448335bb3e2fc9997449b6d8ac9e7eb3b35ee9ed597c3374",
+      "length": 7103
+    },
+    "content/mod-3/m3-leccion-2.html": {
+      "sha256": "c6c041e0d8cb7f81dd4d5acef562ae6f8929906dcb324355fd6e33fb1bc5a9ff",
+      "length": 7047
+    },
+    "content/mod-3/m3-leccion-3.html": {
+      "sha256": "c163de7ff5ea1c2dc79cbf5825926156aa3f271dd640710dc235a84bdbdc27ef",
+      "length": 8048
+    },
+    "content/mod-3/m3-leccion-4.html": {
+      "sha256": "7a6d7c2dfcd02f083e81a57c866f5090a0b2d4e2df0b0f519f3fee1681484cfd",
+      "length": 7378
+    },
+    "content/mod-3/m3-leccion-5.html": {
+      "sha256": "1d5e6789919177e4f9bb6c6a3bd0a8556a11fff90d3cf2e594635b7626553810",
+      "length": 7429
+    },
+    "content/mod-3/m3-leccion-6.html": {
+      "sha256": "e716ca60d6fa3ae3267c398aeb15eb4d15e66e57d3fe1cad86acb60889d9dfa9",
+      "length": 6954
+    },
+    "content/mod-3/m3-proyecto-1.html": {
+      "sha256": "cbc78374de6c44fb840a3f498ae473fdbc74f656eb93619b4f4a317581f824b0",
+      "length": 7224
+    },
+    "content/mod-3/m3-resumen.html": {
+      "sha256": "8738fb6300e28e6c7be253d866ef888af50e3d463728e7874d8d5e18756495ff",
+      "length": 5254
+    },
+    "content/mod-4/m4-leccion-1.html": {
+      "sha256": "626b23108255637ae5fa1e23fb48752254c0850b9176dc197a2a25cb68a5ff04",
+      "length": 7402
+    },
+    "content/mod-4/m4-leccion-2.html": {
+      "sha256": "c46d5c51bcb2f26b527f0688ba345a071bc82fe44f6b44d83888e66b7186f2f0",
+      "length": 8190
+    },
+    "content/mod-4/m4-leccion-3.html": {
+      "sha256": "ec9f5b884d1d94661fbc73b1edc1eee07d7586d3cb253d04c017986f4ad854e4",
+      "length": 6919
+    },
+    "content/mod-4/m4-leccion-4.html": {
+      "sha256": "f6b13d0339557d811e7363d08ae6c26425de0b1b8f836450d4393a66567ccb26",
+      "length": 7824
+    },
+    "content/mod-4/m4-leccion-5.html": {
+      "sha256": "71d581c6ac297a8cde0331cd1a1fdc4d15c419fa56ce13b1fc3ef7f65d24e84d",
+      "length": 7306
+    },
+    "content/mod-4/m4-resumen.html": {
+      "sha256": "1b58db8f7e2ec0b7ace0085c368d33f3abc0b7fa6d389c402bbb13aa878025c2",
+      "length": 4834
+    },
+    "content/mod-5/m5-leccion-1.html": {
+      "sha256": "5418ef56e7bbe28bbfe8930b04d04b0c0daf51d967e80d9c2705605a1cb0f3b5",
+      "length": 7202
+    },
+    "content/mod-5/m5-leccion-2.html": {
+      "sha256": "b225e25f348447e58b1ffd5b511851cdefb0863b7b0c01a7058bb1476db74342",
+      "length": 7762
+    },
+    "content/mod-5/m5-leccion-3.html": {
+      "sha256": "4fc252527a6efc7a701d43cccbd42c4b78f41755b6e3de2b789477fcd2962ee3",
+      "length": 8259
+    },
+    "content/mod-5/m5-leccion-4.html": {
+      "sha256": "6682a7f35113a5e80bae9f1920f1e082fffab39c71192da97bbb81585e3bc7c8",
+      "length": 9324
+    },
+    "content/mod-5/m5-resumen.html": {
+      "sha256": "7e8c9d2a4ca4399d46fb827ea0d5644afe5a103b5c59e355a5eba252d4387753",
+      "length": 5467
+    },
+    "content/mod-6/m6-leccion-1.html": {
+      "sha256": "bee36bc439876ff1bf95d1c1598fb5b7c447c0b77addc7645a138d7c9d3a95ff",
+      "length": 7975
+    },
+    "content/mod-6/m6-leccion-2.html": {
+      "sha256": "cdd9056e08fa5714c7e62cff7afc59f25a2ecbc86aabd505b090abb6159c7e39",
+      "length": 7119
+    },
+    "content/mod-6/m6-leccion-3.html": {
+      "sha256": "65e4560162335e52b926bfd41c26ed344a8da3e5bdacdc2da3d2f0d60a126f7b",
+      "length": 7815
+    },
+    "content/mod-6/m6-proyecto-2.html": {
+      "sha256": "8ae0f515b541e16dbd3880d7be05999e4b8ba1bd67f2fd5b073eb24b76ca6c49",
+      "length": 7939
+    },
+    "content/mod-6/m6-resumen.html": {
+      "sha256": "234116da599e20ffaa04eb79fb36db3d929a31109b5d2aac91c7ab1de4c471a8",
+      "length": 6003
+    },
+    "content/mod-7/m7-leccion-1.html": {
+      "sha256": "4477378c8071b086c5adbebdd276b05c4f2d97d00c0bcb80fb3b030c3b4e6845",
+      "length": 7234
+    },
+    "content/mod-7/m7-leccion-2.html": {
+      "sha256": "5ab3a6b4a8ac5ba0417e831b7a294eaa40d0609c0b1271103a49be2a1488abab",
+      "length": 7646
+    },
+    "content/mod-7/m7-leccion-3.html": {
+      "sha256": "6d47bf7f3f788a45252bc1fcb8cff210aaf7fa6b12f9487c657ddd1fddfd28af",
+      "length": 7557
+    },
+    "content/mod-7/m7-leccion-4.html": {
+      "sha256": "cd97cee6bfdb5921b945d1a5b164c75bc8fd25cd114018fd3a32b1c8e937b462",
+      "length": 7826
+    },
+    "content/mod-7/m7-leccion-5.html": {
+      "sha256": "95cbf25e1663c1be14e2a40cd0d60e13edaef09b56d7d996b69aff8937d5d7a0",
+      "length": 8098
+    },
+    "content/mod-7/m7-leccion-6.html": {
+      "sha256": "875c89033775628e97b0d1ee9f19d5d918b4f70e2b34371968d7c264560de7a0",
+      "length": 7450
+    },
+    "content/mod-7/m7-leccion-7.html": {
+      "sha256": "0e80d175290a4b9837e93d578ae66d1123e964b8aa6a1d0857553220d10e1b11",
+      "length": 7775
+    },
+    "content/mod-7/m7-resumen.html": {
+      "sha256": "6b5b747fd21640b484b901c29b572291b8698e0f8b996eda681f47162c910918",
+      "length": 5939
+    },
+    "content/mod-8/m8-leccion-1.html": {
+      "sha256": "dbfd44da5425dfddb28ca9ac466756ab8cc43a7d5d19a4def85eb614782a2827",
+      "length": 7342
+    },
+    "content/mod-8/m8-leccion-2.html": {
+      "sha256": "7921dc719c8284d8f6c4f39af745125fa013d1995b009f5d58baa6ce79396709",
+      "length": 8100
+    },
+    "content/mod-8/m8-leccion-3.html": {
+      "sha256": "eb735f89837c23a4b0c0ecda2a8e296cbff5db80bf42f2e92eccc85292d8085a",
+      "length": 7824
+    },
+    "content/mod-8/m8-leccion-4.html": {
+      "sha256": "2b3828cc75c76ae73da89ace958f11079e63d203037dfab3e3ac82a93b0e3f76",
+      "length": 7772
+    },
+    "content/mod-8/m8-leccion-5.html": {
+      "sha256": "28be70a019ef5d8dd8b69cafe4b4f33f48885d84ae4f1acb61e80462632cebce",
+      "length": 7657
+    },
+    "content/mod-8/m8-leccion-6.html": {
+      "sha256": "47365f7a162cb55a91217d05bece2af9f3f4652f965f586a7fbd170842e3ae21",
+      "length": 7886
+    },
+    "content/mod-8/m8-resumen.html": {
+      "sha256": "f3a71a4e2125aea1731249e6120a2109552c8a08fa88bf3c8e8db8da55512e08",
+      "length": 5997
+    },
+    "content/mod-9/m9-leccion-1.html": {
+      "sha256": "63136d42a616d9c41354fc4789732cf865e93f0cd067a505a3d50fe773efd86d",
+      "length": 8163
+    },
+    "content/mod-9/m9-leccion-2.html": {
+      "sha256": "02ab5804bfaa559ad840e28c16016898b5a22f02d9504814857ac6ef9318628b",
+      "length": 7764
+    },
+    "content/mod-9/m9-leccion-3.html": {
+      "sha256": "ad00483c74101732bbc586a85f7e02196be82c860ff480e8033a2bef88bdeaf6",
+      "length": 8501
+    },
+    "content/mod-9/m9-leccion-4.html": {
+      "sha256": "74f123f3878ae21aedb10482992c4b401690fa462e3fa8de792a2bc79bcee0a4",
+      "length": 9149
+    },
+    "content/mod-9/m9-proyecto-3.html": {
+      "sha256": "2ddc7a6ab115a048d8a993c3e1fa1b6678b3db2559a78066834cd3376f9e4140",
+      "length": 8733
+    },
+    "content/mod-9/m9-resumen.html": {
+      "sha256": "034ad31760331d00486ceef5f2199a341e96114f0565baa9bb9434f3e9bd3e72",
+      "length": 6390
+    },
+    "content/mportafolio/mportafolio-guia.html": {
+      "sha256": "6634a36618c7805fa43ab1bdc4fba60678e204b1b5cf3f9df74f1e946b84fd5b",
+      "length": 9426
+    },
+    "content/mweb/mweb-leccion-1.html": {
+      "sha256": "ff7917fc91d9fc10baa9dab116982a28404b1d4ff6beaaddb49ccc3723033770",
+      "length": 8624
+    },
+    "content/mweb/mweb-leccion-2.html": {
+      "sha256": "b866452a724ab95eb3715102a21629f6e3fe1a003dab6485bddc5d88b8558e54",
+      "length": 8650
+    },
+    "content/mweb/mweb-leccion-3.html": {
+      "sha256": "0cbcec536f7075856509dec55a7f6140ede3619b508bfe4ea43e30bf667719fb",
+      "length": 8847
+    },
+    "content/mweb/mweb-leccion-4.html": {
+      "sha256": "b82587fc5ea12024c7d179db53fdfe7f631870951da27dfd2b03b3ec03e7da58",
+      "length": 8704
+    },
+    "content/mweb/mweb-leccion-5.html": {
+      "sha256": "f68682b4aff6613654310e1be59a190d1d883b72e8d03c449f4e5291ddb6b505",
+      "length": 8290
+    },
+    "content/mweb/mweb-proyecto-minibanco-v9.html": {
+      "sha256": "eecacff756ab249061752f8acbaee7d948f085f12fd1d81e812c6234fe4ceaf1",
+      "length": 10352
+    },
+    "content/mweb/mweb-resumen.html": {
+      "sha256": "6cec758ea877f969c53ce7e6f7f8a9fa83d10891eb659de9efcf7863185a8440",
+      "length": 3269
+    },
+    "index.html": {
+      "sha256": "625c325ab7df1d022df626c0d36e4b2e53ebda864b2f7721ec100622e3c74c5c",
+      "length": 822
+    },
+    "ingles/a1-u1-l2.html": {
+      "sha256": "80a91fe9e39e54941a8bd83275d8b55ce7b37b9ea5a445ee7e9b55a1fbfcd0d4",
+      "length": 63
+    },
+    "ingles/a1-u1-l3.html": {
+      "sha256": "4edce9b0143bd32819982cbf4cfbbc5413e73205d64013110c81352cc840726e",
+      "length": 63
+    },
+    "ingles/a1/evaluacion-a.html": {
+      "sha256": "ac96dab6d60ea6c957df84db17ea524219b0fdce0f5214f8a810864d8a544ad3",
+      "length": 4307
+    },
+    "ingles/a1/evaluacion-b.html": {
+      "sha256": "f26d75b16573f8086221416e03d24fa33958b7ec64ffa74564e3160c16bb87d2",
+      "length": 3879
+    },
+    "ingles/a1/repaso-1.html": {
+      "sha256": "3515169bec154142e82ad1bd4a98d962177a3849e51d7dc812fbfb114e2b51cc",
+      "length": 4323
+    },
+    "ingles/a1/repaso-2.html": {
+      "sha256": "af8334465b48c4bbcbf191092d126d4bea6fbe8562b904b0c1068e93e2cf0244",
+      "length": 3802
+    },
+    "ingles/a1/u1-l2.html": {
+      "sha256": "a54457b557145dffcdab126d2fab8099c93dbe9e8ddf100a4d9f9c39304a460e",
+      "length": 4499
+    },
+    "ingles/a1/u1-l3.html": {
+      "sha256": "ea2e9f8e5c2f6a35da9d889425bd5455beb79072cdfd8e3476defbb1a9d36086",
+      "length": 4551
+    },
+    "ingles/a1/u2-l1.html": {
+      "sha256": "e599258119dce60a05a04a8606294f8e60c1a7064849bb8bcea6f5966d428c87",
+      "length": 4278
+    },
+    "ingles/a1/u2-l2.html": {
+      "sha256": "045457ff775f07834b61b22e8a521e1178825d8c0da80a62b0ade6d7ec02e3e0",
+      "length": 4146
+    },
+    "ingles/a1/u2-l3.html": {
+      "sha256": "93e9bbc15ff33dec7296bd0645ad5cd3d41c0d645a1b6d33bd73b32f03a5816a",
+      "length": 4109
+    },
+    "ingles/a1/u3-l1.html": {
+      "sha256": "392c3ecef386a6a5098f897bf2bdb766c3ad99a703e60d756e72f2c4b54fe5d5",
+      "length": 4142
+    },
+    "ingles/a1/u3-l2.html": {
+      "sha256": "b9ebed479426e1444a5990c651de14045c0320181407782b561f819bfe0641f3",
+      "length": 4076
+    },
+    "ingles/a1/u3-l3.html": {
+      "sha256": "5677f7ea857b49b659cfd8319ca596ea88fdb11b370c2d9b419a7cdb2fc28c8c",
+      "length": 4187
+    },
+    "ingles/a1/u4-l1.html": {
+      "sha256": "6735c8f9bde0ef5510b0f5b622f1a94b9ad88033404a0d64e1f99852ff786f87",
+      "length": 3922
+    },
+    "ingles/a1/u4-l2.html": {
+      "sha256": "1169af6d43baa42f3321bb00a9195ee3239c099710014423d433b1570f6bc6d1",
+      "length": 4079
+    },
+    "ingles/a1/u4-l3.html": {
+      "sha256": "b8cd868e737fc4a784e4d11bd1e5bcdeaf6f91b0b5bc98601bdfd1df0a6c09bb",
+      "length": 3854
+    },
+    "ingles/a1/u5-l1.html": {
+      "sha256": "d7fb85e54cd78312e758f2b6bfc327380ca84a3ed89f7e492ae56f0e3037b4e0",
+      "length": 4142
+    },
+    "ingles/a1/u5-l2.html": {
+      "sha256": "7dab22ad4598043a66ae9a57ecc64b2c0a35422f8c26d7364950b6ffc349f661",
+      "length": 3913
+    },
+    "ingles/a1/u5-l3.html": {
+      "sha256": "b54fd8e44080ede7bd36920d383c88dd8efbb98f240961b8c833cc81ecea5708",
+      "length": 4034
+    },
+    "ingles/a1/u6-l1.html": {
+      "sha256": "82b78caa18121a5be2d65df69756d8bb16fe26f36a62ec21f1c616d295cb4013",
+      "length": 4334
+    },
+    "ingles/a1/u6-l2.html": {
+      "sha256": "efbb2ea34e4afbee23dced3c5cc0b821dacc72b4fe5deda17a7bdfd44ca6e74f",
+      "length": 4072
+    },
+    "ingles/a1/u6-l3.html": {
+      "sha256": "cb56a92fa1c5273c9b4e352363386c3875ec57c0f1f31954ae43505995166c6b",
+      "length": 3983
+    },
+    "ingles/a1/u7-l1.html": {
+      "sha256": "8784ca3ed81306379a07bc771669e794158393e5b13e798960a819c3469a1d4e",
+      "length": 4341
+    },
+    "ingles/a1/u7-l2.html": {
+      "sha256": "9796fc9c1d7a518b5be8df2669a6dde2c610a8d44e27b5cddf7c47cada069353",
+      "length": 4120
+    },
+    "ingles/a1/u7-l3.html": {
+      "sha256": "6f70dc1292779d49166a67f01aaae65785901ee731c3512de8f37eb2842fb7b6",
+      "length": 4007
+    },
+    "ingles/a1/u8-l1.html": {
+      "sha256": "5e3a676d07fd4032db48ff877285ef0914a3ce77475e319735a0216851e1e154",
+      "length": 4203
+    },
+    "ingles/a1/u8-l2.html": {
+      "sha256": "d6f0e041ad0224e68b49e1468f3af05b71c98a7dcdf03e1f1124771e651f5038",
+      "length": 4009
+    },
+    "ingles/a1/u8-l3.html": {
+      "sha256": "f91bd1e6750bc676faf7d5c4a90e170bd6e0a91974d62a88e7e99bf3e3617a2d",
+      "length": 4003
+    },
+    "ingles/a1/u9-l1.html": {
+      "sha256": "a465b4121c2d35aa9b984530c93e88b484b7327c5b2ba05d99ac4af2c3133600",
+      "length": 4451
+    },
+    "ingles/a1/u9-l2.html": {
+      "sha256": "72fec7f72b7e67f8b46cbdfa132dd597e674091878395fad737adc18ccf235cd",
+      "length": 4030
+    },
+    "ingles/a1/u9-l3.html": {
+      "sha256": "23c0bf423933b2a4a43aa7073459bc7ee7ff67e2d7c3f823aa49e86622a5fa77",
+      "length": 4376
+    },
+    "ingles/a2/evaluacion-a.html": {
+      "sha256": "4495f78adc812c0dfe2cd63eb57260cd9e9a1fc4707eeeab2ee7f5fdc0ce5065",
+      "length": 8439
+    },
+    "ingles/a2/evaluacion-b.html": {
+      "sha256": "f1b8e405f155e603b5bb4cf8122ed58ee0d5177ab46bafedd3c27b20f3ac8a66",
+      "length": 7887
+    },
+    "ingles/a2/repaso-1.html": {
+      "sha256": "9e440ac7e882665cb1af0f082dd68ae0c3844fc99e961bdac6be3dca14fedc34",
+      "length": 2625
+    },
+    "ingles/a2/repaso-2.html": {
+      "sha256": "bbb7018d5098fdf29d5131234886bd8c2100b1bc5abf4be235f633044d66e883",
+      "length": 4659
+    },
+    "ingles/a2/u1-l1.html": {
+      "sha256": "1b1e6039082a119caaaaabc9bafcb4749d0adeade4d404cad8be2fee15da6350",
+      "length": 3105
+    },
+    "ingles/a2/u1-l2.html": {
+      "sha256": "3d9cade27dc7c75f56f41b09618b8bdbbc8e282346f17a783262b215fb0fc14f",
+      "length": 3100
+    },
+    "ingles/a2/u1-l3.html": {
+      "sha256": "c5c6c50ea32adbaa4b567f9d55d569df8ead48eb1e4ddccec0b2992f54df1e8f",
+      "length": 3097
+    },
+    "ingles/a2/u10-l1.html": {
+      "sha256": "ed664c882cf0829b71416f5729f631b9bdac8cb7a400628b8438ab163c50762b",
+      "length": 4408
+    },
+    "ingles/a2/u10-l2.html": {
+      "sha256": "ed5cf6f74e17ba7470aae81f003f2cdf20d279054ecc7e93e44696215c14ac08",
+      "length": 4439
+    },
+    "ingles/a2/u10-l3.html": {
+      "sha256": "c1a975d81637c4ef6aee02f88febe9c1fa4c96b3fa27932c4f55d6d006cb8c79",
+      "length": 4854
+    },
+    "ingles/a2/u11-l1.html": {
+      "sha256": "19dc1ef14b6f07441e74c78d5527ff93fe5a83a1a6269a6cd7fa9538753e5562",
+      "length": 4499
+    },
+    "ingles/a2/u11-l2.html": {
+      "sha256": "ae5777c81262ead0d2a941671101024030f85b34d0b8faa38b278d94bd9d66de",
+      "length": 4635
+    },
+    "ingles/a2/u11-l3.html": {
+      "sha256": "c28cd0d7dc7b4f2a34ac211fac2752142b04b17214251ea05b3b4676d9a5e690",
+      "length": 4527
+    },
+    "ingles/a2/u2-l1.html": {
+      "sha256": "09807f1b0b7a01554c8b2c66b0cd7a929844dd8f5f34a73043cd57201657e6d2",
+      "length": 3237
+    },
+    "ingles/a2/u2-l2.html": {
+      "sha256": "d3b4ea0c0fbd3597857cc4cc9f010b7ca90fb4c8bac8297432b5bc8a5aa5246c",
+      "length": 3161
+    },
+    "ingles/a2/u2-l3.html": {
+      "sha256": "cd6e7ac8c524117987471cfa784509d76ff900852aff409817718eea9de3bc24",
+      "length": 3295
+    },
+    "ingles/a2/u3-l1.html": {
+      "sha256": "142fd6e2abe335421fe44cb49c9981f59be8219b49fc3e70effa247fd309d58c",
+      "length": 3322
+    },
+    "ingles/a2/u3-l2.html": {
+      "sha256": "3c1b6a88db048d008cc4173ad3e4e08cc2f86009a89b916a21e7f5593de5c433",
+      "length": 3187
+    },
+    "ingles/a2/u3-l3.html": {
+      "sha256": "618eb4899070ae6b4cffbc0d90e575de4362bdd9be37436808c661e8285c7342",
+      "length": 3124
+    },
+    "ingles/a2/u4-l1.html": {
+      "sha256": "c7bbc15cf5f3f2eef41d4af18699bda99c08f8d0c01a1ac4307aba16c0094377",
+      "length": 3417
+    },
+    "ingles/a2/u4-l2.html": {
+      "sha256": "f92b8e39c0c5f8039337d6985737893e4a88b11771d86162c4752a6e2b1a6918",
+      "length": 3347
+    },
+    "ingles/a2/u4-l3.html": {
+      "sha256": "e741dadf25c3c07b7c716c36463c63bcb2cf68867a4744c3f9f77ee28ca797e3",
+      "length": 3329
+    },
+    "ingles/a2/u5-l1.html": {
+      "sha256": "ab17772e7d9986b8632f3ef6ace0216879683808bfe4023d767da338d8c54206",
+      "length": 4564
+    },
+    "ingles/a2/u5-l2.html": {
+      "sha256": "d69dea730719c58ea71efae39fbe9f2aa005cb2e3b39c663ae1b21cc3f2b62d2",
+      "length": 4550
+    },
+    "ingles/a2/u5-l3.html": {
+      "sha256": "9728e2f0562a1b2163d7b7b7041008b42a16b5102573b4b920abfd1c6cecbb95",
+      "length": 4321
+    },
+    "ingles/a2/u6-l1.html": {
+      "sha256": "1965259a297edb8035eb3705f91654900016dc05d7510d02133f237fd7d446d0",
+      "length": 4638
+    },
+    "ingles/a2/u6-l2.html": {
+      "sha256": "c024352b2d18fe261c5eb74af3d403644e53cc0b4ad1b528c90c65b45bbea0a4",
+      "length": 4474
+    },
+    "ingles/a2/u6-l3.html": {
+      "sha256": "5f27a20b6a844ee56a2e792412f8cffcd7bd533c7348782635fa84a6a64ef351",
+      "length": 4378
+    },
+    "ingles/a2/u7-l1.html": {
+      "sha256": "81773ed07edbbfd69dcc43b2a75ee889babe13562367fde6a543f0e7088fb76f",
+      "length": 4231
+    },
+    "ingles/a2/u7-l2.html": {
+      "sha256": "0e433d5f78b452e0f9f01c15e2fb07320863d6c7ff29de5eece5ce3acdbfe0e4",
+      "length": 4613
+    },
+    "ingles/a2/u7-l3.html": {
+      "sha256": "bfef17951a4a6cf993ed1a4b3d1e933dabcbf5679e97ce67532df2b8a2ac8f37",
+      "length": 4451
+    },
+    "ingles/a2/u8-l1.html": {
+      "sha256": "40a9f13b0ad146a8e1277134c433ec738e9c56e9c30d4105d288568c4a95d5cb",
+      "length": 4351
+    },
+    "ingles/a2/u8-l2.html": {
+      "sha256": "2ebc7ebfe94e1a75859cb51c8a75184c6c0bdca889214c3ce8bb93829bcf85eb",
+      "length": 4338
+    },
+    "ingles/a2/u8-l3.html": {
+      "sha256": "5fbcbb444ce398589e26d9383b1305e1b918faaaebd0f3ecb624fc57283f3346",
+      "length": 4592
+    },
+    "ingles/a2/u9-l1.html": {
+      "sha256": "a0457959e57d9ce525e2317da3c9a77314ced7d41421ea1a78ce062daa00303b",
+      "length": 4587
+    },
+    "ingles/a2/u9-l2.html": {
+      "sha256": "73d4dec200bd78a0f509db6a4608554affe9d501a016988031d46c8472c3702e",
+      "length": 4425
+    },
+    "ingles/a2/u9-l3.html": {
+      "sha256": "0863fbb08bd9620b132333411684c044dd6a95912c826fdfd8ddd6662cace7b3",
+      "length": 4470
+    },
+    "ingles/b1/evaluacion-a.html": {
+      "sha256": "0595ba6433ed3440fdc343445fddfc4979aee11cec83859515029108c821012e",
+      "length": 10715
+    },
+    "ingles/b1/evaluacion-b.html": {
+      "sha256": "e1aae8d5a91599b0b4e4ffce76f0077e40e77cc47ed473c98892587c4b211029",
+      "length": 10868
+    },
+    "ingles/b1/repaso-1.html": {
+      "sha256": "90d185ebd5a0a7a3532bd3d6788a23eb757361ef2a505a0284e632c92feadacf",
+      "length": 5678
+    },
+    "ingles/b1/repaso-2.html": {
+      "sha256": "aba02fed11fc2359f0915bb7c0f33e2840de6582a06cce789c6a35876d14c5a5",
+      "length": 3883
+    },
+    "ingles/b1/repaso-3.html": {
+      "sha256": "78227afea1c5ca9b034b8817a15d7f2a4aa7b1890113aec85e23d7eaa40ff5a3",
+      "length": 4107
+    },
+    "ingles/b1/u1-l1.html": {
+      "sha256": "b0efd84c3c9a787f90a24b94a640a42c9d38fd15c50f2be81f353f1ad641f933",
+      "length": 5671
+    },
+    "ingles/b1/u1-l2.html": {
+      "sha256": "71ebec291cc4645e7a2a08c976ea5065a88352bdcd463de0a331c9f00832fb1e",
+      "length": 5383
+    },
+    "ingles/b1/u1-l3.html": {
+      "sha256": "a9d70325552836a66dbca15b136d7867017485dfe106d4456206511da2f206eb",
+      "length": 5295
+    },
+    "ingles/b1/u1-l4.html": {
+      "sha256": "d37320b3fcbdc99e30ca3a8e4d65c5a986380374e57b8d335c8120e4609f72ce",
+      "length": 5443
+    },
+    "ingles/b1/u2-l1.html": {
+      "sha256": "16b3a0e906b9bb2c0a661c30e28608b0670bd9372ae6a08e4c176495c79b5182",
+      "length": 6055
+    },
+    "ingles/b1/u2-l2.html": {
+      "sha256": "b44ba60941fa871e1f92a326386fae1cc52245a1e31ab84394ec25ef9465af14",
+      "length": 5912
+    },
+    "ingles/b1/u2-l3.html": {
+      "sha256": "f77c8f42055cbd8d15a32c02362a714a152ad4d2daba4799d84a0bd5a6aa87cf",
+      "length": 5914
+    },
+    "ingles/b1/u2-l4.html": {
+      "sha256": "a06856e7b483acab4de59006590da25431398a7402329bbe2cbe64dfb7a9dde9",
+      "length": 5867
+    },
+    "ingles/b1/u3-l1.html": {
+      "sha256": "d6ee611f3ba8de59b54d97c3ce01ff01304b6b702242c6bbb329430d2ae87ee5",
+      "length": 6535
+    },
+    "ingles/b1/u3-l2.html": {
+      "sha256": "01b84ff5ac0f3026412b524fd27ae0f6d17b2707a8aa104bc9b36632b1d26920",
+      "length": 5711
+    },
+    "ingles/b1/u3-l3.html": {
+      "sha256": "0b5a3fbee88b64fd53a015df30a9389503a353d01ebfa3f68090dd229a169064",
+      "length": 5666
+    },
+    "ingles/b1/u3-l4.html": {
+      "sha256": "9cb1e1960f62afa09f26b18113e58432a7af1dbcc92f560b4d8776883f25f65e",
+      "length": 5722
+    },
+    "ingles/b1/u4-l1.html": {
+      "sha256": "4741c987b61f5df11a27edeaabd1fc68c154aa120270b186240950fb20b96008",
+      "length": 4663
+    },
+    "ingles/b1/u4-l2.html": {
+      "sha256": "c38dd3049f149d7222850d8c77f00a05722a6b5cc969a512df9ae70c9fb78e09",
+      "length": 4698
+    },
+    "ingles/b1/u4-l3.html": {
+      "sha256": "86d4796379c066aa6d4ee2e23ba778fdacafb7a5ad77abba9f067b56c1ec4796",
+      "length": 4859
+    },
+    "ingles/b1/u4-l4.html": {
+      "sha256": "06469fab416efec012f5d5519666e932cd2f67f4df08efb5032288b55434cf2a",
+      "length": 4848
+    },
+    "ingles/b1/u5-l1.html": {
+      "sha256": "3802920b1d957c931e3d1a01b254ebdc2e945c3401a6df12b46681792e740553",
+      "length": 4882
+    },
+    "ingles/b1/u5-l2.html": {
+      "sha256": "8bb3b62b495b2dbd18477d3f05741a5c969de1997371ebbf3ded54f6180a6c68",
+      "length": 5023
+    },
+    "ingles/b1/u5-l3.html": {
+      "sha256": "2f11889ddab618bef8fd3431e04ee5f966467b674b6c02adcb905c989c115db5",
+      "length": 4900
+    },
+    "ingles/b1/u5-l4.html": {
+      "sha256": "faa605a75419eff3b671451585314f398afbd3d6db69a0a1130d657388d97773",
+      "length": 4937
+    },
+    "ingles/b1/u6-l1.html": {
+      "sha256": "a1b6f2a77b4cc69f2fec9c35dd5df9a03c4c5d1e339012a9c917e41410b9fcc8",
+      "length": 4871
+    },
+    "ingles/b1/u6-l2.html": {
+      "sha256": "fb8b9159f79b0aa4259879f4942b44010c9e7f55b2a551521c474f37a5f71059",
+      "length": 4928
+    },
+    "ingles/b1/u6-l3.html": {
+      "sha256": "cb3af18382ae4ba73e5f47cecfa689f630c6cf25dc4b38baa8c77e27a9aae4a1",
+      "length": 4935
+    },
+    "ingles/b1/u6-l4.html": {
+      "sha256": "de084ed413ccf952ed003a6401ec8feb840889bcd960e6c5f1121e3d19e3a819",
+      "length": 4940
+    },
+    "ingles/b1/u7-l1.html": {
+      "sha256": "89f433994cd5a651f0c5160253fca5e49c6c5115c626aab1d17aeafdb4bd46fb",
+      "length": 4889
+    },
+    "ingles/b1/u7-l2.html": {
+      "sha256": "00882b4a514b965170190b238787a264cdcf687ddfea7c2a5368abce4ee1378e",
+      "length": 4890
+    },
+    "ingles/b1/u7-l3.html": {
+      "sha256": "8c76079673cf53e7c4d156d1d7f12a010961ee8634f6e0df2d5cd6136acaa96e",
+      "length": 4978
+    },
+    "ingles/b1/u7-l4.html": {
+      "sha256": "9d4e2bd71df87ef63db1a5d4a056979c2064e87791d35f27b04620f21a9278bc",
+      "length": 4910
+    },
+    "ingles/b1/u8-l1.html": {
+      "sha256": "09b1055a0e0e14fe957e4857e62079166fedd82e83e68085e562450a236c7bf4",
+      "length": 4881
+    },
+    "ingles/b1/u8-l2.html": {
+      "sha256": "46fc1dad442e97b95085a2bc0d85970c525fdbd9bba82797e7ca02d10d79b1a3",
+      "length": 5110
+    },
+    "ingles/b1/u8-l3.html": {
+      "sha256": "237dce64112c6b07e7819f882318c9e660b0bc2bfaaee7b0d23c5796fe2bc1d7",
+      "length": 5052
+    },
+    "ingles/b1/u8-l4.html": {
+      "sha256": "776e323b25cef7acc4c3ac1bfb67e7e230411262d7ada3bf5c463cb125233c6d",
+      "length": 5627
+    },
+    "ingles/b1/u9-l1.html": {
+      "sha256": "ff871511b966039524f815cf10aa3a13ce0d0dab8751bb65a7417a0110b8fcd6",
+      "length": 5138
+    },
+    "ingles/b1/u9-l2.html": {
+      "sha256": "82a2ba28dd32a2b5beb3fc7c859e109d91f5fa4789fd8f77042a0852b5204ee6",
+      "length": 5202
+    },
+    "ingles/b1/u9-l3.html": {
+      "sha256": "727482f01c2754cbb99d88c63494076fe1e74fbbbe12a329203183e4aa6aee02",
+      "length": 5812
+    },
+    "ingles/b1/u9-l4.html": {
+      "sha256": "9ceeff1441e01e4db6e35d5792939ede8947163daf51015345c8c39563b1f0b9",
+      "length": 6050
+    },
+    "ingles/b2/evaluacion-a.html": {
+      "sha256": "2d9a25758a5bcaad7c76963a8892b49a09771db47746a025b88df0057271ce44",
+      "length": 12337
+    },
+    "ingles/b2/evaluacion-b.html": {
+      "sha256": "efadd43557f57b8b2251ed627b1949ca6cff0a68670a69a6f181ce3530c40905",
+      "length": 12012
+    },
+    "ingles/b2/repaso-1.html": {
+      "sha256": "9a93c707c9d28b50718cac85bce936fbb8657e814bee4745e5f42a422a840185",
+      "length": 6624
+    },
+    "ingles/b2/repaso-2.html": {
+      "sha256": "f9c8a984ba366b07449ceb7e9b3ddaaad94e388155b735f084f43c515e76b953",
+      "length": 7525
+    },
+    "ingles/b2/repaso-3.html": {
+      "sha256": "0b8c5d3b36f7f0605baec8f25986a24a139415e4fdbb6489d3353348368acf9f",
+      "length": 7524
+    },
+    "ingles/b2/u1-l1.html": {
+      "sha256": "7f85a6667c1381230ad09c25ec09da90aa00ea55d5d7a5f1cfad5db43c5ecdd7",
+      "length": 7225
+    },
+    "ingles/b2/u1-l2.html": {
+      "sha256": "0635d8e6fb349b9adf480fe835efe22e1d2c627dcbc4749339d44a805456fd0b",
+      "length": 7105
+    },
+    "ingles/b2/u1-l3.html": {
+      "sha256": "4f4d19dfc7afd3970d4ea0a05e2078f248b67898dcdd47847d1cdb6adc5c762c",
+      "length": 7134
+    },
+    "ingles/b2/u1-l4.html": {
+      "sha256": "e6ccc625d71b4a4f1eb36cbe2f0f8e6260edc74f8aee7828bc33c5949999f51b",
+      "length": 6974
+    },
+    "ingles/b2/u2-l1.html": {
+      "sha256": "034c2fcb7cf23f59eff36a185ac668c8c6c6b24bfc2d6e4f3e55924c6c57b800",
+      "length": 7020
+    },
+    "ingles/b2/u2-l2.html": {
+      "sha256": "94f0403f1a771e41e317574d3289fe5fa39ea3246ef07adbb003c0f6fcf5994e",
+      "length": 7156
+    },
+    "ingles/b2/u2-l3.html": {
+      "sha256": "c4da55d092cae72816ff479d0c05ada8c3fbb79516e13c7b752928f658484061",
+      "length": 7081
+    },
+    "ingles/b2/u2-l4.html": {
+      "sha256": "d340b412e309644e5d728750a544ee2c25d72a68e4184a25619b231c771e72d2",
+      "length": 7047
+    },
+    "ingles/b2/u3-l1.html": {
+      "sha256": "963c483684f3ef0e8edadbd15426077621b00a5089fa13349010578bdf22bae2",
+      "length": 6829
+    },
+    "ingles/b2/u3-l2.html": {
+      "sha256": "94f8b051b88dde14933f2a7a58574f4fefa9f381701185d10741dc872ef49219",
+      "length": 6946
+    },
+    "ingles/b2/u3-l3.html": {
+      "sha256": "3fdfcc29828929b5e669468ccd287395b796e6be1d223e8869b945972baebb81",
+      "length": 7147
+    },
+    "ingles/b2/u3-l4.html": {
+      "sha256": "2040b9bef9d3a283763978f5a8588ae9c85abd14110a0c94d24fb291ff722f61",
+      "length": 7105
+    },
+    "ingles/b2/u4-l1.html": {
+      "sha256": "1f2f20b3938f6f8e3e597db9c2aebe4b2be6358d4d7290527c7ec53c7955c036",
+      "length": 7192
+    },
+    "ingles/b2/u4-l2.html": {
+      "sha256": "a6cbac071148403be417cc078a371a21465ba172eb49398a157985298055752c",
+      "length": 6938
+    },
+    "ingles/b2/u4-l3.html": {
+      "sha256": "572959e01102e8c43d038a312ffd34f3f3c21bc8c800d108c2fb11475d333fee",
+      "length": 7171
+    },
+    "ingles/b2/u4-l4.html": {
+      "sha256": "ce6a4bee862ebb3624e03e4342b275c96594e99a12d6661499f60bb151851528",
+      "length": 7152
+    },
+    "ingles/b2/u5-l1.html": {
+      "sha256": "7500379b710d48be6535da95609be571ef682dedc1137d07f1ff7284c7c176ab",
+      "length": 7259
+    },
+    "ingles/b2/u5-l2.html": {
+      "sha256": "798f07c4913eaf7cc7746a1fbe6cf4b2ce5886dd6ff4caed43adb93b62087793",
+      "length": 7595
+    },
+    "ingles/b2/u5-l3.html": {
+      "sha256": "6a6a7f6765cf82a43ba14c129671ea96906b6ebc35fe1e8e8562b45456145210",
+      "length": 7322
+    },
+    "ingles/b2/u5-l4.html": {
+      "sha256": "68599163386681e8cb06dc4ea56741319e17c3a06518e01ce452e9e1d51b22b0",
+      "length": 7806
+    },
+    "ingles/b2/u6-l1.html": {
+      "sha256": "b3c67377575b1f07c258d7c862ea558e50daed9eacd18ea8d70dc8b8f34728dd",
+      "length": 7326
+    },
+    "ingles/b2/u6-l2.html": {
+      "sha256": "04bb1b88ebff3ee5103b1060e898e2ffe259d562ecfea327506ea0084aea2dd2",
+      "length": 7585
+    },
+    "ingles/b2/u6-l3.html": {
+      "sha256": "c0665c95505c8bfa64a8d7eec57ca7ef1d360e1e3512595e3937abe394553879",
+      "length": 7677
+    },
+    "ingles/b2/u6-l4.html": {
+      "sha256": "a996d3f90eccb354f03ece5cc377a3cd3dac4f4352d0902ba49d508aad7d9ebc",
+      "length": 7273
+    },
+    "ingles/b2/u7-l1.html": {
+      "sha256": "840d0dcb86af468c55513a6491559a45e93f80308bce17b1f37d32a12c81e3af",
+      "length": 7443
+    },
+    "ingles/b2/u7-l2.html": {
+      "sha256": "61d17f0ef48c60655eaea05e43cd49258cc0328e6c175f9a7468b27fa1dbdeb3",
+      "length": 7062
+    },
+    "ingles/b2/u7-l3.html": {
+      "sha256": "63d1abb1bcf553e08a7b3b7a9f185a4fe325b2987885a371eb5b2c0ba043f548",
+      "length": 7289
+    },
+    "ingles/b2/u7-l4.html": {
+      "sha256": "304beec5cd320c5cdddf579a05af498c51e2115e79a7ca458e57f0cb381ebc97",
+      "length": 7130
+    },
+    "ingles/b2/u8-l1.html": {
+      "sha256": "742b67c3fc93f571469a7e98298599bc724eac035c297f63c97dd04c82ed9c47",
+      "length": 6513
+    },
+    "ingles/b2/u8-l2.html": {
+      "sha256": "a499a07a527acbf16356e7321461ff1f689e15977aaa85d04ed9f37f4adebcc9",
+      "length": 6247
+    },
+    "ingles/b2/u8-l3.html": {
+      "sha256": "44ac164da4e31a1dd0d35a7d5defecd53bca7963408b7b3f9bc04055b1499f18",
+      "length": 7914
+    },
+    "ingles/b2/u8-l4.html": {
+      "sha256": "68d556540f09419f9468e126b8b4aafd123186510fc67c84a51ee25faecd207a",
+      "length": 8050
+    },
+    "ingles/b2/u9-l1.html": {
+      "sha256": "c46de7b3cb18c741b947c3d16de21937c43646f3bdba51a1df77fa536cfba703",
+      "length": 6859
+    },
+    "ingles/b2/u9-l2.html": {
+      "sha256": "a26ebd3b055b9826be5c86123758d2db5af1dbb58ecdc2a05f494670069c94d6",
+      "length": 7195
+    },
+    "ingles/b2/u9-l3.html": {
+      "sha256": "834a88627eee44950403fcf0bb10d15febb4cc25103334bfe311269a2aab1edf",
+      "length": 9761
+    },
+    "ingles/b2/u9-l4.html": {
+      "sha256": "9d5c50ad2981b8a6565d38ed29843902c4e718fc09ff19c52f672336eb8a34c3",
+      "length": 9929
+    },
+    "ingles/c1/evaluacion-a.html": {
+      "sha256": "0a227682cf48097150c203f4a69fef7d88a3f4940af902b53c636a93f8f49471",
+      "length": 15661
+    },
+    "ingles/c1/evaluacion-b.html": {
+      "sha256": "6b888ac64163f3ca0646b98f07f654f72eb2045bd711445f39a53dfd9467e7c9",
+      "length": 15410
+    },
+    "ingles/c1/repaso-1.html": {
+      "sha256": "23d96bdf10d22b83b06e7d9f13444aba0790b5df1fb45cbd4907b25a0b88fb4f",
+      "length": 9570
+    },
+    "ingles/c1/repaso-2.html": {
+      "sha256": "40429c95616dc7ac8c9d789a9a2baaed7fb4dd874f02b57e4bcb4c43dc04fc48",
+      "length": 9535
+    },
+    "ingles/c1/repaso-3.html": {
+      "sha256": "eb6d9724a395c9e421653383dfc991b481ef4b813ba2e2e3d5ff30c6f4c7ace5",
+      "length": 10686
+    },
+    "ingles/c1/u1-l1.html": {
+      "sha256": "3882670499b57f5c291595b50d3cc92bc1ec018449cbb8134ce0915f54363e0b",
+      "length": 10296
+    },
+    "ingles/c1/u1-l2.html": {
+      "sha256": "310c92351d40077c7a9aaf4e9ea6415723de00212995634413b9dfb08823afb9",
+      "length": 10433
+    },
+    "ingles/c1/u1-l3.html": {
+      "sha256": "b7561d0ed0c45f3f323743f6d4fe1601fae16d04520fa141b4d6475adf9f15f4",
+      "length": 10525
+    },
+    "ingles/c1/u1-l4.html": {
+      "sha256": "a0d8049a5a1643e8c2857122bbdce431cc18bc71ca2904f7ece57ced771144a5",
+      "length": 10433
+    },
+    "ingles/c1/u2-l1.html": {
+      "sha256": "5518116d9717c4d4a9f8adfbb582d2386c7bfbbf2af43306d965fff46096f286",
+      "length": 9641
+    },
+    "ingles/c1/u2-l2.html": {
+      "sha256": "5e1178ee7d0c4e53044af6b3cf7a0db0a3882b68e513eea4c781d8ec9d7b8b25",
+      "length": 10147
+    },
+    "ingles/c1/u2-l3.html": {
+      "sha256": "75e187bde745a06229cae306167f4d5a6e4d6acc2c6ad68436d2983d502e8364",
+      "length": 9896
+    },
+    "ingles/c1/u2-l4.html": {
+      "sha256": "ad11d05cb3e6eb91808188f77087b8522c8c4bac828c8da66600e04490a56a28",
+      "length": 10288
+    },
+    "ingles/c1/u3-l1.html": {
+      "sha256": "bccd7c597ce315180ac72766ad13a54a9982085f93b465e0ffa5d8248bc3f931",
+      "length": 10046
+    },
+    "ingles/c1/u3-l2.html": {
+      "sha256": "e64875d3b9931e9650f6286482c18863abd400ae640e89371560017335c39d33",
+      "length": 9690
+    },
+    "ingles/c1/u3-l3.html": {
+      "sha256": "0533346f7314119e738ffecf53d6146987e67ccc9071cf44d8eda61f302b300b",
+      "length": 10016
+    },
+    "ingles/c1/u3-l4.html": {
+      "sha256": "3c20e5c8e9aa1448d6cb14a5932ee8a694b7b42fdb646e34b98a4330150a6c7e",
+      "length": 10244
+    },
+    "ingles/c1/u4-l1.html": {
+      "sha256": "9a497d202418c597a87b81a193721621ed2fcf20ad881d146f1936a09f7a010a",
+      "length": 10254
+    },
+    "ingles/c1/u4-l2.html": {
+      "sha256": "b9a40f351d8fe7fe17e90ad0bd39ea3bb4e63a8d727bc3fe8bec969e74d90347",
+      "length": 10632
+    },
+    "ingles/c1/u4-l3.html": {
+      "sha256": "68d26e13acdc6f419f3e2e089aae078f64b2d39f4ca87d5b89ffb431bbe7d60e",
+      "length": 10391
+    },
+    "ingles/c1/u4-l4.html": {
+      "sha256": "b178d4a1da1e4687a2d8bfda8d37f2606d4a4cccb36311acee5698f3b155fe77",
+      "length": 10426
+    },
+    "ingles/c1/u5-l1.html": {
+      "sha256": "76cd0c9a710507d5ab09cf7c29e1b9ac7da08739be4ebd6f13e8aea970034e5a",
+      "length": 11207
+    },
+    "ingles/c1/u5-l2.html": {
+      "sha256": "f5a7387659c0fe319e107f10bac6ef6f0110f408e6c280d061fa97ba742ab763",
+      "length": 10573
+    },
+    "ingles/c1/u5-l3.html": {
+      "sha256": "8cfcdfe141c6ef0438838c43eda7982e7ff2a4b9004ac662deef28af14f986af",
+      "length": 10450
+    },
+    "ingles/c1/u5-l4.html": {
+      "sha256": "62f7dc0cd475a7433ce2df6d748767d56f5823386fdc7d3bacf1c99675f61ad1",
+      "length": 10243
+    },
+    "ingles/c1/u6-l1.html": {
+      "sha256": "f92d6277cdcc6fc638b7f03995a94f6c63f4bc095f114e42a7b2f69a256af8cd",
+      "length": 9183
+    },
+    "ingles/c1/u6-l2.html": {
+      "sha256": "8359161a86c5e1c8de32a018fbb3cc3fb39ebdb01b37713b0f1c8085ba25f904",
+      "length": 9783
+    },
+    "ingles/c1/u6-l3.html": {
+      "sha256": "86f5a072fa7ee5723583858fad6ef5e74654c8dd9fa61a4eede185c00bc0f4b0",
+      "length": 9808
+    },
+    "ingles/c1/u6-l4.html": {
+      "sha256": "d44635e3b281f38b715a4beaf41468ca6c1f02fe5c18f1340fccacaf01a81ed1",
+      "length": 9783
+    },
+    "ingles/c1/u7-l1.html": {
+      "sha256": "5c3353c6b06ffa710abcb874c25d98353355d1e95c2f2eca166db93717381c25",
+      "length": 9644
+    },
+    "ingles/c1/u7-l2.html": {
+      "sha256": "329ae58f2bd0e669200f14d565a19f5bb2c05a8fc7c042f1194ec41511b2063b",
+      "length": 10166
+    },
+    "ingles/c1/u7-l3.html": {
+      "sha256": "90af7f9217300c6a91e68f77effbd6ab77d71d52ddf8e82ddc547ed481861058",
+      "length": 9729
+    },
+    "ingles/c1/u7-l4.html": {
+      "sha256": "aa72911ff08a97afe9cde55b29ef2d982d59b15254cdafa7f977a109ef7ad9fc",
+      "length": 11707
+    },
+    "ingles/c1/u8-l1.html": {
+      "sha256": "d9aebfde15b89c3e14e4dce5a1651b1c7c5a37e5387d21c1c23126033b31dd5e",
+      "length": 9781
+    },
+    "ingles/c1/u8-l2.html": {
+      "sha256": "437205c96313cc31443ef573d3f7b5307bda5f4e1786ee384651d64c409bd142",
+      "length": 9669
+    },
+    "ingles/c1/u8-l3.html": {
+      "sha256": "a08d80c2045b2f2aa73f141fd411c1b475ee618ae0e5ee55f1be6d938768ba10",
+      "length": 12522
+    },
+    "ingles/c1/u8-l4.html": {
+      "sha256": "59d840c292ceb8e07bf3d4a2f83839ac2f0af0b26ae7efe3cca298ab92b64abd",
+      "length": 12699
+    },
+    "ingles/c2/evaluacion-a.html": {
+      "sha256": "3f2d95c1a33afb53a6f0b9bc523d43e73c4240381699daf89c3a5bf5369ffc27",
+      "length": 19254
+    },
+    "ingles/c2/evaluacion-b.html": {
+      "sha256": "91d2da1256758fa6edcf6db7d51cf45581a56eb3de318d2467026a32d2fd0c27",
+      "length": 19183
+    },
+    "ingles/c2/repaso-1.html": {
+      "sha256": "56103d7be5b3e3e1113a151ae3aa72d263dfcc2d84a71cd5865a0312438cba81",
+      "length": 14201
+    },
+    "ingles/c2/repaso-2.html": {
+      "sha256": "60f92a023d78f4c3496bcc809f7cf21198cb6e2506f24e25d29382195c245f21",
+      "length": 13729
+    },
+    "ingles/c2/u1-l1.html": {
+      "sha256": "e5aa352bbabecd5cb8f2b03dd6de882c39f86a201d9801071fb2f5a52c8e00bb",
+      "length": 13611
+    },
+    "ingles/c2/u1-l2.html": {
+      "sha256": "9856601a7af3a8f2ee7f83096c16e02481df85ca8cbc0cee5d63e1e2ac5954f1",
+      "length": 13968
+    },
+    "ingles/c2/u1-l3.html": {
+      "sha256": "ba39f96196153141d2c54400a7f5d8d5d02c0f1a1d8815dd0edb813403fdd5c7",
+      "length": 14052
+    },
+    "ingles/c2/u2-l1.html": {
+      "sha256": "e17690b5fa66935ad754dba6a29e98061c3965453b8ff25f50fa634b3331a46d",
+      "length": 22391
+    },
+    "ingles/c2/u2-l2.html": {
+      "sha256": "117a512a180992a51b3949cfbfa85aaed4d299994ba54098fd78db87b35489fc",
+      "length": 26179
+    },
+    "ingles/c2/u2-l3.html": {
+      "sha256": "4193b46be6ffe5b1f1eefb4a2f103e2c0d0bd1f681332c358610e0fc3743cb06",
+      "length": 21057
+    },
+    "ingles/c2/u3-l1.html": {
+      "sha256": "78616cba17eb7cc8bf6c3943da4c2d58a4b530480b3946ee76c787a67de80843",
+      "length": 20975
+    },
+    "ingles/c2/u3-l2.html": {
+      "sha256": "416bf1f67a88733d23b4e15bd2189aa36cb49afcb1e7c13000ddbac3d4a5d535",
+      "length": 25357
+    },
+    "ingles/c2/u3-l3.html": {
+      "sha256": "e84c85d8110de2798fe0bd6a7b3574424e4c7f7269ec927bd2195b1b669faf92",
+      "length": 17019
+    },
+    "ingles/c2/u4-l1.html": {
+      "sha256": "47e0d1441ffe3e198ec0c9e4662ee227e105eeedc265c5ac41cc8805c46c3436",
+      "length": 17168
+    },
+    "ingles/c2/u4-l2.html": {
+      "sha256": "dee281a793343072f64b7d3f9ffef31e38df639ce960e6e5534ca5c391c4e879",
+      "length": 38905
+    },
+    "ingles/c2/u4-l3.html": {
+      "sha256": "fe55f88ad0d32fd5742ee19ddc2e2d2e718f0eac541ae6d9555f57ff4c14c09b",
+      "length": 13904
+    },
+    "ingles/c2/u5-l1.html": {
+      "sha256": "e4134029db716034ba51d3d2734d0df4c9028d99d58c208679bbd2a90e241a98",
+      "length": 13978
+    },
+    "ingles/c2/u5-l2.html": {
+      "sha256": "6ab5e653059067cb59ace8ea537661dec89093d8397b595e7cda1cf509e76d95",
+      "length": 13958
+    },
+    "ingles/c2/u5-l3.html": {
+      "sha256": "e10caf542eaffcc3d5afd6c3b944fe3dc9d1e754165554e5390d475baf6326e3",
+      "length": 13553
+    },
+    "ingles/c2/u6-l1.html": {
+      "sha256": "86ed6600fd4ce7da45a3e28b309cd3956e275292ee93c54288b148c932e68504",
+      "length": 14759
+    },
+    "ingles/c2/u6-l2.html": {
+      "sha256": "c87ff4a5616eaf3f95766adcb171c42591bedd5095d1d287e313a8db5f5c7c43",
+      "length": 14581
+    },
+    "ingles/c2/u6-l3.html": {
+      "sha256": "1647e7bb7d9a6b951ffa8342175fcc5f7e73894eba8d7a9e4bcc3dd83c148415",
+      "length": 14419
+    },
+    "ingles/c2/u7-l1.html": {
+      "sha256": "16d4cd1c85a14e16abaa6a70e240a6fcaf3467ca36595477c5fba007d2e22c96",
+      "length": 14060
+    },
+    "ingles/c2/u7-l2.html": {
+      "sha256": "bc1fad09fa6f6afdc4fa9380404829ab6a13cbdf167f0d59057d69e6a0e16ec8",
+      "length": 14123
+    },
+    "ingles/c2/u7-l3.html": {
+      "sha256": "fd88fd79b74b38967a6727ee42b5c6360c148c337bd7caff8f132e7bf40a7a03",
+      "length": 13912
+    },
+    "ingles/c2/u8-l1.html": {
+      "sha256": "a8d7876951031436e23bac61f875b47ad745fd1c711b101e71ac1da615b76d87",
+      "length": 13112
+    },
+    "ingles/c2/u8-l2.html": {
+      "sha256": "362c86263929da6563b6e8438bda2dc7f414e2fe3c52a028a415ef85d7efb138",
+      "length": 12374
+    },
+    "ingles/c2/u8-l3.html": {
+      "sha256": "18bc635e3eae91b8dc0d6c35f08f6d386d74b19fc1dba8dc6cc0bc669fa19062",
+      "length": 12960
+    },
+    "ingles/c2/u9-l1.html": {
+      "sha256": "74480316c21939036a66bb9b96903ef35f082ff31f803d368d6105d13add5a1f",
+      "length": 19325
+    },
+    "ingles/c2/u9-l2.html": {
+      "sha256": "3c201a39e9e37d32a18782bcc8bc589c9224bb354dfda8627f155ceaed99e3d4",
+      "length": 18368
+    },
+    "ingles/c2/u9-l3.html": {
+      "sha256": "ad7d545085e613f187545bb1ba7d51e860d4d816f46005545787b4d16e4e5f2f",
+      "length": 18704
+    },
+    "ingles/diagnostico.html": {
+      "sha256": "41d6ef5298dc62a4b0f61e4492356f0667fd00a7e78adbbbf5c600acd9a3b3ed",
+      "length": 7522
+    },
+    "ingles/examenes/index.html": {
+      "sha256": "4be27d426137666f795e20de3925a62d9da2331da0fbf75ad8be0e409d00d9f9",
+      "length": 136
+    },
+    "ingles/index.html": {
+      "sha256": "91ff5da3b7b49c99256a2b702303f94d5cc0b320520c7cf1d47b135e2a2031dd",
+      "length": 5183
+    },
+    "ingles/listening/a1/evaluacion-a.html": {
+      "sha256": "f29d661474e47825be82ae592a90a8fda39d626d4e6c9bfe6aedd4d900accb1b",
+      "length": 3879
+    },
+    "ingles/listening/a1/evaluacion-b.html": {
+      "sha256": "9e705d4434926c266b1c26338fd41b176b7e0e62e0c90719ead2e2487413b6f7",
+      "length": 3706
+    },
+    "ingles/listening/a1/repaso-1.html": {
+      "sha256": "02b00f2b36e2935b895b0c38ed0b0c77a2aa85da6f569fb7c81044a4ccb8b9e4",
+      "length": 2203
+    },
+    "ingles/listening/a1/simulacro-movers.html": {
+      "sha256": "a7495a674d4d663446f43ddc613e7ade8611eaf52710cb5afece26786981982c",
+      "length": 5952
+    },
+    "ingles/listening/a1/u1-l1.html": {
+      "sha256": "a6b82b51f4541dfb198126287888c2bf773314e1479161a9832d766055eb3e0e",
+      "length": 2037
+    },
+    "ingles/listening/a1/u1-l2.html": {
+      "sha256": "0abef818934486304ce14b62a466e33c68ad1e494ba5997b3e1b9b49826ed673",
+      "length": 1867
+    },
+    "ingles/listening/a1/u1-l3.html": {
+      "sha256": "d5f9679026c5e152192bffc4b610be814b19d5a456ae7e2a3601941639fbc454",
+      "length": 1733
+    },
+    "ingles/listening/a1/u2-l1.html": {
+      "sha256": "0aa82bf868258c10e45a9bf04e9f65695cacfa43bce06dca1dd51da374035486",
+      "length": 2184
+    },
+    "ingles/listening/a1/u2-l2.html": {
+      "sha256": "d124710f2aa2ff82533b1e0b145d94915506ee9f82df06dc800a3eda8f667c91",
+      "length": 1974
+    },
+    "ingles/listening/a1/u2-l3.html": {
+      "sha256": "ac9ab0ba51d313c53a60d0c4a7ee8555c982b017be6342cfbbb2e8e2bc937918",
+      "length": 2209
+    },
+    "ingles/listening/a2/evaluacion-a.html": {
+      "sha256": "62ca1073430cd66188e5b3808cb4473fbcd24064c68c8d89c6bd22cd25946719",
+      "length": 5908
+    },
+    "ingles/listening/a2/evaluacion-b.html": {
+      "sha256": "6406cb86d51a328e60cf85d7dc62f2d4e2289edbc3578b329027b71d46baa193",
+      "length": 5905
+    },
+    "ingles/listening/a2/repaso-1.html": {
+      "sha256": "369c53fd58be24cf741e8281e732fa77ff7dc81fd65534a24103e50df0365091",
+      "length": 2539
+    },
+    "ingles/listening/a2/u1-l1.html": {
+      "sha256": "97167a9483a2a5cf1e8508f5912d6329f605de5e654f9b2daf0acfb1937821b7",
+      "length": 2664
+    },
+    "ingles/listening/a2/u1-l2.html": {
+      "sha256": "9c0d9057fcc5f58c2ef59427d10f038b21ea43d187f27198c22c9bd26daf816d",
+      "length": 2534
+    },
+    "ingles/listening/a2/u1-l3.html": {
+      "sha256": "c56e86c7c230e01fea9006865a973fc4b756cb78267118bba0c4ac70b66f725b",
+      "length": 2515
+    },
+    "ingles/listening/a2/u2-l1.html": {
+      "sha256": "5c8767c0eb8fd1eac43c5c2372056acbe144579cf083dd233bafb5415cb55802",
+      "length": 2613
+    },
+    "ingles/listening/a2/u2-l2.html": {
+      "sha256": "89ce884943a006b817c8b0a7e3c7a4324d9a8446284000db12011ed89531c9f8",
+      "length": 2733
+    },
+    "ingles/listening/a2/u2-l3.html": {
+      "sha256": "cb03d54b20f259fe01d14a18c5990ccf18f33883ced652992a7f718146526efb",
+      "length": 2598
+    },
+    "ingles/listening/a2/u3-l1.html": {
+      "sha256": "93e0ece06e4f6220a4bb7f956f21f6f28f8e7e6ebd32f9f17a51c50420d1063d",
+      "length": 2668
+    },
+    "ingles/listening/a2/u3-l2.html": {
+      "sha256": "20f786d2c459f20dbab470611fc0aa6d31a7b30c4591d368e6c6c8e664205084",
+      "length": 2518
+    },
+    "ingles/listening/a2/u3-l3.html": {
+      "sha256": "ebaec78ff166485fefad71c9c0b7fb9de369e5f9753865ceeb386f836c510fa8",
+      "length": 2584
+    },
+    "ingles/listening/b1/evaluacion-a.html": {
+      "sha256": "f09075e96e4fc0fbad453a0c7f73ad84815fc0d813e18a6ddcfc212ee2215282",
+      "length": 8527
+    },
+    "ingles/listening/b1/evaluacion-b.html": {
+      "sha256": "329bdfffa88d5fe32529e4f1fc21d9445cbc2374d044a5a7c9eadfeabce5dc60",
+      "length": 7943
+    },
+    "ingles/listening/b1/u1-l1.html": {
+      "sha256": "c7b661e8c119323d31fe009ecdad48212686c7c36657c72a5c59449d60a65970",
+      "length": 3734
+    },
+    "ingles/listening/b1/u1-l2.html": {
+      "sha256": "c9cc87e9b03c4cd251499baccebc7850629f2e02c851e9b664d0b12102bfd044",
+      "length": 3584
+    },
+    "ingles/listening/b1/u1-l3.html": {
+      "sha256": "73edf2744f36d053426967e7f00e1dff1a5f3a1f6aa2c5c6663fb32ce7bee89f",
+      "length": 3461
+    },
+    "ingles/listening/b1/u2-l1.html": {
+      "sha256": "9bc6ded3cd3bb674dab9c13e89e6addd6ac1eab2f6a24e1520912e1451b4539c",
+      "length": 3662
+    },
+    "ingles/listening/b1/u2-l2.html": {
+      "sha256": "243af7c4d023e2c8497c4bee3862b32e3caa50b7220924b08e7a8f52f7f2ffc0",
+      "length": 3554
+    },
+    "ingles/listening/b1/u2-l3.html": {
+      "sha256": "77a6cc4b973f528a8bc3cbd84ea6e5564e6728b0028fb7726cb0c9942fdf9ad2",
+      "length": 3549
+    },
+    "ingles/listening/b1/u3-l1.html": {
+      "sha256": "261b3559cd0f65f692d0b24c26b58ee32306729af287c0879c6204244a7fdd30",
+      "length": 3513
+    },
+    "ingles/listening/b1/u3-l2.html": {
+      "sha256": "5f0136e63294a112515487623b4d789e83bf8fced917ec453fae005d6039355e",
+      "length": 3455
+    },
+    "ingles/listening/b2/evaluacion-a.html": {
+      "sha256": "3d371b325900bea83440f8eeab19c1104233d1535b3dcaaeb77ca49b67097c23",
+      "length": 10323
+    },
+    "ingles/listening/b2/evaluacion-b.html": {
+      "sha256": "0da13d895903d2efa8d4c35d435229707cbc4d9db0131628247d550bce85e3ef",
+      "length": 10161
+    },
+    "ingles/listening/b2/u1-l1.html": {
+      "sha256": "9f9c22bc0f2e8a520f9d1d6d4562a2eaf63f67f39feb17487e5f5261aeac47a7",
+      "length": 4775
+    },
+    "ingles/listening/b2/u1-l2.html": {
+      "sha256": "e6d6d33a721350802df6fb927540060e360289c8f8fcd99de1c00cb9ab548edc",
+      "length": 4796
+    },
+    "ingles/listening/b2/u1-l3.html": {
+      "sha256": "67bf4104a80ddec59c68a32345ec2534609968496729cc05de5114d82b3d84c4",
+      "length": 4479
+    },
+    "ingles/listening/b2/u2-l1.html": {
+      "sha256": "98a45e17eb095eafeb5171d9128d36a329080dfba3ff0a5e43d44dda21a28f6d",
+      "length": 4785
+    },
+    "ingles/listening/b2/u2-l2.html": {
+      "sha256": "d685b6be6f75ab8357015e97ce8a391a646a0985cf39c2532a0844f28ba79a59",
+      "length": 4623
+    },
+    "ingles/listening/b2/u2-l3.html": {
+      "sha256": "feeb1624c37c36136a35dd212c939b1eade40c5049bd8fae835eac626de953dd",
+      "length": 4615
+    },
+    "ingles/listening/b2/u3-l1.html": {
+      "sha256": "8bced5a783631011fd429f62f19c7b518d5dfab07c58bdfb70fa2eac0d9de9f0",
+      "length": 4996
+    },
+    "ingles/listening/b2/u3-l2.html": {
+      "sha256": "e8779221f4dcab2c886521c6c8eb661f8a3bc016955ea5fd5be8f427987f9421",
+      "length": 4691
+    },
+    "ingles/listening/c1/evaluacion-a.html": {
+      "sha256": "e2c46d4d1f3ecd05eb23a89f29a92e4f7a70d22c24160a637ed321a40c283cfb",
+      "length": 14951
+    },
+    "ingles/listening/c1/evaluacion-b.html": {
+      "sha256": "7cd4e5d98940e2a3e0246298fd5afaa089b5f4113f0f71e171541d832986c85c",
+      "length": 14395
+    },
+    "ingles/listening/c1/u1-l1.html": {
+      "sha256": "196a406ed9736d343db2f616cc31289b07757e5dc7ecaaab7e85d202b42f1267",
+      "length": 6324
+    },
+    "ingles/listening/c1/u1-l2.html": {
+      "sha256": "424ed537431bcc0c3b89f5fbb29af8227020ea7569cc557aad7c07e597c15fe7",
+      "length": 6049
+    },
+    "ingles/listening/c1/u1-l3.html": {
+      "sha256": "9539d186a5f11bcc1d52198bdbddfb386eec8112935699e2c02e33f5b17941e0",
+      "length": 6091
+    },
+    "ingles/listening/c1/u2-l1.html": {
+      "sha256": "65bf9eac6c6b66ed0e18b1be346f7fad3514e4f6e56a95a6b65afb26a5d997b1",
+      "length": 6399
+    },
+    "ingles/listening/c1/u2-l2.html": {
+      "sha256": "9b1e67457cf6c6445321be8913f54ac04558be368eb17c276076e8a227ec8563",
+      "length": 6249
+    },
+    "ingles/listening/c1/u2-l3.html": {
+      "sha256": "81d02d2d9f2b323b647a5654dc8b3b47262f215a3df796e716be245202e7c521",
+      "length": 6242
+    },
+    "ingles/listening/c1/u3-l1.html": {
+      "sha256": "90e9666de17a30ec6061e1e93774cd4eaabda5a6ebf08c6b564311a6ae31241b",
+      "length": 6718
+    },
+    "ingles/listening/c1/u3-l2.html": {
+      "sha256": "95837be9134dcc3a7e5f99d7013b874ddf38c38230d874582b564807112fc43f",
+      "length": 6799
+    },
+    "ingles/listening/c2/evaluacion-a.html": {
+      "sha256": "c862a279eb8062e6b53176725a5a639f5e4d45a4e67073d0099d82832a91ca86",
+      "length": 19648
+    },
+    "ingles/listening/c2/evaluacion-b.html": {
+      "sha256": "e534e0859a637ee94e1514d810a1c253be9c362583f324b268242bb5c0fcb6b8",
+      "length": 18201
+    },
+    "ingles/listening/c2/u1-l1.html": {
+      "sha256": "7ec97b15688700c8b938fa49f9fb13b0ccdb8bceadf0a73366218206631dfe3f",
+      "length": 8332
+    },
+    "ingles/listening/c2/u1-l2.html": {
+      "sha256": "bfad406c02a1cbee8a12467ab66bdd07d305537f1c5cd513e76b45b79b119433",
+      "length": 8039
+    },
+    "ingles/listening/c2/u1-l3.html": {
+      "sha256": "b3743350cbd305fdaeca52b6351ece750c5600e5f3dbcae715cdf28f174d0a2b",
+      "length": 8235
+    },
+    "ingles/listening/c2/u2-l1.html": {
+      "sha256": "be549f6c07255ffedee5d785916045f816771871911c630dbf570234db779e8e",
+      "length": 7496
+    },
+    "ingles/listening/c2/u2-l2.html": {
+      "sha256": "01b96399a43d647119eda840efc91502f776a1e018ba73dcf30f16ee65000acb",
+      "length": 7425
+    },
+    "ingles/listening/c2/u2-l3.html": {
+      "sha256": "bbeafb1f4c8dc3496425d01078ec67a5334dc0d83b73963c9ac44be1e030df01",
+      "length": 7584
+    },
+    "ingles/listening/c2/u3-l1.html": {
+      "sha256": "1747a99bbb704c0ba41766b2513a5099848386441e79d6c74b65347983f2fdcd",
+      "length": 9658
+    },
+    "ingles/listening/c2/u3-l2.html": {
+      "sha256": "54776a087d65d020c355196ba0bf7078ddd76fddf0e52d8b2ddb33f226274c34",
+      "length": 8697
+    },
+    "ingles/speaking/a1/evaluacion-a.html": {
+      "sha256": "696b4d95535d44c833909ac972528666d43075a2bc5e83bd10234d28915e71c1",
+      "length": 388
+    },
+    "ingles/speaking/a1/evaluacion-b.html": {
+      "sha256": "12e95b6f7a552b9eca14b997dc05ed4f8ccef273fd9e69d832ea400a84b18428",
+      "length": 400
+    },
+    "ingles/speaking/a1/repaso-1.html": {
+      "sha256": "a64e16f01c9c918269c4a50e560c07f465be09fc594950198cd0fed894aa0df3",
+      "length": 316
+    },
+    "ingles/speaking/a1/simulacro-movers.html": {
+      "sha256": "17e4a1b1acb8fd538743a439294953ac418c44ba6b1e16eace022d4eeb25490b",
+      "length": 2920
+    },
+    "ingles/speaking/a1/u1-l1.html": {
+      "sha256": "6fc2ea693b7f4d091b79b30ad24f88025958b1f70a20627320787497b38529e9",
+      "length": 371
+    },
+    "ingles/speaking/a1/u1-l2.html": {
+      "sha256": "c6b53d1b5e24cafcf709787d02ec3f1d25d7e67bbf43e0b10b28d6cef610095c",
+      "length": 363
+    },
+    "ingles/speaking/a1/u1-l3.html": {
+      "sha256": "9f8218175776cb6cef226206fce7be18b3e13a33991164e73611fbcb91b70ab6",
+      "length": 345
+    },
+    "ingles/speaking/a1/u2-l1.html": {
+      "sha256": "3b0be07bba27d74d3356adc3117a23dcf7322f87a27b666f5f895d2f78119bf7",
+      "length": 355
+    },
+    "ingles/speaking/a1/u2-l2.html": {
+      "sha256": "9ecfc341eb8d1c3552ed7d6d830ce6329892eed82da20d576fe3cb65a9f23947",
+      "length": 344
+    },
+    "ingles/speaking/a1/u2-l3.html": {
+      "sha256": "382fc669fba713da1f339892924573ff54e12eda36de194a7fcb379504727e24",
+      "length": 371
+    },
+    "ingles/speaking/a2/evaluacion-a.html": {
+      "sha256": "f7b9301ad4a31fb34e2e8a6b9a43adaba4cc0b810ec9da46087e79f1da925c01",
+      "length": 287
+    },
+    "ingles/speaking/a2/evaluacion-b.html": {
+      "sha256": "104f4dd0133a864dc423736d598af36404396d55f562aaf8743b69d8a86acb88",
+      "length": 275
+    },
+    "ingles/speaking/a2/repaso-1.html": {
+      "sha256": "df1be1a40e3b1730cc49f1e129e73e63b13764b7c34cd509705aa096fe091698",
+      "length": 271
+    },
+    "ingles/speaking/a2/u1-l1.html": {
+      "sha256": "32eaed4fc7e65a969bbdbbf8e5beee263c7171ae2f91dbed49113a1dbeddabc2",
+      "length": 301
+    },
+    "ingles/speaking/a2/u1-l2.html": {
+      "sha256": "ac8577e7287fed2ee5df75f666e050aa5a4426fc9a6f2b409f93bbabab9adc63",
+      "length": 272
+    },
+    "ingles/speaking/a2/u1-l3.html": {
+      "sha256": "2250f6cdfc095fb84a0798ded263efc5dad06aa770249608049692e27b25a02b",
+      "length": 272
+    },
+    "ingles/speaking/a2/u2-l1.html": {
+      "sha256": "176e413eb1bd4a21ccd7d9d02089630ef64d0d2d4b9f79df5a2a812e5098a0b2",
+      "length": 270
+    },
+    "ingles/speaking/a2/u2-l2.html": {
+      "sha256": "4d1de441cfc498587d0f1df0d23d24c430d3e0588aae9876834df76f97a85ee2",
+      "length": 277
+    },
+    "ingles/speaking/a2/u2-l3.html": {
+      "sha256": "e731f80ff19829b408c4d667568a3faf679ba804f2657a673abacec8d67aee17",
+      "length": 295
+    },
+    "ingles/speaking/a2/u3-l1.html": {
+      "sha256": "d41bb45b82aa0fa784b6b4234e8ed0666b0094b581a8220c0a7e9533cdcf4a0d",
+      "length": 262
+    },
+    "ingles/speaking/a2/u3-l2.html": {
+      "sha256": "bbeb6c3258e962c9f94c754a0045e97bd2d762d97dd20795855a8db810c6b4ce",
+      "length": 258
+    },
+    "ingles/speaking/a2/u3-l3.html": {
+      "sha256": "29c089620c6ea04a3405be43782b47128380d2654194efe478610a3257876e4e",
+      "length": 304
+    },
+    "ingles/speaking/b1/evaluacion-a.html": {
+      "sha256": "dff6d4f3fb48a6855176268647d1d21d5e384d479526f5d19f8c72008c7202f9",
+      "length": 293
+    },
+    "ingles/speaking/b1/evaluacion-b.html": {
+      "sha256": "2d4247f3e56ea0eacc5a244a80b997ea47416a30bab65a798667eb7918b43ec9",
+      "length": 294
+    },
+    "ingles/speaking/b1/u1-l1.html": {
+      "sha256": "c55c6a34bde58eba0dfb9b85561a4b5de620edde69b9ef9060906856621bf35d",
+      "length": 292
+    },
+    "ingles/speaking/b1/u1-l2.html": {
+      "sha256": "b9c30b1f541024cdd600fa9c1808f2a51cdafda97aaecceccac34db61c0eb858",
+      "length": 306
+    },
+    "ingles/speaking/b1/u1-l3.html": {
+      "sha256": "210d8937a56bf95d21f21f9ec514eec5a139dfc5d4fc88ca996228575ad3a986",
+      "length": 276
+    },
+    "ingles/speaking/b1/u2-l1.html": {
+      "sha256": "b33219afc6a72c375c1078cabb585fe19a8f38b372000e506e89f78593b0f415",
+      "length": 278
+    },
+    "ingles/speaking/b1/u2-l2.html": {
+      "sha256": "7039d00fa73146c2b0995190df9aae36296d8e825fc175ec4633665665c62700",
+      "length": 281
+    },
+    "ingles/speaking/b1/u2-l3.html": {
+      "sha256": "3fdaf1d4a0db51cafa96403fe1885902bb45418a69dcac90e4e0cc3bb2588d89",
+      "length": 297
+    },
+    "ingles/speaking/b1/u3-l1.html": {
+      "sha256": "1224c0f73896c2e6d5747659a8b3a0f436c2f3eac4bf405a2d7b4dbf936c11f4",
+      "length": 285
+    },
+    "ingles/speaking/b1/u3-l2.html": {
+      "sha256": "1b661d46198f6567ede2aeda7cf57c4514e9cc6cff53dce1bfa46f6eaa19125c",
+      "length": 277
+    },
+    "ingles/speaking/b2/evaluacion-a.html": {
+      "sha256": "af22a015b9360b8f13c7fe40a46dcd5efcecc3f6a3104d74b4282e0a56c6e7de",
+      "length": 278
+    },
+    "ingles/speaking/b2/evaluacion-b.html": {
+      "sha256": "cb048c9d8d0ad6a7f35077efa4001dcc53b9b43f80adfe071a7aa8057db9ab41",
+      "length": 267
+    },
+    "ingles/speaking/b2/u1-l1.html": {
+      "sha256": "e098f4c859d82cee79849e558856d62a9ad3679f9e0f051695ffc5faeeac405e",
+      "length": 302
+    },
+    "ingles/speaking/b2/u1-l2.html": {
+      "sha256": "101a72e2f89277ee9a42f0ae4b1ba136f3425c0f3f19d680072f1c277d07d9d0",
+      "length": 323
+    },
+    "ingles/speaking/b2/u1-l3.html": {
+      "sha256": "85e2ee7e7ff8f593404f0a0c29fded93f8a008552cae88ddefc5d359cc36ef6e",
+      "length": 296
+    },
+    "ingles/speaking/b2/u2-l1.html": {
+      "sha256": "6bf7b98615f34d986d2224bd30f16f294520b28d851ff57a2539d16458e01cf1",
+      "length": 317
+    },
+    "ingles/speaking/b2/u2-l2.html": {
+      "sha256": "ea25f70b1e56934fbed1d6003a257dca3585f1a7c0cab180c44b0b0da98ef53f",
+      "length": 298
+    },
+    "ingles/speaking/b2/u2-l3.html": {
+      "sha256": "30649483f1e614a805d0a8bcbdbb4a9eb8a9bac01023d7c32dacbfb141e279f2",
+      "length": 296
+    },
+    "ingles/speaking/b2/u3-l1.html": {
+      "sha256": "196bde85d4ff8637e68b936b76dbd2c1657c8d82dd3e6ff8ca1d117827376a77",
+      "length": 310
+    },
+    "ingles/speaking/b2/u3-l2.html": {
+      "sha256": "150cc0ab93f3c2caac1d24feba5614c4aadfdd24ab540c5c85c005edb9b669c4",
+      "length": 297
+    },
+    "ingles/speaking/c1/evaluacion-a.html": {
+      "sha256": "b85b2aeb3042c880dde6ac69da0a0224b0bb1b75649438aef6250a7cc4bbca38",
+      "length": 274
+    },
+    "ingles/speaking/c1/evaluacion-b.html": {
+      "sha256": "2a6864cecf953f022bca6066f87c9e6f95667f5dbe94c122d222c0c0ed51f3b5",
+      "length": 272
+    },
+    "ingles/speaking/c1/u1-l1.html": {
+      "sha256": "9f1978b9b484ca3e29e2e4fdf81b47a101996b1d0e1ff1bcbb81f1c02d722314",
+      "length": 326
+    },
+    "ingles/speaking/c1/u1-l2.html": {
+      "sha256": "ff1f9da25bd35c9271c7dacfb41c9aa0cf3eeb2e1722bdf93614c1edea79868e",
+      "length": 323
+    },
+    "ingles/speaking/c1/u1-l3.html": {
+      "sha256": "3a78efff5f61e75d5e6591ea7d3f3c8fac3d50f968f1e0622a53e59d5a2e2c87",
+      "length": 323
+    },
+    "ingles/speaking/c1/u2-l1.html": {
+      "sha256": "2a3b5bb079c17d1834c89a6b6f60d8b756bc1f2013d82b5ba8b066a56a024f54",
+      "length": 307
+    },
+    "ingles/speaking/c1/u2-l2.html": {
+      "sha256": "062b3f45b1cdb4d6c9b62a617da743be4d77a7a9c84f3dcb4ed2ba334a35b346",
+      "length": 319
+    },
+    "ingles/speaking/c1/u2-l3.html": {
+      "sha256": "4d49db79141084232fb60f2144190b22f604d32985e97dad34c1d607029087fc",
+      "length": 307
+    },
+    "ingles/speaking/c1/u3-l1.html": {
+      "sha256": "33d323d7556e1344755152b1b29f95a40f04500d5a24cce91dcf098e1a3197d8",
+      "length": 309
+    },
+    "ingles/speaking/c1/u3-l2.html": {
+      "sha256": "7907072ad70c1865804c4599c6fc006a2599ec63ee70cfef607e55c15118531c",
+      "length": 305
+    },
+    "ingles/speaking/c2/evaluacion-a.html": {
+      "sha256": "1e88ef1349531a5de5fff7365b211550f5b4904ae28912bb51e401e9d2f2a5cb",
+      "length": 281
+    },
+    "ingles/speaking/c2/evaluacion-b.html": {
+      "sha256": "ffa067cd5135553f38af7548387d832621c610fd3f6aa11897aa2fda705805ad",
+      "length": 281
+    },
+    "ingles/speaking/c2/u1-l1.html": {
+      "sha256": "31b11066a0b598fefc14d8d5f1aea0af29984d92cb2a3d0bfe00b18b14b7190a",
+      "length": 326
+    },
+    "ingles/speaking/c2/u1-l2.html": {
+      "sha256": "0031ca1a36e53257ba7691b4f34d6e74565931809fa48edb2495bddbd0398d2c",
+      "length": 311
+    },
+    "ingles/speaking/c2/u1-l3.html": {
+      "sha256": "d75b3fa7778dd98e31c78a1de93aa5c062027bbfbb773c83d310bdf82118a8d1",
+      "length": 316
+    },
+    "ingles/speaking/c2/u2-l1.html": {
+      "sha256": "a931bfd50d199958adaa1f804f774727c6c389f637e7135cf4c25cf157bbdac4",
+      "length": 313
+    },
+    "ingles/speaking/c2/u2-l2.html": {
+      "sha256": "ecb2139225485ee695b692920b26132a5c6cad58f4e6c0224acaa1ade2003dab",
+      "length": 334
+    },
+    "ingles/speaking/c2/u2-l3.html": {
+      "sha256": "df5b783ad791ac8345028a7f85d8f491116de728ef9548af214d51810881b703",
+      "length": 328
+    },
+    "ingles/speaking/c2/u3-l1.html": {
+      "sha256": "f30de3f2c145c3058809954fc3028c53a8d75c40d08c276100a62fb8e0bdcd3e",
+      "length": 323
+    },
+    "ingles/speaking/c2/u3-l2.html": {
+      "sha256": "954433ac7ab25c0e7c37d6fbc88adb1d632ebf617243b8cb1c1b680ce6d80e76",
+      "length": 316
+    }
+  }
+}

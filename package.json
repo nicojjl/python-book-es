@@ -56,7 +56,8 @@
     "test:ingles:speaking": "node ingles/tools/validate-speaking.mjs && node ingles/tools/test-speaking-score.mjs && node tools/build-speaking-lexicon.mjs --check && node ingles/tools/test-speaking-lexicon.mjs && node ingles/tools/test-tts-voices.mjs",
     "test:anim": "node tools/test-anim.mjs",
     "test:budget": "node tools/test-budget.mjs",
-    "test:ingles:speech": "node ingles/tools/test-speech-recognition.mjs"
+    "test:ingles:speech": "node ingles/tools/test-speech-recognition.mjs",
+    "test:no-visual-change": "node tools/snapshot-visible.mjs && playwright test tools/browser/no-visual-change.spec.mjs"
   },
   "engines": {
     "node": ">=18.0.0"
