@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "3616b71406";
+const CACHE_VERSION = "4f0bd18c58";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -53,7 +53,7 @@ const PRECACHE_SHELL = [
   "data/certamenes/mportafolio.js",
   "data/certamenes/mweb.js",
   "data/glossary.json",
-  "data/manifest.js?v=ffcde83a",
+  "data/manifest.js?v=e0c65664",
   "index.html",
   "js/algo-sorter-logic.js?v=6fc51e3c",
   "js/app/certamen.js?v=3de0b7fa",
@@ -80,7 +80,7 @@ const PRECACHE_SHELL = [
   "js/storage.js?v=26f45cf0",
   "js/widgets/core.js?v=b62f3599",
   "manifest.webmanifest?v=062ac110",
-  "styles.css?v=58131749"
+  "styles.css?v=338b1ebc"
 ];
 
 const OFFLINE_ENGLISH_ASSETS = [
@@ -508,7 +508,7 @@ const OFFLINE_DATA_ASSETS = [
   "data/exercises/mod-9.js?v=5d806993",
   "data/exercises/mportafolio.js?v=194e668f",
   "data/exercises/mweb.js?v=3f23d66e",
-  "data/intro.js?v=1b4209c4",
+  "data/intro.js?v=e9f66893",
   "data/mod0.js?v=96182f60",
   "data/mod10_part1.js?v=612e201d",
   "data/mod10_part2.js?v=e4cbc61d",
@@ -544,7 +544,7 @@ const OFFLINE_DATA_ASSETS = [
   "data/mod_evaluacion.js?v=3b0cfb46",
   "data/mod_portafolio.js?v=4ff98032",
   "data/mod_web.js?v=b01fa03f",
-  "data/search-index.json?v=ea96c619",
+  "data/search-index.json?v=60dbffe9",
   "data/solutions/mauto.js?v=fbfe1094",
   "data/solutions/mdatos.js?v=0f583876",
   "data/solutions/mdb.js?v=db6491f0",

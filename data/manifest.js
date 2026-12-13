@@ -1447,14 +1447,6 @@ window.BOOK_MANIFEST = {
         {
           "id": "sec-portada-2",
           "text": "Cómo estudiar a tu ritmo"
-        },
-        {
-          "id": "sec-portada-3",
-          "text": "Ruta del curso de Python"
-        },
-        {
-          "id": "sec-portada-4",
-          "text": "Módulos de Python"
         }
       ]
     },
@@ -8340,7 +8332,7 @@ window.BOOK_MANIFEST = {
     "data/exercises/mod-9.js": "5d806993",
     "data/exercises/mportafolio.js": "194e668f",
     "data/exercises/mweb.js": "3f23d66e",
-    "data/intro.js": "1b4209c4",
+    "data/intro.js": "e9f66893",
     "data/mod0.js": "96182f60",
     "data/mod10_part1.js": "612e201d",
     "data/mod10_part2.js": "e4cbc61d",
@@ -8376,7 +8368,7 @@ window.BOOK_MANIFEST = {
     "data/mod_evaluacion.js": "3b0cfb46",
     "data/mod_portafolio.js": "4ff98032",
     "data/mod_web.js": "b01fa03f",
-    "data/search-index.json": "ea96c619",
+    "data/search-index.json": "60dbffe9",
     "data/solutions/mauto.js": "fbfe1094",
     "data/solutions/mdatos.js": "0f583876",
     "data/solutions/mdb.js": "db6491f0",

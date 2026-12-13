@@ -3591,6 +3591,96 @@ body:has(.certamen-frame) .content-area { padding-block-start: 0; }
   font-size: 1.3rem;
   margin: 1rem 0 0.6rem;
 }
+.welcome-page h1 {
+  display: flex;
+  align-items: center;
+  gap: .4em;
+  margin-bottom: .15em;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.welcome-page h1 svg {
+  flex: none;
+  width: .9em;
+  height: .9em;
+  color: var(--accent);
+}
+
+.welcome-page .welcome-lead { margin-top: .25rem; color: var(--fg-muted); }
+.welcome-page .welcome-lead,
+.welcome-page .tldr-box,
+.welcome-page .welcome-courses,
+.welcome-page .welcome-steps,
+.welcome-page .welcome-tip { font-family: system-ui, sans-serif; }
+
+.welcome-courses, .welcome-page .welcome-steps {
+  display: grid;
+  gap: .8rem;
+}
+
+.welcome-courses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.welcome-page .welcome-steps {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 0;
+  counter-reset: welcome-step;
+  list-style: none;
+}
+
+.welcome-page .welcome-course,
+.welcome-page .welcome-steps li {
+  display: grid;
+  align-content: start;
+  gap: .35rem;
+  margin: 0;
+  padding: .85rem;
+  border: 1px solid var(--border);
+  border-radius: .55rem;
+  color: var(--fg);
+  background: var(--code-card-bg);
+  font-size: .88em;
+  line-height: 1.5;
+}
+
+.welcome-page .welcome-course { text-decoration: none; }
+.welcome-page .welcome-course:hover { border-color: var(--accent); }
+.welcome-page .welcome-course:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.welcome-course strong { font: bold 1.15em/1.25 "STIX Two Text", Georgia, serif; }
+.welcome-chip {
+  justify-self: start;
+  border-radius: 1rem;
+  padding: .12em .55em;
+  color: var(--accent-link);
+  background: var(--callout-bg);
+  font-size: .8em;
+  font-weight: 700;
+}
+
+.welcome-page .welcome-steps li {
+  position: relative;
+  padding-inline-start: 2.55rem;
+  counter-increment: welcome-step;
+}
+.welcome-steps li::before {
+  position: absolute;
+  inset-block-start: .85rem;
+  inset-inline-start: .75rem;
+  padding: 0 .4em;
+  border-radius: .25rem;
+  color: var(--accent-link);
+  background: var(--callout-bg);
+  content: counter(welcome-step);
+  font-weight: 700;
+}
+.welcome-page .welcome-tip {
+  padding: .55rem .8rem;
+  border-radius: .45rem;
+  background: var(--callout-bg);
+  font-size: .85em;
+}
+@media (max-width: 42rem) {
+  .welcome-courses, .welcome-page .welcome-steps { grid-template-columns: minmax(0, 1fr); }
+}
 
 /* ==========================================================================
    Widgets interactivos del Módulo 2 (Listas)
