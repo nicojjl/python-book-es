@@ -26,3 +26,4 @@ vendor/pyodide/
 .env
 .env.*
 !.env.example
+/playwright-report/
