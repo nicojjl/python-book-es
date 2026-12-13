@@ -19,6 +19,7 @@ test("La carpeta Cambridge abre práctica por destreza dentro del libro", async 
   await expect(page.locator("#search-toggle")).toBeHidden();
   await expect(page.locator("#fov-toggle")).toBeVisible();
   const exam = page.frameLocator(".english-exam-frame");
+  await expect(exam.locator(".exam-mode-card")).toHaveCount(6);
   await page.locator("#theme-toggle").click();
   await page.locator("#theme-menu [data-theme-value='coal']").click();
   await expect(exam.locator("html")).toHaveAttribute("data-theme", "coal");
@@ -41,11 +42,11 @@ test("La carpeta Cambridge abre práctica por destreza dentro del libro", async 
   await expect(page.locator("#search-toggle")).toBeVisible();
 });
 
-test("El catálogo ofrece A, B y C en B1–C2", async ({ page }) => {
+test("El catálogo ofrece A, B y C en A1–C2", async ({ page }) => {
   await page.setViewportSize({ width: 1472, height: 700 });
   await page.goto("/ingles/examenes/index.html");
   await expect(page.getByRole("heading", { name: /Certámenes de Inglés/ })).toBeVisible();
-  for (const level of ["B1", "B2", "C1", "C2"]) {
+  for (const level of ["A1", "A2", "B1", "B2", "C1", "C2"]) {
     const card = page.locator(".exam-levels section").filter({ has: page.getByRole("heading", { name: new RegExp("^" + level) }) });
     await expect(card.getByRole("button")).toHaveText(["Versión A", "Versión B", "Versión C"]);
     await expect(card).toContainText("0 de 3 versiones completadas");
@@ -53,7 +54,14 @@ test("El catálogo ofrece A, B y C en B1–C2", async ({ page }) => {
   }
   const cards = page.locator(".exam-levels section");
   const verticalPositions = await cards.evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().top));
-  expect(new Set(verticalPositions).size).toBe(1);
+  expect(new Set(verticalPositions).size).toBe(2);
+  await page.getByRole("button", { name: "Listening", exact: true }).click();
+  await expect(cards).toHaveCount(6);
+  await cards.first().getByRole("button", { name: "Versión A" }).click();
+  await page.getByRole("button", { name: "Empezar certamen" }).click();
+  await expect(page.getByText("Pregunta 1 de 2")).toBeVisible();
+  await expect(page.getByRole("button", { name: /Escuchar audio/ })).toBeVisible();
+  await page.getByRole("button", { name: "Volver al catálogo" }).click();
   await page.setViewportSize({ width: 390, height: 850 });
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });

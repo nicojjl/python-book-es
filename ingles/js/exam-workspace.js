@@ -4,15 +4,25 @@
   const theme = document.querySelector("#exam-theme");
   const bank = window.ReadBookExamBank;
   const versions = ["A", "B", "C"];
-  const skills = ["Reading", "Listening", "Writing", "Speaking", "Use of English"];
+  const modesInfo = [
+    ["Reading", "book", "Comprensión lectora", "Lee textos y responde preguntas sobre detalles, ideas e inferencias.", "Corrección al entregar"],
+    ["Listening", "speaker", "Comprensión auditiva", "Escucha diálogos, identifica información y completa datos.", "Dos escuchas por audio"],
+    ["Writing", "certamen-prep", "Expresión escrita", "Escribe según la consigna y revisa tu texto con una pauta.", "Pauta de revisión"],
+    ["Speaking", "microphone", "Expresión oral", "Responde en voz alta y revisa tu respuesta.", "Micrófono opcional"],
+    ["Use of English", "glossary", "Gramática y vocabulario · B2–C2", "Completa huecos, forma palabras y transforma oraciones.", "Cuatro formatos"],
+    ["complete", "certamen", "Todas las destrezas", "Combina las secciones de tu nivel en una práctica con reloj opcional.", "Tiempo configurable"],
+  ];
   const frame = new URLSearchParams(location.search).has("embedded") ? window.frameElement : null;
   let mode = frame ? null : "complete";
   const levels = {
+    A1: { title: "Acceso", minutes: 25 },
+    A2: { title: "Key", minutes: 30 },
     B1: { title: "Preliminary", minutes: 35 },
     B2: { title: "First", minutes: 40 },
     C1: { title: "Advanced", minutes: 45 },
     C2: { title: "Proficiency", minutes: 45 },
   };
+  const integratedGrammar = level => level === "A1" || level === "A2" || level === "B1";
   const storageKey = "readbook_exam_practice_v1";
   const normalize = text => text.trim().toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, " ");
   const heard = new Map();
@@ -105,18 +115,26 @@
   function catalog() {
     stop();
     selection = null;
-    const title = heading("Certámenes de Inglés B1–C2");
+    const title = heading("Certámenes de Inglés A1–C2");
     const intro = element("p", "Elige una destreza para practicarla por separado o combina todas en un simulacro completo.");
     const hero = element("div", "", "exam-hero");
     hero.append(iconLabel("diploma", "Simulacros · Estilo Cambridge English", "exam-eyebrow"), title, intro);
-    const modes = element("nav", "", "exam-sections exam-modes");
+    const modes = element("nav", "", "exam-modes");
     modes.setAttribute("aria-label", "Elegir destreza");
-    for (const choice of [...skills, "complete"]) {
-      const option = button(choice === "complete" ? "Simulacro completo" : choice, () => {
+    for (const [choice, icon, subtitle, description, detail] of modesInfo) {
+      const complete = choice === "complete";
+      const name = complete ? "Simulacro completo" : choice;
+      const option = button("", () => {
         mode = choice;
         catalog();
         modesForFocus();
-      });
+      }, complete ? "exam-mode-card exam-mode-complete" : "exam-mode-card");
+      option.setAttribute("aria-label", name);
+      option.append(iconLabel(icon, name, "exam-mode-title"),
+        element("span", subtitle, "exam-mode-subtitle"),
+        element("span", description, "exam-mode-description"),
+        element("span", detail, "exam-mode-detail"),
+        element("span", complete ? "Elegir simulacro →" : "Practicar →", "exam-mode-action"));
       if (choice === mode) option.setAttribute("aria-current", "true");
       modes.append(option);
     }
@@ -127,7 +145,7 @@
     }
     const cards = element("div", "", "exam-levels");
     for (const [level, info] of Object.entries(levels)) {
-      if (level === "B1" && mode === "Use of English") continue;
+      if (integratedGrammar(level) && mode === "Use of English") continue;
       const card = element("section", "", "exam-card");
       const completed = versions.filter(version => finished(keyOf(level, version))).length;
       const levelTitle = element("h2");
@@ -145,9 +163,9 @@
       const details = element("div", "", "exam-card-details");
       const skills = element("div", "", "exam-card-skills");
       for (const [name, icon] of [["Reading", "book"], ["Use of English", "glossary"], ["Listening", "speaker"], ["Writing", "certamen-prep"], ["Speaking", "microphone"]]) {
-        if (name === "Use of English" && level === "B1") continue;
+        if (name === "Use of English" && integratedGrammar(level)) continue;
         if (mode === "complete" || mode === name) {
-          skills.append(iconLabel(icon, name === "Reading" && level === "B1" ? "Reading (incluye gramática)" : name));
+          skills.append(iconLabel(icon, name === "Reading" && integratedGrammar(level) ? "Reading (incluye gramática)" : name));
         }
       }
       details.append(iconLabel("review", mode === "complete" ? info.minutes + " min" : "A tu ritmo"), skills);
@@ -165,7 +183,7 @@
   }
 
   function questions(level, spec, versionIndex, usePartFive) {
-    const grammarSection = level === "B1" ? "Reading" : "Use of English";
+    const grammarSection = integratedGrammar(level) ? "Reading" : "Use of English";
     const [sentence, options, correct] = spec.grammar;
     const [cloze, gap] = spec.cloze;
     const [passage, prompt, choices, right] = spec.read;
@@ -184,7 +202,7 @@
       const range = { B2: [2, 5], C1: [3, 6], C2: [3, 8] }[level];
       items.push({ section: grammarSection, title: "Parte 4 · Transformación", text: before, keyword, after, expected, range });
     }
-    if (level === "B1") items.unshift(reading);
+    if (integratedGrammar(level)) items.unshift(reading);
     else if (usePartFive) {
       const paper = window.ReadBookPartFive[level][versionIndex];
       items.push(...paper.questions.map(([question, options, correct]) => ({
@@ -342,7 +360,7 @@
       const start = button("Escuchar audio", () => {
         if (state.plays >= 2) return;
         const handle = window.ReadBookVoices?.speakText(item.audio, {
-          accent: "en-GB", rate: level === "B1" ? 0.9 : 1,
+          accent: "en-GB", rate: integratedGrammar(level) ? 0.88 : 1,
           onError: () => { notice.textContent = "El navegador no pudo reproducir el audio."; },
         });
         if (handle) {

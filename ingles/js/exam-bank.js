@@ -1,5 +1,63 @@
 // Original practice material. Each row contains an independent version.
 window.ReadBookExamBank = {
+  A1: [
+    {
+      title: "At the park",
+      grammar: ["There ___ two ducks by the lake.", ["is", "are", "am", "be"], 1],
+      cloze: ["I go to the park ___ Sundays.", "on"],
+      read: ["The park café opens at nine. It sells drinks and sandwiches. On Saturdays, cakes arrive at eleven.", "When can you buy a cake on Saturday?", ["At eight", "At nine", "At eleven"], 2],
+      listen: ["Let's meet at the park gate at two. Bring a ball. I've got a bottle of water for you.", "Where will they meet?", ["At the café", "At the park gate", "By the lake"], 1, "What should the listener bring?", ["ball", "a ball"]],
+      write: ["Write a short message inviting a friend to the park. Say when and where to meet.", "Write three sentences about what you do on Sundays."],
+      speak: ["What is your favourite place in your town?", "Describe a park you know. What can you see there?", "What do you like doing with friends?"],
+    },
+    {
+      title: "A morning at school",
+      grammar: ["My sister ___ English every day.", ["studies", "study", "studying", "to study"], 0],
+      cloze: ["We have lunch ___ twelve o'clock.", "at"],
+      read: ["Anna's class is in room six today. Bring a pencil and a notebook. Leave your schoolbag by the door.", "What should you leave by the door?", ["A pencil", "A schoolbag", "A notebook"], 1],
+      listen: ["Today's music class is in room eight, not room four. Please bring your book, but you can leave your guitar at home.", "Which lesson is today?", ["Art", "Maths", "Music"], 2, "What is the room number?", ["8", "eight"]],
+      write: ["Write a message to a new classmate. Say your name, your favourite class and when you can meet.", "Write three sentences about your school day."],
+      speak: ["What time do you start school or work?", "Name three things you carry in a bag and say what one is for.", "What do you like learning?"],
+    },
+    {
+      title: "Shopping for lunch",
+      grammar: ["I'd like ___ apple, please.", ["a", "some", "an", "any"], 2],
+      cloze: ["This cake is ___ my sister. It is her birthday.", "for"],
+      read: ["Joe's shop closes at five today. You can buy fruit, bread and milk. There are no eggs today.", "What is unavailable today?", ["Fruit", "Milk", "Eggs"], 2],
+      listen: ["The cheese sandwich is four pounds. The chicken sandwich is five. I'll have the cheese one and a glass of water, please.", "Which sandwich does the customer choose?", ["Cheese", "Chicken", "Egg"], 0, "How much is that sandwich?", ["4", "four", "four pounds", "£4"]],
+      write: ["Write a shopping list for lunch and a short note asking someone to buy the food.", "Write three sentences about a meal you like."],
+      speak: ["What do you usually eat for lunch?", "Order a sandwich and a drink in a café.", "Tell me what food you would bring on a picnic."],
+    },
+  ],
+  A2: [
+    {
+      title: "A change of plan",
+      grammar: ["We ___ to the museum last Sunday.", ["go", "gone", "went", "going"], 2],
+      cloze: ["It was raining, ___ we waited inside.", "so"],
+      read: ["The museum opens at ten, but the first tour is full. People with a ticket for that tour may join the noon tour instead. Please collect a new ticket at the desk by eleven thirty.", "What must people with a ticket for the first tour do?", ["Buy a ticket online", "Get a replacement at the desk", "Return the following day"], 1],
+      listen: ["The ten o'clock tour is full, so I booked us on the one at twelve. Let's get to the desk at eleven thirty. I'll bring the tickets.", "Which tour did the speaker book?", ["Ten o'clock", "Eleven thirty", "Twelve o'clock"], 2, "What will the speaker bring?", ["tickets", "the tickets"]],
+      write: ["Email a friend about a change to your weekend plans. Suggest a new time and say why the plan changed.", "Write a short story about an unexpected visit."],
+      speak: ["Tell me about a place you visited recently.", "Choose between a museum and a park for a rainy day. Explain your choice."],
+    },
+    {
+      title: "Joining a club",
+      grammar: ["This class is ___ than the one I took last year.", ["easy", "easier", "easiest", "more easy"], 1],
+      cloze: ["The instructor asked me ___ arrive ten minutes early.", "to"],
+      read: ["The Thursday swimming class is for beginners. The Saturday group is faster and members must be able to swim twenty metres. You can try either class once without paying.", "Which class is suitable for someone who cannot swim yet?", ["Thursday", "Saturday", "Both"], 0],
+      listen: ["I'd like to try the evening class. Is it still on Monday? No, we've moved it to Wednesday. It starts at six, and your first visit is free.", "When does the class meet now?", ["Monday", "Wednesday", "Friday"], 1, "What time does it start?", ["6", "six", "6:00", "six o'clock"]],
+      write: ["Email a club organiser. Ask how to join, what to bring and whether a friend can come.", "Write a short story about your first day at a new club."],
+      speak: ["What clubs or activities do you enjoy?", "Compare a swimming club and a music club for someone who wants to make friends."],
+    },
+    {
+      title: "A message from the station",
+      grammar: ["You ___ buy a ticket before you get on the train.", ["must", "were", "would like", "could be"], 0],
+      cloze: ["The station café is next ___ the bookshop.", "to"],
+      read: ["Trains to Westfield usually leave from platform two. This weekend use platform five. If you need step-free access, take the lift near the bookshop rather than the stairs by the entrance.", "What has changed this weekend?", ["Where the bookshop is", "Which platform trains use", "The price of tickets"], 1],
+      listen: ["The train for Westfield is ten minutes late. It will now leave at nine twenty from platform five. Please use the lift if you have a large bag.", "Which platform is announced?", ["Five", "Two", "Nine"], 0, "What time does the train now leave?", ["9:20", "nine twenty"]],
+      write: ["Send a message to a friend explaining where to meet after a train delay.", "Write a short story about a journey that did not go as planned."],
+      speak: ["How do you travel to the town centre?", "Explain two things you would do if your train was late."],
+    },
+  ],
   B1: [
     {
       title: "A new route", grammar: ["On Monday, Mia decided ___ to school.", ["walk", "to walk", "walking", "walked"], 1],

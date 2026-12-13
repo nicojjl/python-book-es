@@ -157,7 +157,55 @@ progress { margin-block: .25rem .85rem; }
 @media (max-width: 68rem) { .exam-levels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 36rem) { .exam-levels { grid-template-columns: minmax(0, 1fr); } }
 .exam-top[hidden] { display: none; }
-.exam-modes { justify-content: center; }
+.exam-modes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .9rem;
+  max-width: 55rem;
+  margin: 0 auto 1.5rem;
+}
+.exam-mode-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr auto auto;
+  align-items: start;
+  gap: .25rem .65rem;
+  min-height: 10.5rem;
+  min-width: 0;
+  padding: 1rem;
+  text-align: start;
+  background: var(--code-card-bg);
+  border-color: var(--border);
+  border-radius: .65rem;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 8%);
+}
+.exam-mode-card:hover,
+.exam-mode-card[aria-current] { border-color: var(--accent); }
+.exam-mode-title {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  font: 700 1.28rem/1.2 "STIX Two Text", Georgia, serif;
+}
+.exam-mode-title .exam-icon { width: 1.55em; height: 1.55em; }
+.exam-mode-subtitle { grid-column: 2; margin-inline-start: 2.65rem; color: var(--fg-muted); font-size: .8rem; }
+.exam-mode-description, .exam-mode-action { grid-column: 1 / -1; font-size: .83rem; }
+.exam-mode-description { margin-block: .35rem; }
+.exam-mode-detail {
+  grid-column: 1 / -1;
+  justify-self: start;
+  padding: .1rem .4rem;
+  border: 1px solid var(--border);
+  border-radius: .35rem;
+  color: var(--fg-muted);
+  font-size: .72rem;
+}
+.exam-mode-action { justify-self: end; color: var(--accent-link); font-weight: 650; }
+.exam-mode-complete { border-color: var(--accent); background: var(--callout-bg); }
+.exam-mode-complete .exam-mode-action { background: var(--accent-hover); color: var(--bg); border-radius: .45rem; padding: .35rem .65rem; }
+@media (max-width: 47rem) { .exam-modes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 33rem) { .exam-modes { grid-template-columns: minmax(0, 1fr); } }
 #exam-app { zoom: var(--reading-fov, 1); }
 .exam-reading-question {
   min-width: 0;
