@@ -23,7 +23,7 @@ test("La carpeta Cambridge abre práctica por destreza dentro del libro", async 
   await page.locator("#theme-toggle").click();
   await page.locator("#theme-menu [data-theme-value='coal']").click();
   await expect(exam.locator("html")).toHaveAttribute("data-theme", "coal");
-  await exam.getByRole("button", { name: "Reading", exact: true }).click();
+  await exam.getByRole("button", { name: /^Reading\b/ }).click();
   const card = exam.locator(".exam-picker");
   await card.getByLabel("Nivel").selectOption("C2");
   await card.getByRole("button", { name: "Iniciar Versión A" }).click();
@@ -49,7 +49,7 @@ test("El catálogo ofrece A, B y C en A1–C2", async ({ page }) => {
   await expect(page.getByRole("heading", { name: /Certámenes de Inglés/ })).toBeVisible();
   const picker = page.locator(".exam-picker");
   await expect(picker).toHaveCount(0);
-  await page.getByRole("button", { name: "Listening", exact: true }).click();
+  await page.getByRole("button", { name: /^Listening\b/ }).click();
   await expect(picker).toHaveCount(1);
   await expect(picker.locator(".exam-version-card")).toHaveCount(3);
   await expect(picker.getByRole("progressbar")).toHaveJSProperty("max", 3);
@@ -174,7 +174,7 @@ test("Completa una versión B1 de principio a fin en simulacro completo y por de
   await expect(picker).toContainText("1 de 3 versiones completadas");
 
   // 2. Modo por destreza (Reading) B1
-  await page.getByRole("button", { name: "Reading", exact: true }).click();
+  await page.getByRole("button", { name: /^Reading\b/ }).click();
   await picker.getByLabel("Nivel").selectOption("B1");
   await expect(picker).toContainText("0 de 3 versiones completadas");
   await picker.getByRole("button", { name: "Iniciar Versión A" }).click();
@@ -243,7 +243,7 @@ test("Completa una versión B2 de principio a fin en simulacro completo y por de
   await expect(picker).toContainText("1 de 3 versiones completadas");
 
   // 2. Modo por destreza (Use of English) B2
-  await page.getByRole("button", { name: "Use of English", exact: true }).click();
+  await page.getByRole("button", { name: /^Use of English\b/ }).click();
   await picker.getByLabel("Nivel").selectOption("B2");
   await expect(picker).toContainText("0 de 3 versiones completadas");
   await picker.getByRole("button", { name: "Iniciar Versión A" }).click();
@@ -270,7 +270,7 @@ test("Sincroniza dos pestañas abiertas y exige completar Parte 5 antes de entre
   const spec = await page.evaluate(() => window.ReadBookExamBank.B2[0]);
   const part5 = await page.evaluate(() => window.ReadBookPartFive.B2[0]);
 
-  await page.getByRole("button", { name: "Reading", exact: true }).click();
+  await page.getByRole("button", { name: /^Reading\b/ }).click();
   const picker = page.locator(".exam-picker");
   await picker.getByLabel("Nivel").selectOption("B2");
   await picker.getByRole("button", { name: "Iniciar Versión B" }).click();
@@ -288,7 +288,7 @@ test("Sincroniza dos pestañas abiertas y exige completar Parte 5 antes de entre
   // Abrir segunda pestaña en el mismo intento
   const page2 = await context.newPage();
   await page2.goto("/ingles/examenes/index.html");
-  await page2.getByRole("button", { name: "Reading", exact: true }).click();
+  await page2.getByRole("button", { name: /^Reading\b/ }).click();
   const picker2 = page2.locator(".exam-picker");
   await picker2.getByLabel("Nivel").selectOption("B2");
   await picker2.getByRole("button", { name: "Continuar Versión B" }).click();
@@ -299,4 +299,57 @@ test("Sincroniza dos pestañas abiertas y exige completar Parte 5 antes de entre
   await page.getByRole("button", { name: "Entregar" }).click();
   await expect(page2.getByRole("heading", { name: /Resultado · B2 · Versión B/ })).toBeVisible();
   await page2.close();
+});
+
+test("WCAG 2.2 AA: foco, teclado, temporizador silencioso, radiogroup/fieldset, zoom 200% y forced-colors", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/ingles/examenes/index.html");
+
+  // Seleccionar modo y verificar que el foco pasa al selector de nivel
+  await page.getByRole("button", { name: /^Simulacro completo\b/ }).click();
+  await expect(page.locator(".exam-picker select")).toBeFocused();
+
+  // Entrar a intro y verificar foco en H1, luego volver al catálogo y verificar foco en H1
+  const picker = page.locator(".exam-picker");
+  await picker.getByLabel("Nivel").selectOption("B2");
+  await picker.getByRole("button", { name: "Iniciar Versión A" }).click();
+  await expect(page.locator("#exam-app h1")).toBeFocused();
+
+  await page.getByRole("button", { name: "Volver al catálogo" }).click();
+  await expect(page.locator("#exam-app h1")).toBeFocused();
+
+  // Iniciar certamen y verificar temporizador silencioso + radiogroup + teclado
+  await page.getByRole("button", { name: /^Simulacro completo\b/ }).click();
+  await picker.getByLabel("Nivel").selectOption("B2");
+  await picker.getByRole("button", { name: "Iniciar Versión A" }).click();
+  await page.getByRole("button", { name: "Empezar certamen" }).click();
+  await expect(page.locator("#exam-app h1")).toBeFocused();
+
+  const clock = page.locator("time.exam-clock");
+  await expect(clock).toBeVisible();
+  expect(await clock.getAttribute("role")).toBeNull();
+  expect(await clock.getAttribute("aria-live")).toBeNull();
+
+  await expect(page.getByRole("radiogroup")).toHaveCount(1);
+  const firstRadio = page.getByRole("radio").first();
+  await firstRadio.focus();
+  await page.keyboard.press("ArrowDown");
+  await expect(page.getByRole("radio").nth(1)).toBeChecked();
+
+  // Aviso role="status" al intentar entregar incompleto
+  await page.getByRole("button", { name: "Entregar" }).click();
+  await expect(page.getByRole("status")).toContainText("Completa todas");
+
+  // Navegar a Parte 5 (fieldset/legend)
+  await page.getByRole("button", { name: "Reading" }).click();
+  await expect(page.locator("fieldset.exam-reading-question")).toHaveCount(6);
+
+  // Zoom 200% (640x400) sin desbordamiento horizontal
+  await page.setViewportSize({ width: 640, height: 400 });
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+  expect(overflow).toBe(false);
+
+  // forced-colors y prefers-reduced-motion
+  await page.emulateMedia({ forcedColors: "active", reducedMotion: "reduce" });
+  await expect(page.locator(".exam-card").first()).toBeVisible();
 });

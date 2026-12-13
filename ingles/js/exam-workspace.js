@@ -155,6 +155,7 @@
   }
 
   function catalog() {
+    const hadContent = app.children.length > 0;
     stop();
     selection = null;
     const title = heading("Certámenes de Inglés A1–C2");
@@ -171,7 +172,6 @@
         catalog();
         app.querySelector(".exam-picker select")?.focus();
       }, complete ? "exam-mode-card exam-mode-complete" : "exam-mode-card");
-      option.setAttribute("aria-label", name);
       option.append(iconLabel(icon, name, "exam-mode-title"),
         element("span", subtitle, "exam-mode-subtitle"),
         element("span", description, "exam-mode-description"),
@@ -182,6 +182,7 @@
     }
     if (!mode) {
       app.replaceChildren(hero, modes);
+      if (hadContent) title.focus();
       return;
     }
     const picker = element("section", "", "exam-picker exam-card");
@@ -240,6 +241,7 @@
     picker.append(pickerTitle, header, links);
     updateVersions();
     app.replaceChildren(hero, modes, picker);
+    if (hadContent) title.focus();
   }
 
   function questions(level, spec, versionIndex, usePartFive) {
@@ -470,7 +472,12 @@
         form.append(field);
       }
     } else if (item.options) {
-      form.append(...optionsFor(item, index, state, remember));
+      fieldTitle.id = "exam-question-heading";
+      const group = element("div");
+      group.setAttribute("role", "radiogroup");
+      group.setAttribute("aria-labelledby", fieldTitle.id);
+      group.append(...optionsFor(item, index, state, remember));
+      form.append(group);
     } else {
       const input = document.createElement(item.open ? "textarea" : "input");
       if (item.open) input.rows = 7;

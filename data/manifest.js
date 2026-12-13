@@ -8406,7 +8406,7 @@ window.BOOK_MANIFEST = {
     "js/highlighter.js": "2a7ae9d8",
     "js/hints-logic.js": "6bbbc890",
     "js/ingles-route.js": "c6a6f638",
-    "js/judge.js": "2fa8ae29",
+    "js/judge.js": "4600c239",
     "js/pomodoro/logic.js": "e36e9af0",
     "js/pomodoro/ui.js": "ff775002",
     "js/pyodide.js": "1abaffb8",

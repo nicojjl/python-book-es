@@ -415,10 +415,10 @@
             <div class="code-header">
               ${
                 isMulti
-                  ? `<div class="code-tabs">${fileNames
+                  ? `<div class="code-tabs" role="tablist" aria-label="Archivos del ejercicio">${fileNames
                       .map(
                         (fn) =>
-                          `<button type="button" class="code-tab-btn ${fn === mainFile ? "is-active" : ""}" data-tab-file="${escapeHtml(fn)}">${escapeHtml(fn)}</button>`
+                          `<button type="button" role="tab" aria-selected="${fn === mainFile ? "true" : "false"}" class="code-tab-btn ${fn === mainFile ? "is-active" : ""}" data-tab-file="${escapeHtml(fn)}">${escapeHtml(fn)}</button>`
                       )
                       .join("")}</div>`
                   : `<span class="code-filename">${escapeHtml(mainFile)}</span>`
@@ -626,7 +626,9 @@
           tabBtn.addEventListener("click", () => {
             activeFile = tabBtn.dataset.tabFile;
             container.querySelectorAll(".code-tab-btn").forEach((b) => {
-              b.classList.toggle("is-active", b.dataset.tabFile === activeFile);
+              const selected = b.dataset.tabFile === activeFile;
+              b.classList.toggle("is-active", selected);
+              b.setAttribute("aria-selected", selected ? "true" : "false");
             });
             Object.entries(editors).forEach(([fn, ed]) => {
               const wrap = ed.ta.closest(".code-editor-wrap");

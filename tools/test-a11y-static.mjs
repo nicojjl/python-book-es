@@ -174,4 +174,55 @@ const liveWordMatch = speakingEngineJs.match(/wordsContainer\s*=\s*el\([^)]*aria
 assert.ok(!liveWordMatch, "wordsContainer no debe tener aria-live para no leer cada palabra en vivo");
 console.log("  ✅ Speaking WCAG 2.2 AA (foco, teclado/Esc, >=44px, zoom, forced-colors, reduced-motion, no solo color, aria-live moderado)");
 
+
+// 8. Certámenes de inglés y juez Python (WCAG 2.2 AA: semántica, foco, teclado, zoom, ARIA)
+const examJs = fs.readFileSync(path.join(ROOT, "ingles/js/exam-workspace.js"), "utf8");
+const examCss = fs.readFileSync(path.join(ROOT, "ingles/css/exam-workspace.css"), "utf8");
+
+assert.ok(
+  !examJs.includes('option.setAttribute("aria-label", name)'),
+  "exam-workspace.js no debe sobrescribir el texto visible de .exam-mode-card con aria-label"
+);
+assert.match(
+  examJs,
+  /element\("time",\s*"",\s*"exam-clock"\)/,
+  "exam-workspace.js debe usar <time class='exam-clock'> para el temporizador"
+);
+assert.ok(
+  !examJs.includes('timer.setAttribute("role", "timer")') && !examJs.includes('timer.setAttribute("aria-live"'),
+  "El temporizador <time class='exam-clock'> no debe tener role='timer' ni aria-live"
+);
+assert.match(
+  examJs,
+  /group\.setAttribute\("role",\s*"radiogroup"\)/,
+  "exam-workspace.js debe agrupar las opciones de pregunta única con role='radiogroup'"
+);
+assert.match(
+  examJs,
+  /element\("fieldset",\s*"",\s*"exam-reading-question"\)/,
+  "exam-workspace.js debe agrupar cada pregunta de Parte 5 en <fieldset>"
+);
+assert.match(
+  examJs,
+  /if\s*\(hadContent\)\s*title\.focus\(\)/,
+  "exam-workspace.js debe devolver el foco al título al volver al catálogo"
+);
+assert.ok(
+  !/aria-live["']?\s*,\s*["']assertive["']/i.test(examJs),
+  "exam-workspace.js no debe usar aria-live='assertive'"
+);
+assert.match(examCss, /:focus-visible\s*\{/, "exam-workspace.css debe definir :focus-visible");
+assert.match(examCss, /button,\s*select\s*\{\s*min-height:\s*2\.75rem;/, "exam-workspace.css debe asegurar >=44px en botones y select");
+
+assert.match(judgeJs, /class="code-output hidden"\s+role="log"\s+aria-live="polite"/, "judge.js debe usar role='log' aria-live='polite' en .code-output");
+assert.match(judgeJs, /class="judge-error-alert sr-only"\s+role="alert"/, "judge.js debe usar role='alert' en .judge-error-alert");
+assert.match(judgeJs, /class="hints-status"\s+role="status"\s+aria-live="polite"/, "judge.js debe usar role='status' en .hints-status");
+assert.match(judgeJs, /class="solution-gate-msg"\s+role="status"\s+aria-live="polite"/, "judge.js debe usar role='status' en .solution-gate-msg");
+assert.match(judgeJs, /class="code-tabs"\s+role="tablist"/, "judge.js debe usar role='tablist' en .code-tabs");
+assert.match(judgeJs, /role="tab"\s+aria-selected=/, "judge.js debe usar role='tab' y aria-selected en .code-tab-btn");
+
+assert.match(indexHtml, /id="certificate-btn"[^>]*aria-label="Diploma[^"]*"/, "index.html: #certificate-btn debe incluir 'Diploma' en aria-label");
+assert.match(indexHtml, /id="fov-pill"[^>]*aria-hidden="true"/, "index.html: #fov-pill debe tener aria-hidden='true'");
+console.log("  ✅ Certámenes de inglés y juez Python WCAG 2.2 AA verificados");
+
 console.log("\n✅ test:a11y OK.");
