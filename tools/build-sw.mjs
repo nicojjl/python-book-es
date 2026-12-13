@@ -345,9 +345,13 @@ self.addEventListener("fetch", (event) => {
         const cache = await caches.open(PYODIDE_CACHE);
         const cached = await cache.match(req);
         if (cached) return cached;
-        const networkRes = await fetch(req);
-        await safeCachePut(cache, req, networkRes.clone());
-        return networkRes;
+        try {
+          const networkRes = await fetch(req);
+          await safeCachePut(cache, req, networkRes.clone());
+          return networkRes;
+        } catch {
+          return new Response("", { status: 503, statusText: "Offline" });
+        }
       })()
     );
     return;
@@ -393,10 +397,14 @@ self.addEventListener("fetch", (event) => {
     (async () => {
       const cached = await caches.match(req);
       if (cached) return cached;
-      const networkRes = await fetch(req);
-      const cache = await caches.open(SHELL_CACHE);
-      await safeCachePut(cache, req, networkRes.clone());
-      return networkRes;
+      try {
+        const networkRes = await fetch(req);
+        const cache = await caches.open(SHELL_CACHE);
+        await safeCachePut(cache, req, networkRes.clone());
+        return networkRes;
+      } catch {
+        return new Response("", { status: 503, statusText: "Offline" });
+      }
     })()
   );
 });

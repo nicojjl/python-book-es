@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "6ca4f850dd";
+const CACHE_VERSION = "2807d4d9cf";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -833,9 +833,13 @@ self.addEventListener("fetch", (event) => {
         const cache = await caches.open(PYODIDE_CACHE);
         const cached = await cache.match(req);
         if (cached) return cached;
-        const networkRes = await fetch(req);
-        await safeCachePut(cache, req, networkRes.clone());
-        return networkRes;
+        try {
+          const networkRes = await fetch(req);
+          await safeCachePut(cache, req, networkRes.clone());
+          return networkRes;
+        } catch {
+          return new Response("", { status: 503, statusText: "Offline" });
+        }
       })()
     );
     return;
@@ -881,10 +885,14 @@ self.addEventListener("fetch", (event) => {
     (async () => {
       const cached = await caches.match(req);
       if (cached) return cached;
-      const networkRes = await fetch(req);
-      const cache = await caches.open(SHELL_CACHE);
-      await safeCachePut(cache, req, networkRes.clone());
-      return networkRes;
+      try {
+        const networkRes = await fetch(req);
+        const cache = await caches.open(SHELL_CACHE);
+        await safeCachePut(cache, req, networkRes.clone());
+        return networkRes;
+      } catch {
+        return new Response("", { status: 503, statusText: "Offline" });
+      }
     })()
   );
 });
