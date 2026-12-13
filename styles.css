@@ -2539,6 +2539,10 @@ fieldset.quiz-question label.quiz-option:has(:checked) {
   padding-top: 0.6rem;
   border-top: 1px solid var(--border);
 }
+.lesson-next a {
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
 
 /* ============================================================================
    Fase 2: Números de línea (.code-gutter), Depurador paso a paso y Estilo PEP 8

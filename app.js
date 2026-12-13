@@ -159,6 +159,14 @@
           });
         }
       }
+      const importInput = document.getElementById("import-progress-file");
+      if (importInput) {
+        importInput.addEventListener("change", () => {
+          if (!ctx.backupCtrl && importInput.files && importInput.files.length) {
+            PyBook.ensureBackup().then(() => importInput.dispatchEvent(new Event("change"))).catch(() => {});
+          }
+        });
+      }
       const needsIdleBackup =
         !PyBook.storage?.isAvailable?.() ||
         PyBook.storage.get(PyBook.storage.KEYS.SOLVED_EXERCISES.key, []).length >= 5 ||

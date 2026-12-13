@@ -186,7 +186,7 @@
   PyBook.ensureWidgets = ensureWidgets;
   PyBook.ensureHighlighter = () => (PyBook.highlightPython ? Promise.resolve() : ensureGroup("hl", ["js/highlighter.js"]));
   PyBook.ensurePyodideRuntime = () => (PyBook.ensurePyodide ? Promise.resolve() : ensureGroup("py", ["js/pyodide.js"]));
-  PyBook.ensureJudge = () => (PyBook.enhanceExerciseJudges ? Promise.resolve() : ensureGroup("jd", ["js/hints-logic.js", "js/judge.js"]));
+  PyBook.ensureJudge = () => (PyBook.enhanceExerciseJudges ? Promise.resolve() : ensureGroup("jd", ["js/hints-logic.js", "js/judge.js", "js/eval.js"]));
   PyBook.ensureGlossary = () => (PyBook.glossary ? Promise.resolve() : ensureGroup("gl", ["js/glossary.js"]));
   PyBook.ensureCompetencies = () => (PyBook.competencies ? Promise.resolve() : ensureGroup("co", ["js/competencies.js"]));
   PyBook.ensureCertamen = () => (PyBook._renderCertamenRoute && PyBook.certamenAccess && PyBook.certamenSession && PyBook.certamenGrade ? Promise.resolve() : ensureGroup("ce", ["js/certamen-access.js", "js/certamen-session.js", "js/certamen-grade.js", "js/certamen-route.js"]));

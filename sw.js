@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "49f77e04c1";
+const CACHE_VERSION = "564dd64794";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -9,7 +9,7 @@ const CRITICAL_SHELL = new Set(["index.html", "app.js", "data/manifest.js", "sty
 const SHELL_PENDING = new URL(".sw-shell-pending", self.registration.scope).href;
 const PRECACHE_SHELL = [
   "./",
-  "app.js?v=8a6041e2",
+  "app.js?v=3f11b1b0",
   "assets/fonts/jetbrains-mono-latin-400-normal.woff2",
   "assets/fonts/jetbrains-mono-latin-500-normal.woff2",
   "assets/fonts/jetbrains-mono-latin-600-normal.woff2",
@@ -63,11 +63,11 @@ const PRECACHE_SHELL = [
   "js/app/search.js?v=48432bcd",
   "js/app/theme.js?v=ce82f99a",
   "js/app/toast.js?v=220d1015",
-  "js/loader.js?v=f7a4b392",
+  "js/loader.js?v=044a6d56",
   "js/seo-redirect.js",
   "js/storage.js?v=26f45cf0",
   "manifest.webmanifest?v=062ac110",
-  "styles.css?v=50e599db"
+  "styles.css?v=f2cc1e23"
 ];
 
 const OFFLINE_ENGLISH_ASSETS = [
