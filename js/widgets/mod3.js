@@ -13,7 +13,6 @@
     createAlgoAnimator,
     createRegexTester
   } = PyBook.widgets || {};
-  const setupCheat = setupCheatAndPrint;
 
   function initMod3Widgets() {
     const { escapeHtml, highlightPython, getCompletedSet, getSolvedSet } = PyBook;
@@ -233,10 +232,7 @@
       printBtn.addEventListener("click", () => window.print());
     }
 
-    const dlBtn = document.getElementById("m3-download-cheat");
-    if (dlBtn) {
-      dlBtn.addEventListener("click", () => {
-        const txt = [
+    setupCheatAndPrint("m3-download-cheat", null, "python_bucles_tuplas_cheat_sheet.txt", [
           "HOJA DE TRUCOS - BUCLES, RANGOS Y TUPLAS (MODULO 3)",
           "====================================================",
           "for x in lista:                 -> Recorrer cada elemento",
@@ -247,15 +243,7 @@
           "copia = original[:]             -> Copia real independiente",
           "tupla = (200, 50) / (3,)        -> Coleccion inmutable",
           "PEP 8: 4 espacios, <= 79 chars, snake_case, espacios en operadores"
-        ].join("\n");
-        const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = "python_bucles_tuplas_cheat_sheet.txt";
-        a.click();
-        URL.revokeObjectURL(a.href);
-      });
-    }
+        ]);
 
     // 7. Constructor visual de range(start, stop, step) (Lección 3)
     const rbBox = document.getElementById("m3-range-builder");

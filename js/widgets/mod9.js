@@ -13,7 +13,6 @@
     createAlgoAnimator,
     createRegexTester
   } = PyBook.widgets || {};
-  const setupCheat = setupCheatAndPrint;
 
   function initMod9Widgets() {
     const { escapeHtml, highlightPython, getCompletedSet, getSolvedSet } = PyBook;
@@ -266,13 +265,7 @@
       });
     }
 
-    const printBtn = document.getElementById("m9-cheatsheet-print");
-    if (printBtn) printBtn.addEventListener("click", () => window.print());
-
-    const dlBtn = document.getElementById("m9-cheatsheet-download");
-    if (dlBtn) {
-      dlBtn.addEventListener("click", () => {
-        const txt = [
+    setupCheatAndPrint("m9-cheatsheet-download", "m9-cheatsheet-print", "python_archivos_excepciones_cheat_sheet.txt", [
           "HOJA DE TRUCOS - ARCHIVOS Y EXCEPCIONES (MODULO 9)",
           "==================================================",
           'with open("a.txt") as f: txt = f.read().rstrip()',
@@ -283,15 +276,7 @@
           "except Error: pass   -> Fallar en silencio",
           "len(texto.split())   -> Contar palabras aproximadas",
           "json.dump(datos, f) / json.load(f)"
-        ].join("\n");
-        const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = "python_archivos_excepciones_cheat_sheet.txt";
-        a.click();
-        URL.revokeObjectURL(a.href);
-      });
-    }
+        ]);
 
     // 7. Simulador de modos "r", "w", "a", "x" sobre notas.txt (Lección 2)
     const fmlBox = document.getElementById("m9-file-modes-lab");

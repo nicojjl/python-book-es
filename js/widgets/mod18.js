@@ -13,7 +13,6 @@
     createAlgoAnimator,
     createRegexTester
   } = PyBook.widgets || {};
-  const setupCheat = setupCheatAndPrint;
 
   function initMod18Widgets() {
     const tlEl = document.getElementById("m18-timeline-anim");
@@ -107,7 +106,7 @@
       };
       badgesEl.querySelectorAll(".mod-badge").forEach((b) => b.classList.toggle("is-unlocked", Boolean(un[b.dataset.badgeId])));
     }
-    setupCheat("m18-cheatsheet-download", "m18-cheatsheet-print", "python_concurrencia_cheat_sheet.txt", [
+    setupCheatAndPrint("m18-cheatsheet-download", "m18-cheatsheet-print", "python_concurrencia_cheat_sheet.txt", [
       "HOJA DE TRUCOS - CONCURRENCIA Y RENDIMIENTO (MODULO 18)",
       "I/O-bound -> asyncio (o threading) | CPU-bound -> multiprocessing",
       "asyncio.gather | asyncio.Semaphore | asyncio.Queue | asyncio.wait_for",

@@ -11,6 +11,18 @@
   const THRESHOLDS = [5, 25, 100];
   const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
 
+  function downloadBlob(filename, content, mimeType) {
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
   /**
    * Mapea simétricamente las claves del snapshot de PyBookEval (PROGRESS_KEYS)
    * a las claves reales de PyBook.storage.KEYS tanto al leer como al escribir.
@@ -248,15 +260,7 @@
         jsonStr = JSON.stringify(payload, null, 2);
       }
       const dateTag = new Date().toISOString().slice(0, 10);
-      const blob = new Blob([jsonStr], { type: "application/json;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `python-book-respaldo-${dateTag}.json`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      downloadBlob(`python-book-respaldo-${dateTag}.json`, jsonStr, "application/json;charset=utf-8");
 
       const solved = storage.get(storage.KEYS.SOLVED_EXERCISES.key, []);
       const completed = storage.get(storage.KEYS.PROGRESS.key, []);
@@ -848,15 +852,7 @@
         psetSolvedCount: psetSolved,
         totalPsets: PSET_IDS_ALL.length,
       });
-      const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "certificado-python-book-es.svg";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      downloadBlob("certificado-python-book-es.svg", svg, "image/svg+xml;charset=utf-8");
     });
   }
 

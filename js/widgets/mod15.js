@@ -13,7 +13,6 @@
     createAlgoAnimator,
     createRegexTester
   } = PyBook.widgets || {};
-  const setupCheat = setupCheatAndPrint;
 
   function initMod15Widgets() {
     const termEl = document.getElementById("m15-venv-term");
@@ -148,7 +147,7 @@
       };
       badgesEl.querySelectorAll(".mod-badge").forEach((b) => b.classList.toggle("is-unlocked", Boolean(un[b.dataset.badgeId])));
     }
-    setupCheat("m15-cheatsheet-download", "m15-cheatsheet-print", "python_herramientas_pro_cheat_sheet.txt", [
+    setupCheatAndPrint("m15-cheatsheet-download", "m15-cheatsheet-print", "python_herramientas_pro_cheat_sheet.txt", [
       "HOJA DE TRUCOS - HERRAMIENTAS DEL DESARROLLADOR (MODULO 15)",
       "python -m venv .venv | pip install / freeze > requirements.txt",
       "pdb: n, s, c, p, l, b, q | breakpoint()",

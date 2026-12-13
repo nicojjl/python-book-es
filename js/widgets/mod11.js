@@ -13,7 +13,6 @@
     createAlgoAnimator,
     createRegexTester
   } = PyBook.widgets || {};
-  const setupCheat = setupCheatAndPrint;
 
   function initMod11Widgets() {
     const { escapeHtml, highlightPython, getCompletedSet, getSolvedSet } = PyBook;

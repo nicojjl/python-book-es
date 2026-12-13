@@ -52,18 +52,23 @@
   }
 
 
+  function downloadBlob(filename, content, mimeType = "text/plain;charset=utf-8") {
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
   function setupCheatAndPrint(dlId, printId, filename, lines) {
-    const pBtn = document.getElementById(printId);
+    const pBtn = printId ? document.getElementById(printId) : null;
     if (pBtn) pBtn.addEventListener("click", () => window.print());
     const dBtn = document.getElementById(dlId);
     if (dBtn) {
       dBtn.addEventListener("click", () => {
-        const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = filename;
-        a.click();
-        URL.revokeObjectURL(a.href);
+        downloadBlob(filename, lines.join("\n"), "text/plain;charset=utf-8");
       });
     }
   }
@@ -81,21 +86,6 @@
     return typeof PyBook.highlightPython === "function" ? PyBook.highlightPython(s) : esc(s);
   }
 
-  function setupCheat(dlId, printId, filename, lines) {
-    const pBtn = document.getElementById(printId);
-    if (pBtn) pBtn.addEventListener("click", () => window.print());
-    const dBtn = document.getElementById(dlId);
-    if (dBtn) {
-      dBtn.addEventListener("click", () => {
-        const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = filename;
-        a.click();
-        URL.revokeObjectURL(a.href);
-      });
-    }
-  }
 
   /* ========================================================================
      1. COMPONENTE REUTILIZABLE: Terminal Simulada (venv, pip, git)
@@ -580,6 +570,7 @@
   PyBook.widgets.registerTimeout = registerTimeout;
   PyBook.widgets.registerInterval = registerInterval;
   PyBook.widgets.clearWidgetTimers = clearWidgetTimers;
+  PyBook.widgets.downloadBlob = downloadBlob;
   PyBook.widgets.setupCheatAndPrint = setupCheatAndPrint;
   PyBook.widgets.createSimTerminal = createSimTerminal;
   PyBook.widgets.createAlgoAnimator = createAlgoAnimator;

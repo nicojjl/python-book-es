@@ -13,7 +13,6 @@
     createAlgoAnimator,
     createRegexTester
   } = PyBook.widgets || {};
-  const setupCheat = setupCheatAndPrint;
 
   function initMod8Widgets() {
     const { escapeHtml, highlightPython, getCompletedSet, getSolvedSet } = PyBook;
@@ -399,13 +398,7 @@
       });
     }
 
-    const printBtn = document.getElementById("m8-cheatsheet-print");
-    if (printBtn) printBtn.addEventListener("click", () => window.print());
-
-    const dlBtn = document.getElementById("m8-cheatsheet-download");
-    if (dlBtn) {
-      dlBtn.addEventListener("click", () => {
-        const txt = [
+    setupCheatAndPrint("m8-cheatsheet-download", "m8-cheatsheet-print", "python_clases_cheat_sheet.txt", [
           "HOJA DE TRUCOS - CLASES (MODULO 8)",
           "==================================",
           "class Perro:                       -> Nombre en CamelCase + docstring",
@@ -417,15 +410,7 @@
           "from coche import Coche            -> Importar clases desde modulos",
           "from random import randint         -> Biblioteca estandar incluida",
           "PEP 8: 2 lineas entre clases, 1 entre metodos; imports stdlib arriba"
-        ].join("\n");
-        const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = "python_clases_cheat_sheet.txt";
-        a.click();
-        URL.revokeObjectURL(a.href);
-      });
-    }
+        ]);
 
     // 8. Atributo de clase mutable vs atributo de instancia (Lección 2)
     const cviBox = document.getElementById("m8-class-vs-inst-lab");

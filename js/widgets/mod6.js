@@ -14,7 +14,6 @@
     createAlgoAnimator,
     createRegexTester
   } = PyBook.widgets || {};
-  const setupCheat = setupCheatAndPrint;
 
   function initMod6Widgets() {
     const { escapeHtml, highlightPython, getCompletedSet, getSolvedSet } = PyBook;
@@ -207,13 +206,7 @@
       });
     }
 
-    const printBtn = document.getElementById("m6-print-cheat");
-    if (printBtn) printBtn.addEventListener("click", () => window.print());
-
-    const dlBtn = document.getElementById("m6-download-cheat");
-    if (dlBtn) {
-      dlBtn.addEventListener("click", () => {
-        const txt = [
+    setupCheatAndPrint("m6-download-cheat", "m6-print-cheat", "python_while_input_cheat_sheet.txt", [
           "HOJA DE TRUCOS - INPUT() Y BUCLES WHILE (MODULO 6)",
           "==================================================",
           'x = input("Prompt: ")           -> Lee texto (str)',
@@ -223,15 +216,7 @@
           "break / continue                -> Salir / saltar vuelta",
           "while a: b.append(a.pop())      -> Mover entre listas",
           "while x in l: l.remove(x)       -> Borrar repetidos"
-        ].join("\n");
-        const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = "python_while_input_cheat_sheet.txt";
-        a.click();
-        URL.revokeObjectURL(a.href);
-      });
-    }
+        ]);
 
     // 7. Simulador visual break vs continue (Lección 2)
     const bcBox = document.getElementById("m6-break-continue-lab");

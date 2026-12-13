@@ -14,7 +14,6 @@
     createAlgoAnimator,
     createRegexTester
   } = PyBook.widgets || {};
-  const setupCheat = setupCheatAndPrint;
 
   function initMod4Widgets() {
     const { escapeHtml, highlightPython, getCompletedSet } = PyBook;
@@ -231,13 +230,7 @@
       });
     }
 
-    const printBtn = document.getElementById("m4-print-cheat");
-    if (printBtn) printBtn.addEventListener("click", () => window.print());
-
-    const dlBtn = document.getElementById("m4-download-cheat");
-    if (dlBtn) {
-      dlBtn.addEventListener("click", () => {
-        const txt = [
+    setupCheatAndPrint("m4-download-cheat", "m4-print-cheat", "python_if_cheat_sheet.txt", [
           "HOJA DE TRUCOS - SENTENCIAS IF (MODULO 4)",
           "=========================================",
           "==, !=, <, <=, >, >=       -> Operadores de comparacion",
@@ -247,15 +240,7 @@
           "if c1: ... elif c2: ...    -> Solo una rama se ejecuta",
           "if lista: ... else: ...    -> Lista vacia es False",
           "PEP 8: if edad < 4:        -> Espacios alrededor de operadores"
-        ].join("\n");
-        const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = "python_if_cheat_sheet.txt";
-        a.click();
-        URL.revokeObjectURL(a.href);
-      });
-    }
+        ]);
 
     // 7. Evaluador de tablas de verdad + cortocircuito (Lección 2)
     const tlBox = document.getElementById("m4-truth-lab");

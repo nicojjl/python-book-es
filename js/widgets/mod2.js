@@ -13,7 +13,6 @@
     createAlgoAnimator,
     createRegexTester
   } = PyBook.widgets || {};
-  const setupCheat = setupCheatAndPrint;
 
   function initMod2SortStepper() {
     const box = document.getElementById("m2-sort-stepper");
@@ -365,10 +364,7 @@
       printBtn.addEventListener("click", () => window.print());
     }
 
-    const dlBtn = document.getElementById("m2-download-cheat");
-    if (dlBtn) {
-      dlBtn.addEventListener("click", () => {
-        const txt = [
+    setupCheatAndPrint("m2-download-cheat", null, "python_listas_cheat_sheet.txt", [
           "HOJA DE TRUCOS - LISTAS EN PYTHON (MODULO 2)",
           "============================================",
           "lista[0] / lista[-1]         -> Acceder al primero / ultimo",
@@ -382,15 +378,7 @@
           "sorted(lista)                -> Devolver copia ordenada",
           "lista.reverse()              -> Invertir orden permanentemente",
           "len(lista)                   -> Cantidad de elementos"
-        ].join("\n");
-        const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = "python_listas_cheat_sheet.txt";
-        a.click();
-        URL.revokeObjectURL(a.href);
-      });
-    }
+        ]);
   }
 
 

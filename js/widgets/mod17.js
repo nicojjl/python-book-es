@@ -12,7 +12,6 @@
     createAlgoAnimator,
     createRegexTester
   } = PyBook.widgets || {};
-  const setupCheat = setupCheatAndPrint;
 
   function initMod17Widgets() {
     const fmtEl = document.getElementById("m17-format-lab");
@@ -71,7 +70,7 @@
       };
       badgesEl.querySelectorAll(".mod-badge").forEach((b) => b.classList.toggle("is-unlocked", Boolean(un[b.dataset.badgeId])));
     }
-    setupCheat("m17-cheatsheet-download", "m17-cheatsheet-print", "python_regex_texto_cheat_sheet.txt", [
+    setupCheatAndPrint("m17-cheatsheet-download", "m17-cheatsheet-print", "python_regex_texto_cheat_sheet.txt", [
       "HOJA DE TRUCOS - REGEX Y TEXTO (MODULO 17)",
       'f"{x:>10.2f}" | f"{n:,}" | unicodedata.normalize("NFD", s)',
       "re.search / fullmatch / findall / finditer / sub",

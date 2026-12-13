@@ -89,7 +89,7 @@ Alcance: `app.js` y todos los JavaScript bajo `js/`, incluidos `js/widgets/`. Se
 | [`js/widgets/mod13.js:56`](../js/widgets/mod13.js#L56) | `mroGame.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz |
 | [`js/widgets/mod14.js:24`](../js/widgets/mod14.js#L24) | `finBox.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz <!-- revisión:8153c82fd6ab3aae8f40 --> |
 | [`js/widgets/mod15.js:39`](../js/widgets/mod15.js#L39) | `treeEl.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz <!-- revisión:609492f77b3ddc81e99d --> |
-| [`js/widgets/mod15.js:52`](../js/widgets/mod15.js#L52) | `dbgEl.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz <!-- revisión:5715d8b40f915b38b901 --> |
+| [`js/widgets/mod15.js:51`](../js/widgets/mod15.js#L51) | `dbgEl.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz <!-- revisión:65fcda5ffc7c57984f56 --> |
 | [`js/widgets/mod15.js:69`](../js/widgets/mod15.js#L69) | `view.innerHTML` | C | Código editable y variables del trabajador Pyodide |
 | [`js/widgets/mod15.js:92`](../js/widgets/mod15.js#L92) | `detEl.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz |
 | [`js/widgets/mod15.js:106`](../js/widgets/mod15.js#L106) | `tcEl.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz |

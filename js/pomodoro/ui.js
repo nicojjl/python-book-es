@@ -131,33 +131,7 @@
 
     const getTopicById = (id) => topics.find((t) => t.id === id) || topics[0];
 
-    const normalizeDayEntry = (raw) => {
-      if (!raw || typeof raw !== "object") return { studied: false, items: [] };
-      if (Array.isArray(raw.items)) {
-        const seen = new Set();
-        const unique = [];
-        raw.items.forEach((it) => {
-          if (!it) return;
-          const k = String(it.topicId || it.topicName || "").toLowerCase();
-          if (!k || seen.has(k)) return;
-          seen.add(k);
-          unique.push(it);
-        });
-        return { studied: Boolean(raw.studied), items: unique };
-      }
-      // Migrar formato anterior { studied, course, note } -> { studied, items: [...] }
-      const items = [];
-      if (raw.course || raw.note) {
-        const match = topics.find((t) => t.name.toLowerCase() === String(raw.course || "").toLowerCase());
-        items.push({
-          id: `mig_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-          topicName: raw.course || "Python",
-          color: match ? match.color : "#e84855",
-          text: raw.note || ""
-        });
-      }
-      return { studied: Boolean(raw.studied), items };
-    };
+    const normalizeDayEntry = (raw) => PyBook.pomodoroLogic.normalizeDayEntry(raw, topics);
 
     let studyLog = {};
     {
@@ -185,12 +159,7 @@
       PyBook.storage.set(STORAGE_STUDY, studyLog);
     };
 
-    const dateKey = (d) => {
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, "0");
-      const day = String(d.getDate()).padStart(2, "0");
-      return `${y}-${m}-${day}`;
-    };
+    const dateKey = PyBook.pomodoroLogic.toDayKey;
 
     const isDayStudied = (key) => Boolean(studyLog[key] && studyLog[key].studied);
 

@@ -14,7 +14,6 @@
     createAlgoAnimator,
     createRegexTester
   } = PyBook.widgets || {};
-  const setupCheat = setupCheatAndPrint;
 
   function initMod7Widgets() {
     const { escapeHtml, highlightPython, getCompletedSet, getSolvedSet } = PyBook;
@@ -284,13 +283,7 @@
       });
     }
 
-    const printBtn = document.getElementById("m7-print-cheat");
-    if (printBtn) printBtn.addEventListener("click", () => window.print());
-
-    const dlBtn = document.getElementById("m7-download-cheat");
-    if (dlBtn) {
-      dlBtn.addEventListener("click", () => {
-        const txt = [
+    setupCheatAndPrint("m7-download-cheat", "m7-print-cheat", "python_funciones_cheat_sheet.txt", [
           "HOJA DE TRUCOS - FUNCIONES (MODULO 7)",
           "=====================================",
           'def fn(p="def"):                -> Definir con docstring y default',
@@ -299,15 +292,7 @@
           "def fn(*args, **kwargs):        -> Tupla () y Diccionario {}",
           "import m as x / from m import f -> Formas limpias de importar",
           'PEP 8: def f(a="x"):            -> Sin espacios alrededor de ='
-        ].join("\n");
-        const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = "python_funciones_cheat_sheet.txt";
-        a.click();
-        URL.revokeObjectURL(a.href);
-      });
-    }
+        ]);
 
     // 9. Trampa del default mutable (Lección 2)
     const mdlBox = document.getElementById("m7-mutable-default-lab");

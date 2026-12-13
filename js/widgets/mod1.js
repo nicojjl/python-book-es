@@ -14,7 +14,6 @@
     createAlgoAnimator,
     createRegexTester
   } = PyBook.widgets || {};
-  const setupCheat = setupCheatAndPrint;
 
   function initMod1FlowWidget() {
     const diagram = document.getElementById("m1-flow-diagram");

@@ -13,7 +13,6 @@
     createAlgoAnimator,
     createRegexTester
   } = PyBook.widgets || {};
-  const setupCheat = setupCheatAndPrint;
 
   function initMod10Widgets() {
     const { escapeHtml, highlightPython, getCompletedSet, getSolvedSet } = PyBook;
@@ -214,13 +213,7 @@
       });
     }
 
-    const printBtn = document.getElementById("m10-cheatsheet-print");
-    if (printBtn) printBtn.addEventListener("click", () => window.print());
-
-    const dlBtn = document.getElementById("m10-cheatsheet-download");
-    if (dlBtn) {
-      dlBtn.addEventListener("click", () => {
-        const txt = [
+    setupCheatAndPrint("m10-cheatsheet-download", "m10-cheatsheet-print", "python_unittest_cheat_sheet.txt", [
           "HOJA DE TRUCOS - PROBAR TU CODIGO (MODULO 10)",
           "=============================================",
           "import unittest",
@@ -232,15 +225,7 @@
           'unittest.main(argv=[""], exit=False)',
           "F = fallo de asercion | E = excepcion | . = prueba pasada",
           "Regla: arregla el codigo, no la prueba."
-        ].join("\n");
-        const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = "python_unittest_cheat_sheet.txt";
-        a.click();
-        URL.revokeObjectURL(a.href);
-      });
-    }
+        ]);
 
     // 7. Simulador del ciclo TDD: Rojo -> Verde -> Refactor (Lección 3)
     const tddCycle = document.getElementById("m10-tdd-cycle");

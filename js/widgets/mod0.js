@@ -12,7 +12,6 @@
     createAlgoAnimator,
     createRegexTester
   } = PyBook.widgets || {};
-  const setupCheat = setupCheatAndPrint;
 
   function initMod0Widgets() {
     const root = document.getElementById("m0-algo-sorter");

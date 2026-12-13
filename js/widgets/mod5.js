@@ -14,7 +14,6 @@
     createAlgoAnimator,
     createRegexTester
   } = PyBook.widgets || {};
-  const setupCheat = setupCheatAndPrint;
 
   function initMod5Widgets() {
     const { escapeHtml, highlightPython, getCompletedSet, getSolvedSet } = PyBook;
@@ -228,13 +227,7 @@
       });
     }
 
-    const printBtn = document.getElementById("m5-print-cheat");
-    if (printBtn) printBtn.addEventListener("click", () => window.print());
-
-    const dlBtn = document.getElementById("m5-download-cheat");
-    if (dlBtn) {
-      dlBtn.addEventListener("click", () => {
-        const txt = [
+    setupCheatAndPrint("m5-download-cheat", "m5-print-cheat", "python_diccionarios_cheat_sheet.txt", [
           "HOJA DE TRUCOS - DICCIONARIOS Y ANIDAMIENTO (MODULO 5)",
           "======================================================",
           'd = {"a": 1} / d = {}       -> Crear diccionario',
@@ -245,15 +238,7 @@
           "sorted(d.keys())            -> Claves en orden alfabetico",
           "set(d.values())             -> Valores unicos sin repetir",
           'lista[0]["k"], d["u"]["c"]  -> Estructuras anidadas'
-        ].join("\n");
-        const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = "python_diccionarios_cheat_sheet.txt";
-        a.click();
-        URL.revokeObjectURL(a.href);
-      });
-    }
+        ]);
   }
 
 

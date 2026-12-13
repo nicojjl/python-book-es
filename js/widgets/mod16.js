@@ -13,7 +13,6 @@
     createAlgoAnimator,
     createRegexTester
   } = PyBook.widgets || {};
-  const setupCheat = setupCheatAndPrint;
 
   function initMod16Widgets() {
     const bigoEl = document.getElementById("m16-bigo-chart");
@@ -158,7 +157,7 @@
       };
       badgesEl.querySelectorAll(".mod-badge").forEach((b) => b.classList.toggle("is-unlocked", Boolean(un[b.dataset.badgeId])));
     }
-    setupCheat("m16-cheatsheet-download", "m16-cheatsheet-print", "python_algoritmos_cheat_sheet.txt", [
+    setupCheatAndPrint("m16-cheatsheet-download", "m16-cheatsheet-print", "python_algoritmos_cheat_sheet.txt", [
       "HOJA DE TRUCOS - ALGORITMOS Y ESTRUCTURAS (MODULO 16)",
       "Big-O: O(1) < O(log n) < O(n) < O(n log n) < O(n^2)",
       "list[i] O(1) | x in list O(n) | x in set/dict O(1) | deque.popleft() O(1)",
