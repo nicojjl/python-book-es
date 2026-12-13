@@ -48,7 +48,7 @@
     "test:concept-order": "node tools/test-concept-order.mjs",
     "test:ingles:eval": "node ingles/tools/test-eval.mjs",
     "test:ingles:reading": "node ingles/tools/validate-reading.mjs",
-    "test:ingles": "npm run test:ingles:eval && npm run test:ingles:reading && npm run test:ingles:listening && npm run test:ingles:speaking && npm run test:ingles:speech",
+    "test:ingles": "npm run test:ingles:eval && npm run test:ingles:reading && npm run test:ingles:listening && npm run test:ingles:speaking && npm run test:ingles:speech && npm run test:ingles:exams",
     "start": "node tools/serve.mjs",
     "setup:offline": "node tools/download-pyodide-local.mjs",
     "test:browser": "playwright test",
@@ -57,7 +57,8 @@
     "test:anim": "node tools/test-anim.mjs",
     "test:budget": "node tools/test-budget.mjs",
     "test:ingles:speech": "node ingles/tools/test-speech-recognition.mjs",
-    "test:no-visual-change": "node tools/snapshot-visible.mjs && playwright test tools/browser/no-visual-change.spec.mjs"
+    "test:no-visual-change": "node tools/snapshot-visible.mjs && playwright test tools/browser/no-visual-change.spec.mjs",
+    "test:ingles:exams": "node ingles/tools/validate-exams.mjs && node ingles/tools/test-exam-workspace.mjs"
   },
   "engines": {
     "node": ">=18.0.0"

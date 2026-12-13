@@ -138,3 +138,129 @@ test("Un certamen C2 se reanuda, exige todas las tareas y guarda la revisión", 
   await expect(c2).toContainText("1 de 3 versiones completadas");
   await expect(c2.getByRole("progressbar")).toHaveJSProperty("value", 1);
 });
+
+test("Completa una versión B1 de principio a fin en simulacro completo y por destreza", async ({ page }) => {
+  await page.goto("/ingles/examenes/index.html");
+  const spec = await page.evaluate(() => window.ReadBookExamBank.B1[0]);
+
+  // 1. Simulacro completo B1
+  await page.getByRole("button", { name: "Simulacro completo" }).click();
+  const picker = page.locator(".exam-picker");
+  await picker.getByLabel("Nivel").selectOption("B1");
+  await picker.getByRole("button", { name: "Iniciar Versión A" }).click();
+  await page.getByRole("button", { name: "Empezar certamen" }).click();
+
+  await page.getByRole("radio").nth(spec.read[3]).check();
+  await page.getByRole("button", { name: "Siguiente" }).click();
+  await page.getByRole("radio").nth(spec.grammar[2]).check();
+  await page.getByRole("button", { name: "Siguiente" }).click();
+  await page.getByRole("textbox").fill(spec.cloze[1].split("|")[0]);
+  await page.getByRole("button", { name: "Siguiente" }).click();
+  await page.getByRole("radio").nth(spec.listen[3]).check();
+  await page.getByRole("button", { name: "Siguiente" }).click();
+  await page.getByRole("textbox").fill(spec.listen[5][0]);
+
+  const openCount = spec.write.length + spec.speak.length;
+  for (let i = 0; i < openCount; i++) {
+    await page.getByRole("button", { name: "Siguiente" }).click();
+    await page.getByRole("textbox").fill("A clear response to the B1 task.");
+  }
+
+  await page.getByRole("button", { name: "Entregar" }).click();
+  await expect(page.getByText("5 de 5 respuestas objetivas correctas")).toBeVisible();
+  await page.getByRole("button", { name: "Confirmar revisión de Writing y Speaking" }).click();
+  await expect(page.getByRole("status")).toHaveText("Versión completada.");
+  await page.getByRole("button", { name: "Volver al catálogo" }).click();
+  await expect(picker).toContainText("1 de 3 versiones completadas");
+
+  // 2. Modo por destreza (Reading) B1
+  await page.getByRole("button", { name: "Reading", exact: true }).click();
+  await picker.getByLabel("Nivel").selectOption("B1");
+  await expect(picker).toContainText("0 de 3 versiones completadas");
+  await picker.getByRole("button", { name: "Iniciar Versión A" }).click();
+  await page.getByRole("button", { name: "Empezar certamen" }).click();
+
+  await page.getByRole("radio").nth(spec.read[3]).check();
+  await page.getByRole("button", { name: "Siguiente" }).click();
+  await page.getByRole("radio").nth(spec.grammar[2]).check();
+  await page.getByRole("button", { name: "Siguiente" }).click();
+  await page.getByRole("textbox").fill(spec.cloze[1].split("|")[0]);
+
+  await page.getByRole("button", { name: "Entregar" }).click();
+  await expect(page.getByText("3 de 3 respuestas objetivas correctas")).toBeVisible();
+  await page.getByRole("button", { name: "Guardar práctica revisada" }).click();
+  await expect(page.getByRole("status")).toHaveText("Versión completada.");
+  await page.getByRole("button", { name: "Volver al catálogo" }).click();
+  await expect(picker).toContainText("1 de 3 versiones completadas");
+});
+
+test("Completa una versión B2 de principio a fin en simulacro completo y por destreza", async ({ page }) => {
+  await page.goto("/ingles/examenes/index.html");
+  const { spec, part5 } = await page.evaluate(() => ({
+    spec: window.ReadBookExamBank.B2[0],
+    part5: window.ReadBookPartFive.B2[0],
+  }));
+
+  // 1. Simulacro completo B2
+  await page.getByRole("button", { name: "Simulacro completo" }).click();
+  const picker = page.locator(".exam-picker");
+  await picker.getByLabel("Nivel").selectOption("B2");
+  await picker.getByRole("button", { name: "Iniciar Versión A" }).click();
+  await page.getByRole("button", { name: "Empezar certamen" }).click();
+
+  await page.getByRole("radio").nth(spec.grammar[2]).check();
+  await page.getByRole("button", { name: "Siguiente" }).click();
+  await page.getByRole("textbox").fill(spec.cloze[1].split("|")[0]);
+  await page.getByRole("button", { name: "Siguiente" }).click();
+  await page.getByRole("textbox").fill(spec.formation[2]);
+  await page.getByRole("button", { name: "Siguiente" }).click();
+  await page.getByRole("textbox").fill(spec.transform[3][0]);
+  await page.getByRole("button", { name: "Siguiente" }).click();
+
+  const p5Questions = page.locator(".exam-reading-question");
+  await expect(p5Questions).toHaveCount(6);
+  for (const [i, [, , rightIdx]] of part5.questions.entries()) {
+    await p5Questions.nth(i).getByRole("radio").nth(rightIdx).check();
+  }
+  await expect(page.getByText("6 de 6 respondidas")).toBeVisible();
+  await page.getByRole("button", { name: "Siguiente" }).click();
+
+  await page.getByRole("radio").nth(spec.listen[3]).check();
+  await page.getByRole("button", { name: "Siguiente" }).click();
+  await page.getByRole("textbox").fill(spec.listen[5][0]);
+
+  const openCount = spec.write.length + spec.speak.length;
+  for (let i = 0; i < openCount; i++) {
+    await page.getByRole("button", { name: "Siguiente" }).click();
+    await page.getByRole("textbox").fill("A clear response to the B2 task.");
+  }
+
+  await page.getByRole("button", { name: "Entregar" }).click();
+  await expect(page.getByText("12 de 12 respuestas objetivas correctas")).toBeVisible();
+  await page.getByRole("button", { name: "Confirmar revisión de Writing y Speaking" }).click();
+  await expect(page.getByRole("status")).toHaveText("Versión completada.");
+  await page.getByRole("button", { name: "Volver al catálogo" }).click();
+  await expect(picker).toContainText("1 de 3 versiones completadas");
+
+  // 2. Modo por destreza (Use of English) B2
+  await page.getByRole("button", { name: "Use of English", exact: true }).click();
+  await picker.getByLabel("Nivel").selectOption("B2");
+  await expect(picker).toContainText("0 de 3 versiones completadas");
+  await picker.getByRole("button", { name: "Iniciar Versión A" }).click();
+  await page.getByRole("button", { name: "Empezar certamen" }).click();
+
+  await page.getByRole("radio").nth(spec.grammar[2]).check();
+  await page.getByRole("button", { name: "Siguiente" }).click();
+  await page.getByRole("textbox").fill(spec.cloze[1].split("|")[0]);
+  await page.getByRole("button", { name: "Siguiente" }).click();
+  await page.getByRole("textbox").fill(spec.formation[2]);
+  await page.getByRole("button", { name: "Siguiente" }).click();
+  await page.getByRole("textbox").fill(spec.transform[3][0]);
+
+  await page.getByRole("button", { name: "Entregar" }).click();
+  await expect(page.getByText("4 de 4 respuestas objetivas correctas")).toBeVisible();
+  await page.getByRole("button", { name: "Guardar práctica revisada" }).click();
+  await expect(page.getByRole("status")).toHaveText("Versión completada.");
+  await page.getByRole("button", { name: "Volver al catálogo" }).click();
+  await expect(picker).toContainText("1 de 3 versiones completadas");
+});
