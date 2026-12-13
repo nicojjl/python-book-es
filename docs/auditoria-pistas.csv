@@ -1,0 +1,377 @@
+id,modulo,nivel,andamiaje,pistas_tipo,repite_enunciado,filtra_solucion,salta_a_codigo_p1,tiene_caso_parecido,hallazgos
+ej-m0-1-1,mod-0,1,completar,string,false,false,false,false,sin_caso_parecido
+ej-m0-1-2,mod-0,2,depurar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m0-1-3,mod-0,3,depurar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m0-4-1,mod-0,1,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m0-4-2,mod-0,2,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m0-4-3,mod-0,3,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m0-5-1,mod-0,1,depurar,string,false,false,false,false,sin_caso_parecido
+ej-m0-5-2,mod-0,2,depurar,string,false,false,false,false,sin_caso_parecido
+ej-m0-5-3,mod-0,3,depurar,string,false,false,false,false,sin_caso_parecido
+ej-m1-1-1,mod-1,1,completar,string,false,false,false,false,sin_caso_parecido
+ej-m1-1-2,mod-1,2,depurar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m1-1-3,mod-1,3,depurar,string,false,false,false,false,sin_caso_parecido
+ej-m1-p1,mod-1,1,desde_cero,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m1-p2,mod-1,2,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m1-2-3,mod-1,3,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m1-p3,mod-1,1,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m1-p4,mod-1,1,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m1-p5,mod-1,2,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m1-p6,mod-1,2,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m1-p7,mod-1,3,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m1-p8,mod-1,1,desde_cero,string,false,false,false,true,ok
+ej-m1-p9,mod-1,2,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-suma-input,mod-1,3,completar,string,false,true,true,false,filtra_solucion_en_pista; pista1_salta_a_codigo; sin_caso_parecido
+ej-m1-p10,mod-1,1,extender,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m1-5-2,mod-1,2,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m1-p11,mod-1,1,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m1-6-2,mod-1,2,desde_cero,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m2-p1,mod-2,1,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m2-p2,mod-2,2,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m2-p3,mod-2,3,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m2-p4,mod-2,1,extender,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m2-p5,mod-2,1,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m2-p6,mod-2,2,extender,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m2-p7,mod-2,3,completar,string,false,true,false,true,filtra_solucion_en_pista
+ej-m2-p8,mod-2,2,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m2-p9,mod-2,1,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m2-p10,mod-2,3,extender,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m2-p11,mod-2,1,depurar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m2-4-2,mod-2,2,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m3-1-1,mod-3,1,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m3-1-2,mod-3,2,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m3-p1,mod-3,1,depurar,string,false,true,false,true,filtra_solucion_en_pista
+ej-m3-p2,mod-3,2,depurar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m3-p3,mod-3,1,desde_cero,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m3-p4,mod-3,1,desde_cero,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m3-p5,mod-3,2,desde_cero,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m3-p6,mod-3,2,desde_cero,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m3-p7,mod-3,2,desde_cero,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m3-p8,mod-3,2,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m3-p9,mod-3,3,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m3-p10,mod-3,1,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m3-p11,mod-3,2,extender,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m3-p12,mod-3,3,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m3-p13,mod-3,2,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m3-5-2,mod-3,3,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m3-p14,mod-3,2,completar,string,true,true,false,false,repite_enunciado; filtra_solucion_en_pista; sin_caso_parecido
+ej-m3-p15,mod-3,3,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m3-p1-1,mod-3,1,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m3-p1-2,mod-3,2,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m3-p1-3,mod-3,3,extender,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m4-1-1,mod-4,1,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m4-1-2,mod-4,2,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m4-p1,mod-4,1,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m4-p2,mod-4,2,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m4-p3,mod-4,1,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m4-p4,mod-4,1,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m4-p5,mod-4,2,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m4-p6,mod-4,2,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m4-p7,mod-4,3,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m4-p8,mod-4,1,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m4-p9,mod-4,2,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m4-p10,mod-4,2,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m4-p11,mod-4,3,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m4-p12,mod-4,2,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m4-p13,mod-4,3,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m5-1-1,mod-5,1,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m5-1-2,mod-5,2,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m5-p1,mod-5,1,depurar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m5-p2,mod-5,2,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m5-p3,mod-5,2,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m5-p4,mod-5,1,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m5-p5,mod-5,2,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m5-p6,mod-5,3,depurar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m5-p7,mod-5,1,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m5-p8,mod-5,2,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m5-p9,mod-5,2,depurar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m5-p10,mod-5,2,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m5-p11,mod-5,3,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m5-p12,mod-5,3,extender,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m6-p1,mod-6,1,desde_cero,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m6-p2,mod-6,2,desde_cero,string,false,false,false,false,sin_caso_parecido
+ej-m6-p3,mod-6,3,desde_cero,string,false,false,false,false,sin_caso_parecido
+ej-m6-p4,mod-6,1,extender,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m6-p5,mod-6,2,desde_cero,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m6-p6,mod-6,2,desde_cero,string,false,false,false,false,sin_caso_parecido
+ej-m6-p7,mod-6,3,depurar,string,false,false,false,false,sin_caso_parecido
+ej-m6-p8,mod-6,1,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m6-p9,mod-6,2,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m6-p10,mod-6,3,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m6-p2-1,mod-6,1,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m6-p2-2,mod-6,2,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m6-p2-3,mod-6,3,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m7-p1,mod-7,1,desde_cero,string,false,false,false,false,sin_caso_parecido
+ej-m7-p2,mod-7,2,desde_cero,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m7-p3,mod-7,1,desde_cero,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m7-p4,mod-7,2,desde_cero,string,false,false,false,false,sin_caso_parecido
+ej-m7-p5,mod-7,2,desde_cero,string,false,false,false,false,sin_caso_parecido
+ej-m7-p6,mod-7,1,desde_cero,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m7-p7,mod-7,2,desde_cero,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m7-p8,mod-7,3,extender,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m7-p9,mod-7,1,desde_cero,string,false,false,false,false,sin_caso_parecido
+ej-m7-p10,mod-7,2,desde_cero,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m7-p11,mod-7,3,desde_cero,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m7-p12,mod-7,1,desde_cero,string,false,false,false,false,sin_caso_parecido
+ej-m7-p13,mod-7,2,desde_cero,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m7-p14,mod-7,3,desde_cero,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m7-p15,mod-7,2,completar,string,false,false,false,false,sin_caso_parecido
+ej-m7-p16,mod-7,2,completar,string,false,false,false,false,sin_caso_parecido
+ej-m7-p17,mod-7,2,depurar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m7-7-2,mod-7,3,desde_cero,string,false,false,false,false,sin_caso_parecido
+ej-m8-p1,mod-8,1,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m8-p2,mod-8,2,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m8-p3,mod-8,2,completar,string,false,false,false,false,sin_caso_parecido
+ej-m8-p4,mod-8,2,extender,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m8-p5,mod-8,2,completar,string,false,false,false,false,sin_caso_parecido
+ej-m8-p6,mod-8,1,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m8-p7,mod-8,2,extender,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m8-p8,mod-8,2,desde_cero,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m8-p9,mod-8,3,extender,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m8-p10,mod-8,1,completar,string,false,false,false,false,sin_caso_parecido
+ej-m8-p11,mod-8,2,completar,string,false,false,false,false,sin_caso_parecido
+ej-m8-p12,mod-8,3,completar,string,false,false,false,false,sin_caso_parecido
+ej-m8-p13,mod-8,1,completar,string,false,false,false,false,sin_caso_parecido
+ej-m8-p14,mod-8,2,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m8-p15,mod-8,3,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m8-6-1,mod-8,2,depurar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m8-6-2,mod-8,3,desde_cero,string,false,false,false,false,sin_caso_parecido
+ej-m9-p1,mod-9,1,desde_cero,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-m9-p2,mod-9,1,desde_cero,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-m9-p3,mod-9,1,desde_cero,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-m9-p4,mod-9,2,extender,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-m9-p5,mod-9,2,depurar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-m9-p6,mod-9,1,depurar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-m9-p7,mod-9,2,depurar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-m9-p8,mod-9,2,depurar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-m9-p9,mod-9,2,depurar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-m9-p10,mod-9,2,depurar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-m9-p11,mod-9,1,completar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-m9-p12,mod-9,2,depurar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-m9-p13,mod-9,3,completar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-m9-p3-1,mod-9,1,completar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-m9-p3-2,mod-9,2,extender,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-m9-p3-3,mod-9,3,completar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-m10-p1,mod-10,1,depurar,string,true,false,false,false,repite_enunciado; sin_caso_parecido
+ej-m10-p2,mod-10,2,depurar,string,false,false,false,false,sin_caso_parecido
+ej-m10-1-3,mod-10,2,depurar,string,false,false,false,false,sin_caso_parecido
+ej-m10-p3,mod-10,2,completar,string,false,false,false,false,sin_caso_parecido
+ej-m10-2-2,mod-10,2,completar,string,false,false,false,false,sin_caso_parecido
+ej-m10-2-3,mod-10,3,depurar,string,false,false,false,false,sin_caso_parecido
+ej-m10-3-1,mod-10,1,depurar,string,false,false,false,false,sin_caso_parecido
+ej-m10-3-2,mod-10,3,completar,string,false,false,false,false,sin_caso_parecido
+ej-m10-3-3,mod-10,3,depurar,string,false,false,false,false,sin_caso_parecido
+ej-e11-1,mod-11,1,desde_cero,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-e11-2,mod-11,2,desde_cero,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-e11-3,mod-11,1,desde_cero,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-e11-4,mod-11,2,desde_cero,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-e11-5,mod-11,2,desde_cero,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-e11-6,mod-11,2,desde_cero,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-e11-7,mod-11,2,desde_cero,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-e11-8,mod-11,2,desde_cero,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-m11-4-2,mod-11,3,desde_cero,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-e12-1,mod-12,1,desde_cero,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-e12-2,mod-12,2,desde_cero,string,false,false,false,false,sin_caso_parecido
+ej-e12-3,mod-12,2,desde_cero,string,false,false,false,false,sin_caso_parecido
+ej-e12-4,mod-12,2,desde_cero,string,false,false,false,false,sin_caso_parecido
+ej-e12-5,mod-12,1,completar,string,false,false,false,false,sin_caso_parecido
+ej-e12-6,mod-12,2,depurar,string,false,false,false,false,sin_caso_parecido
+ej-e12-7,mod-12,3,completar,string,false,false,false,false,sin_caso_parecido
+ej-e12-8,mod-12,1,desde_cero,string,false,false,false,false,sin_caso_parecido
+ej-e12-9,mod-12,2,desde_cero,string,false,false,false,false,sin_caso_parecido
+ej-e12-10,mod-12,2,desde_cero,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-e12-11,mod-12,3,desde_cero,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m12-p4-1,mod-12,1,depurar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m12-p4-2,mod-12,2,depurar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-m12-p4-3,mod-12,3,desde_cero,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-e13-1,mod-13,2,depurar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-m13-1-2,mod-13,1,completar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-e13-2,mod-13,1,completar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-m13-2-2,mod-13,2,depurar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-e13-3,mod-13,2,depurar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-e13-4,mod-13,2,depurar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-e13-5,mod-13,1,completar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-m13-4-2,mod-13,2,completar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-e13-6,mod-13,2,completar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-m13-5-2,mod-13,2,completar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-e13-7,mod-13,1,completar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-m13-6-2,mod-13,2,completar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-m13-mb-1,mod-13,1,depurar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-m13-mb-2,mod-13,2,completar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-m13-mb-3,mod-13,3,extender,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-m14-1-1,mod-14,1,depurar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-m14-1-2,mod-14,2,depurar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-e14-1,mod-14,2,depurar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-e14-2,mod-14,2,depurar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-e14-3,mod-14,2,completar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-e14-4,mod-14,2,depurar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-e14-5,mod-14,2,completar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-m14-4-2,mod-14,2,desde_cero,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-e14-6,mod-14,2,depurar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-m14-5-2,mod-14,1,completar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-e14-7,mod-14,1,completar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-m14-6-2,mod-14,2,depurar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-m14-mb-1,mod-14,1,depurar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-m14-mb-2,mod-14,2,depurar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-m14-mb-3,mod-14,3,depurar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-e15-1,mod-15,1,desde_cero,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-e15-2,mod-15,2,desde_cero,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-m15-2-1,mod-15,1,depurar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-m15-2-2,mod-15,2,completar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-e15-3,mod-15,2,depurar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-e15-4,mod-15,2,completar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-e15-5,mod-15,1,extender,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-e15-6,mod-15,2,completar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-e15-7,mod-15,2,depurar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-e15-8,mod-15,2,depurar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-e15-9,mod-15,2,extender,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-e15-10,mod-15,1,desde_cero,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-e15-11,mod-15,1,completar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-e15-12,mod-15,2,depurar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-m15-mb-1,mod-15,1,completar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-m15-mb-2,mod-15,2,completar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-m15-mb-3,mod-15,3,depurar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-e16-1,mod-16,1,desde_cero,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-e16-2,mod-16,2,depurar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-e16-3,mod-16,1,desde_cero,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-e16-4,mod-16,2,depurar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-e16-5,mod-16,2,extender,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-e16-6,mod-16,1,desde_cero,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-m16-3-2,mod-16,2,depurar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-e16-7,mod-16,1,desde_cero,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-e16-8,mod-16,2,desde_cero,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-e16-9,mod-16,2,desde_cero,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-e16-10,mod-16,2,desde_cero,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-e16-11,mod-16,1,completar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-e16-12,mod-16,2,completar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-e16-13,mod-16,2,completar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-e16-14,mod-16,1,extender,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-e16-15,mod-16,2,completar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-e16-16,mod-16,3,desde_cero,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-e16-20,mod-16,2,depurar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-m16-7-2,mod-16,3,desde_cero,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-e16-17,mod-16,1,desde_cero,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-e16-18,mod-16,2,desde_cero,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-e16-19,mod-16,3,depurar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-m16-mb-1,mod-16,1,depurar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-m16-mb-2,mod-16,2,depurar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-m16-mb-3,mod-16,3,completar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-e17-2,mod-17,1,completar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-m17-1-2,mod-17,2,depurar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-e17-1,mod-17,1,desde_cero,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-m17-2-2,mod-17,2,completar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-e17-3,mod-17,1,completar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-e17-4,mod-17,2,completar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-m17-3-3,mod-17,2,completar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-e17-5,mod-17,1,completar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-e17-6,mod-17,2,completar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-e17-7,mod-17,2,completar,objeto,true,false,false,false,formato_objeto_sin_renderizar; repite_enunciado; sin_caso_parecido
+ej-m17-4-4,mod-17,3,completar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-e17-8,mod-17,2,completar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-m17-5-2,mod-17,3,completar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-m17-mb-1,mod-17,1,depurar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-m17-mb-2,mod-17,2,depurar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-m17-mb-3,mod-17,3,completar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-m18-1-1,mod-18,1,depurar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-m18-1-2,mod-18,2,depurar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-e18-1,mod-18,1,depurar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-m18-2-2,mod-18,2,completar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-e18-2,mod-18,1,depurar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-m18-3-2,mod-18,2,completar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-e18-3,mod-18,1,completar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-m18-4-2,mod-18,2,completar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-e18-4,mod-18,2,depurar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-e18-5,mod-18,2,completar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-e18-6,mod-18,3,depurar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-e18-7,mod-18,2,desde_cero,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-e18-8,mod-18,3,desde_cero,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-m18-mb-1,mod-18,1,completar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-m18-mb-2,mod-18,2,completar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-m18-mb-3,mod-18,3,completar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-mdb-1-1,mdb,1,completar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-mdb-1-2,mdb,2,completar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-mdb-2-1,mdb,1,desde_cero,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-mdb-2-2,mdb,2,desde_cero,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-mdb-2-3,mdb,2,desde_cero,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-mdb-3-1,mdb,1,desde_cero,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-mdb-3-2,mdb,2,depurar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-mdb-3-3,mdb,2,depurar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-mdb-4-1,mdb,1,completar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-mdb-4-2,mdb,2,desde_cero,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-mdb-5-1,mdb,2,depurar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-mdb-5-2,mdb,2,desde_cero,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-mdb-5-3,mdb,3,completar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-mdb-mb-1,mdb,1,completar,objeto,false,true,false,false,formato_objeto_sin_renderizar; filtra_solucion_en_pista; sin_caso_parecido
+ej-mdb-mb-2,mdb,2,depurar,objeto,false,false,false,false,formato_objeto_sin_renderizar; sin_caso_parecido
+ej-mdb-mb-3,mdb,3,depurar,objeto,false,false,false,true,formato_objeto_sin_renderizar
+ej-mauto-1-1,mauto,1,completar,string,false,false,false,false,sin_caso_parecido
+ej-mauto-1-2,mauto,2,completar,string,false,false,false,false,sin_caso_parecido
+ej-mauto-2-1,mauto,1,completar,string,false,false,false,false,sin_caso_parecido
+ej-mauto-2-2,mauto,2,depurar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-mauto-2-3,mauto,3,depurar,string,false,false,false,false,sin_caso_parecido
+ej-mauto-3-1,mauto,1,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-mauto-3-2,mauto,2,completar,string,false,false,false,false,sin_caso_parecido
+ej-mauto-3-3,mauto,3,depurar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-mauto-4-1,mauto,1,depurar,string,false,false,false,false,sin_caso_parecido
+ej-mauto-4-2,mauto,2,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-mauto-5-1,mauto,1,depurar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-mauto-5-2,mauto,2,completar,string,false,false,false,false,sin_caso_parecido
+ej-mauto-5-3,mauto,3,completar,string,false,false,false,false,sin_caso_parecido
+ej-mauto-mb-1,mauto,1,completar,string,false,false,false,false,sin_caso_parecido
+ej-mauto-mb-2,mauto,2,depurar,string,false,false,false,false,sin_caso_parecido
+ej-mauto-mb-3,mauto,3,extender,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-mweb-1-1,mweb,1,completar,string,false,false,false,false,sin_caso_parecido
+ej-mweb-1-2,mweb,2,completar,string,false,false,false,false,sin_caso_parecido
+ej-mweb-2-1,mweb,1,completar,string,false,false,false,false,sin_caso_parecido
+ej-mweb-2-2,mweb,2,depurar,string,false,false,false,false,sin_caso_parecido
+ej-mweb-2-3,mweb,3,completar,string,false,false,false,false,sin_caso_parecido
+ej-mweb-3-1,mweb,1,depurar,string,false,false,false,false,sin_caso_parecido
+ej-mweb-3-2,mweb,2,depurar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-mweb-3-3,mweb,3,completar,string,false,false,false,false,sin_caso_parecido
+ej-mweb-4-1,mweb,1,desde_cero,string,false,false,false,false,sin_caso_parecido
+ej-mweb-4-2,mweb,2,completar,string,false,false,false,false,sin_caso_parecido
+ej-mweb-4-3,mweb,3,depurar,string,false,false,false,false,sin_caso_parecido
+ej-mweb-5-1,mweb,1,depurar,string,false,false,false,false,sin_caso_parecido
+ej-mweb-5-2,mweb,2,depurar,string,false,false,false,false,sin_caso_parecido
+ej-mweb-mb-1,mweb,1,completar,string,false,false,false,false,sin_caso_parecido
+ej-mweb-mb-2,mweb,2,depurar,string,false,false,false,false,sin_caso_parecido
+ej-mweb-mb-3,mweb,3,completar,string,false,false,false,false,sin_caso_parecido
+ej-mdatos-1-1,mdatos,1,completar,string,false,false,false,false,sin_caso_parecido
+ej-mdatos-1-2,mdatos,2,completar,string,false,false,false,false,sin_caso_parecido
+ej-mdatos-2-1,mdatos,1,completar,string,false,false,false,false,sin_caso_parecido
+ej-mdatos-2-2,mdatos,2,completar,string,false,false,false,false,sin_caso_parecido
+ej-mdatos-2-3,mdatos,3,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-mdatos-3-1,mdatos,1,completar,string,false,false,false,false,sin_caso_parecido
+ej-mdatos-3-2,mdatos,2,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-mdatos-3-3,mdatos,3,completar,string,false,false,false,false,sin_caso_parecido
+ej-mdatos-4-1,mdatos,1,completar,string,false,false,false,false,sin_caso_parecido
+ej-mdatos-4-2,mdatos,2,completar,string,false,false,false,false,sin_caso_parecido
+ej-mdatos-4-3,mdatos,3,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-mdatos-5-1,mdatos,1,desde_cero,string,false,false,false,false,sin_caso_parecido
+ej-mdatos-5-2,mdatos,2,completar,string,false,false,false,false,sin_caso_parecido
+ej-mdatos-mb-1,mdatos,1,completar,string,false,false,false,false,sin_caso_parecido
+ej-mdatos-mb-2,mdatos,2,completar,string,false,false,false,false,sin_caso_parecido
+ej-mdatos-mb-3,mdatos,3,completar,string,false,false,false,false,sin_caso_parecido
+ej-mportafolio-1,mportafolio,3,completar,string,false,false,false,false,sin_caso_parecido
+ej-mportafolio-2,mportafolio,3,completar,string,false,false,false,false,sin_caso_parecido
+ej-mportafolio-3,mportafolio,3,completar,string,false,false,false,false,sin_caso_parecido
+ej-mexam-fundamentos-1,mexam,2,desde_cero,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-mexam-fundamentos-2,mexam,3,desde_cero,string,false,false,false,false,sin_caso_parecido
+ej-mexam-programador-1,mexam,2,depurar,string,false,false,false,false,sin_caso_parecido
+ej-mexam-programador-2,mexam,3,desde_cero,string,false,false,false,false,sin_caso_parecido
+ej-mexam-profesional-1,mexam,2,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-mexam-profesional-2,mexam,3,completar,string,false,false,false,false,sin_caso_parecido
+ej-mexam-algoritmico-1,mexam,2,desde_cero,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-mexam-algoritmico-2,mexam,3,completar,string,false,false,false,false,sin_caso_parecido
+ej-mexam-experto-1,mexam,2,completar,string,false,false,false,false,sin_caso_parecido
+ej-mexam-experto-2,mexam,3,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-pset-m9,mod-9,3,depurar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-pset-m12,mod-12,3,completar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-pset-m13,mod-13,3,depurar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-pset-m14,mod-14,3,depurar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-pset-m16,mod-16,3,completar,string,false,false,false,false,sin_caso_parecido
+ej-pset-portafolio,mportafolio,3,depurar,string,false,true,false,false,filtra_solucion_en_pista; sin_caso_parecido
+ej-pset-mdb,mdb,3,depurar,string,false,false,false,false,sin_caso_parecido
+ej-pset-mauto,mauto,3,depurar,string,false,false,false,false,sin_caso_parecido
+ej-pset-mweb,mweb,3,depurar,string,false,false,false,false,sin_caso_parecido
+ej-pset-mdatos,mdatos,3,completar,string,false,false,false,false,sin_caso_parecido
