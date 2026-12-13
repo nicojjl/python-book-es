@@ -8,6 +8,8 @@ test("La bienvenida organiza los cursos y los pasos sin listar módulos", async 
   await expect(welcome.getByRole("link", { name: /Aprende a programar/ })).toHaveAttribute("href", "#m0-leccion-1");
   await expect(welcome.getByRole("link", { name: /Practica inglés/ })).toHaveAttribute("href", "#ingles-diagnostico");
   await expect(welcome.locator(".welcome-steps li")).toHaveCount(3);
+  await expect(page.locator(".chapter-actions")).toBeHidden();
+  await expect(page.locator(".chapter-pager")).toBeHidden();
   await expect(welcome.getByRole("heading", { name: /Ruta del curso|Módulos de Python/ })).toHaveCount(0);
   const positions = () => welcome.locator(".welcome-course").evaluateAll(cards => cards.map(card => card.getBoundingClientRect().top));
   expect(new Set(await positions()).size).toBe(1);

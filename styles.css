@@ -3608,11 +3608,10 @@ body:has(.certamen-frame) .content-area { padding-block-start: 0; }
 }
 
 .welcome-page .welcome-lead { margin-top: .25rem; color: var(--fg-muted); }
-.welcome-page .welcome-lead,
-.welcome-page .tldr-box,
-.welcome-page .welcome-courses,
-.welcome-page .welcome-steps,
-.welcome-page .welcome-tip { font-family: system-ui, sans-serif; }
+.welcome-page :is(.welcome-lead, .tldr-box, .welcome-courses, .welcome-steps, .welcome-tip) {
+  font-family: system-ui, sans-serif;
+}
+main:has(.welcome-page) > :is(.chapter-actions, .chapter-pager) { display: none; }
 
 .welcome-courses, .welcome-page .welcome-steps {
   display: grid;

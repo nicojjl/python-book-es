@@ -54,7 +54,7 @@ for (const [width, height, level, diagnosticCorrect] of [
         expect(Math.max(layout.document, layout.body)).toBeLessThanOrEqual(width);
       };
 
-      await visit("portada");
+      await visit("m0-leccion-1");
       await page.locator("#mark-complete-btn").click();
       await visit("ingles-diagnostico", "diagnostico");
       await verifyWidth();
@@ -119,7 +119,7 @@ for (const [width, height, level, diagnosticCorrect] of [
       const json = readFileSync(await downloaded.path(), "utf8");
       const snapshot = JSON.parse(json);
       expect(snapshot.schema).toBe("pybook_progress_export_v1");
-      expect(snapshot.completed).toContain("portada");
+      expect(snapshot.completed).toContain("m0-leccion-1");
       expect(snapshot.readbook.diagnostic.targetHash).toBe("#ingles-" + level + "-u1-l1");
       expect(snapshot.readbook.completed).toEqual(expect.arrayContaining(["diagnostico", examId]));
       expect(snapshot.readbook.leitner.boxes[key]).toBeTruthy();
@@ -142,7 +142,7 @@ for (const [width, height, level, diagnosticCorrect] of [
         snapshot.readbook.leitner,
         snapshot.readbook.diagnostic,
       ]);
-      await expect.poll(() => page.evaluate(() => window.PyBook.getCompletedSet().has("portada"))).toBe(true);
+      await expect.poll(() => page.evaluate(() => window.PyBook.getCompletedSet().has("m0-leccion-1"))).toBe(true);
       expect(errors).toEqual([]);
     } finally {
       await context.close();
