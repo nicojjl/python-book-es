@@ -13,7 +13,8 @@
     ["complete", "certamen", "Todas las destrezas", "Combina las secciones de tu nivel en una práctica con reloj opcional.", "Tiempo configurable"],
   ];
   const frame = new URLSearchParams(location.search).has("embedded") ? window.frameElement : null;
-  let mode = frame ? null : "complete";
+  let mode = null;
+  let selectedLevel = "A1";
   const levels = {
     A1: { title: "Acceso", minutes: 25 },
     A2: { title: "Key", minutes: 30 },
@@ -127,7 +128,7 @@
       const option = button("", () => {
         mode = choice;
         catalog();
-        modesForFocus();
+        app.querySelector(".exam-picker select")?.focus();
       }, complete ? "exam-mode-card exam-mode-complete" : "exam-mode-card");
       option.setAttribute("aria-label", name);
       option.append(iconLabel(icon, name, "exam-mode-title"),
@@ -138,48 +139,42 @@
       if (choice === mode) option.setAttribute("aria-current", "true");
       modes.append(option);
     }
-    function modesForFocus() { app.querySelector(".exam-modes [aria-current]")?.focus(); }
     if (!mode) {
       app.replaceChildren(hero, modes);
       return;
     }
-    const cards = element("div", "", "exam-levels");
+    const picker = element("section", "", "exam-picker exam-card");
+    const levelSelect = element("select");
+    const levelLabel = element("label", "Nivel ");
+    const progress = element("p");
+    const links = element("div", "", "exam-versions");
     for (const [level, info] of Object.entries(levels)) {
-      if (integratedGrammar(level) && mode === "Use of English") continue;
-      const card = element("section", "", "exam-card");
+      if (mode === "Use of English" && integratedGrammar(level)) continue;
+      const option = element("option", level + " · " + info.title);
+      option.value = level;
+      levelSelect.append(option);
+    }
+    if (Array.from(levelSelect.options).some(option => option.value === selectedLevel)) {
+      levelSelect.value = selectedLevel;
+    }
+    function updateVersions() {
+      const level = levelSelect.value;
       const completed = versions.filter(version => finished(keyOf(level, version))).length;
-      const levelTitle = element("h2");
-      levelTitle.setAttribute("aria-label", level + " · " + info.title);
-      levelTitle.append(element("span", level, "exam-level-badge"), info.title);
-      const completion = element("p", completed === 3
-        ? (mode === "complete" ? "Nivel completado" : "Destreza practicada") + " · 3 de 3 versiones"
-        : completed + " de 3 versiones completadas", "exam-completion");
-      const meter = element("div", "", "exam-card-meter");
-      const progress = element("progress");
-      progress.max = 3;
-      progress.value = completed;
-      progress.setAttribute("aria-label", "Versiones completadas de " + level);
-      meter.append(progress, element("span", completed + "/3"));
-      const details = element("div", "", "exam-card-details");
-      const skills = element("div", "", "exam-card-skills");
-      for (const [name, icon] of [["Reading", "book"], ["Use of English", "glossary"], ["Listening", "speaker"], ["Writing", "certamen-prep"], ["Speaking", "microphone"]]) {
-        if (name === "Use of English" && integratedGrammar(level)) continue;
-        if (mode === "complete" || mode === name) {
-          skills.append(iconLabel(icon, name === "Reading" && integratedGrammar(level) ? "Reading (incluye gramática)" : name));
-        }
-      }
-      details.append(iconLabel("review", mode === "complete" ? info.minutes + " min" : "A tu ritmo"), skills);
-      card.append(levelTitle, completion, meter, details);
-      const links = element("div", "", "exam-versions");
-      for (const [i, version] of versions.entries()) {
+      progress.textContent = completed + " de 3 versiones completadas";
+      links.replaceChildren(...versions.map((version, i) => {
         const state = records[keyOf(level, version)]?.status;
         const label = state === "passed" ? " · Completada" : state === "active" ? " · Continuar" : "";
-        links.append(button("Versión " + version + label, () => open(level, version, i)));
-      }
-      card.append(links);
-      cards.append(card);
+        return button("Versión " + version + label, () => open(level, version, i));
+      }));
     }
-    app.replaceChildren(hero, modes, cards);
+    levelSelect.addEventListener("change", () => {
+      selectedLevel = levelSelect.value;
+      updateVersions();
+    });
+    levelLabel.append(levelSelect);
+    picker.append(levelLabel, progress, links);
+    updateVersions();
+    app.replaceChildren(hero, modes, picker);
   }
 
   function questions(level, spec, versionIndex, usePartFive) {
