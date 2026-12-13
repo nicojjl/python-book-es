@@ -92,10 +92,24 @@ progress { margin-block: .25rem .85rem; }
   letter-spacing: .035em;
   text-transform: uppercase;
 }
-.exam-picker { max-width: 55rem; margin-inline: auto; }
-.exam-picker label { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; }
+.exam-picker { max-width: 55rem; margin-inline: auto; padding: 0; }
+.exam-picker h2 { margin: 0; padding: 1rem 1.1rem .35rem; color: var(--accent-link); font: 650 .9rem/1.4 system-ui, sans-serif; }
+.exam-picker-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .8rem; padding: 0 1.1rem 1rem; }
+.exam-picker label { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; font-size: .85rem; }
 .exam-picker select { max-width: 100%; }
-.exam-picker p { color: var(--fg-muted); font-size: .85rem; }
+.exam-picker-meter { flex: 0 1 16rem; color: var(--fg-muted); font-size: .75rem; }
+.exam-picker-meter-label { display: flex; justify-content: space-between; gap: .5rem; }
+.exam-picker-meter progress { display: block; height: .55rem; margin: .25rem 0 0; }
+.exam-picker .exam-versions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: .75rem; padding: 0 .75rem .75rem; }
+.exam-version-card { display: flex; flex-direction: column; align-items: start; gap: .35rem; padding: .85rem; min-width: 0; border: 1px solid var(--border); border-radius: .65rem; background: var(--bg); }
+.exam-version-tags { display: flex; flex-wrap: wrap; gap: .3rem; }
+.exam-version-tags > span, .exam-version-status { display: inline-flex; align-items: center; gap: .25rem; padding: .15rem .45rem; border-radius: 1rem; background: var(--callout-bg); font-size: .73rem; }
+.exam-version-card h3 { margin: .1rem 0 0; font: bold 1.3rem/1.2 "STIX Two Text", Georgia, serif; }
+.exam-version-card p { margin: 0 0 .2rem; color: var(--fg-muted); font-size: .8rem; }
+.exam-version-card button { align-self: stretch; margin-top: auto; border-color: var(--accent-link); color: var(--accent-link); background: var(--code-card-bg); font-size: .87rem; font-weight: 650; }
+.exam-version-card button:hover { background: var(--callout-bg); }
+.exam-version-card button::after { content: " →" / ""; }
+@media (max-width: 36rem) { .exam-picker .exam-versions { grid-template-columns: minmax(0, 1fr); } }
 .exam-top[hidden] { display: none; }
 .exam-modes {
   display: grid;

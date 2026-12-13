@@ -26,7 +26,7 @@ test("La carpeta Cambridge abre práctica por destreza dentro del libro", async 
   await exam.getByRole("button", { name: "Reading", exact: true }).click();
   const card = exam.locator(".exam-picker");
   await card.getByLabel("Nivel").selectOption("C2");
-  await card.getByRole("button", { name: "Versión A" }).click();
+  await card.getByRole("button", { name: "Iniciar Versión A" }).click();
   await expect(exam.getByLabel("Tiempo")).toHaveValue("0");
   await exam.getByRole("button", { name: "Empezar certamen" }).click();
   await expect(exam.getByText("Preguntas 1–6 de 6")).toBeVisible();
@@ -51,14 +51,16 @@ test("El catálogo ofrece A, B y C en A1–C2", async ({ page }) => {
   await expect(picker).toHaveCount(0);
   await page.getByRole("button", { name: "Listening", exact: true }).click();
   await expect(picker).toHaveCount(1);
+  await expect(picker.locator(".exam-version-card")).toHaveCount(3);
+  await expect(picker.getByRole("progressbar")).toHaveJSProperty("max", 3);
   await expect(picker.getByLabel("Nivel").locator("option")).toHaveCount(6);
   for (const level of ["A1", "A2", "B1", "B2", "C1", "C2"]) {
     await picker.getByLabel("Nivel").selectOption(level);
-    await expect(picker.getByRole("button")).toHaveText(["Versión A", "Versión B", "Versión C"]);
+    await expect(picker.getByRole("button")).toHaveText(["Iniciar Versión A", "Iniciar Versión B", "Iniciar Versión C"]);
     await expect(picker).toContainText("0 de 3 versiones completadas");
   }
   await picker.getByLabel("Nivel").selectOption("A1");
-  await picker.getByRole("button", { name: "Versión A" }).click();
+  await picker.getByRole("button", { name: "Iniciar Versión A" }).click();
   await page.getByRole("button", { name: "Empezar certamen" }).click();
   await expect(page.getByText("Pregunta 1 de 2")).toBeVisible();
   await expect(page.getByRole("button", { name: /Escuchar audio/ })).toBeVisible();
@@ -88,7 +90,7 @@ test("Parte 5 publica nueve textos y conserva la lectura de borradores anteriore
   await page.getByRole("button", { name: "Simulacro completo" }).click();
   const c2 = page.locator(".exam-picker");
   await c2.getByLabel("Nivel").selectOption("C2");
-  await c2.getByRole("button", { name: /Versión A · Continuar/ }).click();
+  await c2.getByRole("button", { name: "Continuar Versión A" }).click();
   await expect(page.getByText("Pregunta 5 de 12")).toBeVisible();
   await expect(page.getByRole("radio", { name: /always counts as a cost/ })).toBeVisible();
 });
@@ -99,7 +101,7 @@ test("Un certamen C2 se reanuda, exige todas las tareas y guarda la revisión", 
   await page.getByRole("button", { name: "Simulacro completo" }).click();
   const c2 = page.locator(".exam-picker");
   await c2.getByLabel("Nivel").selectOption("C2");
-  await c2.getByRole("button", { name: "Versión A" }).click();
+  await c2.getByRole("button", { name: "Iniciar Versión A" }).click();
   await page.getByRole("button", { name: "Empezar certamen" }).click();
   await page.getByRole("button", { name: "Entregar" }).click();
   await expect(page.getByRole("status")).toContainText("Completa todas");
@@ -109,7 +111,7 @@ test("Un certamen C2 se reanuda, exige todas las tareas y guarda la revisión", 
   await page.reload();
   await page.getByRole("button", { name: "Simulacro completo" }).click();
   await c2.getByLabel("Nivel").selectOption("C2");
-  await c2.getByRole("button", { name: /Versión A · Continuar/ }).click();
+  await c2.getByRole("button", { name: "Continuar Versión A" }).click();
   await expect(page.getByRole("textbox")).toHaveValue("only");
   await page.getByRole("button", { name: "Siguiente" }).click();
   await expect(page.getByText("LEGITIMATE", { exact: true })).toBeVisible();

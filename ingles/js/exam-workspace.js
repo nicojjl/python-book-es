@@ -146,7 +146,16 @@
     const picker = element("section", "", "exam-picker exam-card");
     const levelSelect = element("select");
     const levelLabel = element("label", "Nivel ");
-    const progress = element("p");
+    const pickerTitle = element("h2", "Selecciona tu nivel y versión de certamen");
+    const header = element("div", "", "exam-picker-header");
+    const meter = element("div", "", "exam-picker-meter");
+    const count = element("span");
+    const percent = element("span");
+    const progress = element("progress");
+    progress.max = versions.length;
+    const meterLabel = element("div", "", "exam-picker-meter-label");
+    meterLabel.append(count, percent);
+    meter.append(meterLabel, progress);
     const links = element("div", "", "exam-versions");
     for (const [level, info] of Object.entries(levels)) {
       if (mode === "Use of English" && integratedGrammar(level)) continue;
@@ -160,11 +169,25 @@
     function updateVersions() {
       const level = levelSelect.value;
       const completed = versions.filter(version => finished(keyOf(level, version))).length;
-      progress.textContent = completed + " de 3 versiones completadas";
+      count.textContent = completed + " de " + versions.length + " versiones completadas";
+      percent.textContent = Math.round(completed / versions.length * 100) + "%";
+      progress.value = completed;
+      progress.setAttribute("aria-label", "Versiones completadas de " + level);
+      const full = mode === "complete";
       links.replaceChildren(...versions.map((version, i) => {
         const state = records[keyOf(level, version)]?.status;
-        const label = state === "passed" ? " · Completada" : state === "active" ? " · Continuar" : "";
-        return button("Versión " + version + label, () => open(level, version, i));
+        const title = "Versión " + version;
+        const card = element("article", "", "exam-version-card");
+        const tags = element("div", "", "exam-version-tags");
+        tags.append(iconLabel("certamen-prep", full ? "Examen completo" : mode), element("span", title));
+        const status = { passed: "Completada", active: "En curso", expired: "Tiempo agotado", submitted: "Entregada" }[state]
+          || "Disponible · Sin iniciar";
+        const action = state === "active" ? "Continuar" : state ? "Abrir" : "Iniciar";
+        card.append(tags, element("h3", title),
+          element("p", full ? "Todas las destrezas · Simulacro completo" : "Práctica de " + mode),
+          element("span", status, "exam-version-status"),
+          button(action + " " + title, () => open(level, version, i)));
+        return card;
       }));
     }
     levelSelect.addEventListener("change", () => {
@@ -172,7 +195,8 @@
       updateVersions();
     });
     levelLabel.append(levelSelect);
-    picker.append(levelLabel, progress, links);
+    header.append(levelLabel, meter);
+    picker.append(pickerTitle, header, links);
     updateVersions();
     app.replaceChildren(hero, modes, picker);
   }
