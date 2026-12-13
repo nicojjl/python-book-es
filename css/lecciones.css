@@ -77,14 +77,9 @@
 }
 
 .chapter-article fieldset,
-.quiz-question {
-  min-width: 0;
-  max-width: 100%;
-}
-
+.quiz-question,
 .viz-card,
 .code-playground,
-.exercise-card,
 .lesson-meta,
 .predict-box {
   min-width: 0;
@@ -549,7 +544,8 @@ fieldset.quiz-question label.quiz-option:has(:checked) {
   flex-wrap: wrap;
 }
 
-.judge-inputs-bar label {
+.judge-inputs-bar label,
+.debug-meta {
   color: var(--fg-muted);
   font-size: 0.82rem;
 }
@@ -692,7 +688,8 @@ fieldset.quiz-question label.quiz-option:has(:checked) {
 
 
 /* Panel de sistema de archivos virtual (Módulo 9) */
-.vfs-panel {
+.vfs-panel,
+.unittest-panel {
   margin-top: 10px;
   padding: 10px 12px;
   border: 1px solid var(--border);
@@ -737,14 +734,6 @@ fieldset.quiz-question label.quiz-option:has(:checked) {
 }
 
 /* Panel amigable de resultados unittest (Módulo 10) */
-.unittest-panel {
-  margin-top: 10px;
-  padding: 10px 12px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--code-card-bg);
-}
-
 .ut-header {
   display: flex;
   justify-content: space-between;
@@ -824,16 +813,16 @@ fieldset.quiz-question label.quiz-option:has(:checked) {
 }
 
 /* Bloques de Simulación, Solo lectura y Componentes M15-M18 */
-.sim-badge, .readonly-badge {
+.sim-badge {
   display: inline-block;
   padding: 2px 8px;
   font-size: 0.76rem;
   font-weight: 700;
   border-radius: 4px;
   margin-bottom: 6px;
+  background: var(--viz-mod);
+  color: #fff;
 }
-.sim-badge { background: var(--viz-mod); color: #fff; }
-.readonly-badge { background: var(--fg-muted); color: #fff; }
 
 .sim-terminal {
   border: 1px solid var(--border);
@@ -953,7 +942,8 @@ fieldset.quiz-question label.quiz-option:has(:checked) {
   padding: 0.75rem 1rem;
   margin: 1.2rem 0;
 }
-.under-the-hood summary {
+.under-the-hood summary,
+.design-guide-box summary {
   cursor: pointer;
   font-weight: 600;
   color: var(--fg);
@@ -1100,11 +1090,6 @@ fieldset.quiz-question label.quiz-option:has(:checked) {
   color: var(--accent);
   font-size: 0.82rem;
   font-weight: 600;
-}
-
-.debug-meta {
-  color: var(--fg-muted);
-  font-size: 0.82rem;
 }
 
 .debug-progress-bar {
@@ -1409,12 +1394,6 @@ fieldset.quiz-question label.quiz-option:has(:checked) {
   font-size: 0.9rem;
 }
 
-.design-guide-box summary {
-  cursor: pointer;
-  font-weight: 600;
-  color: var(--fg);
-}
-
 .design-guide-list {
   margin: 8px 0 2px;
   padding-left: 20px;
@@ -1443,9 +1422,7 @@ fieldset.quiz-question label.quiz-option:has(:checked) {
    ========================================================================== */
 .code-btn,
 .code-tab-btn,
-.nav-btn,
-.complete-btn,
-.pomo-btn {
+.complete-btn {
   transition:
     background-color 0.16s ease,
     border-color 0.16s ease,
@@ -1456,18 +1433,14 @@ fieldset.quiz-question label.quiz-option:has(:checked) {
 
 .code-btn:hover:not(:disabled),
 .code-tab-btn:hover:not(:disabled),
-.nav-btn:hover:not(:disabled),
-.complete-btn:hover:not(:disabled),
-.pomo-btn:hover:not(:disabled) {
+.complete-btn:hover:not(:disabled) {
   transform: translateY(-1px);
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
 }
 
 .code-btn:active:not(:disabled),
 .code-tab-btn:active:not(:disabled),
-.nav-btn:active:not(:disabled),
-.complete-btn:active:not(:disabled),
-.pomo-btn:active:not(:disabled) {
+.complete-btn:active:not(:disabled) {
   transform: translateY(0) scale(0.96);
   box-shadow: none;
 }

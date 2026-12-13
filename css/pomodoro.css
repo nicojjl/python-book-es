@@ -100,7 +100,8 @@
   transition: background 0.15s ease, color 0.15s ease;
 }
 
-.pomo-icon-btn:hover {
+.pomo-icon-btn:hover,
+.pomo-ctrl-btn:hover {
   background: var(--inline-code-bg);
   color: var(--fg);
 }
@@ -213,11 +214,6 @@
   transition: background 0.15s ease, color 0.15s ease;
 }
 
-.pomo-ctrl-btn:hover {
-  background: var(--inline-code-bg);
-  color: var(--fg);
-}
-
 .pomo-footer {
   display: flex;
   align-items: center;
@@ -227,7 +223,8 @@
   font-size: 0.76rem;
 }
 
-.pomo-round-wrap {
+.pomo-round-wrap,
+.pomo-alarm-row {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -414,7 +411,9 @@
   transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
-.pomo-day-toggle-btn:hover {
+.pomo-day-toggle-btn:hover,
+.pomo-add-topic-btn:hover,
+.pomo-add-topic-btn[aria-expanded="true"] {
   border-color: var(--pomo-accent);
   color: var(--pomo-accent);
 }
@@ -501,12 +500,6 @@
   white-space: nowrap;
   flex-shrink: 0;
   transition: border-color 0.15s ease, color 0.15s ease;
-}
-
-.pomo-add-topic-btn:hover,
-.pomo-add-topic-btn[aria-expanded="true"] {
-  border-color: var(--pomo-accent);
-  color: var(--pomo-accent);
 }
 
 .pomo-topic-creator {
@@ -739,14 +732,9 @@
   margin-bottom: 4px;
 }
 
-.pomo-alarm-block {
+.pomo-alarm-block,
+.pomo-volume-block {
   margin-bottom: 10px;
-}
-
-.pomo-alarm-row {
-  display: flex;
-  align-items: center;
-  gap: 6px;
 }
 
 .pomo-select-box {
@@ -804,10 +792,6 @@
 .pomo-alarm-test-btn.is-ringing {
   background: var(--pomo-accent);
   color: #ffffff !important;
-}
-
-.pomo-volume-block {
-  margin-bottom: 10px;
 }
 
 .pomo-volume-head {

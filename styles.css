@@ -469,37 +469,6 @@ a:hover {
   padding: 6px 10px 24px;
 }
 
-.nav-item {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  padding: 7px 10px;
-  border-radius: 6px;
-  color: inherit;
-  font-size: 0.94rem;
-  line-height: 1.38;
-  margin-bottom: 2px;
-  transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-.nav-item.is-sub {
-  padding-left: 26px;
-  font-size: 0.88rem;
-  color: var(--sidebar-muted);
-}
-
-.nav-item:hover {
-  background-color: var(--sidebar-hover);
-  color: inherit;
-  text-decoration: none;
-}
-
-.nav-item.active {
-  background-color: var(--sidebar-active-bg);
-  color: var(--sidebar-active-fg);
-  font-weight: 600;
-}
-
 .nav-group {
   margin-bottom: 2px;
 }
@@ -646,8 +615,7 @@ a:hover {
   color: var(--sidebar-done);
 }
 
-.nav-status-icon.is-done,
-.nav-status-icon.is-partial {
+.nav-status-icon.is-done {
   color: var(--sidebar-done);
 }
 
@@ -760,21 +728,6 @@ a:hover {
 
 .reset-progress-status:empty {
   opacity: 0;
-}
-
-.reset-link {
-  background: none;
-  border: none;
-  padding: 0;
-  color: var(--sidebar-muted);
-  font-family: inherit;
-  font-size: 0.78rem;
-  text-decoration: underline;
-  cursor: pointer;
-}
-
-.reset-link:hover {
-  color: inherit;
 }
 
 /* ==========================================================================
@@ -929,7 +882,8 @@ a:hover {
   color: var(--fg);
 }
 
-.search-result-item:hover {
+.search-result-item:hover,
+.pager-link:hover {
   border-color: var(--accent);
   text-decoration: none;
 }
@@ -1016,11 +970,6 @@ a:hover {
   border-radius: 8px;
   background: var(--callout-bg);
   color: var(--fg);
-}
-
-.pager-link:hover {
-  border-color: var(--accent);
-  text-decoration: none;
 }
 
 .pager-link.next {
@@ -1364,13 +1313,6 @@ button.icon-btn:active:not([aria-disabled="true"]) {
   color: #ffffff;
 }
 
-.fov-hint {
-  margin: 0;
-  font-size: 0.75rem;
-  line-height: 1.35;
-  color: var(--fg-muted);
-}
-
 
 /* ==========================================================================
    Modal de Repaso Espaciado (Leitner)
@@ -1546,7 +1488,6 @@ button.icon-btn:active:not([aria-disabled="true"]) {
 
 body.focus-mode #sidebar,
 body.focus-mode .pomodoro-picker,
-body.focus-mode .callout.is-secondary,
 body.focus-mode .callout[data-secondary="true"] {
   display: none !important;
 }
@@ -1651,14 +1592,9 @@ body[data-lesson-id="ingles-certamenes"] #search-toggle { display: none; }
 }
 
 .chapter-article fieldset,
-.quiz-question {
-  min-width: 0;
-  max-width: 100%;
-}
-
+.quiz-question,
 .viz-card,
 .code-playground,
-.exercise-card,
 .lesson-meta,
 .predict-box {
   min-width: 0;
@@ -2123,7 +2059,8 @@ fieldset.quiz-question label.quiz-option:has(:checked) {
   flex-wrap: wrap;
 }
 
-.judge-inputs-bar label {
+.judge-inputs-bar label,
+.debug-meta {
   color: var(--fg-muted);
   font-size: 0.82rem;
 }
@@ -2266,7 +2203,8 @@ fieldset.quiz-question label.quiz-option:has(:checked) {
 
 
 /* Panel de sistema de archivos virtual (Módulo 9) */
-.vfs-panel {
+.vfs-panel,
+.unittest-panel {
   margin-top: 10px;
   padding: 10px 12px;
   border: 1px solid var(--border);
@@ -2311,14 +2249,6 @@ fieldset.quiz-question label.quiz-option:has(:checked) {
 }
 
 /* Panel amigable de resultados unittest (Módulo 10) */
-.unittest-panel {
-  margin-top: 10px;
-  padding: 10px 12px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--code-card-bg);
-}
-
 .ut-header {
   display: flex;
   justify-content: space-between;
@@ -2398,16 +2328,16 @@ fieldset.quiz-question label.quiz-option:has(:checked) {
 }
 
 /* Bloques de Simulación, Solo lectura y Componentes M15-M18 */
-.sim-badge, .readonly-badge {
+.sim-badge {
   display: inline-block;
   padding: 2px 8px;
   font-size: 0.76rem;
   font-weight: 700;
   border-radius: 4px;
   margin-bottom: 6px;
+  background: var(--viz-mod);
+  color: #fff;
 }
-.sim-badge { background: var(--viz-mod); color: #fff; }
-.readonly-badge { background: var(--fg-muted); color: #fff; }
 
 .sim-terminal {
   border: 1px solid var(--border);
@@ -2527,7 +2457,8 @@ fieldset.quiz-question label.quiz-option:has(:checked) {
   padding: 0.75rem 1rem;
   margin: 1.2rem 0;
 }
-.under-the-hood summary {
+.under-the-hood summary,
+.design-guide-box summary {
   cursor: pointer;
   font-weight: 600;
   color: var(--fg);
@@ -2674,11 +2605,6 @@ fieldset.quiz-question label.quiz-option:has(:checked) {
   color: var(--accent);
   font-size: 0.82rem;
   font-weight: 600;
-}
-
-.debug-meta {
-  color: var(--fg-muted);
-  font-size: 0.82rem;
 }
 
 .debug-progress-bar {
@@ -2983,12 +2909,6 @@ fieldset.quiz-question label.quiz-option:has(:checked) {
   font-size: 0.9rem;
 }
 
-.design-guide-box summary {
-  cursor: pointer;
-  font-weight: 600;
-  color: var(--fg);
-}
-
 .design-guide-list {
   margin: 8px 0 2px;
   padding-left: 20px;
@@ -3017,9 +2937,7 @@ fieldset.quiz-question label.quiz-option:has(:checked) {
    ========================================================================== */
 .code-btn,
 .code-tab-btn,
-.nav-btn,
-.complete-btn,
-.pomo-btn {
+.complete-btn {
   transition:
     background-color 0.16s ease,
     border-color 0.16s ease,
@@ -3030,18 +2948,14 @@ fieldset.quiz-question label.quiz-option:has(:checked) {
 
 .code-btn:hover:not(:disabled),
 .code-tab-btn:hover:not(:disabled),
-.nav-btn:hover:not(:disabled),
-.complete-btn:hover:not(:disabled),
-.pomo-btn:hover:not(:disabled) {
+.complete-btn:hover:not(:disabled) {
   transform: translateY(-1px);
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
 }
 
 .code-btn:active:not(:disabled),
 .code-tab-btn:active:not(:disabled),
-.nav-btn:active:not(:disabled),
-.complete-btn:active:not(:disabled),
-.pomo-btn:active:not(:disabled) {
+.complete-btn:active:not(:disabled) {
   transform: translateY(0) scale(0.96);
   box-shadow: none;
 }
@@ -3772,13 +3686,6 @@ main:has(.welcome-page) > :is(.chapter-actions, .chapter-pager) { display: none;
   background: var(--viz-mod-bg);
 }
 
-.list-cell-selected-tag {
-  margin-top: 4px;
-  font-size: 0.68rem;
-  font-weight: 700;
-  color: var(--viz-pos);
-}
-
 .list-cell-val {
   font-family: "JetBrains Mono", Consolas, monospace;
   font-size: 0.88rem;
@@ -4243,14 +4150,6 @@ main:has(.welcome-page) > :is(.chapter-actions, .chapter-pager) { display: none;
 .nav-course-btn span {
   color: inherit;
 }
-.nav-course-logo {
-  width: 22px;
-  height: 22px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
 .module-loading {
   display: flex;
   align-items: center;
@@ -4743,16 +4642,13 @@ legend.quiz-question-title {
 .stepper-panel h4 {
   margin: .15rem 0 .5rem;
 }
-.stepper-panel pre {
+.stepper-panel pre,
+.stepper-code code {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 .chapter-article .stepper-code {
   padding-inline-start: 1.5rem;
-}
-.stepper-code code {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
 }
 .pb-stepper [aria-current="step"],
 .pb-stepper .stepper-shared-value {
@@ -4768,8 +4664,7 @@ legend.quiz-question-title {
 .stepper-vars dd {
   margin-inline-start: .8rem;
 }
-.stepper-flow span,
-.stepper-timeline span {
+.stepper-flow span {
   display: block;
 }
 .stepper-table {
@@ -4784,12 +4679,12 @@ legend.quiz-question-title {
 }
 
 
-.chapter-article :is(.stepper-flow, .stepper-timeline) {
+.chapter-article .stepper-flow {
   grid-column: 1 / -1;
   list-style: none;
   padding: 0;
 }
-:is(.stepper-flow, .stepper-timeline) li {
+.stepper-flow li {
   padding: .5rem .75rem;
   border: 1px solid var(--border);
   border-radius: .5rem;
@@ -4819,7 +4714,8 @@ legend.quiz-question-title {
   border-radius: 6px;
   padding-inline: .55rem;
 }
-.stepper-order-panel {
+.stepper-order-panel,
+.stepper-order-result {
   grid-column: 1 / -1;
 }
 .stepper-order { counter-reset: stepper-order; }
@@ -4837,9 +4733,6 @@ legend.quiz-question-title {
 .stepper-order li > span::before {
   content: counter(stepper-order) ". ";
   font-weight: 700;
-}
-.stepper-order-result {
-  grid-column: 1 / -1;
 }
 .stepper-order li[data-result="right"] {
   border-color: var(--viz-add);
@@ -4863,11 +4756,7 @@ legend.quiz-question-title {
 /* ==========================================================================
    Accesibilidad WCAG 2.2 AA (Foco, Contraste de Controles, Reflujo, Movimiento)
    ========================================================================== */
-:focus-visible {
-  outline: 2px solid var(--accent-link);
-  outline-offset: 2px;
-}
-
+:focus-visible,
 .code-editor-wrap:focus-within {
   outline: 2px solid var(--accent-link);
   outline-offset: 2px;
@@ -4876,7 +4765,6 @@ legend.quiz-question-title {
 .code-btn,
 .judge-inputs-field,
 .search-input,
-.pomo-btn,
 .pomo-input,
 .pomo-select,
 .quiz-option,
@@ -4939,13 +4827,9 @@ legend.quiz-question-title {
   }
   .code-btn,
   .complete-btn,
-  .nav-btn,
   .quiz-question,
   .code-playground,
   .callout {
     border: 1px solid CanvasText;
-  }
-  .progress-bar-fill {
-    background-color: Highlight;
   }
 }

@@ -89,13 +89,6 @@
   background: var(--viz-mod-bg);
 }
 
-.list-cell-selected-tag {
-  margin-top: 4px;
-  font-size: 0.68rem;
-  font-weight: 700;
-  color: var(--viz-pos);
-}
-
 .list-cell-val {
   font-family: "JetBrains Mono", Consolas, monospace;
   font-size: 0.88rem;
@@ -560,14 +553,6 @@
 .nav-course-btn span {
   color: inherit;
 }
-.nav-course-logo {
-  width: 22px;
-  height: 22px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
 .module-loading {
   display: flex;
   align-items: center;
@@ -1060,16 +1045,13 @@ legend.quiz-question-title {
 .stepper-panel h4 {
   margin: .15rem 0 .5rem;
 }
-.stepper-panel pre {
+.stepper-panel pre,
+.stepper-code code {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 .chapter-article .stepper-code {
   padding-inline-start: 1.5rem;
-}
-.stepper-code code {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
 }
 .pb-stepper [aria-current="step"],
 .pb-stepper .stepper-shared-value {
@@ -1085,8 +1067,7 @@ legend.quiz-question-title {
 .stepper-vars dd {
   margin-inline-start: .8rem;
 }
-.stepper-flow span,
-.stepper-timeline span {
+.stepper-flow span {
   display: block;
 }
 .stepper-table {
@@ -1101,12 +1082,12 @@ legend.quiz-question-title {
 }
 
 
-.chapter-article :is(.stepper-flow, .stepper-timeline) {
+.chapter-article .stepper-flow {
   grid-column: 1 / -1;
   list-style: none;
   padding: 0;
 }
-:is(.stepper-flow, .stepper-timeline) li {
+.stepper-flow li {
   padding: .5rem .75rem;
   border: 1px solid var(--border);
   border-radius: .5rem;
@@ -1136,7 +1117,8 @@ legend.quiz-question-title {
   border-radius: 6px;
   padding-inline: .55rem;
 }
-.stepper-order-panel {
+.stepper-order-panel,
+.stepper-order-result {
   grid-column: 1 / -1;
 }
 .stepper-order { counter-reset: stepper-order; }
@@ -1154,9 +1136,6 @@ legend.quiz-question-title {
 .stepper-order li > span::before {
   content: counter(stepper-order) ". ";
   font-weight: 700;
-}
-.stepper-order-result {
-  grid-column: 1 / -1;
 }
 .stepper-order li[data-result="right"] {
   border-color: var(--viz-add);

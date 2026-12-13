@@ -96,37 +96,6 @@
   padding: 6px 10px 24px;
 }
 
-.nav-item {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  padding: 7px 10px;
-  border-radius: 6px;
-  color: inherit;
-  font-size: 0.94rem;
-  line-height: 1.38;
-  margin-bottom: 2px;
-  transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-.nav-item.is-sub {
-  padding-left: 26px;
-  font-size: 0.88rem;
-  color: var(--sidebar-muted);
-}
-
-.nav-item:hover {
-  background-color: var(--sidebar-hover);
-  color: inherit;
-  text-decoration: none;
-}
-
-.nav-item.active {
-  background-color: var(--sidebar-active-bg);
-  color: var(--sidebar-active-fg);
-  font-weight: 600;
-}
-
 .nav-group {
   margin-bottom: 2px;
 }
@@ -273,8 +242,7 @@
   color: var(--sidebar-done);
 }
 
-.nav-status-icon.is-done,
-.nav-status-icon.is-partial {
+.nav-status-icon.is-done {
   color: var(--sidebar-done);
 }
 
@@ -387,21 +355,6 @@
 
 .reset-progress-status:empty {
   opacity: 0;
-}
-
-.reset-link {
-  background: none;
-  border: none;
-  padding: 0;
-  color: var(--sidebar-muted);
-  font-family: inherit;
-  font-size: 0.78rem;
-  text-decoration: underline;
-  cursor: pointer;
-}
-
-.reset-link:hover {
-  color: inherit;
 }
 
 /* ==========================================================================
@@ -556,7 +509,8 @@
   color: var(--fg);
 }
 
-.search-result-item:hover {
+.search-result-item:hover,
+.pager-link:hover {
   border-color: var(--accent);
   text-decoration: none;
 }
@@ -643,11 +597,6 @@
   border-radius: 8px;
   background: var(--callout-bg);
   color: var(--fg);
-}
-
-.pager-link:hover {
-  border-color: var(--accent);
-  text-decoration: none;
 }
 
 .pager-link.next {
@@ -991,13 +940,6 @@ button.icon-btn:active:not([aria-disabled="true"]) {
   color: #ffffff;
 }
 
-.fov-hint {
-  margin: 0;
-  font-size: 0.75rem;
-  line-height: 1.35;
-  color: var(--fg-muted);
-}
-
 
 /* ==========================================================================
    Modal de Repaso Espaciado (Leitner)
@@ -1173,7 +1115,6 @@ button.icon-btn:active:not([aria-disabled="true"]) {
 
 body.focus-mode #sidebar,
 body.focus-mode .pomodoro-picker,
-body.focus-mode .callout.is-secondary,
 body.focus-mode .callout[data-secondary="true"] {
   display: none !important;
 }
