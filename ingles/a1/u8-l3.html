@@ -2,7 +2,7 @@
 <html lang="es" data-theme="paper">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lectura en Inglés A1 · U8-L3: Club de lectura y música</title>
@@ -37,15 +37,15 @@
       <!-- 1. Calentamiento Leitner -->
       <section class="stage-card" aria-labelledby="stage-1">
         <span class="stage-badge">1 · Calentamiento (3 min) · Repaso Leitner</span>
-        <h2 id="stage-1" style="margin-top: 4px;">Vocabulario de lecciones anteriores</h2>
-        <div id="leitner-warmup-status" class="status-bar" style="margin-top: 0;"></div>
+        <h2 class="ing-u-5" id="stage-1">Vocabulario de lecciones anteriores</h2>
+        <div id="leitner-warmup-status" class="status-bar ing-u-10"></div>
         <div id="leitner-warmup-list" class="leitner-warmup-list"></div>
       </section>
 
       <!-- 2. Pre-lectura -->
       <section class="stage-card" aria-labelledby="stage-2">
         <span class="stage-badge">2 · Pre-lectura (2 min)</span>
-        <h2 id="stage-2" style="margin-top: 4px;">Predice antes de leer</h2>
+        <h2 class="ing-u-5" id="stage-2">Predice antes de leer</h2>
         <label for="pre-read-input">Vas a leer el cartel de un club de lectura, el de un club de música y una nota de inscripción. ¿Qué verbos indican unirse o disfrutar una actividad?</label>
         <textarea id="pre-read-input" class="reading-textarea" rows="2" placeholder="Ej.: join, enjoy, listen, play, read..."></textarea>
         <button type="button" class="ctrl-btn" data-reveal-target="pre-read-model" data-label-show="👁 Ver pistas de pre-lectura" data-label-hide="Ocultar pistas">👁 Ver pistas de pre-lectura</button>
@@ -55,11 +55,11 @@
       <!-- 3. Lectura -->
       <section class="stage-card" aria-labelledby="stage-3">
         <span class="stage-badge">3 · Lectura (8 min) · 8 palabras nuevas + 1 falso amigo · Inferencia simple</span>
-        <h2 id="stage-3" style="margin-top: 4px;">Carteles de clubes del campus</h2>
+        <h2 class="ing-u-5" id="stage-3">Carteles de clubes del campus</h2>
         <div class="reading-controls" role="toolbar" aria-label="Controles de lectura">
           <button type="button" id="toggle-clean-reading-btn" class="ctrl-btn" aria-pressed="false">📖 Modo lectura limpia</button>
         </div>
-        <p class="status-bar" style="margin-top: 0;">
+        <p class="status-bar ing-u-10">
           Subrayado punteado = palabra nueva · Subrayado rojo = falso amigo · Subrayado gris = palabra vista antes.
         </p>
 
@@ -96,7 +96,7 @@
       <!-- 4. Comprensión -->
       <section class="stage-card" aria-labelledby="stage-4">
         <span class="stage-badge">4 · Comprensión (6 min) · 5 preguntas</span>
-        <h2 id="stage-4" style="margin-top: 4px;">Comprueba lo que leíste</h2>
+        <h2 class="ing-u-5" id="stage-4">Comprueba lo que leíste</h2>
         <p>En la última pregunta, elige <em>True</em> si el texto confirma la frase, <em>False</em> si la contradice o <em>Not Given</em> si no permite decidir. Selecciona el texto de respaldo o «No aparece en el texto». Los textos A, B y C siguen el orden de lectura.</p>
 
         <fieldset class="quiz-question" data-answer="b">
@@ -146,7 +146,7 @@
       <!-- 5. Vocabulario -->
       <section class="stage-card" aria-labelledby="stage-5">
         <span class="stage-badge">5 · Vocabulario (4 min) · 8 palabras nuevas + 1 falso amigo</span>
-        <h2 id="stage-5" style="margin-top: 4px;">Palabras clave y colocaciones</h2>
+        <h2 class="ing-u-5" id="stage-5">Palabras clave y colocaciones</h2>
         <div class="vocab-grid">
           <div class="vocab-card" data-vocab-term="club" data-vocab-es="club"><div class="vocab-word">club</div><div class="vocab-es">club</div><div class="vocab-colloc">Book Club</div><div class="vocab-ex">Join our Book Club.</div></div>
           <div class="vocab-card" data-vocab-term="song" data-vocab-es="canción"><div class="vocab-word">song</div><div class="vocab-es">canción</div><div class="vocab-colloc">new song</div><div class="vocab-ex">Listening to a new song.</div></div>
@@ -156,30 +156,30 @@
           <div class="vocab-card" data-vocab-term="join" data-vocab-es="unirse / sumarse"><div class="vocab-word">join</div><div class="vocab-es">unirse / sumarse</div><div class="vocab-colloc">join our club</div><div class="vocab-ex">Join our club on Tuesday!</div></div>
           <div class="vocab-card" data-vocab-term="enjoy" data-vocab-es="disfrutar"><div class="vocab-word">enjoy</div><div class="vocab-es">disfrutar</div><div class="vocab-colloc">enjoy reading</div><div class="vocab-ex">Do you enjoy reading?</div></div>
           <div class="vocab-card" data-vocab-term="listen" data-vocab-es="escuchar"><div class="vocab-word">listen</div><div class="vocab-es">escuchar</div><div class="vocab-colloc">listening to music</div><div class="vocab-ex">You can only listen!</div></div>
-          <div class="vocab-card" data-vocab-term="pretend" data-vocab-es="fingir (NO pretender/intentar)"><div class="vocab-word">pretend <span style="font-size:0.75rem;color:var(--danger);">(trampa)</span></div><div class="vocab-es">fingir (NO pretender/intentar)</div><div class="vocab-colloc">don&#x27;t pretend</div><div class="vocab-ex">Don&#x27;t pretend—you can only listen!</div></div>
+          <div class="vocab-card" data-vocab-term="pretend" data-vocab-es="fingir (NO pretender/intentar)"><div class="vocab-word">pretend <span class="ing-u-15">(trampa)</span></div><div class="vocab-es">fingir (NO pretender/intentar)</div><div class="vocab-colloc">don&#x27;t pretend</div><div class="vocab-ex">Don&#x27;t pretend—you can only listen!</div></div>
         </div>
-        <div style="margin-top: 12px;">
+        <div class="ing-u-16">
           <button type="button" id="save-all-vocab-btn" class="ctrl-btn">🧠 Guardar las 9 tarjetas en Leitner</button>
-          <span id="save-vocab-status" class="status-bar" style="margin-left: 10px;"></span>
+          <span id="save-vocab-status" class="status-bar ing-u-17"></span>
         </div>
       </section>
 
       <!-- 6. Cierre -->
       <section class="stage-card" aria-labelledby="stage-6">
         <span class="stage-badge">6 · Cierre (2 min) · Resumen en español</span>
-        <h2 id="stage-6" style="margin-top: 4px;">Resume lo leído en una frase</h2>
+        <h2 class="ing-u-5" id="stage-6">Resume lo leído en una frase</h2>
         <label for="summary-input">Escribe en español (1 frase) las opciones de clubes del campus y cuál elige Diego:</label>
         <textarea id="summary-input" class="reading-textarea" rows="2" placeholder="Escribe tu resumen en español antes de revelar el modelo..."></textarea>
         <button type="button" class="ctrl-btn" data-reveal-target="summary-model" data-requires-input="summary-input" data-min-chars="12" data-hint-el="summary-hint" data-label-show="👁 Revelar resumen modelo" data-label-hide="Ocultar resumen modelo">👁 Revelar resumen modelo</button>
-        <div id="summary-hint" class="status-bar" style="color:var(--danger);" aria-live="polite"></div>
+        <div id="summary-hint" class="status-bar ing-u-12" aria-live="polite"></div>
         <div id="summary-model" class="model-reveal"><strong>Resumen modelo:</strong> El campus ofrece un Club de Lectura gratis los martes a las 18:00 (10 páginas por semana) y un Club de Música los jueves a las 17:00; Diego elige el de lectura porque trabaja hasta las 17:30 los jueves.</div>
       </section>
 
-      <footer class="stage-card" aria-label="Respaldo de progreso de lectura" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;">
+      <footer class="stage-card ing-u-9" aria-label="Respaldo de progreso de lectura">
         <button type="button" id="readbook-export-btn" class="ctrl-btn">💾 Exportar progreso (Inglés)</button>
         <button type="button" id="readbook-import-btn" class="ctrl-btn">📂 Importar progreso (Inglés)</button>
         <input type="file" id="readbook-import-file" accept="application/json,.json" class="sr-only" aria-label="Seleccionar archivo JSON de respaldo de lectura" />
-        <span id="readbook-backup-status" class="status-bar" style="margin-top:0;" aria-live="polite"></span>
+        <span id="readbook-backup-status" class="status-bar ing-u-10" aria-live="polite"></span>
       </footer>
     </article>
   </main>

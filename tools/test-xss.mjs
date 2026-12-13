@@ -123,23 +123,16 @@ function makeSandbox() {
   const imported = sb.PyBookEval.importProgressSnapshot(maliciousSnapshot, adapter);
   assert.ok(imported.ok, "importProgressSnapshot debe procesar el JSON válido sin ejecutar scripts");
   const backupSrc = fs.readFileSync(path.join(ROOT, "js/backup.js"), "utf8");
-  assert.match(backupSrc, /escSvg\(id\)/, "backup.js debe escapar IDs en el modal Leitner");
-  assert.match(backupSrc, /escSvg\(target\.label\)/, "backup.js debe escapar target.label en el modal Leitner");
+  assert.match(backupSrc, /PyBook\.setSafeHtml\(modal,\s*PyBook\.html\x60/, "backup.js debe usar PyBook.setSafeHtml + PyBook.html en el modal Leitner");
+  assert.match(backupSrc, /data-leitner-ok="\$\{id\}"/, "backup.js debe interpolar id dentro de PyBook.html");
+  assert.match(backupSrc, /data-leitner-label="\$\{target\.label\}"/, "backup.js debe interpolar target.label dentro de PyBook.html");
   console.log("  ✅ backup.js + eval.js importan JSON con payload XSS sin ejecución y escapan IDs/etiquetas");
 }
 
 // 3. VFS de Pyodide con nombre de archivo y contenido maliciosos
 {
   const sb = makeSandbox();
-  sb.PyBook = {
-    escapeHtml: (s) =>
-      String(s ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;")
-  };
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, "js/highlighter.js"), "utf8"), sb);
   vm.runInNewContext(fs.readFileSync(path.join(ROOT, "js/storage.js"), "utf8"), sb);
   vm.runInNewContext(fs.readFileSync(path.join(ROOT, "js/pyodide.js"), "utf8"), sb);
 

@@ -81,9 +81,40 @@
     return JSON.stringify(payload, null, 2);
   }
 
+  const MAX_BACKUP_BYTES = 2 * 1024 * 1024;
+  const FORBIDDEN_PROTO_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+
+  function hasForbiddenProtoKey(value) {
+    if (!value || typeof value !== "object") return false;
+    if (Array.isArray(value)) return value.some(hasForbiddenProtoKey);
+    for (const k of Object.getOwnPropertyNames(value)) {
+      if (FORBIDDEN_PROTO_KEYS.has(k) || hasForbiddenProtoKey(value[k])) return true;
+    }
+    return false;
+  }
+
+  function isStringIdList(list) {
+    return Array.isArray(list) && list.every((item) => typeof item === "string" && item.trim().length > 0 && item.length <= 200);
+  }
+
+  function isValidHintsMap(hints) {
+    if (!hints || typeof hints !== "object" || Array.isArray(hints)) return false;
+    return Object.values(hints).every(
+      (v) => (typeof v === "number" && Number.isFinite(v) && v >= 0) || typeof v === "boolean" || Array.isArray(v)
+    );
+  }
+
+  function isValidLeitnerBoxes(boxes) {
+    if (!boxes || typeof boxes !== "object" || Array.isArray(boxes)) return false;
+    return Object.values(boxes).every((entry) => entry && typeof entry === "object" && !Array.isArray(entry));
+  }
+
   function importProgressSnapshot(rawJson, storage = globalThis.localStorage) {
     if (typeof rawJson !== "string" || !rawJson.trim()) {
       return { ok: false, error: "Archivo vacío o ilegible." };
+    }
+    if (rawJson.length > MAX_BACKUP_BYTES) {
+      return { ok: false, error: "El archivo de respaldo supera el límite máximo permitido (2 MB)." };
     }
     let data;
     try {
@@ -91,22 +122,23 @@
     } catch {
       return { ok: false, error: "JSON mal formado: no se modificó el progreso actual." };
     }
-    if (!data || typeof data !== "object" || data.schema !== "pybook_progress_export_v1" || data.version !== 1) {
+    if (hasForbiddenProtoKey(data)) {
+      return { ok: false, error: "El respaldo contiene claves de prototipo no permitidas." };
+    }
+    if (!data || typeof data !== "object" || Array.isArray(data) || data.schema !== "pybook_progress_export_v1" || data.version !== 1) {
       return { ok: false, error: "Esquema o versión incompatible." };
     }
-    if (!Array.isArray(data.completed) || !Array.isArray(data.solved)) {
+    if (!isStringIdList(data.completed) || !isStringIdList(data.solved)) {
       return { ok: false, error: "Listas de progreso inválidas." };
     }
-    if (!data.hints || typeof data.hints !== "object" || Array.isArray(data.hints)) {
+    if (!isValidHintsMap(data.hints)) {
       return { ok: false, error: "Objeto de pistas inválido." };
     }
     if (
       !data.leitner ||
       typeof data.leitner !== "object" ||
       Array.isArray(data.leitner) ||
-      !data.leitner.boxes ||
-      typeof data.leitner.boxes !== "object" ||
-      Array.isArray(data.leitner.boxes)
+      !isValidLeitnerBoxes(data.leitner.boxes)
     ) {
       return { ok: false, error: "Estado Leitner inválido." };
     }

@@ -2,7 +2,7 @@
 <html lang="es" data-theme="paper">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lectura en Inglés A1 · U4-L2: Horario semanal</title>
@@ -37,15 +37,15 @@
       <!-- 1. Calentamiento Leitner -->
       <section class="stage-card" aria-labelledby="stage-1">
         <span class="stage-badge">1 · Calentamiento (3 min) · Repaso Leitner</span>
-        <h2 id="stage-1" style="margin-top: 4px;">Vocabulario de lecciones anteriores</h2>
-        <div id="leitner-warmup-status" class="status-bar" style="margin-top: 0;"></div>
+        <h2 class="ing-u-5" id="stage-1">Vocabulario de lecciones anteriores</h2>
+        <div id="leitner-warmup-status" class="status-bar ing-u-10"></div>
         <div id="leitner-warmup-list" class="leitner-warmup-list"></div>
       </section>
 
       <!-- 2. Pre-lectura -->
       <section class="stage-card" aria-labelledby="stage-2">
         <span class="stage-badge">2 · Pre-lectura (2 min)</span>
-        <h2 id="stage-2" style="margin-top: 4px;">Predice antes de leer</h2>
+        <h2 class="ing-u-5" id="stage-2">Predice antes de leer</h2>
         <label for="pre-read-input">Vas a leer un horario semanal de clases, un calendario de meses y una nota del laboratorio. ¿Cómo se escriben los días lunes a viernes en inglés?</label>
         <textarea id="pre-read-input" class="reading-textarea" rows="2" placeholder="Ej.: Monday, Tuesday, Wednesday..."></textarea>
         <button type="button" class="ctrl-btn" data-reveal-target="pre-read-model" data-label-show="👁 Ver pistas de pre-lectura" data-label-hide="Ocultar pistas">👁 Ver pistas de pre-lectura</button>
@@ -55,11 +55,11 @@
       <!-- 3. Lectura -->
       <section class="stage-card" aria-labelledby="stage-3">
         <span class="stage-badge">3 · Lectura (8 min) · 9 palabras nuevas + 1 falso amigo</span>
-        <h2 id="stage-3" style="margin-top: 4px;">Horario de clases y calendario mensual</h2>
+        <h2 class="ing-u-5" id="stage-3">Horario de clases y calendario mensual</h2>
         <div class="reading-controls" role="toolbar" aria-label="Controles de lectura">
           <button type="button" id="toggle-clean-reading-btn" class="ctrl-btn" aria-pressed="false">📖 Modo lectura limpia</button>
         </div>
-        <p class="status-bar" style="margin-top: 0;">
+        <p class="status-bar ing-u-10">
           Subrayado punteado = palabra nueva · Subrayado rojo = falso amigo · Subrayado gris = palabra vista antes.
         </p>
 
@@ -96,7 +96,7 @@
       <!-- 4. Comprensión -->
       <section class="stage-card" aria-labelledby="stage-4">
         <span class="stage-badge">4 · Comprensión (6 min) · 5 preguntas</span>
-        <h2 id="stage-4" style="margin-top: 4px;">Comprueba lo que leíste</h2>
+        <h2 class="ing-u-5" id="stage-4">Comprueba lo que leíste</h2>
         <p>En la última pregunta, elige <em>True</em> si el texto confirma la frase, <em>False</em> si la contradice o <em>Not Given</em> si no permite decidir. Selecciona el texto de respaldo o «No aparece en el texto». Los textos A, B y C siguen el orden de lectura.</p>
 
         <fieldset class="quiz-question" data-answer="a">
@@ -146,7 +146,7 @@
       <!-- 5. Vocabulario -->
       <section class="stage-card" aria-labelledby="stage-5">
         <span class="stage-badge">5 · Vocabulario (4 min) · 9 palabras nuevas + 1 falso amigo</span>
-        <h2 id="stage-5" style="margin-top: 4px;">Palabras clave y colocaciones</h2>
+        <h2 class="ing-u-5" id="stage-5">Palabras clave y colocaciones</h2>
         <div class="vocab-grid">
           <div class="vocab-card" data-vocab-term="monday" data-vocab-es="lunes"><div class="vocab-word">monday</div><div class="vocab-es">lunes</div><div class="vocab-colloc">on Monday</div><div class="vocab-ex">Monday: Python Lab at 10:00.</div></div>
           <div class="vocab-card" data-vocab-term="tuesday" data-vocab-es="martes"><div class="vocab-word">tuesday</div><div class="vocab-es">martes</div><div class="vocab-colloc">on Tuesday</div><div class="vocab-ex">Tuesday: Text Group at 14:00.</div></div>
@@ -157,30 +157,30 @@
           <div class="vocab-card" data-vocab-term="month" data-vocab-es="mes"><div class="vocab-word">month</div><div class="vocab-es">mes</div><div class="vocab-colloc">Month Calendar</div><div class="vocab-ex">Month Calendar: January to March.</div></div>
           <div class="vocab-card" data-vocab-term="january" data-vocab-es="enero"><div class="vocab-word">january</div><div class="vocab-es">enero</div><div class="vocab-colloc">in January</div><div class="vocab-ex">Classes start in January.</div></div>
           <div class="vocab-card" data-vocab-term="march" data-vocab-es="marzo"><div class="vocab-word">march</div><div class="vocab-es">marzo</div><div class="vocab-colloc">in March</div><div class="vocab-ex">Classes end in March.</div></div>
-          <div class="vocab-card" data-vocab-term="eventually" data-vocab-es="finalmente / con el tiempo (NO eventualmente)"><div class="vocab-word">eventually <span style="font-size:0.75rem;color:var(--danger);">(trampa)</span></div><div class="vocab-es">finalmente / con el tiempo (NO eventualmente)</div><div class="vocab-colloc">eventually read</div><div class="vocab-ex">Eventually, all groups read three texts.</div></div>
+          <div class="vocab-card" data-vocab-term="eventually" data-vocab-es="finalmente / con el tiempo (NO eventualmente)"><div class="vocab-word">eventually <span class="ing-u-15">(trampa)</span></div><div class="vocab-es">finalmente / con el tiempo (NO eventualmente)</div><div class="vocab-colloc">eventually read</div><div class="vocab-ex">Eventually, all groups read three texts.</div></div>
         </div>
-        <div style="margin-top: 12px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+        <div class="ing-u-11">
           <button type="button" id="save-all-vocab-btn" class="ctrl-btn">🧠 Guardar las 10 tarjetas en Leitner</button>
-          <span id="save-vocab-status" class="status-bar" style="margin-top:0;"></span>
+          <span id="save-vocab-status" class="status-bar ing-u-10"></span>
         </div>
       </section>
 
       <!-- 6. Cierre -->
       <section class="stage-card" aria-labelledby="stage-6">
         <span class="stage-badge">6 · Cierre (2 min) · Resumen en español</span>
-        <h2 id="stage-6" style="margin-top: 4px;">Resume lo leído en una frase</h2>
+        <h2 class="ing-u-5" id="stage-6">Resume lo leído en una frase</h2>
         <label for="summary-input">Escribe en español (1 frase) cómo se organiza el horario semanal y mensual:</label>
         <textarea id="summary-input" class="reading-textarea" rows="2" placeholder="Escribe tu resumen en español antes de revelar el modelo..."></textarea>
         <button type="button" class="ctrl-btn" data-reveal-target="summary-model" data-requires-input="summary-input" data-min-chars="12" data-hint-el="summary-hint" data-label-show="👁 Revelar resumen modelo" data-label-hide="Ocultar resumen modelo">👁 Revelar resumen modelo</button>
-        <div id="summary-hint" class="status-bar" style="color:var(--danger);" aria-live="polite"></div>
+        <div id="summary-hint" class="status-bar ing-u-12" aria-live="polite"></div>
         <div id="summary-model" class="model-reveal"><strong>Resumen modelo:</strong> Las clases van de enero a marzo (con oficina cerrada en febrero): lunes y miércoles hay Python Lab (10:00), martes y jueves Text Group (14:00), viernes soporte (11:00) y sin clases el viernes por la noche.</div>
       </section>
 
-      <footer class="stage-card" aria-label="Respaldo de progreso de lectura" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;">
+      <footer class="stage-card ing-u-9" aria-label="Respaldo de progreso de lectura">
         <button type="button" id="readbook-export-btn" class="ctrl-btn">💾 Exportar progreso (Inglés)</button>
         <button type="button" id="readbook-import-btn" class="ctrl-btn">📂 Importar progreso (Inglés)</button>
         <input type="file" id="readbook-import-file" accept="application/json,.json" class="sr-only" aria-label="Seleccionar archivo JSON de respaldo de lectura" />
-        <span id="readbook-backup-status" class="status-bar" style="margin-top:0;" aria-live="polite"></span>
+        <span id="readbook-backup-status" class="status-bar ing-u-10" aria-live="polite"></span>
       </footer>
     </article>
   </main>

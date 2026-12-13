@@ -2,7 +2,7 @@
 <html lang="es" data-theme="paper">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lectura en Inglés A2 · U8-L1: Itinerarios y conexiones en tabla</title>
@@ -36,14 +36,14 @@
 
       <section class="stage-card" aria-labelledby="stage-1">
         <span class="stage-badge">1 · Calentamiento (3 min) · Repaso Leitner</span>
-        <h2 id="stage-1" style="margin-top: 4px;">Vocabulario de lecciones anteriores</h2>
-        <div id="leitner-warmup-status" class="status-bar" style="margin-top: 0;"></div>
+        <h2 class="ing-u-5" id="stage-1">Vocabulario de lecciones anteriores</h2>
+        <div id="leitner-warmup-status" class="status-bar ing-u-10"></div>
         <div id="leitner-warmup-list" class="leitner-warmup-list"></div>
       </section>
 
       <section class="stage-card" aria-labelledby="stage-2">
         <span class="stage-badge">2 · Pre-lectura (2 min)</span>
-        <h2 id="stage-2" style="margin-top: 4px;">Predice antes de leer</h2>
+        <h2 class="ing-u-5" id="stage-2">Predice antes de leer</h2>
         <label for="pre-read-input">Vas a leer una tabla de itinerario aéreo con escala y una nota de equipaje. ¿Qué columnas miras primero cuando tienes una conexión?</label>
         <textarea id="pre-read-input" class="reading-textarea" rows="2" placeholder="Ej.: hora de llegada del primer vuelo, terminal y hora de salida del segundo..."></textarea>
         <button type="button" class="ctrl-btn" data-reveal-target="pre-read-model" data-label-show="👁 Ver pistas de pre-lectura" data-label-hide="Ocultar pistas">👁 Ver pistas de pre-lectura</button>
@@ -52,11 +52,11 @@
 
       <section class="stage-card" aria-labelledby="stage-3">
         <span class="stage-badge">3 · Lectura (8 min) · 8 palabras nuevas + 1 falso amigo · Tablas</span>
-        <h2 id="stage-3" style="margin-top: 4px;">Itinerario de vuelo con escala</h2>
+        <h2 class="ing-u-5" id="stage-3">Itinerario de vuelo con escala</h2>
         <div class="reading-controls" role="toolbar" aria-label="Controles de lectura">
           <button type="button" id="toggle-clean-reading-btn" class="ctrl-btn" aria-pressed="false">📖 Modo lectura limpia</button>
         </div>
-        <p class="status-bar" style="margin-top: 0;">
+        <p class="status-bar ing-u-10">
           Subrayado punteado = palabra nueva · Subrayado rojo = falso amigo · Subrayado gris = palabra vista antes.
         </p>
 
@@ -65,11 +65,11 @@
             <div class="microtext-label">Texto A · Tabla de itinerario</div>
             <div class="microtext-body" lang="en">
               <p><strong>Flight Itinerary · <button type="button" class="gloss-btn" data-kind="new" data-term="Route" data-es="ruta / trayecto" data-colloc="flight route">Route</button>: Santiago → Lima → Cusco</strong></p>
-              <table style="width:100%;border-collapse:collapse;font-size:0.9rem;margin:8px 0;">
-                <thead><tr><th style="text-align:left;border-bottom:1px solid var(--border);padding:4px;">Flight</th><th style="text-align:left;border-bottom:1px solid var(--border);padding:4px;"><button type="button" class="gloss-btn" data-kind="new" data-term="Departure" data-es="salida" data-colloc="departure time">Departure</button></th><th style="text-align:left;border-bottom:1px solid var(--border);padding:4px;"><button type="button" class="gloss-btn" data-kind="new" data-term="Arrival" data-es="llegada" data-colloc="arrival time">Arrival</button></th><th style="text-align:left;border-bottom:1px solid var(--border);padding:4px;"><button type="button" class="gloss-btn" data-kind="new" data-term="Terminal" data-es="terminal" data-colloc="Terminal 2">Terminal</button> / Gate</th></tr></thead>
+              <table class="ing-u-20">
+                <thead><tr><th class="ing-u-21">Flight</th><th class="ing-u-21"><button type="button" class="gloss-btn" data-kind="new" data-term="Departure" data-es="salida" data-colloc="departure time">Departure</button></th><th class="ing-u-21"><button type="button" class="gloss-btn" data-kind="new" data-term="Arrival" data-es="llegada" data-colloc="arrival time">Arrival</button></th><th class="ing-u-21"><button type="button" class="gloss-btn" data-kind="new" data-term="Terminal" data-es="terminal" data-colloc="Terminal 2">Terminal</button> / Gate</th></tr></thead>
                 <tbody>
-                  <tr><td style="padding:4px;">Flight 210</td><td style="padding:4px;">07:20</td><td style="padding:4px;">10:50</td><td style="padding:4px;">Terminal 2 · Gate 8</td></tr>
-                  <tr><td style="padding:4px;">Flight 405</td><td style="padding:4px;">12:30</td><td style="padding:4px;">13:55</td><td style="padding:4px;">Terminal 1 · Gate 3</td></tr>
+                  <tr><td class="ing-u-22">Flight 210</td><td class="ing-u-22">07:20</td><td class="ing-u-22">10:50</td><td class="ing-u-22">Terminal 2 · Gate 8</td></tr>
+                  <tr><td class="ing-u-22">Flight 405</td><td class="ing-u-22">12:30</td><td class="ing-u-22">13:55</td><td class="ing-u-22">Terminal 1 · Gate 3</td></tr>
                 </tbody>
               </table>
               <p><button type="button" class="gloss-btn" data-kind="new" data-term="Transfer" data-es="conexión / transbordo" data-colloc="airport transfer">Transfer</button> time in Lima: 1 hour 40 minutes. Pass <button type="button" class="gloss-btn" data-kind="new" data-term="customs" data-es="aduana" data-colloc="pass customs">customs</button> before moving from Terminal 2 to Terminal 1. Please arrive at the airport two hours before your first flight and keep your passport ready at the desk.</p>
@@ -88,7 +88,7 @@
 
       <section class="stage-card" aria-labelledby="stage-4">
         <span class="stage-badge">4 · Comprensión (6 min) · 5 preguntas</span>
-        <h2 id="stage-4" style="margin-top: 4px;">Comprueba lo que leíste</h2>
+        <h2 class="ing-u-5" id="stage-4">Comprueba lo que leíste</h2>
         <p>En la última pregunta, elige <em>True</em> si el texto confirma la frase, <em>False</em> si la contradice o <em>Not Given</em> si no permite decidir. Selecciona el texto de respaldo o «No aparece en el texto». Los números de los textos siguen el orden en que aparecen.</p>
 
         <fieldset class="quiz-question" data-answer="b">
@@ -137,7 +137,7 @@
 
       <section class="stage-card" aria-labelledby="stage-5">
         <span class="stage-badge">5 · Vocabulario (4 min) · 8 palabras nuevas + 1 falso amigo</span>
-        <h2 id="stage-5" style="margin-top: 4px;">Palabras clave y colocaciones</h2>
+        <h2 class="ing-u-5" id="stage-5">Palabras clave y colocaciones</h2>
         <div class="vocab-grid">
           <div class="vocab-card" data-vocab-term="departure" data-vocab-es="salida"><div class="vocab-word">departure</div><div class="vocab-es">salida</div><div class="vocab-colloc">departure 07:20</div><div class="vocab-ex">Flight 210 departure: 07:20.</div></div>
           <div class="vocab-card" data-vocab-term="arrival" data-vocab-es="llegada"><div class="vocab-word">arrival</div><div class="vocab-es">llegada</div><div class="vocab-colloc">arrival 10:50</div><div class="vocab-ex">Arrival in Lima: 10:50.</div></div>
@@ -147,29 +147,29 @@
           <div class="vocab-card" data-vocab-term="carry-on" data-vocab-es="equipaje de mano"><div class="vocab-word">carry-on</div><div class="vocab-es">equipaje de mano</div><div class="vocab-colloc">carry-on bag</div><div class="vocab-ex">One carry-on bag (max 10 kg).</div></div>
           <div class="vocab-card" data-vocab-term="aisle" data-vocab-es="pasillo (asiento)"><div class="vocab-word">aisle</div><div class="vocab-es">pasillo (asiento)</div><div class="vocab-colloc">aisle seat</div><div class="vocab-ex">Seat 14C (Aisle).</div></div>
           <div class="vocab-card" data-vocab-term="route" data-vocab-es="ruta / trayecto"><div class="vocab-word">route</div><div class="vocab-es">ruta / trayecto</div><div class="vocab-colloc">flight route</div><div class="vocab-ex">Route: Santiago to Cusco.</div></div>
-          <div class="vocab-card" data-vocab-term="camp" data-vocab-es="campamento (NO campo)"><div class="vocab-word">camp <span style="font-size:0.75rem;color:var(--danger);">(trampa)</span></div><div class="vocab-es">campamento (NO campo)</div><div class="vocab-colloc">camp tents</div><div class="vocab-ex">Camp tents go in checked luggage.</div></div>
+          <div class="vocab-card" data-vocab-term="camp" data-vocab-es="campamento (NO campo)"><div class="vocab-word">camp <span class="ing-u-15">(trampa)</span></div><div class="vocab-es">campamento (NO campo)</div><div class="vocab-colloc">camp tents</div><div class="vocab-ex">Camp tents go in checked luggage.</div></div>
         </div>
-        <div style="margin-top: 12px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+        <div class="ing-u-11">
           <button type="button" id="save-all-vocab-btn" class="ctrl-btn">🧠 Guardar las 9 tarjetas en Leitner</button>
-          <span id="save-vocab-status" class="status-bar" style="margin-top:0;"></span>
+          <span id="save-vocab-status" class="status-bar ing-u-10"></span>
         </div>
       </section>
 
       <section class="stage-card" aria-labelledby="stage-6">
         <span class="stage-badge">6 · Cierre (2 min) · Resumen en español</span>
-        <h2 id="stage-6" style="margin-top: 4px;">Resume lo leído en una frase</h2>
+        <h2 class="ing-u-5" id="stage-6">Resume lo leído en una frase</h2>
         <label for="summary-input">Escribe en español (1 frase) los datos clave del itinerario Santiago–Lima–Cusco:</label>
         <textarea id="summary-input" class="reading-textarea" rows="2" placeholder="Escribe tu resumen en español antes de revelar el modelo..."></textarea>
         <button type="button" class="ctrl-btn" data-reveal-target="summary-model" data-requires-input="summary-input" data-min-chars="12" data-hint-el="summary-hint" data-label-show="👁 Revelar resumen modelo" data-label-hide="Ocultar resumen modelo">👁 Revelar resumen modelo</button>
-        <div id="summary-hint" class="status-bar" style="color:var(--danger);" aria-live="polite"></div>
+        <div id="summary-hint" class="status-bar ing-u-12" aria-live="polite"></div>
         <div id="summary-model" class="model-reveal"><strong>Resumen modelo:</strong> El itinerario va de Santiago a Lima en Flight 210 (07:20–10:50, Terminal 2) y sigue a Cusco en Flight 405 (12:30–13:55, Terminal 1) con 1 h 40 min de conexión pasando aduana, asiento de pasillo 14C y equipaje de mano hasta 10 kg.</div>
       </section>
 
-      <footer class="stage-card" aria-label="Respaldo de progreso de lectura" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;">
+      <footer class="stage-card ing-u-9" aria-label="Respaldo de progreso de lectura">
         <button type="button" id="readbook-export-btn" class="ctrl-btn">💾 Exportar progreso (Inglés)</button>
         <button type="button" id="readbook-import-btn" class="ctrl-btn">📂 Importar progreso (Inglés)</button>
         <input type="file" id="readbook-import-file" accept="application/json,.json" class="sr-only" aria-label="Seleccionar archivo JSON de respaldo de lectura" />
-        <span id="readbook-backup-status" class="status-bar" style="margin-top:0;" aria-live="polite"></span>
+        <span id="readbook-backup-status" class="status-bar ing-u-10" aria-live="polite"></span>
       </footer>
     </article>
   </main>

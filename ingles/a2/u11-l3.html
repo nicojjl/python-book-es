@@ -2,7 +2,7 @@
 <html lang="es" data-theme="paper">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lectura en Inglés A2 · U11-L3: Correos informales y formales</title>
@@ -36,14 +36,14 @@
 
       <section class="stage-card" aria-labelledby="stage-1">
         <span class="stage-badge">1 · Calentamiento (3 min) · Repaso Leitner</span>
-        <h2 id="stage-1" style="margin-top: 4px;">Vocabulario de lecciones anteriores</h2>
-        <div id="leitner-warmup-status" class="status-bar" style="margin-top: 0;"></div>
+        <h2 class="ing-u-5" id="stage-1">Vocabulario de lecciones anteriores</h2>
+        <div id="leitner-warmup-status" class="status-bar ing-u-10"></div>
         <div id="leitner-warmup-list" class="leitner-warmup-list"></div>
       </section>
 
       <section class="stage-card" aria-labelledby="stage-2">
         <span class="stage-badge">2 · Pre-lectura (2 min)</span>
-        <h2 id="stage-2" style="margin-top: 4px;">Predice antes de leer</h2>
+        <h2 class="ing-u-5" id="stage-2">Predice antes de leer</h2>
         <label for="pre-read-input">¿Qué señales en el saludo y la despedida te indican al instante si un correo en inglés es formal o informal?</label>
         <textarea id="pre-read-input" class="reading-textarea" rows="2" placeholder="Escribe tu predicción en español..."></textarea>
         <button type="button" class="ctrl-btn" data-reveal-target="pre-read-model" data-label-show="👁 Ver pista de estrategia" data-label-hide="Ocultar pista">👁 Ver pista de estrategia</button>
@@ -52,7 +52,7 @@
 
       <section class="stage-card" aria-labelledby="stage-3">
         <span class="stage-badge">3 · Lectura guiada (10 min)</span>
-        <h2 id="stage-3" style="margin-top: 4px;">Lee los textos y toca las palabras subrayadas solo si las necesitas</h2>
+        <h2 class="ing-u-5" id="stage-3">Lee los textos y toca las palabras subrayadas solo si las necesitas</h2>
         <div class="reading-controls" role="toolbar" aria-label="Controles de lectura">
           <button type="button" id="toggle-clean-reading-btn" class="ctrl-btn" aria-pressed="false">📖 Modo lectura limpia</button>
           <span class="legend-chip"><span class="dot dot-new"></span> Nueva</span>
@@ -78,7 +78,7 @@
 
       <section class="stage-card" aria-labelledby="stage-4">
         <span class="stage-badge">4 · Comprensión lectora (6 min)</span>
-        <h2 id="stage-4" style="margin-top: 4px;">Responde las 5 preguntas (sin traducir palabra por palabra)</h2>
+        <h2 class="ing-u-5" id="stage-4">Responde las 5 preguntas (sin traducir palabra por palabra)</h2>
         <p>En la última pregunta, elige <em>True</em> si el texto confirma la frase, <em>False</em> si la contradice o <em>Not Given</em> si no permite decidir. Selecciona el texto de respaldo o «No aparece en el texto». Los números de los textos siguen el orden en que aparecen.</p>
         <div class="quiz-box">
         <fieldset class="quiz-question" data-answer="b">
@@ -120,16 +120,16 @@
           <label class="quiz-option" data-feedback="Revisa el texto. La carpeta es demasiado grande y por eso envía un enlace."><input type="radio" name="q5" value="c" /> Not Given</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
-          <div style="margin-top: 12px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+          <div class="ing-u-27">
             <button type="button" id="check-quiz-btn" class="ctrl-btn">✓ Comprobar respuestas</button>
-            <span id="quiz-summary" class="status-bar" style="margin-top:0;" aria-live="polite"></span>
+            <span id="quiz-summary" class="status-bar ing-u-10" aria-live="polite"></span>
           </div>
         </div>
       </section>
 
       <section class="stage-card" aria-labelledby="stage-5">
         <span class="stage-badge">5 · Vocabulario clave y gramática receptiva (2 min)</span>
-        <h2 id="stage-5" style="margin-top: 4px;">Tarjetas para tu repaso espaciado</h2>
+        <h2 class="ing-u-5" id="stage-5">Tarjetas para tu repaso espaciado</h2>
         <p><strong>Registro en correos:</strong> Informal (<code>Hi…</code> / <code>Can you…</code> / <code>See you</code>) vs. Formal (<code>Dear…</code> / <code>I am writing to…</code> / <code>I would like to…</code> / <code>Kind regards</code> / <code>Sincerely</code>).</p>
         <div class="vocab-grid">
           <div class="vocab-card" data-vocab-term="subject" data-vocab-es="asunto"><div class="vocab-word">subject</div><div class="vocab-es">asunto</div><div class="vocab-colloc">email subject</div><div class="vocab-ex">Write a clear email subject.</div></div>
@@ -140,29 +140,29 @@
           <div class="vocab-card" data-vocab-term="confirm" data-vocab-es="confirmar"><div class="vocab-word">confirm</div><div class="vocab-es">confirmar</div><div class="vocab-colloc">confirm my time</div><div class="vocab-ex">Please confirm your attendance.</div></div>
           <div class="vocab-card" data-vocab-term="regards" data-vocab-es="saludos cordiales"><div class="vocab-word">regards</div><div class="vocab-es">saludos cordiales</div><div class="vocab-colloc">kind regards</div><div class="vocab-ex">Kind regards, Sofía.</div></div>
           <div class="vocab-card" data-vocab-term="sincerely" data-vocab-es="atentamente"><div class="vocab-word">sincerely</div><div class="vocab-es">atentamente</div><div class="vocab-colloc">yours sincerely</div><div class="vocab-ex">Sincerely, Sofía Rojas.</div></div>
-          <div class="vocab-card" data-vocab-term="large" data-vocab-es="grande (NO largo)"><div class="vocab-word">large <span style="font-size:0.75rem;color:var(--danger);">(trampa)</span></div><div class="vocab-es">grande (NO largo)</div><div class="vocab-colloc">large file</div><div class="vocab-ex">The file is too large.</div></div>
+          <div class="vocab-card" data-vocab-term="large" data-vocab-es="grande (NO largo)"><div class="vocab-word">large <span class="ing-u-15">(trampa)</span></div><div class="vocab-es">grande (NO largo)</div><div class="vocab-colloc">large file</div><div class="vocab-ex">The file is too large.</div></div>
         </div>
-        <div style="margin-top: 12px;">
+        <div class="ing-u-16">
           <button type="button" id="save-all-vocab-btn" class="ctrl-btn">🧠 Guardar las 9 tarjetas en Leitner</button>
-          <span id="save-vocab-status" class="status-bar" style="margin-left: 10px;"></span>
+          <span id="save-vocab-status" class="status-bar ing-u-17"></span>
         </div>
       </section>
 
       <section class="stage-card" aria-labelledby="stage-6">
         <span class="stage-badge">6 · Cierre (2 min) · Resumen en español</span>
-        <h2 id="stage-6" style="margin-top: 4px;">Resume lo leído en una frase</h2>
+        <h2 class="ing-u-5" id="stage-6">Resume lo leído en una frase</h2>
         <label for="summary-input">Resume en español (1 frase) la diferencia entre el correo informal y el formal de Sofía:</label>
         <textarea id="summary-input" class="reading-textarea" rows="2" placeholder="Escribe tu resumen en español antes de revelar el modelo..."></textarea>
         <button type="button" class="ctrl-btn" data-reveal-target="summary-model" data-requires-input="summary-input" data-min-chars="12" data-hint-el="summary-hint" data-label-show="👁 Revelar resumen modelo" data-label-hide="Ocultar resumen modelo">👁 Revelar resumen modelo</button>
-        <div id="summary-hint" class="status-bar" style="color:var(--danger);" aria-live="polite"></div>
+        <div id="summary-hint" class="status-bar ing-u-12" aria-live="polite"></div>
         <div id="summary-model" class="model-reveal"><strong>Resumen modelo:</strong> En el correo informal Sofía saluda con «Hi» y pide reenviar un enlace porque la carpeta es muy grande, mientras que en el formal usa «Dear», «I would like to» y «Kind regards/Sincerely» para pedir cambio de laboratorio.</div>
       </section>
 
-      <footer class="stage-card" aria-label="Respaldo de progreso de lectura" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;">
+      <footer class="stage-card ing-u-9" aria-label="Respaldo de progreso de lectura">
         <button type="button" id="readbook-export-btn" class="ctrl-btn">💾 Exportar progreso (Inglés)</button>
         <button type="button" id="readbook-import-btn" class="ctrl-btn">📂 Importar progreso (Inglés)</button>
         <input type="file" id="readbook-import-file" accept="application/json,.json" class="sr-only" aria-label="Seleccionar archivo JSON de respaldo de lectura" />
-        <span id="readbook-backup-status" class="status-bar" style="margin-top:0;" aria-live="polite"></span>
+        <span id="readbook-backup-status" class="status-bar ing-u-10" aria-live="polite"></span>
       </footer>
     </article>
   </main>

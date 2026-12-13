@@ -2,7 +2,7 @@
 <html lang="es" data-theme="paper">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lectura en Inglés A2 · Evaluación Final A2 · Versión A (L36)</title>
@@ -32,15 +32,15 @@
         </ul>
       </section>
 
-      <section class="stage-card" aria-labelledby="exam-timer-title" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+      <section class="stage-card ing-u-1" aria-labelledby="exam-timer-title">
         <div>
           <span class="stage-badge">Temporizador orientativo de examen</span>
-          <h2 id="exam-timer-title" style="margin:4px 0 0;font-size:1.35rem;">
+          <h2 class="ing-u-2" id="exam-timer-title">
             <span id="exam-timer-display" data-minutes="25">25:00</span>
-            <span id="exam-timer-status" class="status-bar" style="margin-left:10px;font-weight:400;">Listo (25 min)</span>
+            <span id="exam-timer-status" class="status-bar ing-u-3">Listo (25 min)</span>
           </h2>
         </div>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <div class="ing-u-4">
           <button type="button" id="exam-timer-start" class="ctrl-btn">▶ Iniciar</button>
           <button type="button" id="exam-timer-pause" class="ctrl-btn">⏸ Pausar</button>
           <button type="button" id="exam-timer-reset" class="ctrl-btn">↺ Reiniciar</button>
@@ -49,7 +49,7 @@
 
       <section class="stage-card" aria-labelledby="stage-exam-reading">
         <span class="stage-badge">Parte 1 · Lectura autónoma (3 textos inéditos)</span>
-        <h2 id="stage-exam-reading" style="margin-top: 4px;">Lee los 3 textos con atención</h2>
+        <h2 class="ing-u-5" id="stage-exam-reading">Lee los 3 textos con atención</h2>
         <article class="microtext-card">
           <div class="microtext-header"><span>Texto 1 · Biografía y noticia local</span><span>Pasado + Conectores</span></div>
           <div class="microtext-body" lang="en">
@@ -63,11 +63,11 @@
           <div class="microtext-header"><span>Texto 2 · Tabla de vuelo y correo de reclamo</span><span>Tablas + Compras/Viajes</span></div>
           <div class="microtext-body" lang="en">
             <p><strong>Flight Itinerary &amp; Support Email · Order 618</strong></p>
-            <table style="width:100%;border-collapse:collapse;font-size:0.9rem;margin:8px 0;">
-              <thead><tr><th style="text-align:left;border-bottom:1px solid var(--border);padding:4px;">Flight</th><th style="text-align:left;border-bottom:1px solid var(--border);padding:4px;">Departure</th><th style="text-align:left;border-bottom:1px solid var(--border);padding:4px;">Arrival</th><th style="text-align:left;border-bottom:1px solid var(--border);padding:4px;">Terminal / Gate</th><th style="text-align:left;border-bottom:1px solid var(--border);padding:4px;">Status</th></tr></thead>
+            <table class="ing-u-20">
+              <thead><tr><th class="ing-u-21">Flight</th><th class="ing-u-21">Departure</th><th class="ing-u-21">Arrival</th><th class="ing-u-21">Terminal / Gate</th><th class="ing-u-21">Status</th></tr></thead>
               <tbody>
-                <tr><td style="padding:4px;">Flight 215</td><td style="padding:4px;">08:15</td><td style="padding:4px;">10:05</td><td style="padding:4px;">Terminal 2 · Gate 4</td><td style="padding:4px;">On Time</td></tr>
-                <tr><td style="padding:4px;">Flight 340</td><td style="padding:4px;">11:40</td><td style="padding:4px;">13:20</td><td style="padding:4px;">Terminal 1 · Gate 7</td><td style="padding:4px;">Delay (12:10)</td></tr>
+                <tr><td class="ing-u-22">Flight 215</td><td class="ing-u-22">08:15</td><td class="ing-u-22">10:05</td><td class="ing-u-22">Terminal 2 · Gate 4</td><td class="ing-u-22">On Time</td></tr>
+                <tr><td class="ing-u-22">Flight 340</td><td class="ing-u-22">11:40</td><td class="ing-u-22">13:20</td><td class="ing-u-22">Terminal 1 · Gate 7</td><td class="ing-u-22">Delay (12:10)</td></tr>
               </tbody>
             </table>
             <p><strong>Subject: Damaged Carry-on Bag · Receipt 618</strong></p>
@@ -90,7 +90,7 @@
 
       <section class="stage-card" aria-labelledby="stage-exam-quiz">
         <span class="stage-badge">Parte 2 · 15 preguntas de evaluación</span>
-        <h2 id="stage-exam-quiz" style="margin-top: 4px;">Responde y comprueba tu puntaje</h2>
+        <h2 class="ing-u-5" id="stage-exam-quiz">Responde y comprueba tu puntaje</h2>
         <div class="quiz-box">
         <fieldset class="quiz-question" data-answer="b">
           <legend>1. (Texto 1 · Detalle) ¿Por qué dejó de funcionar la estación meteorológica al principio?</legend>
@@ -211,30 +211,30 @@
           <label class="quiz-option" data-feedback="No cierra la sesión."><input type="radio" name="q15" value="c" /> Para cerrar la sesión sin guardar copias.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
-          <div style="margin-top: 14px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+          <div class="ing-u-23">
             <button type="button" id="check-quiz-btn" class="ctrl-btn" data-exam-mode="true" data-pass-threshold="0.8">✓ Comprobar examen (15 preguntas)</button>
-            <span id="quiz-summary" class="status-bar" style="margin-top:0;" aria-live="polite"></span>
+            <span id="quiz-summary" class="status-bar ing-u-10" aria-live="polite"></span>
           </div>
 
-          <div id="exam-pass-box" class="stage-card hidden" style="margin-top:14px;border-left:4px solid var(--success);">
+          <div id="exam-pass-box" class="stage-card hidden ing-u-24">
             <strong>🎉 ¡Nivel A2 aprobado (&gt;= 80 %)!</strong>
-            <p style="margin:6px 0 10px;">Has completado con éxito las 36 lecciones del Nivel A2 (Plataforma). Ya estás listo para dar el salto al <strong>Nivel B1 (Umbral)</strong>.</p>
+            <p class="ing-u-7">Has completado con éxito las 36 lecciones del Nivel A2 (Plataforma). Ya estás listo para dar el salto al <strong>Nivel B1 (Umbral)</strong>.</p>
             <a class="ctrl-btn" href="#ingles-b1-u1-l1">Continuar a Nivel B1 · Unidad 1 →</a>
           </div>
 
-          <div id="exam-retry-box" class="stage-card hidden" style="margin-top:14px;border-left:4px solid var(--danger);">
+          <div id="exam-retry-box" class="stage-card hidden ing-u-25">
             <strong>Aún no alcanzas el 80 % (mínimo 12/15).</strong>
-            <p style="margin:6px 0 10px;">Revisa la retroalimentación de cada pregunta, repasa tus tarjetas Leitner y haz un reintento honesto con la Versión B (evaluación paralela) (3 textos completamente nuevos).</p>
-            <a href="#ingles-a2-evaluacion-b" class="ctrl-btn" style="text-decoration:none;display:inline-block;">Intentar Versión B (evaluación paralela) →</a>
+            <p class="ing-u-7">Revisa la retroalimentación de cada pregunta, repasa tus tarjetas Leitner y haz un reintento honesto con la Versión B (evaluación paralela) (3 textos completamente nuevos).</p>
+            <a href="#ingles-a2-evaluacion-b" class="ctrl-btn ing-u-26">Intentar Versión B (evaluación paralela) →</a>
           </div>
         </div>
       </section>
 
-      <footer class="stage-card" aria-label="Respaldo de progreso de lectura" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;">
+      <footer class="stage-card ing-u-9" aria-label="Respaldo de progreso de lectura">
         <button type="button" id="readbook-export-btn" class="ctrl-btn">💾 Exportar progreso (Inglés)</button>
         <button type="button" id="readbook-import-btn" class="ctrl-btn">📂 Importar progreso (Inglés)</button>
         <input type="file" id="readbook-import-file" accept="application/json,.json" class="sr-only" aria-label="Seleccionar archivo JSON de respaldo de lectura" />
-        <span id="readbook-backup-status" class="status-bar" style="margin-top:0;" aria-live="polite"></span>
+        <span id="readbook-backup-status" class="status-bar ing-u-10" aria-live="polite"></span>
       </footer>
     </article>
   </main>

@@ -2,7 +2,7 @@
 <html lang="es" data-theme="paper">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lectura en Inglés A1 · U2-L3: Tarjeta de identificación</title>
@@ -39,15 +39,15 @@
       <!-- 1. Calentamiento Leitner -->
       <section class="stage-card" aria-labelledby="stage-1">
         <span class="stage-badge">1 · Calentamiento (3 min) · Repaso Leitner</span>
-        <h2 id="stage-1" style="margin-top: 4px;">Vocabulario de lecciones anteriores</h2>
-        <div id="leitner-warmup-status" class="status-bar" style="margin-top: 0;"></div>
+        <h2 class="ing-u-5" id="stage-1">Vocabulario de lecciones anteriores</h2>
+        <div id="leitner-warmup-status" class="status-bar ing-u-10"></div>
         <div id="leitner-warmup-list" class="leitner-warmup-list"></div>
       </section>
 
       <!-- 2. Pre-lectura -->
       <section class="stage-card" aria-labelledby="stage-2">
         <span class="stage-badge">2 · Pre-lectura (2 min)</span>
-        <h2 id="stage-2" style="margin-top: 4px;">Predice antes de leer</h2>
+        <h2 class="ing-u-5" id="stage-2">Predice antes de leer</h2>
         <label for="pre-read-input">Vas a leer el frente y el reverso de una tarjeta de identificación y una nota de control de entrada. ¿Qué información suele ir al reverso de una credencial?</label>
         <textarea id="pre-read-input" class="reading-textarea" rows="2" placeholder="Ej.: vigencia, teléfono de ayuda, instrucciones si se pierde..."></textarea>
         <button type="button" class="ctrl-btn" data-reveal-target="pre-read-model" data-label-show="👁 Ver pistas de pre-lectura" data-label-hide="Ocultar pistas">👁 Ver pistas de pre-lectura</button>
@@ -59,11 +59,11 @@
       <!-- 3. Lectura -->
       <section class="stage-card" aria-labelledby="stage-3">
         <span class="stage-badge">3 · Lectura (8 min) · 8 palabras nuevas + 1 falso amigo</span>
-        <h2 id="stage-3" style="margin-top: 4px;">Tarjeta oficial y control de acceso</h2>
+        <h2 class="ing-u-5" id="stage-3">Tarjeta oficial y control de acceso</h2>
         <div class="reading-controls" role="toolbar" aria-label="Controles de lectura">
           <button type="button" id="toggle-clean-reading-btn" class="ctrl-btn" aria-pressed="false">📖 Modo lectura limpia</button>
         </div>
-        <p class="status-bar" style="margin-top: 0;">
+        <p class="status-bar ing-u-10">
           Subrayado punteado = palabra nueva · Subrayado rojo = falso amigo · Subrayado gris = palabra vista antes.
         </p>
 
@@ -101,7 +101,7 @@
       <!-- 4. Comprensión -->
       <section class="stage-card" aria-labelledby="stage-4">
         <span class="stage-badge">4 · Comprensión (6 min) · 5 preguntas</span>
-        <h2 id="stage-4" style="margin-top: 4px;">Comprueba lo que leíste</h2>
+        <h2 class="ing-u-5" id="stage-4">Comprueba lo que leíste</h2>
         <p>En la última pregunta, elige <em>True</em> si el texto confirma la frase, <em>False</em> si la contradice o <em>Not Given</em> si no permite decidir. Selecciona el texto de respaldo o «No aparece en el texto». Los textos A, B y C siguen el orden de lectura.</p>
 
         <fieldset class="quiz-question" data-answer="a">
@@ -151,7 +151,7 @@
       <!-- 5. Vocabulario -->
       <section class="stage-card" aria-labelledby="stage-5">
         <span class="stage-badge">5 · Vocabulario (4 min) · 8 palabras nuevas + 1 falso amigo</span>
-        <h2 id="stage-5" style="margin-top: 4px;">Palabras clave y colocaciones</h2>
+        <h2 class="ing-u-5" id="stage-5">Palabras clave y colocaciones</h2>
         <div class="vocab-grid">
           <div class="vocab-card" data-vocab-term="team" data-vocab-es="equipo"><div class="vocab-word">team</div><div class="vocab-es">equipo</div><div class="vocab-colloc">your team</div><div class="vocab-ex">Is she on your team?</div></div>
           <div class="vocab-card" data-vocab-term="member" data-vocab-es="miembro / integrante"><div class="vocab-word">member</div><div class="vocab-es">miembro / integrante</div><div class="vocab-colloc">new member</div><div class="vocab-ex">Status: New member.</div></div>
@@ -161,32 +161,32 @@
           <div class="vocab-card" data-vocab-term="back" data-vocab-es="reverso / parte trasera"><div class="vocab-word">back</div><div class="vocab-es">reverso / parte trasera</div><div class="vocab-colloc">card back</div><div class="vocab-ex">Official ID Card · Back.</div></div>
           <div class="vocab-card" data-vocab-term="valid" data-vocab-es="válido / vigente"><div class="vocab-word">valid</div><div class="vocab-es">válido / vigente</div><div class="vocab-colloc">valid in Building B</div><div class="vocab-ex">This badge is valid in Building B.</div></div>
           <div class="vocab-card" data-vocab-term="check" data-vocab-es="revisar / verificar"><div class="vocab-word">check</div><div class="vocab-es">revisar / verificar</div><div class="vocab-colloc">check your number</div><div class="vocab-ex">Check your number: 705.</div></div>
-          <div class="vocab-card" data-vocab-term="assist" data-vocab-es="ayudar (NO acudir a un evento)"><div class="vocab-word">assist <span style="font-size:0.75rem;color:var(--danger);">(trampa)</span></div><div class="vocab-es">ayudar</div><div class="vocab-colloc">assist you</div><div class="vocab-ex">Reception can assist you at Desk 1.</div></div>
+          <div class="vocab-card" data-vocab-term="assist" data-vocab-es="ayudar (NO acudir a un evento)"><div class="vocab-word">assist <span class="ing-u-15">(trampa)</span></div><div class="vocab-es">ayudar</div><div class="vocab-colloc">assist you</div><div class="vocab-ex">Reception can assist you at Desk 1.</div></div>
         </div>
-        <div style="margin-top: 12px;">
+        <div class="ing-u-16">
           <button type="button" id="save-all-vocab-btn" class="ctrl-btn">🧠 Guardar las 9 tarjetas en Leitner</button>
-          <span id="save-vocab-status" class="status-bar" style="margin-left: 10px;"></span>
+          <span id="save-vocab-status" class="status-bar ing-u-17"></span>
         </div>
       </section>
 
       <!-- 6. Cierre -->
       <section class="stage-card" aria-labelledby="stage-6">
         <span class="stage-badge">6 · Cierre (2 min) · Resumen en español</span>
-        <h2 id="stage-6" style="margin-top: 4px;">Resume lo leído en una frase</h2>
+        <h2 class="ing-u-5" id="stage-6">Resume lo leído en una frase</h2>
         <label for="summary-input">Escribe en español (1 frase) lo que indica la credencial de Sofía y la nota de recepción:</label>
         <textarea id="summary-input" class="reading-textarea" rows="2" placeholder="Escribe tu resumen en español antes de revelar el modelo..."></textarea>
         <button type="button" class="ctrl-btn" data-reveal-target="summary-model" data-requires-input="summary-input" data-min-chars="12" data-hint-el="summary-hint" data-label-show="👁 Revelar resumen modelo" data-label-hide="Ocultar resumen modelo">👁 Revelar resumen modelo</button>
-        <div id="summary-hint" class="status-bar" style="color:var(--danger);" aria-live="polite"></div>
+        <div id="summary-hint" class="status-bar ing-u-12" aria-live="polite"></div>
         <div id="summary-model" class="model-reveal">
           <strong>Resumen modelo:</strong> Sofía Rojas es nueva integrante estudiantil del equipo Python Lab con credencial 705 válida en el Edificio B (no en Lab 1), y recepción puede ayudar en el escritorio 1.
         </div>
       </section>
 
-      <footer class="stage-card" aria-label="Respaldo de progreso de lectura" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;">
+      <footer class="stage-card ing-u-9" aria-label="Respaldo de progreso de lectura">
         <button type="button" id="readbook-export-btn" class="ctrl-btn">💾 Exportar progreso (Inglés)</button>
         <button type="button" id="readbook-import-btn" class="ctrl-btn">📂 Importar progreso (Inglés)</button>
         <input type="file" id="readbook-import-file" accept="application/json,.json" class="sr-only" aria-label="Seleccionar archivo JSON de respaldo de lectura" />
-        <span id="readbook-backup-status" class="status-bar" style="margin-top:0;" aria-live="polite"></span>
+        <span id="readbook-backup-status" class="status-bar ing-u-10" aria-live="polite"></span>
       </footer>
     </article>
   </main>

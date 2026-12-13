@@ -2,7 +2,7 @@
 <html lang="es" data-theme="paper">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lectura en Inglés A1 · U6-L1: Menú de cafetería</title>
@@ -37,15 +37,15 @@
       <!-- 1. Calentamiento Leitner -->
       <section class="stage-card" aria-labelledby="stage-1">
         <span class="stage-badge">1 · Calentamiento (3 min) · Repaso Leitner</span>
-        <h2 id="stage-1" style="margin-top: 4px;">Vocabulario de lecciones anteriores</h2>
-        <div id="leitner-warmup-status" class="status-bar" style="margin-top: 0;"></div>
+        <h2 class="ing-u-5" id="stage-1">Vocabulario de lecciones anteriores</h2>
+        <div id="leitner-warmup-status" class="status-bar ing-u-10"></div>
         <div id="leitner-warmup-list" class="leitner-warmup-list"></div>
       </section>
 
       <!-- 2. Pre-lectura -->
       <section class="stage-card" aria-labelledby="stage-2">
         <span class="stage-badge">2 · Pre-lectura (2 min)</span>
-        <h2 id="stage-2" style="margin-top: 4px;">Predice antes de leer</h2>
+        <h2 class="ing-u-5" id="stage-2">Predice antes de leer</h2>
         <label for="pre-read-input">Vas a leer el menú de la cafetería del campus, un pedido en caja y un cartel de precios. ¿Qué pregunta en inglés sirve para averiguar el precio de algo?</label>
         <textarea id="pre-read-input" class="reading-textarea" rows="2" placeholder="Ej.: How much is...?"></textarea>
         <button type="button" class="ctrl-btn" data-reveal-target="pre-read-model" data-label-show="👁 Ver pistas de pre-lectura" data-label-hide="Ocultar pistas">👁 Ver pistas de pre-lectura</button>
@@ -55,11 +55,11 @@
       <!-- 3. Lectura -->
       <section class="stage-card" aria-labelledby="stage-3">
         <span class="stage-badge">3 · Lectura (8 min) · 8 palabras nuevas + 1 falso amigo · Hito: inferencia simple</span>
-        <h2 id="stage-3" style="margin-top: 4px;">Menú de cafetería y pedido en caja</h2>
+        <h2 class="ing-u-5" id="stage-3">Menú de cafetería y pedido en caja</h2>
         <div class="reading-controls" role="toolbar" aria-label="Controles de lectura">
           <button type="button" id="toggle-clean-reading-btn" class="ctrl-btn" aria-pressed="false">📖 Modo lectura limpia</button>
         </div>
-        <p class="status-bar" style="margin-top: 0;">
+        <p class="status-bar ing-u-10">
           Subrayado punteado = palabra nueva · Subrayado rojo = falso amigo · Subrayado gris = palabra vista antes.
         </p>
 
@@ -91,7 +91,7 @@
             </div>
           </div>
         </div>
-        <div class="model-reveal" style="margin-top: 14px;">
+        <div class="model-reveal ing-u-6">
           <strong>Nota gramatical:</strong> <code>How much</code> se usa con precios y sustantivos incontables (<code>water, coffee, bread</code>); <code>How many</code> con contables en plural. <code>I would like</code> es la forma cortés de pedir algo.
         </div>
       </section>
@@ -99,7 +99,7 @@
       <!-- 4. Comprensión -->
       <section class="stage-card" aria-labelledby="stage-4">
         <span class="stage-badge">4 · Comprensión (6 min) · 5 preguntas</span>
-        <h2 id="stage-4" style="margin-top: 4px;">Comprueba lo que leíste</h2>
+        <h2 class="ing-u-5" id="stage-4">Comprueba lo que leíste</h2>
         <p>En la última pregunta, elige <em>True</em> si el texto confirma la frase, <em>False</em> si la contradice o <em>Not Given</em> si no permite decidir. Selecciona el texto de respaldo o «No aparece en el texto». Los textos A, B y C siguen el orden de lectura.</p>
 
         <fieldset class="quiz-question" data-answer="b">
@@ -149,7 +149,7 @@
       <!-- 5. Vocabulario -->
       <section class="stage-card" aria-labelledby="stage-5">
         <span class="stage-badge">5 · Vocabulario (4 min) · 8 palabras nuevas + 1 falso amigo</span>
-        <h2 id="stage-5" style="margin-top: 4px;">Palabras clave y colocaciones</h2>
+        <h2 class="ing-u-5" id="stage-5">Palabras clave y colocaciones</h2>
         <div class="vocab-grid">
           <div class="vocab-card" data-vocab-term="water" data-vocab-es="agua"><div class="vocab-word">water</div><div class="vocab-es">agua</div><div class="vocab-colloc">cheap water</div><div class="vocab-ex">Water: 1 dollar.</div></div>
           <div class="vocab-card" data-vocab-term="coffee" data-vocab-es="café"><div class="vocab-word">coffee</div><div class="vocab-es">café</div><div class="vocab-colloc">one coffee</div><div class="vocab-ex">I would like one coffee.</div></div>
@@ -159,30 +159,30 @@
           <div class="vocab-card" data-vocab-term="price" data-vocab-es="precio"><div class="vocab-word">price</div><div class="vocab-es">precio</div><div class="vocab-colloc">price list</div><div class="vocab-ex">Campus Café · Price List.</div></div>
           <div class="vocab-card" data-vocab-term="cheap" data-vocab-es="barato / económico"><div class="vocab-word">cheap</div><div class="vocab-es">barato / económico</div><div class="vocab-colloc">water is cheap</div><div class="vocab-ex">Water and tea are cheap.</div></div>
           <div class="vocab-card" data-vocab-term="expensive" data-vocab-es="caro / costoso"><div class="vocab-word">expensive</div><div class="vocab-es">caro / costoso</div><div class="vocab-colloc">expensive dessert</div><div class="vocab-ex">Chocolate dessert is expensive.</div></div>
-          <div class="vocab-card" data-vocab-term="dessert" data-vocab-es="postre (NO desierto)"><div class="vocab-word">dessert <span style="font-size:0.75rem;color:var(--danger);">(trampa)</span></div><div class="vocab-es">postre (NO desierto)</div><div class="vocab-colloc">chocolate dessert</div><div class="vocab-ex">Chocolate dessert: 6 dollars.</div></div>
+          <div class="vocab-card" data-vocab-term="dessert" data-vocab-es="postre (NO desierto)"><div class="vocab-word">dessert <span class="ing-u-15">(trampa)</span></div><div class="vocab-es">postre (NO desierto)</div><div class="vocab-colloc">chocolate dessert</div><div class="vocab-ex">Chocolate dessert: 6 dollars.</div></div>
         </div>
-        <div style="margin-top: 12px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+        <div class="ing-u-11">
           <button type="button" id="save-all-vocab-btn" class="ctrl-btn">🧠 Guardar las 9 tarjetas en Leitner</button>
-          <span id="save-vocab-status" class="status-bar" style="margin-top:0;"></span>
+          <span id="save-vocab-status" class="status-bar ing-u-10"></span>
         </div>
       </section>
 
       <!-- 6. Cierre -->
       <section class="stage-card" aria-labelledby="stage-6">
         <span class="stage-badge">6 · Cierre (2 min) · Resumen en español</span>
-        <h2 id="stage-6" style="margin-top: 4px;">Resume lo leído en una frase</h2>
+        <h2 class="ing-u-5" id="stage-6">Resume lo leído en una frase</h2>
         <label for="summary-input">Escribe en español (1 frase) qué pasa con el pedido de Ana y los precios del menú:</label>
         <textarea id="summary-input" class="reading-textarea" rows="2" placeholder="Escribe tu resumen en español antes de revelar el modelo..."></textarea>
         <button type="button" class="ctrl-btn" data-reveal-target="summary-model" data-requires-input="summary-input" data-min-chars="12" data-hint-el="summary-hint" data-label-show="👁 Revelar resumen modelo" data-label-hide="Ocultar resumen modelo">👁 Revelar resumen modelo</button>
-        <div id="summary-hint" class="status-bar" style="color:var(--danger);" aria-live="polite"></div>
+        <div id="summary-hint" class="status-bar ing-u-12" aria-live="polite"></div>
         <div id="summary-model" class="model-reveal"><strong>Resumen modelo:</strong> En el café del campus el agua (1 $) y el té (2 $) son baratos mientras el postre de chocolate (6 $) es caro; Ana pide café (3 $) y pan (2 $), pero solo lleva 4 dólares y no le alcanza para ambos.</div>
       </section>
 
-      <footer class="stage-card" aria-label="Respaldo de progreso de lectura" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;">
+      <footer class="stage-card ing-u-9" aria-label="Respaldo de progreso de lectura">
         <button type="button" id="readbook-export-btn" class="ctrl-btn">💾 Exportar progreso (Inglés)</button>
         <button type="button" id="readbook-import-btn" class="ctrl-btn">📂 Importar progreso (Inglés)</button>
         <input type="file" id="readbook-import-file" accept="application/json,.json" class="sr-only" aria-label="Seleccionar archivo JSON de respaldo de lectura" />
-        <span id="readbook-backup-status" class="status-bar" style="margin-top:0;" aria-live="polite"></span>
+        <span id="readbook-backup-status" class="status-bar ing-u-10" aria-live="polite"></span>
       </footer>
     </article>
   </main>

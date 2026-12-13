@@ -2,7 +2,7 @@
 <html lang="es" data-theme="paper">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lectura en Inglés A2 · U7-L2: Políticas de devolución y cambio</title>
@@ -36,14 +36,14 @@
 
       <section class="stage-card" aria-labelledby="stage-1">
         <span class="stage-badge">1 · Calentamiento (3 min) · Repaso Leitner</span>
-        <h2 id="stage-1" style="margin-top: 4px;">Vocabulario de lecciones anteriores</h2>
-        <div id="leitner-warmup-status" class="status-bar" style="margin-top: 0;"></div>
+        <h2 class="ing-u-5" id="stage-1">Vocabulario de lecciones anteriores</h2>
+        <div id="leitner-warmup-status" class="status-bar ing-u-10"></div>
         <div id="leitner-warmup-list" class="leitner-warmup-list"></div>
       </section>
 
       <section class="stage-card" aria-labelledby="stage-2">
         <span class="stage-badge">2 · Pre-lectura (2 min)</span>
-        <h2 id="stage-2" style="margin-top: 4px;">Predice antes de leer</h2>
+        <h2 class="ing-u-5" id="stage-2">Predice antes de leer</h2>
         <label for="pre-read-input">Vas a leer la política de devolución de una tienda en línea y una pregunta frecuente. ¿Qué condiciones suelen exigir para aceptar un cambio?</label>
         <textarea id="pre-read-input" class="reading-textarea" rows="2" placeholder="Ej.: sin usar, empaque original, plazo de 30 días, boleta..."></textarea>
         <button type="button" class="ctrl-btn" data-reveal-target="pre-read-model" data-label-show="👁 Ver pistas de pre-lectura" data-label-hide="Ocultar pistas">👁 Ver pistas de pre-lectura</button>
@@ -52,11 +52,11 @@
 
       <section class="stage-card" aria-labelledby="stage-3">
         <span class="stage-badge">3 · Lectura (8 min) · 8 palabras nuevas + 1 falso amigo · Compras</span>
-        <h2 id="stage-3" style="margin-top: 4px;">Política de devoluciones y cambios</h2>
+        <h2 class="ing-u-5" id="stage-3">Política de devoluciones y cambios</h2>
         <div class="reading-controls" role="toolbar" aria-label="Controles de lectura">
           <button type="button" id="toggle-clean-reading-btn" class="ctrl-btn" aria-pressed="false">📖 Modo lectura limpia</button>
         </div>
-        <p class="status-bar" style="margin-top: 0;">
+        <p class="status-bar ing-u-10">
           Subrayado punteado = palabra nueva · Subrayado rojo = falso amigo · Subrayado gris = palabra vista antes.
         </p>
 
@@ -82,7 +82,7 @@
 
       <section class="stage-card" aria-labelledby="stage-4">
         <span class="stage-badge">4 · Comprensión (6 min) · 5 preguntas</span>
-        <h2 id="stage-4" style="margin-top: 4px;">Comprueba lo que leíste</h2>
+        <h2 class="ing-u-5" id="stage-4">Comprueba lo que leíste</h2>
         <p>En la última pregunta, elige <em>True</em> si el texto confirma la frase, <em>False</em> si la contradice o <em>Not Given</em> si no permite decidir. Selecciona el texto de respaldo o «No aparece en el texto». Los números de los textos siguen el orden en que aparecen.</p>
 
         <fieldset class="quiz-question" data-answer="a">
@@ -131,7 +131,7 @@
 
       <section class="stage-card" aria-labelledby="stage-5">
         <span class="stage-badge">5 · Vocabulario (4 min) · 8 palabras nuevas + 1 falso amigo</span>
-        <h2 id="stage-5" style="margin-top: 4px;">Palabras clave y colocaciones</h2>
+        <h2 class="ing-u-5" id="stage-5">Palabras clave y colocaciones</h2>
         <div class="vocab-grid">
           <div class="vocab-card" data-vocab-term="exchange" data-vocab-es="cambio de producto"><div class="vocab-word">exchange</div><div class="vocab-es">cambio de producto</div><div class="vocab-colloc">free exchange</div><div class="vocab-ex">Full refund or free exchange.</div></div>
           <div class="vocab-card" data-vocab-term="unused" data-vocab-es="sin usar"><div class="vocab-word">unused</div><div class="vocab-es">sin usar</div><div class="vocab-colloc">unused item</div><div class="vocab-ex">Return any unused item.</div></div>
@@ -141,29 +141,29 @@
           <div class="vocab-card" data-vocab-term="policy" data-vocab-es="política / normativa"><div class="vocab-word">policy</div><div class="vocab-es">política / normativa</div><div class="vocab-colloc">return policy</div><div class="vocab-ex">Online Store Return Policy.</div></div>
           <div class="vocab-card" data-vocab-term="shipping" data-vocab-es="envío / despacho"><div class="vocab-word">shipping</div><div class="vocab-es">envío / despacho</div><div class="vocab-colloc">return shipping</div><div class="vocab-ex">Return shipping is free.</div></div>
           <div class="vocab-card" data-vocab-term="condition" data-vocab-es="estado / condición"><div class="vocab-word">condition</div><div class="vocab-es">estado / condición</div><div class="vocab-colloc">good condition</div><div class="vocab-ex">Checked for good condition.</div></div>
-          <div class="vocab-card" data-vocab-term="reclaim" data-vocab-es="recuperar (NO quejarse)"><div class="vocab-word">reclaim <span style="font-size:0.75rem;color:var(--danger);">(trampa)</span></div><div class="vocab-es">recuperar (NO quejarse)</div><div class="vocab-colloc">reclaim a lost bag</div><div class="vocab-ex">Can I reclaim a lost bag?</div></div>
+          <div class="vocab-card" data-vocab-term="reclaim" data-vocab-es="recuperar (NO quejarse)"><div class="vocab-word">reclaim <span class="ing-u-15">(trampa)</span></div><div class="vocab-es">recuperar (NO quejarse)</div><div class="vocab-colloc">reclaim a lost bag</div><div class="vocab-ex">Can I reclaim a lost bag?</div></div>
         </div>
-        <div style="margin-top: 12px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+        <div class="ing-u-11">
           <button type="button" id="save-all-vocab-btn" class="ctrl-btn">🧠 Guardar las 9 tarjetas en Leitner</button>
-          <span id="save-vocab-status" class="status-bar" style="margin-top:0;"></span>
+          <span id="save-vocab-status" class="status-bar ing-u-10"></span>
         </div>
       </section>
 
       <section class="stage-card" aria-labelledby="stage-6">
         <span class="stage-badge">6 · Cierre (2 min) · Resumen en español</span>
-        <h2 id="stage-6" style="margin-top: 4px;">Resume lo leído en una frase</h2>
+        <h2 class="ing-u-5" id="stage-6">Resume lo leído en una frase</h2>
         <label for="summary-input">Escribe en español (1 frase) las reglas clave de devolución y cuándo el envío es gratis:</label>
         <textarea id="summary-input" class="reading-textarea" rows="2" placeholder="Escribe tu resumen en español antes de revelar el modelo..."></textarea>
         <button type="button" class="ctrl-btn" data-reveal-target="summary-model" data-requires-input="summary-input" data-min-chars="12" data-hint-el="summary-hint" data-label-show="👁 Revelar resumen modelo" data-label-hide="Ocultar resumen modelo">👁 Revelar resumen modelo</button>
-        <div id="summary-hint" class="status-bar" style="color:var(--danger);" aria-live="polite"></div>
+        <div id="summary-hint" class="status-bar ing-u-12" aria-live="polite"></div>
         <div id="summary-model" class="model-reveal"><strong>Resumen modelo:</strong> Dentro de 30 días se puede pedir reembolso o cambio gratis si el artículo está sin usar y en su empaque original (tras 30 días solo vale de tienda), y si llega dañado el envío de retorno es gratuito.</div>
       </section>
 
-      <footer class="stage-card" aria-label="Respaldo de progreso de lectura" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;">
+      <footer class="stage-card ing-u-9" aria-label="Respaldo de progreso de lectura">
         <button type="button" id="readbook-export-btn" class="ctrl-btn">💾 Exportar progreso (Inglés)</button>
         <button type="button" id="readbook-import-btn" class="ctrl-btn">📂 Importar progreso (Inglés)</button>
         <input type="file" id="readbook-import-file" accept="application/json,.json" class="sr-only" aria-label="Seleccionar archivo JSON de respaldo de lectura" />
-        <span id="readbook-backup-status" class="status-bar" style="margin-top:0;" aria-live="polite"></span>
+        <span id="readbook-backup-status" class="status-bar ing-u-10" aria-live="polite"></span>
       </footer>
     </article>
   </main>

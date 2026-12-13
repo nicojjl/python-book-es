@@ -127,3 +127,37 @@ test("Importar rechaza leitner.boxes null o array sin modificar progreso actual"
 });
 
 console.log(`\n✅ ${passed}/${passed} pruebas unitarias de Leitner y progreso pasaron.`);
+
+test("Importar rechaza archivos > 2 MB, claves __proto__/constructor/prototype y tipos inválidos", () => {
+  const st = makeMemoryStorage({
+    [evalMod.PROGRESS_KEYS.completed]: JSON.stringify(["m1-leccion-1"]),
+  });
+  const before = st.dump();
+
+  const huge = "x".repeat(2 * 1024 * 1024 + 1);
+  assert.equal(evalMod.importProgressSnapshot(huge, st).ok, false);
+
+  const protoJson = '{"schema":"pybook_progress_export_v1","version":1,"completed":[],"solved":[],"hints":{"__proto__":{"polluted":1}},"leitner":{"version":1,"boxes":{}}}';
+  assert.equal(evalMod.importProgressSnapshot(protoJson, st).ok, false);
+
+  const ctorJson = JSON.stringify({
+    schema: "pybook_progress_export_v1",
+    version: 1,
+    completed: [],
+    solved: [],
+    hints: {},
+    leitner: { version: 1, boxes: { constructor: { box: 1 } } },
+  });
+  assert.equal(evalMod.importProgressSnapshot(ctorJson, st).ok, false);
+
+  const badTypes = JSON.stringify({
+    schema: "pybook_progress_export_v1",
+    version: 1,
+    completed: [123],
+    solved: [],
+    hints: {},
+    leitner: { version: 1, boxes: {} },
+  });
+  assert.equal(evalMod.importProgressSnapshot(badTypes, st).ok, false);
+  assert.deepEqual(st.dump(), before);
+});

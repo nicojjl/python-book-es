@@ -2,7 +2,7 @@
 <html lang="es" data-theme="paper">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lectura en Inglés A1 · U2-L1: Perfil de estudiante</title>
@@ -39,15 +39,15 @@
       <!-- 1. Calentamiento Leitner -->
       <section class="stage-card" aria-labelledby="stage-1">
         <span class="stage-badge">1 · Calentamiento (3 min) · Repaso Leitner</span>
-        <h2 id="stage-1" style="margin-top: 4px;">Vocabulario de lecciones anteriores</h2>
-        <div id="leitner-warmup-status" class="status-bar" style="margin-top: 0;"></div>
+        <h2 class="ing-u-5" id="stage-1">Vocabulario de lecciones anteriores</h2>
+        <div id="leitner-warmup-status" class="status-bar ing-u-10"></div>
         <div id="leitner-warmup-list" class="leitner-warmup-list"></div>
       </section>
 
       <!-- 2. Pre-lectura -->
       <section class="stage-card" aria-labelledby="stage-2">
         <span class="stage-badge">2 · Pre-lectura (2 min)</span>
-        <h2 id="stage-2" style="margin-top: 4px;">Predice antes de leer</h2>
+        <h2 class="ing-u-5" id="stage-2">Predice antes de leer</h2>
         <label for="pre-read-input">Vas a leer el perfil de Camila, la ficha de Diego y la nota de una mentora. ¿Qué datos personales esperas ver en un perfil de estudiante?</label>
         <textarea id="pre-read-input" class="reading-textarea" rows="2" placeholder="Ej.: país, ciudad, edad, profesión..."></textarea>
         <button type="button" class="ctrl-btn" data-reveal-target="pre-read-model" data-label-show="👁 Ver pistas de pre-lectura" data-label-hide="Ocultar pistas">👁 Ver pistas de pre-lectura</button>
@@ -59,11 +59,11 @@
       <!-- 3. Lectura -->
       <section class="stage-card" aria-labelledby="stage-3">
         <span class="stage-badge">3 · Lectura (8 min) · 8 palabras nuevas + 1 falso amigo</span>
-        <h2 id="stage-3" style="margin-top: 4px;">Perfiles del campus digital</h2>
+        <h2 class="ing-u-5" id="stage-3">Perfiles del campus digital</h2>
         <div class="reading-controls" role="toolbar" aria-label="Controles de lectura">
           <button type="button" id="toggle-clean-reading-btn" class="ctrl-btn" aria-pressed="false">📖 Modo lectura limpia</button>
         </div>
-        <p class="status-bar" style="margin-top: 0;">
+        <p class="status-bar ing-u-10">
           Subrayado punteado = palabra nueva · Subrayado rojo = falso amigo · Subrayado gris = palabra vista en U1.
         </p>
 
@@ -96,7 +96,7 @@
           </div>
         </div>
 
-        <div class="model-reveal" style="margin-top: 14px;">
+        <div class="model-reveal ing-u-6">
           <strong>Nota gramatical para leer:</strong> En inglés, <code>He is an engineer.</code> afirma, mientras que <code>Is he from Chile?</code> pregunta (el verbo <code>Is / Are</code> pasa adelante). En negativo verás <code>isn't</code> (<em>no es / no está</em>) y <code>aren't</code> (<em>no somos / no están</em>).
         </div>
       </section>
@@ -104,7 +104,7 @@
       <!-- 4. Comprensión -->
       <section class="stage-card" aria-labelledby="stage-4">
         <span class="stage-badge">4 · Comprensión (6 min) · 5 preguntas</span>
-        <h2 id="stage-4" style="margin-top: 4px;">Comprueba lo que leíste</h2>
+        <h2 class="ing-u-5" id="stage-4">Comprueba lo que leíste</h2>
         <p>En la última pregunta, elige <em>True</em> si el texto confirma la frase, <em>False</em> si la contradice o <em>Not Given</em> si no permite decidir. Selecciona el texto de respaldo o «No aparece en el texto». Los textos A, B y C siguen el orden de lectura.</p>
 
         <fieldset class="quiz-question" data-answer="b">
@@ -154,7 +154,7 @@
       <!-- 5. Vocabulario -->
       <section class="stage-card" aria-labelledby="stage-5">
         <span class="stage-badge">5 · Vocabulario (4 min) · 8 palabras nuevas + 1 falso amigo</span>
-        <h2 id="stage-5" style="margin-top: 4px;">Palabras clave y colocaciones</h2>
+        <h2 class="ing-u-5" id="stage-5">Palabras clave y colocaciones</h2>
         <div class="vocab-grid">
           <div class="vocab-card" data-vocab-term="country" data-vocab-es="país"><div class="vocab-word">country</div><div class="vocab-es">país</div><div class="vocab-colloc">my country</div><div class="vocab-ex">My country is Chile.</div></div>
           <div class="vocab-card" data-vocab-term="city" data-vocab-es="ciudad"><div class="vocab-word">city</div><div class="vocab-es">ciudad</div><div class="vocab-colloc">home city</div><div class="vocab-ex">My city is Valparaíso.</div></div>
@@ -164,32 +164,32 @@
           <div class="vocab-card" data-vocab-term="job" data-vocab-es="trabajo / empleo"><div class="vocab-word">job</div><div class="vocab-es">trabajo / empleo</div><div class="vocab-colloc">his job</div><div class="vocab-ex">His job is at a central lab.</div></div>
           <div class="vocab-card" data-vocab-term="teacher" data-vocab-es="profesor / docente"><div class="vocab-word">teacher</div><div class="vocab-es">profesor / docente</div><div class="vocab-colloc">a teacher</div><div class="vocab-ex">He isn't a teacher.</div></div>
           <div class="vocab-card" data-vocab-term="engineer" data-vocab-es="ingeniero"><div class="vocab-word">engineer</div><div class="vocab-es">ingeniero</div><div class="vocab-colloc">an engineer</div><div class="vocab-ex">He is an engineer.</div></div>
-          <div class="vocab-card" data-vocab-term="career" data-vocab-es="trayectoria profesional (NO carrera universitaria)"><div class="vocab-word">career <span style="font-size:0.75rem;color:var(--danger);">(trampa)</span></div><div class="vocab-es">trayectoria profesional</div><div class="vocab-colloc">her career</div><div class="vocab-ex">Her career is in Madrid.</div></div>
+          <div class="vocab-card" data-vocab-term="career" data-vocab-es="trayectoria profesional (NO carrera universitaria)"><div class="vocab-word">career <span class="ing-u-15">(trampa)</span></div><div class="vocab-es">trayectoria profesional</div><div class="vocab-colloc">her career</div><div class="vocab-ex">Her career is in Madrid.</div></div>
         </div>
-        <div style="margin-top: 12px;">
+        <div class="ing-u-16">
           <button type="button" id="save-all-vocab-btn" class="ctrl-btn">🧠 Guardar las 9 tarjetas en Leitner</button>
-          <span id="save-vocab-status" class="status-bar" style="margin-left: 10px;"></span>
+          <span id="save-vocab-status" class="status-bar ing-u-17"></span>
         </div>
       </section>
 
       <!-- 6. Cierre -->
       <section class="stage-card" aria-labelledby="stage-6">
         <span class="stage-badge">6 · Cierre (2 min) · Resumen en español</span>
-        <h2 id="stage-6" style="margin-top: 4px;">Resume lo leído en una frase</h2>
+        <h2 class="ing-u-5" id="stage-6">Resume lo leído en una frase</h2>
         <label for="summary-input">Escribe en español (1 frase) quiénes son Camila, Diego y Elena:</label>
         <textarea id="summary-input" class="reading-textarea" rows="2" placeholder="Escribe tu resumen en español antes de revelar el modelo..."></textarea>
         <button type="button" class="ctrl-btn" data-reveal-target="summary-model" data-requires-input="summary-input" data-min-chars="12" data-hint-el="summary-hint" data-label-show="👁 Revelar resumen modelo" data-label-hide="Ocultar resumen modelo">👁 Revelar resumen modelo</button>
-        <div id="summary-hint" class="status-bar" style="color:var(--danger);" aria-live="polite"></div>
+        <div id="summary-hint" class="status-bar ing-u-12" aria-live="polite"></div>
         <div id="summary-model" class="model-reveal">
           <strong>Resumen modelo:</strong> Camila es una estudiante chilena de 22 años de Valparaíso, Diego es un ingeniero peruano de Lima y Elena es una mentora española cuya trayectoria está en Madrid y atiende a su grupo en el piso 2.
         </div>
       </section>
 
-      <footer class="stage-card" aria-label="Respaldo de progreso de lectura" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;">
+      <footer class="stage-card ing-u-9" aria-label="Respaldo de progreso de lectura">
         <button type="button" id="readbook-export-btn" class="ctrl-btn">💾 Exportar progreso (Inglés)</button>
         <button type="button" id="readbook-import-btn" class="ctrl-btn">📂 Importar progreso (Inglés)</button>
         <input type="file" id="readbook-import-file" accept="application/json,.json" class="sr-only" aria-label="Seleccionar archivo JSON de respaldo de lectura" />
-        <span id="readbook-backup-status" class="status-bar" style="margin-top:0;" aria-live="polite"></span>
+        <span id="readbook-backup-status" class="status-bar ing-u-10" aria-live="polite"></span>
       </footer>
     </article>
   </main>

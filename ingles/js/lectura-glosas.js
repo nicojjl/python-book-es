@@ -454,8 +454,8 @@
           <div class="vocab-card">
             <div class="vocab-word">${escapeHtml(word)}</div>
             ${info.context ? `<div class="vocab-context" lang="en">«${escapeHtml(info.context)}»</div>` : ""}
-            <div id="${ansId}" class="vocab-es model-reveal is-concealed" style="margin-top:6px;">
-              ${escapeHtml(es)}${colloc ? ` · <span style="font-weight:400;color:var(--muted);">${escapeHtml(colloc)}</span>` : ""}
+            <div id="${ansId}" class="vocab-es model-reveal is-concealed ing-u-30">
+              ${escapeHtml(es)}${colloc ? ` · <span class="ing-u-31">${escapeHtml(colloc)}</span>` : ""}
             </div>
             <div class="vocab-card-foot">
               <button type="button" class="ctrl-btn" data-w-reveal="${ansId}" aria-expanded="false">👁 Ver significado</button>

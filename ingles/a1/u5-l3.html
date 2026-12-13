@@ -2,7 +2,7 @@
 <html lang="es" data-theme="paper">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lectura en Inglés A1 · U5-L3: Indicaciones en edificio</title>
@@ -37,15 +37,15 @@
       <!-- 1. Calentamiento Leitner -->
       <section class="stage-card" aria-labelledby="stage-1">
         <span class="stage-badge">1 · Calentamiento (3 min) · Repaso Leitner</span>
-        <h2 id="stage-1" style="margin-top: 4px;">Vocabulario de lecciones anteriores</h2>
-        <div id="leitner-warmup-status" class="status-bar" style="margin-top: 0;"></div>
+        <h2 class="ing-u-5" id="stage-1">Vocabulario de lecciones anteriores</h2>
+        <div id="leitner-warmup-status" class="status-bar ing-u-10"></div>
         <div id="leitner-warmup-list" class="leitner-warmup-list"></div>
       </section>
 
       <!-- 2. Pre-lectura -->
       <section class="stage-card" aria-labelledby="stage-2">
         <span class="stage-badge">2 · Pre-lectura (2 min)</span>
-        <h2 id="stage-2" style="margin-top: 4px;">Predice antes de leer</h2>
+        <h2 class="ing-u-5" id="stage-2">Predice antes de leer</h2>
         <label for="pre-read-input">Vas a leer la señalética de un pasillo, un aviso junto a las escaleras y una guía hacia la sala de estudio. ¿Qué palabras indican dirección dentro de un edificio?</label>
         <textarea id="pre-read-input" class="reading-textarea" rows="2" placeholder="Ej.: izquierda, derecha, escaleras, pasillo, mapa..."></textarea>
         <button type="button" class="ctrl-btn" data-reveal-target="pre-read-model" data-label-show="👁 Ver pistas de pre-lectura" data-label-hide="Ocultar pistas">👁 Ver pistas de pre-lectura</button>
@@ -55,11 +55,11 @@
       <!-- 3. Lectura -->
       <section class="stage-card" aria-labelledby="stage-3">
         <span class="stage-badge">3 · Lectura (8 min) · 8 palabras nuevas + 1 falso amigo</span>
-        <h2 id="stage-3" style="margin-top: 4px;">Señalética e indicaciones del edificio</h2>
+        <h2 class="ing-u-5" id="stage-3">Señalética e indicaciones del edificio</h2>
         <div class="reading-controls" role="toolbar" aria-label="Controles de lectura">
           <button type="button" id="toggle-clean-reading-btn" class="ctrl-btn" aria-pressed="false">📖 Modo lectura limpia</button>
         </div>
-        <p class="status-bar" style="margin-top: 0;">
+        <p class="status-bar ing-u-10">
           Subrayado punteado = palabra nueva · Subrayado rojo = falso amigo · Subrayado gris = palabra vista antes.
         </p>
 
@@ -96,7 +96,7 @@
       <!-- 4. Comprensión -->
       <section class="stage-card" aria-labelledby="stage-4">
         <span class="stage-badge">4 · Comprensión (6 min) · 5 preguntas</span>
-        <h2 id="stage-4" style="margin-top: 4px;">Comprueba lo que leíste</h2>
+        <h2 class="ing-u-5" id="stage-4">Comprueba lo que leíste</h2>
         <p>En la última pregunta, elige <em>True</em> si el texto confirma la frase, <em>False</em> si la contradice o <em>Not Given</em> si no permite decidir. Selecciona el texto de respaldo o «No aparece en el texto». Los textos A, B y C siguen el orden de lectura.</p>
 
         <fieldset class="quiz-question" data-answer="b">
@@ -146,7 +146,7 @@
       <!-- 5. Vocabulario -->
       <section class="stage-card" aria-labelledby="stage-5">
         <span class="stage-badge">5 · Vocabulario (4 min) · 8 palabras nuevas + 1 falso amigo</span>
-        <h2 id="stage-5" style="margin-top: 4px;">Palabras clave y colocaciones</h2>
+        <h2 class="ing-u-5" id="stage-5">Palabras clave y colocaciones</h2>
         <div class="vocab-grid">
           <div class="vocab-card" data-vocab-term="left" data-vocab-es="izquierda"><div class="vocab-word">left</div><div class="vocab-es">izquierda</div><div class="vocab-colloc">on the left</div><div class="vocab-ex">On the left, there are stairs.</div></div>
           <div class="vocab-card" data-vocab-term="right" data-vocab-es="derecha"><div class="vocab-word">right</div><div class="vocab-es">derecha</div><div class="vocab-colloc">on the right</div><div class="vocab-ex">On the right, there is an elevator.</div></div>
@@ -156,30 +156,30 @@
           <div class="vocab-card" data-vocab-term="wall" data-vocab-es="pared"><div class="vocab-word">wall</div><div class="vocab-es">pared</div><div class="vocab-colloc">on the wall</div><div class="vocab-ex">There is a map on the wall.</div></div>
           <div class="vocab-card" data-vocab-term="map" data-vocab-es="mapa"><div class="vocab-word">map</div><div class="vocab-es">mapa</div><div class="vocab-colloc">large map</div><div class="vocab-ex">There is a large map on the wall.</div></div>
           <div class="vocab-card" data-vocab-term="sign" data-vocab-es="letrero / señal"><div class="vocab-word">sign</div><div class="vocab-es">letrero / señal</div><div class="vocab-colloc">green sign</div><div class="vocab-ex">There is a green sign next to the door.</div></div>
-          <div class="vocab-card" data-vocab-term="notice" data-vocab-es="aviso / letrero (NO noticia)"><div class="vocab-word">notice <span style="font-size:0.75rem;color:var(--danger);">(trampa)</span></div><div class="vocab-es">aviso / letrero (NO noticia)</div><div class="vocab-colloc">read the notice</div><div class="vocab-ex">Read the notice on the wall.</div></div>
+          <div class="vocab-card" data-vocab-term="notice" data-vocab-es="aviso / letrero (NO noticia)"><div class="vocab-word">notice <span class="ing-u-15">(trampa)</span></div><div class="vocab-es">aviso / letrero (NO noticia)</div><div class="vocab-colloc">read the notice</div><div class="vocab-ex">Read the notice on the wall.</div></div>
         </div>
-        <div style="margin-top: 12px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+        <div class="ing-u-11">
           <button type="button" id="save-all-vocab-btn" class="ctrl-btn">🧠 Guardar las 9 tarjetas en Leitner</button>
-          <span id="save-vocab-status" class="status-bar" style="margin-top:0;"></span>
+          <span id="save-vocab-status" class="status-bar ing-u-10"></span>
         </div>
       </section>
 
       <!-- 6. Cierre -->
       <section class="stage-card" aria-labelledby="stage-6">
         <span class="stage-badge">6 · Cierre (2 min) · Resumen en español</span>
-        <h2 id="stage-6" style="margin-top: 4px;">Resume lo leído en una frase</h2>
+        <h2 class="ing-u-5" id="stage-6">Resume lo leído en una frase</h2>
         <label for="summary-input">Escribe en español (1 frase) cómo ubicarse en el Edificio B según los letreros:</label>
         <textarea id="summary-input" class="reading-textarea" rows="2" placeholder="Escribe tu resumen en español antes de revelar el modelo..."></textarea>
         <button type="button" class="ctrl-btn" data-reveal-target="summary-model" data-requires-input="summary-input" data-min-chars="12" data-hint-el="summary-hint" data-label-show="👁 Revelar resumen modelo" data-label-hide="Ocultar resumen modelo">👁 Revelar resumen modelo</button>
-        <div id="summary-hint" class="status-bar" style="color:var(--danger);" aria-live="polite"></div>
+        <div id="summary-hint" class="status-bar ing-u-12" aria-live="polite"></div>
         <div id="summary-model" class="model-reveal"><strong>Resumen modelo:</strong> En el pasillo principal hay un mapa en la pared, escaleras y escritorio de ayuda a la izquierda, ascensor a la derecha, mesas junto a la ventana y, en la sala 20, una caja azul bajo el escritorio y un aviso en la pared.</div>
       </section>
 
-      <footer class="stage-card" aria-label="Respaldo de progreso de lectura" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;">
+      <footer class="stage-card ing-u-9" aria-label="Respaldo de progreso de lectura">
         <button type="button" id="readbook-export-btn" class="ctrl-btn">💾 Exportar progreso (Inglés)</button>
         <button type="button" id="readbook-import-btn" class="ctrl-btn">📂 Importar progreso (Inglés)</button>
         <input type="file" id="readbook-import-file" accept="application/json,.json" class="sr-only" aria-label="Seleccionar archivo JSON de respaldo de lectura" />
-        <span id="readbook-backup-status" class="status-bar" style="margin-top:0;" aria-live="polite"></span>
+        <span id="readbook-backup-status" class="status-bar ing-u-10" aria-live="polite"></span>
       </footer>
     </article>
   </main>

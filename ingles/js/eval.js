@@ -218,9 +218,24 @@
     return JSON.stringify(payload, null, 2);
   }
 
+  const MAX_BACKUP_BYTES = 2 * 1024 * 1024;
+  const FORBIDDEN_PROTO_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+
+  function hasForbiddenProtoKey(value) {
+    if (!value || typeof value !== "object") return false;
+    if (Array.isArray(value)) return value.some(hasForbiddenProtoKey);
+    for (const k of Object.getOwnPropertyNames(value)) {
+      if (FORBIDDEN_PROTO_KEYS.has(k) || hasForbiddenProtoKey(value[k])) return true;
+    }
+    return false;
+  }
+
   function importProgressSnapshot(rawJson, storage) {
     if (typeof rawJson !== "string" || !rawJson.trim()) {
       return { ok: false, error: "Archivo vacío o ilegible." };
+    }
+    if (rawJson.length > MAX_BACKUP_BYTES) {
+      return { ok: false, error: "El archivo de respaldo supera el límite máximo permitido (2 MB)." };
     }
     let data;
     try {
@@ -228,10 +243,13 @@
     } catch {
       return { ok: false, error: "JSON mal formado: no se modificó el progreso actual." };
     }
-    if (!data || typeof data !== "object" || data.schema !== EXPORT_SCHEMA || data.version !== 1) {
+    if (hasForbiddenProtoKey(data)) {
+      return { ok: false, error: "El respaldo contiene claves de prototipo no permitidas." };
+    }
+    if (!data || typeof data !== "object" || Array.isArray(data) || data.schema !== EXPORT_SCHEMA || data.version !== 1) {
       return { ok: false, error: "Esquema o versión incompatible." };
     }
-    if (!Array.isArray(data.completed)) {
+    if (!Array.isArray(data.completed) || data.completed.some((id) => typeof id !== "string" || !id.trim())) {
       return { ok: false, error: "Lista de lecciones completadas inválida." };
     }
     if (
@@ -240,7 +258,8 @@
       Array.isArray(data.leitner) ||
       !data.leitner.boxes ||
       typeof data.leitner.boxes !== "object" ||
-      Array.isArray(data.leitner.boxes)
+      Array.isArray(data.leitner.boxes) ||
+      Object.values(data.leitner.boxes).some((entry) => !entry || typeof entry !== "object" || Array.isArray(entry))
     ) {
       return { ok: false, error: "Estado Leitner inválido." };
     }

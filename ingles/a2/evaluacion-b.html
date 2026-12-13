@@ -2,7 +2,7 @@
 <html lang="es" data-theme="paper">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lectura en Inglés A2 · Evaluación Final A2 · Versión B (L36)</title>
@@ -32,15 +32,15 @@
         </ul>
       </section>
 
-      <section class="stage-card" aria-labelledby="exam-timer-title" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+      <section class="stage-card ing-u-1" aria-labelledby="exam-timer-title">
         <div>
           <span class="stage-badge">Temporizador orientativo de examen</span>
-          <h2 id="exam-timer-title" style="margin:4px 0 0;font-size:1.35rem;">
+          <h2 class="ing-u-2" id="exam-timer-title">
             <span id="exam-timer-display" data-minutes="25">25:00</span>
-            <span id="exam-timer-status" class="status-bar" style="margin-left:10px;font-weight:400;">Listo (25 min)</span>
+            <span id="exam-timer-status" class="status-bar ing-u-3">Listo (25 min)</span>
           </h2>
         </div>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <div class="ing-u-4">
           <button type="button" id="exam-timer-start" class="ctrl-btn">▶ Iniciar</button>
           <button type="button" id="exam-timer-pause" class="ctrl-btn">⏸ Pausar</button>
           <button type="button" id="exam-timer-reset" class="ctrl-btn">↺ Reiniciar</button>
@@ -49,7 +49,7 @@
 
       <section class="stage-card" aria-labelledby="stage-exam-reading">
         <span class="stage-badge">Parte 1 · Lectura autónoma (3 textos inéditos)</span>
-        <h2 id="stage-exam-reading" style="margin-top: 4px;">Lee los 3 textos con atención</h2>
+        <h2 class="ing-u-5" id="stage-exam-reading">Lee los 3 textos con atención</h2>
         <article class="microtext-card">
           <div class="microtext-header"><span>Texto 1 · Folleto de clínica y mensaje al médico</span><span>Salud + Consejos</span></div>
           <div class="microtext-body" lang="en">
@@ -65,12 +65,12 @@
           <div class="microtext-body" lang="en">
             <p><strong>Job Opening: Junior Web Helper &amp; Course Comparison</strong></p>
             <p>Central Library is looking for a kind staff member for the afternoon shift (14:00 to 18:00). We offer a six month contract, a good monthly salary, and free training. Have you ever helped students with basic computer skills or managed a simple database? If you have studied Python or English for at least one year, send your CV before Thursday for a short interview.</p>
-            <table style="width:100%;border-collapse:collapse;font-size:0.9rem;margin:8px 0;">
-              <thead><tr><th style="text-align:left;border-bottom:1px solid var(--border);padding:4px;">Course</th><th style="text-align:left;border-bottom:1px solid var(--border);padding:4px;">Hours / Week</th><th style="text-align:left;border-bottom:1px solid var(--border);padding:4px;">Price</th><th style="text-align:left;border-bottom:1px solid var(--border);padding:4px;">Format</th></tr></thead>
+            <table class="ing-u-20">
+              <thead><tr><th class="ing-u-21">Course</th><th class="ing-u-21">Hours / Week</th><th class="ing-u-21">Price</th><th class="ing-u-21">Format</th></tr></thead>
               <tbody>
-                <tr><td style="padding:4px;">Data Basics</td><td style="padding:4px;">4 hours</td><td style="padding:4px;">$40</td><td style="padding:4px;">Online (Offline app)</td></tr>
-                <tr><td style="padding:4px;">Web Lab</td><td style="padding:4px;">6 hours</td><td style="padding:4px;">$65</td><td style="padding:4px;">Room 12 + Tutoring</td></tr>
-                <tr><td style="padding:4px;">Quick Python</td><td style="padding:4px;">3 hours</td><td style="padding:4px;">$25</td><td style="padding:4px;">Online</td></tr>
+                <tr><td class="ing-u-22">Data Basics</td><td class="ing-u-22">4 hours</td><td class="ing-u-22">$40</td><td class="ing-u-22">Online (Offline app)</td></tr>
+                <tr><td class="ing-u-22">Web Lab</td><td class="ing-u-22">6 hours</td><td class="ing-u-22">$65</td><td class="ing-u-22">Room 12 + Tutoring</td></tr>
+                <tr><td class="ing-u-22">Quick Python</td><td class="ing-u-22">3 hours</td><td class="ing-u-22">$25</td><td class="ing-u-22">Online</td></tr>
               </tbody>
             </table>
             <p>Quick Python is the cheapest option, while Web Lab is more expensive than Data Basics because it includes live Friday tutoring. Data Basics is as useful as Web Lab for office work, and it is easy enough for busy students. Every course gives a free digital certificate at the end of the term, and students with a valid library card receive a ten percent discount on their first registration.</p>
@@ -91,7 +91,7 @@
 
       <section class="stage-card" aria-labelledby="stage-exam-quiz">
         <span class="stage-badge">Parte 2 · 15 preguntas de evaluación</span>
-        <h2 id="stage-exam-quiz" style="margin-top: 4px;">Responde y comprueba tu puntaje</h2>
+        <h2 class="ing-u-5" id="stage-exam-quiz">Responde y comprueba tu puntaje</h2>
         <div class="quiz-box">
         <fieldset class="quiz-question" data-answer="a">
           <legend>1. (Texto 1 · Consejo médico) ¿Qué NO debería hacer un paciente que tiene fiebre sobre 38 grados o mareos?</legend>
@@ -212,30 +212,30 @@
           <label class="quiz-option" data-feedback="No adjuntó currículum ni certificado."><input type="radio" name="q15" value="c" /> Su currículum y certificado médico.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
-          <div style="margin-top: 14px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+          <div class="ing-u-23">
             <button type="button" id="check-quiz-btn" class="ctrl-btn" data-exam-mode="true" data-pass-threshold="0.8">✓ Comprobar examen (15 preguntas)</button>
-            <span id="quiz-summary" class="status-bar" style="margin-top:0;" aria-live="polite"></span>
+            <span id="quiz-summary" class="status-bar ing-u-10" aria-live="polite"></span>
           </div>
 
-          <div id="exam-pass-box" class="stage-card hidden" style="margin-top:14px;border-left:4px solid var(--success);">
+          <div id="exam-pass-box" class="stage-card hidden ing-u-24">
             <strong>🎉 ¡Nivel A2 aprobado (&gt;= 80 %)!</strong>
-            <p style="margin:6px 0 10px;">Has completado con éxito las 36 lecciones del Nivel A2 (Plataforma). Ya estás listo para dar el salto al <strong>Nivel B1 (Umbral)</strong>.</p>
+            <p class="ing-u-7">Has completado con éxito las 36 lecciones del Nivel A2 (Plataforma). Ya estás listo para dar el salto al <strong>Nivel B1 (Umbral)</strong>.</p>
             <a class="ctrl-btn" href="#ingles-b1-u1-l1">Continuar a Nivel B1 · Unidad 1 →</a>
           </div>
 
-          <div id="exam-retry-box" class="stage-card hidden" style="margin-top:14px;border-left:4px solid var(--danger);">
+          <div id="exam-retry-box" class="stage-card hidden ing-u-25">
             <strong>Aún no alcanzas el 80 % (mínimo 12/15).</strong>
-            <p style="margin:6px 0 10px;">Revisa la retroalimentación de cada pregunta, repasa tus tarjetas Leitner y haz un reintento honesto con la Versión A (evaluación paralela) (3 textos completamente nuevos).</p>
-            <a href="#ingles-a2-evaluacion-a" class="ctrl-btn" style="text-decoration:none;display:inline-block;">Intentar Versión A (evaluación paralela) →</a>
+            <p class="ing-u-7">Revisa la retroalimentación de cada pregunta, repasa tus tarjetas Leitner y haz un reintento honesto con la Versión A (evaluación paralela) (3 textos completamente nuevos).</p>
+            <a href="#ingles-a2-evaluacion-a" class="ctrl-btn ing-u-26">Intentar Versión A (evaluación paralela) →</a>
           </div>
         </div>
       </section>
 
-      <footer class="stage-card" aria-label="Respaldo de progreso de lectura" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;">
+      <footer class="stage-card ing-u-9" aria-label="Respaldo de progreso de lectura">
         <button type="button" id="readbook-export-btn" class="ctrl-btn">💾 Exportar progreso (Inglés)</button>
         <button type="button" id="readbook-import-btn" class="ctrl-btn">📂 Importar progreso (Inglés)</button>
         <input type="file" id="readbook-import-file" accept="application/json,.json" class="sr-only" aria-label="Seleccionar archivo JSON de respaldo de lectura" />
-        <span id="readbook-backup-status" class="status-bar" style="margin-top:0;" aria-live="polite"></span>
+        <span id="readbook-backup-status" class="status-bar ing-u-10" aria-live="polite"></span>
       </footer>
     </article>
   </main>

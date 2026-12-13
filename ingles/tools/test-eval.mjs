@@ -262,4 +262,20 @@ test("recordSpeakingSelfEval guarda en SPEAKING_STATS marcada como autoevaluada 
   assert.deepEqual(stats.selfEvaluated.wordStats, { name: { ok: 0, warn: 1, bad: 0 } });
 });
 
+
+test("El respaldo de inglés rechaza archivos > 2 MB, claves __proto__ y tipos inválidos", () => {
+  const st = storageMod.createEvalAdapter();
+  const huge = "x".repeat(2 * 1024 * 1024 + 1);
+  assert.equal(evalMod.importProgressSnapshot(huge, st).ok, false);
+  const protoJson = '{"schema":"readbook_progress_export_v1","version":1,"completed":[],"leitner":{"version":1,"boxes":{"__proto__":{"polluted":1}}}}';
+  assert.equal(evalMod.importProgressSnapshot(protoJson, st).ok, false);
+  const badCompleted = JSON.stringify({
+    schema: "readbook_progress_export_v1",
+    version: 1,
+    completed: [42],
+    leitner: { version: 1, boxes: {} },
+  });
+  assert.equal(evalMod.importProgressSnapshot(badCompleted, st).ok, false);
+});
+
 console.log(`\n✅ ${passed}/${passed} pruebas unitarias de ReadBook pasaron.`);

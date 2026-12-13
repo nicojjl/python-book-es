@@ -170,3 +170,36 @@ a:hover {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Clases utilitarias CSP strict (reemplazo sin cambios de style en línea) */
+.ing-u-1{display:flex !important;flex-wrap:wrap !important;align-items:center !important;justify-content:space-between !important;gap:12px !important;}
+.ing-u-2{margin:4px 0 0 !important;font-size:1.35rem !important;}
+.ing-u-3{margin-left:10px !important;font-weight:400 !important;}
+.ing-u-4{display:flex !important;flex-wrap:wrap !important;gap:8px !important;}
+.ing-u-5{margin-top:4px !important;}
+.ing-u-6{margin-top:14px !important;}
+.ing-u-7{margin:6px 0 10px !important;}
+.ing-u-8{text-decoration:none !important;}
+.ing-u-9{display:flex !important;flex-wrap:wrap !important;align-items:center !important;gap:10px !important;margin-top:18px !important;}
+.ing-u-10{margin-top:0 !important;}
+.ing-u-11{margin-top:12px !important;display:flex !important;flex-wrap:wrap !important;gap:10px !important;align-items:center !important;}
+.ing-u-12{color:var(--danger) !important;}
+.ing-u-13{display:flex !important;gap:6px !important;flex-wrap:wrap !important;}
+.ing-u-14{text-decoration:none !important;border-color:var(--accent) !important;font-weight:700 !important;}
+.ing-u-15{font-size:0.75rem !important;color:var(--danger) !important;}
+.ing-u-16{margin-top:12px !important;}
+.ing-u-17{margin-left:10px !important;}
+.ing-u-18{display:flex !important;justify-content:space-between !important;gap:10px !important;flex-wrap:wrap !important;margin-top:20px !important;}
+.ing-u-19{text-decoration:none !important;font-weight:700 !important;}
+.ing-u-20{width:100% !important;border-collapse:collapse !important;font-size:0.9rem !important;margin:8px 0 !important;}
+.ing-u-21{text-align:left !important;border-bottom:1px solid var(--border) !important;padding:4px !important;}
+.ing-u-22{padding:4px !important;}
+.ing-u-23{margin-top:14px !important;display:flex !important;align-items:center !important;gap:12px !important;flex-wrap:wrap !important;}
+.ing-u-24{margin-top:14px !important;border-left:4px solid var(--success) !important;}
+.ing-u-25{margin-top:14px !important;border-left:4px solid var(--danger) !important;}
+.ing-u-26{text-decoration:none !important;display:inline-block !important;}
+.ing-u-27{margin-top:12px !important;display:flex !important;align-items:center !important;gap:12px !important;flex-wrap:wrap !important;}
+.ing-u-28{display:flex !important;flex-wrap:wrap !important;gap:10px !important;margin-top:12px !important;}
+.ing-u-29{display:flex !important;flex-wrap:wrap !important;gap:10px !important;margin-top:14px !important;}
+.ing-u-30{margin-top:6px !important;}
+.ing-u-31{font-weight:400 !important;color:var(--muted) !important;}

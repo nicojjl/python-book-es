@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Lectura en Inglés A1 · U1-L3: Correo de bienvenida y cierre U1</title>
   <link rel="icon" href="data:," />
@@ -17,11 +17,11 @@
   <header class="topbar">
     <div class="topbar-title">Lectura en Inglés A1 · U1-L3: Correo de bienvenida y cierre U1</div>
     <div class="topbar-controls">
-      <a class="ctrl-btn" href="../../index.html" style="text-decoration:none;">← Python 3</a>
-      <nav aria-label="Lecciones de la Unidad 1" style="display:flex;gap:6px;flex-wrap:wrap;">
-        <a class="ctrl-btn" data-nav-lesson="a1-u1-l1" href="../index.html" style="text-decoration:none;">L1</a>
-        <a class="ctrl-btn" data-nav-lesson="a1-u1-l2" href="u1-l2.html" style="text-decoration:none;">L2</a>
-        <a class="ctrl-btn" data-nav-lesson="a1-u1-l3" href="u1-l3.html" aria-current="page" style="text-decoration:none;border-color:var(--accent);font-weight:700;">L3</a>
+      <a class="ctrl-btn ing-u-8" href="../../index.html">← Python 3</a>
+      <nav class="ing-u-13" aria-label="Lecciones de la Unidad 1">
+        <a class="ctrl-btn ing-u-8" data-nav-lesson="a1-u1-l1" href="../index.html">L1</a>
+        <a class="ctrl-btn ing-u-8" data-nav-lesson="a1-u1-l2" href="u1-l2.html">L2</a>
+        <a class="ctrl-btn ing-u-14" data-nav-lesson="a1-u1-l3" href="u1-l3.html" aria-current="page">L3</a>
       </nav>
       <label class="sr-only" for="theme-select">Tema visual</label>
       <select id="theme-select" class="ctrl-select" aria-label="Tema visual">
@@ -66,15 +66,15 @@
       <!-- 1. Calentamiento Leitner -->
       <section class="stage-card" aria-labelledby="stage-1">
         <span class="stage-badge">1 · Calentamiento (3 min) · Repaso Leitner</span>
-        <h2 id="stage-1" style="margin-top: 4px;">Vocabulario acumulado (U1)</h2>
-        <div id="leitner-warmup-status" class="status-bar" style="margin-top: 0;"></div>
+        <h2 class="ing-u-5" id="stage-1">Vocabulario acumulado (U1)</h2>
+        <div id="leitner-warmup-status" class="status-bar ing-u-10"></div>
         <div id="leitner-warmup-list" class="leitner-warmup-list"></div>
       </section>
 
       <!-- 2. Pre-lectura -->
       <section class="stage-card" aria-labelledby="stage-2">
         <span class="stage-badge">2 · Pre-lectura (2 min)</span>
-        <h2 id="stage-2" style="margin-top: 4px;">Predice antes de leer</h2>
+        <h2 class="ing-u-5" id="stage-2">Predice antes de leer</h2>
         <label for="pre-read-input">Vas a leer un correo de bienvenida de Luis Pérez, el horario del día y una pantalla de cuenta activa. ¿Qué datos de inicio de sesión esperas encontrar?</label>
         <textarea id="pre-read-input" class="reading-textarea" rows="2" placeholder="Ej.: usuario, contraseña, hora de inicio y fin..."></textarea>
         <button type="button" class="ctrl-btn" data-reveal-target="pre-read-model" data-label-show="👁 Ver pistas de pre-lectura" data-label-hide="Ocultar pistas">👁 Ver pistas de pre-lectura</button>
@@ -86,11 +86,11 @@
       <!-- 3. Lectura -->
       <section class="stage-card" aria-labelledby="stage-3">
         <span class="stage-badge">3 · Lectura (8 min) · 8 palabras nuevas + 1 falso amigo</span>
-        <h2 id="stage-3" style="margin-top: 4px;">Correo, horario del día y confirmación</h2>
+        <h2 class="ing-u-5" id="stage-3">Correo, horario del día y confirmación</h2>
         <div class="reading-controls" role="toolbar" aria-label="Controles de lectura">
           <button type="button" id="toggle-clean-reading-btn" class="ctrl-btn" aria-pressed="false">📖 Modo lectura limpia</button>
         </div>
-        <p class="status-bar" style="margin-top: 0;">
+        <p class="status-bar ing-u-10">
           Subrayado punteado = palabra nueva · Subrayado rojo = falso amigo · Subrayado gris = palabra vista en L1/L2 (consulta suave).
         </p>
 
@@ -127,7 +127,7 @@
       <!-- 4. Comprensión -->
       <section class="stage-card" aria-labelledby="stage-4">
         <span class="stage-badge">4 · Comprensión (6 min) · 5 preguntas</span>
-        <h2 id="stage-4" style="margin-top: 4px;">Comprueba lo que leíste</h2>
+        <h2 class="ing-u-5" id="stage-4">Comprueba lo que leíste</h2>
         <p>En la última pregunta, elige <em>True</em> si el texto confirma la frase, <em>False</em> si la contradice o <em>Not Given</em> si no permite decidir. Selecciona el texto de respaldo o «No aparece en el texto». Los textos A, B y C siguen el orden de lectura.</p>
 
         <fieldset class="quiz-question" data-answer="b">
@@ -177,7 +177,7 @@
       <!-- 5. Vocabulario -->
       <section class="stage-card" aria-labelledby="stage-5">
         <span class="stage-badge">5 · Vocabulario (4 min) · 8 palabras nuevas + 1 falso amigo</span>
-        <h2 id="stage-5" style="margin-top: 4px;">Palabras clave y colocaciones</h2>
+        <h2 class="ing-u-5" id="stage-5">Palabras clave y colocaciones</h2>
         <div class="vocab-grid">
           <div class="vocab-card" data-vocab-term="email" data-vocab-es="correo electrónico"><div class="vocab-word">email</div><div class="vocab-es">correo electrónico</div><div class="vocab-colloc">welcome email</div><div class="vocab-ex">Email message from Luis.</div></div>
           <div class="vocab-card" data-vocab-term="message" data-vocab-es="mensaje"><div class="vocab-word">message</div><div class="vocab-es">mensaje</div><div class="vocab-colloc">new message</div><div class="vocab-ex">Open your email message.</div></div>
@@ -187,37 +187,37 @@
           <div class="vocab-card" data-vocab-term="screen" data-vocab-es="pantalla"><div class="vocab-word">screen</div><div class="vocab-es">pantalla</div><div class="vocab-colloc">Account Screen</div><div class="vocab-ex">Close the screen.</div></div>
           <div class="vocab-card" data-vocab-term="user" data-vocab-es="usuario/a"><div class="vocab-word">user</div><div class="vocab-es">usuario/a</div><div class="vocab-colloc">user account</div><div class="vocab-ex">User: ana.soto.</div></div>
           <div class="vocab-card" data-vocab-term="password" data-vocab-es="contraseña"><div class="vocab-word">password</div><div class="vocab-es">contraseña</div><div class="vocab-colloc">active password</div><div class="vocab-ex">Password: active.</div></div>
-          <div class="vocab-card" data-vocab-term="large" data-vocab-es="grande (NO largo)"><div class="vocab-word">large <span style="font-size:0.75rem;color:var(--danger);">(trampa)</span></div><div class="vocab-es">grande (NO largo)</div><div class="vocab-colloc">large room</div><div class="vocab-ex">You are in the large room.</div></div>
+          <div class="vocab-card" data-vocab-term="large" data-vocab-es="grande (NO largo)"><div class="vocab-word">large <span class="ing-u-15">(trampa)</span></div><div class="vocab-es">grande (NO largo)</div><div class="vocab-colloc">large room</div><div class="vocab-ex">You are in the large room.</div></div>
         </div>
-        <div style="margin-top: 12px;">
+        <div class="ing-u-16">
           <button type="button" id="save-all-vocab-btn" class="ctrl-btn">🧠 Guardar las 9 tarjetas en Leitner</button>
-          <span id="save-vocab-status" class="status-bar" style="margin-left: 10px;"></span>
+          <span id="save-vocab-status" class="status-bar ing-u-17"></span>
         </div>
       </section>
 
       <!-- 6. Cierre -->
       <section class="stage-card" aria-labelledby="stage-6">
         <span class="stage-badge">6 · Cierre (2 min) · Resumen en español</span>
-        <h2 id="stage-6" style="margin-top: 4px;">Resume lo leído en una frase</h2>
+        <h2 class="ing-u-5" id="stage-6">Resume lo leído en una frase</h2>
         <label for="summary-input">Escribe en español (1 frase) qué confirma el conjunto de los tres textos:</label>
         <textarea id="summary-input" class="reading-textarea" rows="2" placeholder="Escribe tu resumen en español antes de revelar el modelo..."></textarea>
         <button type="button" class="ctrl-btn" data-reveal-target="summary-model" data-requires-input="summary-input" data-min-chars="12" data-hint-el="summary-hint" data-label-show="👁 Revelar resumen modelo" data-label-hide="Ocultar resumen modelo">👁 Revelar resumen modelo</button>
-        <div id="summary-hint" class="status-bar" style="color:var(--danger);" aria-live="polite"></div>
+        <div id="summary-hint" class="status-bar ing-u-12" aria-live="polite"></div>
         <div id="summary-model" class="model-reveal">
           <strong>Resumen modelo:</strong> Luis Pérez da la bienvenida a Ana al Día 1 en la sala grande (Room 20, escritorio 15), con sesión de 10 a 12 junto a la mentora Camila Rojas, y su cuenta (ana.soto) queda activa para guardar o cerrar la pantalla.
         </div>
       </section>
 
-      <nav aria-label="Navegación entre lecciones" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:20px;">
-        <a class="ctrl-btn" href="u1-l2.html" style="text-decoration:none;">← Anterior: A1 · U1-L2</a>
-        <a class="ctrl-btn" href="../index.html" style="text-decoration:none;font-weight:700;">↺ Volver a A1 · U1-L1</a>
+      <nav class="ing-u-18" aria-label="Navegación entre lecciones">
+        <a class="ctrl-btn ing-u-8" href="u1-l2.html">← Anterior: A1 · U1-L2</a>
+        <a class="ctrl-btn ing-u-19" href="../index.html">↺ Volver a A1 · U1-L1</a>
       </nav>
 
-      <footer class="stage-card" aria-label="Respaldo de progreso de lectura" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;">
+      <footer class="stage-card ing-u-9" aria-label="Respaldo de progreso de lectura">
         <button type="button" id="readbook-export-btn" class="ctrl-btn">💾 Exportar progreso (Inglés)</button>
         <button type="button" id="readbook-import-btn" class="ctrl-btn">📂 Importar progreso (Inglés)</button>
         <input type="file" id="readbook-import-file" accept="application/json,.json" class="sr-only" aria-label="Seleccionar archivo JSON de respaldo de lectura" />
-        <span id="readbook-backup-status" class="status-bar" style="margin-top:0;" aria-live="polite"></span>
+        <span id="readbook-backup-status" class="status-bar ing-u-10" aria-live="polite"></span>
       </footer>
     </article>
   </main>

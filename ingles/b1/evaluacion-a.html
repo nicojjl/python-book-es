@@ -2,7 +2,7 @@
 <html lang="es" data-theme="paper">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nivel B1 · L40 · Evaluación final A</title>
@@ -23,15 +23,15 @@
         <p>En las afirmaciones selecciona también el párrafo de respaldo. Si el texto no permite decidir, marca <em>Not Given</em> y elige «No aparece en el texto». La respuesta y la evidencia deben coincidir para ganar el punto.</p>
       </section>
 
-      <section class="stage-card" aria-labelledby="exam-timer-title" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+      <section class="stage-card ing-u-1" aria-labelledby="exam-timer-title">
         <div>
           <span class="stage-badge">Temporizador orientativo de examen</span>
-          <h2 id="exam-timer-title" style="margin:4px 0 0;font-size:1.35rem;">
+          <h2 class="ing-u-2" id="exam-timer-title">
             <span id="exam-timer-display" data-minutes="30">30:00</span>
-            <span id="exam-timer-status" class="status-bar" style="margin-left:10px;font-weight:400;">Listo (30 min)</span>
+            <span id="exam-timer-status" class="status-bar ing-u-3">Listo (30 min)</span>
           </h2>
         </div>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <div class="ing-u-4">
           <button type="button" id="exam-timer-start" class="ctrl-btn">▶ Iniciar</button>
           <button type="button" id="exam-timer-pause" class="ctrl-btn">⏸ Pausar</button>
           <button type="button" id="exam-timer-reset" class="ctrl-btn">↺ Reiniciar</button>
@@ -256,11 +256,11 @@
         </div>
       </section>
 
-      <footer class="stage-card" aria-label="Respaldo de progreso de lectura" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;">
+      <footer class="stage-card ing-u-9" aria-label="Respaldo de progreso de lectura">
         <button type="button" id="readbook-export-btn" class="ctrl-btn">💾 Exportar progreso (Inglés)</button>
         <button type="button" id="readbook-import-btn" class="ctrl-btn">📂 Importar progreso (Inglés)</button>
         <input type="file" id="readbook-import-file" accept="application/json,.json" class="sr-only" aria-label="Seleccionar archivo JSON de respaldo de lectura" />
-        <span id="readbook-backup-status" class="status-bar" style="margin-top:0;" aria-live="polite"></span>
+        <span id="readbook-backup-status" class="status-bar ing-u-10" aria-live="polite"></span>
       </footer>
     </article>
   </main>

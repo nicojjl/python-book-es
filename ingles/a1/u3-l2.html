@@ -2,7 +2,7 @@
 <html lang="es" data-theme="paper">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lectura en Inglés A1 · U3-L2: Foto de equipo y familia</title>
@@ -39,15 +39,15 @@
       <!-- 1. Calentamiento Leitner -->
       <section class="stage-card" aria-labelledby="stage-1">
         <span class="stage-badge">1 · Calentamiento (3 min) · Repaso Leitner</span>
-        <h2 id="stage-1" style="margin-top: 4px;">Vocabulario de lecciones anteriores</h2>
-        <div id="leitner-warmup-status" class="status-bar" style="margin-top: 0;"></div>
+        <h2 class="ing-u-5" id="stage-1">Vocabulario de lecciones anteriores</h2>
+        <div id="leitner-warmup-status" class="status-bar ing-u-10"></div>
         <div id="leitner-warmup-list" class="leitner-warmup-list"></div>
       </section>
 
       <!-- 2. Pre-lectura -->
       <section class="stage-card" aria-labelledby="stage-2">
         <span class="stage-badge">2 · Pre-lectura (2 min)</span>
-        <h2 id="stage-2" style="margin-top: 4px;">Predice antes de leer</h2>
+        <h2 class="ing-u-5" id="stage-2">Predice antes de leer</h2>
         <label for="pre-read-input">Vas a leer el pie de una foto familiar, la descripción de una foto de equipo y una etiqueta de uniformes. ¿Qué palabras te permiten distinguir a cada persona en una foto?</label>
         <textarea id="pre-read-input" class="reading-textarea" rows="2" placeholder="Ej.: estatura, edad, color de chaqueta o camisa..."></textarea>
         <button type="button" class="ctrl-btn" data-reveal-target="pre-read-model" data-label-show="👁 Ver pistas de pre-lectura" data-label-hide="Ocultar pistas">👁 Ver pistas de pre-lectura</button>
@@ -59,11 +59,11 @@
       <!-- 3. Lectura -->
       <section class="stage-card" aria-labelledby="stage-3">
         <span class="stage-badge">3 · Lectura (8 min) · 9 palabras nuevas + 1 falso amigo</span>
-        <h2 id="stage-3" style="margin-top: 4px;">Pies de foto de familia y equipo</h2>
+        <h2 class="ing-u-5" id="stage-3">Pies de foto de familia y equipo</h2>
         <div class="reading-controls" role="toolbar" aria-label="Controles de lectura">
           <button type="button" id="toggle-clean-reading-btn" class="ctrl-btn" aria-pressed="false">📖 Modo lectura limpia</button>
         </div>
-        <p class="status-bar" style="margin-top: 0;">
+        <p class="status-bar ing-u-10">
           Subrayado punteado = palabra nueva · Subrayado rojo = falso amigo · Subrayado gris = palabra vista antes.
         </p>
 
@@ -100,7 +100,7 @@
       <!-- 4. Comprensión -->
       <section class="stage-card" aria-labelledby="stage-4">
         <span class="stage-badge">4 · Comprensión (6 min) · 5 preguntas</span>
-        <h2 id="stage-4" style="margin-top: 4px;">Comprueba lo que leíste</h2>
+        <h2 class="ing-u-5" id="stage-4">Comprueba lo que leíste</h2>
         <p>En la última pregunta, elige <em>True</em> si el texto confirma la frase, <em>False</em> si la contradice o <em>Not Given</em> si no permite decidir. Selecciona el texto de respaldo o «No aparece en el texto». Los textos A, B y C siguen el orden de lectura.</p>
 
         <fieldset class="quiz-question" data-answer="c">
@@ -150,7 +150,7 @@
       <!-- 5. Vocabulario -->
       <section class="stage-card" aria-labelledby="stage-5">
         <span class="stage-badge">5 · Vocabulario (4 min) · 9 palabras nuevas + 1 falso amigo</span>
-        <h2 id="stage-5" style="margin-top: 4px;">Palabras clave y colocaciones</h2>
+        <h2 class="ing-u-5" id="stage-5">Palabras clave y colocaciones</h2>
         <div class="vocab-grid">
           <div class="vocab-card" data-vocab-term="tall" data-vocab-es="alto / alta"><div class="vocab-word">tall</div><div class="vocab-es">alto / alta</div><div class="vocab-colloc">his father is tall</div><div class="vocab-ex">His father is tall.</div></div>
           <div class="vocab-card" data-vocab-term="young" data-vocab-es="joven"><div class="vocab-word">young</div><div class="vocab-es">joven</div><div class="vocab-colloc">very young</div><div class="vocab-ex">Mateo's sister is very young.</div></div>
@@ -161,32 +161,32 @@
           <div class="vocab-card" data-vocab-term="green" data-vocab-es="verde"><div class="vocab-word">green</div><div class="vocab-es">verde</div><div class="vocab-colloc">green badge</div><div class="vocab-ex">Students have green badges.</div></div>
           <div class="vocab-card" data-vocab-term="black" data-vocab-es="negro / negra"><div class="vocab-word">black</div><div class="vocab-es">negro / negra</div><div class="vocab-colloc">black jacket</div><div class="vocab-ex">He has a black jacket.</div></div>
           <div class="vocab-card" data-vocab-term="white" data-vocab-es="blanco / blanca"><div class="vocab-word">white</div><div class="vocab-es">blanco / blanca</div><div class="vocab-colloc">white shirts</div><div class="vocab-ex">Students have white shirts.</div></div>
-          <div class="vocab-card" data-vocab-term="sensible" data-vocab-es="sensato / razonable (NO sensible)"><div class="vocab-word">sensible <span style="font-size:0.75rem;color:var(--danger);">(trampa)</span></div><div class="vocab-es">sensato / razonable</div><div class="vocab-colloc">kind and sensible</div><div class="vocab-ex">He is kind and sensible.</div></div>
+          <div class="vocab-card" data-vocab-term="sensible" data-vocab-es="sensato / razonable (NO sensible)"><div class="vocab-word">sensible <span class="ing-u-15">(trampa)</span></div><div class="vocab-es">sensato / razonable</div><div class="vocab-colloc">kind and sensible</div><div class="vocab-ex">He is kind and sensible.</div></div>
         </div>
-        <div style="margin-top: 12px;">
+        <div class="ing-u-16">
           <button type="button" id="save-all-vocab-btn" class="ctrl-btn">🧠 Guardar las 10 tarjetas en Leitner</button>
-          <span id="save-vocab-status" class="status-bar" style="margin-left: 10px;"></span>
+          <span id="save-vocab-status" class="status-bar ing-u-17"></span>
         </div>
       </section>
 
       <!-- 6. Cierre -->
       <section class="stage-card" aria-labelledby="stage-6">
         <span class="stage-badge">6 · Cierre (2 min) · Resumen en español</span>
-        <h2 id="stage-6" style="margin-top: 4px;">Resume lo leído en una frase</h2>
+        <h2 class="ing-u-5" id="stage-6">Resume lo leído en una frase</h2>
         <label for="summary-input">Escribe en español (1 frase) cómo se identifican las personas y roles por sus colores:</label>
         <textarea id="summary-input" class="reading-textarea" rows="2" placeholder="Escribe tu resumen en español antes de revelar el modelo..."></textarea>
         <button type="button" class="ctrl-btn" data-reveal-target="summary-model" data-requires-input="summary-input" data-min-chars="12" data-hint-el="summary-hint" data-label-show="👁 Revelar resumen modelo" data-label-hide="Ocultar resumen modelo">👁 Revelar resumen modelo</button>
-        <div id="summary-hint" class="status-bar" style="color:var(--danger);" aria-live="polite"></div>
+        <div id="summary-hint" class="status-bar ing-u-12" aria-live="polite"></div>
         <div id="summary-model" class="model-reveal">
           <strong>Resumen modelo:</strong> En la foto familiar el padre alto de Mateo lleva chaqueta negra y su hermana pequeña camisa roja; en el laboratorio los mentores como Roberto (amable y sensato) visten chaqueta azul, los tutores camisa negra y los estudiantes camisas blancas con credencial verde.
         </div>
       </section>
 
-      <footer class="stage-card" aria-label="Respaldo de progreso de lectura" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;">
+      <footer class="stage-card ing-u-9" aria-label="Respaldo de progreso de lectura">
         <button type="button" id="readbook-export-btn" class="ctrl-btn">💾 Exportar progreso (Inglés)</button>
         <button type="button" id="readbook-import-btn" class="ctrl-btn">📂 Importar progreso (Inglés)</button>
         <input type="file" id="readbook-import-file" accept="application/json,.json" class="sr-only" aria-label="Seleccionar archivo JSON de respaldo de lectura" />
-        <span id="readbook-backup-status" class="status-bar" style="margin-top:0;" aria-live="polite"></span>
+        <span id="readbook-backup-status" class="status-bar ing-u-10" aria-live="polite"></span>
       </footer>
     </article>
   </main>

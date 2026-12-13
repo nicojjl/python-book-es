@@ -2,7 +2,7 @@
 <html lang="es" data-theme="paper">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lectura en Inglés A2 · L26: Repaso Acumulativo 2 (U5–U8)</title>
@@ -36,14 +36,14 @@
 
       <section class="stage-card" aria-labelledby="stage-1">
         <span class="stage-badge">1 · Calentamiento (3 min) · Repaso Leitner</span>
-        <h2 id="stage-1" style="margin-top: 4px;">Vocabulario de lecciones anteriores</h2>
-        <div id="leitner-warmup-status" class="status-bar" style="margin-top: 0;"></div>
+        <h2 class="ing-u-5" id="stage-1">Vocabulario de lecciones anteriores</h2>
+        <div id="leitner-warmup-status" class="status-bar ing-u-10"></div>
         <div id="leitner-warmup-list" class="leitner-warmup-list"></div>
       </section>
 
       <section class="stage-card" aria-labelledby="stage-2">
         <span class="stage-badge">2 · Pre-lectura (2 min)</span>
-        <h2 id="stage-2" style="margin-top: 4px;">Predice antes de leer</h2>
+        <h2 class="ing-u-5" id="stage-2">Predice antes de leer</h2>
         <label for="pre-read-input">Vas a leer una tabla de viaje laboral de Camila y su correo al equipo. ¿Qué columnas de tabla y palabras clave de reembolso conviene escanear primero?</label>
         <textarea id="pre-read-input" class="reading-textarea" rows="2" placeholder="Ej.: check-in, gate, delay, receipt, refund, should..."></textarea>
         <button type="button" class="ctrl-btn" data-reveal-target="pre-read-model" data-label-show="👁 Ver pistas de pre-lectura" data-label-hide="Ocultar pistas">👁 Ver pistas de pre-lectura</button>
@@ -52,11 +52,11 @@
 
       <section class="stage-card" aria-labelledby="stage-3">
         <span class="stage-badge">3 · Lectura (8 min) · Reciclaje A2 U5–U8 (2 palabras nuevas + glosas vistas)</span>
-        <h2 id="stage-3" style="margin-top: 4px;">Viaje de trabajo: tabla de horarios y correo de Camila</h2>
+        <h2 class="ing-u-5" id="stage-3">Viaje de trabajo: tabla de horarios y correo de Camila</h2>
         <div class="reading-controls" role="toolbar" aria-label="Controles de lectura">
           <button type="button" id="toggle-clean-reading-btn" class="ctrl-btn" aria-pressed="false">📖 Modo lectura limpia</button>
         </div>
-        <p class="status-bar" style="margin-top: 0;">
+        <p class="status-bar ing-u-10">
           Subrayado punteado = palabra nueva · Subrayado rojo = falso amigo · Subrayado gris = palabra vista antes.
         </p>
 
@@ -65,11 +65,11 @@
             <div class="microtext-label">Texto 1 · Tabla de itinerario y hotel (U8)</div>
             <div class="microtext-body" lang="en">
               <p><strong>Work Trip Summary · Camila Rojas</strong></p>
-              <table style="width:100%;border-collapse:collapse;font-size:0.9rem;margin:8px 0;">
-                <thead><tr><th style="text-align:left;border-bottom:1px solid var(--border);padding:4px;">Service</th><th style="text-align:left;border-bottom:1px solid var(--border);padding:4px;">Time</th><th style="text-align:left;border-bottom:1px solid var(--border);padding:4px;">Details</th></tr></thead>
+              <table class="ing-u-20">
+                <thead><tr><th class="ing-u-21">Service</th><th class="ing-u-21">Time</th><th class="ing-u-21">Details</th></tr></thead>
                 <tbody>
-                  <tr><td style="padding:4px;">Flight 310</td><td style="padding:4px;">10:40</td><td style="padding:4px;"><button type="button" class="gloss-btn" data-kind="seen" data-term="Gate" data-es="puerta de embarque" data-colloc="Gate 6">Gate</button> 6 · <button type="button" class="gloss-btn" data-kind="seen" data-term="Delay" data-es="retraso" data-colloc="short delay">Delay</button>: 30 min · <button type="button" class="gloss-btn" data-kind="seen" data-term="Boarding" data-es="embarque" data-colloc="boarding">Boarding</button> 10:10</td></tr>
-                  <tr><td style="padding:4px;">Harbor Hotel</td><td style="padding:4px;">15:00</td><td style="padding:4px;"><button type="button" class="gloss-btn" data-kind="seen" data-term="Check-in" data-es="entrada" data-colloc="check-in 15:00">Check-in</button> · <button type="button" class="gloss-btn" data-kind="seen" data-term="Single" data-es="individual" data-colloc="single room">Single</button> · Free <button type="button" class="gloss-btn" data-kind="seen" data-term="breakfast" data-es="desayuno" data-colloc="free breakfast">breakfast</button></td></tr>
+                  <tr><td class="ing-u-22">Flight 310</td><td class="ing-u-22">10:40</td><td class="ing-u-22"><button type="button" class="gloss-btn" data-kind="seen" data-term="Gate" data-es="puerta de embarque" data-colloc="Gate 6">Gate</button> 6 · <button type="button" class="gloss-btn" data-kind="seen" data-term="Delay" data-es="retraso" data-colloc="short delay">Delay</button>: 30 min · <button type="button" class="gloss-btn" data-kind="seen" data-term="Boarding" data-es="embarque" data-colloc="boarding">Boarding</button> 10:10</td></tr>
+                  <tr><td class="ing-u-22">Harbor Hotel</td><td class="ing-u-22">15:00</td><td class="ing-u-22"><button type="button" class="gloss-btn" data-kind="seen" data-term="Check-in" data-es="entrada" data-colloc="check-in 15:00">Check-in</button> · <button type="button" class="gloss-btn" data-kind="seen" data-term="Single" data-es="individual" data-colloc="single room">Single</button> · Free <button type="button" class="gloss-btn" data-kind="seen" data-term="breakfast" data-es="desayuno" data-colloc="free breakfast">breakfast</button></td></tr>
                 </tbody>
               </table>
               <p>Carry-on <button type="button" class="gloss-btn" data-kind="seen" data-term="luggage" data-es="equipaje" data-colloc="carry-on luggage">luggage</button>: 9 kg (not <button type="button" class="gloss-btn" data-kind="seen" data-term="overweight" data-es="con sobrepeso" data-colloc="overweight">overweight</button>). Free <button type="button" class="gloss-btn" data-kind="seen" data-term="shuttle" data-es="bus de traslado" data-colloc="free shuttle">shuttle</button> to hotel every 15 minutes. Keep your boarding pass and hotel card together at check-in.</p>
@@ -89,7 +89,7 @@
 
       <section class="stage-card" aria-labelledby="stage-4">
         <span class="stage-badge">4 · Comprensión (6 min) · 5 preguntas</span>
-        <h2 id="stage-4" style="margin-top: 4px;">Comprueba lo que leíste</h2>
+        <h2 class="ing-u-5" id="stage-4">Comprueba lo que leíste</h2>
 
         <fieldset class="quiz-question" data-answer="b">
           <legend>1. (U8 · Tabla) ¿A qué hora empieza el embarque del vuelo 310?</legend>
@@ -137,33 +137,33 @@
 
       <section class="stage-card" aria-labelledby="stage-5">
         <span class="stage-badge">5 · Vocabulario (4 min) · 2 palabras nuevas + práctica Leitner A2 U5–U8</span>
-        <h2 id="stage-5" style="margin-top: 4px;">Palabras clave y colocaciones</h2>
+        <h2 class="ing-u-5" id="stage-5">Palabras clave y colocaciones</h2>
         <div class="vocab-grid">
           <div class="vocab-card" data-vocab-term="helpful" data-vocab-es="servicial / atento"><div class="vocab-word">helpful</div><div class="vocab-es">servicial / atento</div><div class="vocab-colloc">staff was helpful</div><div class="vocab-ex">The staff was very helpful.</div></div>
           <div class="vocab-card" data-vocab-term="prompt" data-vocab-es="rápido / oportuno"><div class="vocab-word">prompt</div><div class="vocab-es">rápido / oportuno</div><div class="vocab-colloc">prompt refund</div><div class="vocab-ex">Gave me a prompt refund.</div></div>
         </div>
-        <div style="margin-top: 12px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+        <div class="ing-u-11">
           <button type="button" id="save-all-vocab-btn" class="ctrl-btn">🧠 Guardar las 2 tarjetas en Leitner</button>
           <button type="button" class="ctrl-btn" data-practice-leitner>🔁 Practicar tarjetas Leitner A2 U5–U8</button>
-          <span id="save-vocab-status" class="status-bar" style="margin-top:0;"></span>
+          <span id="save-vocab-status" class="status-bar ing-u-10"></span>
         </div>
       </section>
 
       <section class="stage-card" aria-labelledby="stage-6">
         <span class="stage-badge">6 · Cierre (2 min) · Resumen en español</span>
-        <h2 id="stage-6" style="margin-top: 4px;">Resume lo leído en una frase</h2>
+        <h2 class="ing-u-5" id="stage-6">Resume lo leído en una frase</h2>
         <label for="summary-input">Escribe en español (1 frase) integrando el viaje de Camila, su cuidado médico y el reembolso:</label>
         <textarea id="summary-input" class="reading-textarea" rows="2" placeholder="Escribe tu resumen en español antes de revelar el modelo..."></textarea>
         <button type="button" class="ctrl-btn" data-reveal-target="summary-model" data-requires-input="summary-input" data-min-chars="12" data-hint-el="summary-hint" data-label-show="👁 Revelar resumen modelo" data-label-hide="Ocultar resumen modelo">👁 Revelar resumen modelo</button>
-        <div id="summary-hint" class="status-bar" style="color:var(--danger);" aria-live="polite"></div>
+        <div id="summary-hint" class="status-bar ing-u-12" aria-live="polite"></div>
         <div id="summary-model" class="model-reveal"><strong>Resumen modelo:</strong> Camila viaja en el vuelo 310 (puerta 6, embarque 10:10, 9 kg sin sobrepeso) al Harbor Hotel (check-in 15:00), sigue cuidando su dolor de cabeza tras trabajar en la base de datos desde el lunes, y obtuvo un reembolso rápido con su boleta más 10 % de descuento.</div>
       </section>
 
-      <footer class="stage-card" aria-label="Respaldo de progreso de lectura" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;">
+      <footer class="stage-card ing-u-9" aria-label="Respaldo de progreso de lectura">
         <button type="button" id="readbook-export-btn" class="ctrl-btn">💾 Exportar progreso (Inglés)</button>
         <button type="button" id="readbook-import-btn" class="ctrl-btn">📂 Importar progreso (Inglés)</button>
         <input type="file" id="readbook-import-file" accept="application/json,.json" class="sr-only" aria-label="Seleccionar archivo JSON de respaldo de lectura" />
-        <span id="readbook-backup-status" class="status-bar" style="margin-top:0;" aria-live="polite"></span>
+        <span id="readbook-backup-status" class="status-bar ing-u-10" aria-live="polite"></span>
       </footer>
     </article>
   </main>

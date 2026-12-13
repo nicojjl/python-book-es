@@ -9,7 +9,7 @@ export const BASE_URL = "https://nicojjl.github.io/python-book-es/";
 const OG_IMAGE_URL = `${BASE_URL}assets/og-image.png`;
 const OG_IMAGE_ALT = "LibroInteractivo · Cursos para estudiar a tu ritmo";
 
-const CSP_META = `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />`;
+const CSP_META = `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none';" />`;
 const REFERRER_META = `<meta name="referrer" content="strict-origin-when-cross-origin" />`;
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");

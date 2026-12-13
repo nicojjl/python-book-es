@@ -2,7 +2,7 @@
 <html lang="es" data-theme="paper">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lectura en Inglés A1 · L10: Repaso Acumulativo 1 (U1–U3)</title>
@@ -39,15 +39,15 @@
       <!-- 1. Calentamiento Leitner -->
       <section class="stage-card" aria-labelledby="stage-1">
         <span class="stage-badge">1 · Calentamiento (4 min) · Repaso Leitner U1–U3</span>
-        <h2 id="stage-1" style="margin-top: 4px;">Practica tus tarjetas de U1–U3</h2>
-        <div id="leitner-warmup-status" class="status-bar" style="margin-top: 0;"></div>
+        <h2 class="ing-u-5" id="stage-1">Practica tus tarjetas de U1–U3</h2>
+        <div id="leitner-warmup-status" class="status-bar ing-u-10"></div>
         <div id="leitner-warmup-list" class="leitner-warmup-list"></div>
       </section>
 
       <!-- 2. Pre-lectura -->
       <section class="stage-card" aria-labelledby="stage-2">
         <span class="stage-badge">2 · Pre-lectura (2 min)</span>
-        <h2 id="stage-2" style="margin-top: 4px;">Activa lo aprendido en U1–U3</h2>
+        <h2 class="ing-u-5" id="stage-2">Activa lo aprendido en U1–U3</h2>
         <label for="pre-read-input">Vas a leer un correo de bienvenida de equipo, la ficha de una familia visitante y una tarjeta de emergencia en el edificio B. ¿Qué falsos amigos de U1–U3 recuerdas (por ejemplo, <code>library</code>, <code>actually</code>, <code>parents</code>)?</label>
         <textarea id="pre-read-input" class="reading-textarea" rows="2" placeholder="Ej.: library = biblioteca, actually = en realidad, parents = padres..."></textarea>
         <button type="button" class="ctrl-btn" data-reveal-target="pre-read-model" data-label-show="👁 Ver lista rápida U1–U3" data-label-hide="Ocultar lista">👁 Ver lista rápida U1–U3</button>
@@ -59,11 +59,11 @@
       <!-- 3. Lectura -->
       <section class="stage-card" aria-labelledby="stage-3">
         <span class="stage-badge">3 · Lectura (8 min) · Reciclaje U1–U3 (2 palabras nuevas + glosas vistas)</span>
-        <h2 id="stage-3" style="margin-top: 4px;">Día de puertas abiertas en el Central Tech Hub</h2>
+        <h2 class="ing-u-5" id="stage-3">Día de puertas abiertas en el Central Tech Hub</h2>
         <div class="reading-controls" role="toolbar" aria-label="Controles de lectura">
           <button type="button" id="toggle-clean-reading-btn" class="ctrl-btn" aria-pressed="false">📖 Modo lectura limpia</button>
         </div>
-        <p class="status-bar" style="margin-top: 0;">
+        <p class="status-bar ing-u-10">
           Subrayado gris = palabra vista en U1–U3 (consulta suave) · Subrayado punteado = palabra nueva (solo 2).
         </p>
 
@@ -100,7 +100,7 @@
       <!-- 4. Comprensión -->
       <section class="stage-card" aria-labelledby="stage-4">
         <span class="stage-badge">4 · Comprensión mixta (6 min) · 5 preguntas U1–U3</span>
-        <h2 id="stage-4" style="margin-top: 4px;">Comprueba tu dominio de U1–U3</h2>
+        <h2 class="ing-u-5" id="stage-4">Comprueba tu dominio de U1–U3</h2>
 
         <fieldset class="quiz-question" data-answer="c">
           <legend>1. (U1 · Escaneo y falso amigo) En el Texto A, ¿qué espacio está abierto en el piso 2?</legend>
@@ -149,36 +149,36 @@
       <!-- 5. Vocabulario -->
       <section class="stage-card" aria-labelledby="stage-5">
         <span class="stage-badge">5 · Vocabulario (3 min) · 2 palabras nuevas + práctica Leitner U1–U3</span>
-        <h2 id="stage-5" style="margin-top: 4px;">Cierre de vocabulario U1–U3</h2>
+        <h2 class="ing-u-5" id="stage-5">Cierre de vocabulario U1–U3</h2>
         <div class="vocab-grid">
           <div class="vocab-card" data-vocab-term="ready" data-vocab-es="listo / preparado"><div class="vocab-word">ready</div><div class="vocab-es">listo / preparado</div><div class="vocab-colloc">team is ready</div><div class="vocab-ex">Our Python team is ready on Floor 2.</div></div>
           <div class="vocab-card" data-vocab-term="together" data-vocab-es="juntos / juntas"><div class="vocab-word">together</div><div class="vocab-es">juntos / juntas</div><div class="vocab-colloc">study together</div><div class="vocab-ex">Camila and her sister study together.</div></div>
         </div>
-        <div style="margin-top: 12px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+        <div class="ing-u-11">
           <button type="button" id="save-all-vocab-btn" class="ctrl-btn">🧠 Guardar las 2 tarjetas nuevas en Leitner</button>
           <button type="button" class="ctrl-btn" data-practice-leitner>🔁 Practicar tarjetas Leitner de U1–U3</button>
-          <span id="save-vocab-status" class="status-bar" style="margin-top:0;"></span>
+          <span id="save-vocab-status" class="status-bar ing-u-10"></span>
         </div>
       </section>
 
       <!-- 6. Cierre -->
       <section class="stage-card" aria-labelledby="stage-6">
         <span class="stage-badge">6 · Cierre (2 min) · Resumen integrador en español</span>
-        <h2 id="stage-6" style="margin-top: 4px;">Resume los tres textos en una frase</h2>
+        <h2 class="ing-u-5" id="stage-6">Resume los tres textos en una frase</h2>
         <label for="summary-input">Escribe en español (1 frase) integrando qué ocurre en el día de puertas abiertas del Edificio B:</label>
         <textarea id="summary-input" class="reading-textarea" rows="2" placeholder="Escribe tu resumen en español antes de revelar el modelo..."></textarea>
         <button type="button" class="ctrl-btn" data-reveal-target="summary-model" data-requires-input="summary-input" data-min-chars="12" data-hint-el="summary-hint" data-label-show="👁 Revelar resumen modelo" data-label-hide="Ocultar resumen modelo">👁 Revelar resumen modelo</button>
-        <div id="summary-hint" class="status-bar" style="color:var(--danger);" aria-live="polite"></div>
+        <div id="summary-hint" class="status-bar ing-u-12" aria-live="polite"></div>
         <div id="summary-model" class="model-reveal">
           <strong>Resumen modelo:</strong> En el día familiar del Edificio B (piso 2, biblioteca digital abierta y Wi-Fi gratis), los padres de Camila llegan desde Valparaíso mientras Camila y su hermana estudian juntas en el escritorio 12 con credenciales verdes (excluyendo Lab 1) y el teléfono de su madre como contacto de emergencia.
         </div>
       </section>
 
-      <footer class="stage-card" aria-label="Respaldo de progreso de lectura" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;">
+      <footer class="stage-card ing-u-9" aria-label="Respaldo de progreso de lectura">
         <button type="button" id="readbook-export-btn" class="ctrl-btn">💾 Exportar progreso (Inglés)</button>
         <button type="button" id="readbook-import-btn" class="ctrl-btn">📂 Importar progreso (Inglés)</button>
         <input type="file" id="readbook-import-file" accept="application/json,.json" class="sr-only" aria-label="Seleccionar archivo JSON de respaldo de lectura" />
-        <span id="readbook-backup-status" class="status-bar" style="margin-top:0;" aria-live="polite"></span>
+        <span id="readbook-backup-status" class="status-bar ing-u-10" aria-live="polite"></span>
       </footer>
     </article>
   </main>

@@ -2,7 +2,7 @@
 <html lang="es" data-theme="paper">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lectura en Inglés B1 · U3-L2: Carta de presentación universitaria</title>
@@ -36,14 +36,14 @@
 
       <section class="stage-card" aria-labelledby="stage-1">
         <span class="stage-badge">1 · Calentamiento (3 min) · Repaso Leitner</span>
-        <h2 id="stage-1" style="margin-top: 4px;">Vocabulario de lecciones anteriores</h2>
-        <div id="leitner-warmup-status" class="status-bar" style="margin-top: 0;"></div>
+        <h2 class="ing-u-5" id="stage-1">Vocabulario de lecciones anteriores</h2>
+        <div id="leitner-warmup-status" class="status-bar ing-u-10"></div>
         <div id="leitner-warmup-list" class="leitner-warmup-list"></div>
       </section>
 
       <section class="stage-card" aria-labelledby="stage-2">
         <span class="stage-badge">2 · Pre-lectura (2 min)</span>
-        <h2 id="stage-2" style="margin-top: 4px;">Predice antes de leer</h2>
+        <h2 class="ing-u-5" id="stage-2">Predice antes de leer</h2>
         <label for="pre-read-input">En una carta de presentación, ¿por qué conviene incluir un ejemplo concreto de proyecto en lugar de solo adjetivos generales?</label>
         <textarea id="pre-read-input" class="reading-textarea" rows="2" placeholder="Escribe tu predicción en español..."></textarea>
         <button type="button" class="ctrl-btn" data-reveal-target="pre-read-model" data-label-show="👁 Ver pista de estrategia" data-label-hide="Ocultar pista">👁 Ver pista de estrategia</button>
@@ -52,7 +52,7 @@
 
       <section class="stage-card" aria-labelledby="stage-3">
         <span class="stage-badge">3 · Lectura guiada (12 min) · Glosas escalonadas EN → ES</span>
-        <h2 id="stage-3" style="margin-top: 4px;">Lee primero en inglés; usa la pista EN antes de revelar español</h2>
+        <h2 class="ing-u-5" id="stage-3">Lee primero en inglés; usa la pista EN antes de revelar español</h2>
         <div class="reading-controls" role="toolbar" aria-label="Controles de lectura">
           <button type="button" id="toggle-clean-reading-btn" class="ctrl-btn" aria-pressed="false">📖 Modo lectura limpia</button>
           <span class="legend-chip"><span class="dot dot-new"></span> Nueva</span>
@@ -73,7 +73,7 @@
 
       <section class="stage-card" aria-labelledby="stage-4">
         <span class="stage-badge">4 · Comprensión lectora (6 min) · Incluye True / False / Not Given + Evidencia</span>
-        <h2 id="stage-4" style="margin-top: 4px;">Responde las 5 preguntas (en la 5 selecciona también el párrafo o cita de respaldo)</h2>
+        <h2 class="ing-u-5" id="stage-4">Responde las 5 preguntas (en la 5 selecciona también el párrafo o cita de respaldo)</h2>
         <div class="quiz-box">
         <fieldset class="quiz-question" data-answer="a">
           <legend>1. ¿Qué combinación tiene la formación académica de Nicolás?</legend>
@@ -114,16 +114,16 @@
           <label class="quiz-option" data-feedback="Sí se indica explícitamente que aún la está escribiendo."><input type="radio" name="q5" value="c" /> Not Given</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
-          <div style="margin-top: 12px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+          <div class="ing-u-27">
             <button type="button" id="check-quiz-btn" class="ctrl-btn">✓ Comprobar respuestas</button>
-            <span id="quiz-summary" class="status-bar" style="margin-top:0;" aria-live="polite"></span>
+            <span id="quiz-summary" class="status-bar ing-u-10" aria-live="polite"></span>
           </div>
         </div>
       </section>
 
       <section class="stage-card" aria-labelledby="stage-5">
         <span class="stage-badge">5 · Vocabulario clave y gramática receptiva (3 min)</span>
-        <h2 id="stage-5" style="margin-top: 4px;">Tarjetas para tu repaso espaciado</h2>
+        <h2 class="ing-u-5" id="stage-5">Tarjetas para tu repaso espaciado</h2>
         <p>Nota cómo <code>role that your lab advertised</code>, <code>files which any classmate could test</code> y <code>peers who were building</code> dan precisión profesional a una carta.</p>
         <div class="vocab-grid">
           <div class="vocab-card" data-vocab-term="applicant" data-vocab-es="postulante / solicitante"><div class="vocab-word">applicant</div><div class="vocab-es">postulante / solicitante</div><div class="vocab-colloc">strong applicant</div><div class="vocab-ex">Each applicant sends a cover letter.</div></div>
@@ -134,29 +134,29 @@
           <div class="vocab-card" data-vocab-term="thesis" data-vocab-es="tesis / memoria"><div class="vocab-word">thesis</div><div class="vocab-es">tesis / memoria</div><div class="vocab-colloc">final thesis</div><div class="vocab-ex">He is writing his final thesis.</div></div>
           <div class="vocab-card" data-vocab-term="contribute" data-vocab-es="contribuir / aportar"><div class="vocab-word">contribute</div><div class="vocab-es">contribuir / aportar</div><div class="vocab-colloc">contribute immediately</div><div class="vocab-ex">I can contribute to your project.</div></div>
           <div class="vocab-card" data-vocab-term="enclose" data-vocab-es="adjuntar / incluir"><div class="vocab-word">enclose</div><div class="vocab-es">adjuntar / incluir</div><div class="vocab-colloc">enclose my CV</div><div class="vocab-ex">I enclose my CV and portfolio.</div></div>
-          <div class="vocab-card" data-vocab-term="success" data-vocab-es="éxito / logro (NO suceso)"><div class="vocab-word">success <span style="font-size:0.75rem;color:var(--danger);">(trampa)</span></div><div class="vocab-es">éxito / logro (NO suceso)</div><div class="vocab-colloc">real success</div><div class="vocab-ex">The test was a clear success.</div></div>
+          <div class="vocab-card" data-vocab-term="success" data-vocab-es="éxito / logro (NO suceso)"><div class="vocab-word">success <span class="ing-u-15">(trampa)</span></div><div class="vocab-es">éxito / logro (NO suceso)</div><div class="vocab-colloc">real success</div><div class="vocab-ex">The test was a clear success.</div></div>
         </div>
-        <div style="margin-top: 12px;">
+        <div class="ing-u-16">
           <button type="button" id="save-all-vocab-btn" class="ctrl-btn">🧠 Guardar las 9 tarjetas en Leitner</button>
-          <span id="save-vocab-status" class="status-bar" style="margin-left: 10px;"></span>
+          <span id="save-vocab-status" class="status-bar ing-u-17"></span>
         </div>
       </section>
 
       <section class="stage-card" aria-labelledby="stage-6">
         <span class="stage-badge">6 · Cierre (2 min) · Resumen en español</span>
-        <h2 id="stage-6" style="margin-top: 4px;">Resume lo leído en una frase</h2>
+        <h2 class="ing-u-5" id="stage-6">Resume lo leído en una frase</h2>
         <label for="summary-input">Resume en español (1 frase) por qué Nicolás es un buen candidato para el laboratorio de energía:</label>
         <textarea id="summary-input" class="reading-textarea" rows="2" placeholder="Escribe tu resumen en español antes de revelar el modelo..."></textarea>
         <button type="button" class="ctrl-btn" data-reveal-target="summary-model" data-requires-input="summary-input" data-min-chars="12" data-hint-el="summary-hint" data-label-show="👁 Revelar resumen modelo" data-label-hide="Ocultar resumen modelo">👁 Revelar resumen modelo</button>
-        <div id="summary-hint" class="status-bar" style="color:var(--danger);" aria-live="polite"></div>
+        <div id="summary-hint" class="status-bar ing-u-12" aria-live="polite"></div>
         <div id="summary-model" class="model-reveal"><strong>Resumen modelo:</strong> Nicolás combina ingeniería eléctrica y Python, ya redujo 30 % los errores de datos en un proyecto eólico, escribe su tesis sobre baterías costeras y adjunta su CV y GitHub.</div>
       </section>
 
-      <footer class="stage-card" aria-label="Respaldo de progreso de lectura" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;">
+      <footer class="stage-card ing-u-9" aria-label="Respaldo de progreso de lectura">
         <button type="button" id="readbook-export-btn" class="ctrl-btn">💾 Exportar progreso (Inglés)</button>
         <button type="button" id="readbook-import-btn" class="ctrl-btn">📂 Importar progreso (Inglés)</button>
         <input type="file" id="readbook-import-file" accept="application/json,.json" class="sr-only" aria-label="Seleccionar archivo JSON de respaldo de lectura" />
-        <span id="readbook-backup-status" class="status-bar" style="margin-top:0;" aria-live="polite"></span>
+        <span id="readbook-backup-status" class="status-bar ing-u-10" aria-live="polite"></span>
       </footer>
     </article>
   </main>

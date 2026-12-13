@@ -768,6 +768,12 @@
       importInput.addEventListener("change", () => {
         const file = importInput.files && importInput.files[0];
         if (!file) return;
+        if (typeof file.size === "number" && file.size > 2 * 1024 * 1024) {
+          if (typeof window !== "undefined" && typeof window.alert === "function") {
+            window.alert("No se pudo importar el respaldo: el archivo supera el límite máximo permitido (2 MB).");
+          }
+          return;
+        }
         const reader = new FileReader();
         reader.onload = async () => {
           const raw = String(reader.result || "");

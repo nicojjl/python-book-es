@@ -2,7 +2,7 @@
 <html lang="es" data-theme="paper">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lectura en Inglés A1 · L30: Evaluación Final (Versión B paralela)</title>
@@ -32,15 +32,15 @@
       </section>
 
       <!-- Temporizador orientativo de 20 minutos -->
-      <section class="stage-card" aria-labelledby="exam-timer-title" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+      <section class="stage-card ing-u-1" aria-labelledby="exam-timer-title">
         <div>
           <span class="stage-badge">Temporizador orientativo de examen</span>
-          <h2 id="exam-timer-title" style="margin:4px 0 0;font-size:1.35rem;">
+          <h2 class="ing-u-2" id="exam-timer-title">
             <span id="exam-timer-display" data-minutes="20">20:00</span>
-            <span id="exam-timer-status" class="status-bar" style="margin-left:10px;font-weight:400;">Listo (20 min)</span>
+            <span id="exam-timer-status" class="status-bar ing-u-3">Listo (20 min)</span>
           </h2>
         </div>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <div class="ing-u-4">
           <button type="button" id="exam-timer-start" class="ctrl-btn">▶ Iniciar</button>
           <button type="button" id="exam-timer-pause" class="ctrl-btn">⏸ Pausar</button>
           <button type="button" id="exam-timer-reset" class="ctrl-btn">↺ Reiniciar</button>
@@ -50,7 +50,7 @@
       <!-- Lectura (2 textos inéditos, sin glosas) -->
       <section class="stage-card" aria-labelledby="exam-texts-title">
         <span class="stage-badge">Parte 1 · Lectura sin glosas (2 textos inéditos)</span>
-        <h2 id="exam-texts-title" style="margin-top:4px;">Lee ambos textos con atención</h2>
+        <h2 class="ing-u-5" id="exam-texts-title">Lee ambos textos con atención</h2>
 
         <div class="microtexts-grid">
           <div class="microtext-card">
@@ -76,7 +76,7 @@
       <!-- Preguntas (10 preguntas, umbral 80%) -->
       <section class="stage-card" aria-labelledby="exam-quiz-title">
         <span class="stage-badge">Parte 2 · 10 preguntas de comprensión (aprobación >= 8/10)</span>
-        <h2 id="exam-quiz-title" style="margin-top:4px;">Responde y comprueba tu puntaje</h2>
+        <h2 class="ing-u-5" id="exam-quiz-title">Responde y comprueba tu puntaje</h2>
 
         <fieldset class="quiz-question" data-answer="a">
           <legend>1. (Falso amigo · Texto 1) ¿Qué objeto de color verde hay en la sala de estar de Clara?</legend>
@@ -161,25 +161,25 @@
         <button type="button" id="check-quiz-btn" class="ctrl-btn" data-exam-mode="true" data-pass-threshold="0.8">✓ Finalizar y comprobar evaluación (B)</button>
         <div id="quiz-summary" class="status-bar" aria-live="polite"></div>
 
-        <div id="exam-next-actions" style="margin-top:14px;">
+        <div class="ing-u-6" id="exam-next-actions">
           <div id="exam-pass-box" class="diag-result-box hidden">
             <strong>🎓 ¡Felicitaciones! Aprobaste el Nivel A1 (Versión B).</strong>
-            <p style="margin:6px 0 10px;">Alcanzaste el umbral del 80 % sin glosas. Has completado las 30 lecciones del Nivel A1 y estás listo para <strong>Nivel A2 · Unidad 1</strong>.</p>
+            <p class="ing-u-7">Alcanzaste el umbral del 80 % sin glosas. Has completado las 30 lecciones del Nivel A1 y estás listo para <strong>Nivel A2 · Unidad 1</strong>.</p>
             <a class="ctrl-btn" href="#ingles-a2-u1-l1">Continuar a Nivel A2 · Unidad 1 →</a>
           </div>
           <div id="exam-retry-box" class="diag-result-box hidden">
             <strong>🔁 Aún no alcanzas el 80 % (mínimo 8/10).</strong>
-            <p style="margin:6px 0 10px;">Repasa los temas donde fallaste en Repaso 1 y Repaso 2, practica tu mazo Leitner y vuelve a intentarlo en la Versión A.</p>
-            <a href="#ingles-a1-evaluacion-a" class="ctrl-btn" style="text-decoration:none;">↺ Volver a Evaluación Final A1 (Versión A) →</a>
+            <p class="ing-u-7">Repasa los temas donde fallaste en Repaso 1 y Repaso 2, practica tu mazo Leitner y vuelve a intentarlo en la Versión A.</p>
+            <a href="#ingles-a1-evaluacion-a" class="ctrl-btn ing-u-8">↺ Volver a Evaluación Final A1 (Versión A) →</a>
           </div>
         </div>
       </section>
 
-      <footer class="stage-card" aria-label="Respaldo de progreso de lectura" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;">
+      <footer class="stage-card ing-u-9" aria-label="Respaldo de progreso de lectura">
         <button type="button" id="readbook-export-btn" class="ctrl-btn">💾 Exportar progreso (Inglés)</button>
         <button type="button" id="readbook-import-btn" class="ctrl-btn">📂 Importar progreso (Inglés)</button>
         <input type="file" id="readbook-import-file" accept="application/json,.json" class="sr-only" aria-label="Seleccionar archivo JSON de respaldo de lectura" />
-        <span id="readbook-backup-status" class="status-bar" style="margin-top:0;" aria-live="polite"></span>
+        <span id="readbook-backup-status" class="status-bar ing-u-10" aria-live="polite"></span>
       </footer>
     </article>
   </main>
