@@ -58,3 +58,18 @@ Se reproducen los discursos o selecciones en su inglés histórico. Los ensayos 
 - **Versión:** 6.0.1 (incluye `@open-spaced-repetition/srs-kit` 1.0.1 empaquetado).
 - **Licencia:** MIT (`ts-fsrs`) y BSD-3-Clause (`@open-spaced-repetition/srs-kit`).
 - **Uso:** planificador FSRS en el navegador para el módulo de tarjetas de repaso (`ingles/js/anki-scheduler.js`).
+
+### fflate (`ingles/js/vendor/fflate.umd.js`)
+- **Versión:** 0.8.2.
+- **Licencia:** MIT.
+- **Uso:** descompresión ZIP en el navegador para importar paquetes `.apkg` (`ingles/js/anki-apkg.js`).
+
+### fzstd (`ingles/js/vendor/fzstd.umd.js`)
+- **Versión:** 0.1.1.
+- **Licencia:** MIT.
+- **Uso:** descompresión Zstandard en el navegador para paquetes `.apkg` modernos `collection.anki21b` (`ingles/js/anki-apkg.js`).
+
+### sql.js (`ingles/js/vendor/sql-wasm.js`, `ingles/js/vendor/sql-wasm.wasm`)
+- **Versión:** 1.12.0.
+- **Licencia:** MIT (SQLite en dominio público compilado a WebAssembly).
+- **Uso:** lectura local de bases SQLite dentro de paquetes `.apkg` en Web Worker (`ingles/js/anki-worker.js`).

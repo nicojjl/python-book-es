@@ -471,3 +471,134 @@ body {
     border: 1px solid ButtonText;
   }
 }
+
+.anki-import-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.anki-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.anki-progress-wrap {
+  background: var(--code-card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.anki-progress-text {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+  color: var(--fg);
+}
+
+.anki-progress-bar {
+  width: 100%;
+  height: 10px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.anki-progress-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.2s ease;
+}
+
+.anki-preview-card {
+  background: var(--code-card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.15rem 1.25rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow);
+}
+
+.anki-preview-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+
+.anki-preview-warn {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn);
+  border-radius: 8px;
+  padding: 0.75rem 0.9rem;
+  margin: 0.75rem 0;
+  font-size: 0.92rem;
+}
+
+.anki-preview-warn ul {
+  margin: 0.35rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.anki-preview-samples {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 1rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.anki-preview-sample {
+  background: var(--callout-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.92rem;
+}
+
+.anki-cloze-blank {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.anki-cloze-answer {
+  font-weight: 700;
+  background: var(--callout-bg);
+  border-bottom: 2px solid var(--accent);
+  padding: 0 0.25rem;
+  border-radius: 4px;
+}
+
+.anki-hint {
+  color: var(--fg-muted);
+  font-size: 0.92rem;
+}
+
+.anki-card-media {
+  margin-top: 0.85rem;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.anki-card-media audio {
+  width: 100%;
+  max-width: 360px;
+}
+
+.anki-card-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  display: block;
+  margin: 0.5rem auto;
+}

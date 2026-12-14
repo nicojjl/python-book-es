@@ -112,6 +112,74 @@
     return node;
   }
 
+
+  const SAFE_HTML_TAGS = new Set([
+    "B", "STRONG", "I", "EM", "U", "SUB", "SUP", "BR", "P", "DIV", "SPAN",
+    "UL", "OL", "LI", "CODE", "PRE", "BLOCKQUOTE", "IMG", "HR",
+  ]);
+  const SAFE_CLASSES = new Set(["anki-cloze-blank", "anki-cloze-answer", "anki-hint"]);
+
+  function appendSafeNodes(doc, srcNode, targetNode, mediaUrlMap) {
+    if (!srcNode || !srcNode.childNodes) return;
+    for (const child of Array.from(srcNode.childNodes)) {
+      if (child.nodeType === 3) {
+        targetNode.appendChild(doc.createTextNode(child.textContent || ""));
+      } else if (child.nodeType === 1) {
+        const tag = String(child.tagName || "").toUpperCase();
+        if (tag === "SCRIPT" || tag === "STYLE" || tag === "IFRAME" || tag === "OBJECT" || tag === "EMBED" || tag === "SVG") {
+          continue;
+        }
+        if (!SAFE_HTML_TAGS.has(tag)) {
+          appendSafeNodes(doc, child, targetNode, mediaUrlMap);
+          continue;
+        }
+        const cleanEl = doc.createElement(tag.toLowerCase());
+        const rawClass = typeof child.getAttribute === "function" ? child.getAttribute("class") : "";
+        if (rawClass) {
+          const allowedCls = rawClass.split(/\s+/).filter((c) => SAFE_CLASSES.has(c));
+          if (allowedCls.length) cleanEl.className = allowedCls.join(" ");
+        }
+        if (tag === "IMG") {
+          const mediaId = typeof child.getAttribute === "function" ? child.getAttribute("data-anki-media") : "";
+          const resolvedUrl = mediaId && mediaUrlMap ? mediaUrlMap.get(mediaId) : "";
+          if (!resolvedUrl) continue;
+          cleanEl.setAttribute("src", resolvedUrl);
+          const alt = (typeof child.getAttribute === "function" && child.getAttribute("alt")) || "Imagen de tarjeta";
+          cleanEl.setAttribute("alt", alt);
+          targetNode.appendChild(cleanEl);
+          continue;
+        }
+        appendSafeNodes(doc, child, cleanEl, mediaUrlMap);
+        targetNode.appendChild(cleanEl);
+      }
+    }
+  }
+
+  function renderSafeRichContent(doc, win, html, mediaUrlMap, className) {
+    const container = doc.createElement("div");
+    container.className = className ? `anki-card-content ${className}` : "anki-card-content";
+    const text = String(html || "");
+    if (!text) return container;
+    if (!/[<>]/.test(text)) {
+      container.textContent = text;
+      return container;
+    }
+    const ParserCtor = (win && win.DOMParser) || (typeof DOMParser !== "undefined" ? DOMParser : null);
+    if (ParserCtor) {
+      try {
+        const parsed = new ParserCtor().parseFromString(text, "text/html");
+        if (parsed && parsed.body) {
+          appendSafeNodes(doc, parsed.body, container, mediaUrlMap);
+          return container;
+        }
+      } catch {
+        // Fallback a texto plano abajo
+      }
+    }
+    container.textContent = text.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    return container;
+  }
+
   function applyTheme(doc, themeVal, storage) {
     const valid = ["paper", "light", "coal", "ayu"].includes(themeVal) ? themeVal : "paper";
     if (doc && doc.documentElement) {
@@ -132,6 +200,8 @@
     storage = defaultStorage,
     nowFn = () => Date.now(),
     dbName = ankiDB.DB_NAME,
+    workerFactory = null,
+    parseApkgFn = null,
   } = {}) {
     const rootEl = doc.getElementById("anki-app");
     if (!rootEl) throw new Error("Falta #anki-app en el documento");
@@ -153,7 +223,12 @@
       undoStack: [],
       sessionStats: { reviewed: 0, ratings: { 1: 0, 2: 0, 3: 0, 4: 0 } },
       errorMsg: "",
+      infoMsg: "",
       busy: false,
+      importProgress: null,
+      pendingImport: null,
+      mediaUrls: new Map(),
+      activeCardMediaUrls: new Map(),
     };
 
     function announce(msg) {
@@ -266,7 +341,11 @@
         now
       );
       state.view = state.currentPick ? "study" : "summary";
-      render();
+      if (state.currentPick) {
+        Promise.resolve(loadCardMediaUrls(state.currentPick.card)).then(() => render());
+      } else {
+        render();
+      }
     }
 
     function revealAnswer() {
@@ -325,6 +404,8 @@
           now
         );
         state.view = state.currentPick ? "study" : "summary";
+        if (state.currentPick) await loadCardMediaUrls(state.currentPick.card);
+        else revokeActiveMediaUrls();
         announce(state.currentPick ? "Tarjeta calificada." : "Sesión completada.");
       } catch (err) {
         state.errorMsg = err && err.message ? err.message : "No se pudo guardar el repaso.";
@@ -374,6 +455,7 @@
             bucket: undone.restoredState.state === "new" ? "new" : "review",
           };
           state.revealed = false;
+          await loadCardMediaUrls(restoredCard);
           state.view = "study";
         }
         announce("Última respuesta deshecha.");
@@ -386,6 +468,7 @@
     }
 
     function backToDecks() {
+      revokeActiveMediaUrls();
       state.view = "decks";
       state.activeDeckId = null;
       state.currentPick = null;
@@ -397,7 +480,181 @@
       render();
     }
 
+
+    function revokeActiveMediaUrls() {
+      const urlApi = (win && win.URL) || (typeof URL !== "undefined" ? URL : null);
+      if (urlApi && typeof urlApi.revokeObjectURL === "function") {
+        for (const u of state.activeCardMediaUrls.values()) {
+          try { urlApi.revokeObjectURL(u); } catch {}
+        }
+      }
+      state.activeCardMediaUrls.clear();
+    }
+
+    async function loadCardMediaUrls(card) {
+      revokeActiveMediaUrls();
+      if (!card || !state.db) return;
+      const urlApi = (win && win.URL) || (typeof URL !== "undefined" ? URL : null);
+      if (!urlApi || typeof urlApi.createObjectURL !== "function") return;
+      const ids = [];
+      if (card.audioRef) ids.push(card.audioRef);
+      if (Array.isArray(card.imageRefs)) ids.push(...card.imageRefs);
+      for (const mediaId of [...new Set(ids)]) {
+        try {
+          const rec = await state.db.getMedia(mediaId);
+          if (rec && rec.blob && typeof Blob !== "undefined" && rec.blob instanceof Blob) {
+            state.activeCardMediaUrls.set(mediaId, urlApi.createObjectURL(rec.blob));
+          }
+        } catch {
+          // Ignorar medio faltante
+        }
+      }
+    }
+
+    function runApkgWorker(buffer, fileName) {
+      if (typeof parseApkgFn === "function") {
+        return parseApkgFn(buffer, {
+          fileName,
+          onProgress: (prog) => {
+            state.importProgress = prog;
+            render();
+          },
+        });
+      }
+      const WorkerCtor =
+        typeof workerFactory === "function"
+          ? workerFactory
+          : win && typeof win.Worker === "function"
+            ? (url) => new win.Worker(url)
+            : typeof Worker === "function"
+              ? (url) => new Worker(url)
+              : null;
+      if (!WorkerCtor) {
+        return Promise.reject(new Error("Web Worker no disponible en este navegador."));
+      }
+      return new Promise((resolve, reject) => {
+        const worker = WorkerCtor("../js/anki-worker.js");
+        worker.addEventListener("message", (ev) => {
+          const msg = ev && ev.data ? ev.data : {};
+          if (msg.type === "progress") {
+            state.importProgress = {
+              stage: msg.stage,
+              percent: msg.percent,
+              message: msg.message,
+            };
+            render();
+          } else if (msg.type === "result") {
+            if (typeof worker.terminate === "function") worker.terminate();
+            resolve(msg.result);
+          } else if (msg.type === "error") {
+            if (typeof worker.terminate === "function") worker.terminate();
+            reject(new Error(msg.message || "Error al importar .apkg."));
+          }
+        });
+        worker.addEventListener("error", (err) => {
+          if (typeof worker.terminate === "function") worker.terminate();
+          reject(new Error((err && err.message) || "Error inesperado en el Web Worker."));
+        });
+        const transfer = buffer instanceof ArrayBuffer ? [buffer] : [];
+        worker.postMessage({ type: "parse_apkg", buffer, fileName }, transfer);
+      });
+    }
+
+    async function startApkgImport(file) {
+      if (!file || state.busy) return;
+      state.busy = true;
+      state.errorMsg = "";
+      state.infoMsg = "";
+      state.pendingImport = null;
+      state.importProgress = { stage: "read", percent: 5, message: `Leyendo ${file.name || "archivo.apkg"}...` };
+      render();
+
+      try {
+        const buffer = typeof file.arrayBuffer === "function"
+          ? await file.arrayBuffer()
+          : file.buffer || file;
+        const parsed = await runApkgWorker(buffer, file.name || "mazo.apkg");
+        state.pendingImport = parsed;
+        state.importProgress = null;
+        announce(`Vista previa lista para ${parsed.preview.deckTitle}.`);
+      } catch (err) {
+        state.importProgress = null;
+        state.pendingImport = null;
+        state.errorMsg = err && err.message ? err.message : "No se pudo leer el archivo .apkg.";
+        announce(state.errorMsg);
+      } finally {
+        state.busy = false;
+        render();
+      }
+    }
+
+    async function confirmApkgImport() {
+      if (!state.pendingImport || state.busy) return;
+      state.busy = true;
+      state.errorMsg = "";
+      try {
+        const pending = state.pendingImport;
+        const res = await state.db.upsertDeckContent(
+          {
+            deck: pending.deck,
+            notes: pending.notes,
+            cards: pending.cards,
+            media: pending.media,
+            replaceContent: true,
+          },
+          nowFn()
+        );
+        await loadPersistentState();
+        state.pendingImport = null;
+        state.infoMsg =
+          res.preservedProgressCount > 0
+            ? `Mazo "${res.deck.title}" actualizado (${res.cardsCount} tarjetas, ${res.preservedProgressCount} con progreso conservado).`
+            : `Mazo "${res.deck.title}" importado (${res.cardsCount} tarjetas).`;
+        announce(state.infoMsg);
+      } catch (err) {
+        state.errorMsg = err && err.message ? err.message : "Error al guardar el mazo importado.";
+        announce(state.errorMsg);
+      } finally {
+        state.busy = false;
+        render();
+      }
+    }
+
+    function cancelApkgImport() {
+      state.pendingImport = null;
+      state.importProgress = null;
+      state.errorMsg = "";
+      announce("Importación cancelada.");
+      render();
+    }
+
     function renderDecksView() {
+      const fileInput = el("input", {
+        id: "anki-apkg-input",
+        type: "file",
+        accept: ".apkg,.zip",
+        className: "anki-file-input",
+        disabled: state.busy,
+      });
+      fileInput.addEventListener("change", () => {
+        const file = fileInput.files && fileInput.files[0];
+        if (file) startApkgImport(file);
+        fileInput.value = "";
+      });
+      const importBtn = el("label", {
+        for: "anki-apkg-input",
+        className: "anki-btn anki-btn-primary",
+        role: "button",
+        tabindex: "0",
+        textContent: "Importar .apkg",
+      });
+      importBtn.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          fileInput.click();
+        }
+      });
+
       const header = el("div", { className: "anki-header" }, [
         el("div", {}, [
           el("h1", { className: "anki-title", textContent: "Anki · Tarjetas de repaso" }),
@@ -406,6 +663,7 @@
             textContent: "Repaso espaciado local con FSRS. Tus avances permanecen en este navegador.",
           }),
         ]),
+        el("div", { className: "anki-import-bar" }, [fileInput, importBtn]),
       ]);
 
       const newLimitInput = el("input", {
@@ -485,7 +743,88 @@
         list.appendChild(li);
       }
 
-      return [header, limitsBar, list];
+      const blocks = [header];
+      if (state.infoMsg) {
+        blocks.push(el("div", { className: "anki-callout", role: "status", textContent: state.infoMsg }));
+      }
+      if (state.importProgress) {
+        const pct = Math.max(0, Math.min(100, Number(state.importProgress.percent) || 0));
+        blocks.push(
+          el("section", { className: "anki-progress-wrap", "aria-label": "Progreso de importación" }, [
+            el("p", { className: "anki-progress-text", textContent: state.importProgress.message || "Procesando..." }),
+            el("div", { className: "anki-progress-bar", role: "progressbar", "aria-valuenow": String(pct), "aria-valuemin": "0", "aria-valuemax": "100" }, [
+              el("div", { className: "anki-progress-fill", style: `width: ${pct}%` }),
+            ]),
+          ])
+        );
+      }
+      if (state.pendingImport) {
+        const p = state.pendingImport.preview;
+        const confirmBtn = el("button", {
+          type: "button",
+          id: "anki-confirm-import",
+          className: "anki-btn anki-btn-primary",
+          disabled: state.busy || p.cardsCount === 0,
+          textContent: "Confirmar importación",
+        });
+        confirmBtn.addEventListener("click", confirmApkgImport);
+        const cancelBtn = el("button", {
+          type: "button",
+          id: "anki-cancel-import",
+          className: "anki-btn",
+          disabled: state.busy,
+          textContent: "Cancelar",
+        });
+        cancelBtn.addEventListener("click", cancelApkgImport);
+
+        const previewChildren = [
+          el("h2", { className: "anki-deck-title", textContent: `Vista previa: ${p.deckTitle}` }),
+          el("div", { className: "anki-preview-meta" }, [
+            el("span", { className: "anki-count-pill", textContent: `Formato: ${p.format} · Medios: ${p.mediaFormat}` }),
+            el("span", { className: "anki-count-pill", textContent: `Notas: ${p.notesCount}` }),
+            el("span", { className: "anki-count-pill", textContent: `Tarjetas: ${p.cardsCount}` }),
+            el("span", { className: "anki-count-pill", textContent: `Archivos: ${p.mediaCount}` }),
+          ]),
+        ];
+
+        if (p.skippedCount > 0) {
+          const reasonItems = (p.skippedReasons || []).map((r) =>
+            el("li", { textContent: `${r.count} nota(s): ${r.reason}` })
+          );
+          previewChildren.push(
+            el("div", { className: "anki-preview-warn" }, [
+              el("strong", { textContent: `Se omitieron ${p.skippedCount} nota(s) no compatibles:` }),
+              el("ul", {}, reasonItems),
+            ])
+          );
+        }
+
+        if (p.missingMedia && p.missingMedia.length > 0) {
+          previewChildren.push(
+            el("div", { className: "anki-preview-warn" }, [
+              el("strong", { textContent: `Faltan ${p.missingMedia.length} archivo(s) de medios en el .apkg:` }),
+              el("p", { className: "anki-subtitle", textContent: p.missingMedia.slice(0, 5).join(", ") }),
+            ])
+          );
+        }
+
+        if (p.sampleCards && p.sampleCards.length > 0) {
+          const sampleLis = p.sampleCards.map((s) =>
+            el("li", { className: "anki-preview-sample" }, [
+              el("strong", { textContent: `[${s.kind}] ` }),
+              s.front || "(sin anverso)",
+              " → ",
+              s.back || "(sin reverso)",
+            ])
+          );
+          previewChildren.push(el("ul", { className: "anki-preview-samples" }, sampleLis));
+        }
+
+        previewChildren.push(el("div", { className: "anki-session-meta" }, [confirmBtn, cancelBtn]));
+        blocks.push(el("section", { className: "anki-preview-card", "aria-label": "Vista previa de importación" }, previewChildren));
+      }
+      blocks.push(limitsBar, list);
+      return blocks;
     }
 
     function renderStudyView() {
@@ -535,11 +874,16 @@
         ]),
       ]);
 
-      const stageChildren = [
-        el("div", {}, [
-          el("p", { className: "anki-card-front", textContent: card.front }),
-        ]),
-      ];
+      const frontNode = renderSafeRichContent(doc, win, card.front, state.activeCardMediaUrls, "anki-card-front");
+      const stageChildren = [el("div", {}, [frontNode])];
+      if (card.audioRef && state.activeCardMediaUrls.has(card.audioRef)) {
+        const audioEl = el("audio", {
+          controls: "controls",
+          preload: "none",
+          src: state.activeCardMediaUrls.get(card.audioRef),
+        });
+        stageChildren.push(el("div", { className: "anki-card-media" }, [audioEl]));
+      }
 
       if (!state.revealed) {
         const revealBtn = el("button", {
@@ -578,9 +922,10 @@
           grid.appendChild(rBtn);
         }
 
+        const backNode = renderSafeRichContent(doc, win, card.back, state.activeCardMediaUrls, "anki-card-back");
         const answerNodes = [
           el("hr", { className: "anki-card-divider" }),
-          el("p", { className: "anki-card-back", textContent: card.back }),
+          backNode,
         ];
         if (example) {
           answerNodes.push(el("p", { className: "anki-card-example", textContent: example }));
@@ -715,8 +1060,12 @@
       undoLast,
       backToDecks,
       saveLimits,
+      startApkgImport,
+      confirmApkgImport,
+      cancelApkgImport,
       handleKeyDown,
       destroy() {
+        revokeActiveMediaUrls();
         doc.removeEventListener("keydown", handleKeyDown);
         if (state.db) state.db.close();
       },
