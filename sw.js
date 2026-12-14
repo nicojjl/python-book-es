@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "6b0e7bf79f";
+const CACHE_VERSION = "9cb3196369";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -313,6 +313,7 @@ const OFFLINE_ENGLISH_ASSETS = [
   "ingles/js/exam-reading-part5.js",
   "ingles/js/exam-rubrics.js",
   "ingles/js/exam-workspace.js",
+  "ingles/js/learning-report.js",
   "ingles/js/lectura-glosas.js",
   "ingles/js/listening-player.js",
   "ingles/js/speaking-engine.js",

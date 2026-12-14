@@ -193,3 +193,21 @@ progress { margin-block: .25rem .85rem; }
 .exam-transcript-list { margin: .45rem 0 0; padding-inline-start: 1.2rem; display: grid; gap: .35rem; }
 .exam-evidence { background: var(--callout-bg); color: var(--fg); border-bottom: 2px solid var(--accent); padding: 0 .15rem; font-weight: 600; }
 .exam-typical-error { color: var(--fg-muted); font-size: .92rem; margin: .35rem 0; }
+
+
+/* Informe de aprendizaje (ReadBookReport) */
+.learning-report-details > summary { cursor: pointer; font-weight: 700; }
+.learning-report-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.learning-report-title { margin: 0; font-size: 1.05rem; }
+.learning-report-summary { margin: 0 0 12px; font-size: 0.9rem; }
+.learning-report-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.learning-report-card { border: 1px solid var(--border); border-radius: 10px; padding: 12px; background: var(--code-card-bg); }
+.learning-report-card-title { margin: 0 0 6px; font-size: 0.95rem; }
+.learning-report-kpi { margin: 0 0 6px; font-weight: 700; font-size: 0.92rem; }
+.learning-report-tip, .learning-report-empty { margin: 0 0 6px; font-size: 0.86rem; color: var(--muted); }
+.learning-report-list { margin: 6px 0 0; padding-left: 18px; font-size: 0.85rem; }
+.learning-report-list li { margin-bottom: 3px; }
+
+.exam-report-shell { max-width: 960px; margin: 16px auto 32px; padding: 0 16px; }
+.exam-report-details { border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; background: var(--code-card-bg); }
+.exam-report-details > summary { cursor: pointer; font-weight: 700; }

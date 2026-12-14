@@ -8,6 +8,7 @@ import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const evalMod = require("../js/eval.js");
 const storageMod = require("../js/storage.js");
+const reportMod = require("../js/learning-report.js");
 
 let passed = 0;
 function test(name, fn) {
@@ -27,6 +28,7 @@ test("ReadBook.storage usa únicamente claves readbook_* sin claves de Python", 
     "readbook_fov_v1",
     "readbook_leitner_v1",
     "readbook_listening_completed_v1",
+    "readbook_quiz_stats_v1",
     "readbook_speaking_completed_v1",
     "readbook_speaking_stats_v1",
     "readbook_theme_v1",
@@ -276,6 +278,109 @@ test("El respaldo de inglés rechaza archivos > 2 MB, claves __proto__ y tipos i
     leitner: { version: 1, boxes: {} },
   });
   assert.equal(evalMod.importProgressSnapshot(badCompleted, st).ok, false);
+});
+
+
+test("recordQuizResult registra puntajes y desglose por tipo de pregunta y se respalda en JSON", () => {
+  const adapter = storageMod.createEvalAdapter();
+  const key = evalMod.PROGRESS_KEYS.quizStats;
+  assert.equal(key, storageMod.KEYS.QUIZ_STATS.key);
+  storageMod.remove(key);
+
+  const legacy = evalMod.exportProgressSnapshot(adapter);
+  assert.equal(Object.hasOwn(JSON.parse(legacy), "quizStats"), false);
+
+  storageMod.recordQuizResult("a1-u1-l1", {
+    track: "reading",
+    score: 60,
+    byType: {
+      escaneo: { ok: 1, miss: 0 },
+      falso_amigo: { ok: 0, miss: 1 },
+      evidencia: { ok: 0, miss: 1 },
+    },
+    now: 1_700_000_000_000,
+  });
+  storageMod.recordQuizResult("listening-a1-u1-l1", {
+    track: "listening",
+    score: 80,
+    byType: {
+      comprension_auditiva: { ok: 4, miss: 1 },
+    },
+    now: 1_700_000_005_000,
+  });
+
+  const stats = storageMod.getQuizStats();
+  assert.equal(stats["a1-u1-l1"].attempts, 1);
+  assert.equal(stats["a1-u1-l1"].lastScore, 60);
+  assert.equal(stats["a1-u1-l1"].byType.evidencia.miss, 1);
+  assert.equal(stats["listening-a1-u1-l1"].track, "listening");
+
+  const snap = evalMod.exportProgressSnapshot(adapter);
+  storageMod.remove(key);
+  assert.equal(evalMod.importProgressSnapshot(snap, adapter).ok, true);
+  assert.equal(storageMod.getQuizStats()["a1-u1-l1"].bestScore, 60);
+
+  const invalid = { ...JSON.parse(snap), quizStats: { bad: { track: "invalid", bestScore: 50, lastScore: 50, attempts: 1, lastAt: 1, byType: {} } } };
+  assert.equal(evalMod.importProgressSnapshot(JSON.stringify(invalid), adapter).ok, false);
+});
+
+test("ReadBookReport.analyzeLearningData detecta error más frecuente, palabras difíciles y destreza más débil", () => {
+  const analysis = reportMod.analyzeLearningData({
+    completed: ["a1-u1-l1"],
+    listeningCompleted: ["listening-a1-u1-l1"],
+    speakingCompleted: [],
+    quizStats: {
+      "a1-u1-l1": {
+        track: "reading",
+        attempts: 2,
+        bestScore: 80,
+        lastScore: 80,
+        lastAt: 1000,
+        byType: {
+          escaneo: { ok: 2, miss: 0 },
+          evidencia: { ok: 1, miss: 3 },
+        },
+      },
+      "listening-a1-u1-l1": {
+        track: "listening",
+        attempts: 1,
+        bestScore: 60,
+        lastScore: 60,
+        lastAt: 2000,
+        byType: {
+          dictado_dato: { ok: 1, miss: 1 },
+        },
+      },
+    },
+    speakingStats: {
+      "speaking-a1-u1-l1": {
+        bestScore: 72,
+        attempts: 1,
+        lastAt: 3000,
+        wordStats: {
+          library: { ok: 0, warn: 1, bad: 2 },
+          floor: { ok: 3, warn: 0, bad: 0 },
+        },
+      },
+    },
+    leitner: {
+      version: 1,
+      boxes: {
+        "en:library": { box: 1, hits: 0, misses: 2, lookups: 3, es: "biblioteca" },
+        "en:welcome": { box: 3, hits: 4, misses: 0, lookups: 0, es: "bienvenido" },
+      },
+    },
+    diagnostic: { recommendedLevel: "A2", recommendedUnit: "A2-U1" },
+    examPractice: {},
+  });
+
+  assert.equal(analysis.topError.type, "evidencia");
+  assert.equal(analysis.topError.miss, 3);
+  assert.equal(analysis.hardWords[0].word, "library");
+  assert.equal(analysis.hardWords[0].misses, 2);
+  assert.equal(analysis.hardWords[0].speakingBad, 2);
+  assert.equal(analysis.weakestSkill.id, "listening");
+  assert.equal(analysis.weakestSkill.avgScore, 60);
 });
 
 console.log(`\n✅ ${passed}/${passed} pruebas unitarias de ReadBook pasaron.`);

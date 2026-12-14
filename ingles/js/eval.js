@@ -18,6 +18,7 @@
     listeningCompleted: "readbook_listening_completed_v1",
     speakingCompleted: "readbook_speaking_completed_v1",
     speakingStats: "readbook_speaking_stats_v1",
+    quizStats: "readbook_quiz_stats_v1",
     leitner: LEITNER_KEY,
     diagnostic: "readbook_diagnostic_v1",
     examPractice: "readbook_exam_practice_v1",
@@ -176,6 +177,28 @@
     return true;
   }
 
+  function isValidQuizStats(stats) {
+    if (!stats || typeof stats !== "object" || Array.isArray(stats)) return false;
+    for (const [lessonId, entry] of Object.entries(stats)) {
+      if (typeof lessonId !== "string" || !lessonId.trim()) return false;
+      if (!entry || typeof entry !== "object" || Array.isArray(entry)) return false;
+      if (entry.track !== "reading" && entry.track !== "listening") return false;
+      if (typeof entry.bestScore !== "number" || !Number.isFinite(entry.bestScore) || entry.bestScore < 0 || entry.bestScore > 100) return false;
+      if (typeof entry.lastScore !== "number" || !Number.isFinite(entry.lastScore) || entry.lastScore < 0 || entry.lastScore > 100) return false;
+      if (typeof entry.attempts !== "number" || !Number.isFinite(entry.attempts) || entry.attempts < 0) return false;
+      if (typeof entry.lastAt !== "number" || !Number.isFinite(entry.lastAt) || entry.lastAt < 0) return false;
+      if (!entry.byType || typeof entry.byType !== "object" || Array.isArray(entry.byType)) return false;
+      for (const [typeKey, counts] of Object.entries(entry.byType)) {
+        if (typeof typeKey !== "string" || !typeKey.trim()) return false;
+        if (!counts || typeof counts !== "object" || Array.isArray(counts)) return false;
+        for (const k of ["ok", "miss"]) {
+          if (typeof counts[k] !== "number" || !Number.isFinite(counts[k]) || counts[k] < 0) return false;
+        }
+      }
+    }
+    return true;
+  }
+
   const VALID_EXAM_STATUSES = new Set(["active", "submitted", "expired", "passed"]);
 
   function isValidExamPractice(records) {
@@ -210,6 +233,10 @@
     const speakingStats = safeParseJson(storage.getItem(PROGRESS_KEYS.speakingStats), null);
     if (speakingStats && typeof speakingStats === "object" && !Array.isArray(speakingStats)) {
       payload.speakingStats = speakingStats;
+    }
+    const quizStats = safeParseJson(storage.getItem(PROGRESS_KEYS.quizStats), null);
+    if (quizStats && typeof quizStats === "object" && !Array.isArray(quizStats)) {
+      payload.quizStats = quizStats;
     }
     const examPractice = safeParseJson(storage.getItem(PROGRESS_KEYS.examPractice), null);
     if (examPractice && typeof examPractice === "object" && !Array.isArray(examPractice)) {
@@ -279,6 +306,10 @@
     if (hasSpeakingStats && !isValidSpeakingStats(data.speakingStats)) {
       return { ok: false, error: "Estadísticas de Speaking inválidas." };
     }
+    const hasQuizStats = Object.hasOwn(data, "quizStats");
+    if (hasQuizStats && !isValidQuizStats(data.quizStats)) {
+      return { ok: false, error: "Estadísticas de cuestionarios inválidas." };
+    }
     const hasExamPractice = Object.hasOwn(data, "examPractice");
     if (hasExamPractice && !isValidExamPractice(data.examPractice)) {
       return { ok: false, error: "Historial de certámenes de inglés inválido." };
@@ -289,6 +320,7 @@
     if (hasListening) storage.setItem(PROGRESS_KEYS.listeningCompleted, JSON.stringify(data.listeningCompleted));
     if (hasSpeakingCompleted) storage.setItem(PROGRESS_KEYS.speakingCompleted, JSON.stringify(data.speakingCompleted));
     if (hasSpeakingStats) storage.setItem(PROGRESS_KEYS.speakingStats, JSON.stringify(data.speakingStats));
+    if (hasQuizStats) storage.setItem(PROGRESS_KEYS.quizStats, JSON.stringify(data.quizStats));
     if (hasExamPractice) storage.setItem(PROGRESS_KEYS.examPractice, JSON.stringify(data.examPractice));
     return { ok: true };
   }

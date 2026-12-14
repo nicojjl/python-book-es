@@ -677,6 +677,20 @@
         }
         let hits = 0;
         let blanks = 0;
+        const byType = {};
+        const trackListeningType = (typeKey, isOk) => {
+          if (!byType[typeKey]) byType[typeKey] = { ok: 0, miss: 0 };
+          if (isOk) byType[typeKey].ok += 1;
+          else byType[typeKey].miss += 1;
+        };
+        const classifyListeningType = (q) => {
+          const explicit = (q.dataset.skillType || q.dataset.questionType || "").trim().toLowerCase();
+          if (explicit) return explicit;
+          if (q.querySelector("input[type='text']")) return "dictado_dato";
+          const ansNorm = String(q.dataset.answer || "").trim().toLowerCase();
+          if (ansNorm === "true" || ansNorm === "false" || ansNorm === "not-given") return "tfng_auditivo";
+          return "comprension_auditiva";
+        };
         for (const question of questions) {
           const entry = question.querySelector("input:checked, input[type='text']");
           const value = normalize(entry?.value || "");
@@ -684,6 +698,7 @@
           const correct = value !== "" && question.dataset.answer.split("|").some((answer) => normalize(answer) === value);
           if (correct) hits++;
           if (!value) blanks++;
+          trackListeningType(classifyListeningType(question), correct);
           feedback.dataset.result = correct ? "correct" : "incorrect";
           if (!value) feedback.textContent = "Responde esta pregunta para continuar.";
           else {
@@ -693,7 +708,16 @@
           }
         }
         const ratio = questions.length ? hits / questions.length : 0;
+        const pct = Math.round(ratio * 100);
         const passed = questions.length > 0 && ratio >= threshold;
+        if (id && storage && typeof storage.recordQuizResult === "function") {
+          storage.recordQuizResult(id, { track: "listening", score: pct, byType });
+          const reportRoot = document.getElementById("learning-report-root");
+          const detailsEl = document.getElementById("learning-report-details");
+          if (reportRoot && root.ReadBookReport && (!detailsEl || detailsEl.open)) {
+            root.ReadBookReport.render(reportRoot, { storage });
+          }
+        }
         if (result) {
           if (threshold < 1) {
             const pct = Math.round(ratio * 100);

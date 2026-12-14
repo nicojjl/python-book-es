@@ -494,6 +494,88 @@
   }
 
   /* Quiz de comprensión (incluye soporte True / False / Not Given + evidencia en B1+) */
+
+  function classifyReadingQuestionType(q) {
+    const explicit = (q.dataset.skillType || q.dataset.questionType || "").trim().toLowerCase();
+    if (explicit) return explicit;
+    const legendText = (q.querySelector("legend")?.textContent || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+    if (/falso amigo|false friend/.test(legendText)) return "falso_amigo";
+    if (/escaneo|scan/.test(legendText)) return "escaneo";
+    if (/vocabulario|vocab/.test(legendText)) return "vocabulario";
+    if (/gramatica|grammar/.test(legendText)) return "gramatica";
+    if (/true\s*\/\s*false|not given|tfng/.test(legendText)) return "tfng";
+    if (/inferencia|implica|tono|proposito/.test(legendText)) return "inferencia";
+    if (/idea principal|resumen/.test(legendText)) return "idea_principal";
+    return "comprension_lectora";
+  }
+
+  let reportScriptPromise = null;
+  function ensureReportScript() {
+    if (window.ReadBookReport) return Promise.resolve(window.ReadBookReport);
+    if (reportScriptPromise) return reportScriptPromise;
+    const baseScript = document.querySelector('script[src*="lectura-glosas.js"]');
+    const srcUrl = baseScript
+      ? baseScript.src.replace(/lectura-glosas\.js(?:\?.*)?$/, "learning-report.js")
+      : "ingles/js/learning-report.js";
+    reportScriptPromise = new Promise((resolve) => {
+      const existing = document.querySelector('script[src*="learning-report.js"]');
+      if (existing) {
+        if (window.ReadBookReport) return resolve(window.ReadBookReport);
+        existing.addEventListener("load", () => resolve(window.ReadBookReport || null), { once: true });
+        existing.addEventListener("error", () => resolve(null), { once: true });
+        return;
+      }
+      const sc = document.createElement("script");
+      sc.src = srcUrl;
+      sc.onload = () => resolve(window.ReadBookReport || null);
+      sc.onerror = () => resolve(null);
+      document.head.appendChild(sc);
+    });
+    return reportScriptPromise;
+  }
+
+  function renderLearningReportIfPresent() {
+    const rootEl = document.getElementById("learning-report-root");
+    if (!rootEl) return;
+    if (window.ReadBookReport) {
+      window.ReadBookReport.render(rootEl, { storage });
+      return;
+    }
+    ensureReportScript().then((mod) => {
+      if (mod && document.body.contains(rootEl)) {
+        mod.render(rootEl, { storage });
+      }
+    });
+  }
+
+  function initLearningReportSection() {
+    const existingRoot = document.getElementById("learning-report-root");
+    if (existingRoot) {
+      renderLearningReportIfPresent();
+      return;
+    }
+    const article = document.querySelector("article.lesson-article") || document.querySelector(".lesson-article");
+    if (!article || document.getElementById("diagnostic-app")) return;
+    const details = document.createElement("details");
+    details.id = "learning-report-details";
+    details.className = "stage-card learning-report-details";
+    const summary = document.createElement("summary");
+    summary.className = "learning-report-summary-toggle";
+    summary.textContent = "📊 Mi informe de aprendizaje (errores frecuentes, palabras difíciles y destreza más débil)";
+    const rootEl = document.createElement("div");
+    rootEl.id = "learning-report-root";
+    details.append(summary, rootEl);
+    details.addEventListener("toggle", () => {
+      if (details.open) renderLearningReportIfPresent();
+    });
+    const footer = article.querySelector('footer[aria-label*="Respaldo"]');
+    if (footer) article.insertBefore(details, footer);
+    else article.appendChild(details);
+  }
+
   function initQuiz() {
     const btn = document.getElementById("check-quiz-btn");
     const summaryEl = document.getElementById("quiz-summary");
@@ -564,6 +646,12 @@
       }
 
       let score = 0;
+      const byType = {};
+      const trackType = (typeKey, isOk) => {
+        if (!byType[typeKey]) byType[typeKey] = { ok: 0, miss: 0 };
+        if (isOk) byType[typeKey].ok += 1;
+        else byType[typeKey].miss += 1;
+      };
       qs.forEach((q) => {
         const ans = q.dataset.answer;
         const sel = q.querySelector("input[type='radio']:checked");
@@ -576,6 +664,8 @@
         const evOk = !expectedEv || chosenEv.toLowerCase() === expectedEv.toLowerCase();
         const ok = ansOk && evOk;
         if (ok) score += 1;
+        trackType(classifyReadingQuestionType(q), ansOk);
+        if (expectedEv) trackType("evidencia", evOk);
 
         const optLabel = sel.closest(".quiz-option");
         const baseFb = (optLabel && optLabel.dataset.feedback) || (ansOk ? "¡Correcto!" : "Revisa el texto.");
@@ -612,6 +702,11 @@
         stopExamTimer();
       }
       const lessonId = document.body.dataset.lessonId;
+      if (lessonId && storage && typeof storage.recordQuizResult === "function") {
+        storage.recordQuizResult(lessonId, { track: "reading", score: pct, byType });
+        const detailsEl = document.getElementById("learning-report-details");
+        if (!detailsEl || detailsEl.open) renderLearningReportIfPresent();
+      }
       if (passed && lessonId) markLessonCompleted(lessonId);
       announce(`Comprensión comprobada: ${score} de ${qs.length} (${pct}%).`);
     });
@@ -1018,6 +1113,7 @@
     initBackupControls();
     initDiagnostic();
     initExamTimer();
+    initLearningReportSection();
   }
 
   window.ReadBook = window.ReadBook || {};

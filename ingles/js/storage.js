@@ -28,6 +28,7 @@
     LISTENING_COMPLETED: { key: "readbook_listening_completed_v1", group: "progress", schemaVersion: 1 },
     SPEAKING_COMPLETED: { key: "readbook_speaking_completed_v1", group: "progress", schemaVersion: 1 },
     SPEAKING_STATS: { key: "readbook_speaking_stats_v1", group: "progress", schemaVersion: 1 },
+    QUIZ_STATS: { key: "readbook_quiz_stats_v1", group: "progress", schemaVersion: 1 },
     DIAGNOSTIC: { key: "readbook_diagnostic_v1", group: "progress", schemaVersion: 1 },
     EXAM_PRACTICE: { key: "readbook_exam_practice_v1", group: "progress", schemaVersion: 1 },
     THEME: { key: "readbook_theme_v1", group: "prefs", schemaVersion: 1 },
@@ -252,6 +253,78 @@
     return { stats: allStats[lessonId] };
   }
 
+  function normalizeQuizStats(raw) {
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+    const out = {};
+    for (const [lessonId, entry] of Object.entries(raw)) {
+      if (typeof lessonId !== "string" || !lessonId.trim()) continue;
+      if (!entry || typeof entry !== "object" || Array.isArray(entry)) continue;
+      const track = entry.track === "listening" ? "listening" : "reading";
+      const rawBest = Number(entry.bestScore ?? entry.lastScore ?? 0);
+      const rawLast = Number(entry.lastScore ?? entry.bestScore ?? 0);
+      const bestScore = Number.isFinite(rawBest) ? Math.max(0, Math.min(100, Math.round(rawBest))) : 0;
+      const lastScore = Number.isFinite(rawLast) ? Math.max(0, Math.min(100, Math.round(rawLast))) : 0;
+      const attempts = nonNegInt(entry.attempts ?? (entry.lastAt ? 1 : 0));
+      const lastAt = nonNegInt(entry.lastAt ?? 0);
+      const byType = {};
+      if (entry.byType && typeof entry.byType === "object" && !Array.isArray(entry.byType)) {
+        for (const [typeKey, counts] of Object.entries(entry.byType)) {
+          if (typeof typeKey !== "string" || !typeKey.trim()) continue;
+          if (!counts || typeof counts !== "object" || Array.isArray(counts)) continue;
+          byType[typeKey] = {
+            ok: nonNegInt(counts.ok),
+            miss: nonNegInt(counts.miss),
+          };
+        }
+      }
+      out[lessonId] = { track, attempts, bestScore, lastScore, lastAt, byType };
+    }
+    return out;
+  }
+
+  function getQuizStats() {
+    return normalizeQuizStats(get(KEYS.QUIZ_STATS.key, {}));
+  }
+
+  function recordQuizResult(lessonId, { track = "reading", score = 0, byType = {}, now = Date.now() } = {}) {
+    if (typeof lessonId !== "string" || !lessonId.trim()) return null;
+    const cleanTrack = track === "listening" ? "listening" : "reading";
+    const cleanScore = Number.isFinite(Number(score))
+      ? Math.max(0, Math.min(100, Math.round(Number(score))))
+      : 0;
+    const allStats = getQuizStats();
+    const prev = allStats[lessonId] || {
+      track: cleanTrack,
+      attempts: 0,
+      bestScore: 0,
+      lastScore: 0,
+      lastAt: 0,
+      byType: {},
+    };
+    const mergedByType = { ...prev.byType };
+    if (byType && typeof byType === "object" && !Array.isArray(byType)) {
+      for (const [typeKey, counts] of Object.entries(byType)) {
+        const key = String(typeKey || "").trim().toLowerCase();
+        if (!key || !counts || typeof counts !== "object") continue;
+        const prevT = mergedByType[key] || { ok: 0, miss: 0 };
+        mergedByType[key] = {
+          ok: prevT.ok + nonNegInt(counts.ok),
+          miss: prevT.miss + nonNegInt(counts.miss),
+        };
+      }
+    }
+    allStats[lessonId] = {
+      track: cleanTrack,
+      attempts: prev.attempts + 1,
+      bestScore: Math.max(prev.bestScore, cleanScore),
+      lastScore: cleanScore,
+      lastAt: nonNegInt(now),
+      byType: mergedByType,
+    };
+    set(KEYS.QUIZ_STATS.key, allStats);
+    return { stats: allStats[lessonId] };
+  }
+
   function getTheme() {
     const shared = get(SHARED_THEME_KEY);
     if (THEMES.has(shared)) return shared;
@@ -308,6 +381,9 @@
     normalizeSpeakingStats,
     recordSpeakingResult,
     recordSpeakingSelfEval,
+    getQuizStats,
+    normalizeQuizStats,
+    recordQuizResult,
     setTheme,
     createEvalAdapter,
   };
