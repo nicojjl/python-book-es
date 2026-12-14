@@ -496,3 +496,66 @@
   color: var(--fg-muted);
   font-size: .875em;
 }
+
+.listening-exercises fieldset:has(input[type="text"]) {
+  background: var(--bg);
+  border-radius: .8rem;
+  padding: clamp(.8rem, 2.2vw, 1.2rem);
+  box-shadow: 0 2px 5px rgb(0 0 0 / .08);
+  font-family: system-ui, sans-serif;
+}
+.listening-exercises fieldset:has(input[type="text"]) legend {
+  float: inline-start;
+  width: 100%;
+  padding: 0;
+  margin-block-end: .55rem;
+  line-height: 1.35;
+}
+.listening-exercises fieldset:has(input[type="text"]) legend::before {
+  content: "✎" / "";
+  color: var(--fg-muted);
+  margin-inline-end: .45rem;
+}
+.listening-exercises fieldset:has(input[type="text"]) label:not(:has(input)) {
+  clear: both;
+  color: var(--fg-muted);
+  border: 0;
+  padding: 0;
+  cursor: text;
+}
+.listening-exercises fieldset input[type="text"] {
+  width: 100%;
+  min-height: 44px;
+  padding: .55rem .75rem;
+  color: var(--fg);
+  background: var(--code-card-bg);
+}
+.listening-exercises fieldset input[type="text"]::placeholder {
+  color: var(--fg-muted);
+  opacity: 1;
+}
+.listening-answer-hint {
+  display: inline-block;
+  margin-block-start: .45rem;
+  padding: .15rem .5rem;
+  border-radius: .4rem;
+  background: var(--callout-bg);
+  color: var(--fg-muted);
+}
+.listening-exercises button[type="submit"] {
+  min-height: 44px;
+  padding: .55rem .9rem;
+  background: var(--accent-link);
+  border-color: var(--accent-link);
+  color: var(--bg);
+  font: 650 .95rem/1.4 system-ui, sans-serif;
+  box-shadow: 0 2px 4px rgb(0 0 0 / .12);
+}
+.listening-exercises button[type="submit"]:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+.listening-exercises button[type="submit"]::before {
+  content: "✓" / "";
+  margin-inline-end: .45rem;
+}

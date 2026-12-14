@@ -576,7 +576,7 @@
   cursor: pointer;
 }
 
-.complete-btn.completed {
+.complete-btn.completed:not(#mark-complete-btn) {
   background: var(--accent);
   border-color: var(--accent);
   color: #ffffff !important;
@@ -1139,3 +1139,54 @@ body.focus-mode .main-wrapper {
 }
 
 body[data-lesson-id="ingles-certamenes"] #search-toggle { display: none; }
+
+.content-area > .chapter-actions {
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem;
+}
+.content-area > .chapter-actions:has(> #mark-complete-btn[hidden]):not(:has(> #prev-chapter:not(.hidden))),
+.content-area > .chapter-pager:not(:has(> #next-chapter:not(.hidden))) {
+  display: none;
+}
+#prev-chapter, #mark-complete-btn, #next-chapter {
+  border-radius: .65rem;
+  border-color: var(--control-border);
+  background: var(--code-card-bg);
+  color: var(--fg);
+}
+#prev-chapter, #mark-complete-btn {
+  min-block-size: 44px;
+  justify-content: center;
+  padding: .45rem .85rem;
+}
+#mark-complete-btn { margin-inline-start: auto; }
+#mark-complete-btn:not(.completed) .complete-check { color: var(--viz-add); }
+#mark-complete-btn.completed {
+  background: var(--viz-add-bg);
+  border-color: var(--viz-add);
+  color: var(--fg);
+}
+#prev-chapter .pager-dir { color: inherit; font-size: .95rem; }
+#next-chapter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  row-gap: .16rem;
+  text-align: start;
+  padding: .9rem 1.06rem;
+  box-shadow: 0 3px 9px rgb(0 0 0 / .08);
+}
+#next-chapter .pager-dir { color: var(--accent-link); }
+#next-chapter .pager-title { grid-column: 1; font-size: 1.1rem; }
+.pager-arrow {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: center;
+  margin-inline-start: .65rem;
+  color: var(--fg-muted);
+  font-size: 1.25rem;
+}
+:is(#prev-chapter, #next-chapter, #mark-complete-btn):hover:not(:disabled) {
+  border-color: var(--accent-link);
+  background: var(--accent-soft);
+}

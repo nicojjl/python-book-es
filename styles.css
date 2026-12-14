@@ -949,7 +949,7 @@ a:hover {
   cursor: pointer;
 }
 
-.complete-btn.completed {
+.complete-btn.completed:not(#mark-complete-btn) {
   background: var(--accent);
   border-color: var(--accent);
   color: #ffffff !important;
@@ -1512,6 +1512,57 @@ body.focus-mode .main-wrapper {
 }
 
 body[data-lesson-id="ingles-certamenes"] #search-toggle { display: none; }
+
+.content-area > .chapter-actions {
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem;
+}
+.content-area > .chapter-actions:has(> #mark-complete-btn[hidden]):not(:has(> #prev-chapter:not(.hidden))),
+.content-area > .chapter-pager:not(:has(> #next-chapter:not(.hidden))) {
+  display: none;
+}
+#prev-chapter, #mark-complete-btn, #next-chapter {
+  border-radius: .65rem;
+  border-color: var(--control-border);
+  background: var(--code-card-bg);
+  color: var(--fg);
+}
+#prev-chapter, #mark-complete-btn {
+  min-block-size: 44px;
+  justify-content: center;
+  padding: .45rem .85rem;
+}
+#mark-complete-btn { margin-inline-start: auto; }
+#mark-complete-btn:not(.completed) .complete-check { color: var(--viz-add); }
+#mark-complete-btn.completed {
+  background: var(--viz-add-bg);
+  border-color: var(--viz-add);
+  color: var(--fg);
+}
+#prev-chapter .pager-dir { color: inherit; font-size: .95rem; }
+#next-chapter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  row-gap: .16rem;
+  text-align: start;
+  padding: .9rem 1.06rem;
+  box-shadow: 0 3px 9px rgb(0 0 0 / .08);
+}
+#next-chapter .pager-dir { color: var(--accent-link); }
+#next-chapter .pager-title { grid-column: 1; font-size: 1.1rem; }
+.pager-arrow {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: center;
+  margin-inline-start: .65rem;
+  color: var(--fg-muted);
+  font-size: 1.25rem;
+}
+:is(#prev-chapter, #next-chapter, #mark-complete-btn):hover:not(:disabled) {
+  border-color: var(--accent-link);
+  background: var(--accent-soft);
+}
 
 /* ==========================================================================
    Área del Artículo (Estilo LaTeX Académico)
@@ -4755,6 +4806,78 @@ legend.quiz-question-title {
 }
 @keyframes stepper-input-blink {
   to { visibility: hidden; }
+}
+
+.pb-stepper {
+  padding: clamp(.85rem, 2vw, 1.35rem);
+  border-radius: .9rem;
+  box-shadow: 0 2px 5px rgb(0 0 0 / .07);
+}
+.chapter-article .stepper-eyebrow {
+  margin: 0 0 .25rem;
+  color: var(--accent-link);
+  font: 700 .76rem/1.4 system-ui, sans-serif;
+  letter-spacing: .055em;
+  text-transform: uppercase;
+}
+.pb-stepper > h3 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.5rem, 3.2vw, 2.15rem);
+  line-height: 1.17;
+}
+.stepper-controls {
+  gap: .45rem;
+  margin-block-end: .8rem;
+  font-family: system-ui, sans-serif;
+}
+.stepper-controls .code-btn {
+  border-radius: .58rem;
+  padding-inline: .7rem;
+}
+.stepper-controls .stepper-play {
+  background: var(--accent-soft);
+  border-color: var(--accent-link);
+}
+.stepper-prev::before { content: "⇤" / ""; }
+.stepper-next::after { content: "⇥" / ""; }
+.stepper-play::before { content: "▶" / ""; color: var(--accent-link); }
+.stepper-playing::before { content: "Ⅱ" / ""; }
+.stepper-restart::before { content: "↺" / ""; }
+.stepper-controls :is(.stepper-prev, .stepper-play, .stepper-restart)::before { margin-inline-end: .36em; }
+.stepper-next::after { margin-inline-start: .36em; }
+.stepper-speed {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  margin-inline-start: auto;
+  color: var(--fg-muted);
+}
+.stepper-markers [aria-current="step"] {
+  color: var(--bg);
+  background: var(--accent-link);
+  box-shadow: 0 2px 8px var(--accent-soft);
+}
+.stepper-table {
+  grid-column: 1 / -1;
+  border: 1px solid var(--border);
+  border-radius: .65rem;
+}
+.chapter-article .stepper-table table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  font-family: system-ui, sans-serif;
+}
+.stepper-table th, .stepper-table td { padding: .6rem .8rem; }
+.stepper-table th { background: var(--table-header-bg); }
+.chapter-article .stepper-status {
+  text-align: start;
+  margin: .85rem 0 0;
+  padding: .6rem .8rem;
+  border-inline-start: .22rem solid var(--accent-link);
+  border-radius: .55rem;
+  background: var(--accent-soft);
+  font-family: system-ui, sans-serif;
 }
 
 /* ==========================================================================

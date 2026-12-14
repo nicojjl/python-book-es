@@ -196,7 +196,7 @@
     root.setAttribute("role", "region");
     root.setAttribute("aria-label", animation.title);
     const controls = text("div", "", "stepper-controls");
-    const progress = text("div", "", "stepper-controls");
+    const progress = text("div", "", "stepper-controls stepper-markers");
     progress.setAttribute("role", "group");
     progress.setAttribute("aria-label", "Elegir paso");
     const view = text("div", "", "stepper-view");
@@ -207,7 +207,7 @@
     announcement.setAttribute("aria-atomic", "true");
     const feedback = text("p", "");
     feedback.setAttribute("role", "status");
-    root.append(text("h3", animation.title), controls, progress, view, announcement, question, feedback);
+    root.append(text("p", "Python · Animación didáctica", "stepper-eyebrow"), text("h3", animation.title), controls, progress, view, announcement, question, feedback);
 
     let index = 0;
     let timer;
@@ -227,7 +227,11 @@
     const speed = document.createElement("select");
     for (const rate of [0.5, 1, 2]) speed.append(new Option(rate + "×", rate));
     speed.value = "1";
-    const speedLabel = text("label", "Velocidad ");
+    prev.classList.add("stepper-prev");
+    next.classList.add("stepper-next");
+    play.classList.add("stepper-play");
+    restart.classList.add("stepper-restart");
+    const speedLabel = text("label", "Velocidad ", "stepper-speed");
     speedLabel.append(speed);
     speed.addEventListener("change", () => { if (timer) { pause(); togglePlayback(); } });
     controls.append(prev, next, play, restart, speedLabel);
@@ -242,12 +246,14 @@
       clearInterval(timer);
       timer = undefined;
       play.textContent = "Reproducir";
+      play.classList.remove("stepper-playing");
     }
 
     function togglePlayback() {
       if (timer) return pause();
       if (motionOff() || locked(index) || index === animation.steps.length - 1) return;
       play.textContent = "Pausar";
+      play.classList.add("stepper-playing");
       timer = setInterval(() => {
         if (!root.isConnected || motionOff()) {
           pause();
@@ -283,7 +289,10 @@
       renderData(view, animation, step);
       const alternative = view.querySelector(".stepper-alternative");
       if (alternative && tableOpen) alternative.open = true;
-      announcement.textContent = "Paso " + (index + 1) + " de " + animation.steps.length + ". " + step.say;
+      announcement.replaceChildren(
+        text("strong", "Paso " + (index + 1) + " de " + animation.steps.length),
+        ". " + step.say
+      );
       markers.forEach((marker, i) => {
         if (i === index) marker.setAttribute("aria-current", "step");
         else marker.removeAttribute("aria-current");

@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "4c84e84b00";
+const CACHE_VERSION = "b8bec67af6";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -53,12 +53,12 @@ const PRECACHE_SHELL = [
   "data/certamenes/mportafolio.js",
   "data/certamenes/mweb.js",
   "data/glossary.json",
-  "data/manifest.js?v=8abc2e1d",
+  "data/manifest.js?v=041c8c8a",
   "index.html",
   "js/app/certamen.js?v=6f159c1d",
   "js/app/html.js?v=0f1fdb13",
   "js/app/nav.js?v=6e2ca30a",
-  "js/app/progress.js?v=d2ca2471",
+  "js/app/progress.js?v=7bb93749",
   "js/app/render.js?v=e2888843",
   "js/app/search.js?v=48432bcd",
   "js/app/theme.js?v=ce82f99a",
@@ -67,7 +67,7 @@ const PRECACHE_SHELL = [
   "js/seo-redirect.js",
   "js/storage.js?v=26f45cf0",
   "manifest.webmanifest?v=062ac110",
-  "styles.css?v=f2cc1e23"
+  "styles.css?v=af676b88"
 ];
 
 const OFFLINE_ENGLISH_ASSETS = [
@@ -296,6 +296,7 @@ const OFFLINE_ENGLISH_ASSETS = [
   "ingles/css/lectura-inline.css",
   "ingles/css/lectura.css",
   "ingles/css/listening.css",
+  "ingles/css/reading-closing.css",
   "ingles/css/speaking.css",
   "ingles/css/themes.css",
   "ingles/data/cognates.json",
@@ -535,7 +536,7 @@ const OFFLINE_DATA_ASSETS = [
   "data/mod_evaluacion.js?v=3b0cfb46",
   "data/mod_portafolio.js?v=4ff98032",
   "data/mod_web.js?v=b01fa03f",
-  "data/search-index.json?v=a4c6c2fe",
+  "data/search-index.json?v=9ccea6bb",
   "data/solutions/mauto.js?v=fbfe1094",
   "data/solutions/mdatos.js?v=0f583876",
   "data/solutions/mdb.js?v=db6491f0",
@@ -598,7 +599,7 @@ const OFFLINE_DATA_ASSETS = [
   "js/widgets/mod7.js?v=b39bc701",
   "js/widgets/mod8.js?v=2b0a6814",
   "js/widgets/mod9.js?v=41b021e0",
-  "js/widgets/stepper.js?v=bac77a19"
+  "js/widgets/stepper.js?v=d77b6bfc"
 ];
 
 async function safeCachePut(cache, req, res) {

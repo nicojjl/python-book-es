@@ -1,3 +1,5 @@
+@import url("reading-closing.css");
+
 /* Estilos internos de las lecciones de Lectura en Inglés dentro de #chapter-article (usa las variables nativas de css/temas.css) */
 .chapter-article .stage-card {
   border: 1px solid var(--border);

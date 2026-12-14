@@ -59,6 +59,16 @@
     const importFile = document.getElementById("readbook-import-file");
     const statusEl = document.getElementById("readbook-backup-status");
 
+    const footer = exportBtn?.closest("footer");
+    if (footer && !footer.querySelector(".readbook-backup-label")) {
+      const label = document.createElement("span");
+      label.className = "readbook-backup-label";
+      label.textContent = "Herramientas de progreso";
+      footer.prepend(label);
+      const closing = footer.parentElement.querySelector("#summary-input")?.closest(".stage-card");
+      if (closing?.parentElement === footer.parentElement) closing.after(footer);
+    }
+
     if (exportBtn && storage && evalMod) {
       exportBtn.addEventListener("click", () => {
         const jsonStr = evalMod.exportProgressSnapshot(storage.createEvalAdapter());
@@ -572,7 +582,9 @@
       if (details.open) renderLearningReportIfPresent();
     });
     const footer = article.querySelector('footer[aria-label*="Respaldo"]');
-    if (footer) article.insertBefore(details, footer);
+    const closing = article.querySelector("#summary-input")?.closest(".stage-card");
+    if (closing) closing.before(details);
+    else if (footer) footer.before(details);
     else article.appendChild(details);
   }
 
