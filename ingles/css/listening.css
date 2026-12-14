@@ -501,7 +501,7 @@
   background: var(--bg);
   border-radius: .8rem;
   padding: clamp(.8rem, 2.2vw, 1.2rem);
-  box-shadow: 0 2px 5px rgb(0 0 0 / .08);
+  box-shadow: 0 2px 5px color-mix(in srgb, var(--fg) 8%, transparent);
   font-family: system-ui, sans-serif;
 }
 .listening-exercises fieldset:has(input[type="text"]) legend {
@@ -549,7 +549,7 @@
   border-color: var(--accent-link);
   color: var(--bg);
   font: 650 .95rem/1.4 system-ui, sans-serif;
-  box-shadow: 0 2px 4px rgb(0 0 0 / .12);
+  box-shadow: 0 2px 4px color-mix(in srgb, var(--fg) 12%, transparent);
 }
 .listening-exercises button[type="submit"]:hover:not(:disabled) {
   background: var(--accent-hover);
