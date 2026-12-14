@@ -4,18 +4,19 @@ test.use({ serviceWorkers: "block" });
 
 const group = (page, id) => page.locator(`[data-node-id="${id}"]`);
 
-test("El catálogo separa Texto, Listening, Speaking y Certámenes", async ({ page }) => {
+test("El catálogo separa Texto, Listening, Speaking, Certámenes y Anki", async ({ page }) => {
   await page.route("**/ingles/data/listening.json", (route) => route.fulfill({ json: { levels: [] } }));
   await page.goto("/index.html");
   const english = group(page, "course-ingles");
   await english.getByRole("button", { name: "Inglés", exact: true }).click();
   const tracks = english.locator(":scope > ul > .nav-group");
-  await expect(tracks).toHaveCount(4);
+  await expect(tracks).toHaveCount(5);
   expect(await tracks.evaluateAll(items => items.map(item => item.dataset.nodeId))).toEqual([
     "ingles-track-texto",
     "ingles-track-listening",
     "ingles-track-speaking",
     "ingles-track-examenes",
+    "ingles-track-anki",
   ]);
   const listening = group(page, "ingles-track-listening");
   await listening.getByRole("button", { name: "Inglés · Listening (A1–C2)", exact: true }).click();

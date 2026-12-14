@@ -880,7 +880,22 @@ body {
   font-size: .74rem;
 }
 .anki-study :is(.anki-session-meta button, .anki-pronounce) { padding-inline: .7rem; font-size: .82rem; }
-.anki-pronounce::before { content: "◖))" / ""; margin-inline-end: .35em; }
+.anki-pronounce {
+  display: inline-flex;
+  align-items: center;
+  gap: .42em;
+}
+.anki-pronounce::before {
+  content: "";
+  inline-size: 1.2em;
+  block-size: 1.2em;
+  flex: none;
+  background: currentColor;
+  mask: url("anki-speaker.svg") center / contain no-repeat;
+}
+@media (forced-colors: active) {
+  .anki-pronounce::before { forced-color-adjust: none; background: ButtonText; }
+}
 .anki-card-front {
   font: 500 clamp(2rem, 6vw, 2.9rem)/1.12 Georgia, serif;
   overflow-wrap: anywhere;

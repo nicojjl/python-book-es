@@ -59,7 +59,9 @@ async function finishProduction(page, count, options = {}) {
 test("La carpeta Cambridge abre práctica por destreza dentro del libro", async ({ page }) => {
   await page.goto("/#ingles-certamenes");
   const tracks = page.locator("#nav-children-course-ingles > .nav-group");
-  await expect(tracks.last()).toHaveAttribute("data-node-id", "ingles-track-examenes");
+  await expect(tracks).toHaveCount(5);
+  await expect(tracks.nth(3)).toHaveAttribute("data-node-id", "ingles-track-examenes");
+  await expect(tracks.last()).toHaveAttribute("data-node-id", "ingles-track-anki");
   await expect(page.locator("#search-toggle")).toBeHidden();
   await expect(page.locator("#fov-toggle")).toBeVisible();
   const exam = page.frameLocator(".english-exam-frame");
