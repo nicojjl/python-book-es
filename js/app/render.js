@@ -507,8 +507,8 @@
       document.body.dataset.lessonId = chapterId;
       expandedNodes.add("course-ingles");
       expandedNodes.add("ingles-track-examenes");
-      els.topbarTitle.textContent = "Certámenes Cambridge";
-      document.title = "Certámenes Cambridge — LibroInteractivo";
+      els.topbarTitle.textContent = "Certámenes por destreza (MCER A1–C2)";
+      document.title = "Certámenes por destreza (MCER A1–C2) — LibroInteractivo";
       els.prevLink.classList.add("hidden");
       els.nextLink.classList.add("hidden");
       els.markCompleteBtn.hidden = true;

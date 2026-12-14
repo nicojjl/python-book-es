@@ -170,9 +170,9 @@
     stop();
     selection = null;
     const title = heading("Certámenes de Inglés A1–C2");
-    const intro = element("p", "Elige una destreza para practicarla por separado o combina todas en un simulacro completo.");
+    const intro = element("p", "Elige una destreza para practicarla por separado o combina todas en un simulacro completo. Material 100 % original alineado al MCER, sin afiliación ni aval de entidades certificadoras externas.");
     const hero = element("div", "", "exam-hero");
-    hero.append(iconLabel("diploma", "Simulacros · Estilo Cambridge English", "exam-eyebrow"), title, intro);
+    hero.append(iconLabel("diploma", "Práctica de certificación · Niveles MCER A1–C2", "exam-eyebrow"), title, intro);
     const modes = element("nav", "", "exam-modes");
     modes.setAttribute("aria-label", "Elegir destreza");
     for (const [choice, icon, subtitle, description, detail] of modesInfo) {

@@ -2,17 +2,18 @@
 
 Este documento detalla las dependencias externas y los materiales de práctica incluidos o referenciados en `python-book-es`.
 
-## 1. Dependencias de ejecución y tipografía (CDN)
+## 1. Dependencias de ejecución, tipografía y diccionarios
 
 | Componente | Versión / Referencia | Origen | Licencia | Notas |
 | --- | --- | --- | --- | --- |
 | **Pyodide** | `v0.26.4` | `https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js` (`js/pyodide.worker.js`) | **MPL-2.0** (Mozilla Public License 2.0) | Incluye CPython 3.12 compilado a WebAssembly y su biblioteca estándar. |
-| **JetBrains Mono** | Autoalojada local (`.woff2`) | `assets/fonts/JetBrainsMono-*.woff2` (`css/base.css`) | **SIL Open Font License 1.1** (OFL-1.1) | Fuente monoespaciada autoalojada 100 % offline para editores y bloques de código. |
-| **STIX Two Text** | Autoalojada local (`.woff2`) | `assets/fonts/STIXTwoText-*.woff2` (`css/base.css`) | **SIL Open Font License 1.1** (OFL-1.1) | Fuente tipográfica académica autoalojada 100 % offline para lectura principal. |
+| **JetBrains Mono** | Autoalojada local (`.woff2`) | `assets/fonts/jetbrains-mono-*.woff2` (`css/base.css`) | **SIL Open Font License 1.1** (OFL-1.1) | Fuente monoespaciada autoalojada 100 % offline para editores y bloques de código. |
+| **STIX Two Text** | Autoalojada local (`.woff2`) | `assets/fonts/stix-two-text-*.woff2` (`css/base.css`) | **SIL Open Font License 1.1** (OFL-1.1) | Fuente tipográfica académica autoalojada 100 % offline para lectura principal. |
+| **Noto Color Emoji** (banderas) | Copyright 2021 Google Inc. | `ingles/assets/fonts/noto-color-emoji-flags.woff2` ([texto OFL-1.1](ingles/assets/fonts/noto-color-emoji-OFL.txt)) | **SIL Open Font License 1.1** (OFL-1.1) | Subconjunto de banderas para indicadores de acento en Inglés. |
+| **FreeDict eng-spa** | `2026.12.07` (WikDict / Wiktionary / DBnary) | `ingles/data/speaking-dictionary.json` (generado vía `tools/import-speaking-dictionary.py`) | **CC BY-SA 4.0** | Equivalentes inglés–español para Speaking; detalle completo en [`ingles/THIRD_PARTY_NOTICES.md`](ingles/THIRD_PARTY_NOTICES.md). |
+| **Listas NGSL 1.2, NGSL-GR 1.0 y NAWL 1.2** | Browne, Culligan & Phillips | `ingles/tools/lists/` | **CC BY-SA 4.0** | Aisladas exclusivamente en herramientas internas de calibración léxica; ver [`ingles/THIRD_PARTY_NOTICES.md`](ingles/THIRD_PARTY_NOTICES.md). |
 
-*(No se utilizan otras librerías de `unpkg`, `cdnjs` ni paquetes externos en `package.json`.)*
-
----
+*(Las funciones de síntesis de voz y reconocimiento de voz de Inglés usan la Web Speech API local del navegador/sistema operativo del usuario, sin envío de audio a servidores propios. En desarrollo y pruebas automatizadas —no distribuidas en el sitio estático— `package.json` utiliza `playwright` [Apache-2.0] y `acorn` [MIT].)*
 
 ## 2. Archivos de práctica del Sistema de Archivos Virtual (VFS)
 
@@ -22,11 +23,10 @@ Los archivos precargados en `DEFAULT_VFS_FILES` (`js/pyodide.js`) son fragmentos
 - `bitacora_python.txt`, `gatos.txt`, `perros.txt`, `text_files/saludo.txt`, `numeros.json`: ejemplos sintéticos propios del libro.
 - `alicia.txt`: fragmento inicial de 2 oraciones en español inspirado en *Alice's Adventures in Wonderland* (Lewis Carroll, 1865 — obra en **dominio público**; no incluye texto ni encabezados de Project Gutenberg).
 
----
+## 3. Recursos gráficos y marcas
 
-## 3. Recursos gráficos propios
-
-- `assets/python-logo.png`, `assets/icon-192.png`, `assets/icon-512.png`, `assets/og-image.svg`, `assets/og-image.png`: recursos generados para el proyecto.
+- `assets/python-logo.png`, `assets/icon-192.png`, `assets/icon-512.png`, `assets/og-image.svg`, `assets/og-image.png`: recursos gráficos del proyecto. *"Python"* es marca registrada de la Python Software Foundation (PSF); su uso en títulos y descripciones es estrictamente nominativo para identificar el lenguaje enseñado. Para uso comercial, verificar la conformidad visual de `assets/python-logo.png` con la política de marcas de la PSF.
+- Las referencias a niveles **A1–C2** siguen el estándar abierto del Marco Común Europeo de Referencia (MCER / CEFR). Los exámenes de práctica usan material 100 % original sin afiliación ni aval de entidades certificadoras externas.
 
 ## Inspiración curricular
 
