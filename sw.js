@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "ff0f76f886";
+const CACHE_VERSION = "547000e089";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -301,6 +301,7 @@ const OFFLINE_ENGLISH_ASSETS = [
   "ingles/css/lectura-inline.css",
   "ingles/css/lectura.css",
   "ingles/css/listening.css",
+  "ingles/css/practica.css",
   "ingles/css/reading-closing.css",
   "ingles/css/speaking-sim.css",
   "ingles/css/speaking.css",
@@ -338,6 +339,7 @@ const OFFLINE_ENGLISH_ASSETS = [
   "ingles/js/anki-worker.js",
   "ingles/js/audio-manifest.js",
   "ingles/js/diagnostico.js",
+  "ingles/js/error-bank.js",
   "ingles/js/eval.js",
   "ingles/js/exam-a2-full.js",
   "ingles/js/exam-archive.js",
@@ -346,10 +348,15 @@ const OFFLINE_ENGLISH_ASSETS = [
   "ingles/js/exam-listening.js",
   "ingles/js/exam-reading-part5.js",
   "ingles/js/exam-rubrics.js",
+  "ingles/js/exam-strategy.js",
   "ingles/js/exam-workspace.js",
+  "ingles/js/grammar-matrix.js",
   "ingles/js/learning-report.js",
   "ingles/js/lectura-glosas.js",
   "ingles/js/listening-player.js",
+  "ingles/js/practica-app.js",
+  "ingles/js/readiness-gate.js",
+  "ingles/js/spanish-traps.js",
   "ingles/js/speaking-engine.js",
   "ingles/js/speaking-score.js",
   "ingles/js/speaking-sim.js",
@@ -426,6 +433,7 @@ const OFFLINE_ENGLISH_ASSETS = [
   "ingles/listening/c2/u2-l3.html",
   "ingles/listening/c2/u3-l1.html",
   "ingles/listening/c2/u3-l2.html",
+  "ingles/practica/index.html",
   "ingles/speaking/a1/evaluacion-a.html",
   "ingles/speaking/a1/evaluacion-b.html",
   "ingles/speaking/a1/repaso-1.html",

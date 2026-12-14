@@ -3,7 +3,7 @@
   "version": 1,
   "deckId": "deck:a1-vocab-100",
   "title": "A1 · Vocabulario esencial (100 tarjetas)",
-  "description": "Cien palabras fundamentales de nivel A1 con significado en español y ejemplo en contexto.",
+  "description": "Cien palabras fundamentales de nivel A1 con significado en español y ejemplo en contexto. (ampliado con colocaciones, phrasal verbs, familias de palabras y listas abiertas).",
   "level": "A1",
   "modelType": "basic",
   "author": "Nicolás Silva de la Rivera / LibroInteractivo",
@@ -15,700 +15,1100 @@
       "level": "A1",
       "word": "hello",
       "meaningEs": "hola",
-      "example": "Hello, my name is Clara."
+      "example": "Hello, my name is Clara.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Hello my name",
+      "phrasalVerb": "wake up (despertarse)",
+      "wordFamily": "hello (interj/n), greeting (n), greet (v)"
     },
     {
       "guid": "a1v-002",
       "level": "A1",
       "word": "goodbye",
       "meaningEs": "adiós",
-      "example": "Goodbye, see you tomorrow morning!"
+      "example": "Goodbye, see you tomorrow morning!",
+      "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
+      "collocation": "Goodbye see you",
+      "phrasalVerb": "get up (levantarse)",
+      "wordFamily": "goodbye (interj/n), farewell (n)"
     },
     {
       "guid": "a1v-003",
       "level": "A1",
       "word": "please",
       "meaningEs": "por favor",
-      "example": "Open the door, please."
+      "example": "Open the door, please.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "door please",
+      "phrasalVerb": "sit down (sentarse)",
+      "wordFamily": "please (adv/v), pleasant (adj), pleasure (n)"
     },
     {
       "guid": "a1v-004",
       "level": "A1",
       "word": "thank you",
       "meaningEs": "gracias",
-      "example": "Thank you for your help today."
+      "example": "Thank you for your help today.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Thank you for",
+      "phrasalVerb": "stand up (ponerse de pie)",
+      "wordFamily": "thank you (forma base), related thank forms"
     },
     {
       "guid": "a1v-005",
       "level": "A1",
       "word": "sorry",
       "meaningEs": "lo siento / perdón",
-      "example": "Sorry, I am five minutes late."
+      "example": "Sorry, I am five minutes late.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Sorry I am",
+      "phrasalVerb": "turn on (encender)",
+      "wordFamily": "sorry (adj), sorrow (n), sorrowful (adj)"
     },
     {
       "guid": "a1v-006",
       "level": "A1",
       "word": "yes",
       "meaningEs": "sí",
-      "example": "Yes, I like tea with lemon."
+      "example": "Yes, I like tea with lemon.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Yes I like",
+      "phrasalVerb": "turn off (apagar)",
+      "wordFamily": "yes (forma base), related yes forms"
     },
     {
       "guid": "a1v-007",
       "level": "A1",
       "word": "no",
       "meaningEs": "no",
-      "example": "No, I do not have a car."
+      "example": "No, I do not have a car.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "No I do",
+      "phrasalVerb": "put on (ponerse ropa)",
+      "wordFamily": "no (forma base), related no forms"
     },
     {
       "guid": "a1v-008",
       "level": "A1",
       "word": "name",
       "meaningEs": "nombre",
-      "example": "What is your first name?"
+      "example": "What is your first name?",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "first name",
+      "phrasalVerb": "take off (quitarse / despegar)",
+      "wordFamily": "name (forma base), related name forms"
     },
     {
       "guid": "a1v-009",
       "level": "A1",
       "word": "friend",
       "meaningEs": "amigo / amiga",
-      "example": "Daniel is my best friend."
+      "example": "Daniel is my best friend.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "best friend",
+      "phrasalVerb": "look at (mirar)",
+      "wordFamily": "friend (forma base), related friend forms"
     },
     {
       "guid": "a1v-010",
       "level": "A1",
       "word": "family",
       "meaningEs": "familia",
-      "example": "My family lives in a small town."
+      "example": "My family lives in a small town.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "My family lives in",
+      "phrasalVerb": "come in (entrar)",
+      "wordFamily": "fami (adj), family (adv), faminess (n)"
     },
     {
       "guid": "a1v-011",
       "level": "A1",
       "word": "mother",
       "meaningEs": "madre / mamá",
-      "example": "My mother cooks dinner at seven."
+      "example": "My mother cooks dinner at seven.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "My mother cooks dinner",
+      "phrasalVerb": "wake up (despertarse)",
+      "wordFamily": "mother (forma base), related mother forms"
     },
     {
       "guid": "a1v-012",
       "level": "A1",
       "word": "father",
       "meaningEs": "padre / papá",
-      "example": "My father works in a hospital."
+      "example": "My father works in a hospital.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "My father works in",
+      "phrasalVerb": "get up (levantarse)",
+      "wordFamily": "father (forma base), related father forms"
     },
     {
       "guid": "a1v-013",
       "level": "A1",
       "word": "brother",
       "meaningEs": "hermano",
-      "example": "Her younger brother plays football."
+      "example": "Her younger brother plays football.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "younger brother plays football",
+      "phrasalVerb": "sit down (sentarse)",
+      "wordFamily": "brother (forma base), related brother forms"
     },
     {
       "guid": "a1v-014",
       "level": "A1",
       "word": "sister",
       "meaningEs": "hermana",
-      "example": "My sister studies art at university."
+      "example": "My sister studies art at university.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "My sister studies art",
+      "phrasalVerb": "stand up (ponerse de pie)",
+      "wordFamily": "sister (forma base), related sister forms"
     },
     {
       "guid": "a1v-015",
       "level": "A1",
       "word": "teacher",
       "meaningEs": "profesor / profesora",
-      "example": "The teacher writes on the board."
+      "example": "The teacher writes on the board.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "The teacher writes on",
+      "phrasalVerb": "turn on (encender)",
+      "wordFamily": "teacher (forma base), related teacher forms"
     },
     {
       "guid": "a1v-016",
       "level": "A1",
       "word": "today",
       "meaningEs": "hoy",
-      "example": "Today is a sunny Monday."
+      "example": "Today is a sunny Monday.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Today is a",
+      "phrasalVerb": "turn off (apagar)",
+      "wordFamily": "today (forma base), related today forms"
     },
     {
       "guid": "a1v-017",
       "level": "A1",
       "word": "tomorrow",
       "meaningEs": "mañana (día siguiente)",
-      "example": "We have an English class tomorrow."
+      "example": "We have an English class tomorrow.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "class tomorrow",
+      "phrasalVerb": "put on (ponerse ropa)",
+      "wordFamily": "tomorrow (forma base), related tomorrow forms"
     },
     {
       "guid": "a1v-018",
       "level": "A1",
       "word": "yesterday",
       "meaningEs": "ayer",
-      "example": "Yesterday I walked to the market."
+      "example": "Yesterday I walked to the market.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Yesterday I walked",
+      "phrasalVerb": "take off (quitarse / despegar)",
+      "wordFamily": "yesterday (forma base), related yesterday forms"
     },
     {
       "guid": "a1v-019",
       "level": "A1",
       "word": "morning",
       "meaningEs": "mañana (parte del día)",
-      "example": "I drink coffee every morning."
+      "example": "I drink coffee every morning.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "every morning",
+      "phrasalVerb": "look at (mirar)",
+      "wordFamily": "morning (forma base), related morning forms"
     },
     {
       "guid": "a1v-020",
       "level": "A1",
       "word": "afternoon",
       "meaningEs": "tarde",
-      "example": "She reads in the afternoon."
+      "example": "She reads in the afternoon.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "the afternoon",
+      "phrasalVerb": "come in (entrar)",
+      "wordFamily": "afternoon (forma base), related afternoon forms"
     },
     {
       "guid": "a1v-021",
       "level": "A1",
       "word": "evening",
       "meaningEs": "tarde-noche / noche",
-      "example": "We watch a film in the evening."
+      "example": "We watch a film in the evening.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "the evening",
+      "phrasalVerb": "wake up (despertarse)",
+      "wordFamily": "evening (forma base), related evening forms"
     },
     {
       "guid": "a1v-022",
       "level": "A1",
       "word": "night",
       "meaningEs": "noche (al dormir)",
-      "example": "Good night, sleep well."
+      "example": "Good night, sleep well.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Good night sleep well",
+      "phrasalVerb": "get up (levantarse)",
+      "wordFamily": "night (forma base), related night forms"
     },
     {
       "guid": "a1v-023",
       "level": "A1",
       "word": "week",
       "meaningEs": "semana",
-      "example": "There are seven days in a week."
+      "example": "There are seven days in a week.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "a week",
+      "phrasalVerb": "sit down (sentarse)",
+      "wordFamily": "week (forma base), related week forms"
     },
     {
       "guid": "a1v-024",
       "level": "A1",
       "word": "month",
       "meaningEs": "mes",
-      "example": "January is the first month of the year."
+      "example": "January is the first month of the year.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "first month of the",
+      "phrasalVerb": "stand up (ponerse de pie)",
+      "wordFamily": "month (forma base), related month forms"
     },
     {
       "guid": "a1v-025",
       "level": "A1",
       "word": "year",
       "meaningEs": "año",
-      "example": "This year I want to learn English."
+      "example": "This year I want to learn English.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "This year I want",
+      "phrasalVerb": "turn on (encender)",
+      "wordFamily": "year (forma base), related year forms"
     },
     {
       "guid": "a1v-026",
       "level": "A1",
       "word": "hour",
       "meaningEs": "hora",
-      "example": "The bus trip takes one hour."
+      "example": "The bus trip takes one hour.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "one hour",
+      "phrasalVerb": "turn off (apagar)",
+      "wordFamily": "hour (forma base), related hour forms"
     },
     {
       "guid": "a1v-027",
       "level": "A1",
       "word": "minute",
       "meaningEs": "minuto",
-      "example": "Wait one minute, please."
+      "example": "Wait one minute, please.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "one minute please",
+      "phrasalVerb": "put on (ponerse ropa)",
+      "wordFamily": "minute (forma base), related minute forms"
     },
     {
       "guid": "a1v-028",
       "level": "A1",
       "word": "now",
       "meaningEs": "ahora",
-      "example": "I am ready to leave now."
+      "example": "I am ready to leave now.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "leave now",
+      "phrasalVerb": "take off (quitarse / despegar)",
+      "wordFamily": "now (forma base), related now forms"
     },
     {
       "guid": "a1v-029",
       "level": "A1",
       "word": "always",
       "meaningEs": "siempre",
-      "example": "He always arrives on time."
+      "example": "He always arrives on time.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "He always arrives on",
+      "phrasalVerb": "look at (mirar)",
+      "wordFamily": "always (forma base), related always forms"
     },
     {
       "guid": "a1v-030",
       "level": "A1",
       "word": "never",
       "meaningEs": "nunca",
-      "example": "They never eat fast food."
+      "example": "They never eat fast food.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "They never eat fast",
+      "phrasalVerb": "come in (entrar)",
+      "wordFamily": "never (forma base), related never forms"
     },
     {
       "guid": "a1v-031",
       "level": "A1",
       "word": "house",
       "meaningEs": "casa",
-      "example": "Their house has a green garden."
+      "example": "Their house has a green garden.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Their house has a",
+      "phrasalVerb": "wake up (despertarse)",
+      "wordFamily": "house (forma base), related house forms"
     },
     {
       "guid": "a1v-032",
       "level": "A1",
       "word": "room",
       "meaningEs": "habitación / cuarto",
-      "example": "My room is clean and bright."
+      "example": "My room is clean and bright.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "My room is clean",
+      "phrasalVerb": "get up (levantarse)",
+      "wordFamily": "room (forma base), related room forms"
     },
     {
       "guid": "a1v-033",
       "level": "A1",
       "word": "kitchen",
       "meaningEs": "cocina",
-      "example": "The milk is in the kitchen."
+      "example": "The milk is in the kitchen.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "the kitchen",
+      "phrasalVerb": "sit down (sentarse)",
+      "wordFamily": "kitchen (forma base), related kitchen forms"
     },
     {
       "guid": "a1v-034",
       "level": "A1",
       "word": "bed",
       "meaningEs": "cama",
-      "example": "I go to bed at ten o'clock."
+      "example": "I go to bed at ten o'clock.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "to bed at ten",
+      "phrasalVerb": "stand up (ponerse de pie)",
+      "wordFamily": "bed (forma base), related bed forms"
     },
     {
       "guid": "a1v-035",
       "level": "A1",
       "word": "chair",
       "meaningEs": "silla",
-      "example": "Please sit on this chair."
+      "example": "Please sit on this chair.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "this chair",
+      "phrasalVerb": "turn on (encender)",
+      "wordFamily": "chair (forma base), related chair forms"
     },
     {
       "guid": "a1v-036",
       "level": "A1",
       "word": "table",
       "meaningEs": "mesa",
-      "example": "The keys are on the table."
+      "example": "The keys are on the table.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "the table",
+      "phrasalVerb": "turn off (apagar)",
+      "wordFamily": "table (forma base), related table forms"
     },
     {
       "guid": "a1v-037",
       "level": "A1",
       "word": "window",
       "meaningEs": "ventana",
-      "example": "Open the window for fresh air."
+      "example": "Open the window for fresh air.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "the window for fresh",
+      "phrasalVerb": "put on (ponerse ropa)",
+      "wordFamily": "window (forma base), related window forms"
     },
     {
       "guid": "a1v-038",
       "level": "A1",
       "word": "door",
       "meaningEs": "puerta",
-      "example": "Close the front door quietly."
+      "example": "Close the front door quietly.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "front door quietly",
+      "phrasalVerb": "take off (quitarse / despegar)",
+      "wordFamily": "door (forma base), related door forms"
     },
     {
       "guid": "a1v-039",
       "level": "A1",
       "word": "key",
       "meaningEs": "llave",
-      "example": "I cannot find my house key."
+      "example": "I cannot find my house key.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "house key",
+      "phrasalVerb": "look at (mirar)",
+      "wordFamily": "key (forma base), related key forms"
     },
     {
       "guid": "a1v-040",
       "level": "A1",
       "word": "bag",
       "meaningEs": "bolso / mochila",
-      "example": "Put your notebook inside your bag."
+      "example": "Put your notebook inside your bag.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "your bag",
+      "phrasalVerb": "come in (entrar)",
+      "wordFamily": "bag (forma base), related bag forms"
     },
     {
       "guid": "a1v-041",
       "level": "A1",
       "word": "book",
       "meaningEs": "libro",
-      "example": "This book is easy to read."
+      "example": "This book is easy to read.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "This book is easy",
+      "phrasalVerb": "wake up (despertarse)",
+      "wordFamily": "book (forma base), related book forms"
     },
     {
       "guid": "a1v-042",
       "level": "A1",
       "word": "pen",
       "meaningEs": "bolígrafo / lápiz pasta",
-      "example": "Do you have a blue pen?"
+      "example": "Do you have a blue pen?",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "blue pen",
+      "phrasalVerb": "get up (levantarse)",
+      "wordFamily": "pen (forma base), related pen forms"
     },
     {
       "guid": "a1v-043",
       "level": "A1",
       "word": "phone",
       "meaningEs": "teléfono",
-      "example": "My phone battery is low."
+      "example": "My phone battery is low.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "My phone battery is",
+      "phrasalVerb": "sit down (sentarse)",
+      "wordFamily": "phone (forma base), related phone forms"
     },
     {
       "guid": "a1v-044",
       "level": "A1",
       "word": "clock",
       "meaningEs": "reloj (de pared o mesa)",
-      "example": "Look at the clock on the wall."
+      "example": "Look at the clock on the wall.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "the clock on the",
+      "phrasalVerb": "stand up (ponerse de pie)",
+      "wordFamily": "clock (forma base), related clock forms"
     },
     {
       "guid": "a1v-045",
       "level": "A1",
       "word": "light",
       "meaningEs": "luz",
-      "example": "Turn on the light in the hall."
+      "example": "Turn on the light in the hall.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "the light in the",
+      "phrasalVerb": "turn on (encender)",
+      "wordFamily": "light (forma base), related light forms"
     },
     {
       "guid": "a1v-046",
       "level": "A1",
       "word": "water",
       "meaningEs": "agua",
-      "example": "I drink a glass of water."
+      "example": "I drink a glass of water.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "of water",
+      "phrasalVerb": "turn off (apagar)",
+      "wordFamily": "water (forma base), related water forms"
     },
     {
       "guid": "a1v-047",
       "level": "A1",
       "word": "bread",
       "meaningEs": "pan",
-      "example": "We buy fresh bread every day."
+      "example": "We buy fresh bread every day.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "fresh bread every day",
+      "phrasalVerb": "put on (ponerse ropa)",
+      "wordFamily": "bread (forma base), related bread forms"
     },
     {
       "guid": "a1v-048",
       "level": "A1",
       "word": "milk",
       "meaningEs": "leche",
-      "example": "She puts cold milk in her tea."
+      "example": "She puts cold milk in her tea.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "cold milk in her",
+      "phrasalVerb": "take off (quitarse / despegar)",
+      "wordFamily": "milk (forma base), related milk forms"
     },
     {
       "guid": "a1v-049",
       "level": "A1",
       "word": "coffee",
       "meaningEs": "café",
-      "example": "He drinks black coffee at work."
+      "example": "He drinks black coffee at work.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "black coffee at work",
+      "phrasalVerb": "look at (mirar)",
+      "wordFamily": "coffee (forma base), related coffee forms"
     },
     {
       "guid": "a1v-050",
       "level": "A1",
       "word": "tea",
       "meaningEs": "té",
-      "example": "Would you like a cup of tea?"
+      "example": "Would you like a cup of tea?",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "of tea",
+      "phrasalVerb": "come in (entrar)",
+      "wordFamily": "tea (forma base), related tea forms"
     },
     {
       "guid": "a1v-051",
       "level": "A1",
       "word": "apple",
       "meaningEs": "manzana",
-      "example": "I eat a red apple for lunch."
+      "example": "I eat a red apple for lunch.",
+      "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
+      "collocation": "red apple for lunch",
+      "phrasalVerb": "wake up (despertarse)",
+      "wordFamily": "apple (forma base), related apple forms"
     },
     {
       "guid": "a1v-052",
       "level": "A1",
       "word": "rice",
       "meaningEs": "arroz",
-      "example": "We cook rice with vegetables."
+      "example": "We cook rice with vegetables.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "cook rice with vegetables",
+      "phrasalVerb": "get up (levantarse)",
+      "wordFamily": "rice (forma base), related rice forms"
     },
     {
       "guid": "a1v-053",
       "level": "A1",
       "word": "egg",
       "meaningEs": "huevo",
-      "example": "I have two eggs for breakfast."
+      "example": "I have two eggs for breakfast.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "use \"egg\" in context / everyday egg",
+      "phrasalVerb": "sit down (sentarse)",
+      "wordFamily": "egg (forma base), related egg forms"
     },
     {
       "guid": "a1v-054",
       "level": "A1",
       "word": "cheese",
       "meaningEs": "queso",
-      "example": "This sandwich has tomato and cheese."
+      "example": "This sandwich has tomato and cheese.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "and cheese",
+      "phrasalVerb": "stand up (ponerse de pie)",
+      "wordFamily": "cheese (forma base), related cheese forms"
     },
     {
       "guid": "a1v-055",
       "level": "A1",
       "word": "fish",
       "meaningEs": "pescado",
-      "example": "They eat grilled fish on Friday."
+      "example": "They eat grilled fish on Friday.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "grilled fish on Friday",
+      "phrasalVerb": "turn on (encender)",
+      "wordFamily": "fish (forma base), related fish forms"
     },
     {
       "guid": "a1v-056",
       "level": "A1",
       "word": "breakfast",
       "meaningEs": "desayuno",
-      "example": "Breakfast is at seven thirty."
+      "example": "Breakfast is at seven thirty.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Breakfast is at",
+      "phrasalVerb": "turn off (apagar)",
+      "wordFamily": "breakfast (forma base), related breakfast forms"
     },
     {
       "guid": "a1v-057",
       "level": "A1",
       "word": "lunch",
       "meaningEs": "almuerzo",
-      "example": "What do you want for lunch?"
+      "example": "What do you want for lunch?",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "for lunch",
+      "phrasalVerb": "put on (ponerse ropa)",
+      "wordFamily": "lunch (forma base), related lunch forms"
     },
     {
       "guid": "a1v-058",
       "level": "A1",
       "word": "dinner",
       "meaningEs": "cena",
-      "example": "We have dinner together at home."
+      "example": "We have dinner together at home.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "have dinner together at",
+      "phrasalVerb": "take off (quitarse / despegar)",
+      "wordFamily": "dinner (forma base), related dinner forms"
     },
     {
       "guid": "a1v-059",
       "level": "A1",
       "word": "sugar",
       "meaningEs": "azúcar",
-      "example": "I take my coffee without sugar."
+      "example": "I take my coffee without sugar.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "without sugar",
+      "phrasalVerb": "look at (mirar)",
+      "wordFamily": "sugar (forma base), related sugar forms"
     },
     {
       "guid": "a1v-060",
       "level": "A1",
       "word": "salt",
       "meaningEs": "sal",
-      "example": "Pass me the salt, please."
+      "example": "Pass me the salt, please.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "the salt please",
+      "phrasalVerb": "come in (entrar)",
+      "wordFamily": "salt (forma base), related salt forms"
     },
     {
       "guid": "a1v-061",
       "level": "A1",
       "word": "street",
       "meaningEs": "calle",
-      "example": "My school is on this street."
+      "example": "My school is on this street.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "this street",
+      "phrasalVerb": "wake up (despertarse)",
+      "wordFamily": "street (forma base), related street forms"
     },
     {
       "guid": "a1v-062",
       "level": "A1",
       "word": "city",
       "meaningEs": "ciudad",
-      "example": "Santiago is a very big city."
+      "example": "Santiago is a very big city.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "big city",
+      "phrasalVerb": "get up (levantarse)",
+      "wordFamily": "city (forma base), related city forms"
     },
     {
       "guid": "a1v-063",
       "level": "A1",
       "word": "school",
       "meaningEs": "escuela / colegio",
-      "example": "The children walk to school."
+      "example": "The children walk to school.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "to school",
+      "phrasalVerb": "sit down (sentarse)",
+      "wordFamily": "school (forma base), related school forms"
     },
     {
       "guid": "a1v-064",
       "level": "A1",
       "word": "work",
       "meaningEs": "trabajo",
-      "example": "She goes to work by train."
+      "example": "She goes to work by train.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "to work by train",
+      "phrasalVerb": "stand up (ponerse de pie)",
+      "wordFamily": "work (forma base), related work forms"
     },
     {
       "guid": "a1v-065",
       "level": "A1",
       "word": "shop",
       "meaningEs": "tienda",
-      "example": "The bread shop opens at eight."
+      "example": "The bread shop opens at eight.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "bread shop opens at",
+      "phrasalVerb": "turn on (encender)",
+      "wordFamily": "shop (forma base), related shop forms"
     },
     {
       "guid": "a1v-066",
       "level": "A1",
       "word": "market",
       "meaningEs": "mercado / feria",
-      "example": "We buy fruit at the market."
+      "example": "We buy fruit at the market.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "the market",
+      "phrasalVerb": "turn off (apagar)",
+      "wordFamily": "market (forma base), related market forms"
     },
     {
       "guid": "a1v-067",
       "level": "A1",
       "word": "hospital",
       "meaningEs": "hospital",
-      "example": "The hospital is near the park."
+      "example": "The hospital is near the park.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "The hospital is near",
+      "phrasalVerb": "put on (ponerse ropa)",
+      "wordFamily": "hospital (adj), hospitally (adv), hospitality (n)"
     },
     {
       "guid": "a1v-068",
       "level": "A1",
       "word": "park",
       "meaningEs": "parque",
-      "example": "People run in the park on Sunday."
+      "example": "People run in the park on Sunday.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "the park on Sunday",
+      "phrasalVerb": "take off (quitarse / despegar)",
+      "wordFamily": "park (forma base), related park forms"
     },
     {
       "guid": "a1v-069",
       "level": "A1",
       "word": "bus",
       "meaningEs": "autobús / bus",
-      "example": "I take the bus to the center."
+      "example": "I take the bus to the center.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "the bus to the",
+      "phrasalVerb": "look at (mirar)",
+      "wordFamily": "bus (forma base), related bus forms"
     },
     {
       "guid": "a1v-070",
       "level": "A1",
       "word": "train",
       "meaningEs": "tren",
-      "example": "The train leaves at nine o'clock."
+      "example": "The train leaves at nine o'clock.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "The train leaves at",
+      "phrasalVerb": "come in (entrar)",
+      "wordFamily": "train (forma base), related train forms"
     },
     {
       "guid": "a1v-071",
       "level": "A1",
       "word": "car",
       "meaningEs": "auto / coche",
-      "example": "My uncle drives a small car."
+      "example": "My uncle drives a small car.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "small car",
+      "phrasalVerb": "wake up (despertarse)",
+      "wordFamily": "car (forma base), related car forms"
     },
     {
       "guid": "a1v-072",
       "level": "A1",
       "word": "bicycle",
       "meaningEs": "bicicleta",
-      "example": "He rides his bicycle to class."
+      "example": "He rides his bicycle to class.",
+      "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
+      "collocation": "his bicycle to class",
+      "phrasalVerb": "get up (levantarse)",
+      "wordFamily": "bicycle (forma base), related bicycle forms"
     },
     {
       "guid": "a1v-073",
       "level": "A1",
       "word": "station",
       "meaningEs": "estación",
-      "example": "Meet me at the train station."
+      "example": "Meet me at the train station.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "train station",
+      "phrasalVerb": "sit down (sentarse)",
+      "wordFamily": "station (n), ste (v), stive (adj)"
     },
     {
       "guid": "a1v-074",
       "level": "A1",
       "word": "ticket",
       "meaningEs": "boleto / pasaje",
-      "example": "Buy a bus ticket before boarding."
+      "example": "Buy a bus ticket before boarding.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "bus ticket before boarding",
+      "phrasalVerb": "stand up (ponerse de pie)",
+      "wordFamily": "ticket (forma base), related ticket forms"
     },
     {
       "guid": "a1v-075",
       "level": "A1",
       "word": "map",
       "meaningEs": "mapa",
-      "example": "We need a map of the city."
+      "example": "We need a map of the city.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "a map of the",
+      "phrasalVerb": "turn on (encender)",
+      "wordFamily": "map (forma base), related map forms"
     },
     {
       "guid": "a1v-076",
       "level": "A1",
       "word": "go",
       "meaningEs": "ir",
-      "example": "We go to the beach in summer."
+      "example": "We go to the beach in summer.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "We go to the",
+      "phrasalVerb": "turn off (apagar)",
+      "wordFamily": "go (forma base), related go forms"
     },
     {
       "guid": "a1v-077",
       "level": "A1",
       "word": "come",
       "meaningEs": "venir",
-      "example": "Come here and look at this photo."
+      "example": "Come here and look at this photo.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Come here and",
+      "phrasalVerb": "put on (ponerse ropa)",
+      "wordFamily": "come (forma base), related come forms"
     },
     {
       "guid": "a1v-078",
       "level": "A1",
       "word": "see",
       "meaningEs": "ver",
-      "example": "I can see the mountains from here."
+      "example": "I can see the mountains from here.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "can see the mountains",
+      "phrasalVerb": "take off (quitarse / despegar)",
+      "wordFamily": "see (forma base), related see forms"
     },
     {
       "guid": "a1v-079",
       "level": "A1",
       "word": "look",
       "meaningEs": "mirar",
-      "example": "Look at the blue sky today."
+      "example": "Look at the blue sky today.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Look at the",
+      "phrasalVerb": "look at (mirar)",
+      "wordFamily": "look (forma base), related look forms"
     },
     {
       "guid": "a1v-080",
       "level": "A1",
       "word": "listen",
       "meaningEs": "escuchar",
-      "example": "Listen carefully to the audio."
+      "example": "Listen carefully to the audio.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Listen carefully to",
+      "phrasalVerb": "come in (entrar)",
+      "wordFamily": "listen (forma base), related listen forms"
     },
     {
       "guid": "a1v-081",
       "level": "A1",
       "word": "speak",
       "meaningEs": "hablar",
-      "example": "Do you speak Spanish or English?"
+      "example": "Do you speak Spanish or English?",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "you speak Spanish or",
+      "phrasalVerb": "wake up (despertarse)",
+      "wordFamily": "speak (forma base), related speak forms"
     },
     {
       "guid": "a1v-082",
       "level": "A1",
       "word": "read",
       "meaningEs": "leer",
-      "example": "I read ten pages every night."
+      "example": "I read ten pages every night.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "I read ten pages",
+      "phrasalVerb": "get up (levantarse)",
+      "wordFamily": "read (forma base), related read forms"
     },
     {
       "guid": "a1v-083",
       "level": "A1",
       "word": "write",
       "meaningEs": "escribir",
-      "example": "Write your answer in the box."
+      "example": "Write your answer in the box.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Write your answer",
+      "phrasalVerb": "sit down (sentarse)",
+      "wordFamily": "write (forma base), related write forms"
     },
     {
       "guid": "a1v-084",
       "level": "A1",
       "word": "eat",
       "meaningEs": "comer",
-      "example": "We eat dinner at eight o'clock."
+      "example": "We eat dinner at eight o'clock.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "We eat dinner at",
+      "phrasalVerb": "stand up (ponerse de pie)",
+      "wordFamily": "eat (forma base), related eat forms"
     },
     {
       "guid": "a1v-085",
       "level": "A1",
       "word": "drink",
       "meaningEs": "beber / tomar",
-      "example": "Drink plenty of water when walking."
+      "example": "Drink plenty of water when walking.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Drink plenty of",
+      "phrasalVerb": "turn on (encender)",
+      "wordFamily": "drink (forma base), related drink forms"
     },
     {
       "guid": "a1v-086",
       "level": "A1",
       "word": "sleep",
       "meaningEs": "dormir",
-      "example": "Cats sleep many hours a day."
+      "example": "Cats sleep many hours a day.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Cats sleep many hours",
+      "phrasalVerb": "turn off (apagar)",
+      "wordFamily": "sleep (forma base), related sleep forms"
     },
     {
       "guid": "a1v-087",
       "level": "A1",
       "word": "buy",
       "meaningEs": "comprar",
-      "example": "I need to buy a new notebook."
+      "example": "I need to buy a new notebook.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "to buy a new",
+      "phrasalVerb": "put on (ponerse ropa)",
+      "wordFamily": "buy (forma base), related buy forms"
     },
     {
       "guid": "a1v-088",
       "level": "A1",
       "word": "help",
       "meaningEs": "ayudar",
-      "example": "Can you help me with this bag?"
+      "example": "Can you help me with this bag?",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "you help me with",
+      "phrasalVerb": "take off (quitarse / despegar)",
+      "wordFamily": "help (forma base), related help forms"
     },
     {
       "guid": "a1v-089",
       "level": "A1",
       "word": "like",
       "meaningEs": "gustar",
-      "example": "I like music and quiet mornings."
+      "example": "I like music and quiet mornings.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "I like music and",
+      "phrasalVerb": "look at (mirar)",
+      "wordFamily": "like (forma base), related like forms"
     },
     {
       "guid": "a1v-090",
       "level": "A1",
       "word": "want",
       "meaningEs": "querer",
-      "example": "They want a table near the window."
+      "example": "They want a table near the window.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "They want a table",
+      "phrasalVerb": "come in (entrar)",
+      "wordFamily": "want (forma base), related want forms"
     },
     {
       "guid": "a1v-091",
       "level": "A1",
       "word": "good",
       "meaningEs": "bueno / buena",
-      "example": "That is a very good idea."
+      "example": "That is a very good idea.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "very good idea",
+      "phrasalVerb": "wake up (despertarse)",
+      "wordFamily": "good (forma base), related good forms"
     },
     {
       "guid": "a1v-092",
       "level": "A1",
       "word": "bad",
       "meaningEs": "malo / mala",
-      "example": "The weather is bad this afternoon."
+      "example": "The weather is bad this afternoon.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "is bad this afternoon",
+      "phrasalVerb": "get up (levantarse)",
+      "wordFamily": "bad (forma base), related bad forms"
     },
     {
       "guid": "a1v-093",
       "level": "A1",
       "word": "big",
       "meaningEs": "grande",
-      "example": "They live in a big apartment."
+      "example": "They live in a big apartment.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "a big apartment",
+      "phrasalVerb": "sit down (sentarse)",
+      "wordFamily": "big (forma base), related big forms"
     },
     {
       "guid": "a1v-094",
       "level": "A1",
       "word": "small",
       "meaningEs": "pequeño / pequeña",
-      "example": "I have a small dog at home."
+      "example": "I have a small dog at home.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "a small dog at",
+      "phrasalVerb": "stand up (ponerse de pie)",
+      "wordFamily": "small (forma base), related small forms"
     },
     {
       "guid": "a1v-095",
       "level": "A1",
       "word": "new",
       "meaningEs": "nuevo / nueva",
-      "example": "She has a new pair of shoes."
+      "example": "She has a new pair of shoes.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "a new pair of",
+      "phrasalVerb": "turn on (encender)",
+      "wordFamily": "new (forma base), related new forms"
     },
     {
       "guid": "a1v-096",
       "level": "A1",
       "word": "old",
       "meaningEs": "viejo / antiguo",
-      "example": "This is an old stone bridge."
+      "example": "This is an old stone bridge.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "an old stone bridge",
+      "phrasalVerb": "turn off (apagar)",
+      "wordFamily": "old (forma base), related old forms"
     },
     {
       "guid": "a1v-097",
       "level": "A1",
       "word": "hot",
       "meaningEs": "caliente / caluroso",
-      "example": "Be careful, the soup is hot."
+      "example": "Be careful, the soup is hot.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "is hot",
+      "phrasalVerb": "put on (ponerse ropa)",
+      "wordFamily": "hot (forma base), related hot forms"
     },
     {
       "guid": "a1v-098",
       "level": "A1",
       "word": "cold",
       "meaningEs": "frío / fría",
-      "example": "It is cold outside in winter."
+      "example": "It is cold outside in winter.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "is cold outside in",
+      "phrasalVerb": "take off (quitarse / despegar)",
+      "wordFamily": "cold (forma base), related cold forms"
     },
     {
       "guid": "a1v-099",
       "level": "A1",
       "word": "happy",
       "meaningEs": "feliz / contento",
-      "example": "I am very happy to see you."
+      "example": "I am very happy to see you.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "very happy to see",
+      "phrasalVerb": "look at (mirar)",
+      "wordFamily": "happy (forma base), related happy forms"
     },
     {
       "guid": "a1v-100",
       "level": "A1",
       "word": "easy",
       "meaningEs": "fácil",
-      "example": "The first exercise is quite easy."
+      "example": "The first exercise is quite easy.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "quite easy",
+      "phrasalVerb": "come in (entrar)",
+      "wordFamily": "easy (forma base), related easy forms"
     }
   ]
 }

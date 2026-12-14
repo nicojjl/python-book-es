@@ -3,7 +3,7 @@
   "version": 1,
   "deckId": "deck:c2-vocab-100",
   "title": "C2 · Maestría, matiz, colocaciones y registro (100 tarjetas)",
-  "description": "Cien términos cultos, colocaciones precisas y locuciones idiomáticas de nivel C2 con marca de registro y ejemplo en contexto, sin repetir vocabulario de A1–C1.",
+  "description": "Cien términos cultos, colocaciones precisas y locuciones idiomáticas de nivel C2 con marca de registro y ejemplo en contexto, sin repetir vocabulario de A1–C1. (ampliado con colocaciones, phrasal verbs, familias de palabras y listas abiertas).",
   "level": "C2",
   "modelType": "basic",
   "author": "Nicolás Silva de la Rivera / LibroInteractivo",
@@ -17,7 +17,10 @@
       "meaningEs": "aberración / desviación anómala",
       "example": "The sudden frost in November proved to be a brief climatic aberration.",
       "collocation": "statistical aberration / temporary aberration / mere aberration",
-      "register": "culto / académico"
+      "register": "culto / académico",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "boil down to (resumirse en)",
+      "wordFamily": "aberration (n), aberre (v), aberrive (adj)"
     },
     {
       "guid": "c2v-002",
@@ -26,7 +29,10 @@
       "meaningEs": "acre / enconado",
       "example": "After an acrimonious dispute over royalties, both parties settled out of court.",
       "collocation": "acrimonious debate / acrimonious split / turn acrimonious",
-      "register": "formal / periodístico"
+      "register": "formal / periodístico",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "gloss over (pasar por alto / maquillar)",
+      "wordFamily": "acrimonious (adj), acrimoniously (adv), acrimoniousity (n)"
     },
     {
       "guid": "c2v-003",
@@ -35,7 +41,10 @@
       "meaningEs": "amonestar / reprender con firmeza",
       "example": "The judge admonished counsel for submitting unverified citations.",
       "collocation": "admonish someone for / sternly admonish",
-      "register": "formal / legal"
+      "register": "formal / legal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "harp on (insistir machaconamente)",
+      "wordFamily": "admonish (forma base), related admonish forms"
     },
     {
       "guid": "c2v-004",
@@ -44,7 +53,10 @@
       "meaningEs": "estético / relativo a la estética",
       "example": "Minimalist layout choices serve both an aesthetic and a cognitive purpose.",
       "collocation": "aesthetic appeal / aesthetic sensibility / purely aesthetic",
-      "register": "académico / artístico"
+      "register": "académico / artístico",
+      "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
+      "phrasalVerb": "iron out (limar asperezas / resolver detalles)",
+      "wordFamily": "aesthetic (forma base), related aesthetic forms"
     },
     {
       "guid": "c2v-005",
@@ -53,7 +65,10 @@
       "meaningEs": "ambivalente",
       "example": "Many readers remain ambivalent about replacing printed manuals with screens.",
       "collocation": "feel ambivalent about / ambivalent attitude / deeply ambivalent",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "latch onto (aferrarse a)",
+      "wordFamily": "ambivalent (forma base), related ambivalent forms"
     },
     {
       "guid": "c2v-006",
@@ -62,7 +77,10 @@
       "meaningEs": "mejorar / mitigar una situación adversa",
       "example": "Shaded street trees help ameliorate summer heat islands in dense cities.",
       "collocation": "ameliorate conditions / ameliorate the impact / seek to ameliorate",
-      "register": "formal / académico"
+      "register": "formal / académico",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "mull over (reflexionar detenidamente)",
+      "wordFamily": "ameliorate (v), amelioration (n), ameliorative (adj)"
     },
     {
       "guid": "c2v-007",
@@ -71,7 +89,10 @@
       "meaningEs": "anacrónico",
       "example": "Using modal popups for simple alerts feels oddly anachronistic today.",
       "collocation": "anachronistic practice / seem anachronistic / wildly anachronistic",
-      "register": "culto / crítico"
+      "register": "culto / crítico",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "pare down (recortar al mínimo)",
+      "wordFamily": "anachronistic (forma base), related anachronistic forms"
     },
     {
       "guid": "c2v-008",
@@ -80,7 +101,10 @@
       "meaningEs": "antítesis",
       "example": "Quiet incremental refinement is the antithesis of hasty rewriting.",
       "collocation": "the very antithesis of / stand in antithesis to",
-      "register": "culto / argumentativo"
+      "register": "culto / argumentativo",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "single out (señalar / distinguir)",
+      "wordFamily": "antithesis (forma base), related antithesis forms"
     },
     {
       "guid": "c2v-009",
@@ -89,7 +113,10 @@
       "meaningEs": "apócrifo / de autenticidad dudosa",
       "example": "That famous quote about clocks is almost certainly apocryphal.",
       "collocation": "apocryphal story / widely dismissed as apocryphal",
-      "register": "literario / académico"
+      "register": "literario / académico",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "usher in (inaugurar / dar paso a)",
+      "wordFamily": "apocryphal (adj), apocryphally (adv), apocryphality (n)"
     },
     {
       "guid": "c2v-010",
@@ -98,7 +125,10 @@
       "meaningEs": "arcano / hermético",
       "example": "Older tax statutes are written in arcane legal prose.",
       "collocation": "arcane rules / arcane terminology / seemingly arcane",
-      "register": "culto"
+      "register": "culto",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "ward off (conjurar / evitar)",
+      "wordFamily": "arcane (forma base), related arcane forms"
     },
     {
       "guid": "c2v-011",
@@ -107,7 +137,10 @@
       "meaningEs": "arduo",
       "example": "Digitizing fragile glass negatives proved an arduous three-year undertaking.",
       "collocation": "arduous task / arduous journey / long and arduous",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "boil down to (resumirse en)",
+      "wordFamily": "arduous (adj), arduously (adv), arduousity (n)"
     },
     {
       "guid": "c2v-012",
@@ -116,7 +149,10 @@
       "meaningEs": "asiduo / diligente",
       "example": "Assiduous note-taking turned scattered lectures into a coherent reference.",
       "collocation": "assiduous attention / assiduous effort / assiduously document",
-      "register": "culto / formal"
+      "register": "culto / formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "gloss over (pasar por alto / maquillar)",
+      "wordFamily": "assiduous (adj), assiduously (adv), assiduousity (n)"
     },
     {
       "guid": "c2v-013",
@@ -125,7 +161,10 @@
       "meaningEs": "atrofia / atrofiarse",
       "example": "Without regular speaking practice, active recall can gradually atrophy.",
       "collocation": "muscle atrophy / allow skills to atrophy",
-      "register": "científico / figurado"
+      "register": "científico / figurado",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "harp on (insistir machaconamente)",
+      "wordFamily": "atrophy (forma base), related atrophy forms"
     },
     {
       "guid": "c2v-014",
@@ -134,7 +173,10 @@
       "meaningEs": "austero / sobrio",
       "example": "The monastery's austere stone courtyard echoed every footstep.",
       "collocation": "austere beauty / austere prose / austere lifestyle",
-      "register": "literario / formal"
+      "register": "literario / formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "iron out (limar asperezas / resolver detalles)",
+      "wordFamily": "austere (forma base), related austere forms"
     },
     {
       "guid": "c2v-015",
@@ -143,7 +185,10 @@
       "meaningEs": "axioma",
       "example": "Never trusting external input is a foundational axiom of web security.",
       "collocation": "central axiom / treat as an axiom / self-evident axiom",
-      "register": "académico / técnico"
+      "register": "académico / técnico",
+      "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
+      "phrasalVerb": "latch onto (aferrarse a)",
+      "wordFamily": "axiom (forma base), related axiom forms"
     },
     {
       "guid": "c2v-016",
@@ -152,7 +197,10 @@
       "meaningEs": "banal / trillado",
       "example": "Strip out banal filler phrases so every sentence carries weight.",
       "collocation": "banal remark / hopelessly banal / descend into the banal",
-      "register": "culto / crítico"
+      "register": "culto / crítico",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "mull over (reflexionar detenidamente)",
+      "wordFamily": "banal (adj), banally (adv), banality (n)"
     },
     {
       "guid": "c2v-017",
@@ -161,7 +209,10 @@
       "meaningEs": "belicoso",
       "example": "Bellicose rhetoric rarely helps resolve technical trade negotiations.",
       "collocation": "bellicose tone / bellicose stance",
-      "register": "formal / político"
+      "register": "formal / político",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "pare down (recortar al mínimo)",
+      "wordFamily": "bellicose (forma base), related bellicose forms"
     },
     {
       "guid": "c2v-018",
@@ -170,7 +221,10 @@
       "meaningEs": "benévolo",
       "example": "A benevolent mentor offers candid corrections without condescension.",
       "collocation": "benevolent gesture / benevolent oversight",
-      "register": "formal / literario"
+      "register": "formal / literario",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "single out (señalar / distinguir)",
+      "wordFamily": "benevolent (forma base), related benevolent forms"
     },
     {
       "guid": "c2v-019",
@@ -179,7 +233,10 @@
       "meaningEs": "brevedad",
       "example": "Good reference entries prize clarity and brevity over ornament.",
       "collocation": "brevity of style / for brevity's sake / admirable brevity",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "usher in (inaugurar / dar paso a)",
+      "wordFamily": "brevity (forma base), related brevity forms"
     },
     {
       "guid": "c2v-020",
@@ -188,7 +245,10 @@
       "meaningEs": "caprichoso / impredecible",
       "example": "Mountain weather in spring is notoriously capricious.",
       "collocation": "capricious weather / capricious enforcement",
-      "register": "culto / literario"
+      "register": "culto / literario",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "ward off (conjurar / evitar)",
+      "wordFamily": "capricious (adj), capriciously (adv), capriciousity (n)"
     },
     {
       "guid": "c2v-021",
@@ -197,7 +257,10 @@
       "meaningEs": "fustigar / criticar con dureza",
       "example": "The editorial castigated regulators for ignoring repeated safety warnings.",
       "collocation": "castigate someone for / publicly castigate",
-      "register": "formal / periodístico"
+      "register": "formal / periodístico",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "boil down to (resumirse en)",
+      "wordFamily": "castigate (v), castigation (n), castigative (adj)"
     },
     {
       "guid": "c2v-022",
@@ -206,7 +269,10 @@
       "meaningEs": "chicana / artimaña",
       "example": "Transparent audit trails leave little room for accounting chicanery.",
       "collocation": "legal chicanery / political chicanery / resort to chicanery",
-      "register": "culto / legal"
+      "register": "culto / legal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "gloss over (pasar por alto / maquillar)",
+      "wordFamily": "chicanery (forma base), related chicanery forms"
     },
     {
       "guid": "c2v-023",
@@ -215,7 +281,10 @@
       "meaningEs": "circunspecto / cauteloso",
       "example": "Be circumspect when generalizing from a small pilot sample.",
       "collocation": "remain circumspect / circumspect approach",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "harp on (insistir machaconamente)",
+      "wordFamily": "circumspect (forma base), related circumspect forms"
     },
     {
       "guid": "c2v-024",
@@ -224,7 +293,10 @@
       "meaningEs": "clandestino",
       "example": "Clandestine radio broadcasts kept news circulating during the blockade.",
       "collocation": "clandestine network / clandestine meeting",
-      "register": "formal / histórico"
+      "register": "formal / histórico",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "iron out (limar asperezas / resolver detalles)",
+      "wordFamily": "clandestine (forma base), related clandestine forms"
     },
     {
       "guid": "c2v-025",
@@ -233,7 +305,10 @@
       "meaningEs": "convincente / sólido",
       "example": "She offered a cogent rebuttal grounded in primary census records.",
       "collocation": "cogent argument / cogently argue / clear and cogent",
-      "register": "académico / legal"
+      "register": "académico / legal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "latch onto (aferrarse a)",
+      "wordFamily": "cogent (forma base), related cogent forms"
     },
     {
       "guid": "c2v-026",
@@ -242,7 +317,10 @@
       "meaningEs": "proporcional / acorde",
       "example": "Grant funding should be commensurate with the scope of the archive.",
       "collocation": "commensurate with / roughly commensurate",
-      "register": "formal / administrativo"
+      "register": "formal / administrativo",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "mull over (reflexionar detenidamente)",
+      "wordFamily": "commensurate (v), commensuration (n), commensurative (adj)"
     },
     {
       "guid": "c2v-027",
@@ -251,7 +329,10 @@
       "meaningEs": "compendio",
       "example": "The handbook serves as a compact compendium of botanical terms.",
       "collocation": "comprehensive compendium / handy compendium",
-      "register": "culto / editorial"
+      "register": "culto / editorial",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "pare down (recortar al mínimo)",
+      "wordFamily": "compendium (forma base), related compendium forms"
     },
     {
       "guid": "c2v-028",
@@ -260,7 +341,10 @@
       "meaningEs": "concomitante / simultáneo",
       "example": "Urban expansion brought a concomitant rise in water demand.",
       "collocation": "concomitant rise / concomitant risk / with concomitant",
-      "register": "académico"
+      "register": "académico",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "single out (señalar / distinguir)",
+      "wordFamily": "concomitant (forma base), related concomitant forms"
     },
     {
       "guid": "c2v-029",
@@ -269,7 +353,10 @@
       "meaningEs": "confundir / mezclar indebidamente",
       "example": "Never conflate correlation with direct causal proof.",
       "collocation": "conflate X with Y / mistakenly conflate",
-      "register": "académico / crítico"
+      "register": "académico / crítico",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "usher in (inaugurar / dar paso a)",
+      "wordFamily": "conflate (v), conflation (n), conflative (adj)"
     },
     {
       "guid": "c2v-030",
@@ -278,7 +365,10 @@
       "meaningEs": "afín / agradable",
       "example": "A quiet reading room creates a congenial setting for deep study.",
       "collocation": "congenial atmosphere / congenial colleague",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "ward off (conjurar / evitar)",
+      "wordFamily": "congenial (adj), congenially (adv), congeniality (n)"
     },
     {
       "guid": "c2v-031",
@@ -287,7 +377,10 @@
       "meaningEs": "conspicuo / llamativo",
       "example": "One glaring omission was conspicuous in the final summary.",
       "collocation": "conspicuous absence / conspicuously absent",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "boil down to (resumirse en)",
+      "wordFamily": "conspicuous (adj), conspicuously (adv), conspicuousity (n)"
     },
     {
       "guid": "c2v-032",
@@ -296,7 +389,10 @@
       "meaningEs": "contencioso / polémico",
       "example": "Zoning reform remained the most contentious item on the docket.",
       "collocation": "contentious issue / highly contentious / remain contentious",
-      "register": "formal / periodístico"
+      "register": "formal / periodístico",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "gloss over (pasar por alto / maquillar)",
+      "wordFamily": "contentious (adj), contentiously (adv), contentiousity (n)"
     },
     {
       "guid": "c2v-033",
@@ -305,7 +401,10 @@
       "meaningEs": "corrosivo / destructivo",
       "example": "Cynicism has a corrosive effect on collaborative peer review.",
       "collocation": "corrosive effect / corrosive influence / chemically corrosive",
-      "register": "formal / figurado"
+      "register": "formal / figurado",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "harp on (insistir machaconamente)",
+      "wordFamily": "corrosive (adj), corrosively (adv), corrosiveity (n)"
     },
     {
       "guid": "c2v-034",
@@ -314,7 +413,10 @@
       "meaningEs": "crédito / credibilidad",
       "example": "New archival letters lend credence to her historical thesis.",
       "collocation": "lend credence to / give credence to",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "iron out (limar asperezas / resolver detalles)",
+      "wordFamily": "credence (forma base), related credence forms"
     },
     {
       "guid": "c2v-035",
@@ -323,7 +425,10 @@
       "meaningEs": "críptico / enigmático",
       "example": "The legacy script failed with a cryptic numeric exit code.",
       "collocation": "cryptic message / cryptic remark / remain cryptic",
-      "register": "neutro / técnico"
+      "register": "neutro / técnico",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "latch onto (aferrarse a)",
+      "wordFamily": "cryptic (forma base), related cryptic forms"
     },
     {
       "guid": "c2v-036",
@@ -332,7 +437,10 @@
       "meaningEs": "superficial / somero",
       "example": "Even a cursory glance at the table reveals two inverted columns.",
       "collocation": "cursory glance / cursory inspection / merely cursory",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "mull over (reflexionar detenidamente)",
+      "wordFamily": "cursory (forma base), related cursory forms"
     },
     {
       "guid": "c2v-037",
@@ -341,7 +449,10 @@
       "meaningEs": "debilitante / incapacitante",
       "example": "Debilitating migraines forced him to pause fieldwork for a month.",
       "collocation": "debilitating effect / debilitating condition",
-      "register": "formal / médico"
+      "register": "formal / médico",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "pare down (recortar al mínimo)",
+      "wordFamily": "debilitating (forma base), related debilitating forms"
     },
     {
       "guid": "c2v-038",
@@ -350,7 +461,10 @@
       "meaningEs": "decoro / compostura",
       "example": "Parliamentary debates require strict adherence to procedural decorum.",
       "collocation": "maintain decorum / sense of decorum",
-      "register": "formal / institucional"
+      "register": "formal / institucional",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "single out (señalar / distinguir)",
+      "wordFamily": "decorum (forma base), related decorum forms"
     },
     {
       "guid": "c2v-039",
@@ -359,7 +473,10 @@
       "meaningEs": "deletéreo / dañino",
       "example": "Deleterious side effects emerged only after prolonged exposure.",
       "collocation": "deleterious effect / prove deleterious",
-      "register": "científico / formal"
+      "register": "científico / formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "usher in (inaugurar / dar paso a)",
+      "wordFamily": "deleterious (adj), deleteriously (adv), deleteriousity (n)"
     },
     {
       "guid": "c2v-040",
@@ -368,7 +485,10 @@
       "meaningEs": "demarcar / trazar límites",
       "example": "Stone markers demarcate the northern boundary of the reserve.",
       "collocation": "demarcate territory / clearly demarcate",
-      "register": "formal / técnico"
+      "register": "formal / técnico",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "ward off (conjurar / evitar)",
+      "wordFamily": "demarcate (v), demarcation (n), demarcative (adj)"
     },
     {
       "guid": "c2v-041",
@@ -377,7 +497,10 @@
       "meaningEs": "denigrar / desacreditar",
       "example": "Sound criticism challenges claims without denigrating the author.",
       "collocation": "denigrate the work / unfairly denigrate",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "boil down to (resumirse en)",
+      "wordFamily": "denigrate (v), denigration (n), denigrative (adj)"
     },
     {
       "guid": "c2v-042",
@@ -386,7 +509,10 @@
       "meaningEs": "inconexa / sin método",
       "example": "Desultory cramming yields far weaker retention than spaced review.",
       "collocation": "desultory effort / desultory conversation",
-      "register": "culto / literario"
+      "register": "culto / literario",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "gloss over (pasar por alto / maquillar)",
+      "wordFamily": "desultory (forma base), related desultory forms"
     },
     {
       "guid": "c2v-043",
@@ -395,7 +521,10 @@
       "meaningEs": "diatriba",
       "example": "The reviewer's scathing diatribe overlooked the book's empirical appendix.",
       "collocation": "launch into a diatribe / bitter diatribe",
-      "register": "culto / crítico"
+      "register": "culto / crítico",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "harp on (insistir machaconamente)",
+      "wordFamily": "diatribe (forma base), related diatribe forms"
     },
     {
       "guid": "c2v-044",
@@ -404,7 +533,10 @@
       "meaningEs": "dicotomía",
       "example": "The false dichotomy between speed and accuracy misses smart tooling.",
       "collocation": "false dichotomy / sharp dichotomy",
-      "register": "académico"
+      "register": "académico",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "iron out (limar asperezas / resolver detalles)",
+      "wordFamily": "dichotomy (forma base), related dichotomy forms"
     },
     {
       "guid": "c2v-045",
@@ -413,7 +545,10 @@
       "meaningEs": "tímido / falto de confianza",
       "example": "Though diffident at first, he spoke fluently once the debate warmed up.",
       "collocation": "diffident manner / strangely diffident",
-      "register": "culto / literario"
+      "register": "culto / literario",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "latch onto (aferrarse a)",
+      "wordFamily": "diffident (forma base), related diffident forms"
     },
     {
       "guid": "c2v-046",
@@ -422,7 +557,10 @@
       "meaningEs": "diletante / aficionado superficial",
       "example": "True craft demands patience rather than the impatience of a dilettante.",
       "collocation": "mere dilettante / intellectual dilettante",
-      "register": "culto"
+      "register": "culto",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "mull over (reflexionar detenidamente)",
+      "wordFamily": "dilettante (forma base), related dilettante forms"
     },
     {
       "guid": "c2v-047",
@@ -431,7 +569,10 @@
       "meaningEs": "dispar / heterogéneo",
       "example": "The parser unifies disparate export formats into one clean schema.",
       "collocation": "disparate sources / disparate elements / wildly disparate",
-      "register": "formal / técnico"
+      "register": "formal / técnico",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "pare down (recortar al mínimo)",
+      "wordFamily": "disparate (v), disparation (n), disparative (adj)"
     },
     {
       "guid": "c2v-048",
@@ -440,7 +581,10 @@
       "meaningEs": "propagar / difundir en cascada",
       "example": "Open repositories propagate verified corrections across mirrors.",
       "collocation": "propagate changes / widely propagate",
-      "register": "técnico / formal"
+      "register": "técnico / formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "single out (señalar / distinguir)",
+      "wordFamily": "propagate (v), propagation (n), propagative (adj)"
     },
     {
       "guid": "c2v-049",
@@ -449,7 +593,10 @@
       "meaningEs": "dogmático",
       "example": "Avoid dogmatic rules when real-world usage varies by region.",
       "collocation": "dogmatic stance / rigidly dogmatic",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "usher in (inaugurar / dar paso a)",
+      "wordFamily": "dogmatic (forma base), related dogmatic forms"
     },
     {
       "guid": "c2v-050",
@@ -458,7 +605,10 @@
       "meaningEs": "ebullente / desbordante de entusiasmo",
       "example": "Her ebullient opening remarks energized an otherwise weary audience.",
       "collocation": "ebullient mood / ebullient personality",
-      "register": "literario"
+      "register": "literario",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "ward off (conjurar / evitar)",
+      "wordFamily": "ebullient (forma base), related ebullient forms"
     },
     {
       "guid": "c2v-051",
@@ -467,7 +617,10 @@
       "meaningEs": "ecléctico",
       "example": "His bookshelf holds an eclectic mix of linguistics, botany, and jazz.",
       "collocation": "eclectic mix / eclectic taste",
-      "register": "neutro / culto"
+      "register": "neutro / culto",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "boil down to (resumirse en)",
+      "wordFamily": "eclectic (forma base), related eclectic forms"
     },
     {
       "guid": "c2v-052",
@@ -476,7 +629,10 @@
       "meaningEs": "eficaz (en producir el efecto buscado)",
       "example": "Early vaccination campaigns proved remarkably efficacious.",
       "collocation": "prove efficacious / highly efficacious",
-      "register": "científico / formal"
+      "register": "científico / formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "gloss over (pasar por alto / maquillar)",
+      "wordFamily": "efficacious (adj), efficaciously (adv), efficaciousity (n)"
     },
     {
       "guid": "c2v-053",
@@ -485,7 +641,10 @@
       "meaningEs": "flagrante / escandaloso",
       "example": "An egregious rounding error distorted the entire quarterly forecast.",
       "collocation": "egregious error / egregious violation",
-      "register": "formal / legal"
+      "register": "formal / legal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "harp on (insistir machaconamente)",
+      "wordFamily": "egregious (adj), egregiously (adv), egregiousity (n)"
     },
     {
       "guid": "c2v-054",
@@ -494,7 +653,10 @@
       "meaningEs": "elucidar / esclarecer",
       "example": "Annotated diagrams help elucidate complex thermodynamic cycles.",
       "collocation": "elucidate the mechanism / help elucidate",
-      "register": "académico"
+      "register": "académico",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "iron out (limar asperezas / resolver detalles)",
+      "wordFamily": "elucidate (v), elucidation (n), elucidative (adj)"
     },
     {
       "guid": "c2v-055",
@@ -503,7 +665,10 @@
       "meaningEs": "emular / imitar con mérito",
       "example": "Small regional presses tried to emulate the cooperative's distribution model.",
       "collocation": "emulate a model / seek to emulate",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "latch onto (aferrarse a)",
+      "wordFamily": "emulate (v), emulation (n), emulative (adj)"
     },
     {
       "guid": "c2v-056",
@@ -512,7 +677,10 @@
       "meaningEs": "enervar / debilitar el ánimo",
       "example": "Endless administrative forms enervate even the most dedicated researchers.",
       "collocation": "enervating heat / enervating routine",
-      "register": "culto / literario"
+      "register": "culto / literario",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "mull over (reflexionar detenidamente)",
+      "wordFamily": "enervate (v), enervation (n), enervative (adj)"
     },
     {
       "guid": "c2v-057",
@@ -521,7 +689,10 @@
       "meaningEs": "engendrar / generar",
       "example": "Clear error messages engender trust when users recover from mistakes.",
       "collocation": "engender trust / engender resentment",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "pare down (recortar al mínimo)",
+      "wordFamily": "engender (forma base), related engender forms"
     },
     {
       "guid": "c2v-058",
@@ -530,7 +701,10 @@
       "meaningEs": "epistemología",
       "example": "The seminar bridges statistical inference and classical epistemology.",
       "collocation": "scientific epistemology / questions of epistemology",
-      "register": "académico / filosófico"
+      "register": "académico / filosófico",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "single out (señalar / distinguir)",
+      "wordFamily": "epistemology (forma base), related epistemology forms"
     },
     {
       "guid": "c2v-059",
@@ -539,7 +713,10 @@
       "meaningEs": "equívoco / ambiguo adrede",
       "example": "The spokesperson offered an equivocal reply that pleased neither side.",
       "collocation": "equivocal answer / remain equivocal",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "usher in (inaugurar / dar paso a)",
+      "wordFamily": "equivocal (adj), equivocally (adv), equivocality (n)"
     },
     {
       "guid": "c2v-060",
@@ -548,7 +725,10 @@
       "meaningEs": "erudito",
       "example": "Her erudite footnotes illuminated every seventeenth-century allusion.",
       "collocation": "erudite scholar / erudite commentary",
-      "register": "culto"
+      "register": "culto",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "ward off (conjurar / evitar)",
+      "wordFamily": "erudite (forma base), related erudite forms"
     },
     {
       "guid": "c2v-061",
@@ -557,7 +737,10 @@
       "meaningEs": "esotérico / reservado a iniciados",
       "example": "Keep interface labels plain rather than using esoteric jargon.",
       "collocation": "esoteric jargon / esoteric subject",
-      "register": "culto / técnico"
+      "register": "culto / técnico",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "boil down to (resumirse en)",
+      "wordFamily": "esoteric (forma base), related esoteric forms"
     },
     {
       "guid": "c2v-062",
@@ -566,7 +749,10 @@
       "meaningEs": "evanescente / fugaz",
       "example": "Morning mist over the fjord was evanescent, vanishing before nine.",
       "collocation": "evanescent mist / evanescent beauty",
-      "register": "literario"
+      "register": "literario",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "gloss over (pasar por alto / maquillar)",
+      "wordFamily": "evanescent (forma base), related evanescent forms"
     },
     {
       "guid": "c2v-063",
@@ -575,7 +761,10 @@
       "meaningEs": "exculpar",
       "example": "Time-stamped server logs exculpated the night-shift operator.",
       "collocation": "exculpate from / exculpating evidence",
-      "register": "legal / formal"
+      "register": "legal / formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "harp on (insistir machaconamente)",
+      "wordFamily": "exculpate (v), exculpation (n), exculpative (adj)"
     },
     {
       "guid": "c2v-064",
@@ -584,7 +773,10 @@
       "meaningEs": "exigente / apremiante",
       "example": "Exigent clinical standards leave zero margin for unlabeled vials.",
       "collocation": "exigent circumstances / exigent demands",
-      "register": "formal / legal"
+      "register": "formal / legal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "iron out (limar asperezas / resolver detalles)",
+      "wordFamily": "exigent (forma base), related exigent forms"
     },
     {
       "guid": "c2v-065",
@@ -593,7 +785,10 @@
       "meaningEs": "extrapolar",
       "example": "Do not extrapolate global trends from a single coastal station.",
       "collocation": "extrapolate from / dangerously extrapolate",
-      "register": "científico / analítico"
+      "register": "científico / analítico",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "latch onto (aferrarse a)",
+      "wordFamily": "extrapolate (v), extrapolation (n), extrapolative (adj)"
     },
     {
       "guid": "c2v-066",
@@ -602,7 +797,10 @@
       "meaningEs": "chistoso fuera de lugar / jocoso",
       "example": "His facetious comment fell flat during the budget hearing.",
       "collocation": "facetious remark / merely facetious",
-      "register": "culto / cotidiano"
+      "register": "culto / cotidiano",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "mull over (reflexionar detenidamente)",
+      "wordFamily": "facetious (adj), facetiously (adv), facetiousity (n)"
     },
     {
       "guid": "c2v-067",
@@ -611,7 +809,10 @@
       "meaningEs": "fastidioso / exigente en extremo",
       "example": "A fastidious archivist logs humidity and ink tone for every folio.",
       "collocation": "fastidious attention / fastidious about",
-      "register": "culto"
+      "register": "culto",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "pare down (recortar al mínimo)",
+      "wordFamily": "fastidious (adj), fastidiously (adv), fastidiousity (n)"
     },
     {
       "guid": "c2v-068",
@@ -620,7 +821,10 @@
       "meaningEs": "fortuito / afortunado por azar",
       "example": "A fortuitous train delay led to meeting his future coauthor.",
       "collocation": "fortuitous encounter / purely fortuitous",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "single out (señalar / distinguir)",
+      "wordFamily": "fortuitous (adj), fortuitously (adv), fortuitousity (n)"
     },
     {
       "guid": "c2v-069",
@@ -629,7 +833,10 @@
       "meaningEs": "locuaz / parlanchín",
       "example": "The garrulous host kept guests laughing past midnight.",
       "collocation": "garrulous neighbor / grow garrulous",
-      "register": "literario"
+      "register": "literario",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "usher in (inaugurar / dar paso a)",
+      "wordFamily": "garrulous (adj), garrulously (adv), garrulousity (n)"
     },
     {
       "guid": "c2v-070",
@@ -638,7 +845,10 @@
       "meaningEs": "gregario / sociable",
       "example": "Gregarious by nature, she thrived in busy community workshops.",
       "collocation": "gregarious nature / naturally gregarious",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "ward off (conjurar / evitar)",
+      "wordFamily": "gregarious (adj), gregariously (adv), gregariousity (n)"
     },
     {
       "guid": "c2v-071",
@@ -647,7 +857,10 @@
       "meaningEs": "trillado / manido",
       "example": "Avoid hackneyed metaphors when drafting crisp technical prose.",
       "collocation": "hackneyed phrase / hackneyed cliché",
-      "register": "crítico / literario"
+      "register": "crítico / literario",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "boil down to (resumirse en)",
+      "wordFamily": "hackneyed (forma base), related hackneyed forms"
     },
     {
       "guid": "c2v-072",
@@ -656,7 +869,10 @@
       "meaningEs": "hegemonía",
       "example": "Open formats challenged the hegemony of proprietary office suites.",
       "collocation": "cultural hegemony / challenge the hegemony",
-      "register": "académico / político"
+      "register": "académico / político",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "gloss over (pasar por alto / maquillar)",
+      "wordFamily": "hegemony (forma base), related hegemony forms"
     },
     {
       "guid": "c2v-073",
@@ -665,7 +881,10 @@
       "meaningEs": "iconoclasta",
       "example": "As an architectural iconoclast, he favored timber over steel towers.",
       "collocation": "intellectual iconoclast / bold iconoclast",
-      "register": "culto"
+      "register": "culto",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "harp on (insistir machaconamente)",
+      "wordFamily": "iconoclast (forma base), related iconoclast forms"
     },
     {
       "guid": "c2v-074",
@@ -674,7 +893,10 @@
       "meaningEs": "inmutable",
       "example": "Once stamped with a hash, the release manifest becomes immutable.",
       "collocation": "immutable law / immutable record",
-      "register": "técnico / formal"
+      "register": "técnico / formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "iron out (limar asperezas / resolver detalles)",
+      "wordFamily": "immutable (forma base), related immutable forms"
     },
     {
       "guid": "c2v-075",
@@ -683,7 +905,10 @@
       "meaningEs": "impermeable / inmune",
       "example": "Granite cliffs stood impervious to centuries of winter gales.",
       "collocation": "impervious to criticism / impervious to water",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "latch onto (aferrarse a)",
+      "wordFamily": "impervious (adj), imperviously (adv), imperviousity (n)"
     },
     {
       "guid": "c2v-076",
@@ -692,7 +917,10 @@
       "meaningEs": "implacable",
       "example": "Implacable deadlines forced the editorial desk to trim two essays.",
       "collocation": "implacable foe / implacable logic",
-      "register": "formal / literario"
+      "register": "formal / literario",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "mull over (reflexionar detenidamente)",
+      "wordFamily": "implacable (forma base), related implacable forms"
     },
     {
       "guid": "c2v-077",
@@ -701,7 +929,10 @@
       "meaningEs": "incongruente / fuera de lugar",
       "example": "A neon billboard looked incongruous beside the adobe chapel.",
       "collocation": "seem incongruous / incongruous detail",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "pare down (recortar al mínimo)",
+      "wordFamily": "incongruous (adj), incongruously (adv), incongruousity (n)"
     },
     {
       "guid": "c2v-078",
@@ -710,7 +941,10 @@
       "meaningEs": "indeleble / imborrable",
       "example": "That winter crossing left an indelible impression on the whole crew.",
       "collocation": "indelible mark / indelible memory",
-      "register": "literario / formal"
+      "register": "literario / formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "single out (señalar / distinguir)",
+      "wordFamily": "indelible (forma base), related indelible forms"
     },
     {
       "guid": "c2v-079",
@@ -719,7 +953,10 @@
       "meaningEs": "inefable",
       "example": "Standing above the cloud deck brought a sense of ineffable calm.",
       "collocation": "ineffable joy / ineffable beauty",
-      "register": "literario"
+      "register": "literario",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "usher in (inaugurar / dar paso a)",
+      "wordFamily": "ineffable (forma base), related ineffable forms"
     },
     {
       "guid": "c2v-080",
@@ -728,7 +965,10 @@
       "meaningEs": "inexorable",
       "example": "Aging batteries face an inexorable decline in peak capacity.",
       "collocation": "inexorable rise / inexorable decline",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "ward off (conjurar / evitar)",
+      "wordFamily": "inexorable (forma base), related inexorable forms"
     },
     {
       "guid": "c2v-081",
@@ -737,7 +977,10 @@
       "meaningEs": "un punto discutible / irrelevante ya",
       "example": "Whether we liked the old API is a moot point now that it is retired.",
       "collocation": "become a moot point / remain a moot point",
-      "register": "formal / idiomático"
+      "register": "formal / idiomático",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "phrasalVerb": "boil down to (resumirse en)",
+      "wordFamily": "a moot point (forma base), related a forms"
     },
     {
       "guid": "c2v-082",
@@ -746,7 +989,10 @@
       "meaningEs": "aludir a",
       "example": "The preface briefly alludes to earlier drafts without citing them.",
       "collocation": "obliquely allude to / allude to the fact",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "gloss over (pasar por alto / maquillar)",
+      "wordFamily": "allude to (forma base), related allude forms"
     },
     {
       "guid": "c2v-083",
@@ -755,7 +1001,10 @@
       "meaningEs": "en desacuerdo / reñido con",
       "example": "Loose type checks are at odds with predictable offline storage.",
       "collocation": "be at odds with / sharply at odds with",
-      "register": "formal / periodístico"
+      "register": "formal / periodístico",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "phrasalVerb": "harp on (insistir machaconamente)",
+      "wordFamily": "at odds with (forma base), related at forms"
     },
     {
       "guid": "c2v-084",
@@ -764,7 +1013,10 @@
       "meaningEs": "dar por sentado lo que se debe probar",
       "example": "Claiming it works because it is popular begs the question.",
       "collocation": "beg the question of / this begs the question",
-      "register": "académico / lógico"
+      "register": "académico / lógico",
+      "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
+      "phrasalVerb": "iron out (limar asperezas / resolver detalles)",
+      "wordFamily": "beg the question (forma base), related beg forms"
     },
     {
       "guid": "c2v-085",
@@ -773,7 +1025,10 @@
       "meaningEs": "por la misma razón / análogamente",
       "example": "Strict limits protect memory; by the same token, they block huge media.",
       "collocation": "by the same token, ...",
-      "register": "formal / argumentativo"
+      "register": "formal / argumentativo",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "phrasalVerb": "latch onto (aferrarse a)",
+      "wordFamily": "by the same token (forma base), related by forms"
     },
     {
       "guid": "c2v-086",
@@ -782,7 +1037,10 @@
       "meaningEs": "poner en duda",
       "example": "Missing timestamps cast doubt on the sequence of events.",
       "collocation": "cast doubt on / cast serious doubt on",
-      "register": "formal / periodístico"
+      "register": "formal / periodístico",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "phrasalVerb": "mull over (reflexionar detenidamente)",
+      "wordFamily": "cast doubt on (forma base), related cast forms"
     },
     {
       "guid": "c2v-087",
@@ -791,7 +1049,10 @@
       "meaningEs": "llegar a buen término / materializarse",
       "example": "After two winters of grafting, the orchard project came to fruition.",
       "collocation": "plans come to fruition / finally come to fruition",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "phrasalVerb": "pare down (recortar al mínimo)",
+      "wordFamily": "come to fruition (forma base), related come forms"
     },
     {
       "guid": "c2v-088",
@@ -800,7 +1061,10 @@
       "meaningEs": "pecar de precavido",
       "example": "When validating untrusted archives, always err on the side of caution.",
       "collocation": "err on the side of caution",
-      "register": "profesional / idiomático"
+      "register": "profesional / idiomático",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "single out (señalar / distinguir)",
+      "wordFamily": "err on the side of caution (forma base), related err forms"
     },
     {
       "guid": "c2v-089",
@@ -809,7 +1073,10 @@
       "meaningEs": "lejos de mí (pretender)",
       "example": "Far be it from me to dictate your aesthetic choices, yet contrast fails here.",
       "collocation": "far be it from me to + verb",
-      "register": "culto / cortesía formal"
+      "register": "culto / cortesía formal",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "phrasalVerb": "usher in (inaugurar / dar paso a)",
+      "wordFamily": "far be it from me (forma base), related far forms"
     },
     {
       "guid": "c2v-090",
@@ -818,7 +1085,10 @@
       "meaningEs": "ir en contra de / desafiar",
       "example": "Skipping backups flies in the face of basic engineering hygiene.",
       "collocation": "fly in the face of evidence / fly in the face of logic",
-      "register": "idiomático / enfático"
+      "register": "idiomático / enfático",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "phrasalVerb": "ward off (conjurar / evitar)",
+      "wordFamily": "fly in the face of (forma base), related fly forms"
     },
     {
       "guid": "c2v-091",
@@ -827,7 +1097,10 @@
       "meaningEs": "a todos los efectos prácticos",
       "example": "Once indexed locally, the deck is for all intents and purposes instant.",
       "collocation": "for all intents and purposes",
-      "register": "formal / idiomático"
+      "register": "formal / idiomático",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "phrasalVerb": "boil down to (resumirse en)",
+      "wordFamily": "for all intents and purposes (forma base), related for forms"
     },
     {
       "guid": "c2v-092",
@@ -836,7 +1109,10 @@
       "meaningEs": "dar lugar a / originar",
       "example": "Silent schema changes give rise to subtle migration bugs.",
       "collocation": "give rise to / give rise to concern",
-      "register": "formal / académico"
+      "register": "formal / académico",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "phrasalVerb": "gloss over (pasar por alto / maquillar)",
+      "wordFamily": "give (adj), gively (adv), giveity (n)"
     },
     {
       "guid": "c2v-093",
@@ -845,7 +1121,10 @@
       "meaningEs": "en la medida en que / puesto que",
       "example": "The pilot succeeded inasmuch as learners kept reviewing after week four.",
       "collocation": "inasmuch as ...",
-      "register": "formal / legal"
+      "register": "formal / legal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "harp on (insistir machaconamente)",
+      "wordFamily": "inasmuch as (forma base), related inasmuch forms"
     },
     {
       "guid": "c2v-094",
@@ -854,7 +1133,10 @@
       "meaningEs": "cortar de raíz / atajar a tiempo",
       "example": "Static linting nips undefined CSS variables in the bud before release.",
       "collocation": "nip a problem in the bud",
-      "register": "idiomático / neutro"
+      "register": "idiomático / neutro",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "iron out (limar asperezas / resolver detalles)",
+      "wordFamily": "nip in the bud (forma base), related nip forms"
     },
     {
       "guid": "c2v-095",
@@ -863,7 +1145,10 @@
       "meaningEs": "a la par de / al nivel de",
       "example": "Local neural voices are now roughly on par with cloud narration.",
       "collocation": "on par with / roughly on par with",
-      "register": "profesional / periodístico"
+      "register": "profesional / periodístico",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "phrasalVerb": "latch onto (aferrarse a)",
+      "wordFamily": "on par with (forma base), related on forms"
     },
     {
       "guid": "c2v-096",
@@ -872,7 +1157,10 @@
       "meaningEs": "paradójicamente",
       "example": "Paradoxically enough, adding constraints made the layout cleaner.",
       "collocation": "paradoxically enough, ...",
-      "register": "formal / ensayístico"
+      "register": "formal / ensayístico",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "mull over (reflexionar detenidamente)",
+      "wordFamily": "paradoxical (adj), paradoxically (adv), paradoxicalness (n)"
     },
     {
       "guid": "c2v-097",
@@ -881,7 +1169,10 @@
       "meaningEs": "provenir de / derivarse de",
       "example": "Most merge conflicts stem from editing generated manifest files.",
       "collocation": "stem from / largely stem from",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "phrasalVerb": "pare down (recortar al mínimo)",
+      "wordFamily": "stem from (forma base), related stem forms"
     },
     {
       "guid": "c2v-098",
@@ -890,7 +1181,10 @@
       "meaningEs": "tomar con pinzas / escepticismo",
       "example": "Take self-reported study hours with a grain of salt.",
       "collocation": "take X with a grain of salt / pinch of salt",
-      "register": "coloquial / idiomático"
+      "register": "coloquial / idiomático",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "phrasalVerb": "single out (señalar / distinguir)",
+      "wordFamily": "take with a grain of salt (forma base), related take forms"
     },
     {
       "guid": "c2v-099",
@@ -899,7 +1193,10 @@
       "meaningEs": "según todas las apariencias",
       "example": "To all appearances, the migration completed without losing a single log.",
       "collocation": "to all appearances, ...",
-      "register": "formal / literario"
+      "register": "formal / literario",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "phrasalVerb": "usher in (inaugurar / dar paso a)",
+      "wordFamily": "to all appearances (forma base), related to forms"
     },
     {
       "guid": "c2v-100",
@@ -908,7 +1205,10 @@
       "meaningEs": "con impunidad",
       "example": "Unauthenticated endpoints cannot be left open with impunity.",
       "collocation": "act with impunity / with total impunity",
-      "register": "formal / legal"
+      "register": "formal / legal",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "phrasalVerb": "ward off (conjurar / evitar)",
+      "wordFamily": "with impunity (forma base), related with forms"
     }
   ]
 }

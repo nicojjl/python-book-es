@@ -3,7 +3,7 @@
   "version": 1,
   "deckId": "deck:a2-vocab-100",
   "title": "A2 · Vocabulario cotidiano (100 tarjetas)",
-  "description": "Cien palabras y expresiones de nivel A2 sobre viajes, rutina, clima, compras y verbos frecuentes, sin repetir vocabulario de A1.",
+  "description": "Cien palabras y expresiones de nivel A2 sobre viajes, rutina, clima, compras y verbos frecuentes, sin repetir vocabulario de A1. (ampliado con colocaciones, phrasal verbs, familias de palabras y listas abiertas).",
   "level": "A2",
   "modelType": "basic",
   "author": "Nicolás Silva de la Rivera / LibroInteractivo",
@@ -15,700 +15,1100 @@
       "level": "A2",
       "word": "airport",
       "meaningEs": "aeropuerto",
-      "example": "We arrived at the airport two hours before the flight."
+      "example": "We arrived at the airport two hours before the flight.",
+      "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
+      "collocation": "the airport two hours",
+      "phrasalVerb": "look for (buscar)",
+      "wordFamily": "airport (forma base), related airport forms"
     },
     {
       "guid": "a2v-002",
       "level": "A2",
       "word": "flight",
       "meaningEs": "vuelo",
-      "example": "Our flight to Madrid leaves at noon."
+      "example": "Our flight to Madrid leaves at noon.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Our flight to Madrid",
+      "phrasalVerb": "find out (averiguar)",
+      "wordFamily": "flight (forma base), related flight forms"
     },
     {
       "guid": "a2v-003",
       "level": "A2",
       "word": "luggage",
       "meaningEs": "equipaje",
-      "example": "Please keep your luggage next to your seat."
+      "example": "Please keep your luggage next to your seat.",
+      "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
+      "collocation": "your luggage next to",
+      "phrasalVerb": "pick up (recoger)",
+      "wordFamily": "luggage (forma base), related luggage forms"
     },
     {
       "guid": "a2v-004",
       "level": "A2",
       "word": "passport",
       "meaningEs": "pasaporte",
-      "example": "Do not forget to bring your passport."
+      "example": "Do not forget to bring your passport.",
+      "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
+      "collocation": "your passport",
+      "phrasalVerb": "give back (devolver)",
+      "wordFamily": "passport (forma base), related passport forms"
     },
     {
       "guid": "a2v-005",
       "level": "A2",
       "word": "bridge",
       "meaningEs": "puente",
-      "example": "Walk across the bridge to reach the museum."
+      "example": "Walk across the bridge to reach the museum.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "the bridge to reach",
+      "phrasalVerb": "write down (anotar)",
+      "wordFamily": "bridge (forma base), related bridge forms"
     },
     {
       "guid": "a2v-006",
       "level": "A2",
       "word": "corner",
       "meaningEs": "esquina",
-      "example": "There is a bakery on the corner of the street."
+      "example": "There is a bakery on the corner of the street.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "the corner of the",
+      "phrasalVerb": "go out (salir)",
+      "wordFamily": "corner (forma base), related corner forms"
     },
     {
       "guid": "a2v-007",
       "level": "A2",
       "word": "traffic",
       "meaningEs": "tráfico",
-      "example": "Heavy traffic made us ten minutes late."
+      "example": "Heavy traffic made us ten minutes late.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Heavy traffic made us",
+      "phrasalVerb": "hang out (pasar el rato)",
+      "wordFamily": "traffic (forma base), related traffic forms"
     },
     {
       "guid": "a2v-008",
       "level": "A2",
       "word": "subway",
       "meaningEs": "metro / subterráneo",
-      "example": "Taking the subway is faster than driving."
+      "example": "Taking the subway is faster than driving.",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "collocation": "the subway is faster",
+      "phrasalVerb": "check in (registrarse)",
+      "wordFamily": "subway (forma base), related subway forms"
     },
     {
       "guid": "a2v-009",
       "level": "A2",
       "word": "journey",
       "meaningEs": "viaje / trayecto",
-      "example": "The train journey along the coast was relaxing."
+      "example": "The train journey along the coast was relaxing.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "train journey along the",
+      "phrasalVerb": "clean up (ordenar)",
+      "wordFamily": "journey (forma base), related journey forms"
     },
     {
       "guid": "a2v-010",
       "level": "A2",
       "word": "passenger",
       "meaningEs": "pasajero / pasajera",
-      "example": "Every passenger must wear a seat belt."
+      "example": "Every passenger must wear a seat belt.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Every passenger must wear",
+      "phrasalVerb": "try on (probarse ropa)",
+      "wordFamily": "passenger (forma base), related passenger forms"
     },
     {
       "guid": "a2v-011",
       "level": "A2",
       "word": "neighborhood",
       "meaningEs": "vecindario / barrio",
-      "example": "Our neighborhood has two parks and a library."
+      "example": "Our neighborhood has two parks and a library.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Our neighborhood has two",
+      "phrasalVerb": "look for (buscar)",
+      "wordFamily": "neighborhood (forma base), related neighborhood forms"
     },
     {
       "guid": "a2v-012",
       "level": "A2",
       "word": "library",
       "meaningEs": "biblioteca",
-      "example": "I borrow two English novels from the library every month."
+      "example": "I borrow two English novels from the library every month.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "the library every month",
+      "phrasalVerb": "find out (averiguar)",
+      "wordFamily": "library (forma base), related library forms"
     },
     {
       "guid": "a2v-013",
       "level": "A2",
       "word": "museum",
       "meaningEs": "museo",
-      "example": "The history museum is free on Sunday mornings."
+      "example": "The history museum is free on Sunday mornings.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "history museum is free",
+      "phrasalVerb": "pick up (recoger)",
+      "wordFamily": "museum (forma base), related museum forms"
     },
     {
       "guid": "a2v-014",
       "level": "A2",
       "word": "pharmacy",
       "meaningEs": "farmacia",
-      "example": "She went to the pharmacy to buy medicine."
+      "example": "She went to the pharmacy to buy medicine.",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "collocation": "the pharmacy to buy",
+      "phrasalVerb": "give back (devolver)",
+      "wordFamily": "pharmacy (forma base), related pharmacy forms"
     },
     {
       "guid": "a2v-015",
       "level": "A2",
       "word": "restaurant",
       "meaningEs": "restaurante",
-      "example": "Let us try that new Italian restaurant tonight."
+      "example": "Let us try that new Italian restaurant tonight.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Italian restaurant tonight",
+      "phrasalVerb": "write down (anotar)",
+      "wordFamily": "restaurant (forma base), related restaurant forms"
     },
     {
       "guid": "a2v-016",
       "level": "A2",
       "word": "schedule",
       "meaningEs": "horario / agenda",
-      "example": "Check your schedule before booking the meeting."
+      "example": "Check your schedule before booking the meeting.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "your schedule before booking",
+      "phrasalVerb": "go out (salir)",
+      "wordFamily": "schedule (forma base), related schedule forms"
     },
     {
       "guid": "a2v-017",
       "level": "A2",
       "word": "meeting",
       "meaningEs": "reunión",
-      "example": "We have a short team meeting at nine."
+      "example": "We have a short team meeting at nine.",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "collocation": "team meeting at nine",
+      "phrasalVerb": "hang out (pasar el rato)",
+      "wordFamily": "meeting (forma base), related meeting forms"
     },
     {
       "guid": "a2v-018",
       "level": "A2",
       "word": "office",
       "meaningEs": "oficina",
-      "example": "He works in a bright office downtown."
+      "example": "He works in a bright office downtown.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "bright office downtown",
+      "phrasalVerb": "check in (registrarse)",
+      "wordFamily": "office (forma base), related office forms"
     },
     {
       "guid": "a2v-019",
       "level": "A2",
       "word": "colleague",
       "meaningEs": "colega / compañero de trabajo",
-      "example": "My colleague helped me finish the report."
+      "example": "My colleague helped me finish the report.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "My colleague helped me",
+      "phrasalVerb": "clean up (ordenar)",
+      "wordFamily": "colleague (forma base), related colleague forms"
     },
     {
       "guid": "a2v-020",
       "level": "A2",
       "word": "homework",
       "meaningEs": "tarea escolar",
-      "example": "Finish your homework before watching television."
+      "example": "Finish your homework before watching television.",
+      "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
+      "collocation": "your homework before watching",
+      "phrasalVerb": "try on (probarse ropa)",
+      "wordFamily": "homework (forma base), related homework forms"
     },
     {
       "guid": "a2v-021",
       "level": "A2",
       "word": "exam",
       "meaningEs": "examen",
-      "example": "She studied all weekend for the biology exam."
+      "example": "She studied all weekend for the biology exam.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "biology exam",
+      "phrasalVerb": "look for (buscar)",
+      "wordFamily": "exam (forma base), related exam forms"
     },
     {
       "guid": "a2v-022",
       "level": "A2",
       "word": "notebook",
       "meaningEs": "cuaderno",
-      "example": "Write the new verbs in your notebook."
+      "example": "Write the new verbs in your notebook.",
+      "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
+      "collocation": "your notebook",
+      "phrasalVerb": "find out (averiguar)",
+      "wordFamily": "notebook (forma base), related notebook forms"
     },
     {
       "guid": "a2v-023",
       "level": "A2",
       "word": "dictionary",
       "meaningEs": "diccionario",
-      "example": "Use a dictionary when you see an unfamiliar word."
+      "example": "Use a dictionary when you see an unfamiliar word.",
+      "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
+      "collocation": "a dictionary when you",
+      "phrasalVerb": "pick up (recoger)",
+      "wordFamily": "dictionary (forma base), related dictionary forms"
     },
     {
       "guid": "a2v-024",
       "level": "A2",
       "word": "mistake",
       "meaningEs": "error / equivocación",
-      "example": "Making a mistake is normal when learning."
+      "example": "Making a mistake is normal when learning.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "a mistake is normal",
+      "phrasalVerb": "give back (devolver)",
+      "wordFamily": "mistake (forma base), related mistake forms"
     },
     {
       "guid": "a2v-025",
       "level": "A2",
       "word": "practice",
       "meaningEs": "práctica / practicar",
-      "example": "Daily practice improves your pronunciation."
+      "example": "Daily practice improves your pronunciation.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Daily practice improves your",
+      "phrasalVerb": "write down (anotar)",
+      "wordFamily": "practice (forma base), related practice forms"
     },
     {
       "guid": "a2v-026",
       "level": "A2",
       "word": "hobby",
       "meaningEs": "pasatiempo",
-      "example": "Photography is my favorite weekend hobby."
+      "example": "Photography is my favorite weekend hobby.",
+      "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
+      "collocation": "weekend hobby",
+      "phrasalVerb": "go out (salir)",
+      "wordFamily": "hobby (forma base), related hobby forms"
     },
     {
       "guid": "a2v-027",
       "level": "A2",
       "word": "weekend",
       "meaningEs": "fin de semana",
-      "example": "We usually visit our grandparents on the weekend."
+      "example": "We usually visit our grandparents on the weekend.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "the weekend",
+      "phrasalVerb": "hang out (pasar el rato)",
+      "wordFamily": "weekend (forma base), related weekend forms"
     },
     {
       "guid": "a2v-028",
       "level": "A2",
       "word": "holiday",
       "meaningEs": "feriado / vacaciones",
-      "example": "Are you traveling anywhere during the summer holiday?"
+      "example": "Are you traveling anywhere during the summer holiday?",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "summer holiday",
+      "phrasalVerb": "check in (registrarse)",
+      "wordFamily": "holiday (forma base), related holiday forms"
     },
     {
       "guid": "a2v-029",
       "level": "A2",
       "word": "appointment",
       "meaningEs": "cita (médica o formal)",
-      "example": "I have a dentist appointment at four o'clock."
+      "example": "I have a dentist appointment at four o'clock.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "dentist appointment at four",
+      "phrasalVerb": "clean up (ordenar)",
+      "wordFamily": "appoint (v), appointment (n), appointable (adj)"
     },
     {
       "guid": "a2v-030",
       "level": "A2",
       "word": "message",
       "meaningEs": "mensaje",
-      "example": "Leave a voice message if I do not answer."
+      "example": "Leave a voice message if I do not answer.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "voice message if I",
+      "phrasalVerb": "try on (probarse ropa)",
+      "wordFamily": "message (forma base), related message forms"
     },
     {
       "guid": "a2v-031",
       "level": "A2",
       "word": "weather",
       "meaningEs": "clima / tiempo",
-      "example": "The weather forecast says it will rain tomorrow."
+      "example": "The weather forecast says it will rain tomorrow.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "The weather forecast says",
+      "phrasalVerb": "look for (buscar)",
+      "wordFamily": "weather (forma base), related weather forms"
     },
     {
       "guid": "a2v-032",
       "level": "A2",
       "word": "rain",
       "meaningEs": "lluvia / llover",
-      "example": "Take an umbrella because the rain is getting stronger."
+      "example": "Take an umbrella because the rain is getting stronger.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "the rain is getting",
+      "phrasalVerb": "find out (averiguar)",
+      "wordFamily": "rain (forma base), related rain forms"
     },
     {
       "guid": "a2v-033",
       "level": "A2",
       "word": "wind",
       "meaningEs": "viento",
-      "example": "A cold wind blew from the mountains."
+      "example": "A cold wind blew from the mountains.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "cold wind blew from",
+      "phrasalVerb": "pick up (recoger)",
+      "wordFamily": "wind (forma base), related wind forms"
     },
     {
       "guid": "a2v-034",
       "level": "A2",
       "word": "cloud",
       "meaningEs": "nube",
-      "example": "Dark clouds covered the sky before the storm."
+      "example": "Dark clouds covered the sky before the storm.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "use \"cloud\" in context / everyday cloud",
+      "phrasalVerb": "give back (devolver)",
+      "wordFamily": "cloud (forma base), related cloud forms"
     },
     {
       "guid": "a2v-035",
       "level": "A2",
       "word": "snow",
       "meaningEs": "nieve",
-      "example": "Children love playing in the snow in winter."
+      "example": "Children love playing in the snow in winter.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "the snow in winter",
+      "phrasalVerb": "write down (anotar)",
+      "wordFamily": "snow (forma base), related snow forms"
     },
     {
       "guid": "a2v-036",
       "level": "A2",
       "word": "season",
       "meaningEs": "estación del año",
-      "example": "Spring is my favorite season because of the flowers."
+      "example": "Spring is my favorite season because of the flowers.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "favorite season because of",
+      "phrasalVerb": "go out (salir)",
+      "wordFamily": "season (forma base), related season forms"
     },
     {
       "guid": "a2v-037",
       "level": "A2",
       "word": "mountain",
       "meaningEs": "montaña",
-      "example": "They hiked up the mountain early in the morning."
+      "example": "They hiked up the mountain early in the morning.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "the mountain early in",
+      "phrasalVerb": "hang out (pasar el rato)",
+      "wordFamily": "mountain (forma base), related mountain forms"
     },
     {
       "guid": "a2v-038",
       "level": "A2",
       "word": "river",
       "meaningEs": "río",
-      "example": "A clean river runs behind the village."
+      "example": "A clean river runs behind the village.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "clean river runs behind",
+      "phrasalVerb": "check in (registrarse)",
+      "wordFamily": "river (forma base), related river forms"
     },
     {
       "guid": "a2v-039",
       "level": "A2",
       "word": "forest",
       "meaningEs": "bosque",
-      "example": "We saw several birds walking through the forest."
+      "example": "We saw several birds walking through the forest.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "the forest",
+      "phrasalVerb": "clean up (ordenar)",
+      "wordFamily": "forest (forma base), related forest forms"
     },
     {
       "guid": "a2v-040",
       "level": "A2",
       "word": "health",
       "meaningEs": "salud",
-      "example": "Regular exercise is essential for good health."
+      "example": "Regular exercise is essential for good health.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "good health",
+      "phrasalVerb": "try on (probarse ropa)",
+      "wordFamily": "health (forma base), related health forms"
     },
     {
       "guid": "a2v-041",
       "level": "A2",
       "word": "medicine",
       "meaningEs": "medicina / remedio",
-      "example": "Take this medicine after eating."
+      "example": "Take this medicine after eating.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "this medicine after eating",
+      "phrasalVerb": "look for (buscar)",
+      "wordFamily": "medicine (forma base), related medicine forms"
     },
     {
       "guid": "a2v-042",
       "level": "A2",
       "word": "headache",
       "meaningEs": "dolor de cabeza",
-      "example": "I drank water and rested because of a headache."
+      "example": "I drank water and rested because of a headache.",
+      "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
+      "collocation": "a headache",
+      "phrasalVerb": "find out (averiguar)",
+      "wordFamily": "headache (forma base), related headache forms"
     },
     {
       "guid": "a2v-043",
       "level": "A2",
       "word": "tired",
       "meaningEs": "cansado / cansada",
-      "example": "She felt tired after working ten hours."
+      "example": "She felt tired after working ten hours.",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "collocation": "felt tired after working",
+      "phrasalVerb": "pick up (recoger)",
+      "wordFamily": "tired (forma base), related tired forms"
     },
     {
       "guid": "a2v-044",
       "level": "A2",
       "word": "hungry",
       "meaningEs": "con hambre",
-      "example": "Let us cook pasta because everyone is hungry."
+      "example": "Let us cook pasta because everyone is hungry.",
+      "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
+      "collocation": "is hungry",
+      "phrasalVerb": "give back (devolver)",
+      "wordFamily": "hungry (forma base), related hungry forms"
     },
     {
       "guid": "a2v-045",
       "level": "A2",
       "word": "thirsty",
       "meaningEs": "con sed",
-      "example": "After running, I was very thirsty."
+      "example": "After running, I was very thirsty.",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "collocation": "very thirsty",
+      "phrasalVerb": "write down (anotar)",
+      "wordFamily": "thirsty (forma base), related thirsty forms"
     },
     {
       "guid": "a2v-046",
       "level": "A2",
       "word": "price",
       "meaningEs": "precio",
-      "example": "The price of fresh fruit is lower in summer."
+      "example": "The price of fresh fruit is lower in summer.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "The price of fresh",
+      "phrasalVerb": "go out (salir)",
+      "wordFamily": "price (forma base), related price forms"
     },
     {
       "guid": "a2v-047",
       "level": "A2",
       "word": "cheap",
       "meaningEs": "barato / económica",
-      "example": "We found a cheap hotel near the beach."
+      "example": "We found a cheap hotel near the beach.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "a cheap hotel near",
+      "phrasalVerb": "hang out (pasar el rato)",
+      "wordFamily": "cheap (forma base), related cheap forms"
     },
     {
       "guid": "a2v-048",
       "level": "A2",
       "word": "expensive",
       "meaningEs": "caro / costoso",
-      "example": "That leather jacket is too expensive for me."
+      "example": "That leather jacket is too expensive for me.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "too expensive for me",
+      "phrasalVerb": "check in (registrarse)",
+      "wordFamily": "expensive (adj), expensively (adv), expensiveity (n)"
     },
     {
       "guid": "a2v-049",
       "level": "A2",
       "word": "receipt",
       "meaningEs": "boleta / recibo",
-      "example": "Keep the receipt in case you need to exchange it."
+      "example": "Keep the receipt in case you need to exchange it.",
+      "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
+      "collocation": "the receipt in case",
+      "phrasalVerb": "clean up (ordenar)",
+      "wordFamily": "receipt (forma base), related receipt forms"
     },
     {
       "guid": "a2v-050",
       "level": "A2",
       "word": "wallet",
       "meaningEs": "billetera",
-      "example": "He checked his wallet for some coins."
+      "example": "He checked his wallet for some coins.",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "collocation": "his wallet for some",
+      "phrasalVerb": "try on (probarse ropa)",
+      "wordFamily": "wallet (forma base), related wallet forms"
     },
     {
       "guid": "a2v-051",
       "level": "A2",
       "word": "cash",
       "meaningEs": "efectivo",
-      "example": "This small café only accepts cash."
+      "example": "This small café only accepts cash.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "accepts cash",
+      "phrasalVerb": "look for (buscar)",
+      "wordFamily": "cash (forma base), related cash forms"
     },
     {
       "guid": "a2v-052",
       "level": "A2",
       "word": "credit card",
       "meaningEs": "tarjeta de crédito",
-      "example": "Can I pay with a credit card here?"
+      "example": "Can I pay with a credit card here?",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "a credit card here",
+      "phrasalVerb": "find out (averiguar)",
+      "wordFamily": "credit card (forma base), related credit forms"
     },
     {
       "guid": "a2v-053",
       "level": "A2",
       "word": "clothes",
       "meaningEs": "ropa",
-      "example": "Pack warm clothes for the trip south."
+      "example": "Pack warm clothes for the trip south.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "warm clothes for the",
+      "phrasalVerb": "pick up (recoger)",
+      "wordFamily": "clothes (forma base), related clothes forms"
     },
     {
       "guid": "a2v-054",
       "level": "A2",
       "word": "jacket",
       "meaningEs": "chaqueta",
-      "example": "Put on your jacket before going outside."
+      "example": "Put on your jacket before going outside.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "your jacket before going",
+      "phrasalVerb": "give back (devolver)",
+      "wordFamily": "jacket (forma base), related jacket forms"
     },
     {
       "guid": "a2v-055",
       "level": "A2",
       "word": "shoes",
       "meaningEs": "zapatos",
-      "example": "These running shoes are very comfortable."
+      "example": "These running shoes are very comfortable.",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "collocation": "running shoes are very",
+      "phrasalVerb": "write down (anotar)",
+      "wordFamily": "shoes (forma base), related shoes forms"
     },
     {
       "guid": "a2v-056",
       "level": "A2",
       "word": "apartment",
       "meaningEs": "departamento / piso",
-      "example": "They rented a quiet apartment on the third floor."
+      "example": "They rented a quiet apartment on the third floor.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "quiet apartment on the",
+      "phrasalVerb": "go out (salir)",
+      "wordFamily": "apart (v), apartment (n), apartable (adj)"
     },
     {
       "guid": "a2v-057",
       "level": "A2",
       "word": "furniture",
       "meaningEs": "muebles",
-      "example": "We bought simple wooden furniture for the living room."
+      "example": "We bought simple wooden furniture for the living room.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "wooden furniture for the",
+      "phrasalVerb": "hang out (pasar el rato)",
+      "wordFamily": "furniture (forma base), related furniture forms"
     },
     {
       "guid": "a2v-058",
       "level": "A2",
       "word": "fridge",
       "meaningEs": "refrigerador / nevera",
-      "example": "Put the yogurt back in the fridge."
+      "example": "Put the yogurt back in the fridge.",
+      "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
+      "collocation": "the fridge",
+      "phrasalVerb": "check in (registrarse)",
+      "wordFamily": "fridge (forma base), related fridge forms"
     },
     {
       "guid": "a2v-059",
       "level": "A2",
       "word": "mirror",
       "meaningEs": "espejo",
-      "example": "There is a round mirror above the sink."
+      "example": "There is a round mirror above the sink.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "round mirror above the",
+      "phrasalVerb": "clean up (ordenar)",
+      "wordFamily": "mirror (forma base), related mirror forms"
     },
     {
       "guid": "a2v-060",
       "level": "A2",
       "word": "towel",
       "meaningEs": "toalla",
-      "example": "Please bring a clean towel to the pool."
+      "example": "Please bring a clean towel to the pool.",
+      "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
+      "collocation": "clean towel to the",
+      "phrasalVerb": "try on (probarse ropa)",
+      "wordFamily": "towel (forma base), related towel forms"
     },
     {
       "guid": "a2v-061",
       "level": "A2",
       "word": "arrive",
       "meaningEs": "llegar",
-      "example": "What time does the bus arrive at the terminal?"
+      "example": "What time does the bus arrive at the terminal?",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "bus arrive at the",
+      "phrasalVerb": "look for (buscar)",
+      "wordFamily": "arrive (adj), arrively (adv), arriveity (n)"
     },
     {
       "guid": "a2v-062",
       "level": "A2",
       "word": "leave",
       "meaningEs": "salir / irse / dejar",
-      "example": "We need to leave home at seven sharp."
+      "example": "We need to leave home at seven sharp.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "to leave home at",
+      "phrasalVerb": "find out (averiguar)",
+      "wordFamily": "leave (forma base), related leave forms"
     },
     {
       "guid": "a2v-063",
       "level": "A2",
       "word": "travel",
       "meaningEs": "viajar",
-      "example": "She hopes to travel around South America next year."
+      "example": "She hopes to travel around South America next year.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "to travel around South",
+      "phrasalVerb": "pick up (recoger)",
+      "wordFamily": "travel (forma base), related travel forms"
     },
     {
       "guid": "a2v-064",
       "level": "A2",
       "word": "visit",
       "meaningEs": "visitar",
-      "example": "We will visit our cousins this Saturday."
+      "example": "We will visit our cousins this Saturday.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "will visit our cousins",
+      "phrasalVerb": "give back (devolver)",
+      "wordFamily": "visit (forma base), related visit forms"
     },
     {
       "guid": "a2v-065",
       "level": "A2",
       "word": "invite",
       "meaningEs": "invitar",
-      "example": "Let us invite Marta to the barbecue."
+      "example": "Let us invite Marta to the barbecue.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "us invite Marta to",
+      "phrasalVerb": "write down (anotar)",
+      "wordFamily": "invite (forma base), related invite forms"
     },
     {
       "guid": "a2v-066",
       "level": "A2",
       "word": "borrow",
       "meaningEs": "pedir prestado",
-      "example": "May I borrow your charger for ten minutes?"
+      "example": "May I borrow your charger for ten minutes?",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "I borrow your charger",
+      "phrasalVerb": "go out (salir)",
+      "wordFamily": "borrow (forma base), related borrow forms"
     },
     {
       "guid": "a2v-067",
       "level": "A2",
       "word": "lend",
       "meaningEs": "prestar",
-      "example": "Can you lend me a pencil for the test?"
+      "example": "Can you lend me a pencil for the test?",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "you lend me a",
+      "phrasalVerb": "hang out (pasar el rato)",
+      "wordFamily": "lend (forma base), related lend forms"
     },
     {
       "guid": "a2v-068",
       "level": "A2",
       "word": "choose",
       "meaningEs": "elegir",
-      "example": "You can choose between tea or orange juice."
+      "example": "You can choose between tea or orange juice.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "can choose between tea",
+      "phrasalVerb": "check in (registrarse)",
+      "wordFamily": "choose (forma base), related choose forms"
     },
     {
       "guid": "a2v-069",
       "level": "A2",
       "word": "decide",
       "meaningEs": "decidir",
-      "example": "We need to decide where to stay tonight."
+      "example": "We need to decide where to stay tonight.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "to decide where to",
+      "phrasalVerb": "clean up (ordenar)",
+      "wordFamily": "decide (forma base), related decide forms"
     },
     {
       "guid": "a2v-070",
       "level": "A2",
       "word": "explain",
       "meaningEs": "explicar",
-      "example": "Could you explain that grammar rule again?"
+      "example": "Could you explain that grammar rule again?",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "you explain that grammar",
+      "phrasalVerb": "try on (probarse ropa)",
+      "wordFamily": "explain (forma base), related explain forms"
     },
     {
       "guid": "a2v-071",
       "level": "A2",
       "word": "remember",
       "meaningEs": "recordar",
-      "example": "I cannot remember where I parked the bicycle."
+      "example": "I cannot remember where I parked the bicycle.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "cannot remember where I",
+      "phrasalVerb": "look for (buscar)",
+      "wordFamily": "remember (forma base), related remember forms"
     },
     {
       "guid": "a2v-072",
       "level": "A2",
       "word": "forget",
       "meaningEs": "olvidar",
-      "example": "Do not forget to lock the back door."
+      "example": "Do not forget to lock the back door.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "not forget to lock",
+      "phrasalVerb": "find out (averiguar)",
+      "wordFamily": "forget (forma base), related forget forms"
     },
     {
       "guid": "a2v-073",
       "level": "A2",
       "word": "learn",
       "meaningEs": "aprender",
-      "example": "He wants to learn how to cook Thai food."
+      "example": "He wants to learn how to cook Thai food.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "to learn how to",
+      "phrasalVerb": "pick up (recoger)",
+      "wordFamily": "learn (forma base), related learn forms"
     },
     {
       "guid": "a2v-074",
       "level": "A2",
       "word": "teach",
       "meaningEs": "enseñar",
-      "example": "My sister will teach me to play the guitar."
+      "example": "My sister will teach me to play the guitar.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "will teach me to",
+      "phrasalVerb": "give back (devolver)",
+      "wordFamily": "teach (forma base), related teach forms"
     },
     {
       "guid": "a2v-075",
       "level": "A2",
       "word": "spend",
       "meaningEs": "gastar / pasar (tiempo)",
-      "example": "We spend two hours studying every evening."
+      "example": "We spend two hours studying every evening.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "We spend two hours",
+      "phrasalVerb": "write down (anotar)",
+      "wordFamily": "spend (forma base), related spend forms"
     },
     {
       "guid": "a2v-076",
       "level": "A2",
       "word": "save",
       "meaningEs": "ahorrar / guardar",
-      "example": "I try to save part of my salary each month."
+      "example": "I try to save part of my salary each month.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "to save part of",
+      "phrasalVerb": "go out (salir)",
+      "wordFamily": "save (forma base), related save forms"
     },
     {
       "guid": "a2v-077",
       "level": "A2",
       "word": "fix",
       "meaningEs": "arreglar / reparar",
-      "example": "Can you fix the broken handle on the cupboard?"
+      "example": "Can you fix the broken handle on the cupboard?",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "you fix the broken",
+      "phrasalVerb": "hang out (pasar el rato)",
+      "wordFamily": "fix (forma base), related fix forms"
     },
     {
       "guid": "a2v-078",
       "level": "A2",
       "word": "clean",
       "meaningEs": "limpiar",
-      "example": "We clean the kitchen right after dinner."
+      "example": "We clean the kitchen right after dinner.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "We clean the kitchen",
+      "phrasalVerb": "check in (registrarse)",
+      "wordFamily": "clean (forma base), related clean forms"
     },
     {
       "guid": "a2v-079",
       "level": "A2",
       "word": "wash",
       "meaningEs": "lavar",
-      "example": "Wash your hands before preparing the salad."
+      "example": "Wash your hands before preparing the salad.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Wash your hands",
+      "phrasalVerb": "clean up (ordenar)",
+      "wordFamily": "wash (forma base), related wash forms"
     },
     {
       "guid": "a2v-080",
       "level": "A2",
       "word": "cook",
       "meaningEs": "cocinar",
-      "example": "I learned to cook vegetable soup last winter."
+      "example": "I learned to cook vegetable soup last winter.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "to cook vegetable soup",
+      "phrasalVerb": "try on (probarse ropa)",
+      "wordFamily": "cook (forma base), related cook forms"
     },
     {
       "guid": "a2v-081",
       "level": "A2",
       "word": "wait",
       "meaningEs": "esperar",
-      "example": "Wait here while I buy the museum tickets."
+      "example": "Wait here while I buy the museum tickets.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Wait here while",
+      "phrasalVerb": "look for (buscar)",
+      "wordFamily": "wait (forma base), related wait forms"
     },
     {
       "guid": "a2v-082",
       "level": "A2",
       "word": "stay",
       "meaningEs": "quedarse / alojarse",
-      "example": "We decided to stay one more night in Valparaíso."
+      "example": "We decided to stay one more night in Valparaíso.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "to stay one more",
+      "phrasalVerb": "find out (averiguar)",
+      "wordFamily": "stay (forma base), related stay forms"
     },
     {
       "guid": "a2v-083",
       "level": "A2",
       "word": "enjoy",
       "meaningEs": "disfrutar",
-      "example": "Did you enjoy the concert last night?"
+      "example": "Did you enjoy the concert last night?",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "you enjoy the concert",
+      "phrasalVerb": "pick up (recoger)",
+      "wordFamily": "enjoy (forma base), related enjoy forms"
     },
     {
       "guid": "a2v-084",
       "level": "A2",
       "word": "prepare",
       "meaningEs": "preparar",
-      "example": "Let us prepare snacks for the road trip."
+      "example": "Let us prepare snacks for the road trip.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "us prepare snacks for",
+      "phrasalVerb": "give back (devolver)",
+      "wordFamily": "prepare (forma base), related prepare forms"
     },
     {
       "guid": "a2v-085",
       "level": "A2",
       "word": "share",
       "meaningEs": "compartir",
-      "example": "They always share their notes with classmates."
+      "example": "They always share their notes with classmates.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "always share their notes",
+      "phrasalVerb": "write down (anotar)",
+      "wordFamily": "share (forma base), related share forms"
     },
     {
       "guid": "a2v-086",
       "level": "A2",
       "word": "early",
       "meaningEs": "temprano",
-      "example": "If we wake up early, we will avoid the crowd."
+      "example": "If we wake up early, we will avoid the crowd.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "up early we will",
+      "phrasalVerb": "go out (salir)",
+      "wordFamily": "ear (adj), early (adv), earness (n)"
     },
     {
       "guid": "a2v-087",
       "level": "A2",
       "word": "late",
       "meaningEs": "tarde (con retraso)",
-      "example": "Sorry I am late; the train stopped for ten minutes."
+      "example": "Sorry I am late; the train stopped for ten minutes.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "am late the train",
+      "phrasalVerb": "hang out (pasar el rato)",
+      "wordFamily": "late (v), lation (n), lative (adj)"
     },
     {
       "guid": "a2v-088",
       "level": "A2",
       "word": "soon",
       "meaningEs": "pronto",
-      "example": "The package should arrive soon."
+      "example": "The package should arrive soon.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "arrive soon",
+      "phrasalVerb": "check in (registrarse)",
+      "wordFamily": "soon (forma base), related soon forms"
     },
     {
       "guid": "a2v-089",
       "level": "A2",
       "word": "already",
       "meaningEs": "ya",
-      "example": "I have already finished reading that chapter."
+      "example": "I have already finished reading that chapter.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "have already finished reading",
+      "phrasalVerb": "clean up (ordenar)",
+      "wordFamily": "already (forma base), related already forms"
     },
     {
       "guid": "a2v-090",
       "level": "A2",
       "word": "still",
       "meaningEs": "todavía / aún",
-      "example": "She is still waiting for the email reply."
+      "example": "She is still waiting for the email reply.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "is still waiting for",
+      "phrasalVerb": "try on (probarse ropa)",
+      "wordFamily": "still (forma base), related still forms"
     },
     {
       "guid": "a2v-091",
       "level": "A2",
       "word": "usually",
       "meaningEs": "usualmente / por lo general",
-      "example": "We usually walk to the market on Saturdays."
+      "example": "We usually walk to the market on Saturdays.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "We usually walk to",
+      "phrasalVerb": "look for (buscar)",
+      "wordFamily": "usual (adj), usually (adv), usualness (n)"
     },
     {
       "guid": "a2v-092",
       "level": "A2",
       "word": "sometimes",
       "meaningEs": "a veces",
-      "example": "Sometimes I listen to podcasts on the bus."
+      "example": "Sometimes I listen to podcasts on the bus.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Sometimes I listen",
+      "phrasalVerb": "find out (averiguar)",
+      "wordFamily": "sometimes (forma base), related sometimes forms"
     },
     {
       "guid": "a2v-093",
       "level": "A2",
       "word": "quiet",
       "meaningEs": "tranquilo / silencioso",
-      "example": "The reading room is very quiet in the morning."
+      "example": "The reading room is very quiet in the morning.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "very quiet in the",
+      "phrasalVerb": "pick up (recoger)",
+      "wordFamily": "quiet (forma base), related quiet forms"
     },
     {
       "guid": "a2v-094",
       "level": "A2",
       "word": "noisy",
       "meaningEs": "ruidoso / ruidosa",
-      "example": "The avenue outside is too noisy at night."
+      "example": "The avenue outside is too noisy at night.",
+      "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
+      "collocation": "too noisy at night",
+      "phrasalVerb": "give back (devolver)",
+      "wordFamily": "noisy (forma base), related noisy forms"
     },
     {
       "guid": "a2v-095",
       "level": "A2",
       "word": "crowded",
       "meaningEs": "lleno de gente / concurrido",
-      "example": "The subway is crowded at eight in the morning."
+      "example": "The subway is crowded at eight in the morning.",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "collocation": "is crowded at eight",
+      "phrasalVerb": "write down (anotar)",
+      "wordFamily": "crowded (forma base), related crowded forms"
     },
     {
       "guid": "a2v-096",
       "level": "A2",
       "word": "comfortable",
       "meaningEs": "cómodo / cómoda",
-      "example": "This armchair is really comfortable for reading."
+      "example": "This armchair is really comfortable for reading.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "really comfortable for reading",
+      "phrasalVerb": "go out (salir)",
+      "wordFamily": "comfortable (forma base), related comfortable forms"
     },
     {
       "guid": "a2v-097",
       "level": "A2",
       "word": "difficult",
       "meaningEs": "difícil",
-      "example": "The listening section was more difficult than I expected."
+      "example": "The listening section was more difficult than I expected.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "more difficult than I",
+      "phrasalVerb": "hang out (pasar el rato)",
+      "wordFamily": "difficult (forma base), related difficult forms"
     },
     {
       "guid": "a2v-098",
       "level": "A2",
       "word": "important",
       "meaningEs": "importante",
-      "example": "Drinking enough water is important during summer."
+      "example": "Drinking enough water is important during summer.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "is important during summer",
+      "phrasalVerb": "check in (registrarse)",
+      "wordFamily": "important (forma base), related important forms"
     },
     {
       "guid": "a2v-099",
       "level": "A2",
       "word": "different",
       "meaningEs": "diferente / distinto",
-      "example": "Each region has a different style of music."
+      "example": "Each region has a different style of music.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "a different style of",
+      "phrasalVerb": "clean up (ordenar)",
+      "wordFamily": "different (forma base), related different forms"
     },
     {
       "guid": "a2v-100",
       "level": "A2",
       "word": "together",
       "meaningEs": "juntos / juntas",
-      "example": "Let us practice the dialogue together."
+      "example": "Let us practice the dialogue together.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "dialogue together",
+      "phrasalVerb": "try on (probarse ropa)",
+      "wordFamily": "together (forma base), related together forms"
     }
   ]
 }

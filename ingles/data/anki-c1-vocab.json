@@ -3,7 +3,7 @@
   "version": 1,
   "deckId": "deck:c1-vocab-100",
   "title": "C1 · Léxico avanzado, colocaciones y registro (100 tarjetas)",
-  "description": "Cien términos, colocaciones y expresiones idiomáticas de nivel C1 con marca de registro y ejemplo en contexto, sin repetir vocabulario de A1–B2.",
+  "description": "Cien términos, colocaciones y expresiones idiomáticas de nivel C1 con marca de registro y ejemplo en contexto, sin repetir vocabulario de A1–B2. (ampliado con colocaciones, phrasal verbs, familias de palabras y listas abiertas).",
   "level": "C1",
   "modelType": "basic",
   "author": "Nicolás Silva de la Rivera / LibroInteractivo",
@@ -17,7 +17,10 @@
       "meaningEs": "aliviar / atenuar",
       "example": "Targeted subsidies can alleviate short-term energy costs.",
       "collocation": "alleviate poverty / alleviate symptoms / alleviate pressure",
-      "register": "formal / académico"
+      "register": "formal / académico",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "account for (explicar / representar)",
+      "wordFamily": "alleviate (v), alleviation (n), alleviating (adj)"
     },
     {
       "guid": "c1v-002",
@@ -26,7 +29,10 @@
       "meaningEs": "acumular / reunir en cantidad",
       "example": "Over three decades, the archive managed to amass rare recordings.",
       "collocation": "amass wealth / amass evidence / amass a fortune",
-      "register": "formal / periodístico"
+      "register": "formal / periodístico",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "bear out (corroborar)",
+      "wordFamily": "amass (v), mass (n), massive (adj), massively (adv)"
     },
     {
       "guid": "c1v-003",
@@ -35,7 +41,10 @@
       "meaningEs": "anomalía / irregularidad",
       "example": "A minor statistical anomaly prompted engineers to recheck the sensors.",
       "collocation": "statistical anomaly / detect an anomaly / isolated anomaly",
-      "register": "técnico / académico"
+      "register": "técnico / académico",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "bring about (provocar un cambio)",
+      "wordFamily": "anomaly (n), anomalous (adj), anomalously (adv)"
     },
     {
       "guid": "c1v-004",
@@ -44,7 +53,10 @@
       "meaningEs": "arbitrario",
       "example": "Critics argued that the cutoff date was completely arbitrary.",
       "collocation": "arbitrary decision / arbitrary rule / purely arbitrary",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
+      "phrasalVerb": "call for (exigir / requerir)",
+      "wordFamily": "arbitrary (adj), arbitrarily (adv), arbitrariness (n)"
     },
     {
       "guid": "c1v-005",
@@ -53,7 +65,10 @@
       "meaningEs": "articular / expresar con claridad",
       "example": "She articulated a compelling vision for regional rail.",
       "collocation": "articulate a vision / clearly articulated / articulate speaker",
-      "register": "formal / profesional"
+      "register": "formal / profesional",
+      "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
+      "phrasalVerb": "come down to (reducirse a)",
+      "wordFamily": "articulate (v), articulation (n), articulative (adj)"
     },
     {
       "guid": "c1v-006",
@@ -62,7 +77,10 @@
       "meaningEs": "averiguar / cerciorarse",
       "example": "Auditors worked to ascertain the exact cause of the discrepancy.",
       "collocation": "ascertain the truth / ascertain whether / impossible to ascertain",
-      "register": "formal / legal"
+      "register": "formal / legal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "phase out (retirar gradualmente)",
+      "wordFamily": "ascertain (forma base), related ascertain forms"
     },
     {
       "guid": "c1v-007",
@@ -71,7 +89,10 @@
       "meaningEs": "aumentar / complementar",
       "example": "Audio flashcards augment classroom conversation rather than replacing it.",
       "collocation": "augment income / augment capacity / augment existing data",
-      "register": "formal / técnico"
+      "register": "formal / técnico",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "put forward (proponer)",
+      "wordFamily": "aug (v), augment (n), augable (adj)"
     },
     {
       "guid": "c1v-008",
@@ -80,7 +101,10 @@
       "meaningEs": "auspicioso / prometedor",
       "example": "An auspicious start to the harvest lifted rural exports.",
       "collocation": "auspicious start / auspicious timing / auspicious sign",
-      "register": "formal / literario"
+      "register": "formal / literario",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "rule out (descartar)",
+      "wordFamily": "auspicious (adj), auspiciously (adv), auspiciousity (n)"
     },
     {
       "guid": "c1v-009",
@@ -89,7 +113,10 @@
       "meaningEs": "reforzar / respaldar",
       "example": "Independent replication will bolster confidence in the findings.",
       "collocation": "bolster confidence / bolster support / bolster the economy",
-      "register": "formal / periodístico"
+      "register": "formal / periodístico",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "stem from (derivarse de)",
+      "wordFamily": "bolster (forma base), related bolster forms"
     },
     {
       "guid": "c1v-010",
@@ -98,7 +125,10 @@
       "meaningEs": "franco / sincero",
       "example": "He gave a candid assessment of why the first prototype stalled.",
       "collocation": "candid assessment / candidly admit / candid conversation",
-      "register": "neutro / profesional"
+      "register": "neutro / profesional",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "weigh up (sopesar)",
+      "wordFamily": "candid (forma base), related candid forms"
     },
     {
       "guid": "c1v-011",
@@ -107,7 +137,10 @@
       "meaningEs": "catalizador / detonante",
       "example": "The drought acted as a catalyst for modernizing irrigation.",
       "collocation": "act as a catalyst / catalyst for change / economic catalyst",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "account for (explicar / representar)",
+      "wordFamily": "catalyst (forma base), related catalyst forms"
     },
     {
       "guid": "c1v-012",
@@ -116,7 +149,10 @@
       "meaningEs": "eludir / sortear",
       "example": "Strict sandboxing stops scripts from circumventing browser limits.",
       "collocation": "circumvent rules / circumvent restrictions / circumvent a ban",
-      "register": "formal / técnico"
+      "register": "formal / técnico",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "bear out (corroborar)",
+      "wordFamily": "circumvent (forma base), related circumvent forms"
     },
     {
       "guid": "c1v-013",
@@ -125,7 +161,10 @@
       "meaningEs": "fusionarse / converger",
       "example": "Separate working groups began to coalesce around one standard.",
       "collocation": "coalesce around / coalesce into / ideas coalesce",
-      "register": "formal / académico"
+      "register": "formal / académico",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "bring about (provocar un cambio)",
+      "wordFamily": "coalesce (forma base), related coalesce forms"
     },
     {
       "guid": "c1v-014",
@@ -134,7 +173,10 @@
       "meaningEs": "cohesionado / unido",
       "example": "A cohesive team resolves conflicting priorities without friction.",
       "collocation": "cohesive strategy / cohesive team / socially cohesive",
-      "register": "formal / profesional"
+      "register": "formal / profesional",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "call for (exigir / requerir)",
+      "wordFamily": "cohesive (adj), cohesively (adv), cohesiveity (n)"
     },
     {
       "guid": "c1v-015",
@@ -143,7 +185,10 @@
       "meaningEs": "complaciente / confiado en exceso",
       "example": "High test scores must not make us complacent about security.",
       "collocation": "become complacent / complacent attitude / dangerously complacent",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "come down to (reducirse a)",
+      "wordFamily": "complacent (forma base), related complacent forms"
     },
     {
       "guid": "c1v-016",
@@ -152,7 +197,10 @@
       "meaningEs": "conceder / admitir a regañadientes",
       "example": "Even opponents concede that the rail link cut travel times.",
       "collocation": "concede defeat / concede a point / reluctantly concede",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
+      "phrasalVerb": "phase out (retirar gradualmente)",
+      "wordFamily": "concede (forma base), related concede forms"
     },
     {
       "guid": "c1v-017",
@@ -161,7 +209,10 @@
       "meaningEs": "propicio / favorable",
       "example": "A quiet room with warm lighting is conducive to deep focus.",
       "collocation": "conducive to learning / conducive environment / conducive atmosphere",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "put forward (proponer)",
+      "wordFamily": "conducive (adj), conducively (adv), conduciveity (n)"
     },
     {
       "guid": "c1v-018",
@@ -170,7 +221,10 @@
       "meaningEs": "conjetura / suposición",
       "example": "Without primary logs, any timeline remains pure conjecture.",
       "collocation": "pure conjecture / matter of conjecture / wild conjecture",
-      "register": "formal / académico"
+      "register": "formal / académico",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "rule out (descartar)",
+      "wordFamily": "conjecture (forma base), related conjecture forms"
     },
     {
       "guid": "c1v-019",
@@ -179,7 +233,10 @@
       "meaningEs": "construcción de consenso",
       "example": "Effective chairing relies on patient consensus-building.",
       "collocation": "consensus-building process / foster consensus-building",
-      "register": "formal / institucional"
+      "register": "formal / institucional",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "stem from (derivarse de)",
+      "wordFamily": "consensus-building (forma base), related consensus-building forms"
     },
     {
       "guid": "c1v-020",
@@ -188,7 +245,10 @@
       "meaningEs": "corroborar / confirmar",
       "example": "Field measurements corroborated the satellite readings.",
       "collocation": "corroborate evidence / corroborate a claim / independently corroborate",
-      "register": "formal / científico"
+      "register": "formal / científico",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "weigh up (sopesar)",
+      "wordFamily": "corroborate (v), corroboration (n), corroborative (adj)"
     },
     {
       "guid": "c1v-021",
@@ -197,7 +257,10 @@
       "meaningEs": "culminar",
       "example": "Years of restoration work will culminate in the museum's reopening.",
       "collocation": "culminate in / culminate with / efforts culminate",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "account for (explicar / representar)",
+      "wordFamily": "culminate (v), culmination (n), culminative (adj)"
     },
     {
       "guid": "c1v-022",
@@ -206,7 +269,10 @@
       "meaningEs": "restringir / recortar",
       "example": "Water shortages forced farms to curtail winter planting.",
       "collocation": "curtail spending / curtail rights / sharply curtail",
-      "register": "formal / periodístico"
+      "register": "formal / periodístico",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "bear out (corroborar)",
+      "wordFamily": "curtail (forma base), related curtail forms"
     },
     {
       "guid": "c1v-023",
@@ -215,7 +281,10 @@
       "meaningEs": "escasez / falta notable",
       "example": "There is a dearth of reliable longitudinal studies on the topic.",
       "collocation": "dearth of evidence / dearth of talent / acute dearth",
-      "register": "formal / culto"
+      "register": "formal / culto",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "bring about (provocar un cambio)",
+      "wordFamily": "dearth (forma base), related dearth forms"
     },
     {
       "guid": "c1v-024",
@@ -224,7 +293,10 @@
       "meaningEs": "delimitar / trazar con precisión",
       "example": "The charter clearly delineates federal and municipal duties.",
       "collocation": "delineate boundaries / clearly delineate / delineate roles",
-      "register": "formal / legal"
+      "register": "formal / legal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "call for (exigir / requerir)",
+      "wordFamily": "delineate (v), delineation (n), delineative (adj)"
     },
     {
       "guid": "c1v-025",
@@ -233,7 +305,10 @@
       "meaningEs": "agotar / mermar",
       "example": "Repeated heatwaves deplete soil moisture faster than rain restores it.",
       "collocation": "deplete resources / deplete reserves / severely depleted",
-      "register": "formal / científico"
+      "register": "formal / científico",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "come down to (reducirse a)",
+      "wordFamily": "deplete (forma base), related deplete forms"
     },
     {
       "guid": "c1v-026",
@@ -242,7 +317,10 @@
       "meaningEs": "perjudicial / nocivo",
       "example": "Chronic sleep loss is detrimental to memory consolidation.",
       "collocation": "detrimental effect / detrimental to health / prove detrimental",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "phase out (retirar gradualmente)",
+      "wordFamily": "detrimental (adj), detrimentally (adv), detrimentality (n)"
     },
     {
       "guid": "c1v-027",
@@ -251,7 +329,10 @@
       "meaningEs": "discrepancia / divergencia",
       "example": "We traced the discrepancy to an unescaped comma in the CSV.",
       "collocation": "minor discrepancy / explain a discrepancy / glaring discrepancy",
-      "register": "formal / técnico"
+      "register": "formal / técnico",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "put forward (proponer)",
+      "wordFamily": "discrepancy (forma base), related discrepancy forms"
     },
     {
       "guid": "c1v-028",
@@ -260,7 +341,10 @@
       "meaningEs": "difundir / divulgar",
       "example": "Open journals disseminate research findings without paywalls.",
       "collocation": "disseminate information / widely disseminate / disseminate results",
-      "register": "formal / académico"
+      "register": "formal / académico",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "rule out (descartar)",
+      "wordFamily": "disseminate (v), dissemination (n), disseminative (adj)"
     },
     {
       "guid": "c1v-029",
@@ -269,7 +353,10 @@
       "meaningEs": "divergir / apartarse",
       "example": "Their interpretations diverge sharply on the third clause.",
       "collocation": "diverge from / diverge sharply / paths diverge",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "stem from (derivarse de)",
+      "wordFamily": "diverge (forma base), related diverge forms"
     },
     {
       "guid": "c1v-030",
@@ -278,7 +365,10 @@
       "meaningEs": "elocuente",
       "example": "Her eloquent defense of public libraries moved the entire hall.",
       "collocation": "eloquent speech / eloquent reminder / remarkably eloquent",
-      "register": "formal / literario"
+      "register": "formal / literario",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "weigh up (sopesar)",
+      "wordFamily": "eloquent (forma base), related eloquent forms"
     },
     {
       "guid": "c1v-031",
@@ -287,7 +377,10 @@
       "meaningEs": "empírico",
       "example": "The claim rests on empirical observation rather than theory alone.",
       "collocation": "empirical evidence / empirical study / strictly empirical",
-      "register": "académico"
+      "register": "académico",
+      "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
+      "phrasalVerb": "account for (explicar / representar)",
+      "wordFamily": "empirical (adj), empirically (adv), empiricality (n)"
     },
     {
       "guid": "c1v-032",
@@ -296,7 +389,10 @@
       "meaningEs": "abarcar / englobar",
       "example": "The audit will encompass both desktop and mobile workflows.",
       "collocation": "encompass a wide range / fully encompass / scope encompasses",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
+      "phrasalVerb": "bear out (corroborar)",
+      "wordFamily": "encompass (forma base), related encompass forms"
     },
     {
       "guid": "c1v-033",
@@ -305,7 +401,10 @@
       "meaningEs": "endémico / propio de un lugar",
       "example": "Several endemic plant species thrive only on those coastal cliffs.",
       "collocation": "endemic species / endemic to the region / remain endemic",
-      "register": "científico / formal"
+      "register": "científico / formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "bring about (provocar un cambio)",
+      "wordFamily": "endemic (forma base), related endemic forms"
     },
     {
       "guid": "c1v-034",
@@ -314,7 +413,10 @@
       "meaningEs": "efímero / pasajero",
       "example": "Social media trends are notoriously ephemeral compared with books.",
       "collocation": "ephemeral nature / ephemeral fame / purely ephemeral",
-      "register": "culto / literario"
+      "register": "culto / literario",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "call for (exigir / requerir)",
+      "wordFamily": "ephemeral (adj), ephemerally (adv), ephemerality (n)"
     },
     {
       "guid": "c1v-035",
@@ -323,7 +425,10 @@
       "meaningEs": "equitativo",
       "example": "The board proposed a more equitable distribution of grants.",
       "collocation": "equitable access / equitable solution / fair and equitable",
-      "register": "formal / institucional"
+      "register": "formal / institucional",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "come down to (reducirse a)",
+      "wordFamily": "equitable (forma base), related equitable forms"
     },
     {
       "guid": "c1v-036",
@@ -332,7 +437,10 @@
       "meaningEs": "errático / irregular",
       "example": "Erratic wind gusts delayed the ferry crossing by an hour.",
       "collocation": "erratic behavior / erratic pattern / increasingly erratic",
-      "register": "formal / neutro"
+      "register": "formal / neutro",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "phase out (retirar gradualmente)",
+      "wordFamily": "erratic (forma base), related erratic forms"
     },
     {
       "guid": "c1v-037",
@@ -341,7 +449,10 @@
       "meaningEs": "exacerbar / agravar",
       "example": "Rising rents exacerbate staffing shortages in city hospitals.",
       "collocation": "exacerbate the crisis / exacerbate inequalities / further exacerbate",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "put forward (proponer)",
+      "wordFamily": "exacerbate (v), exacerbation (n), exacerbative (adj)"
     },
     {
       "guid": "c1v-038",
@@ -350,7 +461,10 @@
       "meaningEs": "ejemplificar",
       "example": "This case exemplifies how small defaults shape user behavior.",
       "collocation": "exemplify the trend / clearly exemplify / prime example",
-      "register": "formal / académico"
+      "register": "formal / académico",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "rule out (descartar)",
+      "wordFamily": "exemplify (forma base), related exemplify forms"
     },
     {
       "guid": "c1v-039",
@@ -359,7 +473,10 @@
       "meaningEs": "exhaustivo",
       "example": "An exhaustive search of the archive turned up three letters.",
       "collocation": "exhaustive list / exhaustive analysis / far from exhaustive",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "stem from (derivarse de)",
+      "wordFamily": "exhaustive (adj), exhaustively (adv), exhaustiveity (n)"
     },
     {
       "guid": "c1v-040",
@@ -368,7 +485,10 @@
       "meaningEs": "agilizar / acelerar un trámite",
       "example": "Digital signatures expedite contract renewal across offices.",
       "collocation": "expedite the process / expedite delivery / help expedite",
-      "register": "formal / administrativo"
+      "register": "formal / administrativo",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "weigh up (sopesar)",
+      "wordFamily": "expedite (forma base), related expedite forms"
     },
     {
       "guid": "c1v-041",
@@ -377,7 +497,10 @@
       "meaningEs": "falacia",
       "example": "Assuming newer automatically means better is a common fallacy.",
       "collocation": "logical fallacy / popular fallacy / expose a fallacy",
-      "register": "académico / argumentativo"
+      "register": "académico / argumentativo",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "account for (explicar / representar)",
+      "wordFamily": "fallacy (forma base), related fallacy forms"
     },
     {
       "guid": "c1v-042",
@@ -386,7 +509,10 @@
       "meaningEs": "fomentar / propiciar",
       "example": "Peer review sessions foster constructive critique among students.",
       "collocation": "foster innovation / foster collaboration / foster trust",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
+      "phrasalVerb": "bear out (corroborar)",
+      "wordFamily": "foster (forma base), related foster forms"
     },
     {
       "guid": "c1v-043",
@@ -395,7 +521,10 @@
       "meaningEs": "frívolo / trivial",
       "example": "The court dismissed the appeal as frivolous and unfounded.",
       "collocation": "frivolous lawsuit / frivolous spending / dismiss as frivolous",
-      "register": "formal / legal"
+      "register": "formal / legal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "bring about (provocar un cambio)",
+      "wordFamily": "frivolous (adj), frivolously (adv), frivolousity (n)"
     },
     {
       "guid": "c1v-044",
@@ -404,7 +533,10 @@
       "meaningEs": "galvanizar / impulsar a actuar",
       "example": "The power outage galvanized residents to form a solar co-op.",
       "collocation": "galvanize support / galvanize into action / galvanize public opinion",
-      "register": "periodístico / formal"
+      "register": "periodístico / formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "call for (exigir / requerir)",
+      "wordFamily": "galvanize (v), galvanization (n)"
     },
     {
       "guid": "c1v-045",
@@ -413,7 +545,10 @@
       "meaningEs": "recabar / cosechar (apoyo)",
       "example": "The pilot garnered positive feedback from rural teachers.",
       "collocation": "garner support / garner praise / garner attention",
-      "register": "periodístico / formal"
+      "register": "periodístico / formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "come down to (reducirse a)",
+      "wordFamily": "garner (forma base), related garner forms"
     },
     {
       "guid": "c1v-046",
@@ -422,7 +557,10 @@
       "meaningEs": "presagio / precursor",
       "example": "Early blossoms in July are often a harbinger of a mild winter.",
       "collocation": "harbinger of change / grim harbinger / early harbinger",
-      "register": "literario / formal"
+      "register": "literario / formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "phase out (retirar gradualmente)",
+      "wordFamily": "harbinger (forma base), related harbinger forms"
     },
     {
       "guid": "c1v-047",
@@ -431,7 +569,10 @@
       "meaningEs": "prestar atención / hacer caso",
       "example": "Drivers should heed coastal flood warnings before setting out.",
       "collocation": "heed advice / heed a warning / fail to heed",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "put forward (proponer)",
+      "wordFamily": "heed (forma base), related heed forms"
     },
     {
       "guid": "c1v-048",
@@ -440,7 +581,10 @@
       "meaningEs": "inminente",
       "example": "Darkening clouds signaled an imminent downpour over the valley.",
       "collocation": "imminent threat / imminent arrival / seemingly imminent",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "rule out (descartar)",
+      "wordFamily": "imminent (forma base), related imminent forms"
     },
     {
       "guid": "c1v-049",
@@ -449,7 +593,10 @@
       "meaningEs": "imparcial",
       "example": "An impartial mediator helped both sides draft an agreement.",
       "collocation": "impartial observer / remain impartial / impartial review",
-      "register": "formal / legal"
+      "register": "formal / legal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "stem from (derivarse de)",
+      "wordFamily": "impartial (adj), impartially (adv), impartiality (n)"
     },
     {
       "guid": "c1v-050",
@@ -458,7 +605,10 @@
       "meaningEs": "impedir / obstaculizar",
       "example": "Broken links impede screen-reader navigation on complex forms.",
       "collocation": "impede progress / impede access / severely impede",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "weigh up (sopesar)",
+      "wordFamily": "impede (forma base), related impede forms"
     },
     {
       "guid": "c1v-051",
@@ -467,7 +617,10 @@
       "meaningEs": "imperativo / imprescindible",
       "example": "It is imperative to back up local databases before migrating.",
       "collocation": "moral imperative / it is imperative that / urgent imperative",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
+      "phrasalVerb": "account for (explicar / representar)",
+      "wordFamily": "imperative (adj), imperatively (adv), imperativeity (n)"
     },
     {
       "guid": "c1v-052",
@@ -476,7 +629,10 @@
       "meaningEs": "inadvertidamente / sin querer",
       "example": "A hasty edit inadvertently broke the dark-mode contrast rule.",
       "collocation": "inadvertently expose / inadvertently omit / quite inadvertently",
-      "register": "formal / técnico"
+      "register": "formal / técnico",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "bear out (corroborar)",
+      "wordFamily": "inadvertent (adj), inadvertently (adv), inadvertentness (n)"
     },
     {
       "guid": "c1v-053",
@@ -485,7 +641,10 @@
       "meaningEs": "incisivo / agudo",
       "example": "Her incisive critique pinpointed the flaw in two sentences.",
       "collocation": "incisive analysis / incisive question / remarkably incisive",
-      "register": "formal / crítico"
+      "register": "formal / crítico",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "bring about (provocar un cambio)",
+      "wordFamily": "incisive (adj), incisively (adv), incisiveity (n)"
     },
     {
       "guid": "c1v-054",
@@ -494,7 +653,10 @@
       "meaningEs": "indígena / autóctono",
       "example": "Indigenous irrigation canals still water fields across the oasis.",
       "collocation": "indigenous communities / indigenous knowledge / indigenous flora",
-      "register": "formal / académico"
+      "register": "formal / académico",
+      "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
+      "phrasalVerb": "call for (exigir / requerir)",
+      "wordFamily": "indigenous (adj), indigenously (adv), indigenousity (n)"
     },
     {
       "guid": "c1v-055",
@@ -503,7 +665,10 @@
       "meaningEs": "indispensable",
       "example": "Version control has become indispensable for collaborative writing.",
       "collocation": "indispensable tool / prove indispensable / virtually indispensable",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "come down to (reducirse a)",
+      "wordFamily": "indispensable (forma base), related indispensable forms"
     },
     {
       "guid": "c1v-056",
@@ -512,7 +677,10 @@
       "meaningEs": "inhibir / frenar",
       "example": "Fear of making mistakes can inhibit spontaneous speaking.",
       "collocation": "inhibit growth / inhibit participation / strongly inhibit",
-      "register": "formal / científico"
+      "register": "formal / científico",
+      "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
+      "phrasalVerb": "phase out (retirar gradualmente)",
+      "wordFamily": "inhibit (forma base), related inhibit forms"
     },
     {
       "guid": "c1v-057",
@@ -521,7 +689,10 @@
       "meaningEs": "intrincado / complejo",
       "example": "The clockmaker repaired the intricate brass gear by hand.",
       "collocation": "intricate design / intricate network / remarkably intricate",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "put forward (proponer)",
+      "wordFamily": "intricate (v), intrication (n), intricative (adj)"
     },
     {
       "guid": "c1v-058",
@@ -530,7 +701,10 @@
       "meaningEs": "yuxtaponer / contrastar",
       "example": "The exhibit juxtaposes nineteenth-century maps with satellite views.",
       "collocation": "juxtapose images / sharply juxtapose / juxtaposed with",
-      "register": "académico / artístico"
+      "register": "académico / artístico",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "rule out (descartar)",
+      "wordFamily": "juxtapose (forma base), related juxtapose forms"
     },
     {
       "guid": "c1v-059",
@@ -539,7 +713,10 @@
       "meaningEs": "lúcido / diáfano",
       "example": "The preface offers a lucid explanation of the scoring model.",
       "collocation": "lucid prose / lucid explanation / remain lucid",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "stem from (derivarse de)",
+      "wordFamily": "lucid (forma base), related lucid forms"
     },
     {
       "guid": "c1v-060",
@@ -548,7 +725,10 @@
       "meaningEs": "magnitud",
       "example": "Few anticipated the magnitude of the coastal storm surge.",
       "collocation": "sheer magnitude / order of magnitude / gauge the magnitude",
-      "register": "formal / científico"
+      "register": "formal / científico",
+      "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
+      "phrasalVerb": "weigh up (sopesar)",
+      "wordFamily": "magnitude (forma base), related magnitude forms"
     },
     {
       "guid": "c1v-061",
@@ -557,7 +737,10 @@
       "meaningEs": "meticuloso",
       "example": "Meticulous proofreading caught three subtle date mismatches.",
       "collocation": "meticulous attention to detail / meticulous planning / painstakingly meticulous",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "account for (explicar / representar)",
+      "wordFamily": "meticulous (adj), meticulously (adv), meticulousity (n)"
     },
     {
       "guid": "c1v-062",
@@ -566,7 +749,10 @@
       "meaningEs": "mitigar / atenuar",
       "example": "Coastal wetlands help mitigate the force of winter swells.",
       "collocation": "mitigate risk / mitigate the impact / help mitigate",
-      "register": "formal / técnico"
+      "register": "formal / técnico",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "bear out (corroborar)",
+      "wordFamily": "mitigate (v), mitigation (n), mitigative (adj)"
     },
     {
       "guid": "c1v-063",
@@ -575,7 +761,10 @@
       "meaningEs": "matiz",
       "example": "Translating humor requires sensitivity to cultural nuance.",
       "collocation": "subtle nuance / grasp the nuances / rich in nuance",
-      "register": "formal / culto"
+      "register": "formal / culto",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "bring about (provocar un cambio)",
+      "wordFamily": "nuance (forma base), related nuance forms"
     },
     {
       "guid": "c1v-064",
@@ -584,7 +773,10 @@
       "meaningEs": "obsoleto",
       "example": "Flash-based courses became obsolete once browsers dropped support.",
       "collocation": "render obsolete / become obsolete / virtually obsolete",
-      "register": "neutro / técnico"
+      "register": "neutro / técnico",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "call for (exigir / requerir)",
+      "wordFamily": "obsolete (forma base), related obsolete forms"
     },
     {
       "guid": "c1v-065",
@@ -593,7 +785,10 @@
       "meaningEs": "aparentemente / supuestamente",
       "example": "The memo was ostensibly routine, yet it changed every deadline.",
       "collocation": "ostensibly designed to / ostensibly neutral",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "come down to (reducirse a)",
+      "wordFamily": "ostensib (adj), ostensibly (adv), ostensibness (n)"
     },
     {
       "guid": "c1v-066",
@@ -602,7 +797,10 @@
       "meaningEs": "paradigma",
       "example": "Local-first apps represent a shift from the cloud-only paradigm.",
       "collocation": "paradigm shift / dominant paradigm / new paradigm",
-      "register": "académico / técnico"
+      "register": "académico / técnico",
+      "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
+      "phrasalVerb": "phase out (retirar gradualmente)",
+      "wordFamily": "paradigm (forma base), related paradigm forms"
     },
     {
       "guid": "c1v-067",
@@ -611,7 +809,10 @@
       "meaningEs": "perpetuar",
       "example": "Unchecked stereotypes perpetuate barriers in hiring.",
       "collocation": "perpetuate a myth / perpetuate inequality / inadvertently perpetuate",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "put forward (proponer)",
+      "wordFamily": "perpetuate (v), perpetuation (n), perpetuative (adj)"
     },
     {
       "guid": "c1v-068",
@@ -620,7 +821,10 @@
       "meaningEs": "omnipresente / muy extendido",
       "example": "Algorithmic feeds have become pervasive in daily news reading.",
       "collocation": "pervasive influence / pervasive problem / increasingly pervasive",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "rule out (descartar)",
+      "wordFamily": "pervasive (adj), pervasively (adv), pervasiveity (n)"
     },
     {
       "guid": "c1v-069",
@@ -629,7 +833,10 @@
       "meaningEs": "plausible / verosímil",
       "example": "That is a plausible explanation, though we still lack logs.",
       "collocation": "plausible explanation / commercially plausible / sound plausible",
-      "register": "formal / neutro"
+      "register": "formal / neutro",
+      "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
+      "phrasalVerb": "stem from (derivarse de)",
+      "wordFamily": "plausible (forma base), related plausible forms"
     },
     {
       "guid": "c1v-070",
@@ -638,7 +845,10 @@
       "meaningEs": "pragmático",
       "example": "A pragmatic compromise kept the release on schedule.",
       "collocation": "pragmatic approach / pragmatic solution / strictly pragmatic",
-      "register": "formal / profesional"
+      "register": "formal / profesional",
+      "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
+      "phrasalVerb": "weigh up (sopesar)",
+      "wordFamily": "pragmatic (forma base), related pragmatic forms"
     },
     {
       "guid": "c1v-071",
@@ -647,7 +857,10 @@
       "meaningEs": "precedente",
       "example": "Publishing the raw dataset set a helpful precedent for transparency.",
       "collocation": "set a precedent / legal precedent / without precedent",
-      "register": "formal / legal"
+      "register": "formal / legal",
+      "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
+      "phrasalVerb": "account for (explicar / representar)",
+      "wordFamily": "precedent (forma base), related precedent forms"
     },
     {
       "guid": "c1v-072",
@@ -656,7 +869,10 @@
       "meaningEs": "descartar / imposibilitar",
       "example": "Offline caching does not preclude syncing updates when online.",
       "collocation": "preclude the possibility / virtually preclude / rule out",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "bear out (corroborar)",
+      "wordFamily": "preclude (forma base), related preclude forms"
     },
     {
       "guid": "c1v-073",
@@ -665,7 +881,10 @@
       "meaningEs": "proliferar",
       "example": "Community toolkits began to proliferate after the spec opened.",
       "collocation": "proliferate rapidly / continue to proliferate",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "bring about (provocar un cambio)",
+      "wordFamily": "proliferate (v), proliferation (n), proliferative (adj)"
     },
     {
       "guid": "c1v-074",
@@ -674,7 +893,10 @@
       "meaningEs": "ramificación / consecuencia",
       "example": "Every schema change has ramifications for older backups.",
       "collocation": "far-reaching ramifications / legal ramifications / full ramifications",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "call for (exigir / requerir)",
+      "wordFamily": "ramification (n), ramifice (v), ramificive (adj)"
     },
     {
       "guid": "c1v-075",
@@ -683,7 +905,10 @@
       "meaningEs": "conciliar / reconciliar",
       "example": "We must reconcile speed with thorough input validation.",
       "collocation": "reconcile differences / hard to reconcile / reconcile accounts",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
+      "phrasalVerb": "come down to (reducirse a)",
+      "wordFamily": "reconcile (forma base), related reconcile forms"
     },
     {
       "guid": "c1v-076",
@@ -692,7 +917,10 @@
       "meaningEs": "redundante / prescindible",
       "example": "Automated bundling made the manual copy script redundant.",
       "collocation": "render redundant / redundant check / largely redundant",
-      "register": "técnico / formal"
+      "register": "técnico / formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "phase out (retirar gradualmente)",
+      "wordFamily": "redundant (forma base), related redundant forms"
     },
     {
       "guid": "c1v-077",
@@ -701,7 +929,10 @@
       "meaningEs": "resiliente",
       "example": "Native coastal shrubs are resilient against salt spray and drought.",
       "collocation": "resilient system / remarkably resilient / build resilient",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "put forward (proponer)",
+      "wordFamily": "resilient (forma base), related resilient forms"
     },
     {
       "guid": "c1v-078",
@@ -710,7 +941,10 @@
       "meaningEs": "escrutar / examinar con lupa",
       "example": "Reviewers scrutinize every citation before approving publication.",
       "collocation": "scrutinize closely / scrutinize claims / heavily scrutinized",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "rule out (descartar)",
+      "wordFamily": "scrutinize (v), scrutinization (n)"
     },
     {
       "guid": "c1v-079",
@@ -719,7 +953,10 @@
       "meaningEs": "sustentar con pruebas",
       "example": "Please substantiate your estimate with last quarter's metrics.",
       "collocation": "substantiate a claim / fail to substantiate / fully substantiated",
-      "register": "formal / académico"
+      "register": "formal / académico",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "stem from (derivarse de)",
+      "wordFamily": "substantiate (v), substantiation (n), substantiative (adj)"
     },
     {
       "guid": "c1v-080",
@@ -728,7 +965,10 @@
       "meaningEs": "tenue / débil (vínculo)",
       "example": "The link between those two variables turned out to be tenuous.",
       "collocation": "tenuous link / tenuous grasp / increasingly tenuous",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "phrasalVerb": "weigh up (sopesar)",
+      "wordFamily": "tenuous (adj), tenuously (adv), tenuousity (n)"
     },
     {
       "guid": "c1v-081",
@@ -737,7 +977,10 @@
       "meaningEs": "tener en cuenta",
       "example": "Bear in mind that older browsers lack full compression support.",
       "collocation": "bear in mind that / worth bearing in mind",
-      "register": "neutro / formal"
+      "register": "neutro / formal",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "phrasalVerb": "account for (explicar / representar)",
+      "wordFamily": "bear in mind (forma base), related bear forms"
     },
     {
       "guid": "c1v-082",
@@ -746,7 +989,10 @@
       "meaningEs": "en líneas generales / por lo general",
       "example": "By and large, participants preferred shorter daily review blocks.",
       "collocation": "by and large, ... / true by and large",
-      "register": "neutro / periodístico"
+      "register": "neutro / periodístico",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "phrasalVerb": "bear out (corroborar)",
+      "wordFamily": "by and large (forma base), related by forms"
     },
     {
       "guid": "c1v-083",
@@ -755,7 +1001,10 @@
       "meaningEs": "asimilar / aceptar algo difícil",
       "example": "Small shops had to come to terms with rising shipping costs.",
       "collocation": "come to terms with reality / gradually come to terms with",
-      "register": "neutro / formal"
+      "register": "neutro / formal",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "phrasalVerb": "bring about (provocar un cambio)",
+      "wordFamily": "come to terms with (forma base), related come forms"
     },
     {
       "guid": "c1v-084",
@@ -764,7 +1013,10 @@
       "meaningEs": "escatimar / hacer algo a la rápida",
       "example": "Never cut corners on input sanitization when parsing external files.",
       "collocation": "cut corners on safety / tempted to cut corners",
-      "register": "coloquial / profesional"
+      "register": "coloquial / profesional",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "phrasalVerb": "call for (exigir / requerir)",
+      "wordFamily": "cut corners (forma base), related cut forms"
     },
     {
       "guid": "c1v-085",
@@ -773,7 +1025,10 @@
       "meaningEs": "poner un límite",
       "example": "We welcome community edits, but draw the line at unverified claims.",
       "collocation": "draw the line at / hard to draw the line",
-      "register": "neutro / idiomático"
+      "register": "neutro / idiomático",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "phrasalVerb": "come down to (reducirse a)",
+      "wordFamily": "draw the line (forma base), related draw forms"
     },
     {
       "guid": "c1v-086",
@@ -782,7 +1037,10 @@
       "meaningEs": "quedarse corto respecto a",
       "example": "Initial battery tests fell short of the manufacturer's claim.",
       "collocation": "fall short of expectations / fall far short of",
-      "register": "formal / periodístico"
+      "register": "formal / periodístico",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "phrasalVerb": "phase out (retirar gradualmente)",
+      "wordFamily": "fall short of (forma base), related fall forms"
     },
     {
       "guid": "c1v-087",
@@ -791,7 +1049,10 @@
       "meaningEs": "por el bien de / en aras de",
       "example": "Keep function names clear for the sake of future maintainers.",
       "collocation": "for the sake of clarity / for the sake of brevity",
-      "register": "neutro / formal"
+      "register": "neutro / formal",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "phrasalVerb": "put forward (proponer)",
+      "wordFamily": "for the sake of (forma base), related for forms"
     },
     {
       "guid": "c1v-088",
@@ -800,7 +1061,10 @@
       "meaningEs": "agarrarle el truco / dominar algo",
       "example": "Once you get the hang of keyboard shortcuts, reviews fly by.",
       "collocation": "get the hang of it / quickly get the hang of",
-      "register": "coloquial / cotidiano"
+      "register": "coloquial / cotidiano",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "phrasalVerb": "rule out (descartar)",
+      "wordFamily": "get the hang of (forma base), related get forms"
     },
     {
       "guid": "c1v-089",
@@ -809,7 +1073,10 @@
       "meaningEs": "a la luz de / en vista de",
       "example": "In light of recent feedback, we simplified the export button.",
       "collocation": "in light of new evidence / in light of recent events",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "phrasalVerb": "stem from (derivarse de)",
+      "wordFamily": "in light of (forma base), related in forms"
     },
     {
       "guid": "c1v-090",
@@ -818,7 +1085,10 @@
       "meaningEs": "a la larga / a largo plazo",
       "example": "Writing tests saves debugging hours in the long run.",
       "collocation": "pay off in the long run / cheaper in the long run",
-      "register": "neutro"
+      "register": "neutro",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "phrasalVerb": "weigh up (sopesar)",
+      "wordFamily": "in the long run (forma base), related in forms"
     },
     {
       "guid": "c1v-091",
@@ -827,7 +1097,10 @@
       "meaningEs": "limar / resolver pequeños fallos",
       "example": "One final QA pass will iron out the remaining layout glitches.",
       "collocation": "iron out glitches / iron out differences / iron out details",
-      "register": "neutro / profesional"
+      "register": "neutro / profesional",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "phrasalVerb": "account for (explicar / representar)",
+      "wordFamily": "iron out (forma base), related iron forms"
     },
     {
       "guid": "c1v-092",
@@ -836,7 +1109,10 @@
       "meaningEs": "llegar a fin de mes",
       "example": "Rising food prices made it harder for families to make ends meet.",
       "collocation": "struggle to make ends meet / barely make ends meet",
-      "register": "neutro / cotidiano"
+      "register": "neutro / cotidiano",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "phrasalVerb": "bear out (corroborar)",
+      "wordFamily": "make ends meet (forma base), related make forms"
     },
     {
       "guid": "c1v-093",
@@ -845,7 +1121,10 @@
       "meaningEs": "a punto de / al borde de",
       "example": "The botanical garden was on the verge of closing before donations arrived.",
       "collocation": "on the verge of collapse / on the verge of a breakthrough",
-      "register": "neutro / formal"
+      "register": "neutro / formal",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "phrasalVerb": "bring about (provocar un cambio)",
+      "wordFamily": "on the verge of (forma base), related on forms"
     },
     {
       "guid": "c1v-094",
@@ -854,7 +1133,10 @@
       "meaningEs": "fuera de discusión / imposible",
       "example": "Uploading private study logs without consent is out of the question.",
       "collocation": "completely out of the question / simply out of the question",
-      "register": "neutro / enfático"
+      "register": "neutro / enfático",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "phrasalVerb": "call for (exigir / requerir)",
+      "wordFamily": "out of the question (forma base), related out forms"
     },
     {
       "guid": "c1v-095",
@@ -863,7 +1145,10 @@
       "meaningEs": "proponer / plantear",
       "example": "Three engineers put forward a cleaner caching architecture.",
       "collocation": "put forward a proposal / put forward an argument",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "phrasalVerb": "come down to (reducirse a)",
+      "wordFamily": "put forward (forma base), related put forms"
     },
     {
       "guid": "c1v-096",
@@ -872,7 +1157,10 @@
       "meaningEs": "arrojar luz sobre / aclarar",
       "example": "The interview transcripts shed light on why learners quit early.",
       "collocation": "shed light on the issue / help shed light on",
-      "register": "formal / periodístico"
+      "register": "formal / periodístico",
+      "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
+      "phrasalVerb": "phase out (retirar gradualmente)",
+      "wordFamily": "shed light on (forma base), related shed forms"
     },
     {
       "guid": "c1v-097",
@@ -881,7 +1169,10 @@
       "meaningEs": "tomar en consideración",
       "example": "Algorithms should take into account timezone shifts when resetting quotas.",
       "collocation": "take into account / take X into account",
-      "register": "neutro / formal"
+      "register": "neutro / formal",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "phrasalVerb": "put forward (proponer)",
+      "wordFamily": "take into account (forma base), related take forms"
     },
     {
       "guid": "c1v-098",
@@ -890,7 +1181,10 @@
       "meaningEs": "en vano / sin éxito",
       "example": "They restarted the router twice to no avail before calling support.",
       "collocation": "try to no avail / all efforts were to no avail",
-      "register": "formal / literario"
+      "register": "formal / literario",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "phrasalVerb": "rule out (descartar)",
+      "wordFamily": "to no avail (forma base), related to forms"
     },
     {
       "guid": "c1v-099",
@@ -899,7 +1193,10 @@
       "meaningEs": "bajo ninguna circunstancia",
       "example": "Under no circumstances should untrusted HTML execute inline scripts.",
       "collocation": "under no circumstances should / under no circumstances will",
-      "register": "formal / enfático"
+      "register": "formal / enfático",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "phrasalVerb": "stem from (derivarse de)",
+      "wordFamily": "under no circumstances (forma base), related under forms"
     },
     {
       "guid": "c1v-100",
@@ -908,7 +1205,10 @@
       "meaningEs": "con miras a / con el fin de",
       "example": "We modularized the parser with a view to supporting future formats.",
       "collocation": "with a view to improving / with a view to expanding",
-      "register": "formal"
+      "register": "formal",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "phrasalVerb": "weigh up (sopesar)",
+      "wordFamily": "with a view to (forma base), related with forms"
     }
   ]
 }

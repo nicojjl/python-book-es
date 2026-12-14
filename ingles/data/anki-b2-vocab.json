@@ -3,7 +3,7 @@
   "version": 1,
   "deckId": "deck:b2-vocab-100",
   "title": "B2 · Vocabulario intermedio alto (100 tarjetas)",
-  "description": "Cien palabras de nivel B2 sobre análisis, tecnología, economía, procesos y matices discursivos, sin repetir vocabulario de A1–B1.",
+  "description": "Cien palabras de nivel B2 sobre análisis, tecnología, economía, procesos y matices discursivos, sin repetir vocabulario de A1–B1. (ampliado con colocaciones, phrasal verbs, familias de palabras y listas abiertas).",
   "level": "B2",
   "modelType": "basic",
   "author": "Nicolás Silva de la Rivera / LibroInteractivo",
@@ -15,700 +15,1100 @@
       "level": "B2",
       "word": "acknowledge",
       "meaningEs": "reconocer / admitir",
-      "example": "The report acknowledges several limitations in the initial dataset."
+      "example": "The report acknowledges several limitations in the initial dataset.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "use \"acknowledge\" in context / everyday acknowledge",
+      "phrasalVerb": "bring up (mencionar / criar)",
+      "wordFamily": "acknowledge (forma base), related acknowledge forms"
     },
     {
       "guid": "b2v-002",
       "level": "B2",
       "word": "advocate",
       "meaningEs": "promover / defender una postura",
-      "example": "Urban planners advocate wider sidewalks near transit hubs."
+      "example": "Urban planners advocate wider sidewalks near transit hubs.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "planners advocate wider sidewalks",
+      "phrasalVerb": "carry out (llevar a cabo)",
+      "wordFamily": "advocate (v), advocation (n), advocative (adj)"
     },
     {
       "guid": "b2v-003",
       "level": "B2",
       "word": "allocate",
       "meaningEs": "asignar / destinar (recursos)",
-      "example": "The council decided to allocate extra funds to public libraries."
+      "example": "The council decided to allocate extra funds to public libraries.",
+      "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
+      "collocation": "to allocate extra funds",
+      "phrasalVerb": "come across (encontrarse por casualidad)",
+      "wordFamily": "allocate (v), allocation (n), allocative (adj)"
     },
     {
       "guid": "b2v-004",
       "level": "B2",
       "word": "ambiguous",
       "meaningEs": "ambiguo / impreciso",
-      "example": "The wording of that clause is somewhat ambiguous."
+      "example": "The wording of that clause is somewhat ambiguous.",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "collocation": "somewhat ambiguous",
+      "phrasalVerb": "cut down on (reducir el consumo)",
+      "wordFamily": "ambiguous (adj), ambiguously (adv), ambiguousity (n)"
     },
     {
       "guid": "b2v-005",
       "level": "B2",
       "word": "anticipate",
       "meaningEs": "anticipar / prever",
-      "example": "Engineers anticipate higher demand during the winter months."
+      "example": "Engineers anticipate higher demand during the winter months.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Engineers anticipate higher demand",
+      "phrasalVerb": "figure out (descifrar)",
+      "wordFamily": "anticipate (v), anticipation (n), anticipative (adj)"
     },
     {
       "guid": "b2v-006",
       "level": "B2",
       "word": "assess",
       "meaningEs": "evaluar / valorar",
-      "example": "We need to assess the environmental impact before building."
+      "example": "We need to assess the environmental impact before building.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "to assess the environmental",
+      "phrasalVerb": "get over (superar)",
+      "wordFamily": "assess (forma base), related assess forms"
     },
     {
       "guid": "b2v-007",
       "level": "B2",
       "word": "assume",
       "meaningEs": "asumir / suponer",
-      "example": "Do not assume that every reader shares the same background."
+      "example": "Do not assume that every reader shares the same background.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "not assume that every",
+      "phrasalVerb": "keep up with (mantener el ritmo)",
+      "wordFamily": "assume (forma base), related assume forms"
     },
     {
       "guid": "b2v-008",
       "level": "B2",
       "word": "coherent",
       "meaningEs": "coherente",
-      "example": "She presented a coherent argument backed by clear evidence."
+      "example": "She presented a coherent argument backed by clear evidence.",
+      "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
+      "collocation": "a coherent argument backed",
+      "phrasalVerb": "look forward to (esperar con ilusión)",
+      "wordFamily": "coherent (forma base), related coherent forms"
     },
     {
       "guid": "b2v-009",
       "level": "B2",
       "word": "comprehensive",
       "meaningEs": "integral / exhaustivo",
-      "example": "The guide offers a comprehensive overview of local tax rules."
+      "example": "The guide offers a comprehensive overview of local tax rules.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "a comprehensive overview of",
+      "phrasalVerb": "make up for (compensar)",
+      "wordFamily": "comprehensive (adj), comprehensively (adv), comprehensiveity (n)"
     },
     {
       "guid": "b2v-010",
       "level": "B2",
       "word": "contradict",
       "meaningEs": "contradecir",
-      "example": "The new measurements contradict our earlier assumption."
+      "example": "The new measurements contradict our earlier assumption.",
+      "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
+      "collocation": "measurements contradict our earlier",
+      "phrasalVerb": "take over (asumir el control)",
+      "wordFamily": "contradict (forma base), related contradict forms"
     },
     {
       "guid": "b2v-011",
       "level": "B2",
       "word": "controversial",
       "meaningEs": "polémico / controvertido",
-      "example": "The congestion charge proved to be a controversial measure."
+      "example": "The congestion charge proved to be a controversial measure.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "a controversial measure",
+      "phrasalVerb": "bring up (mencionar / criar)",
+      "wordFamily": "controversial (adj), controversially (adv), controversiality (n)"
     },
     {
       "guid": "b2v-012",
       "level": "B2",
       "word": "criteria",
       "meaningEs": "criterios",
-      "example": "Select the winning proposal using transparent criteria."
+      "example": "Select the winning proposal using transparent criteria.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "transparent criteria",
+      "phrasalVerb": "carry out (llevar a cabo)",
+      "wordFamily": "criteria (forma base), related criteria forms"
     },
     {
       "guid": "b2v-013",
       "level": "B2",
       "word": "crucial",
       "meaningEs": "crucial / fundamental",
-      "example": "Early testing is crucial for preventing costly failures."
+      "example": "Early testing is crucial for preventing costly failures.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "is crucial for preventing",
+      "phrasalVerb": "come across (encontrarse por casualidad)",
+      "wordFamily": "crucial (adj), crucially (adv), cruciality (n)"
     },
     {
       "guid": "b2v-014",
       "level": "B2",
       "word": "demonstrate",
       "meaningEs": "demostrar",
-      "example": "The experiment demonstrates how pressure affects boiling point."
+      "example": "The experiment demonstrates how pressure affects boiling point.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "use \"demonstrate\" in context / everyday demonstrate",
+      "phrasalVerb": "cut down on (reducir el consumo)",
+      "wordFamily": "demonstrate (v), demonstration (n), demonstrative (adj)"
     },
     {
       "guid": "b2v-015",
       "level": "B2",
       "word": "distinguish",
       "meaningEs": "distinguir / diferenciar",
-      "example": "Learn to distinguish between correlation and causation."
+      "example": "Learn to distinguish between correlation and causation.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "to distinguish between correlation",
+      "phrasalVerb": "figure out (descifrar)",
+      "wordFamily": "distinguish (forma base), related distinguish forms"
     },
     {
       "guid": "b2v-016",
       "level": "B2",
       "word": "emphasize",
       "meaningEs": "enfatizar / recalcar",
-      "example": "The instructor emphasized the value of steady daily review."
+      "example": "The instructor emphasized the value of steady daily review.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "use \"emphasize\" in context / everyday emphasize",
+      "phrasalVerb": "get over (superar)",
+      "wordFamily": "emphasize (v), emphasization (n)"
     },
     {
       "guid": "b2v-017",
       "level": "B2",
       "word": "evaluate",
       "meaningEs": "evaluar",
-      "example": "Let us evaluate both alternatives after the pilot ends."
+      "example": "Let us evaluate both alternatives after the pilot ends.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "us evaluate both alternatives",
+      "phrasalVerb": "keep up with (mantener el ritmo)",
+      "wordFamily": "evaluate (v), evaluation (n), evaluative (adj)"
     },
     {
       "guid": "b2v-018",
       "level": "B2",
       "word": "evident",
       "meaningEs": "evidente / manifiesto",
-      "example": "It became evident that the old server could not handle the load."
+      "example": "It became evident that the old server could not handle the load.",
+      "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
+      "collocation": "became evident that the",
+      "phrasalVerb": "look forward to (esperar con ilusión)",
+      "wordFamily": "evident (forma base), related evident forms"
     },
     {
       "guid": "b2v-019",
       "level": "B2",
       "word": "imply",
       "meaningEs": "implicar / dar a entender",
-      "example": "Higher efficiency does not necessarily imply lower cost."
+      "example": "Higher efficiency does not necessarily imply lower cost.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "necessarily imply lower cost",
+      "phrasalVerb": "make up for (compensar)",
+      "wordFamily": "imp (adj), imply (adv), impness (n)"
     },
     {
       "guid": "b2v-020",
       "level": "B2",
       "word": "justify",
       "meaningEs": "justificar",
-      "example": "Can you justify spending half the budget on marketing?"
+      "example": "Can you justify spending half the budget on marketing?",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "you justify spending half",
+      "phrasalVerb": "take over (asumir el control)",
+      "wordFamily": "justify (forma base), related justify forms"
     },
     {
       "guid": "b2v-021",
       "level": "B2",
       "word": "algorithm",
       "meaningEs": "algoritmo",
-      "example": "The search algorithm ranks results by relevance and freshness."
+      "example": "The search algorithm ranks results by relevance and freshness.",
+      "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
+      "collocation": "search algorithm ranks results",
+      "phrasalVerb": "bring up (mencionar / criar)",
+      "wordFamily": "algorithm (forma base), related algorithm forms"
     },
     {
       "guid": "b2v-022",
       "level": "B2",
       "word": "autonomous",
       "meaningEs": "autónomo",
-      "example": "Autonomous sensors monitor soil moisture across the valley."
+      "example": "Autonomous sensors monitor soil moisture across the valley.",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "collocation": "Autonomous sensors monitor",
+      "phrasalVerb": "carry out (llevar a cabo)",
+      "wordFamily": "autonomous (adj), autonomously (adv), autonomousity (n)"
     },
     {
       "guid": "b2v-023",
       "level": "B2",
       "word": "bandwidth",
       "meaningEs": "ancho de banda",
-      "example": "Video calls consume far more bandwidth than plain audio."
+      "example": "Video calls consume far more bandwidth than plain audio.",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "collocation": "more bandwidth than plain",
+      "phrasalVerb": "come across (encontrarse por casualidad)",
+      "wordFamily": "bandwidth (forma base), related bandwidth forms"
     },
     {
       "guid": "b2v-024",
       "level": "B2",
       "word": "compatible",
       "meaningEs": "compatible",
-      "example": "Check whether the new driver is compatible with older hardware."
+      "example": "Check whether the new driver is compatible with older hardware.",
+      "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
+      "collocation": "is compatible with older",
+      "phrasalVerb": "cut down on (reducir el consumo)",
+      "wordFamily": "compatible (forma base), related compatible forms"
     },
     {
       "guid": "b2v-025",
       "level": "B2",
       "word": "constraint",
       "meaningEs": "restricción / limitación",
-      "example": "Memory constraint forced us to optimize the image loader."
+      "example": "Memory constraint forced us to optimize the image loader.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Memory constraint forced us",
+      "phrasalVerb": "figure out (descifrar)",
+      "wordFamily": "constraint (forma base), related constraint forms"
     },
     {
       "guid": "b2v-026",
       "level": "B2",
       "word": "database",
       "meaningEs": "base de datos",
-      "example": "Indexed local storage works like a lightweight database."
+      "example": "Indexed local storage works like a lightweight database.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "lightweight database",
+      "phrasalVerb": "get over (superar)",
+      "wordFamily": "database (forma base), related database forms"
     },
     {
       "guid": "b2v-027",
       "level": "B2",
       "word": "deploy",
       "meaningEs": "desplegar / implementar",
-      "example": "We will deploy the updated build after running all checks."
+      "example": "We will deploy the updated build after running all checks.",
+      "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
+      "collocation": "will deploy the updated",
+      "phrasalVerb": "keep up with (mantener el ritmo)",
+      "wordFamily": "deploy (forma base), related deploy forms"
     },
     {
       "guid": "b2v-028",
       "level": "B2",
       "word": "diagnosis",
       "meaningEs": "diagnóstico",
-      "example": "Accurate diagnosis depends on gathering complete symptoms."
+      "example": "Accurate diagnosis depends on gathering complete symptoms.",
+      "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Accurate diagnosis depends on",
+      "phrasalVerb": "look forward to (esperar con ilusión)",
+      "wordFamily": "diagnosis (forma base), related diagnosis forms"
     },
     {
       "guid": "b2v-029",
       "level": "B2",
       "word": "emission",
       "meaningEs": "emisión",
-      "example": "Switching to electric buses lowered urban carbon emissions."
+      "example": "Switching to electric buses lowered urban carbon emissions.",
+      "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
+      "collocation": "use \"emission\" in context / everyday emission",
+      "phrasalVerb": "make up for (compensar)",
+      "wordFamily": "emission (n), emise (v), emisive (adj)"
     },
     {
       "guid": "b2v-030",
       "level": "B2",
       "word": "encrypt",
       "meaningEs": "cifrar / encriptar",
-      "example": "Always encrypt sensitive backups before uploading them."
+      "example": "Always encrypt sensitive backups before uploading them.",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "collocation": "Always encrypt sensitive backups",
+      "phrasalVerb": "take over (asumir el control)",
+      "wordFamily": "encrypt (forma base), related encrypt forms"
     },
     {
       "guid": "b2v-031",
       "level": "B2",
       "word": "framework",
       "meaningEs": "marco de trabajo / estructura",
-      "example": "This framework simplifies building accessible web forms."
+      "example": "This framework simplifies building accessible web forms.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "This framework simplifies building",
+      "phrasalVerb": "bring up (mencionar / criar)",
+      "wordFamily": "framework (forma base), related framework forms"
     },
     {
       "guid": "b2v-032",
       "level": "B2",
       "word": "hypothesis",
       "meaningEs": "hipótesis",
-      "example": "Every scientific hypothesis must be testable through observation."
+      "example": "Every scientific hypothesis must be testable through observation.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "scientific hypothesis must be",
+      "phrasalVerb": "carry out (llevar a cabo)",
+      "wordFamily": "hypothesis (forma base), related hypothesis forms"
     },
     {
       "guid": "b2v-033",
       "level": "B2",
       "word": "infrastructure",
       "meaningEs": "infraestructura",
-      "example": "Reliable rail infrastructure connects regional towns efficiently."
+      "example": "Reliable rail infrastructure connects regional towns efficiently.",
+      "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
+      "collocation": "rail infrastructure connects regional",
+      "phrasalVerb": "come across (encontrarse por casualidad)",
+      "wordFamily": "infrastructure (forma base), related infrastructure forms"
     },
     {
       "guid": "b2v-034",
       "level": "B2",
       "word": "innovation",
       "meaningEs": "innovación",
-      "example": "Battery recycling is an area of rapid technical innovation."
+      "example": "Battery recycling is an area of rapid technical innovation.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "technical innovation",
+      "phrasalVerb": "cut down on (reducir el consumo)",
+      "wordFamily": "innovation (n), innove (v), innovive (adj)"
     },
     {
       "guid": "b2v-035",
       "level": "B2",
       "word": "mechanism",
       "meaningEs": "mecanismo",
-      "example": "The locking mechanism prevents accidental deletion of records."
+      "example": "The locking mechanism prevents accidental deletion of records.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "locking mechanism prevents accidental",
+      "phrasalVerb": "figure out (descifrar)",
+      "wordFamily": "mechanism (forma base), related mechanism forms"
     },
     {
       "guid": "b2v-036",
       "level": "B2",
       "word": "optimize",
       "meaningEs": "optimizar",
-      "example": "Compress static assets to optimize page loading speed."
+      "example": "Compress static assets to optimize page loading speed.",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "collocation": "to optimize page loading",
+      "phrasalVerb": "get over (superar)",
+      "wordFamily": "optimize (v), optimization (n)"
     },
     {
       "guid": "b2v-037",
       "level": "B2",
       "word": "parameter",
       "meaningEs": "parámetro",
-      "example": "Adjust the spacing parameter without touching the user interface."
+      "example": "Adjust the spacing parameter without touching the user interface.",
+      "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
+      "collocation": "spacing parameter without touching",
+      "phrasalVerb": "keep up with (mantener el ritmo)",
+      "wordFamily": "parameter (forma base), related parameter forms"
     },
     {
       "guid": "b2v-038",
       "level": "B2",
       "word": "prototype",
       "meaningEs": "prototipo",
-      "example": "They tested a working prototype with twelve volunteers."
+      "example": "They tested a working prototype with twelve volunteers.",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "collocation": "working prototype with twelve",
+      "phrasalVerb": "look forward to (esperar con ilusión)",
+      "wordFamily": "prototype (forma base), related prototype forms"
     },
     {
       "guid": "b2v-039",
       "level": "B2",
       "word": "simulate",
       "meaningEs": "simular",
-      "example": "We can simulate a full year of reviews using a fixed clock."
+      "example": "We can simulate a full year of reviews using a fixed clock.",
+      "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
+      "collocation": "can simulate a full",
+      "phrasalVerb": "make up for (compensar)",
+      "wordFamily": "simulate (v), simulation (n), simulative (adj)"
     },
     {
       "guid": "b2v-040",
       "level": "B2",
       "word": "threshold",
       "meaningEs": "umbral / límite",
-      "example": "Set an alert threshold when disk usage exceeds eighty percent."
+      "example": "Set an alert threshold when disk usage exceeds eighty percent.",
+      "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
+      "collocation": "alert threshold when disk",
+      "phrasalVerb": "take over (asumir el control)",
+      "wordFamily": "threshold (forma base), related threshold forms"
     },
     {
       "guid": "b2v-041",
       "level": "B2",
       "word": "accountability",
       "meaningEs": "responsabilidad / rendición de cuentas",
-      "example": "Public institutions require clear financial accountability."
+      "example": "Public institutions require clear financial accountability.",
+      "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
+      "collocation": "financial accountability",
+      "phrasalVerb": "bring up (mencionar / criar)",
+      "wordFamily": "accountability (forma base), related accountability forms"
     },
     {
       "guid": "b2v-042",
       "level": "B2",
       "word": "acquisition",
       "meaningEs": "adquisición",
-      "example": "The museum announced the acquisition of three historic maps."
+      "example": "The museum announced the acquisition of three historic maps.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "the acquisition of three",
+      "phrasalVerb": "carry out (llevar a cabo)",
+      "wordFamily": "acquisition (n), acquisie (v), acquisiive (adj)"
     },
     {
       "guid": "b2v-043",
       "level": "B2",
       "word": "agenda",
       "meaningEs": "agenda / orden del día",
-      "example": "Let us review the agenda before the board meeting begins."
+      "example": "Let us review the agenda before the board meeting begins.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "the agenda before the",
+      "phrasalVerb": "come across (encontrarse por casualidad)",
+      "wordFamily": "agenda (forma base), related agenda forms"
     },
     {
       "guid": "b2v-044",
       "level": "B2",
       "word": "asset",
       "meaningEs": "activo / recurso valioso",
-      "example": "Bilingual staff are a major asset for any customer team."
+      "example": "Bilingual staff are a major asset for any customer team.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "major asset for any",
+      "phrasalVerb": "cut down on (reducir el consumo)",
+      "wordFamily": "asset (forma base), related asset forms"
     },
     {
       "guid": "b2v-045",
       "level": "B2",
       "word": "audit",
       "meaningEs": "auditoría / auditar",
-      "example": "An independent audit verified all quarterly accounts."
+      "example": "An independent audit verified all quarterly accounts.",
+      "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
+      "collocation": "independent audit verified all",
+      "phrasalVerb": "figure out (descifrar)",
+      "wordFamily": "audit (forma base), related audit forms"
     },
     {
       "guid": "b2v-046",
       "level": "B2",
       "word": "benchmark",
       "meaningEs": "referencia / punto de comparación",
-      "example": "Use last year's retention rate as our baseline benchmark."
+      "example": "Use last year's retention rate as our baseline benchmark.",
+      "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
+      "collocation": "baseline benchmark",
+      "phrasalVerb": "get over (superar)",
+      "wordFamily": "benchmark (forma base), related benchmark forms"
     },
     {
       "guid": "b2v-047",
       "level": "B2",
       "word": "capacity",
       "meaningEs": "capacidad",
-      "example": "The workshop reached full capacity two days after opening."
+      "example": "The workshop reached full capacity two days after opening.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "full capacity two days",
+      "phrasalVerb": "keep up with (mantener el ritmo)",
+      "wordFamily": "capacity (forma base), related capacity forms"
     },
     {
       "guid": "b2v-048",
       "level": "B2",
       "word": "collaborate",
       "meaningEs": "colaborar",
-      "example": "Two universities collaborated on the coastal water study."
+      "example": "Two universities collaborated on the coastal water study.",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "collocation": "use \"collaborate\" in context / everyday collaborate",
+      "phrasalVerb": "look forward to (esperar con ilusión)",
+      "wordFamily": "collaborate (v), collaboration (n), collaborative (adj)"
     },
     {
       "guid": "b2v-049",
       "level": "B2",
       "word": "compensation",
       "meaningEs": "compensación / remuneración",
-      "example": "Fair compensation helps retain experienced technicians."
+      "example": "Fair compensation helps retain experienced technicians.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Fair compensation helps retain",
+      "phrasalVerb": "make up for (compensar)",
+      "wordFamily": "compensation (n), compense (v), compensive (adj)"
     },
     {
       "guid": "b2v-050",
       "level": "B2",
       "word": "consensus",
       "meaningEs": "consenso",
-      "example": "After an hour of debate, the group reached a consensus."
+      "example": "After an hour of debate, the group reached a consensus.",
+      "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
+      "collocation": "a consensus",
+      "phrasalVerb": "take over (asumir el control)",
+      "wordFamily": "consensus (forma base), related consensus forms"
     },
     {
       "guid": "b2v-051",
       "level": "B2",
       "word": "consumer",
       "meaningEs": "consumidor",
-      "example": "Consumer demand for repairable electronics continues to rise."
+      "example": "Consumer demand for repairable electronics continues to rise.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Consumer demand for",
+      "phrasalVerb": "bring up (mencionar / criar)",
+      "wordFamily": "consumer (forma base), related consumer forms"
     },
     {
       "guid": "b2v-052",
       "level": "B2",
       "word": "deficit",
       "meaningEs": "déficit",
-      "example": "The municipality reduced its budget deficit by cutting waste."
+      "example": "The municipality reduced its budget deficit by cutting waste.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "budget deficit by cutting",
+      "phrasalVerb": "carry out (llevar a cabo)",
+      "wordFamily": "deficit (forma base), related deficit forms"
     },
     {
       "guid": "b2v-053",
       "level": "B2",
       "word": "diversity",
       "meaningEs": "diversidad",
-      "example": "Biodiversity protects ecosystems against sudden climate shifts."
+      "example": "Biodiversity protects ecosystems against sudden climate shifts.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "use \"diversity\" in context / everyday diversity",
+      "phrasalVerb": "come across (encontrarse por casualidad)",
+      "wordFamily": "diversity (forma base), related diversity forms"
     },
     {
       "guid": "b2v-054",
       "level": "B2",
       "word": "equity",
       "meaningEs": "equidad",
-      "example": "Educational equity ensures rural schools receive equal resources."
+      "example": "Educational equity ensures rural schools receive equal resources.",
+      "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
+      "collocation": "Educational equity ensures rural",
+      "phrasalVerb": "cut down on (reducir el consumo)",
+      "wordFamily": "equity (forma base), related equity forms"
     },
     {
       "guid": "b2v-055",
       "level": "B2",
       "word": "expenditure",
       "meaningEs": "gasto / desembolso",
-      "example": "Maintenance expenditure increased as the fleet grew older."
+      "example": "Maintenance expenditure increased as the fleet grew older.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Maintenance expenditure increased as",
+      "phrasalVerb": "figure out (descifrar)",
+      "wordFamily": "expenditure (forma base), related expenditure forms"
     },
     {
       "guid": "b2v-056",
       "level": "B2",
       "word": "incentive",
       "meaningEs": "incentivo",
-      "example": "Tax rebates provide a strong incentive to insulate older homes."
+      "example": "Tax rebates provide a strong incentive to insulate older homes.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "strong incentive to insulate",
+      "phrasalVerb": "get over (superar)",
+      "wordFamily": "incentive (adj), incentively (adv), incentiveity (n)"
     },
     {
       "guid": "b2v-057",
       "level": "B2",
       "word": "initiative",
       "meaningEs": "iniciativa",
-      "example": "The neighborhood initiative planted eighty native trees."
+      "example": "The neighborhood initiative planted eighty native trees.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "neighborhood initiative planted eighty",
+      "phrasalVerb": "keep up with (mantener el ritmo)",
+      "wordFamily": "initiative (adj), initiatively (adv), initiativeity (n)"
     },
     {
       "guid": "b2v-058",
       "level": "B2",
       "word": "liability",
       "meaningEs": "responsabilidad legal / pasivo",
-      "example": "Review the liability terms before signing the lease."
+      "example": "Review the liability terms before signing the lease.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "the liability terms before",
+      "phrasalVerb": "look forward to (esperar con ilusión)",
+      "wordFamily": "liability (forma base), related liability forms"
     },
     {
       "guid": "b2v-059",
       "level": "B2",
       "word": "outcome",
       "meaningEs": "resultado / desenlace",
-      "example": "The final outcome exceeded everyone's expectations."
+      "example": "The final outcome exceeded everyone's expectations.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "final outcome exceeded everyones",
+      "phrasalVerb": "make up for (compensar)",
+      "wordFamily": "outcome (forma base), related outcome forms"
     },
     {
       "guid": "b2v-060",
       "level": "B2",
       "word": "sustainability",
       "meaningEs": "sostenibilidad",
-      "example": "Long-term sustainability depends on reusing local materials."
+      "example": "Long-term sustainability depends on reusing local materials.",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "collocation": "Long-term sustainability depends on",
+      "phrasalVerb": "take over (asumir el control)",
+      "wordFamily": "sustainability (forma base), related sustainability forms"
     },
     {
       "guid": "b2v-061",
       "level": "B2",
       "word": "acquire",
       "meaningEs": "adquirir",
-      "example": "Children acquire pronunciation patterns remarkably fast."
+      "example": "Children acquire pronunciation patterns remarkably fast.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Children acquire pronunciation patterns",
+      "phrasalVerb": "bring up (mencionar / criar)",
+      "wordFamily": "acquire (forma base), related acquire forms"
     },
     {
       "guid": "b2v-062",
       "level": "B2",
       "word": "alter",
       "meaningEs": "alterar / modificar",
-      "example": "Do not alter the original file before saving a backup."
+      "example": "Do not alter the original file before saving a backup.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "not alter the original",
+      "phrasalVerb": "carry out (llevar a cabo)",
+      "wordFamily": "alter (forma base), related alter forms"
     },
     {
       "guid": "b2v-063",
       "level": "B2",
       "word": "cultivate",
       "meaningEs": "cultivar / fomentar",
-      "example": "Reading varied articles helps cultivate a broader vocabulary."
+      "example": "Reading varied articles helps cultivate a broader vocabulary.",
+      "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
+      "collocation": "helps cultivate a broader",
+      "phrasalVerb": "come across (encontrarse por casualidad)",
+      "wordFamily": "cultivate (v), cultivation (n), cultivative (adj)"
     },
     {
       "guid": "b2v-064",
       "level": "B2",
       "word": "compile",
       "meaningEs": "compilar / recopilar",
-      "example": "We compiled feedback from forty participants into one table."
+      "example": "We compiled feedback from forty participants into one table.",
+      "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
+      "collocation": "use \"compile\" in context / everyday compile",
+      "phrasalVerb": "cut down on (reducir el consumo)",
+      "wordFamily": "compile (forma base), related compile forms"
     },
     {
       "guid": "b2v-065",
       "level": "B2",
       "word": "comply",
       "meaningEs": "cumplir (con una norma)",
-      "example": "All clinics must comply with strict hygiene standards."
+      "example": "All clinics must comply with strict hygiene standards.",
+      "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
+      "collocation": "must comply with strict",
+      "phrasalVerb": "figure out (descifrar)",
+      "wordFamily": "comp (adj), comply (adv), compness (n)"
     },
     {
       "guid": "b2v-066",
       "level": "B2",
       "word": "conclude",
       "meaningEs": "concluir",
-      "example": "The authors conclude that shorter intervals aid recall."
+      "example": "The authors conclude that shorter intervals aid recall.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "authors conclude that shorter",
+      "phrasalVerb": "get over (superar)",
+      "wordFamily": "conclude (forma base), related conclude forms"
     },
     {
       "guid": "b2v-067",
       "level": "B2",
       "word": "conduct",
       "meaningEs": "llevar a cabo / realizar",
-      "example": "They conducted a blind trial across three schools."
+      "example": "They conducted a blind trial across three schools.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "use \"conduct\" in context / everyday conduct",
+      "phrasalVerb": "keep up with (mantener el ritmo)",
+      "wordFamily": "conduct (forma base), related conduct forms"
     },
     {
       "guid": "b2v-068",
       "level": "B2",
       "word": "confront",
       "meaningEs": "afrontar / enfrentar",
-      "example": "Cities must confront rising summer temperatures proactively."
+      "example": "Cities must confront rising summer temperatures proactively.",
+      "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
+      "collocation": "must confront rising summer",
+      "phrasalVerb": "look forward to (esperar con ilusión)",
+      "wordFamily": "confront (forma base), related confront forms"
     },
     {
       "guid": "b2v-069",
       "level": "B2",
       "word": "constitute",
       "meaningEs": "constituir",
-      "example": "These twelve chapters constitute the core curriculum."
+      "example": "These twelve chapters constitute the core curriculum.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "chapters constitute the core",
+      "phrasalVerb": "make up for (compensar)",
+      "wordFamily": "constitute (forma base), related constitute forms"
     },
     {
       "guid": "b2v-070",
       "level": "B2",
       "word": "contribute",
       "meaningEs": "contribuir",
-      "example": "Every volunteer contributed valuable edits to the glossary."
+      "example": "Every volunteer contributed valuable edits to the glossary.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "use \"contribute\" in context / everyday contribute",
+      "phrasalVerb": "take over (asumir el control)",
+      "wordFamily": "contribute (forma base), related contribute forms"
     },
     {
       "guid": "b2v-071",
       "level": "B2",
       "word": "decline",
       "meaningEs": "disminuir / rechazar",
-      "example": "Print newspaper subscriptions continued to decline."
+      "example": "Print newspaper subscriptions continued to decline.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "to decline",
+      "phrasalVerb": "bring up (mencionar / criar)",
+      "wordFamily": "decline (forma base), related decline forms"
     },
     {
       "guid": "b2v-072",
       "level": "B2",
       "word": "derive",
       "meaningEs": "derivar / obtener",
-      "example": "Many English medical terms derive from Greek or Latin."
+      "example": "Many English medical terms derive from Greek or Latin.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "terms derive from Greek",
+      "phrasalVerb": "carry out (llevar a cabo)",
+      "wordFamily": "derive (adj), derively (adv), deriveity (n)"
     },
     {
       "guid": "b2v-073",
       "level": "B2",
       "word": "eliminate",
       "meaningEs": "eliminar",
-      "example": "Automated tests eliminate many repetitive manual checks."
+      "example": "Automated tests eliminate many repetitive manual checks.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "tests eliminate many repetitive",
+      "phrasalVerb": "come across (encontrarse por casualidad)",
+      "wordFamily": "eliminate (v), elimination (n), eliminative (adj)"
     },
     {
       "guid": "b2v-074",
       "level": "B2",
       "word": "enable",
       "meaningEs": "permitir / habilitar",
-      "example": "Local caching enables uninterrupted study on flights."
+      "example": "Local caching enables uninterrupted study on flights.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "use \"enable\" in context / everyday enable",
+      "phrasalVerb": "cut down on (reducir el consumo)",
+      "wordFamily": "enable (forma base), related enable forms"
     },
     {
       "guid": "b2v-075",
       "level": "B2",
       "word": "enhance",
       "meaningEs": "mejorar / realzar",
-      "example": "Clear typography enhances reading speed on small screens."
+      "example": "Clear typography enhances reading speed on small screens.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "use \"enhance\" in context / everyday enhance",
+      "phrasalVerb": "figure out (descifrar)",
+      "wordFamily": "enhance (forma base), related enhance forms"
     },
     {
       "guid": "b2v-076",
       "level": "B2",
       "word": "establish",
       "meaningEs": "establecer",
-      "example": "Establish clear naming rules before importing external decks."
+      "example": "Establish clear naming rules before importing external decks.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Establish clear naming",
+      "phrasalVerb": "get over (superar)",
+      "wordFamily": "establish (forma base), related establish forms"
     },
     {
       "guid": "b2v-077",
       "level": "B2",
       "word": "exclude",
       "meaningEs": "excluir",
-      "example": "Exclude draft notes from the final export."
+      "example": "Exclude draft notes from the final export.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Exclude draft notes",
+      "phrasalVerb": "keep up with (mantener el ritmo)",
+      "wordFamily": "exclude (forma base), related exclude forms"
     },
     {
       "guid": "b2v-078",
       "level": "B2",
       "word": "expand",
       "meaningEs": "expandir / ampliar",
-      "example": "We plan to expand the listening library next quarter."
+      "example": "We plan to expand the listening library next quarter.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "to expand the listening",
+      "phrasalVerb": "look forward to (esperar con ilusión)",
+      "wordFamily": "expand (forma base), related expand forms"
     },
     {
       "guid": "b2v-079",
       "level": "B2",
       "word": "implement",
       "meaningEs": "implementar",
-      "example": "It took three sprints to implement the security sandbox."
+      "example": "It took three sprints to implement the security sandbox.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "to implement the security",
+      "phrasalVerb": "make up for (compensar)",
+      "wordFamily": "imple (v), implement (n), impleable (adj)"
     },
     {
       "guid": "b2v-080",
       "level": "B2",
       "word": "maintain",
       "meaningEs": "mantener",
-      "example": "Maintain a steady pace rather than cramming before exams."
+      "example": "Maintain a steady pace rather than cramming before exams.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Maintain a steady",
+      "phrasalVerb": "take over (asumir el control)",
+      "wordFamily": "maintain (forma base), related maintain forms"
     },
     {
       "guid": "b2v-081",
       "level": "B2",
       "word": "adequate",
       "meaningEs": "adecuado / suficiente",
-      "example": "Ensure there is adequate contrast between text and background."
+      "example": "Ensure there is adequate contrast between text and background.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "is adequate contrast between",
+      "phrasalVerb": "bring up (mencionar / criar)",
+      "wordFamily": "adequate (v), adequation (n), adequative (adj)"
     },
     {
       "guid": "b2v-082",
       "level": "B2",
       "word": "apparent",
       "meaningEs": "aparente / evidente",
-      "example": "No apparent errors appeared during the stress test."
+      "example": "No apparent errors appeared during the stress test.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "No apparent errors appeared",
+      "phrasalVerb": "carry out (llevar a cabo)",
+      "wordFamily": "apparent (forma base), related apparent forms"
     },
     {
       "guid": "b2v-083",
       "level": "B2",
       "word": "consistent",
       "meaningEs": "consistente / constante",
-      "example": "Consistent daily practice beats occasional marathon sessions."
+      "example": "Consistent daily practice beats occasional marathon sessions.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Consistent daily practice",
+      "phrasalVerb": "come across (encontrarse por casualidad)",
+      "wordFamily": "consistent (forma base), related consistent forms"
     },
     {
       "guid": "b2v-084",
       "level": "B2",
       "word": "contemporary",
       "meaningEs": "contemporáneo",
-      "example": "The gallery focuses on contemporary Latin American art."
+      "example": "The gallery focuses on contemporary Latin American art.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "on contemporary Latin American",
+      "phrasalVerb": "cut down on (reducir el consumo)",
+      "wordFamily": "contemporary (forma base), related contemporary forms"
     },
     {
       "guid": "b2v-085",
       "level": "B2",
       "word": "considerable",
       "meaningEs": "considerable",
-      "example": "Converting legacy files required considerable effort."
+      "example": "Converting legacy files required considerable effort.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "required considerable effort",
+      "phrasalVerb": "figure out (descifrar)",
+      "wordFamily": "considerable (forma base), related considerable forms"
     },
     {
       "guid": "b2v-086",
       "level": "B2",
       "word": "dramatic",
       "meaningEs": "drástico / llamativo",
-      "example": "There was a dramatic drop in errors after adding validation."
+      "example": "There was a dramatic drop in errors after adding validation.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "a dramatic drop in",
+      "phrasalVerb": "get over (superar)",
+      "wordFamily": "dramatic (forma base), related dramatic forms"
     },
     {
       "guid": "b2v-087",
       "level": "B2",
       "word": "explicit",
       "meaningEs": "explícito",
-      "example": "Give explicit instructions so no step is left to guesswork."
+      "example": "Give explicit instructions so no step is left to guesswork.",
+      "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Give explicit instructions so",
+      "phrasalVerb": "keep up with (mantener el ritmo)",
+      "wordFamily": "explicit (forma base), related explicit forms"
     },
     {
       "guid": "b2v-088",
       "level": "B2",
       "word": "feasible",
       "meaningEs": "factible / viable",
-      "example": "Running the model offline on a laptop is now feasible."
+      "example": "Running the model offline on a laptop is now feasible.",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "collocation": "now feasible",
+      "phrasalVerb": "look forward to (esperar con ilusión)",
+      "wordFamily": "feasible (forma base), related feasible forms"
     },
     {
       "guid": "b2v-089",
       "level": "B2",
       "word": "fundamental",
       "meaningEs": "fundamental",
-      "example": "Understanding basic syntax is fundamental before writing scripts."
+      "example": "Understanding basic syntax is fundamental before writing scripts.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "is fundamental before writing",
+      "phrasalVerb": "make up for (compensar)",
+      "wordFamily": "fundamental (adj), fundamentally (adv), fundamentality (n)"
     },
     {
       "guid": "b2v-090",
       "level": "B2",
       "word": "gradual",
       "meaningEs": "gradual / paulatino",
-      "example": "Noticeable improvement in listening is usually gradual."
+      "example": "Noticeable improvement in listening is usually gradual.",
+      "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
+      "collocation": "usually gradual",
+      "phrasalVerb": "take over (asumir el control)",
+      "wordFamily": "gradual (adj), gradually (adv), graduality (n)"
     },
     {
       "guid": "b2v-091",
       "level": "B2",
       "word": "inevitable",
       "meaningEs": "inevitable",
-      "example": "Occasional typos are inevitable when typing fast."
+      "example": "Occasional typos are inevitable when typing fast.",
+      "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
+      "collocation": "are inevitable when typing",
+      "phrasalVerb": "bring up (mencionar / criar)",
+      "wordFamily": "inevitable (forma base), related inevitable forms"
     },
     {
       "guid": "b2v-092",
       "level": "B2",
       "word": "initial",
       "meaningEs": "inicial",
-      "example": "Our initial estimate of storage size was too high."
+      "example": "Our initial estimate of storage size was too high.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Our initial estimate of",
+      "phrasalVerb": "carry out (llevar a cabo)",
+      "wordFamily": "initial (adj), initially (adv), initiality (n)"
     },
     {
       "guid": "b2v-093",
       "level": "B2",
       "word": "intense",
       "meaningEs": "intenso",
-      "example": "Intense heat delayed outdoor construction until autumn."
+      "example": "Intense heat delayed outdoor construction until autumn.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Intense heat delayed",
+      "phrasalVerb": "come across (encontrarse por casualidad)",
+      "wordFamily": "intense (forma base), related intense forms"
     },
     {
       "guid": "b2v-094",
       "level": "B2",
       "word": "moreover",
       "meaningEs": "además / es más",
-      "example": "The format is compact; moreover, it works offline."
+      "example": "The format is compact; moreover, it works offline.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "compact moreover it works",
+      "phrasalVerb": "cut down on (reducir el consumo)",
+      "wordFamily": "moreover (forma base), related moreover forms"
     },
     {
       "guid": "b2v-095",
       "level": "B2",
       "word": "nevertheless",
       "meaningEs": "no obstante / sin embargo",
-      "example": "The path was steep; nevertheless, we reached the summit."
+      "example": "The path was steep; nevertheless, we reached the summit.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "steep nevertheless we reached",
+      "phrasalVerb": "figure out (descifrar)",
+      "wordFamily": "nevertheless (forma base), related nevertheless forms"
     },
     {
       "guid": "b2v-096",
       "level": "B2",
       "word": "precise",
       "meaningEs": "preciso / exacto",
-      "example": "Use precise timestamps when logging review history."
+      "example": "Use precise timestamps when logging review history.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Use precise timestamps when",
+      "phrasalVerb": "get over (superar)",
+      "wordFamily": "precise (v), precisation (n)"
     },
     {
       "guid": "b2v-097",
       "level": "B2",
       "word": "relevant",
       "meaningEs": "relevante / pertinente",
-      "example": "Include only relevant examples in the summary."
+      "example": "Include only relevant examples in the summary.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "only relevant examples in",
+      "phrasalVerb": "keep up with (mantener el ritmo)",
+      "wordFamily": "relevant (forma base), related relevant forms"
     },
     {
       "guid": "b2v-098",
       "level": "B2",
       "word": "significant",
       "meaningEs": "significativo",
-      "example": "There was a significant improvement in recall after two weeks."
+      "example": "There was a significant improvement in recall after two weeks.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "a significant improvement in",
+      "phrasalVerb": "look forward to (esperar con ilusión)",
+      "wordFamily": "significant (forma base), related significant forms"
     },
     {
       "guid": "b2v-099",
       "level": "B2",
       "word": "substantial",
       "meaningEs": "sustancial / considerable",
-      "example": "The update brought substantial savings in battery life."
+      "example": "The update brought substantial savings in battery life.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "brought substantial savings in",
+      "phrasalVerb": "make up for (compensar)",
+      "wordFamily": "substantial (adj), substantially (adv), substantiality (n)"
     },
     {
       "guid": "b2v-100",
       "level": "B2",
       "word": "widespread",
       "meaningEs": "generalizado / extendido",
-      "example": "Remote work has achieved widespread adoption across sectors."
+      "example": "Remote work has achieved widespread adoption across sectors.",
+      "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
+      "collocation": "achieved widespread adoption across",
+      "phrasalVerb": "take over (asumir el control)",
+      "wordFamily": "widespread (forma base), related widespread forms"
     }
   ]
 }

@@ -253,7 +253,9 @@
     function updateVersions() {
       const level = levelSelect.value;
       const completed = versions.filter(version => finished(keyOf(level, version))).length;
-      count.textContent = completed + " de " + versions.length + " versiones completadas";
+      const rGate = window.ReadBookReadiness?.evaluateLevelReadiness(level, records);
+      const rTag = rGate ? ` · Semáforo: ${rGate.statusLabel} (${rGate.qualifyingCount}/2 simulacros)` : "";
+      count.textContent = completed + " de " + versions.length + " versiones completadas" + rTag;
       percent.textContent = Math.round(completed / versions.length * 100) + "%";
       progress.value = completed;
       progress.setAttribute("aria-label", "Versiones completadas de " + level);
@@ -1581,6 +1583,20 @@ ${input.value || "(Vacío)"}`
     const totalPts = itemResults.reduce((total, r) => total + (r ? r.maxPoints : 0), 0);
     const hitPts = itemResults.reduce((total, r) => total + (r ? r.points : 0), 0);
     const openItems = items.map((item, i) => ({ item, i })).filter(({ item }) => item.open);
+    const skillStats = {};
+    items.forEach((item, idx) => {
+      const r = itemResults[idx];
+      if (!r || !item.section) return;
+      const sk = skillStats[item.section] || (skillStats[item.section] = { hit: 0, total: 0 });
+      sk.hit += r.points;
+      sk.total += r.maxPoints;
+    });
+    state.skillPcts = Object.fromEntries(Object.entries(skillStats).map(([k, v]) => [k, v.total ? Math.round((v.hit / v.total) * 100) : 100]));
+    state.examConditions = Boolean(state.deadline && !transcriptPractice);
+    state.scope = version === "Full" ? "full" : (version === "Ext" ? "extended" : "abbreviated");
+    state.objPct = totalPts ? Math.round((hitPts / totalPts) * 100) : 100;
+    save();
+    window.ReadBookErrorBank?.recordExamErrors({ level, items, answers: state.answers, results: itemResults });
 
     function computeScores() {
       let openPoints = 0;

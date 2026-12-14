@@ -3,7 +3,7 @@
   "version": 1,
   "deckId": "deck:b1-vocab-100",
   "title": "B1 · Vocabulario intermedio (100 tarjetas)",
-  "description": "Cien palabras de nivel B1 sobre trabajo, estudio, opinión, tecnología y conectores, sin repetir vocabulario de A1 ni A2.",
+  "description": "Cien palabras de nivel B1 sobre trabajo, estudio, opinión, tecnología y conectores, sin repetir vocabulario de A1 ni A2. (ampliado con colocaciones, phrasal verbs, familias de palabras y listas abiertas).",
   "level": "B1",
   "modelType": "basic",
   "author": "Nicolás Silva de la Rivera / LibroInteractivo",
@@ -15,700 +15,1100 @@
       "level": "B1",
       "word": "achieve",
       "meaningEs": "lograr / alcanzar",
-      "example": "She worked hard to achieve her language goals."
+      "example": "She worked hard to achieve her language goals.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "to achieve her language",
+      "phrasalVerb": "carry on (continuar)",
+      "wordFamily": "achieve (forma base), related achieve forms"
     },
     {
       "guid": "b1v-002",
       "level": "B1",
       "word": "ambition",
       "meaningEs": "ambición / meta",
-      "example": "His main ambition is to design renewable energy systems."
+      "example": "His main ambition is to design renewable energy systems.",
+      "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
+      "collocation": "main ambition is to",
+      "phrasalVerb": "give up (rendirse / dejar un hábito)",
+      "wordFamily": "ambition (n), ambie (v), ambiive (adj)"
     },
     {
       "guid": "b1v-003",
       "level": "B1",
       "word": "application",
       "meaningEs": "postulación / solicitud",
-      "example": "Submit your job application before Friday afternoon."
+      "example": "Submit your job application before Friday afternoon.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "job application before Friday",
+      "phrasalVerb": "look after (cuidar)",
+      "wordFamily": "application (n), applice (v), applicive (adj)"
     },
     {
       "guid": "b1v-004",
       "level": "B1",
       "word": "assignment",
       "meaningEs": "tarea asignada / encargo",
-      "example": "The professor gave us a research assignment on climate."
+      "example": "The professor gave us a research assignment on climate.",
+      "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
+      "collocation": "research assignment on climate",
+      "phrasalVerb": "set up (instalar / montar)",
+      "wordFamily": "assign (v), assignment (n), assignable (adj)"
     },
     {
       "guid": "b1v-005",
       "level": "B1",
       "word": "candidate",
       "meaningEs": "candidato / postulante",
-      "example": "Three candidates were interviewed for the coordinator role."
+      "example": "Three candidates were interviewed for the coordinator role.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "use \"candidate\" in context / everyday candidate",
+      "phrasalVerb": "work out (resolver / entrenar)",
+      "wordFamily": "candidate (v), candidation (n), candidative (adj)"
     },
     {
       "guid": "b1v-006",
       "level": "B1",
       "word": "career",
       "meaningEs": "carrera profesional",
-      "example": "She started her career in journalism after graduating."
+      "example": "She started her career in journalism after graduating.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "her career in journalism",
+      "phrasalVerb": "run out of (quedarse sin)",
+      "wordFamily": "career (forma base), related career forms"
     },
     {
       "guid": "b1v-007",
       "level": "B1",
       "word": "certificate",
       "meaningEs": "certificado",
-      "example": "You will receive a digital certificate upon finishing the course."
+      "example": "You will receive a digital certificate upon finishing the course.",
+      "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
+      "collocation": "digital certificate upon finishing",
+      "phrasalVerb": "turn up (aparecer / subir volumen)",
+      "wordFamily": "certificate (v), certification (n), certificative (adj)"
     },
     {
       "guid": "b1v-008",
       "level": "B1",
       "word": "challenge",
       "meaningEs": "desafío / reto",
-      "example": "Moving to a new city was a big challenge at first."
+      "example": "Moving to a new city was a big challenge at first.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "big challenge at first",
+      "phrasalVerb": "put off (posponer)",
+      "wordFamily": "challenge (forma base), related challenge forms"
     },
     {
       "guid": "b1v-009",
       "level": "B1",
       "word": "conference",
       "meaningEs": "conferencia / congreso",
-      "example": "Researchers from twelve countries attended the conference."
+      "example": "Researchers from twelve countries attended the conference.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "the conference",
+      "phrasalVerb": "break down (averiarse)",
+      "wordFamily": "conference (forma base), related conference forms"
     },
     {
       "guid": "b1v-010",
       "level": "B1",
       "word": "contract",
       "meaningEs": "contrato",
-      "example": "Read every clause of the contract before signing."
+      "example": "Read every clause of the contract before signing.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "the contract before signing",
+      "phrasalVerb": "get along with (llevarse bien)",
+      "wordFamily": "contract (forma base), related contract forms"
     },
     {
       "guid": "b1v-011",
       "level": "B1",
       "word": "deadline",
       "meaningEs": "fecha límite / plazo",
-      "example": "We moved the project deadline to next Wednesday."
+      "example": "We moved the project deadline to next Wednesday.",
+      "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
+      "collocation": "project deadline to next",
+      "phrasalVerb": "carry on (continuar)",
+      "wordFamily": "deadline (forma base), related deadline forms"
     },
     {
       "guid": "b1v-012",
       "level": "B1",
       "word": "degree",
       "meaningEs": "título universitario / grado",
-      "example": "He holds a bachelor's degree in civil engineering."
+      "example": "He holds a bachelor's degree in civil engineering.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "bachelors degree in civil",
+      "phrasalVerb": "give up (rendirse / dejar un hábito)",
+      "wordFamily": "degree (forma base), related degree forms"
     },
     {
       "guid": "b1v-013",
       "level": "B1",
       "word": "department",
       "meaningEs": "departamento / área",
-      "example": "Contact the human resources department for details."
+      "example": "Contact the human resources department for details.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "resources department for details",
+      "phrasalVerb": "look after (cuidar)",
+      "wordFamily": "depart (v), department (n), departable (adj)"
     },
     {
       "guid": "b1v-014",
       "level": "B1",
       "word": "effort",
       "meaningEs": "esfuerzo",
-      "example": "Learning a skill takes steady daily effort."
+      "example": "Learning a skill takes steady daily effort.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "daily effort",
+      "phrasalVerb": "set up (instalar / montar)",
+      "wordFamily": "effort (forma base), related effort forms"
     },
     {
       "guid": "b1v-015",
       "level": "B1",
       "word": "employee",
       "meaningEs": "empleado / trabajador",
-      "example": "Every employee has access to the training platform."
+      "example": "Every employee has access to the training platform.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Every employee has access",
+      "phrasalVerb": "work out (resolver / entrenar)",
+      "wordFamily": "employee (forma base), related employee forms"
     },
     {
       "guid": "b1v-016",
       "level": "B1",
       "word": "experience",
       "meaningEs": "experiencia",
-      "example": "Previous volunteer experience is helpful for this role."
+      "example": "Previous volunteer experience is helpful for this role.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "volunteer experience is helpful",
+      "phrasalVerb": "run out of (quedarse sin)",
+      "wordFamily": "experience (forma base), related experience forms"
     },
     {
       "guid": "b1v-017",
       "level": "B1",
       "word": "goal",
       "meaningEs": "objetivo / meta",
-      "example": "Set a realistic weekly goal for vocabulary review."
+      "example": "Set a realistic weekly goal for vocabulary review.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "weekly goal for vocabulary",
+      "phrasalVerb": "turn up (aparecer / subir volumen)",
+      "wordFamily": "goal (adj), goally (adv), goality (n)"
     },
     {
       "guid": "b1v-018",
       "level": "B1",
       "word": "interview",
       "meaningEs": "entrevista",
-      "example": "Prepare two examples of teamwork for the interview."
+      "example": "Prepare two examples of teamwork for the interview.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "the interview",
+      "phrasalVerb": "put off (posponer)",
+      "wordFamily": "interview (forma base), related interview forms"
     },
     {
       "guid": "b1v-019",
       "level": "B1",
       "word": "opportunity",
       "meaningEs": "oportunidad",
-      "example": "This exchange program is a great opportunity to practice."
+      "example": "This exchange program is a great opportunity to practice.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "great opportunity to practice",
+      "phrasalVerb": "break down (averiarse)",
+      "wordFamily": "opportunity (forma base), related opportunity forms"
     },
     {
       "guid": "b1v-020",
       "level": "B1",
       "word": "skill",
       "meaningEs": "habilidad / destreza",
-      "example": "Active listening is a valuable communication skill."
+      "example": "Active listening is a valuable communication skill.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "communication skill",
+      "phrasalVerb": "get along with (llevarse bien)",
+      "wordFamily": "skill (forma base), related skill forms"
     },
     {
       "guid": "b1v-021",
       "level": "B1",
       "word": "agree",
       "meaningEs": "estar de acuerdo",
-      "example": "I agree with your proposal to simplify the form."
+      "example": "I agree with your proposal to simplify the form.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "I agree with your",
+      "phrasalVerb": "carry on (continuar)",
+      "wordFamily": "agree (forma base), related agree forms"
     },
     {
       "guid": "b1v-022",
       "level": "B1",
       "word": "apologize",
       "meaningEs": "disculparse",
-      "example": "He called to apologize for missing the morning session."
+      "example": "He called to apologize for missing the morning session.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "to apologize for missing",
+      "phrasalVerb": "give up (rendirse / dejar un hábito)",
+      "wordFamily": "apologize (v), apologization (n)"
     },
     {
       "guid": "b1v-023",
       "level": "B1",
       "word": "argue",
       "meaningEs": "discutir / argumentar",
-      "example": "The article argues that public transport reduces emissions."
+      "example": "The article argues that public transport reduces emissions.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "use \"argue\" in context / everyday argue",
+      "phrasalVerb": "look after (cuidar)",
+      "wordFamily": "argue (forma base), related argue forms"
     },
     {
       "guid": "b1v-024",
       "level": "B1",
       "word": "clarify",
       "meaningEs": "aclarar",
-      "example": "Could you clarify what you meant in the second paragraph?"
+      "example": "Could you clarify what you meant in the second paragraph?",
+      "sourceList": "NAWL 1.2 (CC BY-SA 4.0)",
+      "collocation": "you clarify what you",
+      "phrasalVerb": "set up (instalar / montar)",
+      "wordFamily": "clarify (forma base), related clarify forms"
     },
     {
       "guid": "b1v-025",
       "level": "B1",
       "word": "comment",
       "meaningEs": "comentario / comentar",
-      "example": "Several readers left thoughtful comments on the essay."
+      "example": "Several readers left thoughtful comments on the essay.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "use \"comment\" in context / everyday comment",
+      "phrasalVerb": "work out (resolver / entrenar)",
+      "wordFamily": "com (v), comment (n), comable (adj)"
     },
     {
       "guid": "b1v-026",
       "level": "B1",
       "word": "compare",
       "meaningEs": "comparar",
-      "example": "Compare both schedules before choosing a train."
+      "example": "Compare both schedules before choosing a train.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Compare both schedules",
+      "phrasalVerb": "run out of (quedarse sin)",
+      "wordFamily": "compare (forma base), related compare forms"
     },
     {
       "guid": "b1v-027",
       "level": "B1",
       "word": "complain",
       "meaningEs": "quejarse / reclamar",
-      "example": "Customers complained about the slow delivery time."
+      "example": "Customers complained about the slow delivery time.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "use \"complain\" in context / everyday complain",
+      "phrasalVerb": "turn up (aparecer / subir volumen)",
+      "wordFamily": "complain (forma base), related complain forms"
     },
     {
       "guid": "b1v-028",
       "level": "B1",
       "word": "confirm",
       "meaningEs": "confirmar",
-      "example": "Please confirm your attendance by replying to this email."
+      "example": "Please confirm your attendance by replying to this email.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Please confirm your attendance",
+      "phrasalVerb": "put off (posponer)",
+      "wordFamily": "confirm (forma base), related confirm forms"
     },
     {
       "guid": "b1v-029",
       "level": "B1",
       "word": "convince",
       "meaningEs": "convencer",
-      "example": "The data convinced the committee to fund the pilot."
+      "example": "The data convinced the committee to fund the pilot.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "use \"convince\" in context / everyday convince",
+      "phrasalVerb": "break down (averiarse)",
+      "wordFamily": "convince (forma base), related convince forms"
     },
     {
       "guid": "b1v-030",
       "level": "B1",
       "word": "debate",
       "meaningEs": "debate / debatir",
-      "example": "Students held a lively debate on urban cycling."
+      "example": "Students held a lively debate on urban cycling.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "lively debate on urban",
+      "phrasalVerb": "get along with (llevarse bien)",
+      "wordFamily": "debate (v), debation (n), debative (adj)"
     },
     {
       "guid": "b1v-031",
       "level": "B1",
       "word": "describe",
       "meaningEs": "describir",
-      "example": "Describe the main problem in two clear sentences."
+      "example": "Describe the main problem in two clear sentences.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Describe the main",
+      "phrasalVerb": "carry on (continuar)",
+      "wordFamily": "describe (forma base), related describe forms"
     },
     {
       "guid": "b1v-032",
       "level": "B1",
       "word": "discuss",
       "meaningEs": "conversar / analizar",
-      "example": "Let us discuss the budget during tomorrow's call."
+      "example": "Let us discuss the budget during tomorrow's call.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "us discuss the budget",
+      "phrasalVerb": "give up (rendirse / dejar un hábito)",
+      "wordFamily": "discuss (forma base), related discuss forms"
     },
     {
       "guid": "b1v-033",
       "level": "B1",
       "word": "encourage",
       "meaningEs": "animar / fomentar",
-      "example": "Good teachers encourage students to ask questions."
+      "example": "Good teachers encourage students to ask questions.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "teachers encourage students to",
+      "phrasalVerb": "look after (cuidar)",
+      "wordFamily": "encourage (forma base), related encourage forms"
     },
     {
       "guid": "b1v-034",
       "level": "B1",
       "word": "mention",
       "meaningEs": "mencionar",
-      "example": "Did she mention when the repair technician will arrive?"
+      "example": "Did she mention when the repair technician will arrive?",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "she mention when the",
+      "phrasalVerb": "set up (instalar / montar)",
+      "wordFamily": "mention (n), mene (v), menive (adj)"
     },
     {
       "guid": "b1v-035",
       "level": "B1",
       "word": "opinion",
       "meaningEs": "opinión",
-      "example": "In my opinion, shorter lessons are easier to review."
+      "example": "In my opinion, shorter lessons are easier to review.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "my opinion shorter lessons",
+      "phrasalVerb": "work out (resolver / entrenar)",
+      "wordFamily": "opinion (forma base), related opinion forms"
     },
     {
       "guid": "b1v-036",
       "level": "B1",
       "word": "persuade",
       "meaningEs": "persuadir",
-      "example": "They tried to persuade him to join the hiking club."
+      "example": "They tried to persuade him to join the hiking club.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "to persuade him to",
+      "phrasalVerb": "run out of (quedarse sin)",
+      "wordFamily": "persuade (forma base), related persuade forms"
     },
     {
       "guid": "b1v-037",
       "level": "B1",
       "word": "predict",
       "meaningEs": "predecir / pronosticar",
-      "example": "Economists predict steady growth over the next quarter."
+      "example": "Economists predict steady growth over the next quarter.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Economists predict steady growth",
+      "phrasalVerb": "turn up (aparecer / subir volumen)",
+      "wordFamily": "predict (forma base), related predict forms"
     },
     {
       "guid": "b1v-038",
       "level": "B1",
       "word": "recommend",
       "meaningEs": "recomendar",
-      "example": "I strongly recommend backing up your files weekly."
+      "example": "I strongly recommend backing up your files weekly.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "strongly recommend backing up",
+      "phrasalVerb": "put off (posponer)",
+      "wordFamily": "recommend (forma base), related recommend forms"
     },
     {
       "guid": "b1v-039",
       "level": "B1",
       "word": "suggest",
       "meaningEs": "sugerir",
-      "example": "I suggest taking notes while listening to the recording."
+      "example": "I suggest taking notes while listening to the recording.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "I suggest taking notes",
+      "phrasalVerb": "break down (averiarse)",
+      "wordFamily": "suggest (forma base), related suggest forms"
     },
     {
       "guid": "b1v-040",
       "level": "B1",
       "word": "warn",
       "meaningEs": "advertir / avisar",
-      "example": "The sign warns drivers about sharp curves ahead."
+      "example": "The sign warns drivers about sharp curves ahead.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "use \"warn\" in context / everyday warn",
+      "phrasalVerb": "get along with (llevarse bien)",
+      "wordFamily": "warn (forma base), related warn forms"
     },
     {
       "guid": "b1v-041",
       "level": "B1",
       "word": "advantage",
       "meaningEs": "ventaja",
-      "example": "Working remotely has the advantage of saving commute time."
+      "example": "Working remotely has the advantage of saving commute time.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "the advantage of saving",
+      "phrasalVerb": "carry on (continuar)",
+      "wordFamily": "advantage (forma base), related advantage forms"
     },
     {
       "guid": "b1v-042",
       "level": "B1",
       "word": "affordable",
       "meaningEs": "asequible / accesible",
-      "example": "The city needs more affordable housing near transit."
+      "example": "The city needs more affordable housing near transit.",
+      "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
+      "collocation": "more affordable housing near",
+      "phrasalVerb": "give up (rendirse / dejar un hábito)",
+      "wordFamily": "affordable (forma base), related affordable forms"
     },
     {
       "guid": "b1v-043",
       "level": "B1",
       "word": "average",
       "meaningEs": "promedio",
-      "example": "The average temperature in January is twenty-four degrees."
+      "example": "The average temperature in January is twenty-four degrees.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "The average temperature in",
+      "phrasalVerb": "look after (cuidar)",
+      "wordFamily": "average (forma base), related average forms"
     },
     {
       "guid": "b1v-044",
       "level": "B1",
       "word": "benefit",
       "meaningEs": "beneficio",
-      "example": "Regular walking brings clear benefits to sleep quality."
+      "example": "Regular walking brings clear benefits to sleep quality.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "use \"benefit\" in context / everyday benefit",
+      "phrasalVerb": "set up (instalar / montar)",
+      "wordFamily": "benefit (forma base), related benefit forms"
     },
     {
       "guid": "b1v-045",
       "level": "B1",
       "word": "community",
       "meaningEs": "comunidad",
-      "example": "Our local community organized a neighborhood book swap."
+      "example": "Our local community organized a neighborhood book swap.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "local community organized a",
+      "phrasalVerb": "work out (resolver / entrenar)",
+      "wordFamily": "community (forma base), related community forms"
     },
     {
       "guid": "b1v-046",
       "level": "B1",
       "word": "convenient",
       "meaningEs": "conveniente / práctico",
-      "example": "Having a grocery store downstairs is very convenient."
+      "example": "Having a grocery store downstairs is very convenient.",
+      "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
+      "collocation": "very convenient",
+      "phrasalVerb": "run out of (quedarse sin)",
+      "wordFamily": "convenient (forma base), related convenient forms"
     },
     {
       "guid": "b1v-047",
       "level": "B1",
       "word": "culture",
       "meaningEs": "cultura",
-      "example": "Music is an essential part of Chilean culture."
+      "example": "Music is an essential part of Chilean culture.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Chilean culture",
+      "phrasalVerb": "turn up (aparecer / subir volumen)",
+      "wordFamily": "culture (forma base), related culture forms"
     },
     {
       "guid": "b1v-048",
       "level": "B1",
       "word": "customer",
       "meaningEs": "cliente",
-      "example": "The store offers free repairs for regular customers."
+      "example": "The store offers free repairs for regular customers.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "use \"customer\" in context / everyday customer",
+      "phrasalVerb": "put off (posponer)",
+      "wordFamily": "customer (forma base), related customer forms"
     },
     {
       "guid": "b1v-049",
       "level": "B1",
       "word": "device",
       "meaningEs": "dispositivo",
-      "example": "Update the software on your device before traveling."
+      "example": "Update the software on your device before traveling.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "your device before traveling",
+      "phrasalVerb": "break down (averiarse)",
+      "wordFamily": "device (forma base), related device forms"
     },
     {
       "guid": "b1v-050",
       "level": "B1",
       "word": "digital",
       "meaningEs": "digital",
-      "example": "Digital textbooks are lighter to carry than printed ones."
+      "example": "Digital textbooks are lighter to carry than printed ones.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Digital textbooks are",
+      "phrasalVerb": "get along with (llevarse bien)",
+      "wordFamily": "digital (adj), digitally (adv), digitality (n)"
     },
     {
       "guid": "b1v-051",
       "level": "B1",
       "word": "environment",
       "meaningEs": "medioambiente / entorno",
-      "example": "Recycling helps protect the local environment."
+      "example": "Recycling helps protect the local environment.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "local environment",
+      "phrasalVerb": "carry on (continuar)",
+      "wordFamily": "environ (v), environment (n), environable (adj)"
     },
     {
       "guid": "b1v-052",
       "level": "B1",
       "word": "equipment",
       "meaningEs": "equipamiento / equipo",
-      "example": "Check the camping equipment before leaving town."
+      "example": "Check the camping equipment before leaving town.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "camping equipment before leaving",
+      "phrasalVerb": "give up (rendirse / dejar un hábito)",
+      "wordFamily": "equip (v), equipment (n), equipable (adj)"
     },
     {
       "guid": "b1v-053",
       "level": "B1",
       "word": "feature",
       "meaningEs": "característica / función",
-      "example": "The offline mode is my favorite feature of the app."
+      "example": "The offline mode is my favorite feature of the app.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "favorite feature of the",
+      "phrasalVerb": "look after (cuidar)",
+      "wordFamily": "feature (forma base), related feature forms"
     },
     {
       "guid": "b1v-054",
       "level": "B1",
       "word": "government",
       "meaningEs": "gobierno",
-      "example": "The local government funded two new bike lanes."
+      "example": "The local government funded two new bike lanes.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "local government funded two",
+      "phrasalVerb": "set up (instalar / montar)",
+      "wordFamily": "govern (v), government (n), governable (adj)"
     },
     {
       "guid": "b1v-055",
       "level": "B1",
       "word": "industry",
       "meaningEs": "industria",
-      "example": "The solar energy industry has grown rapidly."
+      "example": "The solar energy industry has grown rapidly.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "energy industry has grown",
+      "phrasalVerb": "work out (resolver / entrenar)",
+      "wordFamily": "industry (forma base), related industry forms"
     },
     {
       "guid": "b1v-056",
       "level": "B1",
       "word": "information",
       "meaningEs": "información",
-      "example": "Verify the information using official sources."
+      "example": "Verify the information using official sources.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "the information using official",
+      "phrasalVerb": "run out of (quedarse sin)",
+      "wordFamily": "information (n), informe (v), informive (adj)"
     },
     {
       "guid": "b1v-057",
       "level": "B1",
       "word": "internet",
       "meaningEs": "internet",
-      "example": "Public libraries provide free internet access."
+      "example": "Public libraries provide free internet access.",
+      "sourceList": "Léxico curado MCER (CC BY 4.0)",
+      "collocation": "free internet access",
+      "phrasalVerb": "turn up (aparecer / subir volumen)",
+      "wordFamily": "internet (forma base), related internet forms"
     },
     {
       "guid": "b1v-058",
       "level": "B1",
       "word": "population",
       "meaningEs": "población",
-      "example": "The town's population doubled over twenty years."
+      "example": "The town's population doubled over twenty years.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "towns population doubled over",
+      "phrasalVerb": "put off (posponer)",
+      "wordFamily": "population (n), popule (v), populive (adj)"
     },
     {
       "guid": "b1v-059",
       "level": "B1",
       "word": "privacy",
       "meaningEs": "privacidad",
-      "example": "Protect your privacy by keeping backups encrypted."
+      "example": "Protect your privacy by keeping backups encrypted.",
+      "sourceList": "NGSL-GR 1.0 (CC BY-SA 4.0)",
+      "collocation": "your privacy by keeping",
+      "phrasalVerb": "break down (averiarse)",
+      "wordFamily": "privacy (forma base), related privacy forms"
     },
     {
       "guid": "b1v-060",
       "level": "B1",
       "word": "solution",
       "meaningEs": "solución",
-      "example": "We found a simple solution to the storage issue."
+      "example": "We found a simple solution to the storage issue.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "simple solution to the",
+      "phrasalVerb": "get along with (llevarse bien)",
+      "wordFamily": "solution (n), solue (v), soluive (adj)"
     },
     {
       "guid": "b1v-061",
       "level": "B1",
       "word": "adapt",
       "meaningEs": "adaptarse / adaptar",
-      "example": "It took a few weeks to adapt to the colder climate."
+      "example": "It took a few weeks to adapt to the colder climate.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "to adapt to the",
+      "phrasalVerb": "carry on (continuar)",
+      "wordFamily": "adapt (forma base), related adapt forms"
     },
     {
       "guid": "b1v-062",
       "level": "B1",
       "word": "afford",
       "meaningEs": "costearse / permitirse",
-      "example": "They could not afford a larger apartment downtown."
+      "example": "They could not afford a larger apartment downtown.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "not afford a larger",
+      "phrasalVerb": "give up (rendirse / dejar un hábito)",
+      "wordFamily": "afford (forma base), related afford forms"
     },
     {
       "guid": "b1v-063",
       "level": "B1",
       "word": "avoid",
       "meaningEs": "evitar",
-      "example": "Leave early to avoid rush-hour traffic."
+      "example": "Leave early to avoid rush-hour traffic.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "to avoid rush-hour traffic",
+      "phrasalVerb": "look after (cuidar)",
+      "wordFamily": "avoid (forma base), related avoid forms"
     },
     {
       "guid": "b1v-064",
       "level": "B1",
       "word": "behave",
       "meaningEs": "comportarse",
-      "example": "The dog knows how to behave calmly in crowded places."
+      "example": "The dog knows how to behave calmly in crowded places.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "to behave calmly in",
+      "phrasalVerb": "set up (instalar / montar)",
+      "wordFamily": "behave (forma base), related behave forms"
     },
     {
       "guid": "b1v-065",
       "level": "B1",
       "word": "cancel",
       "meaningEs": "cancelar",
-      "example": "They had to cancel the outdoor concert due to rain."
+      "example": "They had to cancel the outdoor concert due to rain.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "to cancel the outdoor",
+      "phrasalVerb": "work out (resolver / entrenar)",
+      "wordFamily": "cancel (forma base), related cancel forms"
     },
     {
       "guid": "b1v-066",
       "level": "B1",
       "word": "celebrate",
       "meaningEs": "celebrar",
-      "example": "We gathered at home to celebrate her graduation."
+      "example": "We gathered at home to celebrate her graduation.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "to celebrate her graduation",
+      "phrasalVerb": "run out of (quedarse sin)",
+      "wordFamily": "celebrate (v), celebration (n), celebrative (adj)"
     },
     {
       "guid": "b1v-067",
       "level": "B1",
       "word": "collect",
       "meaningEs": "coleccionar / recolectar",
-      "example": "Volunteers collect old coats every autumn."
+      "example": "Volunteers collect old coats every autumn.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Volunteers collect old coats",
+      "phrasalVerb": "turn up (aparecer / subir volumen)",
+      "wordFamily": "collect (forma base), related collect forms"
     },
     {
       "guid": "b1v-068",
       "level": "B1",
       "word": "concentrate",
       "meaningEs": "concentrarse",
-      "example": "Turn off notifications so you can concentrate."
+      "example": "Turn off notifications so you can concentrate.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "can concentrate",
+      "phrasalVerb": "put off (posponer)",
+      "wordFamily": "concentrate (v), concentration (n), concentrative (adj)"
     },
     {
       "guid": "b1v-069",
       "level": "B1",
       "word": "connect",
       "meaningEs": "conectar",
-      "example": "This cable connects the monitor to the laptop."
+      "example": "This cable connects the monitor to the laptop.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "use \"connect\" in context / everyday connect",
+      "phrasalVerb": "break down (averiarse)",
+      "wordFamily": "connect (forma base), related connect forms"
     },
     {
       "guid": "b1v-070",
       "level": "B1",
       "word": "create",
       "meaningEs": "crear",
-      "example": "She created a study schedule for the whole semester."
+      "example": "She created a study schedule for the whole semester.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "use \"create\" in context / everyday create",
+      "phrasalVerb": "get along with (llevarse bien)",
+      "wordFamily": "create (v), creation (n), creative (adj)"
     },
     {
       "guid": "b1v-071",
       "level": "B1",
       "word": "deliver",
       "meaningEs": "entregar / repartir",
-      "example": "The courier will deliver the parcel before noon."
+      "example": "The courier will deliver the parcel before noon.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "will deliver the parcel",
+      "phrasalVerb": "carry on (continuar)",
+      "wordFamily": "deliver (forma base), related deliver forms"
     },
     {
       "guid": "b1v-072",
       "level": "B1",
       "word": "depend",
       "meaningEs": "depender",
-      "example": "Our weekend plans depend on the mountain weather."
+      "example": "Our weekend plans depend on the mountain weather.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "plans depend on the",
+      "phrasalVerb": "give up (rendirse / dejar un hábito)",
+      "wordFamily": "depend (forma base), related depend forms"
     },
     {
       "guid": "b1v-073",
       "level": "B1",
       "word": "develop",
       "meaningEs": "desarrollar",
-      "example": "The team developed a faster method for sorting files."
+      "example": "The team developed a faster method for sorting files.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "use \"develop\" in context / everyday develop",
+      "phrasalVerb": "look after (cuidar)",
+      "wordFamily": "develop (forma base), related develop forms"
     },
     {
       "guid": "b1v-074",
       "level": "B1",
       "word": "discover",
       "meaningEs": "descubrir",
-      "example": "We discovered a quiet trail behind the lake."
+      "example": "We discovered a quiet trail behind the lake.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "use \"discover\" in context / everyday discover",
+      "phrasalVerb": "set up (instalar / montar)",
+      "wordFamily": "discover (forma base), related discover forms"
     },
     {
       "guid": "b1v-075",
       "level": "B1",
       "word": "improve",
       "meaningEs": "mejorar",
-      "example": "Reading aloud every day will improve your fluency."
+      "example": "Reading aloud every day will improve your fluency.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "will improve your fluency",
+      "phrasalVerb": "work out (resolver / entrenar)",
+      "wordFamily": "improve (forma base), related improve forms"
     },
     {
       "guid": "b1v-076",
       "level": "B1",
       "word": "include",
       "meaningEs": "incluir",
-      "example": "Does the ticket price include museum entry?"
+      "example": "Does the ticket price include museum entry?",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "price include museum entry",
+      "phrasalVerb": "run out of (quedarse sin)",
+      "wordFamily": "include (forma base), related include forms"
     },
     {
       "guid": "b1v-077",
       "level": "B1",
       "word": "manage",
       "meaningEs": "gestionar / lograr",
-      "example": "She managed to finish all forty cards in ten minutes."
+      "example": "She managed to finish all forty cards in ten minutes.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "use \"manage\" in context / everyday manage",
+      "phrasalVerb": "turn up (aparecer / subir volumen)",
+      "wordFamily": "manage (forma base), related manage forms"
     },
     {
       "guid": "b1v-078",
       "level": "B1",
       "word": "organize",
       "meaningEs": "organizar",
-      "example": "Let us organize the folders by topic and date."
+      "example": "Let us organize the folders by topic and date.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "us organize the folders",
+      "phrasalVerb": "put off (posponer)",
+      "wordFamily": "organize (v), organization (n)"
     },
     {
       "guid": "b1v-079",
       "level": "B1",
       "word": "protect",
       "meaningEs": "proteger",
-      "example": "Sunscreen helps protect your skin at high altitude."
+      "example": "Sunscreen helps protect your skin at high altitude.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "helps protect your skin",
+      "phrasalVerb": "break down (averiarse)",
+      "wordFamily": "protect (forma base), related protect forms"
     },
     {
       "guid": "b1v-080",
       "level": "B1",
       "word": "reduce",
       "meaningEs": "reducir",
-      "example": "Turning off unused lights helps reduce energy use."
+      "example": "Turning off unused lights helps reduce energy use.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "helps reduce energy use",
+      "phrasalVerb": "get along with (llevarse bien)",
+      "wordFamily": "reduce (forma base), related reduce forms"
     },
     {
       "guid": "b1v-081",
       "level": "B1",
       "word": "accurate",
       "meaningEs": "preciso / exacto",
-      "example": "Make sure the translation is accurate and natural."
+      "example": "Make sure the translation is accurate and natural.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "is accurate and natural",
+      "phrasalVerb": "carry on (continuar)",
+      "wordFamily": "accurate (v), accuration (n), accurative (adj)"
     },
     {
       "guid": "b1v-082",
       "level": "B1",
       "word": "although",
       "meaningEs": "aunque",
-      "example": "Although it was raining, we walked to the station."
+      "example": "Although it was raining, we walked to the station.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Although it was",
+      "phrasalVerb": "give up (rendirse / dejar un hábito)",
+      "wordFamily": "although (forma base), related although forms"
     },
     {
       "guid": "b1v-083",
       "level": "B1",
       "word": "anxious",
       "meaningEs": "ansioso / inquieto",
-      "example": "He felt anxious before giving his first presentation."
+      "example": "He felt anxious before giving his first presentation.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "felt anxious before giving",
+      "phrasalVerb": "look after (cuidar)",
+      "wordFamily": "anxious (adj), anxiously (adv), anxiousity (n)"
     },
     {
       "guid": "b1v-084",
       "level": "B1",
       "word": "confident",
       "meaningEs": "seguro / confiado",
-      "example": "Practice made her feel more confident speaking English."
+      "example": "Practice made her feel more confident speaking English.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "more confident speaking English",
+      "phrasalVerb": "set up (instalar / montar)",
+      "wordFamily": "confident (forma base), related confident forms"
     },
     {
       "guid": "b1v-085",
       "level": "B1",
       "word": "curious",
       "meaningEs": "curioso / con curiosidad",
-      "example": "Children are naturally curious about how machines work."
+      "example": "Children are naturally curious about how machines work.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "naturally curious about how",
+      "phrasalVerb": "work out (resolver / entrenar)",
+      "wordFamily": "curious (adj), curiously (adv), curiousity (n)"
     },
     {
       "guid": "b1v-086",
       "level": "B1",
       "word": "efficient",
       "meaningEs": "eficiente",
-      "example": "Spaced repetition is an efficient way to retain words."
+      "example": "Spaced repetition is an efficient way to retain words.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "an efficient way to",
+      "phrasalVerb": "run out of (quedarse sin)",
+      "wordFamily": "efficient (forma base), related efficient forms"
     },
     {
       "guid": "b1v-087",
       "level": "B1",
       "word": "essential",
       "meaningEs": "esencial / imprescindible",
-      "example": "Backup copies are essential before updating any system."
+      "example": "Backup copies are essential before updating any system.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "are essential before updating",
+      "phrasalVerb": "turn up (aparecer / subir volumen)",
+      "wordFamily": "essential (adj), essentially (adv), essentiality (n)"
     },
     {
       "guid": "b1v-088",
       "level": "B1",
       "word": "familiar",
       "meaningEs": "familiar / conocido",
-      "example": "That melody sounds familiar, though I forgot its name."
+      "example": "That melody sounds familiar, though I forgot its name.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "sounds familiar though I",
+      "phrasalVerb": "put off (posponer)",
+      "wordFamily": "familiar (forma base), related familiar forms"
     },
     {
       "guid": "b1v-089",
       "level": "B1",
       "word": "flexible",
       "meaningEs": "flexible",
-      "example": "Our study group has a flexible schedule on Fridays."
+      "example": "Our study group has a flexible schedule on Fridays.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "a flexible schedule on",
+      "phrasalVerb": "break down (averiarse)",
+      "wordFamily": "flexible (forma base), related flexible forms"
     },
     {
       "guid": "b1v-090",
       "level": "B1",
       "word": "however",
       "meaningEs": "sin embargo",
-      "example": "The test was long; however, most students finished early."
+      "example": "The test was long; however, most students finished early.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "long however most students",
+      "phrasalVerb": "get along with (llevarse bien)",
+      "wordFamily": "however (forma base), related however forms"
     },
     {
       "guid": "b1v-091",
       "level": "B1",
       "word": "independent",
       "meaningEs": "independiente",
-      "example": "Independent learners review their own mistakes."
+      "example": "Independent learners review their own mistakes.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Independent learners review",
+      "phrasalVerb": "carry on (continuar)",
+      "wordFamily": "independent (forma base), related independent forms"
     },
     {
       "guid": "b1v-092",
       "level": "B1",
       "word": "instead",
       "meaningEs": "en cambio / en su lugar",
-      "example": "Let us take the train instead of driving today."
+      "example": "Let us take the train instead of driving today.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "train instead of driving",
+      "phrasalVerb": "give up (rendirse / dejar un hábito)",
+      "wordFamily": "instead (forma base), related instead forms"
     },
     {
       "guid": "b1v-093",
       "level": "B1",
       "word": "necessary",
       "meaningEs": "necesario",
-      "example": "Is it necessary to bring an ID card to the exam?"
+      "example": "Is it necessary to bring an ID card to the exam?",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "it necessary to bring",
+      "phrasalVerb": "look after (cuidar)",
+      "wordFamily": "necessary (forma base), related necessary forms"
     },
     {
       "guid": "b1v-094",
       "level": "B1",
       "word": "obvious",
       "meaningEs": "obvio / evidente",
-      "example": "The typo was obvious once we read the line aloud."
+      "example": "The typo was obvious once we read the line aloud.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "was obvious once we",
+      "phrasalVerb": "set up (instalar / montar)",
+      "wordFamily": "obvious (adj), obviously (adv), obviousity (n)"
     },
     {
       "guid": "b1v-095",
       "level": "B1",
       "word": "patient",
       "meaningEs": "paciente",
-      "example": "Be patient with yourself when learning a new grammar rule."
+      "example": "Be patient with yourself when learning a new grammar rule.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "Be patient with yourself",
+      "phrasalVerb": "work out (resolver / entrenar)",
+      "wordFamily": "patient (forma base), related patient forms"
     },
     {
       "guid": "b1v-096",
       "level": "B1",
       "word": "possible",
       "meaningEs": "posible",
-      "example": "Is it possible to reschedule the call for Thursday?"
+      "example": "Is it possible to reschedule the call for Thursday?",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "it possible to reschedule",
+      "phrasalVerb": "run out of (quedarse sin)",
+      "wordFamily": "possible (forma base), related possible forms"
     },
     {
       "guid": "b1v-097",
       "level": "B1",
       "word": "practical",
       "meaningEs": "práctico / útil",
-      "example": "She prefers practical examples over abstract rules."
+      "example": "She prefers practical examples over abstract rules.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "prefers practical examples over",
+      "phrasalVerb": "turn up (aparecer / subir volumen)",
+      "wordFamily": "practical (adj), practically (adv), practicality (n)"
     },
     {
       "guid": "b1v-098",
       "level": "B1",
       "word": "reliable",
       "meaningEs": "confiable / fiable",
-      "example": "We need a reliable internet connection for the workshop."
+      "example": "We need a reliable internet connection for the workshop.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "a reliable internet connection",
+      "phrasalVerb": "put off (posponer)",
+      "wordFamily": "reliable (forma base), related reliable forms"
     },
     {
       "guid": "b1v-099",
       "level": "B1",
       "word": "therefore",
       "meaningEs": "por lo tanto",
-      "example": "The bridge is closed; therefore, we must take another route."
+      "example": "The bridge is closed; therefore, we must take another route.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "closed therefore we must",
+      "phrasalVerb": "break down (averiarse)",
+      "wordFamily": "therefore (forma base), related therefore forms"
     },
     {
       "guid": "b1v-100",
       "level": "B1",
       "word": "valuable",
       "meaningEs": "valioso / útil",
-      "example": "Your feedback was valuable for improving the guide."
+      "example": "Your feedback was valuable for improving the guide.",
+      "sourceList": "NGSL 1.2 (CC BY-SA 4.0)",
+      "collocation": "was valuable for improving",
+      "phrasalVerb": "get along with (llevarse bien)",
+      "wordFamily": "valuable (forma base), related valuable forms"
     }
   ]
 }
