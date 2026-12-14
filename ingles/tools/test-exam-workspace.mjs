@@ -17,6 +17,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const STORAGE_CODE = fs.readFileSync(path.join(ROOT, "ingles/js/storage.js"), "utf8");
 const BANK_CODE = fs.readFileSync(path.join(ROOT, "ingles/js/exam-bank.js"), "utf8");
 const PART5_CODE = fs.readFileSync(path.join(ROOT, "ingles/js/exam-reading-part5.js"), "utf8");
+const RUBRICS_CODE = fs.readFileSync(path.join(ROOT, "ingles/js/exam-rubrics.js"), "utf8");
 const WORKSPACE_CODE = fs.readFileSync(path.join(ROOT, "ingles/js/exam-workspace.js"), "utf8");
 
 function createMockDOM() {
@@ -120,6 +121,7 @@ function createMockDOM() {
         return this._className.split(/\s+/).includes(cls);
       }
       if (sel === "[data-exam-notice]") return "examNotice" in this.dataset;
+      if (sel === "[data-exam-rubric]") return "examRubric" in this.dataset;
       return this.tagName === sel.toUpperCase();
     }
     querySelectorAll(sel) {
@@ -269,6 +271,7 @@ function mountWorkspace({
   vm.runInNewContext(STORAGE_CODE, sandbox, { filename: "ingles/js/storage.js" });
   vm.runInNewContext(BANK_CODE, sandbox, { filename: "ingles/js/exam-bank.js" });
   vm.runInNewContext(PART5_CODE, sandbox, { filename: "ingles/js/exam-reading-part5.js" });
+  vm.runInNewContext(RUBRICS_CODE, sandbox, { filename: "ingles/js/exam-rubrics.js" });
   vm.runInNewContext(WORKSPACE_CODE, sandbox, { filename: "ingles/js/exam-workspace.js" });
 
   const findButtons = (text) =>
@@ -303,6 +306,15 @@ function mountWorkspace({
     clickButton(new RegExp(`^${modeName}`));
     selectLevel(level);
   };
+  const fillRubrics = (val = "4") => {
+    const sels = appEl.querySelectorAll("[data-exam-rubric]");
+    assert.ok(sels.length > 0, "No se encontraron selectores de rúbrica");
+    for (const sel of sels) {
+      sel.value = String(val);
+      sel.dispatch("change");
+    }
+    return sels.length;
+  };
 
   return {
     appEl,
@@ -325,6 +337,7 @@ function mountWorkspace({
     selectLevel,
     setDuration,
     selectModeAndLevel,
+    fillRubrics,
   };
 }
 
@@ -435,6 +448,7 @@ console.log("=== TEST DE EXAM-WORKSPACE.JS ===");
   answerB2Complete(ctxPass, { correctObjectiveCount: 9 });
   ctxPass.clickButton("Entregar");
   assert.ok(ctxPass.appEl.textContent.includes("9 de 12 respuestas objetivas correctas"));
+  ctxPass.fillRubrics(4);
   ctxPass.clickButton("Confirmar revisión de Writing y Speaking");
   assert.ok(ctxPass.appEl.textContent.includes("Versión completada."));
   assert.equal(ctxPass.getRecords()["B2-A"].status, "passed");
@@ -755,6 +769,63 @@ console.log("=== TEST DE EXAM-WORKSPACE.JS ===");
   assert.ok(afterPagehide.voiceCancelCount > beforePagehide.voiceCancelCount, "pagehide debe cancelar TTS");
   assert.ok(afterPagehide.recDestroyCount > beforePagehide.recDestroyCount, "pagehide debe destruir recognizer");
   console.log("  ✅ stop() limpia temporizador, TTS y micrófono en todas las salidas");
+}
+
+// 12. Evaluación formativa de Writing y Speaking (rúbrica, modelo, revisión automática y nota combinada)
+{
+  // 12a. Writing: bloquea sin bandas, bloquea con <60% (banda 2) y aprueba con >=60% (banda 4)
+  const ctxW = mountWorkspace();
+  ctxW.selectModeAndLevel("Writing", "B2");
+  ctxW.clickButton("Iniciar Versión A");
+  ctxW.clickButton("Empezar certamen");
+  assert.ok(ctxW.appEl.textContent.includes("rango objetivo"));
+  assert.ok(ctxW.appEl.textContent.includes("Registro esperado:"));
+  const wModel = ctxW.sandbox.ReadBookExamRubrics.writing["B2-0-0"].model;
+  ctxW.setInput(wModel);
+  ctxW.clickButton("Siguiente");
+  ctxW.setInput(ctxW.sandbox.ReadBookExamRubrics.writing["B2-0-1"].model);
+  ctxW.clickButton("Entregar");
+  assert.ok(ctxW.appEl.textContent.includes("Revisión automática de apoyo"));
+  assert.ok(ctxW.appEl.textContent.includes("Respuesta modelo y mapa de criterios"));
+  assert.ok(ctxW.appEl.textContent.includes("Ejemplos anotados"));
+  // Sin bandas elegidas, debe pedir completar las 4 bandas
+  ctxW.clickButton("Guardar práctica revisada");
+  assert.ok(ctxW.appEl.textContent.includes("Completa las 4 bandas (0–5)"));
+  // Con banda 2 (40 % < 60 %), bloquea aprobación y ofrece Nuevo intento
+  ctxW.fillRubrics(2);
+  assert.ok(ctxW.appEl.textContent.includes("por debajo del 60 %"));
+  assert.equal(ctxW.findButtons("Nuevo intento").length, 1);
+  // Con banda 4 (80 % >= 60 %), guarda estado passed con puntaje
+  ctxW.fillRubrics(4);
+  ctxW.clickButton("Guardar práctica revisada");
+  assert.ok(ctxW.appEl.textContent.includes("Versión completada."));
+  const recW = ctxW.getRecords()["B2-A-Writing"];
+  assert.equal(recW.status, "passed");
+  assert.equal(recW.openPoints, 32);
+  assert.equal(recW.openMax, 40);
+  assert.equal(recW.finalPercent, 80);
+
+  // 12b. Speaking: pauta de tiempo, frases funcionales y comparación por palabras clave (sin pronunciación)
+  const ctxS = mountWorkspace();
+  ctxS.selectModeAndLevel("Speaking", "B1");
+  ctxS.clickButton("Iniciar Versión A");
+  ctxS.clickButton("Empezar certamen");
+  assert.ok(ctxS.appEl.textContent.includes("Pauta de tiempo:"));
+  assert.ok(ctxS.appEl.textContent.includes("Frases funcionales útiles"));
+  const spCount = ctxS.sandbox.ReadBookExamBank.B1[0].speak.length;
+  for (let i = 0; i < spCount; i++) {
+    const spMeta = ctxS.sandbox.ReadBookExamRubrics.speaking[`B1-0-${i}`];
+    ctxS.setInput(spMeta.contentKeywords.join(" ") + " because I enjoy practicing every day.");
+    if (i < spCount - 1) ctxS.clickButton("Siguiente");
+  }
+  ctxS.clickButton("Entregar");
+  assert.ok(ctxS.appEl.textContent.includes("no evalúa pronunciación"));
+  assert.ok(ctxS.appEl.textContent.includes("Palabras clave de contenido detectadas"));
+  ctxS.fillRubrics(3);
+  ctxS.clickButton("Guardar práctica revisada");
+  assert.equal(ctxS.getRecords()["B1-A-Speaking"].status, "passed");
+  assert.equal(ctxS.getRecords()["B1-A-Speaking"].finalPercent, 60);
+  console.log("  ✅ Evaluación formativa de Writing y Speaking (rúbrica 0–5, análisis y nota combinada)");
 }
 
 console.log("✅ test-exam-workspace OK (todas las pruebas pasaron).");

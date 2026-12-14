@@ -277,8 +277,8 @@
       { section: "Listening", title: "Intención e idea principal", audio, prompt: question, options: answers, expected: [answers[answerIndex]] },
       { section: "Listening", title: "Completar un dato", audio, prompt: detail, expected: detailAnswers },
     );
-    spec.write.forEach((text, i) => items.push({ section: "Writing", title: "Tarea escrita " + (i + 1), text, open: true }));
-    spec.speak.forEach((text, i) => items.push({ section: "Speaking", title: "Consigna oral " + (i + 1), text, open: true }));
+    spec.write.forEach((text, i) => items.push({ section: "Writing", title: "Tarea escrita " + (i + 1), text, open: true, taskIndex: i }));
+    spec.speak.forEach((text, i) => items.push({ section: "Speaking", title: "Consigna oral " + (i + 1), text, open: true, taskIndex: i }));
     return items;
   }
 
@@ -363,6 +363,62 @@
     });
   }
 
+
+  const CRITERIA = ["Contenido", "Logro comunicativo", "Organización", "Lenguaje"];
+  const STOP_WORDS = new Set(["about","after","again","against","already","also","although","among","another","around","because","before","being","between","both","could","during","each","either","every","first","found","from","have","having","however","into","just","many","might","more","most","much","must","neither","never","only","other","others","over","should","since","some","still","such","than","that","their","them","then","there","these","they","this","those","though","through","under","until","very","were","what","when","where","whether","which","while","with","within","without","would","your"]);
+
+  function rubricData() {
+    return window.ReadBookExamRubrics || { levels: {}, writing: {}, speaking: {} };
+  }
+
+  function taskMeta(level, versionIndex, item) {
+    const r = rubricData();
+    const key = `${level}-${versionIndex}-${item.taskIndex}`;
+    if (item.section === "Writing") return r.writing?.[key] || r.writing?.[level]?.[key] || null;
+    if (item.section === "Speaking") return r.speaking?.[key] || r.speaking?.[level]?.[key] || null;
+    return null;
+  }
+
+  function analyzeWriting(text, meta) {
+    const words = (text || "").trim().match(/[a-zA-Z'’-]+/g) || [];
+    const wordCount = words.length;
+    const sents = (text || "").split(/[.!?]+/).map(s => s.trim()).filter(Boolean);
+    const sentLengths = sents.map(s => (s.match(/[a-zA-Z'’-]+/g) || []).length).filter(Boolean);
+    const avgSent = sentLengths.length ? (sentLengths.reduce((a, b) => a + b, 0) / sentLengths.length) : 0;
+    const minSent = sentLengths.length ? Math.min(...sentLengths) : 0;
+    const maxSent = sentLengths.length ? Math.max(...sentLengths) : 0;
+    const freq = new Map();
+    for (const raw of words) {
+      const w = raw.toLowerCase().replace(/^'+|'+$/g, "");
+      if (w.length >= 4 && !STOP_WORDS.has(w)) freq.set(w, (freq.get(w) || 0) + 1);
+    }
+    const repeated = [...freq.entries()].filter(([, n]) => n >= 4).sort((a, b) => b[1] - a[1]).slice(0, 4);
+    const low = (text || "").toLowerCase();
+    const covered = meta?.pointKeywords
+      ? meta.pointKeywords.filter(group => group.some(kw => low.includes(kw.toLowerCase()))).length
+      : 0;
+    const totalPoints = meta?.pointKeywords?.length || 0;
+    let rangeMsg = `${wordCount} palabras`;
+    if (meta?.wordRange) {
+      const [minW, maxW] = meta.wordRange;
+      if (wordCount < minW) rangeMsg = `${wordCount} palabras (faltan ${minW - wordCount} para el rango ${minW}–${maxW})`;
+      else if (wordCount > maxW) rangeMsg = `${wordCount} palabras (excede en ${wordCount - maxW} el rango ${minW}–${maxW})`;
+      else rangeMsg = `${wordCount} palabras (dentro del rango ${minW}–${maxW})`;
+    }
+    return { wordCount, rangeMsg, covered, totalPoints, repeated, avgSent, minSent, maxSent };
+  }
+
+  function analyzeSpeaking(text, meta) {
+    const words = (text || "").trim().match(/[a-zA-Z'’-]+/g) || [];
+    const wordCount = words.length;
+    const estSeconds = Math.round(wordCount / 2); // ~120 palabras/minuto
+    const low = (text || "").toLowerCase();
+    const kws = meta?.contentKeywords || [];
+    const matched = kws.filter(kw => low.includes(kw.toLowerCase()));
+    const missing = kws.filter(kw => !low.includes(kw.toLowerCase()));
+    return { wordCount, estSeconds, matched, missing, totalKw: kws.length };
+  }
+
   function render() {
     stop();
     const state = attempt();
@@ -443,6 +499,20 @@
     }
     if (item.section === "Speaking") {
       prompt.append(button("Escuchar consigna", () => window.ReadBookVoices?.speakText(item.text, { accent: "en-GB" })));
+      const spMeta = taskMeta(level, selection.versionIndex, item);
+      const lvlRub = rubricData().levels?.[level];
+      if (spMeta || lvlRub) {
+        const guide = element("div", "", "exam-guide-box");
+        if (spMeta) guide.append(element("p", `Pauta de tiempo: ${spMeta.turnLabel}`));
+        if (lvlRub?.speakingPhrases?.length) {
+          const det = element("details", "", "exam-details");
+          const ul = element("ul");
+          lvlRub.speakingPhrases.forEach(ph => ul.append(element("li", ph)));
+          det.append(element("summary", `Frases funcionales útiles (${level})`), ul);
+          guide.append(det);
+        }
+        prompt.append(guide);
+      }
     }
 
     const form = element("section", "", "exam-card");
@@ -489,11 +559,23 @@
       input.addEventListener("input", () => remember(input.value));
       form.append(input);
       if (item.section === "Writing") {
+        const meta = taskMeta(level, selection.versionIndex, item);
         const words = element("p");
-        const count = () => { words.textContent = `${input.value.trim().split(/\s+/).filter(Boolean).length} palabras`; };
+        const count = () => {
+          const n = input.value.trim().split(/\s+/).filter(Boolean).length;
+          words.textContent = meta?.wordRange ? `${n} palabras · rango objetivo ${meta.wordRange[0]}–${meta.wordRange[1]}` : `${n} palabras`;
+        };
         input.addEventListener("input", count);
         count();
         form.append(words);
+        if (meta) {
+          const guide = element("div", "", "exam-guide-box");
+          guide.append(element("p", `Registro esperado: ${meta.register}`));
+          const ul = element("ul");
+          meta.points.forEach(pt => ul.append(element("li", pt)));
+          guide.append(element("p", "Puntos a cubrir:"), ul);
+          prompt.append(guide);
+        }
       }
       if (item.section === "Speaking") {
         form.append(element("p", "Tu navegador puede enviar el audio a su proveedor de reconocimiento."));
@@ -577,40 +659,229 @@
   function review() {
     stop();
     const state = attempt();
-    const { level, version, items, spec } = selection;
+    if (!state.selfEval || typeof state.selfEval !== "object") state.selfEval = {};
+    const { level, version, items, spec, versionIndex } = selection;
     const title = heading(`Resultado · ${level} · Versión ${version}`);
     const objective = items.filter(item => !item.open).length;
     const hits = items.reduce((total, item, i) => total + Number(!item.open && grade(item, state.answers[i])), 0);
-    const score = element("p", objective ? `${hits} de ${objective} respuestas objetivas correctas` : "Práctica de respuesta libre · revisión guiada");
+    const openItems = items.map((item, i) => ({ item, i })).filter(({ item }) => item.open);
+
+    function computeScores() {
+      let openPoints = 0;
+      let scoredCount = 0;
+      for (const { i } of openItems) {
+        const sc = state.selfEval?.[i]?.scores || {};
+        const vals = CRITERIA.map(c => sc[c]);
+        if (vals.every(v => Number.isInteger(v) && v >= 0 && v <= 5)) {
+          scoredCount++;
+          openPoints += vals.reduce((a, b) => a + b, 0);
+        }
+      }
+      const openMax = openItems.length * 20;
+      const allOpenScored = openItems.length === 0 || scoredCount === openItems.length;
+      const objPct = objective ? Math.round((hits / objective) * 100) : 100;
+      const openPct = openMax ? Math.round((openPoints / openMax) * 100) : 100;
+      const finalPct = (objective && openMax) ? Math.round((objPct + openPct) / 2) : (openMax ? openPct : objPct);
+      return { openPoints, openMax, scoredCount, allOpenScored, objPct, openPct, finalPct };
+    }
+
+    const score = element("p");
+    const outcome = statusNotice();
+    const controls = element("div", "", "exam-actions");
+    let updateControls = () => {};
+    function updateSummary() {
+      const s = computeScores();
+      if (objective && s.openMax) {
+        score.textContent = s.allOpenScored
+          ? `${hits} de ${objective} respuestas objetivas correctas (${s.objPct} %) · Producción: ${s.openPoints} de ${s.openMax} pts (${s.openPct} %) · Nota combinada: ${s.finalPct} %`
+          : `${hits} de ${objective} respuestas objetivas correctas · Autoevaluación pendiente (${s.scoredCount} de ${openItems.length} tareas puntuadas)`;
+      } else if (objective) {
+        score.textContent = `${hits} de ${objective} respuestas objetivas correctas`;
+      } else {
+        score.textContent = s.allOpenScored
+          ? `Autoevaluación guiada: ${s.openPoints} de ${s.openMax} pts (${s.openPct} %)`
+          : `Práctica de respuesta libre · completa la autoevaluación (${s.scoredCount} de ${openItems.length} tareas puntuadas)`;
+      }
+      updateControls();
+    }
+    updateSummary();
+
     const reviewList = element("ol", "", "exam-review");
+    const lvlRubric = rubricData().levels?.[level];
+
     for (const [i, item] of items.entries()) {
       const row = element("li");
       row.append(element("strong", item.prompt || item.title), element("p", "Tu respuesta: " + (state.answers[i] || "Sin respuesta")));
-      if (!item.open) row.append(element("p", "Respuesta esperada: " + item.expected.join(" / ")));
-      else row.append(element("p", item.section === "Writing"
-        ? "Revisa si respondiste todas las consignas, organizaste el texto y usaste el registro adecuado."
-        : "Revisa si desarrollaste la consigna con claridad, detalle y un lenguaje comprensible."));
+      if (!item.open) {
+        row.append(element("p", "Respuesta esperada: " + item.expected.join(" / ")));
+        reviewList.append(row);
+        continue;
+      }
+
+      const meta = taskMeta(level, versionIndex, item);
+      if (!state.selfEval[i]) state.selfEval[i] = { checks: {}, scores: {} };
+      const evalState = state.selfEval[i];
+
+      // Revisión automática de apoyo
+      const autoBox = element("div", "", "exam-auto-box");
+      if (item.section === "Writing") {
+        const st = analyzeWriting(state.answers[i], meta);
+        const repTxt = st.repeated.length ? st.repeated.map(([w, n]) => `${w} (${n})`).join(", ") : "sin repeticiones excesivas";
+        autoBox.append(
+          element("p", "Revisión automática de apoyo (no sustituye al criterio humano):"),
+          element("p", `• Extensión: ${st.rangeMsg}`),
+          element("p", meta ? `• Puntos de la consigna detectados por palabras clave: ${st.covered} de ${st.totalPoints} (verifica manualmente si usaste sinónimos)` : "• Verifica los puntos pedidos en la consigna."),
+          element("p", `• Repetición léxica: ${repTxt}`),
+          element("p", `• Longitud de frases: promedio ${st.avgSent.toFixed(1)} pal./frase (mín. ${st.minSent}, máx. ${st.maxSent})`)
+        );
+      } else {
+        const st = analyzeSpeaking(state.answers[i], meta);
+        autoBox.append(
+          element("p", "Comparación con transcripción (palabras clave de contenido; no evalúa pronunciación):"),
+          element("p", meta ? `• Pauta de tiempo: ${meta.turnLabel} · duración estimada de tu transcripción: ~${st.estSeconds} s (${st.wordCount} palabras)` : `• Duración estimada: ~${st.estSeconds} s (${st.wordCount} palabras)`),
+          element("p", `• Palabras clave de contenido detectadas (${st.matched.length} de ${st.totalKw}): ${st.matched.length ? st.matched.join(", ") : "ninguna detectada"}`),
+          ...(st.missing.length ? [element("p", `• Conceptos clave sugeridos para ampliar: ${st.missing.join(", ")}`)] : [])
+        );
+      }
+      row.append(autoBox);
+
+      // Lista de verificación específica de la tarea
+      const checkItems = item.section === "Writing"
+        ? [...(meta?.points || ["Cubrí todos los puntos pedidos"]), `Registro adecuado (${meta?.register || "acorde a la tarea"})`, "Conectores y párrafos claros", `Rango de palabras (${meta?.wordRange ? `${meta.wordRange[0]}–${meta.wordRange[1]}` : "adecuado"})`]
+        : (meta?.points || ["Respondí a toda la consigna", "Sostuve el turno con razones o ejemplos", "Usé conectores adecuados al nivel"]);
+      const checklist = element("div", "", "exam-checklist");
+      checklist.append(element("strong", "Lista de verificación:"));
+      checkItems.forEach((labelTxt, ci) => {
+        const lbl = document.createElement("label");
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = Boolean(evalState.checks?.[ci]);
+        cb.addEventListener("change", () => {
+          evalState.checks[ci] = cb.checked;
+          save();
+        });
+        lbl.append(cb, element("span", labelTxt));
+        checklist.append(lbl);
+      });
+      row.append(checklist);
+
+      // Autoevaluación con los 4 criterios (bandas 0–5)
+      const rubricGrid = element("div", "", "exam-rubric-grid");
+      CRITERIA.forEach(crit => {
+        const box = element("div", "", "exam-rubric-field");
+        const sel = element("select");
+        sel.id = `exam-rubric-${i}-${crit.replace(/\s+/g, "-")}`;
+        sel.dataset.examRubric = `${i}:${crit}`;
+        const optEmpty = element("option", "Elegir banda (0–5)");
+        optEmpty.value = "";
+        sel.append(optEmpty);
+        for (let b = 0; b <= 5; b++) {
+          const opt = element("option", `Banda ${b}`);
+          opt.value = String(b);
+          sel.append(opt);
+        }
+        const savedVal = evalState.scores?.[crit];
+        sel.value = Number.isInteger(savedVal) ? String(savedVal) : "";
+        const desc = element("p", Number.isInteger(savedVal) && lvlRubric?.bands?.[crit]?.[savedVal] ? lvlRubric.bands[crit][savedVal] : "Selecciona una banda de 0 a 5.", "exam-rubric-desc");
+        sel.addEventListener("change", () => {
+          if (sel.value === "") delete evalState.scores[crit];
+          else evalState.scores[crit] = Number(sel.value);
+          const v = evalState.scores[crit];
+          desc.textContent = Number.isInteger(v) && lvlRubric?.bands?.[crit]?.[v] ? lvlRubric.bands[crit][v] : "Selecciona una banda de 0 a 5.";
+          save();
+          updateSummary();
+        });
+        const lbl = element("label", crit);
+        lbl.htmlFor = sel.id;
+        box.append(lbl, sel, desc);
+        rubricGrid.append(box);
+      });
+      row.append(rubricGrid);
+
+      // Rúbrica completa del nivel (0–5)
+      if (lvlRubric?.bands) {
+        const rubDet = element("details", "", "exam-details");
+        rubDet.append(element("summary", `Rúbrica completa ${level} (bandas 0–5)`));
+        for (const crit of CRITERIA) {
+          const ul = element("ul");
+          lvlRubric.bands[crit].forEach(d => ul.append(element("li", d)));
+          rubDet.append(element("p", crit), ul);
+        }
+        row.append(rubDet);
+      }
+
+      // Respuesta modelo (Writing) y mapa de criterios
+      if (item.section === "Writing" && meta?.model) {
+        const modDet = element("details", "", "exam-details");
+        const modelP = element("p", meta.model);
+        modelP.lang = "en";
+        const ul = element("ul");
+        ul.append(
+          element("li", `Contenido: ${meta.modelMap.content}`),
+          element("li", `Logro comunicativo: ${meta.modelMap.communicative}`),
+          element("li", `Organización: ${meta.modelMap.organisation}`),
+          element("li", `Lenguaje: ${meta.modelMap.language}`)
+        );
+        modDet.append(element("summary", "Respuesta modelo y mapa de criterios"), modelP, ul);
+        row.append(modDet);
+      }
+
+      // Ejemplos anotados (insuficiente, adecuada, sobresaliente)
+      if (meta?.examples) {
+        const exDet = element("details", "", "exam-details");
+        exDet.append(element("summary", "Ejemplos anotados (insuficiente, adecuada, sobresaliente)"));
+        for (const [tier, titleTier] of [["low", "Insuficiente"], ["mid", "Adecuada"], ["high", "Sobresaliente"]]) {
+          const [exTxt, exNote] = meta.examples[tier];
+          const wrap = element("div", "", "exam-example");
+          const pTxt = element("p", exTxt);
+          pTxt.lang = "en";
+          wrap.append(element("strong", titleTier), pTxt, element("p", exNote));
+          exDet.append(wrap);
+        }
+        row.append(exDet);
+      }
+
       reviewList.append(row);
     }
+
     const transcript = element("details");
     transcript.append(element("summary", "Transcripción de Listening"), element("p", spec.listen[0]));
     transcript.lastChild.lang = "en";
-    const controls = element("div", "", "exam-actions");
-    controls.append(button("Volver al catálogo", catalog));
-    const outcome = statusNotice();
-    const needsRetry = objective > 0 && hits / objective < .75;
-    if (state.status === "passed") outcome.textContent = "Versión completada.";
-    else if (state.status === "expired") outcome.textContent = "Se acabó el tiempo. Puedes revisar e iniciar un nuevo intento.";
-    else if (needsRetry) outcome.textContent = "Para completar la versión necesitas al menos el 75 % en las preguntas objetivas.";
-    else {
-      const confirmLabel = mode === "complete" ? "Confirmar revisión de Writing y Speaking" : "Guardar práctica revisada";
-      controls.append(button(confirmLabel, () => {
-        state.status = "passed";
-        save();
-        review();
-      }, "exam-primary"));
-    }
-    if (state.status === "expired" || needsRetry) controls.append(button("Nuevo intento", introduction));
+    updateControls = () => {
+      const btns = [button("Volver al catálogo", catalog)];
+      const scores = computeScores();
+      const needsRetry = objective > 0 && hits / objective < .75;
+      const openFailed = openItems.length > 0 && scores.allOpenScored && scores.openPct < 60;
+
+      if (state.status === "passed") outcome.textContent = "Versión completada.";
+      else if (state.status === "expired") outcome.textContent = "Se acabó el tiempo. Puedes revisar e iniciar un nuevo intento.";
+      else if (needsRetry) outcome.textContent = "Para completar la versión necesitas al menos el 75 % en las preguntas objetivas.";
+      else if (openFailed) outcome.textContent = "Tu autoevaluación de producción está por debajo del 60 % (banda 3/5 promedio). Mejora tu respuesta o inicia un nuevo intento.";
+      else {
+        outcome.textContent = "";
+        const confirmLabel = mode === "complete" ? "Confirmar revisión de Writing y Speaking" : "Guardar práctica revisada";
+        btns.push(button(confirmLabel, () => {
+          const latest = computeScores();
+          if (!latest.allOpenScored) {
+            outcome.textContent = "Completa las 4 bandas (0–5) de autoevaluación en cada tarea de Writing y Speaking antes de confirmar.";
+            return;
+          }
+          if (openItems.length > 0 && latest.openPct < 60) {
+            updateControls();
+            return;
+          }
+          state.openPoints = latest.openPoints;
+          state.openMax = latest.openMax;
+          state.finalPercent = latest.finalPct;
+          state.status = "passed";
+          save();
+          review();
+        }, "exam-primary"));
+      }
+      if (state.status === "expired" || needsRetry || openFailed) btns.push(button("Nuevo intento", introduction));
+      controls.replaceChildren(...btns);
+    };
+    updateControls();
     app.replaceChildren(title, score, outcome, controls, reviewList,
       ...(items.some(item => item.audio) ? [transcript] : []));
     title.focus();
