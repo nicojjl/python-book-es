@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "c216e6ffeb";
+const CACHE_VERSION = "a8b58ed68e";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -301,6 +301,8 @@ const OFFLINE_ENGLISH_ASSETS = [
   "ingles/css/reading-closing.css",
   "ingles/css/speaking.css",
   "ingles/css/themes.css",
+  "ingles/data/anki-a1-listening.json",
+  "ingles/data/anki-a1-vocab.json",
   "ingles/data/cognates.json",
   "ingles/data/lessons.json",
   "ingles/data/listening.json",

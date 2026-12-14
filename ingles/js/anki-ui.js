@@ -39,6 +39,74 @@
   "use strict";
 
   const DEMO_DECK_ID = "deck:demo-a1-10";
+  const BUILTIN_DECK_URLS = Object.freeze([
+    "../data/anki-a1-vocab.json",
+    "../data/anki-a1-listening.json",
+  ]);
+
+  function buildPayloadFromDeckJson(raw) {
+    if (!raw || !raw.deckId || !Array.isArray(raw.cards)) return null;
+    const deckId = ankiDB.makeDeckId(raw.deckId);
+    const deck = {
+      id: deckId,
+      title: String(raw.title || deckId),
+      description: String(raw.description || ""),
+      level: String(raw.level || "A1"),
+      source: "builtin",
+      author: String(raw.author || "LibroInteractivo"),
+      license: String(raw.license || "CC BY 4.0"),
+      version: Number(raw.version || 1),
+    };
+
+    const notes = [];
+    const cards = [];
+    for (const item of raw.cards) {
+      if (!item || !item.guid) continue;
+      const noteId = ankiDB.makeNoteId(deckId, item.guid);
+      if (raw.modelType === "listening") {
+        notes.push({
+          guid: item.guid,
+          modelType: "listening",
+          fields: {
+            target: item.target,
+            acceptedAnswers: Array.isArray(item.acceptedAnswers) ? item.acceptedAnswers : [item.target],
+            translationEs: item.translationEs || "",
+            audioRef: item.audioRef || "",
+            level: item.level || deck.level,
+          },
+        });
+        cards.push({
+          id: ankiDB.makeCardId(noteId, 0),
+          noteId,
+          ord: 0,
+          kind: "listening",
+          front: "Escucha y escribe lo que oyes",
+          back: item.target,
+          audioRef: item.audioRef || "",
+        });
+      } else {
+        notes.push({
+          guid: item.guid,
+          modelType: "basic",
+          fields: {
+            front: item.word,
+            back: item.meaningEs,
+            example: item.example || "",
+            level: item.level || deck.level,
+          },
+        });
+        cards.push({
+          id: ankiDB.makeCardId(noteId, 0),
+          noteId,
+          ord: 0,
+          kind: "basic",
+          front: item.word,
+          back: item.meaningEs,
+        });
+      }
+    }
+    return { deck, notes, cards, media: [], replaceContent: true };
+  }
   const DEMO_CARDS_DATA = Object.freeze([
     { guid: "a1-01", front: "morning", back: "mañana (parte del día)", example: "Good morning! How are you today?" },
     { guid: "a1-02", front: "water", back: "agua", example: "I drink a glass of water every morning." },
@@ -281,6 +349,25 @@
       });
 
       let decks = await state.db.listDecks();
+      if (typeof fetch === "function") {
+        const byId = new Map((decks || []).map((d) => [d.id, d]));
+        for (const url of BUILTIN_DECK_URLS) {
+          try {
+            const resp = await fetch(url);
+            if (!resp || !resp.ok) continue;
+            const raw = await resp.json();
+            const payload = buildPayloadFromDeckJson(raw);
+            if (!payload) continue;
+            const prev = byId.get(payload.deck.id);
+            if (!prev || Number(payload.deck.version || 1) > Number(prev.version || 0)) {
+              await state.db.upsertDeckContent(payload, now);
+            }
+          } catch {
+            // Sin red o en pruebas sin archivos estáticos: continúa sin bloquear
+          }
+        }
+        decks = await state.db.listDecks();
+      }
       if (!decks || decks.length === 0) {
         await state.db.upsertDeckContent(buildDemoDeckPayload(), now);
         decks = await state.db.listDecks();

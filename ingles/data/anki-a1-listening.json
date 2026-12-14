@@ -1,0 +1,434 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "deckId": "deck:a1-listening-40",
+  "title": "A1 · Listening escucha y escribe (40 tarjetas)",
+  "description": "Cuarenta frases de nivel A1 para escuchar sin texto previo y escribir lo que oyes.",
+  "level": "A1",
+  "modelType": "listening",
+  "author": "Nicolás Silva de la Rivera / LibroInteractivo",
+  "license": "CC BY 4.0",
+  "createdAt": "2026-12-14",
+  "audioLicenseStatus": "pending_tts_approval",
+  "cards": [
+    {
+      "guid": "a1l-001",
+      "level": "A1",
+      "target": "Hello, how are you today?",
+      "acceptedAnswers": [
+        "Hello, how are you today?"
+      ],
+      "translationEs": "Hola, ¿cómo estás hoy?",
+      "audioRef": "../assets/audio/anki-a1-listening/a1l-001.mp3"
+    },
+    {
+      "guid": "a1l-002",
+      "level": "A1",
+      "target": "My name is Laura.",
+      "acceptedAnswers": [
+        "My name is Laura."
+      ],
+      "translationEs": "Mi nombre es Laura.",
+      "audioRef": "../assets/audio/anki-a1-listening/a1l-002.mp3"
+    },
+    {
+      "guid": "a1l-003",
+      "level": "A1",
+      "target": "I'm from Chile.",
+      "acceptedAnswers": [
+        "I'm from Chile.",
+        "I am from Chile."
+      ],
+      "translationEs": "Soy de Chile.",
+      "audioRef": "../assets/audio/anki-a1-listening/a1l-003.mp3"
+    },
+    {
+      "guid": "a1l-004",
+      "level": "A1",
+      "target": "Nice to meet you.",
+      "acceptedAnswers": [
+        "Nice to meet you."
+      ],
+      "translationEs": "Mucho gusto en conocerte.",
+      "audioRef": "../assets/audio/anki-a1-listening/a1l-004.mp3"
+    },
+    {
+      "guid": "a1l-005",
+      "level": "A1",
+      "target": "Please open the window.",
+      "acceptedAnswers": [
+        "Please open the window."
+      ],
+      "translationEs": "Por favor, abre la ventana.",
+      "audioRef": "../assets/audio/anki-a1-listening/a1l-005.mp3"
+    },
+    {
+      "guid": "a1l-006",
+      "level": "A1",
+      "target": "Thank you very much.",
+      "acceptedAnswers": [
+        "Thank you very much."
+      ],
+      "translationEs": "Muchas gracias.",
+      "audioRef": "../assets/audio/anki-a1-listening/a1l-006.mp3"
+    },
+    {
+      "guid": "a1l-007",
+      "level": "A1",
+      "target": "I don't drink coffee at night.",
+      "acceptedAnswers": [
+        "I don't drink coffee at night.",
+        "I do not drink coffee at night."
+      ],
+      "translationEs": "No tomo café de noche.",
+      "audioRef": "../assets/audio/anki-a1-listening/a1l-007.mp3"
+    },
+    {
+      "guid": "a1l-008",
+      "level": "A1",
+      "target": "She's a good teacher.",
+      "acceptedAnswers": [
+        "She's a good teacher.",
+        "She is a good teacher."
+      ],
+      "translationEs": "Ella es una buena profesora.",
+      "audioRef": "../assets/audio/anki-a1-listening/a1l-008.mp3"
+    },
+    {
+      "guid": "a1l-009",
+      "level": "A1",
+      "target": "We're ready to go now.",
+      "acceptedAnswers": [
+        "We're ready to go now.",
+        "We are ready to go now."
+      ],
+      "translationEs": "Estamos listos para irnos ahora.",
+      "audioRef": "../assets/audio/anki-a1-listening/a1l-009.mp3"
+    },
+    {
+      "guid": "a1l-010",
+      "level": "A1",
+      "target": "It's seven o'clock.",
+      "acceptedAnswers": [
+        "It's seven o'clock.",
+        "It is seven o'clock.",
+        "It's 7 o'clock."
+      ],
+      "translationEs": "Son las siete en punto.",
+      "audioRef": "../assets/audio/anki-a1-listening/a1l-010.mp3"
+    },
+    {
+      "guid": "a1l-011",
+      "level": "A1",
+      "target": "Where is the train station?",
+      "acceptedAnswers": [
+        "Where is the train station?",
+        "Where's the train station?"
+      ],
+      "translationEs": "¿Dónde está la estación de tren?",
+      "audioRef": "../assets/audio/anki-a1-listening/a1l-011.mp3"
+    },
+    {
+      "guid": "a1l-012",
+      "level": "A1",
+      "target": "I have two brothers and one sister.",
+      "acceptedAnswers": [
+        "I have two brothers and one sister.",
+        "I have 2 brothers and 1 sister."
+      ],
+      "translationEs": "Tengo dos hermanos y una hermana.",
+      "audioRef": "../assets/audio/anki-a1-listening/a1l-012.mp3"
+    },
+    {
+      "guid": "a1l-013",
+      "level": "A1",
+      "target": "He works in a small shop.",
+      "acceptedAnswers": [
+        "He works in a small shop."
+      ],
+      "translationEs": "Él trabaja en una tienda pequeña.",
+      "audioRef": "../assets/audio/anki-a1-listening/a1l-013.mp3"
+    },
+    {
+      "guid": "a1l-014",
+      "level": "A1",
+      "target": "They live near the park.",
+      "acceptedAnswers": [
+        "They live near the park."
+      ],
+      "translationEs": "Ellos viven cerca del parque.",
+      "audioRef": "../assets/audio/anki-a1-listening/a1l-014.mp3"
+    },
+    {
+      "guid": "a1l-015",
+      "level": "A1",
+      "target": "Can you help me, please?",
+      "acceptedAnswers": [
+        "Can you help me, please?"
+      ],
+      "translationEs": "¿Puedes ayudarme, por favor?",
+      "audioRef": "../assets/audio/anki-a1-listening/a1l-015.mp3"
+    },
+    {
+      "guid": "a1l-016",
+      "level": "A1",
+      "target": "I'd like a glass of water.",
+      "acceptedAnswers": [
+        "I'd like a glass of water.",
+        "I would like a glass of water."
+      ],
+      "translationEs": "Quisiera un vaso de agua.",
+      "audioRef": "../assets/audio/anki-a1-listening/a1l-016.mp3"
+    },
+    {
+      "guid": "a1l-017",
+      "level": "A1",
+      "target": "What's your phone number?",
+      "acceptedAnswers": [
+        "What's your phone number?",
+        "What is your phone number?"
+      ],
+      "translationEs": "¿Cuál es tu número de teléfono?",
+      "audioRef": "../assets/audio/anki-a1-listening/a1l-017.mp3"
+    },
+    {
+      "guid": "a1l-018",
+      "level": "A1",
+      "target": "The bus arrives at eight thirty.",
+      "acceptedAnswers": [
+        "The bus arrives at eight thirty.",
+        "The bus arrives at 8:30."
+      ],
+      "translationEs": "El bus llega a las ocho y media.",
+      "audioRef": "../assets/audio/anki-a1-listening/a1l-018.mp3"
+    },
+    {
+      "guid": "a1l-019",
+      "level": "A1",
+      "target": "This book is very easy.",
+      "acceptedAnswers": [
+        "This book is very easy."
+      ],
+      "translationEs": "Este libro es muy fácil.",
+      "audioRef": "../assets/audio/anki-a1-listening/a1l-019.mp3"
+    },
+    {
+      "guid": "a1l-020",
+      "level": "A1",
+      "target": "She doesn't like cold weather.",
+      "acceptedAnswers": [
+        "She doesn't like cold weather.",
+        "She does not like cold weather."
+      ],
+      "translationEs": "A ella no le gusta el clima frío.",
+      "audioRef": "../assets/audio/anki-a1-listening/a1l-020.mp3"
+    },
+    {
+      "guid": "a1l-021",
+      "level": "A1",
+      "target": "We eat breakfast at home.",
+      "acceptedAnswers": [
+        "We eat breakfast at home."
+      ],
+      "translationEs": "Desayunamos en casa.",
+      "audioRef": "../assets/audio/anki-a1-listening/a1l-021.mp3"
+    },
+    {
+      "guid": "a1l-022",
+      "level": "A1",
+      "target": "Do you speak English?",
+      "acceptedAnswers": [
+        "Do you speak English?"
+      ],
+      "translationEs": "¿Hablas inglés?",
+      "audioRef": "../assets/audio/anki-a1-listening/a1l-022.mp3"
+    },
+    {
+      "guid": "a1l-023",
+      "level": "A1",
+      "target": "I read a book before sleep.",
+      "acceptedAnswers": [
+        "I read a book before sleep."
+      ],
+      "translationEs": "Leo un libro antes de dormir.",
+      "audioRef": "../assets/audio/anki-a1-listening/a1l-023.mp3"
+    },
+    {
+      "guid": "a1l-024",
+      "level": "A1",
+      "target": "My bag is on the table.",
+      "acceptedAnswers": [
+        "My bag is on the table."
+      ],
+      "translationEs": "Mi bolso está sobre la mesa.",
+      "audioRef": "../assets/audio/anki-a1-listening/a1l-024.mp3"
+    },
+    {
+      "guid": "a1l-025",
+      "level": "A1",
+      "target": "Today is sunny and warm.",
+      "acceptedAnswers": [
+        "Today is sunny and warm."
+      ],
+      "translationEs": "Hoy está soleado y templado.",
+      "audioRef": "../assets/audio/anki-a1-listening/a1l-025.mp3"
+    },
+    {
+      "guid": "a1l-026",
+      "level": "A1",
+      "target": "I can't find my keys.",
+      "acceptedAnswers": [
+        "I can't find my keys.",
+        "I cannot find my keys.",
+        "I can not find my keys."
+      ],
+      "translationEs": "No puedo encontrar mis llaves.",
+      "audioRef": "../assets/audio/anki-a1-listening/a1l-026.mp3"
+    },
+    {
+      "guid": "a1l-027",
+      "level": "A1",
+      "target": "Turn left at the next street.",
+      "acceptedAnswers": [
+        "Turn left at the next street."
+      ],
+      "translationEs": "Dobla a la izquierda en la siguiente calle.",
+      "audioRef": "../assets/audio/anki-a1-listening/a1l-027.mp3"
+    },
+    {
+      "guid": "a1l-028",
+      "level": "A1",
+      "target": "How much is this bread?",
+      "acceptedAnswers": [
+        "How much is this bread?"
+      ],
+      "translationEs": "¿Cuánto cuesta este pan?",
+      "audioRef": "../assets/audio/anki-a1-listening/a1l-028.mp3"
+    },
+    {
+      "guid": "a1l-029",
+      "level": "A1",
+      "target": "You're very kind today.",
+      "acceptedAnswers": [
+        "You're very kind today.",
+        "You are very kind today."
+      ],
+      "translationEs": "Eres muy amable hoy.",
+      "audioRef": "../assets/audio/anki-a1-listening/a1l-029.mp3"
+    },
+    {
+      "guid": "a1l-030",
+      "level": "A1",
+      "target": "He always walks to school.",
+      "acceptedAnswers": [
+        "He always walks to school."
+      ],
+      "translationEs": "Él siempre camina a la escuela.",
+      "audioRef": "../assets/audio/anki-a1-listening/a1l-030.mp3"
+    },
+    {
+      "guid": "a1l-031",
+      "level": "A1",
+      "target": "There's a cat under the chair.",
+      "acceptedAnswers": [
+        "There's a cat under the chair.",
+        "There is a cat under the chair."
+      ],
+      "translationEs": "Hay un gato debajo de la silla.",
+      "audioRef": "../assets/audio/anki-a1-listening/a1l-031.mp3"
+    },
+    {
+      "guid": "a1l-032",
+      "level": "A1",
+      "target": "We're buying fruit at the market.",
+      "acceptedAnswers": [
+        "We're buying fruit at the market.",
+        "We are buying fruit at the market."
+      ],
+      "translationEs": "Estamos comprando fruta en el mercado.",
+      "audioRef": "../assets/audio/anki-a1-listening/a1l-032.mp3"
+    },
+    {
+      "guid": "a1l-033",
+      "level": "A1",
+      "target": "What time does the shop open?",
+      "acceptedAnswers": [
+        "What time does the shop open?"
+      ],
+      "translationEs": "¿A qué hora abre la tienda?",
+      "audioRef": "../assets/audio/anki-a1-listening/a1l-033.mp3"
+    },
+    {
+      "guid": "a1l-034",
+      "level": "A1",
+      "target": "I need a blue pen.",
+      "acceptedAnswers": [
+        "I need a blue pen."
+      ],
+      "translationEs": "Necesito un bolígrafo azul.",
+      "audioRef": "../assets/audio/anki-a1-listening/a1l-034.mp3"
+    },
+    {
+      "guid": "a1l-035",
+      "level": "A1",
+      "target": "She's listening to music.",
+      "acceptedAnswers": [
+        "She's listening to music.",
+        "She is listening to music."
+      ],
+      "translationEs": "Ella está escuchando música.",
+      "audioRef": "../assets/audio/anki-a1-listening/a1l-035.mp3"
+    },
+    {
+      "guid": "a1l-036",
+      "level": "A1",
+      "target": "Don't forget your ticket.",
+      "acceptedAnswers": [
+        "Don't forget your ticket.",
+        "Do not forget your ticket."
+      ],
+      "translationEs": "No olvides tu boleto.",
+      "audioRef": "../assets/audio/anki-a1-listening/a1l-036.mp3"
+    },
+    {
+      "guid": "a1l-037",
+      "level": "A1",
+      "target": "My father cooks rice and fish.",
+      "acceptedAnswers": [
+        "My father cooks rice and fish."
+      ],
+      "translationEs": "Mi papá cocina arroz y pescado.",
+      "audioRef": "../assets/audio/anki-a1-listening/a1l-037.mp3"
+    },
+    {
+      "guid": "a1l-038",
+      "level": "A1",
+      "target": "See you tomorrow afternoon.",
+      "acceptedAnswers": [
+        "See you tomorrow afternoon."
+      ],
+      "translationEs": "Nos vemos mañana en la tarde.",
+      "audioRef": "../assets/audio/anki-a1-listening/a1l-038.mp3"
+    },
+    {
+      "guid": "a1l-039",
+      "level": "A1",
+      "target": "The water is very cold.",
+      "acceptedAnswers": [
+        "The water is very cold."
+      ],
+      "translationEs": "El agua está muy fría.",
+      "audioRef": "../assets/audio/anki-a1-listening/a1l-039.mp3"
+    },
+    {
+      "guid": "a1l-040",
+      "level": "A1",
+      "target": "Good night and sleep well.",
+      "acceptedAnswers": [
+        "Good night and sleep well."
+      ],
+      "translationEs": "Buenas noches y que duermas bien.",
+      "audioRef": "../assets/audio/anki-a1-listening/a1l-040.mp3"
+    }
+  ]
+}

@@ -61,7 +61,7 @@
     "test:ingles:exams": "node ingles/tools/validate-exams.mjs && node ingles/tools/test-exam-workspace.mjs",
     "test:xss": "node tools/test-xss.mjs",
     "test:mutation": "node tools/test-mutation.mjs",
-    "test:ingles:anki": "node ingles/tools/test-anki-db.mjs && node ingles/tools/test-anki-scheduler.mjs && node ingles/tools/test-anki-ui.mjs && node ingles/tools/test-anki-apkg.mjs && node ingles/tools/test-anki-security.mjs && node ingles/tools/test-anki-listening.mjs"
+    "test:ingles:anki": "node ingles/tools/test-anki-db.mjs && node ingles/tools/test-anki-scheduler.mjs && node ingles/tools/test-anki-ui.mjs && node ingles/tools/test-anki-apkg.mjs && node ingles/tools/test-anki-security.mjs && node ingles/tools/test-anki-listening.mjs && node ingles/tools/validate-anki-decks.mjs --allow-pending-audio && node ingles/tools/test-anki-decks.mjs"
   },
   "engines": {
     "node": ">=18.0.0"

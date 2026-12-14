@@ -1,0 +1,714 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "deckId": "deck:a1-vocab-100",
+  "title": "A1 · Vocabulario esencial (100 tarjetas)",
+  "description": "Cien palabras fundamentales de nivel A1 con significado en español y ejemplo en contexto.",
+  "level": "A1",
+  "modelType": "basic",
+  "author": "Nicolás Silva de la Rivera / LibroInteractivo",
+  "license": "CC BY 4.0",
+  "createdAt": "2026-12-14",
+  "cards": [
+    {
+      "guid": "a1v-001",
+      "level": "A1",
+      "word": "hello",
+      "meaningEs": "hola",
+      "example": "Hello, my name is Clara."
+    },
+    {
+      "guid": "a1v-002",
+      "level": "A1",
+      "word": "goodbye",
+      "meaningEs": "adiós",
+      "example": "Goodbye, see you tomorrow morning!"
+    },
+    {
+      "guid": "a1v-003",
+      "level": "A1",
+      "word": "please",
+      "meaningEs": "por favor",
+      "example": "Open the door, please."
+    },
+    {
+      "guid": "a1v-004",
+      "level": "A1",
+      "word": "thank you",
+      "meaningEs": "gracias",
+      "example": "Thank you for your help today."
+    },
+    {
+      "guid": "a1v-005",
+      "level": "A1",
+      "word": "sorry",
+      "meaningEs": "lo siento / perdón",
+      "example": "Sorry, I am five minutes late."
+    },
+    {
+      "guid": "a1v-006",
+      "level": "A1",
+      "word": "yes",
+      "meaningEs": "sí",
+      "example": "Yes, I like tea with lemon."
+    },
+    {
+      "guid": "a1v-007",
+      "level": "A1",
+      "word": "no",
+      "meaningEs": "no",
+      "example": "No, I do not have a car."
+    },
+    {
+      "guid": "a1v-008",
+      "level": "A1",
+      "word": "name",
+      "meaningEs": "nombre",
+      "example": "What is your first name?"
+    },
+    {
+      "guid": "a1v-009",
+      "level": "A1",
+      "word": "friend",
+      "meaningEs": "amigo / amiga",
+      "example": "Daniel is my best friend."
+    },
+    {
+      "guid": "a1v-010",
+      "level": "A1",
+      "word": "family",
+      "meaningEs": "familia",
+      "example": "My family lives in a small town."
+    },
+    {
+      "guid": "a1v-011",
+      "level": "A1",
+      "word": "mother",
+      "meaningEs": "madre / mamá",
+      "example": "My mother cooks dinner at seven."
+    },
+    {
+      "guid": "a1v-012",
+      "level": "A1",
+      "word": "father",
+      "meaningEs": "padre / papá",
+      "example": "My father works in a hospital."
+    },
+    {
+      "guid": "a1v-013",
+      "level": "A1",
+      "word": "brother",
+      "meaningEs": "hermano",
+      "example": "Her younger brother plays football."
+    },
+    {
+      "guid": "a1v-014",
+      "level": "A1",
+      "word": "sister",
+      "meaningEs": "hermana",
+      "example": "My sister studies art at university."
+    },
+    {
+      "guid": "a1v-015",
+      "level": "A1",
+      "word": "teacher",
+      "meaningEs": "profesor / profesora",
+      "example": "The teacher writes on the board."
+    },
+    {
+      "guid": "a1v-016",
+      "level": "A1",
+      "word": "today",
+      "meaningEs": "hoy",
+      "example": "Today is a sunny Monday."
+    },
+    {
+      "guid": "a1v-017",
+      "level": "A1",
+      "word": "tomorrow",
+      "meaningEs": "mañana (día siguiente)",
+      "example": "We have an English class tomorrow."
+    },
+    {
+      "guid": "a1v-018",
+      "level": "A1",
+      "word": "yesterday",
+      "meaningEs": "ayer",
+      "example": "Yesterday I walked to the market."
+    },
+    {
+      "guid": "a1v-019",
+      "level": "A1",
+      "word": "morning",
+      "meaningEs": "mañana (parte del día)",
+      "example": "I drink coffee every morning."
+    },
+    {
+      "guid": "a1v-020",
+      "level": "A1",
+      "word": "afternoon",
+      "meaningEs": "tarde",
+      "example": "She reads in the afternoon."
+    },
+    {
+      "guid": "a1v-021",
+      "level": "A1",
+      "word": "evening",
+      "meaningEs": "tarde-noche / noche",
+      "example": "We watch a film in the evening."
+    },
+    {
+      "guid": "a1v-022",
+      "level": "A1",
+      "word": "night",
+      "meaningEs": "noche (al dormir)",
+      "example": "Good night, sleep well."
+    },
+    {
+      "guid": "a1v-023",
+      "level": "A1",
+      "word": "week",
+      "meaningEs": "semana",
+      "example": "There are seven days in a week."
+    },
+    {
+      "guid": "a1v-024",
+      "level": "A1",
+      "word": "month",
+      "meaningEs": "mes",
+      "example": "January is the first month of the year."
+    },
+    {
+      "guid": "a1v-025",
+      "level": "A1",
+      "word": "year",
+      "meaningEs": "año",
+      "example": "This year I want to learn English."
+    },
+    {
+      "guid": "a1v-026",
+      "level": "A1",
+      "word": "hour",
+      "meaningEs": "hora",
+      "example": "The bus trip takes one hour."
+    },
+    {
+      "guid": "a1v-027",
+      "level": "A1",
+      "word": "minute",
+      "meaningEs": "minuto",
+      "example": "Wait one minute, please."
+    },
+    {
+      "guid": "a1v-028",
+      "level": "A1",
+      "word": "now",
+      "meaningEs": "ahora",
+      "example": "I am ready to leave now."
+    },
+    {
+      "guid": "a1v-029",
+      "level": "A1",
+      "word": "always",
+      "meaningEs": "siempre",
+      "example": "He always arrives on time."
+    },
+    {
+      "guid": "a1v-030",
+      "level": "A1",
+      "word": "never",
+      "meaningEs": "nunca",
+      "example": "They never eat fast food."
+    },
+    {
+      "guid": "a1v-031",
+      "level": "A1",
+      "word": "house",
+      "meaningEs": "casa",
+      "example": "Their house has a green garden."
+    },
+    {
+      "guid": "a1v-032",
+      "level": "A1",
+      "word": "room",
+      "meaningEs": "habitación / cuarto",
+      "example": "My room is clean and bright."
+    },
+    {
+      "guid": "a1v-033",
+      "level": "A1",
+      "word": "kitchen",
+      "meaningEs": "cocina",
+      "example": "The milk is in the kitchen."
+    },
+    {
+      "guid": "a1v-034",
+      "level": "A1",
+      "word": "bed",
+      "meaningEs": "cama",
+      "example": "I go to bed at ten o'clock."
+    },
+    {
+      "guid": "a1v-035",
+      "level": "A1",
+      "word": "chair",
+      "meaningEs": "silla",
+      "example": "Please sit on this chair."
+    },
+    {
+      "guid": "a1v-036",
+      "level": "A1",
+      "word": "table",
+      "meaningEs": "mesa",
+      "example": "The keys are on the table."
+    },
+    {
+      "guid": "a1v-037",
+      "level": "A1",
+      "word": "window",
+      "meaningEs": "ventana",
+      "example": "Open the window for fresh air."
+    },
+    {
+      "guid": "a1v-038",
+      "level": "A1",
+      "word": "door",
+      "meaningEs": "puerta",
+      "example": "Close the front door quietly."
+    },
+    {
+      "guid": "a1v-039",
+      "level": "A1",
+      "word": "key",
+      "meaningEs": "llave",
+      "example": "I cannot find my house key."
+    },
+    {
+      "guid": "a1v-040",
+      "level": "A1",
+      "word": "bag",
+      "meaningEs": "bolso / mochila",
+      "example": "Put your notebook inside your bag."
+    },
+    {
+      "guid": "a1v-041",
+      "level": "A1",
+      "word": "book",
+      "meaningEs": "libro",
+      "example": "This book is easy to read."
+    },
+    {
+      "guid": "a1v-042",
+      "level": "A1",
+      "word": "pen",
+      "meaningEs": "bolígrafo / lápiz pasta",
+      "example": "Do you have a blue pen?"
+    },
+    {
+      "guid": "a1v-043",
+      "level": "A1",
+      "word": "phone",
+      "meaningEs": "teléfono",
+      "example": "My phone battery is low."
+    },
+    {
+      "guid": "a1v-044",
+      "level": "A1",
+      "word": "clock",
+      "meaningEs": "reloj (de pared o mesa)",
+      "example": "Look at the clock on the wall."
+    },
+    {
+      "guid": "a1v-045",
+      "level": "A1",
+      "word": "light",
+      "meaningEs": "luz",
+      "example": "Turn on the light in the hall."
+    },
+    {
+      "guid": "a1v-046",
+      "level": "A1",
+      "word": "water",
+      "meaningEs": "agua",
+      "example": "I drink a glass of water."
+    },
+    {
+      "guid": "a1v-047",
+      "level": "A1",
+      "word": "bread",
+      "meaningEs": "pan",
+      "example": "We buy fresh bread every day."
+    },
+    {
+      "guid": "a1v-048",
+      "level": "A1",
+      "word": "milk",
+      "meaningEs": "leche",
+      "example": "She puts cold milk in her tea."
+    },
+    {
+      "guid": "a1v-049",
+      "level": "A1",
+      "word": "coffee",
+      "meaningEs": "café",
+      "example": "He drinks black coffee at work."
+    },
+    {
+      "guid": "a1v-050",
+      "level": "A1",
+      "word": "tea",
+      "meaningEs": "té",
+      "example": "Would you like a cup of tea?"
+    },
+    {
+      "guid": "a1v-051",
+      "level": "A1",
+      "word": "apple",
+      "meaningEs": "manzana",
+      "example": "I eat a red apple for lunch."
+    },
+    {
+      "guid": "a1v-052",
+      "level": "A1",
+      "word": "rice",
+      "meaningEs": "arroz",
+      "example": "We cook rice with vegetables."
+    },
+    {
+      "guid": "a1v-053",
+      "level": "A1",
+      "word": "egg",
+      "meaningEs": "huevo",
+      "example": "I have two eggs for breakfast."
+    },
+    {
+      "guid": "a1v-054",
+      "level": "A1",
+      "word": "cheese",
+      "meaningEs": "queso",
+      "example": "This sandwich has tomato and cheese."
+    },
+    {
+      "guid": "a1v-055",
+      "level": "A1",
+      "word": "fish",
+      "meaningEs": "pescado",
+      "example": "They eat grilled fish on Friday."
+    },
+    {
+      "guid": "a1v-056",
+      "level": "A1",
+      "word": "breakfast",
+      "meaningEs": "desayuno",
+      "example": "Breakfast is at seven thirty."
+    },
+    {
+      "guid": "a1v-057",
+      "level": "A1",
+      "word": "lunch",
+      "meaningEs": "almuerzo",
+      "example": "What do you want for lunch?"
+    },
+    {
+      "guid": "a1v-058",
+      "level": "A1",
+      "word": "dinner",
+      "meaningEs": "cena",
+      "example": "We have dinner together at home."
+    },
+    {
+      "guid": "a1v-059",
+      "level": "A1",
+      "word": "sugar",
+      "meaningEs": "azúcar",
+      "example": "I take my coffee without sugar."
+    },
+    {
+      "guid": "a1v-060",
+      "level": "A1",
+      "word": "salt",
+      "meaningEs": "sal",
+      "example": "Pass me the salt, please."
+    },
+    {
+      "guid": "a1v-061",
+      "level": "A1",
+      "word": "street",
+      "meaningEs": "calle",
+      "example": "My school is on this street."
+    },
+    {
+      "guid": "a1v-062",
+      "level": "A1",
+      "word": "city",
+      "meaningEs": "ciudad",
+      "example": "Santiago is a very big city."
+    },
+    {
+      "guid": "a1v-063",
+      "level": "A1",
+      "word": "school",
+      "meaningEs": "escuela / colegio",
+      "example": "The children walk to school."
+    },
+    {
+      "guid": "a1v-064",
+      "level": "A1",
+      "word": "work",
+      "meaningEs": "trabajo",
+      "example": "She goes to work by train."
+    },
+    {
+      "guid": "a1v-065",
+      "level": "A1",
+      "word": "shop",
+      "meaningEs": "tienda",
+      "example": "The bread shop opens at eight."
+    },
+    {
+      "guid": "a1v-066",
+      "level": "A1",
+      "word": "market",
+      "meaningEs": "mercado / feria",
+      "example": "We buy fruit at the market."
+    },
+    {
+      "guid": "a1v-067",
+      "level": "A1",
+      "word": "hospital",
+      "meaningEs": "hospital",
+      "example": "The hospital is near the park."
+    },
+    {
+      "guid": "a1v-068",
+      "level": "A1",
+      "word": "park",
+      "meaningEs": "parque",
+      "example": "People run in the park on Sunday."
+    },
+    {
+      "guid": "a1v-069",
+      "level": "A1",
+      "word": "bus",
+      "meaningEs": "autobús / bus",
+      "example": "I take the bus to the center."
+    },
+    {
+      "guid": "a1v-070",
+      "level": "A1",
+      "word": "train",
+      "meaningEs": "tren",
+      "example": "The train leaves at nine o'clock."
+    },
+    {
+      "guid": "a1v-071",
+      "level": "A1",
+      "word": "car",
+      "meaningEs": "auto / coche",
+      "example": "My uncle drives a small car."
+    },
+    {
+      "guid": "a1v-072",
+      "level": "A1",
+      "word": "bicycle",
+      "meaningEs": "bicicleta",
+      "example": "He rides his bicycle to class."
+    },
+    {
+      "guid": "a1v-073",
+      "level": "A1",
+      "word": "station",
+      "meaningEs": "estación",
+      "example": "Meet me at the train station."
+    },
+    {
+      "guid": "a1v-074",
+      "level": "A1",
+      "word": "ticket",
+      "meaningEs": "boleto / pasaje",
+      "example": "Buy a bus ticket before boarding."
+    },
+    {
+      "guid": "a1v-075",
+      "level": "A1",
+      "word": "map",
+      "meaningEs": "mapa",
+      "example": "We need a map of the city."
+    },
+    {
+      "guid": "a1v-076",
+      "level": "A1",
+      "word": "go",
+      "meaningEs": "ir",
+      "example": "We go to the beach in summer."
+    },
+    {
+      "guid": "a1v-077",
+      "level": "A1",
+      "word": "come",
+      "meaningEs": "venir",
+      "example": "Come here and look at this photo."
+    },
+    {
+      "guid": "a1v-078",
+      "level": "A1",
+      "word": "see",
+      "meaningEs": "ver",
+      "example": "I can see the mountains from here."
+    },
+    {
+      "guid": "a1v-079",
+      "level": "A1",
+      "word": "look",
+      "meaningEs": "mirar",
+      "example": "Look at the blue sky today."
+    },
+    {
+      "guid": "a1v-080",
+      "level": "A1",
+      "word": "listen",
+      "meaningEs": "escuchar",
+      "example": "Listen carefully to the audio."
+    },
+    {
+      "guid": "a1v-081",
+      "level": "A1",
+      "word": "speak",
+      "meaningEs": "hablar",
+      "example": "Do you speak Spanish or English?"
+    },
+    {
+      "guid": "a1v-082",
+      "level": "A1",
+      "word": "read",
+      "meaningEs": "leer",
+      "example": "I read ten pages every night."
+    },
+    {
+      "guid": "a1v-083",
+      "level": "A1",
+      "word": "write",
+      "meaningEs": "escribir",
+      "example": "Write your answer in the box."
+    },
+    {
+      "guid": "a1v-084",
+      "level": "A1",
+      "word": "eat",
+      "meaningEs": "comer",
+      "example": "We eat dinner at eight o'clock."
+    },
+    {
+      "guid": "a1v-085",
+      "level": "A1",
+      "word": "drink",
+      "meaningEs": "beber / tomar",
+      "example": "Drink plenty of water when walking."
+    },
+    {
+      "guid": "a1v-086",
+      "level": "A1",
+      "word": "sleep",
+      "meaningEs": "dormir",
+      "example": "Cats sleep many hours a day."
+    },
+    {
+      "guid": "a1v-087",
+      "level": "A1",
+      "word": "buy",
+      "meaningEs": "comprar",
+      "example": "I need to buy a new notebook."
+    },
+    {
+      "guid": "a1v-088",
+      "level": "A1",
+      "word": "help",
+      "meaningEs": "ayudar",
+      "example": "Can you help me with this bag?"
+    },
+    {
+      "guid": "a1v-089",
+      "level": "A1",
+      "word": "like",
+      "meaningEs": "gustar",
+      "example": "I like music and quiet mornings."
+    },
+    {
+      "guid": "a1v-090",
+      "level": "A1",
+      "word": "want",
+      "meaningEs": "querer",
+      "example": "They want a table near the window."
+    },
+    {
+      "guid": "a1v-091",
+      "level": "A1",
+      "word": "good",
+      "meaningEs": "bueno / buena",
+      "example": "That is a very good idea."
+    },
+    {
+      "guid": "a1v-092",
+      "level": "A1",
+      "word": "bad",
+      "meaningEs": "malo / mala",
+      "example": "The weather is bad this afternoon."
+    },
+    {
+      "guid": "a1v-093",
+      "level": "A1",
+      "word": "big",
+      "meaningEs": "grande",
+      "example": "They live in a big apartment."
+    },
+    {
+      "guid": "a1v-094",
+      "level": "A1",
+      "word": "small",
+      "meaningEs": "pequeño / pequeña",
+      "example": "I have a small dog at home."
+    },
+    {
+      "guid": "a1v-095",
+      "level": "A1",
+      "word": "new",
+      "meaningEs": "nuevo / nueva",
+      "example": "She has a new pair of shoes."
+    },
+    {
+      "guid": "a1v-096",
+      "level": "A1",
+      "word": "old",
+      "meaningEs": "viejo / antiguo",
+      "example": "This is an old stone bridge."
+    },
+    {
+      "guid": "a1v-097",
+      "level": "A1",
+      "word": "hot",
+      "meaningEs": "caliente / caluroso",
+      "example": "Be careful, the soup is hot."
+    },
+    {
+      "guid": "a1v-098",
+      "level": "A1",
+      "word": "cold",
+      "meaningEs": "frío / fría",
+      "example": "It is cold outside in winter."
+    },
+    {
+      "guid": "a1v-099",
+      "level": "A1",
+      "word": "happy",
+      "meaningEs": "feliz / contento",
+      "example": "I am very happy to see you."
+    },
+    {
+      "guid": "a1v-100",
+      "level": "A1",
+      "word": "easy",
+      "meaningEs": "fácil",
+      "example": "The first exercise is quite easy."
+    }
+  ]
+}
