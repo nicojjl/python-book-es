@@ -525,6 +525,7 @@
         result: null,
         slowRate: state.listening ? Boolean(state.listening.slowRate) : false,
         audioError: false,
+        playback: { percent: 0, seconds: 0, active: false },
       };
       state.activeAudioEl = null;
     }
@@ -557,6 +558,21 @@
       return [...new Set(list.map((s) => String(s || "").trim()).filter(Boolean))];
     }
 
+    function listeningTime(seconds) {
+      const safe = Math.max(0, Math.floor(Number(seconds) || 0));
+      return Math.floor(safe / 60) + ":" + String(safe % 60).padStart(2, "0");
+    }
+
+    function updateListeningPlayback(playback) {
+      state.listening.playback = playback;
+      const meter = rootEl.querySelector?.(".anki-dictation-meter");
+      const time = rootEl.querySelector?.(".anki-dictation-time");
+      const player = rootEl.querySelector?.(".anki-dictation-player");
+      if (meter) meter.value = playback.percent;
+      if (time) time.textContent = listeningTime(playback.seconds);
+      if (player) player.dataset.playing = String(playback.active);
+    }
+
     function playListeningAudio(restart = false) {
       const card = state.currentPick?.card;
       const detail = state.deckDetails.get(state.activeDeckId);
@@ -581,15 +597,24 @@
           state.listening.audioError = false;
           render();
         }
-        const finish = (error) => {
+        utterance.onstart = () => {
+          if (listeningUtterance === utterance) updateListeningPlayback({ percent: 0, seconds: 0, active: true });
+        };
+        utterance.onboundary = (event) => {
+          if (listeningUtterance !== utterance) return;
+          const percent = Math.min(99, (event.charIndex || 0) / Math.max(1, utterance.text.length) * 100);
+          updateListeningPlayback({ percent, seconds: event.elapsedTime, active: true });
+        };
+        const finish = (error, seconds = state.listening.playback?.seconds) => {
           if (listeningUtterance !== utterance) return;
           listeningUtterance = null;
+          updateListeningPlayback({ percent: error ? 0 : 100, seconds, active: false });
           if (error) {
             state.listening.audioError = true;
             render();
           }
         };
-        utterance.onend = () => finish(false);
+        utterance.onend = (event) => finish(false, event?.elapsedTime);
         utterance.onerror = () => finish(true);
         try { synth.speak(utterance); } catch { finish(true); }
         return;
@@ -1443,6 +1468,7 @@
       const stageChildren = [meta];
 
       if (isListening) {
+        meta.appendChild(el("span", { className: "anki-card-meta anki-dictation-pill", textContent: "Dictado" }));
         const audioSrc = getListeningAudioSrc(card);
         const browserSpeech = detail.deck.source === "builtin" && Boolean(fields.speechLang);
         const speechSupported = Boolean(win?.speechSynthesis && win.SpeechSynthesisUtterance);
@@ -1459,6 +1485,12 @@
             state.listening.audioError = true;
             render();
           });
+          const syncAudio = () => updateListeningPlayback({
+            percent: Number.isFinite(audioEl.duration) && audioEl.duration > 0 ? audioEl.currentTime / audioEl.duration * 100 : 0,
+            seconds: audioEl.currentTime,
+            active: !audioEl.paused && !audioEl.ended,
+          });
+          for (const event of ["timeupdate", "play", "pause", "ended"]) audioEl.addEventListener(event, syncAudio);
           state.activeAudioEl = audioEl;
         } else {
           state.activeAudioEl = null;
@@ -1493,9 +1525,25 @@
         });
         slowBtn.addEventListener("click", toggleSlowRate);
 
+        const playback = state.listening.playback || { percent: 0, seconds: 0, active: false };
+        const waveformPlay = el("button", {
+          type: "button",
+          className: "anki-dictation-play",
+          "aria-label": "Escuchar desde la barra",
+          disabled: !canPlay,
+        });
+        waveformPlay.addEventListener("click", () => playListeningAudio(false));
+        const player = el("div", { className: "anki-dictation-player", "data-playing": String(playback.active) }, [
+          waveformPlay,
+          el("progress", { className: "anki-dictation-meter", max: "100", value: String(playback.percent), "aria-label": "Progreso de reproducción" }),
+          el("span", { className: "anki-dictation-time", textContent: listeningTime(playback.seconds) }),
+        ]);
         stageChildren.push(
-          el("p", { className: "anki-subtitle", textContent: "Escucha el audio y escribe exactamente lo que oyes:" }),
-          el("div", { className: "anki-listening-controls" }, [playBtn, replayBtn, slowBtn])
+          el("p", { className: "anki-subtitle anki-dictation-instruction", textContent: "Escucha el audio y escribe exactamente lo que oyes:" }),
+          el("div", { className: "anki-dictation-panel" }, [
+            el("div", { className: "anki-listening-controls" }, [playBtn, replayBtn, slowBtn]),
+            player,
+          ])
         );
         if (audioEl) stageChildren.push(audioEl);
 
@@ -1544,7 +1592,13 @@
             textContent: "Comprobar",
           });
           checkBtn.addEventListener("click", () => submitListeningAnswer(inputEl.value));
-          stageChildren.push(el("div", { className: "anki-listening-form" }, [inputEl, checkBtn]));
+          stageChildren.push(
+            el("div", { className: "anki-listening-form" }, [inputEl, checkBtn]),
+            el("p", { className: "anki-kbd-hint anki-dictation-hints" }, [
+              "Atajos: ", el("kbd", { className: "anki-kbd", textContent: "Espacio" }), " para reproducir · ",
+              el("kbd", { className: "anki-kbd", textContent: "Enter" }), " para comprobar.",
+            ])
+          );
         }
       } else {
         const frontNode = renderSafeRichContent(doc, win, card.front, state.activeCardMediaUrls, "anki-card-front");
@@ -1678,7 +1732,7 @@
         );
       }
 
-      const stage = el("section", { className: "anki-card-stage", "aria-label": "Tarjeta en estudio" }, stageChildren);
+      const stage = el("section", { className: isListening ? "anki-card-stage anki-dictation" : "anki-card-stage", "aria-label": "Tarjeta en estudio" }, stageChildren);
       if (!isListening && !state.revealed) bindCardSwipe(stage, revealAnswer);
       const progress = el("div", { className: "anki-study-progress" }, [
         el("progress", { max: String(total), value: String(reviewed), "aria-label": "Tarjetas repasadas" }),
@@ -1777,9 +1831,12 @@
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (state.view !== "study" || !state.currentPick) return;
 
-      if ((e.code === "Space" || e.key === " ") && !state.revealed && state.currentPick.card.kind !== "listening") {
+      if ((e.code === "Space" || e.key === " ") && !state.revealed) {
+        if (e.target?.closest?.("button, a, select, summary")) return;
         if (typeof e.preventDefault === "function") e.preventDefault();
-        revealAnswer();
+        if (state.currentPick.card.kind === "listening") {
+          if (!rootEl.querySelector?.("#anki-listen-play")?.disabled) playListeningAudio();
+        } else revealAnswer();
         return;
       }
       if (state.revealed && ["1", "2", "3", "4"].includes(String(e.key))) {

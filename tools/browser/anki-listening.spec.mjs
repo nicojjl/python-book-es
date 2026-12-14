@@ -12,6 +12,8 @@ test("Anki reproduce, repite y ralentiza la voz de los seis niveles", async ({ p
         speak(utterance) {
           current = utterance;
           window.ankiSpeechCalls.push({text: utterance.text, lang: utterance.lang, rate: utterance.rate});
+          utterance.onstart?.();
+          utterance.onboundary?.({ charIndex: Math.floor(utterance.text.length / 2), elapsedTime: 1 });
         },
         cancel() {
           const utterance = current;
@@ -28,7 +30,11 @@ test("Anki reproduce, repite y ralentiza la voz de los seis niveles", async ({ p
   for (const level of ["a1", "a2", "b1", "b2", "c1", "c2"]) {
     await page.locator('[data-study-deck="deck:' + level + '-listening-40"]').click();
     const play = page.getByRole("button", { name: "Reproducir", exact: true });
-    await play.click();
+    await expect(play).toBeEnabled();
+    await page.locator(".anki-card-stage").click({ position: { x: 8, y: 8 } });
+    await page.keyboard.press("Space");
+    await expect(page.locator(".anki-dictation-time")).toHaveText("0:01");
+    expect(await page.locator(".anki-dictation-meter").evaluate(el => el.value)).toBeGreaterThan(0);
     await page.getByRole("button", { name: "Repetir", exact: true }).click();
     const slow = page.getByRole("button", { name: /Velocidad lenta/ });
     const wasSlow = (await slow.getAttribute("aria-pressed")) === "true";
