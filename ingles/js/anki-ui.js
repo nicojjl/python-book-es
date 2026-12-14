@@ -42,6 +42,10 @@
   const BUILTIN_DECK_URLS = Object.freeze([
     "../data/anki-a1-vocab.json",
     "../data/anki-a1-listening.json",
+    "../data/anki-a2-vocab.json",
+    "../data/anki-a2-listening.json",
+    "../data/anki-b1-vocab.json",
+    "../data/anki-b1-listening.json",
   ]);
 
   function buildPayloadFromDeckJson(raw) {
@@ -439,6 +443,10 @@
       const urls = [];
       if (deckId === "deck:a1-vocab-100") urls.push("ingles/data/anki-a1-vocab.json");
       if (deckId === "deck:a1-listening-40") urls.push("ingles/data/anki-a1-listening.json");
+      if (deckId === "deck:a2-vocab-100") urls.push("ingles/data/anki-a2-vocab.json");
+      if (deckId === "deck:a2-listening-40") urls.push("ingles/data/anki-a2-listening.json");
+      if (deckId === "deck:b1-vocab-100") urls.push("ingles/data/anki-b1-vocab.json");
+      if (deckId === "deck:b1-listening-40") urls.push("ingles/data/anki-b1-listening.json");
       for (const card of detail.cards) {
         if (card.audioRef && !String(card.audioRef).startsWith("media:")) {
           const clean = String(card.audioRef).replace(/^\.\.\//, "ingles/");

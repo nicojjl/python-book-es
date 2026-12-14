@@ -1,0 +1,714 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "deckId": "deck:b1-vocab-100",
+  "title": "B1 · Vocabulario intermedio (100 tarjetas)",
+  "description": "Cien palabras de nivel B1 sobre trabajo, estudio, opinión, tecnología y conectores, sin repetir vocabulario de A1 ni A2.",
+  "level": "B1",
+  "modelType": "basic",
+  "author": "Nicolás Silva de la Rivera / LibroInteractivo",
+  "license": "CC BY 4.0",
+  "createdAt": "2026-12-14",
+  "cards": [
+    {
+      "guid": "b1v-001",
+      "level": "B1",
+      "word": "achieve",
+      "meaningEs": "lograr / alcanzar",
+      "example": "She worked hard to achieve her language goals."
+    },
+    {
+      "guid": "b1v-002",
+      "level": "B1",
+      "word": "ambition",
+      "meaningEs": "ambición / meta",
+      "example": "His main ambition is to design renewable energy systems."
+    },
+    {
+      "guid": "b1v-003",
+      "level": "B1",
+      "word": "application",
+      "meaningEs": "postulación / solicitud",
+      "example": "Submit your job application before Friday afternoon."
+    },
+    {
+      "guid": "b1v-004",
+      "level": "B1",
+      "word": "assignment",
+      "meaningEs": "tarea asignada / encargo",
+      "example": "The professor gave us a research assignment on climate."
+    },
+    {
+      "guid": "b1v-005",
+      "level": "B1",
+      "word": "candidate",
+      "meaningEs": "candidato / postulante",
+      "example": "Three candidates were interviewed for the coordinator role."
+    },
+    {
+      "guid": "b1v-006",
+      "level": "B1",
+      "word": "career",
+      "meaningEs": "carrera profesional",
+      "example": "She started her career in journalism after graduating."
+    },
+    {
+      "guid": "b1v-007",
+      "level": "B1",
+      "word": "certificate",
+      "meaningEs": "certificado",
+      "example": "You will receive a digital certificate upon finishing the course."
+    },
+    {
+      "guid": "b1v-008",
+      "level": "B1",
+      "word": "challenge",
+      "meaningEs": "desafío / reto",
+      "example": "Moving to a new city was a big challenge at first."
+    },
+    {
+      "guid": "b1v-009",
+      "level": "B1",
+      "word": "conference",
+      "meaningEs": "conferencia / congreso",
+      "example": "Researchers from twelve countries attended the conference."
+    },
+    {
+      "guid": "b1v-010",
+      "level": "B1",
+      "word": "contract",
+      "meaningEs": "contrato",
+      "example": "Read every clause of the contract before signing."
+    },
+    {
+      "guid": "b1v-011",
+      "level": "B1",
+      "word": "deadline",
+      "meaningEs": "fecha límite / plazo",
+      "example": "We moved the project deadline to next Wednesday."
+    },
+    {
+      "guid": "b1v-012",
+      "level": "B1",
+      "word": "degree",
+      "meaningEs": "título universitario / grado",
+      "example": "He holds a bachelor's degree in civil engineering."
+    },
+    {
+      "guid": "b1v-013",
+      "level": "B1",
+      "word": "department",
+      "meaningEs": "departamento / área",
+      "example": "Contact the human resources department for details."
+    },
+    {
+      "guid": "b1v-014",
+      "level": "B1",
+      "word": "effort",
+      "meaningEs": "esfuerzo",
+      "example": "Learning a skill takes steady daily effort."
+    },
+    {
+      "guid": "b1v-015",
+      "level": "B1",
+      "word": "employee",
+      "meaningEs": "empleado / trabajador",
+      "example": "Every employee has access to the training platform."
+    },
+    {
+      "guid": "b1v-016",
+      "level": "B1",
+      "word": "experience",
+      "meaningEs": "experiencia",
+      "example": "Previous volunteer experience is helpful for this role."
+    },
+    {
+      "guid": "b1v-017",
+      "level": "B1",
+      "word": "goal",
+      "meaningEs": "objetivo / meta",
+      "example": "Set a realistic weekly goal for vocabulary review."
+    },
+    {
+      "guid": "b1v-018",
+      "level": "B1",
+      "word": "interview",
+      "meaningEs": "entrevista",
+      "example": "Prepare two examples of teamwork for the interview."
+    },
+    {
+      "guid": "b1v-019",
+      "level": "B1",
+      "word": "opportunity",
+      "meaningEs": "oportunidad",
+      "example": "This exchange program is a great opportunity to practice."
+    },
+    {
+      "guid": "b1v-020",
+      "level": "B1",
+      "word": "skill",
+      "meaningEs": "habilidad / destreza",
+      "example": "Active listening is a valuable communication skill."
+    },
+    {
+      "guid": "b1v-021",
+      "level": "B1",
+      "word": "agree",
+      "meaningEs": "estar de acuerdo",
+      "example": "I agree with your proposal to simplify the form."
+    },
+    {
+      "guid": "b1v-022",
+      "level": "B1",
+      "word": "apologize",
+      "meaningEs": "disculparse",
+      "example": "He called to apologize for missing the morning session."
+    },
+    {
+      "guid": "b1v-023",
+      "level": "B1",
+      "word": "argue",
+      "meaningEs": "discutir / argumentar",
+      "example": "The article argues that public transport reduces emissions."
+    },
+    {
+      "guid": "b1v-024",
+      "level": "B1",
+      "word": "clarify",
+      "meaningEs": "aclarar",
+      "example": "Could you clarify what you meant in the second paragraph?"
+    },
+    {
+      "guid": "b1v-025",
+      "level": "B1",
+      "word": "comment",
+      "meaningEs": "comentario / comentar",
+      "example": "Several readers left thoughtful comments on the essay."
+    },
+    {
+      "guid": "b1v-026",
+      "level": "B1",
+      "word": "compare",
+      "meaningEs": "comparar",
+      "example": "Compare both schedules before choosing a train."
+    },
+    {
+      "guid": "b1v-027",
+      "level": "B1",
+      "word": "complain",
+      "meaningEs": "quejarse / reclamar",
+      "example": "Customers complained about the slow delivery time."
+    },
+    {
+      "guid": "b1v-028",
+      "level": "B1",
+      "word": "confirm",
+      "meaningEs": "confirmar",
+      "example": "Please confirm your attendance by replying to this email."
+    },
+    {
+      "guid": "b1v-029",
+      "level": "B1",
+      "word": "convince",
+      "meaningEs": "convencer",
+      "example": "The data convinced the committee to fund the pilot."
+    },
+    {
+      "guid": "b1v-030",
+      "level": "B1",
+      "word": "debate",
+      "meaningEs": "debate / debatir",
+      "example": "Students held a lively debate on urban cycling."
+    },
+    {
+      "guid": "b1v-031",
+      "level": "B1",
+      "word": "describe",
+      "meaningEs": "describir",
+      "example": "Describe the main problem in two clear sentences."
+    },
+    {
+      "guid": "b1v-032",
+      "level": "B1",
+      "word": "discuss",
+      "meaningEs": "conversar / analizar",
+      "example": "Let us discuss the budget during tomorrow's call."
+    },
+    {
+      "guid": "b1v-033",
+      "level": "B1",
+      "word": "encourage",
+      "meaningEs": "animar / fomentar",
+      "example": "Good teachers encourage students to ask questions."
+    },
+    {
+      "guid": "b1v-034",
+      "level": "B1",
+      "word": "mention",
+      "meaningEs": "mencionar",
+      "example": "Did she mention when the repair technician will arrive?"
+    },
+    {
+      "guid": "b1v-035",
+      "level": "B1",
+      "word": "opinion",
+      "meaningEs": "opinión",
+      "example": "In my opinion, shorter lessons are easier to review."
+    },
+    {
+      "guid": "b1v-036",
+      "level": "B1",
+      "word": "persuade",
+      "meaningEs": "persuadir",
+      "example": "They tried to persuade him to join the hiking club."
+    },
+    {
+      "guid": "b1v-037",
+      "level": "B1",
+      "word": "predict",
+      "meaningEs": "predecir / pronosticar",
+      "example": "Economists predict steady growth over the next quarter."
+    },
+    {
+      "guid": "b1v-038",
+      "level": "B1",
+      "word": "recommend",
+      "meaningEs": "recomendar",
+      "example": "I strongly recommend backing up your files weekly."
+    },
+    {
+      "guid": "b1v-039",
+      "level": "B1",
+      "word": "suggest",
+      "meaningEs": "sugerir",
+      "example": "I suggest taking notes while listening to the recording."
+    },
+    {
+      "guid": "b1v-040",
+      "level": "B1",
+      "word": "warn",
+      "meaningEs": "advertir / avisar",
+      "example": "The sign warns drivers about sharp curves ahead."
+    },
+    {
+      "guid": "b1v-041",
+      "level": "B1",
+      "word": "advantage",
+      "meaningEs": "ventaja",
+      "example": "Working remotely has the advantage of saving commute time."
+    },
+    {
+      "guid": "b1v-042",
+      "level": "B1",
+      "word": "affordable",
+      "meaningEs": "asequible / accesible",
+      "example": "The city needs more affordable housing near transit."
+    },
+    {
+      "guid": "b1v-043",
+      "level": "B1",
+      "word": "average",
+      "meaningEs": "promedio",
+      "example": "The average temperature in January is twenty-four degrees."
+    },
+    {
+      "guid": "b1v-044",
+      "level": "B1",
+      "word": "benefit",
+      "meaningEs": "beneficio",
+      "example": "Regular walking brings clear benefits to sleep quality."
+    },
+    {
+      "guid": "b1v-045",
+      "level": "B1",
+      "word": "community",
+      "meaningEs": "comunidad",
+      "example": "Our local community organized a neighborhood book swap."
+    },
+    {
+      "guid": "b1v-046",
+      "level": "B1",
+      "word": "convenient",
+      "meaningEs": "conveniente / práctico",
+      "example": "Having a grocery store downstairs is very convenient."
+    },
+    {
+      "guid": "b1v-047",
+      "level": "B1",
+      "word": "culture",
+      "meaningEs": "cultura",
+      "example": "Music is an essential part of Chilean culture."
+    },
+    {
+      "guid": "b1v-048",
+      "level": "B1",
+      "word": "customer",
+      "meaningEs": "cliente",
+      "example": "The store offers free repairs for regular customers."
+    },
+    {
+      "guid": "b1v-049",
+      "level": "B1",
+      "word": "device",
+      "meaningEs": "dispositivo",
+      "example": "Update the software on your device before traveling."
+    },
+    {
+      "guid": "b1v-050",
+      "level": "B1",
+      "word": "digital",
+      "meaningEs": "digital",
+      "example": "Digital textbooks are lighter to carry than printed ones."
+    },
+    {
+      "guid": "b1v-051",
+      "level": "B1",
+      "word": "environment",
+      "meaningEs": "medioambiente / entorno",
+      "example": "Recycling helps protect the local environment."
+    },
+    {
+      "guid": "b1v-052",
+      "level": "B1",
+      "word": "equipment",
+      "meaningEs": "equipamiento / equipo",
+      "example": "Check the camping equipment before leaving town."
+    },
+    {
+      "guid": "b1v-053",
+      "level": "B1",
+      "word": "feature",
+      "meaningEs": "característica / función",
+      "example": "The offline mode is my favorite feature of the app."
+    },
+    {
+      "guid": "b1v-054",
+      "level": "B1",
+      "word": "government",
+      "meaningEs": "gobierno",
+      "example": "The local government funded two new bike lanes."
+    },
+    {
+      "guid": "b1v-055",
+      "level": "B1",
+      "word": "industry",
+      "meaningEs": "industria",
+      "example": "The solar energy industry has grown rapidly."
+    },
+    {
+      "guid": "b1v-056",
+      "level": "B1",
+      "word": "information",
+      "meaningEs": "información",
+      "example": "Verify the information using official sources."
+    },
+    {
+      "guid": "b1v-057",
+      "level": "B1",
+      "word": "internet",
+      "meaningEs": "internet",
+      "example": "Public libraries provide free internet access."
+    },
+    {
+      "guid": "b1v-058",
+      "level": "B1",
+      "word": "population",
+      "meaningEs": "población",
+      "example": "The town's population doubled over twenty years."
+    },
+    {
+      "guid": "b1v-059",
+      "level": "B1",
+      "word": "privacy",
+      "meaningEs": "privacidad",
+      "example": "Protect your privacy by keeping backups encrypted."
+    },
+    {
+      "guid": "b1v-060",
+      "level": "B1",
+      "word": "solution",
+      "meaningEs": "solución",
+      "example": "We found a simple solution to the storage issue."
+    },
+    {
+      "guid": "b1v-061",
+      "level": "B1",
+      "word": "adapt",
+      "meaningEs": "adaptarse / adaptar",
+      "example": "It took a few weeks to adapt to the colder climate."
+    },
+    {
+      "guid": "b1v-062",
+      "level": "B1",
+      "word": "afford",
+      "meaningEs": "costearse / permitirse",
+      "example": "They could not afford a larger apartment downtown."
+    },
+    {
+      "guid": "b1v-063",
+      "level": "B1",
+      "word": "avoid",
+      "meaningEs": "evitar",
+      "example": "Leave early to avoid rush-hour traffic."
+    },
+    {
+      "guid": "b1v-064",
+      "level": "B1",
+      "word": "behave",
+      "meaningEs": "comportarse",
+      "example": "The dog knows how to behave calmly in crowded places."
+    },
+    {
+      "guid": "b1v-065",
+      "level": "B1",
+      "word": "cancel",
+      "meaningEs": "cancelar",
+      "example": "They had to cancel the outdoor concert due to rain."
+    },
+    {
+      "guid": "b1v-066",
+      "level": "B1",
+      "word": "celebrate",
+      "meaningEs": "celebrar",
+      "example": "We gathered at home to celebrate her graduation."
+    },
+    {
+      "guid": "b1v-067",
+      "level": "B1",
+      "word": "collect",
+      "meaningEs": "coleccionar / recolectar",
+      "example": "Volunteers collect old coats every autumn."
+    },
+    {
+      "guid": "b1v-068",
+      "level": "B1",
+      "word": "concentrate",
+      "meaningEs": "concentrarse",
+      "example": "Turn off notifications so you can concentrate."
+    },
+    {
+      "guid": "b1v-069",
+      "level": "B1",
+      "word": "connect",
+      "meaningEs": "conectar",
+      "example": "This cable connects the monitor to the laptop."
+    },
+    {
+      "guid": "b1v-070",
+      "level": "B1",
+      "word": "create",
+      "meaningEs": "crear",
+      "example": "She created a study schedule for the whole semester."
+    },
+    {
+      "guid": "b1v-071",
+      "level": "B1",
+      "word": "deliver",
+      "meaningEs": "entregar / repartir",
+      "example": "The courier will deliver the parcel before noon."
+    },
+    {
+      "guid": "b1v-072",
+      "level": "B1",
+      "word": "depend",
+      "meaningEs": "depender",
+      "example": "Our weekend plans depend on the mountain weather."
+    },
+    {
+      "guid": "b1v-073",
+      "level": "B1",
+      "word": "develop",
+      "meaningEs": "desarrollar",
+      "example": "The team developed a faster method for sorting files."
+    },
+    {
+      "guid": "b1v-074",
+      "level": "B1",
+      "word": "discover",
+      "meaningEs": "descubrir",
+      "example": "We discovered a quiet trail behind the lake."
+    },
+    {
+      "guid": "b1v-075",
+      "level": "B1",
+      "word": "improve",
+      "meaningEs": "mejorar",
+      "example": "Reading aloud every day will improve your fluency."
+    },
+    {
+      "guid": "b1v-076",
+      "level": "B1",
+      "word": "include",
+      "meaningEs": "incluir",
+      "example": "Does the ticket price include museum entry?"
+    },
+    {
+      "guid": "b1v-077",
+      "level": "B1",
+      "word": "manage",
+      "meaningEs": "gestionar / lograr",
+      "example": "She managed to finish all forty cards in ten minutes."
+    },
+    {
+      "guid": "b1v-078",
+      "level": "B1",
+      "word": "organize",
+      "meaningEs": "organizar",
+      "example": "Let us organize the folders by topic and date."
+    },
+    {
+      "guid": "b1v-079",
+      "level": "B1",
+      "word": "protect",
+      "meaningEs": "proteger",
+      "example": "Sunscreen helps protect your skin at high altitude."
+    },
+    {
+      "guid": "b1v-080",
+      "level": "B1",
+      "word": "reduce",
+      "meaningEs": "reducir",
+      "example": "Turning off unused lights helps reduce energy use."
+    },
+    {
+      "guid": "b1v-081",
+      "level": "B1",
+      "word": "accurate",
+      "meaningEs": "preciso / exacto",
+      "example": "Make sure the translation is accurate and natural."
+    },
+    {
+      "guid": "b1v-082",
+      "level": "B1",
+      "word": "although",
+      "meaningEs": "aunque",
+      "example": "Although it was raining, we walked to the station."
+    },
+    {
+      "guid": "b1v-083",
+      "level": "B1",
+      "word": "anxious",
+      "meaningEs": "ansioso / inquieto",
+      "example": "He felt anxious before giving his first presentation."
+    },
+    {
+      "guid": "b1v-084",
+      "level": "B1",
+      "word": "confident",
+      "meaningEs": "seguro / confiado",
+      "example": "Practice made her feel more confident speaking English."
+    },
+    {
+      "guid": "b1v-085",
+      "level": "B1",
+      "word": "curious",
+      "meaningEs": "curioso / con curiosidad",
+      "example": "Children are naturally curious about how machines work."
+    },
+    {
+      "guid": "b1v-086",
+      "level": "B1",
+      "word": "efficient",
+      "meaningEs": "eficiente",
+      "example": "Spaced repetition is an efficient way to retain words."
+    },
+    {
+      "guid": "b1v-087",
+      "level": "B1",
+      "word": "essential",
+      "meaningEs": "esencial / imprescindible",
+      "example": "Backup copies are essential before updating any system."
+    },
+    {
+      "guid": "b1v-088",
+      "level": "B1",
+      "word": "familiar",
+      "meaningEs": "familiar / conocido",
+      "example": "That melody sounds familiar, though I forgot its name."
+    },
+    {
+      "guid": "b1v-089",
+      "level": "B1",
+      "word": "flexible",
+      "meaningEs": "flexible",
+      "example": "Our study group has a flexible schedule on Fridays."
+    },
+    {
+      "guid": "b1v-090",
+      "level": "B1",
+      "word": "however",
+      "meaningEs": "sin embargo",
+      "example": "The test was long; however, most students finished early."
+    },
+    {
+      "guid": "b1v-091",
+      "level": "B1",
+      "word": "independent",
+      "meaningEs": "independiente",
+      "example": "Independent learners review their own mistakes."
+    },
+    {
+      "guid": "b1v-092",
+      "level": "B1",
+      "word": "instead",
+      "meaningEs": "en cambio / en su lugar",
+      "example": "Let us take the train instead of driving today."
+    },
+    {
+      "guid": "b1v-093",
+      "level": "B1",
+      "word": "necessary",
+      "meaningEs": "necesario",
+      "example": "Is it necessary to bring an ID card to the exam?"
+    },
+    {
+      "guid": "b1v-094",
+      "level": "B1",
+      "word": "obvious",
+      "meaningEs": "obvio / evidente",
+      "example": "The typo was obvious once we read the line aloud."
+    },
+    {
+      "guid": "b1v-095",
+      "level": "B1",
+      "word": "patient",
+      "meaningEs": "paciente",
+      "example": "Be patient with yourself when learning a new grammar rule."
+    },
+    {
+      "guid": "b1v-096",
+      "level": "B1",
+      "word": "possible",
+      "meaningEs": "posible",
+      "example": "Is it possible to reschedule the call for Thursday?"
+    },
+    {
+      "guid": "b1v-097",
+      "level": "B1",
+      "word": "practical",
+      "meaningEs": "práctico / útil",
+      "example": "She prefers practical examples over abstract rules."
+    },
+    {
+      "guid": "b1v-098",
+      "level": "B1",
+      "word": "reliable",
+      "meaningEs": "confiable / fiable",
+      "example": "We need a reliable internet connection for the workshop."
+    },
+    {
+      "guid": "b1v-099",
+      "level": "B1",
+      "word": "therefore",
+      "meaningEs": "por lo tanto",
+      "example": "The bridge is closed; therefore, we must take another route."
+    },
+    {
+      "guid": "b1v-100",
+      "level": "B1",
+      "word": "valuable",
+      "meaningEs": "valioso / útil",
+      "example": "Your feedback was valuable for improving the guide."
+    }
+  ]
+}

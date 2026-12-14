@@ -1,0 +1,436 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "deckId": "deck:b1-listening-40",
+  "title": "B1 · Listening intermedio (40 tarjetas)",
+  "description": "Cuarenta oraciones de nivel B1 con conectores, condicionales y vocabulario intermedio para escuchar y transcribir.",
+  "level": "B1",
+  "modelType": "listening",
+  "author": "Nicolás Silva de la Rivera / LibroInteractivo",
+  "license": "CC BY 4.0",
+  "createdAt": "2026-12-14",
+  "audioLicenseStatus": "pending_tts_approval",
+  "cards": [
+    {
+      "guid": "b1l-001",
+      "level": "B1",
+      "target": "Although the deadline was tight, we managed to submit the report on time.",
+      "acceptedAnswers": [
+        "Although the deadline was tight, we managed to submit the report on time."
+      ],
+      "translationEs": "Aunque el plazo era ajustado, logramos entregar el informe a tiempo.",
+      "audioRef": "../assets/audio/anki-b1-listening/b1l-001.mp3"
+    },
+    {
+      "guid": "b1l-002",
+      "level": "B1",
+      "target": "I'd appreciate it if you could clarify the second part of the contract.",
+      "acceptedAnswers": [
+        "I'd appreciate it if you could clarify the second part of the contract.",
+        "I would appreciate it if you could clarify the second part of the contract."
+      ],
+      "translationEs": "Te agradecería si pudieras aclarar la segunda parte del contrato.",
+      "audioRef": "../assets/audio/anki-b1-listening/b1l-002.mp3"
+    },
+    {
+      "guid": "b1l-003",
+      "level": "B1",
+      "target": "She's been developing a practical tool to organize her study notes.",
+      "acceptedAnswers": [
+        "She's been developing a practical tool to organize her study notes.",
+        "She has been developing a practical tool to organize her study notes."
+      ],
+      "translationEs": "Ella ha estado desarrollando una herramienta práctica para organizar sus apuntes.",
+      "audioRef": "../assets/audio/anki-b1-listening/b1l-003.mp3"
+    },
+    {
+      "guid": "b1l-004",
+      "level": "B1",
+      "target": "We couldn't afford to rent an office downtown, so we worked remotely.",
+      "acceptedAnswers": [
+        "We couldn't afford to rent an office downtown, so we worked remotely.",
+        "We could not afford to rent an office downtown, so we worked remotely."
+      ],
+      "translationEs": "No podíamos costear arrendar una oficina en el centro, así que trabajamos de forma remota.",
+      "audioRef": "../assets/audio/anki-b1-listening/b1l-004.mp3"
+    },
+    {
+      "guid": "b1l-005",
+      "level": "B1",
+      "target": "Do you happen to know whether the conference starts at nine or ten?",
+      "acceptedAnswers": [
+        "Do you happen to know whether the conference starts at nine or ten?",
+        "Do you happen to know whether the conference starts at 9 or 10?"
+      ],
+      "translationEs": "¿Sabes por casualidad si la conferencia empieza a las nueve o a las diez?",
+      "audioRef": "../assets/audio/anki-b1-listening/b1l-005.mp3"
+    },
+    {
+      "guid": "b1l-006",
+      "level": "B1",
+      "target": "They decided to cancel the outdoor workshop because of the strong wind.",
+      "acceptedAnswers": [
+        "They decided to cancel the outdoor workshop because of the strong wind."
+      ],
+      "translationEs": "Decidieron cancelar el taller al aire libre debido al viento fuerte.",
+      "audioRef": "../assets/audio/anki-b1-listening/b1l-006.mp3"
+    },
+    {
+      "guid": "b1l-007",
+      "level": "B1",
+      "target": "If we leave twenty minutes earlier, we'll avoid the worst traffic.",
+      "acceptedAnswers": [
+        "If we leave twenty minutes earlier, we'll avoid the worst traffic.",
+        "If we leave twenty minutes earlier, we will avoid the worst traffic.",
+        "If we leave 20 minutes earlier, we'll avoid the worst traffic."
+      ],
+      "translationEs": "Si salimos veinte minutos antes, evitaremos el peor tráfico.",
+      "audioRef": "../assets/audio/anki-b1-listening/b1l-007.mp3"
+    },
+    {
+      "guid": "b1l-008",
+      "level": "B1",
+      "target": "He apologized for forgetting to attach the updated schedule.",
+      "acceptedAnswers": [
+        "He apologized for forgetting to attach the updated schedule."
+      ],
+      "translationEs": "Se disculpó por olvidar adjuntar el horario actualizado.",
+      "audioRef": "../assets/audio/anki-b1-listening/b1l-008.mp3"
+    },
+    {
+      "guid": "b1l-009",
+      "level": "B1",
+      "target": "Taking short breaks helps you concentrate better during long study sessions.",
+      "acceptedAnswers": [
+        "Taking short breaks helps you concentrate better during long study sessions."
+      ],
+      "translationEs": "Tomar pausas cortas te ayuda a concentrarte mejor durante sesiones largas de estudio.",
+      "audioRef": "../assets/audio/anki-b1-listening/b1l-009.mp3"
+    },
+    {
+      "guid": "b1l-010",
+      "level": "B1",
+      "target": "The committee wasn't convinced until they reviewed the independent survey.",
+      "acceptedAnswers": [
+        "The committee wasn't convinced until they reviewed the independent survey.",
+        "The committee was not convinced until they reviewed the independent survey."
+      ],
+      "translationEs": "El comité no quedó convencido hasta que revisó la encuesta independiente.",
+      "audioRef": "../assets/audio/anki-b1-listening/b1l-010.mp3"
+    },
+    {
+      "guid": "b1l-011",
+      "level": "B1",
+      "target": "Would you recommend taking the coastal road instead of the highway?",
+      "acceptedAnswers": [
+        "Would you recommend taking the coastal road instead of the highway?"
+      ],
+      "translationEs": "¿Recomendarías tomar el camino costero en lugar de la autopista?",
+      "audioRef": "../assets/audio/anki-b1-listening/b1l-011.mp3"
+    },
+    {
+      "guid": "b1l-012",
+      "level": "B1",
+      "target": "It's essential to verify the source before sharing any news online.",
+      "acceptedAnswers": [
+        "It's essential to verify the source before sharing any news online.",
+        "It is essential to verify the source before sharing any news online."
+      ],
+      "translationEs": "Es esencial verificar la fuente antes de compartir cualquier noticia en línea.",
+      "audioRef": "../assets/audio/anki-b1-listening/b1l-012.mp3"
+    },
+    {
+      "guid": "b1l-013",
+      "level": "B1",
+      "target": "We're looking for a reliable candidate with experience in customer support.",
+      "acceptedAnswers": [
+        "We're looking for a reliable candidate with experience in customer support.",
+        "We are looking for a reliable candidate with experience in customer support."
+      ],
+      "translationEs": "Buscamos una persona postulante confiable con experiencia en soporte al cliente.",
+      "audioRef": "../assets/audio/anki-b1-listening/b1l-013.mp3"
+    },
+    {
+      "guid": "b1l-014",
+      "level": "B1",
+      "target": "Once you get familiar with the layout, the app feels very intuitive.",
+      "acceptedAnswers": [
+        "Once you get familiar with the layout, the app feels very intuitive."
+      ],
+      "translationEs": "Una vez que te familiarizas con el diseño, la aplicación resulta muy intuitiva.",
+      "audioRef": "../assets/audio/anki-b1-listening/b1l-014.mp3"
+    },
+    {
+      "guid": "b1l-015",
+      "level": "B1",
+      "target": "I'm not sure whether this cable connects directly to the older monitor.",
+      "acceptedAnswers": [
+        "I'm not sure whether this cable connects directly to the older monitor.",
+        "I am not sure whether this cable connects directly to the older monitor."
+      ],
+      "translationEs": "No estoy seguro de si este cable se conecta directamente al monitor antiguo.",
+      "audioRef": "../assets/audio/anki-b1-listening/b1l-015.mp3"
+    },
+    {
+      "guid": "b1l-016",
+      "level": "B1",
+      "target": "Please confirm your attendance so we can prepare enough printed copies.",
+      "acceptedAnswers": [
+        "Please confirm your attendance so we can prepare enough printed copies."
+      ],
+      "translationEs": "Por favor confirma tu asistencia para que podamos preparar suficientes copias impresas.",
+      "audioRef": "../assets/audio/anki-b1-listening/b1l-016.mp3"
+    },
+    {
+      "guid": "b1l-017",
+      "level": "B1",
+      "target": "The new library feature lets students download decks for offline review.",
+      "acceptedAnswers": [
+        "The new library feature lets students download decks for offline review."
+      ],
+      "translationEs": "La nueva función de la biblioteca permite a los estudiantes descargar mazos para repasar sin conexión.",
+      "audioRef": "../assets/audio/anki-b1-listening/b1l-017.mp3"
+    },
+    {
+      "guid": "b1l-018",
+      "level": "B1",
+      "target": "However tired she felt, she still reviewed twenty flashcards before bed.",
+      "acceptedAnswers": [
+        "However tired she felt, she still reviewed twenty flashcards before bed.",
+        "However tired she felt, she still reviewed 20 flashcards before bed."
+      ],
+      "translationEs": "Por muy cansada que se sintiera, igual repasó veinte tarjetas antes de dormir.",
+      "audioRef": "../assets/audio/anki-b1-listening/b1l-018.mp3"
+    },
+    {
+      "guid": "b1l-019",
+      "level": "B1",
+      "target": "Our neighborhood community is organizing a repair café next Saturday.",
+      "acceptedAnswers": [
+        "Our neighborhood community is organizing a repair café next Saturday.",
+        "Our neighborhood community is organizing a repair cafe next Saturday."
+      ],
+      "translationEs": "Nuestra comunidad vecinal está organizando un taller de reparaciones el próximo sábado.",
+      "audioRef": "../assets/audio/anki-b1-listening/b1l-019.mp3"
+    },
+    {
+      "guid": "b1l-020",
+      "level": "B1",
+      "target": "You don't need expensive equipment to record clear audio at home.",
+      "acceptedAnswers": [
+        "You don't need expensive equipment to record clear audio at home.",
+        "You do not need expensive equipment to record clear audio at home."
+      ],
+      "translationEs": "No necesitas equipo caro para grabar audio claro en casa.",
+      "audioRef": "../assets/audio/anki-b1-listening/b1l-020.mp3"
+    },
+    {
+      "guid": "b1l-021",
+      "level": "B1",
+      "target": "He's gained a lot of confidence since he started practicing every morning.",
+      "acceptedAnswers": [
+        "He's gained a lot of confidence since he started practicing every morning.",
+        "He has gained a lot of confidence since he started practicing every morning."
+      ],
+      "translationEs": "Él ha ganado mucha confianza desde que empezó a practicar cada mañana.",
+      "audioRef": "../assets/audio/anki-b1-listening/b1l-021.mp3"
+    },
+    {
+      "guid": "b1l-022",
+      "level": "B1",
+      "target": "Could you remind me why the delivery was postponed until Thursday?",
+      "acceptedAnswers": [
+        "Could you remind me why the delivery was postponed until Thursday?"
+      ],
+      "translationEs": "¿Podrías recordarme por qué se pospuso la entrega hasta el jueves?",
+      "audioRef": "../assets/audio/anki-b1-listening/b1l-022.mp3"
+    },
+    {
+      "guid": "b1l-023",
+      "level": "B1",
+      "target": "Scientists predict that solar power will become even more affordable.",
+      "acceptedAnswers": [
+        "Scientists predict that solar power will become even more affordable."
+      ],
+      "translationEs": "Los científicos pronostican que la energía solar será aún más asequible.",
+      "audioRef": "../assets/audio/anki-b1-listening/b1l-023.mp3"
+    },
+    {
+      "guid": "b1l-024",
+      "level": "B1",
+      "target": "I'd rather compare three options carefully before making a final decision.",
+      "acceptedAnswers": [
+        "I'd rather compare three options carefully before making a final decision.",
+        "I would rather compare three options carefully before making a final decision."
+      ],
+      "translationEs": "Prefiero comparar tres opciones con cuidado antes de tomar una decisión final.",
+      "audioRef": "../assets/audio/anki-b1-listening/b1l-024.mp3"
+    },
+    {
+      "guid": "b1l-025",
+      "level": "B1",
+      "target": "Turning off unused notifications is a simple way to reduce distractions.",
+      "acceptedAnswers": [
+        "Turning off unused notifications is a simple way to reduce distractions."
+      ],
+      "translationEs": "Desactivar notificaciones innecesarias es una forma simple de reducir distracciones.",
+      "audioRef": "../assets/audio/anki-b1-listening/b1l-025.mp3"
+    },
+    {
+      "guid": "b1l-026",
+      "level": "B1",
+      "target": "They've already adapted the course materials for mobile screens.",
+      "acceptedAnswers": [
+        "They've already adapted the course materials for mobile screens.",
+        "They have already adapted the course materials for mobile screens."
+      ],
+      "translationEs": "Ya han adaptado los materiales del curso para pantallas móviles.",
+      "audioRef": "../assets/audio/anki-b1-listening/b1l-026.mp3"
+    },
+    {
+      "guid": "b1l-027",
+      "level": "B1",
+      "target": "Make sure the backup file includes all your recent progress.",
+      "acceptedAnswers": [
+        "Make sure the backup file includes all your recent progress."
+      ],
+      "translationEs": "Asegúrate de que el archivo de respaldo incluya todo tu progreso reciente.",
+      "audioRef": "../assets/audio/anki-b1-listening/b1l-027.mp3"
+    },
+    {
+      "guid": "b1l-028",
+      "level": "B1",
+      "target": "In my opinion, honest feedback is more valuable than polite praise.",
+      "acceptedAnswers": [
+        "In my opinion, honest feedback is more valuable than polite praise."
+      ],
+      "translationEs": "En mi opinión, una retroalimentación honesta es más valiosa que un elogio cortés.",
+      "audioRef": "../assets/audio/anki-b1-listening/b1l-028.mp3"
+    },
+    {
+      "guid": "b1l-029",
+      "level": "B1",
+      "target": "She felt a bit anxious before the interview, yet everything went smoothly.",
+      "acceptedAnswers": [
+        "She felt a bit anxious before the interview, yet everything went smoothly."
+      ],
+      "translationEs": "Se sintió un poco ansiosa antes de la entrevista, pero todo salió bien.",
+      "audioRef": "../assets/audio/anki-b1-listening/b1l-029.mp3"
+    },
+    {
+      "guid": "b1l-030",
+      "level": "B1",
+      "target": "Does the museum ticket include access to the temporary photo exhibition?",
+      "acceptedAnswers": [
+        "Does the museum ticket include access to the temporary photo exhibition?"
+      ],
+      "translationEs": "¿La entrada al museo incluye acceso a la exposición temporal de fotografía?",
+      "audioRef": "../assets/audio/anki-b1-listening/b1l-030.mp3"
+    },
+    {
+      "guid": "b1l-031",
+      "level": "B1",
+      "target": "We'll have to depend on public transport while the car is being repaired.",
+      "acceptedAnswers": [
+        "We'll have to depend on public transport while the car is being repaired.",
+        "We will have to depend on public transport while the car is being repaired."
+      ],
+      "translationEs": "Tendremos que depender del transporte público mientras reparan el auto.",
+      "audioRef": "../assets/audio/anki-b1-listening/b1l-031.mp3"
+    },
+    {
+      "guid": "b1l-032",
+      "level": "B1",
+      "target": "He warned us that the mountain trail gets slippery after heavy rain.",
+      "acceptedAnswers": [
+        "He warned us that the mountain trail gets slippery after heavy rain."
+      ],
+      "translationEs": "Nos advirtió que el sendero de montaña se vuelve resbaladizo después de lluvia fuerte.",
+      "audioRef": "../assets/audio/anki-b1-listening/b1l-032.mp3"
+    },
+    {
+      "guid": "b1l-033",
+      "level": "B1",
+      "target": "Learning from real examples is often more efficient than memorizing rules.",
+      "acceptedAnswers": [
+        "Learning from real examples is often more efficient than memorizing rules."
+      ],
+      "translationEs": "Aprender con ejemplos reales suele ser más eficiente que memorizar reglas.",
+      "audioRef": "../assets/audio/anki-b1-listening/b1l-033.mp3"
+    },
+    {
+      "guid": "b1l-034",
+      "level": "B1",
+      "target": "I wasn't expecting such an immediate response from the support team.",
+      "acceptedAnswers": [
+        "I wasn't expecting such an immediate response from the support team.",
+        "I was not expecting such an immediate response from the support team."
+      ],
+      "translationEs": "No esperaba una respuesta tan inmediata del equipo de soporte.",
+      "audioRef": "../assets/audio/anki-b1-listening/b1l-034.mp3"
+    },
+    {
+      "guid": "b1l-035",
+      "level": "B1",
+      "target": "Let's discuss the main advantages of keeping all data stored locally.",
+      "acceptedAnswers": [
+        "Let's discuss the main advantages of keeping all data stored locally.",
+        "Let us discuss the main advantages of keeping all data stored locally."
+      ],
+      "translationEs": "Analicemos las principales ventajas de mantener todos los datos guardados localmente.",
+      "audioRef": "../assets/audio/anki-b1-listening/b1l-035.mp3"
+    },
+    {
+      "guid": "b1l-036",
+      "level": "B1",
+      "target": "The average commute here takes about thirty-five minutes by train.",
+      "acceptedAnswers": [
+        "The average commute here takes about thirty-five minutes by train.",
+        "The average commute here takes about 35 minutes by train."
+      ],
+      "translationEs": "El trayecto promedio aquí toma unos treinta y cinco minutos en tren.",
+      "audioRef": "../assets/audio/anki-b1-listening/b1l-036.mp3"
+    },
+    {
+      "guid": "b1l-037",
+      "level": "B1",
+      "target": "She encouraged her colleagues to share their ideas during the debate.",
+      "acceptedAnswers": [
+        "She encouraged her colleagues to share their ideas during the debate."
+      ],
+      "translationEs": "Ella animó a sus colegas a compartir sus ideas durante el debate.",
+      "audioRef": "../assets/audio/anki-b1-listening/b1l-037.mp3"
+    },
+    {
+      "guid": "b1l-038",
+      "level": "B1",
+      "target": "Therefore, we should double-check the figures before publishing the summary.",
+      "acceptedAnswers": [
+        "Therefore, we should double-check the figures before publishing the summary."
+      ],
+      "translationEs": "Por lo tanto, deberíamos revisar dos veces las cifras antes de publicar el resumen.",
+      "audioRef": "../assets/audio/anki-b1-listening/b1l-038.mp3"
+    },
+    {
+      "guid": "b1l-039",
+      "level": "B1",
+      "target": "I'm curious to see how this new method improves long-term retention.",
+      "acceptedAnswers": [
+        "I'm curious to see how this new method improves long-term retention.",
+        "I am curious to see how this new method improves long-term retention."
+      ],
+      "translationEs": "Tengo curiosidad por ver cómo este nuevo método mejora la retención a largo plazo.",
+      "audioRef": "../assets/audio/anki-b1-listening/b1l-039.mp3"
+    },
+    {
+      "guid": "b1l-040",
+      "level": "B1",
+      "target": "Thank you for your patience while we resolved the connection issue.",
+      "acceptedAnswers": [
+        "Thank you for your patience while we resolved the connection issue."
+      ],
+      "translationEs": "Gracias por tu paciencia mientras resolvíamos el problema de conexión.",
+      "audioRef": "../assets/audio/anki-b1-listening/b1l-040.mp3"
+    }
+  ]
+}
