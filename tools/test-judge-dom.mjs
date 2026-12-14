@@ -168,11 +168,19 @@ sandbox.window = sandbox;
 sandbox.window.dispatchEvent = () => {};
 sandbox.navigator = { clipboard: { writeText: async () => {} } };
 
+const markupSandbox = { window: {} };
+vm.runInNewContext(fs.readFileSync(path.join(ROOT, "js/highlighter.js"), "utf8"), markupSandbox);
+sandbox.PyBook.html = markupSandbox.window.PyBook.html;
+
 // Cargar hints-logic.js y judge.js en el sandbox
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, "js/hints-logic.js"), "utf8"), sandbox, { filename: "js/hints-logic.js" });
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, "js/judge.js"), "utf8"), sandbox, { filename: "js/judge.js" });
 
+ex.hints = [{ level: 1, text: "Usa <code>with</code> <img src=x>" }];
 sandbox.PyBook.enhanceExerciseJudges();
+await hintBtn.click();
+assert.match(String(hintsList.innerHTML), /Usa <code>with<\/code> &lt;img/);
+assert.doesNotMatch(String(hintsList.innerHTML), /\[object Object\]|<img/);
 assert.ok(mount.innerHTML.includes("pset-badge"), "Debe renderizar .pset-badge");
 assert.ok(mount.innerHTML.includes("design-guide-box"), "Debe renderizar .design-guide-box");
 

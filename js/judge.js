@@ -375,7 +375,7 @@
       const hiddenCount = allTests.filter((t) => t && t.hidden).length;
       const isPset = Boolean(ex.pset) || allTests.length >= 8;
       const designSteps = Array.isArray(ex.designSteps) ? ex.designSteps : [];
-      const hints = Array.isArray(ex.hints) ? ex.hints : [];
+      const hints = hl.normalizeHints(ex.hints);
       const hasHints = hints.length > 0;
       const isMulti = Boolean(ex.starterFiles && typeof ex.starterFiles === "object");
       const fileNames = isMulti ? Object.keys(ex.starterFiles) : [ex.filename || "ejercicio.py"];
@@ -541,10 +541,8 @@
 
         if (hintsListEl) {
           hintsListEl.classList.toggle("hidden", used === 0);
-          hintsListEl.innerHTML = hints
-            .slice(0, used)
-            .map((h) => `<li>${h}</li>`)
-            .join("");
+          const { html } = PyBook;
+          hintsListEl.innerHTML = html`${hints.slice(0, used).map(text => html`<li>${html.exerciseText(text)}</li>`)}`;
         }
         if (hintBtn) {
           hintBtn.textContent = used < hints.length

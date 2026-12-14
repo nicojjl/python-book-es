@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "1d5f0a80b0";
+const CACHE_VERSION = "75fdeac89a";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -53,7 +53,7 @@ const PRECACHE_SHELL = [
   "data/certamenes/mportafolio.js",
   "data/certamenes/mweb.js",
   "data/glossary.json",
-  "data/manifest.js?v=902c3fc9",
+  "data/manifest.js?v=67fd4d0b",
   "index.html",
   "js/app/certamen.js?v=6f159c1d",
   "js/app/html.js?v=0f1fdb13",
@@ -570,9 +570,9 @@ const OFFLINE_DATA_ASSETS = [
   "js/eval.js?v=dc6c5f5c",
   "js/glossary.js?v=70344122",
   "js/highlighter.js?v=2a7ae9d8",
-  "js/hints-logic.js?v=6bbbc890",
+  "js/hints-logic.js?v=94784687",
   "js/ingles-route.js?v=c6a6f638",
-  "js/judge.js?v=4600c239",
+  "js/judge.js?v=bd020482",
   "js/pomodoro/logic.js?v=e36e9af0",
   "js/pomodoro/ui.js?v=ff775002",
   "js/pyodide.js?v=1abaffb8",
