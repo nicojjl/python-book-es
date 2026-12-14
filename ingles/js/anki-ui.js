@@ -8,11 +8,12 @@
     module.exports = factory(
       require("./anki-db.js"),
       require("./anki-scheduler.js"),
-      null
+      null,
+      require("./anki-sanitizer.js")
     );
   } else {
     const ReadBook = (root.ReadBook = root.ReadBook || {});
-    ReadBook.ankiUI = factory(ReadBook.ankiDB, ReadBook.ankiScheduler, ReadBook.storage);
+    ReadBook.ankiUI = factory(ReadBook.ankiDB, ReadBook.ankiScheduler, ReadBook.storage, ReadBook.ankiSanitizer);
     if (root.document && root.document.readyState === "loading") {
       root.document.addEventListener("DOMContentLoaded", () => {
         if (root.document.getElementById("anki-app")) {
@@ -33,7 +34,7 @@
       });
     }
   }
-})(typeof self !== "undefined" ? self : this, function (ankiDB, ankiScheduler, defaultStorage) {
+})(typeof self !== "undefined" ? self : this, function (ankiDB, ankiScheduler, defaultStorage, ankiSanitizer) {
   "use strict";
 
   const DEMO_DECK_ID = "deck:demo-a1-10";
@@ -157,8 +158,13 @@
 
   function renderSafeRichContent(doc, win, html, mediaUrlMap, className) {
     const container = doc.createElement("div");
-    container.className = className ? `anki-card-content ${className}` : "anki-card-content";
-    const text = String(html || "");
+    container.className = className
+      ? `anki-card-content anki-card-sandbox ${className}`
+      : "anki-card-content anki-card-sandbox";
+    const text =
+      ankiSanitizer && typeof ankiSanitizer.sanitizeHtml === "function"
+        ? ankiSanitizer.sanitizeHtml(String(html || ""))
+        : String(html || "");
     if (!text) return container;
     if (!/[<>]/.test(text)) {
       container.textContent = text;

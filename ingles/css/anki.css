@@ -602,3 +602,10 @@ body {
   display: block;
   margin: 0.5rem auto;
 }
+
+.anki-card-sandbox {
+  contain: layout style;
+  isolation: isolate;
+  overflow-wrap: anywhere;
+  position: relative;
+}

@@ -6,6 +6,7 @@
 
 importScripts(
   "./anki-db.js",
+  "./anki-sanitizer.js",
   "./vendor/fflate.umd.js",
   "./vendor/fzstd.umd.js",
   "./vendor/sql-wasm.js",

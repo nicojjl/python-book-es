@@ -8,6 +8,7 @@
   if (typeof module === "object" && module.exports) {
     module.exports = factory(
       require("./anki-db.js"),
+      require("./anki-sanitizer.js"),
       require("./vendor/fflate.umd.js"),
       require("./vendor/fzstd.umd.js"),
       require("./vendor/sql-wasm.js")
@@ -16,12 +17,13 @@
     const ReadBook = (root.ReadBook = root.ReadBook || {});
     ReadBook.ankiApkg = factory(
       ReadBook.ankiDB,
+      ReadBook.ankiSanitizer,
       root.fflate,
       root.fzstd,
       root.initSqlJs
     );
   }
-})(typeof self !== "undefined" ? self : this, function (ankiDB, fflateLib, fzstdLib, initSqlJsFn) {
+})(typeof self !== "undefined" ? self : this, function (ankiDB, ankiSanitizer, fflateLib, fzstdLib, initSqlJsFn) {
   "use strict";
 
   const ZSTD_MAGIC = [0x28, 0xb5, 0x2f, 0xfd];
@@ -88,7 +90,7 @@
     return new TextDecoder("utf-8", { fatal: false }).decode(bytes);
   }
 
-  function maybeDecompressZstd(bytes, zstdDecompress) {
+  function maybeDecompressZstd(bytes, zstdDecompress, maxBytes = null) {
     if (!isZstdBuffer(bytes)) return bytes;
     const fn = zstdDecompress || (fzstdLib && fzstdLib.decompress);
     if (typeof fn !== "function") {
@@ -97,8 +99,9 @@
         "No está disponible el descompresor Zstandard para leer formato anki21b."
       );
     }
+    let out;
     try {
-      return fn(bytes);
+      out = fn(bytes);
     } catch (err) {
       throw new ApkgImportError(
         "CORRUPT_ZSTD",
@@ -106,6 +109,13 @@
         err
       );
     }
+    if (maxBytes && out && out.byteLength > maxBytes) {
+      throw new ApkgImportError(
+        "ZIP_BOMB",
+        "El bloque comprimido excede el tamaño máximo permitido al descomprimir."
+      );
+    }
+    return out;
   }
 
   function readVarint(bytes, state) {
@@ -215,14 +225,14 @@
     return { mediaMap: protoMap, mediaFormat: "Protobuf" };
   }
 
-  function selectCollectionEntry(entries, zstdDecompress) {
+  function selectCollectionEntry(entries, zstdDecompress, maxCollectionBytes = null) {
     for (const name of COLLECTION_PRIORITY) {
       if (entries[name]) {
         const raw = entries[name];
         const dbBytes = name === "collection.anki21b"
-          ? maybeDecompressZstd(raw, zstdDecompress)
+          ? maybeDecompressZstd(raw, zstdDecompress, maxCollectionBytes)
           : isZstdBuffer(raw)
-            ? maybeDecompressZstd(raw, zstdDecompress)
+            ? maybeDecompressZstd(raw, zstdDecompress, maxCollectionBytes)
             : raw;
         if (!isSqliteBuffer(dbBytes)) {
           throw new ApkgImportError(
@@ -498,6 +508,9 @@
   }
 
   function sanitizeMediaFilename(rawName) {
+    if (ankiSanitizer && typeof ankiSanitizer.sanitizeMediaFilename === "function") {
+      return ankiSanitizer.sanitizeMediaFilename(rawName);
+    }
     const decoded = decodeBasicHtmlEntities(String(rawName || "")).trim();
     if (!decoded || decoded.includes("..") || /^https?:\/\//i.test(decoded) || /^data:/i.test(decoded)) {
       return null;
@@ -525,8 +538,12 @@
       return `<img${pre} data-anki-media="${mediaId}" src=""${post}>`;
     });
 
+    const safeHtml =
+      ankiSanitizer && typeof ankiSanitizer.sanitizeHtml === "function"
+        ? ankiSanitizer.sanitizeHtml(text)
+        : text.trim();
     return {
-      html: text.trim(),
+      html: safeHtml,
       soundFiles,
       imageFiles,
     };
@@ -581,8 +598,21 @@
       zstdDecompress = null,
       onProgress = null,
       now = Date.now(),
+      limits: limitsOverride = null,
     } = {}
   ) {
+    const limits = ankiSanitizer
+      ? ankiSanitizer.normalizeLimits(limitsOverride)
+      : {
+          maxCompressedBytes: 150 * 1024 * 1024,
+          maxUncompressedBytes: 400 * 1024 * 1024,
+          maxEntries: 10000,
+          maxMediaBytes: 25 * 1024 * 1024,
+          maxCollectionBytes: 200 * 1024 * 1024,
+          maxCompressionRatio: 120,
+          minRatioCheckBytes: 5 * 1024 * 1024,
+          ...(limitsOverride || {}),
+        };
     const report = (stage, percent, message) => {
       if (typeof onProgress === "function") {
         onProgress({ stage, percent, message });
@@ -593,12 +623,48 @@
     if (rawBytes.length === 0) {
       throw new ApkgImportError("EMPTY_FILE", "El archivo .apkg está vacío.");
     }
+    if (rawBytes.byteLength > limits.maxCompressedBytes) {
+      throw new ApkgImportError(
+        "ZIP_TOO_LARGE",
+        `El archivo .apkg (${Math.round(rawBytes.byteLength / (1024 * 1024))} MB) supera el límite permitido.`
+      );
+    }
 
     report("unzip", 10, "Descomprimiendo archivo .apkg...");
     let entries;
+    let entryCount = 0;
+    let declaredUncompressed = 0;
     try {
-      entries = fflateLib.unzipSync(rawBytes);
+      entries = fflateLib.unzipSync(rawBytes, {
+        filter(file) {
+          entryCount += 1;
+          if (entryCount > limits.maxEntries) {
+            throw new ApkgImportError(
+              "TOO_MANY_FILES",
+              `El archivo .apkg contiene más de ${limits.maxEntries} archivos.`
+            );
+          }
+          const origSize = Number(file.originalSize) || 0;
+          declaredUncompressed += origSize;
+          if (declaredUncompressed > limits.maxUncompressedBytes) {
+            throw new ApkgImportError(
+              "ZIP_BOMB",
+              "El tamaño descomprimido del .apkg excede el límite de seguridad."
+            );
+          }
+          const isCollection = COLLECTION_PRIORITY.includes(file.name);
+          const maxForEntry = isCollection ? limits.maxCollectionBytes : limits.maxMediaBytes;
+          if (origSize > maxForEntry) {
+            throw new ApkgImportError(
+              isCollection ? "ZIP_BOMB" : "MEDIA_TOO_LARGE",
+              `El archivo interno "${file.name}" excede el tamaño máximo permitido.`
+            );
+          }
+          return true;
+        },
+      });
     } catch (err) {
+      if (err instanceof ApkgImportError) throw err;
       throw new ApkgImportError(
         "CORRUPT_ZIP",
         "El archivo no es un paquete ZIP/.apkg válido o está dañado.",
@@ -606,8 +672,41 @@
       );
     }
 
+    let actualUncompressed = 0;
+    for (const [entryName, entryBytes] of Object.entries(entries)) {
+      if (!entryBytes) continue;
+      actualUncompressed += entryBytes.byteLength;
+      const isCollection = COLLECTION_PRIORITY.includes(entryName);
+      const maxForEntry = isCollection ? limits.maxCollectionBytes : limits.maxMediaBytes;
+      if (entryBytes.byteLength > maxForEntry) {
+        throw new ApkgImportError(
+          isCollection ? "ZIP_BOMB" : "MEDIA_TOO_LARGE",
+          `El archivo interno "${entryName}" excede el tamaño máximo permitido.`
+        );
+      }
+      if (actualUncompressed > limits.maxUncompressedBytes) {
+        throw new ApkgImportError(
+          "ZIP_BOMB",
+          "El tamaño descomprimido del .apkg excede el límite de seguridad."
+        );
+      }
+    }
+    if (
+      actualUncompressed > limits.minRatioCheckBytes &&
+      actualUncompressed / Math.max(1, rawBytes.byteLength) > limits.maxCompressionRatio
+    ) {
+      throw new ApkgImportError(
+        "ZIP_BOMB",
+        "Relación de compresión sospechosa (posible bomba ZIP)."
+      );
+    }
+
     report("decompress", 25, "Seleccionando colección de Anki...");
-    const { name: collectionName, dbBytes } = selectCollectionEntry(entries, zstdDecompress);
+    const { name: collectionName, dbBytes } = selectCollectionEntry(
+      entries,
+      zstdDecompress,
+      limits.maxCollectionBytes
+    );
 
     report("media_index", 35, "Leyendo índice de medios...");
     const { mediaMap, mediaFormat } = parseMediaIndex(entries.media, zstdDecompress);
@@ -686,17 +785,16 @@
       }
 
       const rawFields = String(n.flds || "").split("\x1f");
-      if (rawFields.some((f) => hasScriptOrJs(f))) {
-        recordSkip("Notas con código JavaScript embebido no soportadas");
-        continue;
-      }
 
       const fieldMap = new Map();
       const fieldsObj = {};
       model.flds.forEach((f, idx) => {
         const val = rawFields[idx] != null ? String(rawFields[idx]) : "";
         fieldMap.set(f.name.toLowerCase(), val);
-        fieldsObj[f.name] = val;
+        fieldsObj[f.name] =
+          ankiSanitizer && typeof ankiSanitizer.sanitizeHtml === "function"
+            ? ankiSanitizer.sanitizeHtml(val)
+            : val;
       });
 
       const guid = String(n.guid || n.id);
@@ -807,7 +905,7 @@
         missingMedia.push(fname);
         continue;
       }
-      const rawMediaBytes = maybeDecompressZstd(entries[zipKey], zstdDecompress);
+      const rawMediaBytes = maybeDecompressZstd(entries[zipKey], zstdDecompress, limits.maxMediaBytes);
       const mimeType = inferMimeType(fname);
       const blob =
         typeof Blob !== "undefined"
