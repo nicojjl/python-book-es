@@ -212,7 +212,7 @@ assert.ok(
   "exam-workspace.js no debe usar aria-live='assertive'"
 );
 assert.match(examCss, /:focus-visible\s*\{/, "exam-workspace.css debe definir :focus-visible");
-assert.match(examCss, /button,\s*select\s*\{\s*min-height:\s*2\.75rem;/, "exam-workspace.css debe asegurar >=44px en botones y select");
+assert.match(examCss, /:where\(#exam-app,\s*\.exam-top\)\s+:is\(button,\s*select\)\s*\{\s*min-height:\s*2\.75rem;/, "exam-workspace.css debe asegurar >=44px en botones y select");
 
 assert.match(judgeJs, /class="code-output hidden"\s+role="log"\s+aria-live="polite"/, "judge.js debe usar role='log' aria-live='polite' en .code-output");
 assert.match(judgeJs, /class="judge-error-alert sr-only"\s+role="alert"/, "judge.js debe usar role='alert' en .judge-error-alert");
