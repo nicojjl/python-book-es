@@ -373,6 +373,7 @@
               ${renderInglesTrack("ingles-track-listening", "Inglés · Listening (A1–C2)", listeningHtml.value ? listeningHtml : navMessage(ctx.listeningManifest ? "Las lecciones de Listening estarán disponibles próximamente." : "Cargando temario..."), { icon: "speaker" })}
               ${renderInglesTrack("ingles-track-speaking", "Inglés · Speaking (A1–C2)", speakingHtml.value ? speakingHtml : navMessage(ctx.speakingManifest ? "Las lecciones de Speaking estarán disponibles próximamente." : "Cargando temario..."), { icon: "microphone" })}
               ${renderInglesTrack("ingles-track-examenes", "Certámenes por destreza (MCER A1–C2)", html`<li><div class="nav-row"><a href="#ingles-certamenes" class="nav-label" data-id="ingles-certamenes">Elegir destreza o simulacro</a></div></li>`, { icon: "certamen" })}
+              ${renderInglesTrack("ingles-track-anki", "Anki · Tarjetas de repaso (A1–C2)", html`<li><div class="nav-row"><a href="#ingles-anki" class="nav-label" data-id="ingles-anki">Abrir mazos y repaso</a></div></li>`, { icon: "review" })}
             </ul>
           </li>
         </ul>

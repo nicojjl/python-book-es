@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "83f252fc03";
+const CACHE_VERSION = "77e3f36d8b";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -57,9 +57,9 @@ const PRECACHE_SHELL = [
   "index.html",
   "js/app/certamen.js?v=6f159c1d",
   "js/app/html.js?v=44cb196b",
-  "js/app/nav.js?v=6e2ca30a",
+  "js/app/nav.js?v=c2c5f319",
   "js/app/progress.js?v=d2ca2471",
-  "js/app/render.js?v=e2888843",
+  "js/app/render.js?v=bd570bf1",
   "js/app/search.js?v=48432bcd",
   "js/app/theme.js?v=d2cf5baf",
   "js/app/toast.js?v=0305e8d7",
@@ -140,6 +140,7 @@ const OFFLINE_ENGLISH_ASSETS = [
   "ingles/a2/u9-l1.html",
   "ingles/a2/u9-l2.html",
   "ingles/a2/u9-l3.html",
+  "ingles/anki/index.html",
   "ingles/assets/fonts/noto-color-emoji-flags.woff2",
   "ingles/b1/evaluacion-a.html",
   "ingles/b1/evaluacion-b.html",
@@ -307,6 +308,7 @@ const OFFLINE_ENGLISH_ASSETS = [
   "ingles/diagnostico.html",
   "ingles/examenes/index.html",
   "ingles/index.html",
+  "ingles/js/anki-db.js",
   "ingles/js/eval.js",
   "ingles/js/exam-bank.js",
   "ingles/js/exam-listening.js",

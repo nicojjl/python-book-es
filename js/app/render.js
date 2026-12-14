@@ -454,7 +454,7 @@
     const myToken = ++ctx.activeRenderToken;
     clearWidgetTimers();
     delete document.body.dataset.level;
-    if (document.body.dataset.lessonId === "ingles-certamenes") delete document.body.dataset.lessonId;
+    if (document.body.dataset.lessonId === "ingles-certamenes" || document.body.dataset.lessonId === "ingles-anki") delete document.body.dataset.lessonId;
     const pop = document.getElementById("gloss-popover");
     if (pop) pop.classList.add("hidden");
 
@@ -516,6 +516,29 @@
       frame.className = "english-exam-frame";
       frame.title = "Práctica y simulacros de Inglés";
       frame.src = "ingles/examenes/index.html?embedded=1";
+      els.article.replaceChildren(frame);
+      PyBook.nav.closeMobileSidebar();
+      PyBook.nav.renderSidebar();
+      PyBook.progress.updateProgressUI();
+      window.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
+
+    if (chapterId === "ingles-anki") {
+      ctx.currentChapterId = chapterId;
+      document.body.dataset.course = "ingles";
+      document.body.dataset.lessonId = chapterId;
+      expandedNodes.add("course-ingles");
+      expandedNodes.add("ingles-track-anki");
+      els.topbarTitle.textContent = "Anki · Tarjetas de repaso (A1–C2)";
+      document.title = "Anki · Tarjetas de repaso (A1–C2) — LibroInteractivo";
+      els.prevLink.classList.add("hidden");
+      els.nextLink.classList.add("hidden");
+      els.markCompleteBtn.hidden = true;
+      const frame = document.createElement("iframe");
+      frame.className = "english-exam-frame";
+      frame.title = "Anki · Tarjetas de repaso (A1–C2)";
+      frame.src = "ingles/anki/index.html?embedded=1";
       els.article.replaceChildren(frame);
       PyBook.nav.closeMobileSidebar();
       PyBook.nav.renderSidebar();
