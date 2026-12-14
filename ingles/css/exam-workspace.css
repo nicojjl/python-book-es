@@ -270,3 +270,76 @@ body.exam-standalone { margin: 0; background: var(--bg); color: var(--fg); font:
   font-size: .74rem;
   font-weight: 650;
 }
+
+/* Mejoras Fase 1: huecos vivos, gapped text accesible, doble tarea Listening y desglose por parte */
+.exam-gap-badge.is-filled {
+  background: var(--accent-hover);
+  color: var(--code-card-bg);
+  border-color: var(--accent-hover);
+}
+.exam-pool-item {
+  display: grid;
+  gap: .25rem;
+}
+.exam-pool-status {
+  justify-self: start;
+  display: inline-block;
+  padding: .1rem .45rem;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  font-size: .75rem;
+  color: var(--fg-muted);
+}
+.exam-pool-status.is-used {
+  border-color: var(--accent);
+  background: var(--callout-bg);
+  color: var(--fg);
+  font-weight: 650;
+}
+.exam-dual-tasks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+  margin-top: .75rem;
+}
+@media (max-width: 40rem) {
+  .exam-dual-tasks { grid-template-columns: minmax(0, 1fr); }
+}
+.exam-dual-options {
+  margin: .35rem 0 0;
+  padding-inline-start: 0;
+  list-style: none;
+  display: grid;
+  gap: .3rem;
+  font-size: .92rem;
+}
+.exam-dual-options li strong {
+  display: inline;
+  margin: 0 .25rem 0 0;
+}
+.exam-part-breakdown {
+  margin-block: 1rem;
+}
+.exam-part-list {
+  margin: .5rem 0 0;
+  padding-inline-start: 1.25rem;
+  display: grid;
+  gap: .4rem;
+}
+.exam-weak-tag {
+  display: inline-block;
+  padding: .1rem .45rem;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  font-size: .78rem;
+  font-weight: 650;
+}
+.exam-weak-tag.is-high,
+.exam-weak-tag.is-mid {
+  border-color: var(--accent);
+  background: var(--callout-bg);
+}
+.exam-item-score {
+  font-weight: 650;
+  color: var(--accent-link);
+}

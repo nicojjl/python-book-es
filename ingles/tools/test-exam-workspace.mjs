@@ -1047,3 +1047,144 @@ console.log("=== TEST DE EXAM-WORKSPACE.JS ===");
 }
 
 console.log("✅ test-exam-workspace OK (todas las pruebas pasaron).");
+
+// 15. Fase 1: huecos vivos, gapped text accesible, doble tarea Listening C1/C2, tiempos según spec, crédito parcial y debilidades por parte
+{
+  // 15a. Duraciones según exam-specs.json (B2 Writing = 80 min, B1 Reading = 45 min)
+  const ctxSpec = mountWorkspace();
+  ctxSpec.selectModeAndLevel("Writing", "B2");
+  ctxSpec.clickButton("Iniciar Versión A");
+  const durOptsB2W = ctxSpec.appEl.querySelector("#exam-duration").options.map(o => o.value);
+  assert.ok(durOptsB2W.includes("80"), "B2 Writing debe incluir duración de referencia de 80 min");
+
+  ctxSpec.clickButton("Volver al catálogo");
+  ctxSpec.selectModeAndLevel("Reading", "B1");
+  ctxSpec.clickButton("Iniciar Versión A");
+  const durOptsB1R = ctxSpec.appEl.querySelector("#exam-duration").options.map(o => o.value);
+  assert.ok(durOptsB1R.includes("45"), "B1 Reading debe incluir duración de referencia de 45 min");
+
+  // 15b. Huecos vivos en Cloze, estado de pool en Gapped Text, crédito parcial (1/2 pts) y debilidades por parte
+  const ctx = mountWorkspace();
+  ctx.selectModeAndLevel("Reading", "B2");
+  ctx.clickButton("Iniciar Versión Extendida");
+  ctx.clickButton("Empezar certamen");
+  const ext = ctx.sandbox.ReadBookExtendedReading.B2[0];
+
+  // Part 1: verificar actualización en vivo del badge [1]
+  let fsets = ctx.appEl.querySelectorAll("fieldset");
+  const firstOpt = ext.part1.items[0].options[ext.part1.items[0].correct];
+  ext.part1.items.forEach((it, idx) => {
+    fsets[idx].querySelectorAll("input").filter(r => r.type === "radio")[it.correct].click();
+  });
+  const badge1 = ctx.appEl.querySelectorAll(".exam-gap-badge")[0];
+  assert.ok(badge1.className.includes("is-filled"), "El hueco respondido debe marcarse con is-filled");
+  assert.ok(badge1.textContent.includes(firstOpt), "El badge del pasaje debe reflejar la opción elegida");
+  ctx.clickButton("Siguiente");
+
+  // Part 2 & 3
+  fsets = ctx.appEl.querySelectorAll("fieldset");
+  ext.part2.items.forEach((it, idx) => { const inp = fsets[idx].querySelector("input"); inp.value = it.expected[0]; inp.dispatch("input"); });
+  ctx.clickButton("Siguiente");
+  fsets = ctx.appEl.querySelectorAll("fieldset");
+  ext.part3.items.forEach((it, idx) => { const inp = fsets[idx].querySelector("input"); inp.value = it.expected[0]; inp.dispatch("input"); });
+  ctx.clickButton("Siguiente");
+
+  // Part 4: ítem 1 con crédito parcial ("wish i checked" -> 1/2 pts)
+  ext.part4.items.forEach((it, idx) => {
+    ctx.setInput(idx === 0 ? "wish i checked" : it.expected[0]);
+    ctx.clickButton("Siguiente");
+  });
+
+  // Part 5
+  fsets = ctx.appEl.querySelectorAll("fieldset");
+  ext.part5.questions.forEach(([, , corr], idx) => {
+    fsets[idx].querySelectorAll("input").filter(r => r.type === "radio")[corr].click();
+  });
+  ctx.clickButton("Siguiente");
+
+  // Part 6: Gapped text -> verificar aria-label y estado "Usado en [N]" en tarjeta del pool
+  fsets = ctx.appEl.querySelectorAll("fieldset");
+  ext.part6.items.forEach((it, idx) => {
+    const sel = fsets[idx].querySelector("select");
+    assert.ok(sel.getAttribute("aria-label"), "Cada select de Gapped Text debe tener aria-label");
+    sel.value = it.expected;
+    sel.dispatch("change");
+  });
+  const usedTag = ctx.appEl.querySelectorAll(".exam-pool-status").find(el => el.className.includes("is-used"));
+  assert.ok(usedTag && usedTag.textContent.includes("Usado en"), "El pool de Gapped Text debe indicar qué hueco usa cada párrafo");
+  ctx.clickButton("Siguiente");
+
+  // Part 7: fallar intencionalmente los 10 ítems para disparar debilidad prioritaria
+  fsets = ctx.appEl.querySelectorAll("fieldset");
+  ext.part7.items.forEach((it, idx) => {
+    const sel = fsets[idx].querySelector("select");
+    sel.value = it.expected === "A" ? "B" : "A";
+    sel.dispatch("change");
+  });
+  ctx.clickButton("Entregar");
+  assert.ok(ctx.appEl.textContent.includes("59 de 70 pts orientativos"), "Debe sumar 1 pt de crédito parcial en Parte 4 (60 - 1 - 10 + 10? 70 - 1 - 10 = 59)");
+  assert.ok(ctx.appEl.textContent.includes("crédito parcial"), "Debe informar explícitamente el crédito parcial en Parte 4");
+  assert.ok(ctx.appEl.textContent.includes("Desglose por parte y debilidades"), "Debe mostrar desglose por parte y debilidades");
+  assert.ok(ctx.appEl.textContent.includes("Debilidad prioritaria"), "Debe marcar Parte 7 como debilidad prioritaria");
+  assert.ok(ctx.appEl.textContent.includes("no equivale a una nota de la escala Cambridge"), "No debe prometer equivalencia con escala Cambridge");
+
+  // 15c. Doble tarea de Listening (C1/C2 Part 4: 5 hablantes x 2 tareas simultáneas)
+  const ctxDM = mountWorkspace();
+  ctxDM.sandbox.ReadBookExamListening.C1[0].dualMatching = {
+    id: "c1-p4-dual",
+    title: "Parte 4 · Emparejamiento múltiple doble",
+    instruction: "Escucha cinco intervenciones sobre aprendizaje de idiomas y completa ambas tareas.",
+    speakers: [
+      { label: "Hablante 1" }, { label: "Hablante 2" }, { label: "Hablante 3" },
+      { label: "Hablante 4" }, { label: "Hablante 5" },
+    ],
+    turns: [{ speaker: "Speakers", accent: "en-GB", text: "Speaker 1 to 5 sample monologue." }],
+    task1: {
+      title: "Motivo principal",
+      options: ["A", "B", "C", "D", "E", "F", "G", "H"].map(l => ({ label: l, text: `Reason ${l}` })),
+      items: [
+        { expected: "A", evidence: "Speaker 1" },
+        { expected: "B", evidence: "Speaker 1" },
+        { expected: "C", evidence: "Speaker 1" },
+        { expected: "D", evidence: "Speaker 1" },
+        { expected: "E", evidence: "Speaker 1" },
+      ],
+    },
+    task2: {
+      title: "Resultado o sensación",
+      options: ["A", "B", "C", "D", "E", "F", "G", "H"].map(l => ({ label: l, text: `Outcome ${l}` })),
+      items: [
+        { expected: "F", evidence: "Speaker 1" },
+        { expected: "G", evidence: "Speaker 1" },
+        { expected: "H", evidence: "Speaker 1" },
+        { expected: "A", evidence: "Speaker 1" },
+        { expected: "B", evidence: "Speaker 1" },
+      ],
+    },
+  };
+  ctxDM.selectModeAndLevel("Listening", "C1");
+  ctxDM.clickButton("Iniciar Versión A");
+  ctxDM.clickButton("Empezar certamen");
+  // Avanzar hasta la doble tarea respondiendo las pantallas previas
+  for (let step = 0; step < 10 && ctxDM.appEl.querySelectorAll("select").length !== 10; step++) {
+    const radios = ctxDM.appEl.querySelectorAll("input").filter(r => r.type === "radio");
+    const texts = ctxDM.appEl.querySelectorAll("input").filter(inp => inp.type === "text");
+    if (texts.length) texts.forEach(t => { t.value = "test"; t.dispatch("input"); });
+    if (radios.length) {
+      const seenNames = new Set();
+      for (const r of radios) {
+        if (!seenNames.has(r.name)) { seenNames.add(r.name); r.click(); }
+      }
+    }
+    ctxDM.clickButton("Siguiente");
+  }
+  const dmSelects = ctxDM.appEl.querySelectorAll("select");
+  assert.equal(dmSelects.length, 10, "La doble tarea de Listening debe mostrar 10 selectores (5 hablantes x 2 tareas)");
+  assert.ok(ctxDM.appEl.textContent.includes("Tarea 1 · Motivo principal") && ctxDM.appEl.textContent.includes("Tarea 2 · Resultado o sensación"));
+  const expectedDM = ["A", "B", "C", "D", "E", "F", "G", "H", "A", "B"];
+  dmSelects.forEach((sel, idx) => { sel.value = expectedDM[idx]; sel.dispatch("change"); });
+  ctxDM.clickButton("Entregar");
+  assert.ok(ctxDM.appEl.textContent.includes("Desglose por parte y debilidades"));
+
+  console.log("  ✅ Fase 1 (huecos vivos, gapped text, doble tarea C1/C2, tiempos spec, crédito parcial y debilidades)");
+}

@@ -31,6 +31,17 @@
     C1: { title: "Avanzado", minutes: 45 },
     C2: { title: "Maestría", minutes: 45 },
   };
+  const PAPER_SPECS = {
+    A1: { Reading: 30, Writing: 30, Listening: 25, Speaking: 7, complete: 45, audioPlays: 2 },
+    A2: { Reading: 60, Writing: 60, Listening: 30, Speaking: 10, complete: 60, audioPlays: 2 },
+    B1: { Reading: 45, Writing: 45, Listening: 30, Speaking: 17, complete: 60, audioPlays: 2 },
+    B2: { Reading: 75, "Use of English": 75, Writing: 80, Listening: 40, Speaking: 14, complete: 75, audioPlays: 2 },
+    C1: { Reading: 90, "Use of English": 90, Writing: 90, Listening: 40, Speaking: 15, complete: 90, audioPlays: 2 },
+    C2: { Reading: 90, "Use of English": 90, Writing: 90, Listening: 40, Speaking: 16, complete: 90, audioPlays: 2 },
+  };
+  const paperMinutes = (lvl, currentMode, isExt, spec) =>
+    (isExt && spec?.minutes) || PAPER_SPECS[lvl]?.[currentMode] || levels[lvl]?.minutes || 30;
+  const maxAudioPlays = lvl => PAPER_SPECS[lvl]?.audioPlays || 2;
   const integratedGrammar = level => level === "A1" || level === "A2" || level === "B1";
   const LEVEL_RATES = { A1: 0.82, A2: 0.88, B1: 0.94, B2: 1.0, C1: 1.05, C2: 1.08 };
   const store = window.ReadBook?.storage;
@@ -304,6 +315,8 @@
       items.push({
         section: "Use of English",
         title: p1.title,
+        partLabel: p1.title,
+        gapNum: it.num,
         passageGroup: p1Group,
         prompt: `Hueco [${it.num}]`,
         options: it.options,
@@ -317,6 +330,8 @@
       items.push({
         section: "Use of English",
         title: p2.title,
+        partLabel: p2.title,
+        gapNum: it.num,
         passageGroup: p2Group,
         prompt: `Hueco [${it.num}]`,
         expected: it.expected,
@@ -329,6 +344,8 @@
       items.push({
         section: "Use of English",
         title: p3.title,
+        partLabel: p3.title,
+        gapNum: it.num,
         passageGroup: p3Group,
         prompt: `Hueco [${it.num}]`,
         keyword: it.keyword,
@@ -341,10 +358,12 @@
       items.push({
         section: "Use of English",
         title: `${p4.title} · Ítem ${idx + 1}`,
+        partLabel: p4.title,
         text: it.before,
         keyword: it.keyword,
         after: it.after,
         expected: it.expected,
+        partialExpected: it.partialExpected,
         range: it.range,
         points: 2,
       });
@@ -368,6 +387,8 @@
       items.push({
         section: "Reading",
         title: p6.title,
+        partLabel: p6.title,
+        gapNum: it.num,
         gappedGroup: g6Group,
         prompt: `Hueco [${it.num}]`,
         poolLabels: p6.pool.map(x => x.label),
@@ -462,6 +483,41 @@
           });
         });
       }
+      if (listenSpec.dualMatching) {
+        const dm = listenSpec.dualMatching;
+        const dmAudio = joinTurns(dm.turns);
+        const dmGroup = {
+          groupId: dm.id || "dual-matching",
+          title: dm.title,
+          instruction: dm.instruction,
+          task1: dm.task1,
+          task2: dm.task2,
+          speakers: dm.speakers,
+        };
+        for (const taskKey of ["task1", "task2"]) {
+          const task = dm[taskKey];
+          task.items.forEach((it, si) => {
+            items.push({
+              section: "Listening",
+              title: dm.title,
+              partLabel: `${dm.title} · ${task.title}`,
+              listeningTrackId: dm.id || "dual-matching",
+              dualMatchingGroup: dmGroup,
+              taskKey,
+              speakerIndex: si,
+              turns: dm.turns,
+              audio: dmAudio,
+              prompt: `${dm.speakers[si]?.label || `Hablante ${si + 1}`} · ${task.title}`,
+              matchLabels: task.options.map(o => o.label),
+              matchOptions: task.options,
+              expected: [it.expected],
+              points: 1,
+              evidence: it.evidence,
+              typicalError: it.typicalError,
+            });
+          });
+        }
+      }
     } else {
       const [audio, question, answers, answerIndex, detail, detailAnswers] = spec.listen;
       items.push(
@@ -549,8 +605,8 @@
     duration.id = "exam-duration";
     const label = element("label", "Tiempo ");
     label.htmlFor = duration.id;
-    const defaultMins = isExt ? (selection.spec?.minutes || 75) : levels[level].minutes;
-    const timeChoices = isExt ? [0, 45, defaultMins] : [0, 10, 20, defaultMins];
+    const defaultMins = paperMinutes(level, mode, isExt, selection.spec);
+    const timeChoices = Array.from(new Set(isExt ? [0, 45, defaultMins] : [0, 10, 20, defaultMins])).sort((a, b) => a - b);
     for (const minutes of timeChoices) {
       const option = element("option", minutes ? `${minutes} min` : "Sin límite");
       option.value = String(minutes);
@@ -578,6 +634,7 @@
         : mode === "complete"
           ? "Todas las destrezas son obligatorias en esta práctica abreviada. El reloj sigue corriendo al salir."
           : `Práctica abreviada de ${mode}. Puedes elegir el tiempo o trabajar a tu ritmo. El avance se guarda por separado.`),
+      element("p", `Tiempo de referencia según especificaciones (${level}): ${defaultMins} min · Máximo ${maxAudioPlays(level)} reproducciones de audio.`),
       element("p", "Material 100 % original alineado al MCER, sin afiliación ni equivalencia de puntaje oficial."),
       label, duration, button("Volver al catálogo", catalog), start);
     title.focus();
@@ -679,7 +736,8 @@
     const pGroup = item.passageGroup;
     const gGroup = item.gappedGroup;
     const mGroup = item.matchingGroup;
-    const groupKey = paper ? "readingPart5" : lGroup ? "listeningGroup" : pGroup ? "passageGroup" : gGroup ? "gappedGroup" : mGroup ? "matchingGroup" : null;
+    const dGroup = item.dualMatchingGroup;
+    const groupKey = paper ? "readingPart5" : lGroup ? "listeningGroup" : pGroup ? "passageGroup" : gGroup ? "gappedGroup" : mGroup ? "matchingGroup" : dGroup ? "dualMatchingGroup" : null;
     const groupObj = item[groupKey];
     const first = groupKey ? items.findIndex(q => q[groupKey] === groupObj) : index;
     const last = groupKey ? items.reduce((acc, q, qi) => (q[groupKey] === groupObj ? qi : acc), first) : index;
@@ -719,8 +777,12 @@
         const pEl = element("p");
         const parts = para.split(/(\[\d+\]\s*___)/g);
         for (const part of parts) {
-          if (/^\[\d+\]\s*___$/.test(part)) pEl.append(element("span", part, "exam-gap-badge"));
-          else if (part) pEl.append(part);
+          if (/^\[\d+\]\s*___$/.test(part)) {
+            const gapNum = part.match(/\[(\d+)\]/)?.[1];
+            const badge = element("span", part, "exam-gap-badge");
+            if (gapNum) badge.setAttribute("data-gap-badge", gapNum);
+            pEl.append(badge);
+          } else if (part) pEl.append(part);
         }
         passage.append(pEl);
       }
@@ -734,7 +796,10 @@
       for (const para of gGroup.passage) {
         if (/^\[\d+\]\s*___$/.test(para.trim())) {
           const gapP = element("p");
-          gapP.append(element("span", para.trim(), "exam-gap-badge"));
+          const gapNum = para.trim().match(/\[(\d+)\]/)?.[1];
+          const badge = element("span", para.trim(), "exam-gap-badge");
+          if (gapNum) badge.setAttribute("data-gap-badge", gapNum);
+          gapP.append(badge);
           passage.append(gapP);
         } else {
           passage.append(element("p", para));
@@ -744,7 +809,9 @@
       poolBox.lang = "en";
       for (const entry of gGroup.pool) {
         const card = element("div", "", "exam-pool-item");
-        card.append(element("strong", `Párrafo ${entry.label}`), element("p", entry.text));
+        const status = element("span", "Disponible", "exam-pool-status");
+        status.setAttribute("data-pool-status", entry.label);
+        card.append(element("strong", `Párrafo ${entry.label}`), status, element("p", entry.text));
         poolBox.append(card);
       }
       prompt.append(passage, poolBox);
@@ -761,6 +828,25 @@
       }
       prompt.append(box);
     }
+    if (dGroup) {
+      if (dGroup.instruction) prompt.append(element("p", dGroup.instruction));
+      const tasksGrid = element("div", "", "exam-dual-tasks");
+      tasksGrid.lang = "en";
+      for (const [taskLabel, taskObj] of [["Tarea 1", dGroup.task1], ["Tarea 2", dGroup.task2]]) {
+        if (!taskObj) continue;
+        const card = element("div", "", "exam-match-card");
+        card.append(element("strong", `${taskLabel} · ${taskObj.title}`));
+        const list = element("ul", "", "exam-dual-options");
+        for (const opt of taskObj.options) {
+          const li = element("li");
+          li.append(element("strong", `${opt.label} `), opt.text);
+          list.append(li);
+        }
+        card.append(list);
+        tasksGrid.append(card);
+      }
+      prompt.append(tasksGrid);
+    }
     if (item.text) {
       const text = element("p", item.text);
       text.lang = "en";
@@ -776,9 +862,10 @@
     const notice = statusNotice();
     if (item.audio) {
       const trackId = item.listeningTrackId || "legacy";
+      const allowedPlays = maxAudioPlays(level);
       const getTrackPlays = () => Math.min(
         trackId === "legacy" ? state.plays || 0 : state.trackPlays?.[trackId] || 0,
-        2
+        allowedPlays
       );
       const levelRate = LEVEL_RATES[level] || 1;
       const trackQuestions = items.filter(q => (q.listeningTrackId || "legacy") === trackId && q.audio === item.audio);
@@ -789,7 +876,7 @@
         audioGuide.append(text);
       }
       prompt.append(
-        element("p", `Ritmo del nivel (${level}): ${levelRate.toFixed(2)}× · Máximo 2 escuchas · Transcripción oculta hasta entregar.`),
+        element("p", `Ritmo del nivel (${level}): ${levelRate.toFixed(2)}× · Máximo ${allowedPlays} escuchas · Transcripción oculta hasta entregar.`),
         element("p", trackQuestions.length > 1 ? "Lee las preguntas antes de escuchar:" : "Lee la pregunta antes de escuchar:"),
         audioGuide
       );
@@ -833,7 +920,7 @@
       function triggerPlayback() {
         clearInterval(prepClock);
         prepClock = null;
-        if (getTrackPlays() >= 2) return;
+        if (getTrackPlays() >= allowedPlays) return;
         const onFail = () => {
           notice.textContent = "El navegador no pudo reproducir el audio.";
           renderContingency();
@@ -876,8 +963,8 @@
 
       function playbackLabel() {
         const count = getTrackPlays();
-        start.disabled = !synthSupported || count >= 2;
-        prepBtn.disabled = !synthSupported || count >= 2;
+        start.disabled = !synthSupported || count >= allowedPlays;
+        prepBtn.disabled = !synthSupported || count >= allowedPlays;
         start.textContent = ["Escuchar audio · 2 disponibles", "Escuchar audio · 1 disponible", "Dos escuchas utilizadas"][count];
       }
       playbackLabel();
@@ -906,8 +993,8 @@
     }
 
     const form = element("section", "", "exam-card");
-    const isMultiGroup = Boolean(paper || (lGroup && last > first) || pGroup || gGroup || mGroup);
-    const fieldTitle = element("h2", paper ? "Preguntas de comprensión" : (pGroup || gGroup || mGroup) ? "Tus respuestas" : item.prompt || "Respuesta");
+    const isMultiGroup = Boolean(paper || (lGroup && last > first) || pGroup || gGroup || mGroup || dGroup);
+    const fieldTitle = element("h2", paper ? "Preguntas de comprensión" : (pGroup || gGroup || mGroup || dGroup) ? "Tus respuestas" : item.prompt || "Respuesta");
     if (!isMultiGroup && item.prompt) fieldTitle.lang = "en";
     form.append(fieldTitle);
     const answered = paper ? element("p") : null;
@@ -934,9 +1021,36 @@
         if (!save()) notice.textContent = "El navegador no pudo guardar el borrador.";
       };
       const countEl = answered || element("p");
+      const syncGroupIndicators = () => {
+        if (pGroup || gGroup) {
+          const gapBadges = prompt.querySelectorAll(".exam-gap-badge");
+          for (const badge of gapBadges) {
+            const gNum = badge.getAttribute("data-gap-badge");
+            const pos = items.findIndex((q, qi) => qi >= first && qi <= last && (String(q.gapNum || "") === gNum || q.prompt === `Hueco [${gNum}]`));
+            const ans = pos >= 0 ? state.answers[pos]?.trim() : "";
+            badge.textContent = ans ? `[${gNum}] ${ans}` : `[${gNum}] ___`;
+            badge.className = ans ? "exam-gap-badge is-filled" : "exam-gap-badge";
+          }
+        }
+        if (gGroup) {
+          const poolStatuses = prompt.querySelectorAll(".exam-pool-status");
+          for (const stEl of poolStatuses) {
+            const lbl = stEl.getAttribute("data-pool-status");
+            const usedBy = [];
+            for (let qi = first; qi <= last; qi++) {
+              if ((state.answers[qi] || "").trim() === lbl) {
+                usedBy.push(`[${items[qi].gapNum || (qi - first + 1)}]`);
+              }
+            }
+            stEl.textContent = usedBy.length ? `Usado en ${usedBy.join(", ")}` : "Disponible";
+            stEl.className = usedBy.length ? "exam-pool-status is-used" : "exam-pool-status";
+          }
+        }
+      };
       const updateAll = () => {
         const count = items.slice(first, last + 1).filter((_, offset) => state.answers[first + offset]?.trim()).length;
         countEl.textContent = `${count} de ${groupCount} respondidas`;
+        syncGroupIndicators();
       };
       updateAll();
       form.append(countEl);
@@ -954,7 +1068,8 @@
           emptyOpt.value = "";
           sel.append(emptyOpt);
           for (const ch of choices) {
-            const opt = element("option", ch);
+            const optObj = question.matchOptions?.find(o => o.label === ch);
+            const opt = element("option", optObj ? `${ch} · ${optObj.text}` : ch);
             opt.value = ch;
             sel.append(opt);
           }
@@ -1103,6 +1218,32 @@
     return item.expected.some(answer => normalize(answer) === normalized);
   }
 
+  function gradePoints(item, value) {
+    const maxPoints = item.points || 1;
+    const normalized = normalize(value || "");
+    if (!normalized) return { points: 0, maxPoints, isFull: false, isPartial: false };
+    if (grade(item, value)) return { points: maxPoints, maxPoints, isFull: true, isPartial: false };
+    if (maxPoints === 2 && item.range && item.keyword) {
+      if (Array.isArray(item.partialExpected) && item.partialExpected.some(p => normalize(p) === normalized)) {
+        return { points: 1, maxPoints, isFull: false, isPartial: true };
+      }
+      const words = normalized.split(" ").filter(Boolean);
+      const kw = normalize(item.keyword);
+      if (words.includes(kw) && words.length >= Math.max(1, item.range[0] - 1) && words.length <= item.range[1] + 1) {
+        const userSet = new Set(words);
+        const bestOverlap = Math.max(0, ...item.expected.map(ans => {
+          const ansWords = normalize(ans).split(" ").filter(Boolean);
+          const shared = ansWords.filter(w => userSet.has(w)).length;
+          return shared / Math.max(words.length, ansWords.length, 1);
+        }));
+        if (bestOverlap >= 0.5) {
+          return { points: 1, maxPoints, isFull: false, isPartial: true };
+        }
+      }
+    }
+    return { points: 0, maxPoints, isFull: false, isPartial: false };
+  }
+
   function review() {
     stop();
     const state = attempt();
@@ -1112,9 +1253,10 @@
     const transcriptPractice = usedListeningTranscript(state);
     const countsAsObjective = item => !item.open && !(transcriptPractice && item.section === "Listening");
     const objective = items.filter(countsAsObjective).length;
-    const hits = items.reduce((total, item, i) => total + Number(countsAsObjective(item) && grade(item, state.answers[i])), 0);
-    const totalPts = items.reduce((total, item) => total + (countsAsObjective(item) ? (item.points || 1) : 0), 0);
-    const hitPts = items.reduce((total, item, i) => total + (countsAsObjective(item) && grade(item, state.answers[i]) ? (item.points || 1) : 0), 0);
+    const itemResults = items.map((item, i) => countsAsObjective(item) ? gradePoints(item, state.answers[i]) : null);
+    const hits = itemResults.reduce((total, r) => total + Number(Boolean(r?.isFull)), 0);
+    const totalPts = itemResults.reduce((total, r) => total + (r ? r.maxPoints : 0), 0);
+    const hitPts = itemResults.reduce((total, r) => total + (r ? r.points : 0), 0);
     const openItems = items.map((item, i) => ({ item, i })).filter(({ item }) => item.open);
 
     function computeScores() {
@@ -1168,6 +1310,15 @@
       const row = element("li");
       row.append(element("strong", item.prompt || item.title), element("p", "Tu respuesta: " + (state.answers[i] || "Sin respuesta")));
       if (!item.open) {
+        const gp = itemResults[i];
+        if (gp && gp.maxPoints > 1) {
+          const scoreTxt = gp.isFull
+            ? `Puntuación: ${gp.points} / ${gp.maxPoints} pts`
+            : gp.isPartial
+              ? `Puntuación: ${gp.points} / ${gp.maxPoints} pts (crédito parcial)`
+              : `Puntuación: 0 / ${gp.maxPoints} pts`;
+          row.append(element("p", scoreTxt, "exam-item-score"));
+        }
         row.append(element("p", "Respuesta esperada: " + item.expected.join(" / ")));
         if (item.typicalError) row.append(element("p", item.typicalError, "exam-typical-error"));
         if (item.section === "Listening" && (item.turns || item.audio)) {
@@ -1373,7 +1524,44 @@
     };
     updateControls();
     const contingencyNote = transcriptPractice ? [element("p", "Modo contingencia activado: la sección de Listening se realizó como práctica de lectura sin síntesis de voz y no cuenta como comprensión auditiva.", "exam-contingency-badge")] : [];
-    app.replaceChildren(title, score, ...contingencyNote, outcome, controls, reviewList,
+    const partStats = new Map();
+    items.forEach((item, i) => {
+      const gp = itemResults[i];
+      if (!gp) return;
+      const partName = item.partLabel || item.title || item.section;
+      const cur = partStats.get(partName) || { name: partName, points: 0, maxPoints: 0 };
+      cur.points += gp.points;
+      cur.maxPoints += gp.maxPoints;
+      partStats.set(partName, cur);
+    });
+    const breakdownNodes = [];
+    if (partStats.size > 0) {
+      const bd = element("section", "", "exam-card exam-part-breakdown");
+      bd.append(element("h2", "Desglose por parte y debilidades"));
+      const bdList = element("ul", "", "exam-part-list");
+      const weakParts = [];
+      for (const st of partStats.values()) {
+        const pct = st.maxPoints ? Math.round((st.points / st.maxPoints) * 100) : 0;
+        const tag = pct < 60 ? "Debilidad prioritaria" : pct < 75 ? "Reforzar" : "Sólido";
+        if (pct < 75) weakParts.push(`${st.name} (${pct} %)`);
+        const li = element("li");
+        li.append(
+          element("strong", `${st.name}: `),
+          `${st.points} / ${st.maxPoints} pts (${pct} %) · `,
+          element("span", tag, pct < 60 ? "exam-weak-tag is-high" : pct < 75 ? "exam-weak-tag is-mid" : "exam-weak-tag is-ok")
+        );
+        bdList.append(li);
+      }
+      const weakSummary = weakParts.length
+        ? `Debilidades detectadas: ${weakParts.join("; ")}. Repasa estos formatos con práctica focalizada.`
+        : "Sin debilidades críticas: todas las partes superan el 75 % en esta práctica.";
+      bd.append(
+        element("p", `${weakSummary} Porcentaje orientativo del curso; no equivale a una nota de la escala Cambridge.`),
+        bdList
+      );
+      breakdownNodes.push(bd);
+    }
+    app.replaceChildren(title, score, ...contingencyNote, outcome, controls, ...breakdownNodes, reviewList,
       ...(items.some(item => item.audio && !item.turns) ? [transcript] : []));
     title.focus();
   }
