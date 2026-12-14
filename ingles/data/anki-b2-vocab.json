@@ -1,0 +1,714 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "deckId": "deck:b2-vocab-100",
+  "title": "B2 · Vocabulario intermedio alto (100 tarjetas)",
+  "description": "Cien palabras de nivel B2 sobre análisis, tecnología, economía, procesos y matices discursivos, sin repetir vocabulario de A1–B1.",
+  "level": "B2",
+  "modelType": "basic",
+  "author": "Nicolás Silva de la Rivera / LibroInteractivo",
+  "license": "CC BY 4.0",
+  "createdAt": "2026-12-14",
+  "cards": [
+    {
+      "guid": "b2v-001",
+      "level": "B2",
+      "word": "acknowledge",
+      "meaningEs": "reconocer / admitir",
+      "example": "The report acknowledges several limitations in the initial dataset."
+    },
+    {
+      "guid": "b2v-002",
+      "level": "B2",
+      "word": "advocate",
+      "meaningEs": "promover / defender una postura",
+      "example": "Urban planners advocate wider sidewalks near transit hubs."
+    },
+    {
+      "guid": "b2v-003",
+      "level": "B2",
+      "word": "allocate",
+      "meaningEs": "asignar / destinar (recursos)",
+      "example": "The council decided to allocate extra funds to public libraries."
+    },
+    {
+      "guid": "b2v-004",
+      "level": "B2",
+      "word": "ambiguous",
+      "meaningEs": "ambiguo / impreciso",
+      "example": "The wording of that clause is somewhat ambiguous."
+    },
+    {
+      "guid": "b2v-005",
+      "level": "B2",
+      "word": "anticipate",
+      "meaningEs": "anticipar / prever",
+      "example": "Engineers anticipate higher demand during the winter months."
+    },
+    {
+      "guid": "b2v-006",
+      "level": "B2",
+      "word": "assess",
+      "meaningEs": "evaluar / valorar",
+      "example": "We need to assess the environmental impact before building."
+    },
+    {
+      "guid": "b2v-007",
+      "level": "B2",
+      "word": "assume",
+      "meaningEs": "asumir / suponer",
+      "example": "Do not assume that every reader shares the same background."
+    },
+    {
+      "guid": "b2v-008",
+      "level": "B2",
+      "word": "coherent",
+      "meaningEs": "coherente",
+      "example": "She presented a coherent argument backed by clear evidence."
+    },
+    {
+      "guid": "b2v-009",
+      "level": "B2",
+      "word": "comprehensive",
+      "meaningEs": "integral / exhaustivo",
+      "example": "The guide offers a comprehensive overview of local tax rules."
+    },
+    {
+      "guid": "b2v-010",
+      "level": "B2",
+      "word": "contradict",
+      "meaningEs": "contradecir",
+      "example": "The new measurements contradict our earlier assumption."
+    },
+    {
+      "guid": "b2v-011",
+      "level": "B2",
+      "word": "controversial",
+      "meaningEs": "polémico / controvertido",
+      "example": "The congestion charge proved to be a controversial measure."
+    },
+    {
+      "guid": "b2v-012",
+      "level": "B2",
+      "word": "criteria",
+      "meaningEs": "criterios",
+      "example": "Select the winning proposal using transparent criteria."
+    },
+    {
+      "guid": "b2v-013",
+      "level": "B2",
+      "word": "crucial",
+      "meaningEs": "crucial / fundamental",
+      "example": "Early testing is crucial for preventing costly failures."
+    },
+    {
+      "guid": "b2v-014",
+      "level": "B2",
+      "word": "demonstrate",
+      "meaningEs": "demostrar",
+      "example": "The experiment demonstrates how pressure affects boiling point."
+    },
+    {
+      "guid": "b2v-015",
+      "level": "B2",
+      "word": "distinguish",
+      "meaningEs": "distinguir / diferenciar",
+      "example": "Learn to distinguish between correlation and causation."
+    },
+    {
+      "guid": "b2v-016",
+      "level": "B2",
+      "word": "emphasize",
+      "meaningEs": "enfatizar / recalcar",
+      "example": "The instructor emphasized the value of steady daily review."
+    },
+    {
+      "guid": "b2v-017",
+      "level": "B2",
+      "word": "evaluate",
+      "meaningEs": "evaluar",
+      "example": "Let us evaluate both alternatives after the pilot ends."
+    },
+    {
+      "guid": "b2v-018",
+      "level": "B2",
+      "word": "evident",
+      "meaningEs": "evidente / manifiesto",
+      "example": "It became evident that the old server could not handle the load."
+    },
+    {
+      "guid": "b2v-019",
+      "level": "B2",
+      "word": "imply",
+      "meaningEs": "implicar / dar a entender",
+      "example": "Higher efficiency does not necessarily imply lower cost."
+    },
+    {
+      "guid": "b2v-020",
+      "level": "B2",
+      "word": "justify",
+      "meaningEs": "justificar",
+      "example": "Can you justify spending half the budget on marketing?"
+    },
+    {
+      "guid": "b2v-021",
+      "level": "B2",
+      "word": "algorithm",
+      "meaningEs": "algoritmo",
+      "example": "The search algorithm ranks results by relevance and freshness."
+    },
+    {
+      "guid": "b2v-022",
+      "level": "B2",
+      "word": "autonomous",
+      "meaningEs": "autónomo",
+      "example": "Autonomous sensors monitor soil moisture across the valley."
+    },
+    {
+      "guid": "b2v-023",
+      "level": "B2",
+      "word": "bandwidth",
+      "meaningEs": "ancho de banda",
+      "example": "Video calls consume far more bandwidth than plain audio."
+    },
+    {
+      "guid": "b2v-024",
+      "level": "B2",
+      "word": "compatible",
+      "meaningEs": "compatible",
+      "example": "Check whether the new driver is compatible with older hardware."
+    },
+    {
+      "guid": "b2v-025",
+      "level": "B2",
+      "word": "constraint",
+      "meaningEs": "restricción / limitación",
+      "example": "Memory constraint forced us to optimize the image loader."
+    },
+    {
+      "guid": "b2v-026",
+      "level": "B2",
+      "word": "database",
+      "meaningEs": "base de datos",
+      "example": "Indexed local storage works like a lightweight database."
+    },
+    {
+      "guid": "b2v-027",
+      "level": "B2",
+      "word": "deploy",
+      "meaningEs": "desplegar / implementar",
+      "example": "We will deploy the updated build after running all checks."
+    },
+    {
+      "guid": "b2v-028",
+      "level": "B2",
+      "word": "diagnosis",
+      "meaningEs": "diagnóstico",
+      "example": "Accurate diagnosis depends on gathering complete symptoms."
+    },
+    {
+      "guid": "b2v-029",
+      "level": "B2",
+      "word": "emission",
+      "meaningEs": "emisión",
+      "example": "Switching to electric buses lowered urban carbon emissions."
+    },
+    {
+      "guid": "b2v-030",
+      "level": "B2",
+      "word": "encrypt",
+      "meaningEs": "cifrar / encriptar",
+      "example": "Always encrypt sensitive backups before uploading them."
+    },
+    {
+      "guid": "b2v-031",
+      "level": "B2",
+      "word": "framework",
+      "meaningEs": "marco de trabajo / estructura",
+      "example": "This framework simplifies building accessible web forms."
+    },
+    {
+      "guid": "b2v-032",
+      "level": "B2",
+      "word": "hypothesis",
+      "meaningEs": "hipótesis",
+      "example": "Every scientific hypothesis must be testable through observation."
+    },
+    {
+      "guid": "b2v-033",
+      "level": "B2",
+      "word": "infrastructure",
+      "meaningEs": "infraestructura",
+      "example": "Reliable rail infrastructure connects regional towns efficiently."
+    },
+    {
+      "guid": "b2v-034",
+      "level": "B2",
+      "word": "innovation",
+      "meaningEs": "innovación",
+      "example": "Battery recycling is an area of rapid technical innovation."
+    },
+    {
+      "guid": "b2v-035",
+      "level": "B2",
+      "word": "mechanism",
+      "meaningEs": "mecanismo",
+      "example": "The locking mechanism prevents accidental deletion of records."
+    },
+    {
+      "guid": "b2v-036",
+      "level": "B2",
+      "word": "optimize",
+      "meaningEs": "optimizar",
+      "example": "Compress static assets to optimize page loading speed."
+    },
+    {
+      "guid": "b2v-037",
+      "level": "B2",
+      "word": "parameter",
+      "meaningEs": "parámetro",
+      "example": "Adjust the spacing parameter without touching the user interface."
+    },
+    {
+      "guid": "b2v-038",
+      "level": "B2",
+      "word": "prototype",
+      "meaningEs": "prototipo",
+      "example": "They tested a working prototype with twelve volunteers."
+    },
+    {
+      "guid": "b2v-039",
+      "level": "B2",
+      "word": "simulate",
+      "meaningEs": "simular",
+      "example": "We can simulate a full year of reviews using a fixed clock."
+    },
+    {
+      "guid": "b2v-040",
+      "level": "B2",
+      "word": "threshold",
+      "meaningEs": "umbral / límite",
+      "example": "Set an alert threshold when disk usage exceeds eighty percent."
+    },
+    {
+      "guid": "b2v-041",
+      "level": "B2",
+      "word": "accountability",
+      "meaningEs": "responsabilidad / rendición de cuentas",
+      "example": "Public institutions require clear financial accountability."
+    },
+    {
+      "guid": "b2v-042",
+      "level": "B2",
+      "word": "acquisition",
+      "meaningEs": "adquisición",
+      "example": "The museum announced the acquisition of three historic maps."
+    },
+    {
+      "guid": "b2v-043",
+      "level": "B2",
+      "word": "agenda",
+      "meaningEs": "agenda / orden del día",
+      "example": "Let us review the agenda before the board meeting begins."
+    },
+    {
+      "guid": "b2v-044",
+      "level": "B2",
+      "word": "asset",
+      "meaningEs": "activo / recurso valioso",
+      "example": "Bilingual staff are a major asset for any customer team."
+    },
+    {
+      "guid": "b2v-045",
+      "level": "B2",
+      "word": "audit",
+      "meaningEs": "auditoría / auditar",
+      "example": "An independent audit verified all quarterly accounts."
+    },
+    {
+      "guid": "b2v-046",
+      "level": "B2",
+      "word": "benchmark",
+      "meaningEs": "referencia / punto de comparación",
+      "example": "Use last year's retention rate as our baseline benchmark."
+    },
+    {
+      "guid": "b2v-047",
+      "level": "B2",
+      "word": "capacity",
+      "meaningEs": "capacidad",
+      "example": "The workshop reached full capacity two days after opening."
+    },
+    {
+      "guid": "b2v-048",
+      "level": "B2",
+      "word": "collaborate",
+      "meaningEs": "colaborar",
+      "example": "Two universities collaborated on the coastal water study."
+    },
+    {
+      "guid": "b2v-049",
+      "level": "B2",
+      "word": "compensation",
+      "meaningEs": "compensación / remuneración",
+      "example": "Fair compensation helps retain experienced technicians."
+    },
+    {
+      "guid": "b2v-050",
+      "level": "B2",
+      "word": "consensus",
+      "meaningEs": "consenso",
+      "example": "After an hour of debate, the group reached a consensus."
+    },
+    {
+      "guid": "b2v-051",
+      "level": "B2",
+      "word": "consumer",
+      "meaningEs": "consumidor",
+      "example": "Consumer demand for repairable electronics continues to rise."
+    },
+    {
+      "guid": "b2v-052",
+      "level": "B2",
+      "word": "deficit",
+      "meaningEs": "déficit",
+      "example": "The municipality reduced its budget deficit by cutting waste."
+    },
+    {
+      "guid": "b2v-053",
+      "level": "B2",
+      "word": "diversity",
+      "meaningEs": "diversidad",
+      "example": "Biodiversity protects ecosystems against sudden climate shifts."
+    },
+    {
+      "guid": "b2v-054",
+      "level": "B2",
+      "word": "equity",
+      "meaningEs": "equidad",
+      "example": "Educational equity ensures rural schools receive equal resources."
+    },
+    {
+      "guid": "b2v-055",
+      "level": "B2",
+      "word": "expenditure",
+      "meaningEs": "gasto / desembolso",
+      "example": "Maintenance expenditure increased as the fleet grew older."
+    },
+    {
+      "guid": "b2v-056",
+      "level": "B2",
+      "word": "incentive",
+      "meaningEs": "incentivo",
+      "example": "Tax rebates provide a strong incentive to insulate older homes."
+    },
+    {
+      "guid": "b2v-057",
+      "level": "B2",
+      "word": "initiative",
+      "meaningEs": "iniciativa",
+      "example": "The neighborhood initiative planted eighty native trees."
+    },
+    {
+      "guid": "b2v-058",
+      "level": "B2",
+      "word": "liability",
+      "meaningEs": "responsabilidad legal / pasivo",
+      "example": "Review the liability terms before signing the lease."
+    },
+    {
+      "guid": "b2v-059",
+      "level": "B2",
+      "word": "outcome",
+      "meaningEs": "resultado / desenlace",
+      "example": "The final outcome exceeded everyone's expectations."
+    },
+    {
+      "guid": "b2v-060",
+      "level": "B2",
+      "word": "sustainability",
+      "meaningEs": "sostenibilidad",
+      "example": "Long-term sustainability depends on reusing local materials."
+    },
+    {
+      "guid": "b2v-061",
+      "level": "B2",
+      "word": "acquire",
+      "meaningEs": "adquirir",
+      "example": "Children acquire pronunciation patterns remarkably fast."
+    },
+    {
+      "guid": "b2v-062",
+      "level": "B2",
+      "word": "alter",
+      "meaningEs": "alterar / modificar",
+      "example": "Do not alter the original file before saving a backup."
+    },
+    {
+      "guid": "b2v-063",
+      "level": "B2",
+      "word": "cultivate",
+      "meaningEs": "cultivar / fomentar",
+      "example": "Reading varied articles helps cultivate a broader vocabulary."
+    },
+    {
+      "guid": "b2v-064",
+      "level": "B2",
+      "word": "compile",
+      "meaningEs": "compilar / recopilar",
+      "example": "We compiled feedback from forty participants into one table."
+    },
+    {
+      "guid": "b2v-065",
+      "level": "B2",
+      "word": "comply",
+      "meaningEs": "cumplir (con una norma)",
+      "example": "All clinics must comply with strict hygiene standards."
+    },
+    {
+      "guid": "b2v-066",
+      "level": "B2",
+      "word": "conclude",
+      "meaningEs": "concluir",
+      "example": "The authors conclude that shorter intervals aid recall."
+    },
+    {
+      "guid": "b2v-067",
+      "level": "B2",
+      "word": "conduct",
+      "meaningEs": "llevar a cabo / realizar",
+      "example": "They conducted a blind trial across three schools."
+    },
+    {
+      "guid": "b2v-068",
+      "level": "B2",
+      "word": "confront",
+      "meaningEs": "afrontar / enfrentar",
+      "example": "Cities must confront rising summer temperatures proactively."
+    },
+    {
+      "guid": "b2v-069",
+      "level": "B2",
+      "word": "constitute",
+      "meaningEs": "constituir",
+      "example": "These twelve chapters constitute the core curriculum."
+    },
+    {
+      "guid": "b2v-070",
+      "level": "B2",
+      "word": "contribute",
+      "meaningEs": "contribuir",
+      "example": "Every volunteer contributed valuable edits to the glossary."
+    },
+    {
+      "guid": "b2v-071",
+      "level": "B2",
+      "word": "decline",
+      "meaningEs": "disminuir / rechazar",
+      "example": "Print newspaper subscriptions continued to decline."
+    },
+    {
+      "guid": "b2v-072",
+      "level": "B2",
+      "word": "derive",
+      "meaningEs": "derivar / obtener",
+      "example": "Many English medical terms derive from Greek or Latin."
+    },
+    {
+      "guid": "b2v-073",
+      "level": "B2",
+      "word": "eliminate",
+      "meaningEs": "eliminar",
+      "example": "Automated tests eliminate many repetitive manual checks."
+    },
+    {
+      "guid": "b2v-074",
+      "level": "B2",
+      "word": "enable",
+      "meaningEs": "permitir / habilitar",
+      "example": "Local caching enables uninterrupted study on flights."
+    },
+    {
+      "guid": "b2v-075",
+      "level": "B2",
+      "word": "enhance",
+      "meaningEs": "mejorar / realzar",
+      "example": "Clear typography enhances reading speed on small screens."
+    },
+    {
+      "guid": "b2v-076",
+      "level": "B2",
+      "word": "establish",
+      "meaningEs": "establecer",
+      "example": "Establish clear naming rules before importing external decks."
+    },
+    {
+      "guid": "b2v-077",
+      "level": "B2",
+      "word": "exclude",
+      "meaningEs": "excluir",
+      "example": "Exclude draft notes from the final export."
+    },
+    {
+      "guid": "b2v-078",
+      "level": "B2",
+      "word": "expand",
+      "meaningEs": "expandir / ampliar",
+      "example": "We plan to expand the listening library next quarter."
+    },
+    {
+      "guid": "b2v-079",
+      "level": "B2",
+      "word": "implement",
+      "meaningEs": "implementar",
+      "example": "It took three sprints to implement the security sandbox."
+    },
+    {
+      "guid": "b2v-080",
+      "level": "B2",
+      "word": "maintain",
+      "meaningEs": "mantener",
+      "example": "Maintain a steady pace rather than cramming before exams."
+    },
+    {
+      "guid": "b2v-081",
+      "level": "B2",
+      "word": "adequate",
+      "meaningEs": "adecuado / suficiente",
+      "example": "Ensure there is adequate contrast between text and background."
+    },
+    {
+      "guid": "b2v-082",
+      "level": "B2",
+      "word": "apparent",
+      "meaningEs": "aparente / evidente",
+      "example": "No apparent errors appeared during the stress test."
+    },
+    {
+      "guid": "b2v-083",
+      "level": "B2",
+      "word": "consistent",
+      "meaningEs": "consistente / constante",
+      "example": "Consistent daily practice beats occasional marathon sessions."
+    },
+    {
+      "guid": "b2v-084",
+      "level": "B2",
+      "word": "contemporary",
+      "meaningEs": "contemporáneo",
+      "example": "The gallery focuses on contemporary Latin American art."
+    },
+    {
+      "guid": "b2v-085",
+      "level": "B2",
+      "word": "considerable",
+      "meaningEs": "considerable",
+      "example": "Converting legacy files required considerable effort."
+    },
+    {
+      "guid": "b2v-086",
+      "level": "B2",
+      "word": "dramatic",
+      "meaningEs": "drástico / llamativo",
+      "example": "There was a dramatic drop in errors after adding validation."
+    },
+    {
+      "guid": "b2v-087",
+      "level": "B2",
+      "word": "explicit",
+      "meaningEs": "explícito",
+      "example": "Give explicit instructions so no step is left to guesswork."
+    },
+    {
+      "guid": "b2v-088",
+      "level": "B2",
+      "word": "feasible",
+      "meaningEs": "factible / viable",
+      "example": "Running the model offline on a laptop is now feasible."
+    },
+    {
+      "guid": "b2v-089",
+      "level": "B2",
+      "word": "fundamental",
+      "meaningEs": "fundamental",
+      "example": "Understanding basic syntax is fundamental before writing scripts."
+    },
+    {
+      "guid": "b2v-090",
+      "level": "B2",
+      "word": "gradual",
+      "meaningEs": "gradual / paulatino",
+      "example": "Noticeable improvement in listening is usually gradual."
+    },
+    {
+      "guid": "b2v-091",
+      "level": "B2",
+      "word": "inevitable",
+      "meaningEs": "inevitable",
+      "example": "Occasional typos are inevitable when typing fast."
+    },
+    {
+      "guid": "b2v-092",
+      "level": "B2",
+      "word": "initial",
+      "meaningEs": "inicial",
+      "example": "Our initial estimate of storage size was too high."
+    },
+    {
+      "guid": "b2v-093",
+      "level": "B2",
+      "word": "intense",
+      "meaningEs": "intenso",
+      "example": "Intense heat delayed outdoor construction until autumn."
+    },
+    {
+      "guid": "b2v-094",
+      "level": "B2",
+      "word": "moreover",
+      "meaningEs": "además / es más",
+      "example": "The format is compact; moreover, it works offline."
+    },
+    {
+      "guid": "b2v-095",
+      "level": "B2",
+      "word": "nevertheless",
+      "meaningEs": "no obstante / sin embargo",
+      "example": "The path was steep; nevertheless, we reached the summit."
+    },
+    {
+      "guid": "b2v-096",
+      "level": "B2",
+      "word": "precise",
+      "meaningEs": "preciso / exacto",
+      "example": "Use precise timestamps when logging review history."
+    },
+    {
+      "guid": "b2v-097",
+      "level": "B2",
+      "word": "relevant",
+      "meaningEs": "relevante / pertinente",
+      "example": "Include only relevant examples in the summary."
+    },
+    {
+      "guid": "b2v-098",
+      "level": "B2",
+      "word": "significant",
+      "meaningEs": "significativo",
+      "example": "There was a significant improvement in recall after two weeks."
+    },
+    {
+      "guid": "b2v-099",
+      "level": "B2",
+      "word": "substantial",
+      "meaningEs": "sustancial / considerable",
+      "example": "The update brought substantial savings in battery life."
+    },
+    {
+      "guid": "b2v-100",
+      "level": "B2",
+      "word": "widespread",
+      "meaningEs": "generalizado / extendido",
+      "example": "Remote work has achieved widespread adoption across sectors."
+    }
+  ]
+}

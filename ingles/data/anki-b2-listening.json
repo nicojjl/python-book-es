@@ -1,0 +1,427 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "deckId": "deck:b2-listening-40",
+  "title": "B2 · Listening intermedio alto (40 tarjetas)",
+  "description": "Cuarenta oraciones de nivel B2 con vocabulario analítico, tecnológico y conectores formales para escuchar y transcribir.",
+  "level": "B2",
+  "modelType": "listening",
+  "author": "Nicolás Silva de la Rivera / LibroInteractivo",
+  "license": "CC BY 4.0",
+  "createdAt": "2026-12-14",
+  "audioLicenseStatus": "pending_tts_approval",
+  "cards": [
+    {
+      "guid": "b2l-001",
+      "level": "B2",
+      "target": "Although the initial prototype was promising, we still need to assess its long-term reliability.",
+      "acceptedAnswers": [
+        "Although the initial prototype was promising, we still need to assess its long-term reliability."
+      ],
+      "translationEs": "Aunque el prototipo inicial era prometedor, aún debemos evaluar su confiabilidad a largo plazo.",
+      "audioRef": "../assets/audio/anki-b2-listening/b2l-001.mp3"
+    },
+    {
+      "guid": "b2l-002",
+      "level": "B2",
+      "target": "The committee acknowledged that the wording of the contract remained somewhat ambiguous.",
+      "acceptedAnswers": [
+        "The committee acknowledged that the wording of the contract remained somewhat ambiguous."
+      ],
+      "translationEs": "El comité reconoció que la redacción del contrato seguía siendo algo ambigua.",
+      "audioRef": "../assets/audio/anki-b2-listening/b2l-002.mp3"
+    },
+    {
+      "guid": "b2l-003",
+      "level": "B2",
+      "target": "Had we allocated more bandwidth earlier, the live broadcast wouldn't have stalled.",
+      "acceptedAnswers": [
+        "Had we allocated more bandwidth earlier, the live broadcast wouldn't have stalled.",
+        "Had we allocated more bandwidth earlier, the live broadcast would not have stalled."
+      ],
+      "translationEs": "Si hubiéramos asignado más ancho de banda antes, la transmisión en vivo no se habría detenido.",
+      "audioRef": "../assets/audio/anki-b2-listening/b2l-003.mp3"
+    },
+    {
+      "guid": "b2l-004",
+      "level": "B2",
+      "target": "It's crucial to distinguish between temporary fluctuations and a genuine downward trend.",
+      "acceptedAnswers": [
+        "It's crucial to distinguish between temporary fluctuations and a genuine downward trend.",
+        "It is crucial to distinguish between temporary fluctuations and a genuine downward trend."
+      ],
+      "translationEs": "Es crucial distinguir entre fluctuaciones temporales y una tendencia real a la baja.",
+      "audioRef": "../assets/audio/anki-b2-listening/b2l-004.mp3"
+    },
+    {
+      "guid": "b2l-005",
+      "level": "B2",
+      "target": "Urban planners have been advocating wider bike lanes to reduce carbon emissions.",
+      "acceptedAnswers": [
+        "Urban planners have been advocating wider bike lanes to reduce carbon emissions."
+      ],
+      "translationEs": "Los planificadores urbanos han estado promoviendo ciclovías más anchas para reducir las emisiones de carbono.",
+      "audioRef": "../assets/audio/anki-b2-listening/b2l-005.mp3"
+    },
+    {
+      "guid": "b2l-006",
+      "level": "B2",
+      "target": "The researchers concluded that consistent daily exposure yielded a substantial improvement.",
+      "acceptedAnswers": [
+        "The researchers concluded that consistent daily exposure yielded a substantial improvement."
+      ],
+      "translationEs": "Los investigadores concluyeron que la exposición diaria constante produjo una mejora sustancial.",
+      "audioRef": "../assets/audio/anki-b2-listening/b2l-006.mp3"
+    },
+    {
+      "guid": "b2l-007",
+      "level": "B2",
+      "target": "Nevertheless, the local council decided to proceed with the controversial transit reform.",
+      "acceptedAnswers": [
+        "Nevertheless, the local council decided to proceed with the controversial transit reform."
+      ],
+      "translationEs": "No obstante, el concejo local decidió seguir adelante con la polémica reforma del transporte.",
+      "audioRef": "../assets/audio/anki-b2-listening/b2l-007.mp3"
+    },
+    {
+      "guid": "b2l-008",
+      "level": "B2",
+      "target": "Before deploying the update, verify that every module complies with the accessibility threshold.",
+      "acceptedAnswers": [
+        "Before deploying the update, verify that every module complies with the accessibility threshold."
+      ],
+      "translationEs": "Antes de desplegar la actualización, verifica que cada módulo cumpla con el umbral de accesibilidad.",
+      "audioRef": "../assets/audio/anki-b2-listening/b2l-008.mp3"
+    },
+    {
+      "guid": "b2l-009",
+      "level": "B2",
+      "target": "She emphasized that encrypting local backups protects user privacy without hurting speed.",
+      "acceptedAnswers": [
+        "She emphasized that encrypting local backups protects user privacy without hurting speed."
+      ],
+      "translationEs": "Recalcó que cifrar los respaldos locales protege la privacidad del usuario sin afectar la velocidad.",
+      "audioRef": "../assets/audio/anki-b2-listening/b2l-009.mp3"
+    },
+    {
+      "guid": "b2l-010",
+      "level": "B2",
+      "target": "The audit revealed a significant gap between projected revenue and actual expenditure.",
+      "acceptedAnswers": [
+        "The audit revealed a significant gap between projected revenue and actual expenditure."
+      ],
+      "translationEs": "La auditoría reveló una brecha significativa entre los ingresos proyectados y el gasto real.",
+      "audioRef": "../assets/audio/anki-b2-listening/b2l-010.mp3"
+    },
+    {
+      "guid": "b2l-011",
+      "level": "B2",
+      "target": "We're evaluating whether an autonomous sensor network is financially feasible for small farms.",
+      "acceptedAnswers": [
+        "We're evaluating whether an autonomous sensor network is financially feasible for small farms.",
+        "We are evaluating whether an autonomous sensor network is financially feasible for small farms."
+      ],
+      "translationEs": "Estamos evaluando si una red de sensores autónomos es financieramente viable para pequeñas granjas.",
+      "audioRef": "../assets/audio/anki-b2-listening/b2l-011.mp3"
+    },
+    {
+      "guid": "b2l-012",
+      "level": "B2",
+      "target": "Moreover, keeping the media assets separated from progress allows seamless content updates.",
+      "acceptedAnswers": [
+        "Moreover, keeping the media assets separated from progress allows seamless content updates."
+      ],
+      "translationEs": "Además, mantener los medios separados del progreso permite actualizar contenidos sin interrupciones.",
+      "audioRef": "../assets/audio/anki-b2-listening/b2l-012.mp3"
+    },
+    {
+      "guid": "b2l-013",
+      "level": "B2",
+      "target": "Can you clarify how the new ranking criteria differ from last quarter's benchmark?",
+      "acceptedAnswers": [
+        "Can you clarify how the new ranking criteria differ from last quarter's benchmark?"
+      ],
+      "translationEs": "¿Puedes aclarar en qué se diferencian los nuevos criterios de clasificación del punto de referencia del trimestre pasado?",
+      "audioRef": "../assets/audio/anki-b2-listening/b2l-013.mp3"
+    },
+    {
+      "guid": "b2l-014",
+      "level": "B2",
+      "target": "His hypothesis wasn't contradicted by the experiment; rather, it needed finer parameters.",
+      "acceptedAnswers": [
+        "His hypothesis wasn't contradicted by the experiment; rather, it needed finer parameters.",
+        "His hypothesis was not contradicted by the experiment; rather, it needed finer parameters."
+      ],
+      "translationEs": "Su hipótesis no fue contradicha por el experimento; más bien necesitaba parámetros más finos.",
+      "audioRef": "../assets/audio/anki-b2-listening/b2l-014.mp3"
+    },
+    {
+      "guid": "b2l-015",
+      "level": "B2",
+      "target": "They collaborated across three time zones to compile a comprehensive technical manual.",
+      "acceptedAnswers": [
+        "They collaborated across three time zones to compile a comprehensive technical manual."
+      ],
+      "translationEs": "Colaboraron entre tres husos horarios para recopilar un manual técnico integral.",
+      "audioRef": "../assets/audio/anki-b2-listening/b2l-015.mp3"
+    },
+    {
+      "guid": "b2l-016",
+      "level": "B2",
+      "target": "Don't assume that automated checks eliminate the need for human editorial review.",
+      "acceptedAnswers": [
+        "Don't assume that automated checks eliminate the need for human editorial review.",
+        "Do not assume that automated checks eliminate the need for human editorial review."
+      ],
+      "translationEs": "No asumas que las revisiones automatizadas eliminan la necesidad de revisión editorial humana.",
+      "audioRef": "../assets/audio/anki-b2-listening/b2l-016.mp3"
+    },
+    {
+      "guid": "b2l-017",
+      "level": "B2",
+      "target": "Once the infrastructure was upgraded, rural schools gained reliable high-speed access.",
+      "acceptedAnswers": [
+        "Once the infrastructure was upgraded, rural schools gained reliable high-speed access."
+      ],
+      "translationEs": "Una vez modernizada la infraestructura, las escuelas rurales obtuvieron acceso confiable de alta velocidad.",
+      "audioRef": "../assets/audio/anki-b2-listening/b2l-017.mp3"
+    },
+    {
+      "guid": "b2l-018",
+      "level": "B2",
+      "target": "It became increasingly evident that the legacy database couldn't handle concurrent imports.",
+      "acceptedAnswers": [
+        "It became increasingly evident that the legacy database couldn't handle concurrent imports.",
+        "It became increasingly evident that the legacy database could not handle concurrent imports."
+      ],
+      "translationEs": "Se volvió cada vez más evidente que la base de datos heredada no podía manejar importaciones simultáneas.",
+      "audioRef": "../assets/audio/anki-b2-listening/b2l-018.mp3"
+    },
+    {
+      "guid": "b2l-019",
+      "level": "B2",
+      "target": "Tax incentives have encouraged widespread adoption of solar panels in coastal towns.",
+      "acceptedAnswers": [
+        "Tax incentives have encouraged widespread adoption of solar panels in coastal towns."
+      ],
+      "translationEs": "Los incentivos tributarios han fomentado una adopción generalizada de paneles solares en pueblos costeros.",
+      "audioRef": "../assets/audio/anki-b2-listening/b2l-019.mp3"
+    },
+    {
+      "guid": "b2l-020",
+      "level": "B2",
+      "target": "We'll simulate thirty days of spaced repetition to verify that intervals scale properly.",
+      "acceptedAnswers": [
+        "We'll simulate thirty days of spaced repetition to verify that intervals scale properly.",
+        "We will simulate thirty days of spaced repetition to verify that intervals scale properly.",
+        "We'll simulate 30 days of spaced repetition to verify that intervals scale properly."
+      ],
+      "translationEs": "Simularemos treinta días de repetición espaciada para verificar que los intervalos escalen correctamente.",
+      "audioRef": "../assets/audio/anki-b2-listening/b2l-020.mp3"
+    },
+    {
+      "guid": "b2l-021",
+      "level": "B2",
+      "target": "Even a gradual shift in study habits can produce dramatic results over six months.",
+      "acceptedAnswers": [
+        "Even a gradual shift in study habits can produce dramatic results over six months.",
+        "Even a gradual shift in study habits can produce dramatic results over 6 months."
+      ],
+      "translationEs": "Incluso un cambio gradual en los hábitos de estudio puede producir resultados llamativos en seis meses.",
+      "audioRef": "../assets/audio/anki-b2-listening/b2l-021.mp3"
+    },
+    {
+      "guid": "b2l-022",
+      "level": "B2",
+      "target": "Please ensure your presentation stays coherent and excludes irrelevant background details.",
+      "acceptedAnswers": [
+        "Please ensure your presentation stays coherent and excludes irrelevant background details."
+      ],
+      "translationEs": "Por favor asegúrate de que tu presentación sea coherente y excluya detalles de contexto irrelevantes.",
+      "audioRef": "../assets/audio/anki-b2-listening/b2l-022.mp3"
+    },
+    {
+      "guid": "b2l-023",
+      "level": "B2",
+      "target": "The team reached a broad consensus after weighing both the risks and the potential benefits.",
+      "acceptedAnswers": [
+        "The team reached a broad consensus after weighing both the risks and the potential benefits."
+      ],
+      "translationEs": "El equipo alcanzó un amplio consenso tras sopesar tanto los riesgos como los posibles beneficios.",
+      "audioRef": "../assets/audio/anki-b2-listening/b2l-023.mp3"
+    },
+    {
+      "guid": "b2l-024",
+      "level": "B2",
+      "target": "This locking mechanism prevents accidental edits while maintaining full offline compatibility.",
+      "acceptedAnswers": [
+        "This locking mechanism prevents accidental edits while maintaining full offline compatibility."
+      ],
+      "translationEs": "Este mecanismo de bloqueo evita ediciones accidentales manteniendo plena compatibilidad sin conexión.",
+      "audioRef": "../assets/audio/anki-b2-listening/b2l-024.mp3"
+    },
+    {
+      "guid": "b2l-025",
+      "level": "B2",
+      "target": "Could you justify why those two items were excluded from the quarterly inventory?",
+      "acceptedAnswers": [
+        "Could you justify why those two items were excluded from the quarterly inventory?",
+        "Could you justify why those 2 items were excluded from the quarterly inventory?"
+      ],
+      "translationEs": "¿Podrías justificar por qué esos dos elementos quedaron excluidos del inventario trimestral?",
+      "audioRef": "../assets/audio/anki-b2-listening/b2l-025.mp3"
+    },
+    {
+      "guid": "b2l-026",
+      "level": "B2",
+      "target": "Consumer confidence declined slightly despite lower energy prices across the region.",
+      "acceptedAnswers": [
+        "Consumer confidence declined slightly despite lower energy prices across the region."
+      ],
+      "translationEs": "La confianza del consumidor disminuyó levemente a pesar de los menores precios de la energía en la región.",
+      "audioRef": "../assets/audio/anki-b2-listening/b2l-026.mp3"
+    },
+    {
+      "guid": "b2l-027",
+      "level": "B2",
+      "target": "We need explicit guidelines to establish accountability for every published dataset.",
+      "acceptedAnswers": [
+        "We need explicit guidelines to establish accountability for every published dataset."
+      ],
+      "translationEs": "Necesitamos directrices explícitas para establecer responsabilidad por cada conjunto de datos publicado.",
+      "audioRef": "../assets/audio/anki-b2-listening/b2l-027.mp3"
+    },
+    {
+      "guid": "b2l-028",
+      "level": "B2",
+      "target": "Compressing audio files without losing clarity is an essential skill for web publishing.",
+      "acceptedAnswers": [
+        "Compressing audio files without losing clarity is an essential skill for web publishing."
+      ],
+      "translationEs": "Comprimir archivos de audio sin perder claridad es una habilidad esencial para publicar en la web.",
+      "audioRef": "../assets/audio/anki-b2-listening/b2l-028.mp3"
+    },
+    {
+      "guid": "b2l-029",
+      "level": "B2",
+      "target": "Memory constraints forced the engineers to alter the original caching strategy.",
+      "acceptedAnswers": [
+        "Memory constraints forced the engineers to alter the original caching strategy."
+      ],
+      "translationEs": "Las restricciones de memoria obligaron a los ingenieros a modificar la estrategia de caché original.",
+      "audioRef": "../assets/audio/anki-b2-listening/b2l-029.mp3"
+    },
+    {
+      "guid": "b2l-030",
+      "level": "B2",
+      "target": "Does higher automation inevitably imply fewer entry-level opportunities in that sector?",
+      "acceptedAnswers": [
+        "Does higher automation inevitably imply fewer entry-level opportunities in that sector?"
+      ],
+      "translationEs": "¿Implica inevitablemente una mayor automatización menos oportunidades iniciales en ese sector?",
+      "audioRef": "../assets/audio/anki-b2-listening/b2l-030.mp3"
+    },
+    {
+      "guid": "b2l-031",
+      "level": "B2",
+      "target": "By optimizing the query structure, they cut average response time nearly in half.",
+      "acceptedAnswers": [
+        "By optimizing the query structure, they cut average response time nearly in half."
+      ],
+      "translationEs": "Al optimizar la estructura de consulta, redujeron el tiempo promedio de respuesta casi a la mitad.",
+      "audioRef": "../assets/audio/anki-b2-listening/b2l-031.mp3"
+    },
+    {
+      "guid": "b2l-032",
+      "level": "B2",
+      "target": "The lecture demonstrated how contemporary fiction reflects rapid social change.",
+      "acceptedAnswers": [
+        "The lecture demonstrated how contemporary fiction reflects rapid social change."
+      ],
+      "translationEs": "La charla demostró cómo la ficción contemporánea refleja el cambio social acelerado.",
+      "audioRef": "../assets/audio/anki-b2-listening/b2l-032.mp3"
+    },
+    {
+      "guid": "b2l-033",
+      "level": "B2",
+      "target": "I'm skeptical about whether that framework will remain compatible with future browsers.",
+      "acceptedAnswers": [
+        "I'm skeptical about whether that framework will remain compatible with future browsers.",
+        "I am skeptical about whether that framework will remain compatible with future browsers."
+      ],
+      "translationEs": "Soy escéptico sobre si ese marco de trabajo seguirá siendo compatible con futuros navegadores.",
+      "audioRef": "../assets/audio/anki-b2-listening/b2l-033.mp3"
+    },
+    {
+      "guid": "b2l-034",
+      "level": "B2",
+      "target": "Long-term sustainability requires balancing immediate economic needs with resource preservation.",
+      "acceptedAnswers": [
+        "Long-term sustainability requires balancing immediate economic needs with resource preservation."
+      ],
+      "translationEs": "La sostenibilidad a largo plazo requiere equilibrar las necesidades económicas inmediatas con la preservación de recursos.",
+      "audioRef": "../assets/audio/anki-b2-listening/b2l-034.mp3"
+    },
+    {
+      "guid": "b2l-035",
+      "level": "B2",
+      "target": "They conducted a series of controlled interviews to assess user satisfaction accurately.",
+      "acceptedAnswers": [
+        "They conducted a series of controlled interviews to assess user satisfaction accurately."
+      ],
+      "translationEs": "Realizaron una serie de entrevistas controladas para evaluar con precisión la satisfacción del usuario.",
+      "audioRef": "../assets/audio/anki-b2-listening/b2l-035.mp3"
+    },
+    {
+      "guid": "b2l-036",
+      "level": "B2",
+      "target": "What initially seemed like a minor glitch turned out to be a fundamental design flaw.",
+      "acceptedAnswers": [
+        "What initially seemed like a minor glitch turned out to be a fundamental design flaw."
+      ],
+      "translationEs": "Lo que al principio parecía un fallo menor resultó ser un defecto de diseño fundamental.",
+      "audioRef": "../assets/audio/anki-b2-listening/b2l-036.mp3"
+    },
+    {
+      "guid": "b2l-037",
+      "level": "B2",
+      "target": "Cultivating critical reading habits enables students to spot weak evidence quickly.",
+      "acceptedAnswers": [
+        "Cultivating critical reading habits enables students to spot weak evidence quickly."
+      ],
+      "translationEs": "Cultivar hábitos de lectura crítica permite a los estudiantes detectar evidencia débil rápidamente.",
+      "audioRef": "../assets/audio/anki-b2-listening/b2l-037.mp3"
+    },
+    {
+      "guid": "b2l-038",
+      "level": "B2",
+      "target": "The acquisition of those historic recordings will greatly enhance the university archive.",
+      "acceptedAnswers": [
+        "The acquisition of those historic recordings will greatly enhance the university archive."
+      ],
+      "translationEs": "La adquisición de esas grabaciones históricas enriquecerá enormemente el archivo universitario.",
+      "audioRef": "../assets/audio/anki-b2-listening/b2l-038.mp3"
+    },
+    {
+      "guid": "b2l-039",
+      "level": "B2",
+      "target": "Before concluding the session, let's summarize the key outcomes and next milestones.",
+      "acceptedAnswers": [
+        "Before concluding the session, let's summarize the key outcomes and next milestones.",
+        "Before concluding the session, let us summarize the key outcomes and next milestones."
+      ],
+      "translationEs": "Antes de concluir la sesión, resumamos los resultados clave y los próximos hitos.",
+      "audioRef": "../assets/audio/anki-b2-listening/b2l-039.mp3"
+    },
+    {
+      "guid": "b2l-040",
+      "level": "B2",
+      "target": "Adequate preparation reduces anxiety and leads to more articulate responses under pressure.",
+      "acceptedAnswers": [
+        "Adequate preparation reduces anxiety and leads to more articulate responses under pressure."
+      ],
+      "translationEs": "Una preparación adecuada reduce la ansiedad y conduce a respuestas más articuladas bajo presión.",
+      "audioRef": "../assets/audio/anki-b2-listening/b2l-040.mp3"
+    }
+  ]
+}
