@@ -1,8 +1,9 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "ce613cf42f";
+const CACHE_VERSION = "ff0f76f886";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
+const ENGLISH_AUDIO_CACHE = "pybook-ingles-audio";
 const PYODIDE_CACHE = "pybook-pyodide-v0.26.4";
 
 const CRITICAL_SHELL = new Set(["index.html", "app.js", "data/manifest.js", "styles.css"]);
@@ -301,8 +302,10 @@ const OFFLINE_ENGLISH_ASSETS = [
   "ingles/css/lectura.css",
   "ingles/css/listening.css",
   "ingles/css/reading-closing.css",
+  "ingles/css/speaking-sim.css",
   "ingles/css/speaking.css",
   "ingles/css/themes.css",
+  "ingles/css/writing.css",
   "ingles/data/anki-a1-listening.json",
   "ingles/data/anki-a1-vocab.json",
   "ingles/data/anki-a2-listening.json",
@@ -315,6 +318,7 @@ const OFFLINE_ENGLISH_ASSETS = [
   "ingles/data/anki-c1-vocab.json",
   "ingles/data/anki-c2-listening.json",
   "ingles/data/anki-c2-vocab.json",
+  "ingles/data/audio-manifest.json",
   "ingles/data/cognates.json",
   "ingles/data/exam-specs.json",
   "ingles/data/lessons.json",
@@ -332,6 +336,7 @@ const OFFLINE_ENGLISH_ASSETS = [
   "ingles/js/anki-scheduler.js",
   "ingles/js/anki-ui.js",
   "ingles/js/anki-worker.js",
+  "ingles/js/audio-manifest.js",
   "ingles/js/diagnostico.js",
   "ingles/js/eval.js",
   "ingles/js/exam-a2-full.js",
@@ -347,6 +352,7 @@ const OFFLINE_ENGLISH_ASSETS = [
   "ingles/js/listening-player.js",
   "ingles/js/speaking-engine.js",
   "ingles/js/speaking-score.js",
+  "ingles/js/speaking-sim.js",
   "ingles/js/speech-recognition.js",
   "ingles/js/storage.js",
   "ingles/js/study-planner.js",
@@ -356,6 +362,8 @@ const OFFLINE_ENGLISH_ASSETS = [
   "ingles/js/vendor/sql-wasm.js",
   "ingles/js/vendor/sql-wasm.wasm",
   "ingles/js/vendor/ts-fsrs.umd.js",
+  "ingles/js/writing-course-data.js",
+  "ingles/js/writing-course.js",
   "ingles/listening/a1/evaluacion-a.html",
   "ingles/listening/a1/evaluacion-b.html",
   "ingles/listening/a1/repaso-1.html",
@@ -479,7 +487,9 @@ const OFFLINE_ENGLISH_ASSETS = [
   "ingles/speaking/c2/u2-l2.html",
   "ingles/speaking/c2/u2-l3.html",
   "ingles/speaking/c2/u3-l1.html",
-  "ingles/speaking/c2/u3-l2.html"
+  "ingles/speaking/c2/u3-l2.html",
+  "ingles/speaking/simulacro.html",
+  "ingles/writing/index.html"
 ];
 
 const OFFLINE_DATA_ASSETS = [
@@ -720,6 +730,10 @@ function isEnglishUrl(url) {
   return url.href.startsWith(new URL("ingles/", self.registration.scope).href);
 }
 
+function isEnglishAudioUrl(url) {
+  return url.href.startsWith(new URL("ingles/audio/", self.registration.scope).href);
+}
+
 async function preserveEnglishCache(cacheNames) {
   for (const name of cacheNames) {
     if (!name.startsWith("pybook-shell-") && !name.startsWith("pybook-data-")) continue;
@@ -738,7 +752,7 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     (async () => {
       const keys = await caches.keys();
-      const keep = new Set([SHELL_CACHE, DATA_CACHE, ENGLISH_CACHE, PYODIDE_CACHE]);
+      const keep = new Set([SHELL_CACHE, DATA_CACHE, ENGLISH_CACHE, ENGLISH_AUDIO_CACHE, PYODIDE_CACHE]);
       await preserveEnglishCache(keys.filter((key) => !keep.has(key)));
       await Promise.all(
         keys.map((k) => (k.startsWith("pybook-") && !keep.has(k) ? caches.delete(k) : Promise.resolve()))
@@ -899,6 +913,22 @@ self.addEventListener("fetch", (event) => {
         }
       })()
     );
+    return;
+  }
+
+  if (isEnglishAudioUrl(url)) {
+    event.respondWith((async () => {
+      const cache = await caches.open(ENGLISH_AUDIO_CACHE);
+      const cached = await cache.match(req);
+      if (cached) return cached;
+      try {
+        const response = await fetch(req);
+        if (response.ok) await safeCachePut(cache, req, response.clone());
+        return response;
+      } catch {
+        return new Response("Audio no disponible sin conexión", { status: 503 });
+      }
+    })());
     return;
   }
 

@@ -2,7 +2,7 @@
 <html lang="es" data-theme="paper">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Certámenes de Inglés A1–C2 · LibroInteractivo</title>
@@ -16,6 +16,7 @@
   <script defer src="../js/exam-extended-reading.js"></script>
   <script defer src="../js/exam-a2-full.js"></script>
   <script defer src="../js/exam-listening.js"></script>
+  <script defer src="../js/audio-manifest.js"></script>
   <script defer src="../js/exam-rubrics.js"></script>
   <script defer src="../js/learning-report.js"></script>
   <script defer src="../js/exam-archive.js"></script>
@@ -25,6 +26,8 @@
   <header class="exam-top">
     <div class="exam-top-inner">
       <a href="../../index.html"><svg class="exam-icon" aria-hidden="true"><use href="../../assets/sidebar-icons.svg#book"></use></svg>LibroInteractivo</a>
+      <a href="../writing/index.html">Curso de Writing</a>
+      <a href="../speaking/simulacro.html">Speaking simulado</a>
       <label for="exam-theme">Tema</label>
       <select id="exam-theme"><option value="paper">Papel</option><option value="light">Claro</option><option value="coal">Carbón</option><option value="ayu">Ayu</option></select>
     </div>

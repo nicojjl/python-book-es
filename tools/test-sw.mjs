@@ -31,6 +31,7 @@ for (const ref of [...payload.offlineDataAssets, ...payload.offlineEnglishAssets
   assert.ok(fs.existsSync(path.join(ROOT, ref.split("?")[0])), `Recurso offline faltante: ${ref}`);
 }
 assert.ok(payload.offlineEnglishAssets.every((ref) => ref.startsWith("ingles/")));
+assert.ok(!payload.offlineEnglishAssets.some((ref) => ref.startsWith("ingles/audio/")), "Los MP3 de ingles/audio/ deben cargarse bajo demanda, no en precaché");
 assert.ok(!payload.offlineDataAssets.some((ref) => ref.startsWith("ingles/")));
 
 // 2. Verificar que CACHE_VERSION cambia si cambia un asset

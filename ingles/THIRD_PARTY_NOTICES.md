@@ -32,3 +32,15 @@ Los tres papers, sus arquitecturas, demostraciones, trazas y ejemplos son origin
 `ingles/data/speaking-dictionary.json` adapta **FreeDict eng-spa 2026.12.07**, preparado por Karl Bartel y WikDict (2014–2026) a partir de Wiktionary (sus colaboradores, 2002–2026), mediante DBnary. [Archivo fuente y créditos originales](https://download.freedict.org/dictionaries/eng-spa/2026.12.07/freedict-eng-spa-2026.12.07.src.tar.xz) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 El JSON conserva hasta tres equivalentes breves de las palabras usadas en Speaking. Cuando una forma flexionada remite a una sola entrada compatible, indica la palabra base. La adaptación se distribuye bajo CC BY-SA 4.0. Para regenerarla, extrae `eng-spa/eng-spa.tei` del archivo fuente y ejecuta `python tools/import-speaking-dictionary.py ruta/al/eng-spa.tei`.
+
+## Síntesis de voz pregenerada (`ingles/audio/exams/*.mp3`)
+
+Las pistas de audio pregeneradas en `ingles/audio/exams/` fueron sintetizadas con **Piper TTS** (licencia MIT) y mezcladas con ruido ambiente sutil mediante **FFmpeg** (herramienta de compilación local; los archivos resultantes son MP3 estándar).
+
+Modelos de voz neuronal utilizados (`rhasspy/piper-voices`):
+- `en_GB-alba-medium` (`en-GB`) — **CC BY 4.0** (`https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/alba/medium`)
+- `en_GB-cori-medium` (`en-GB`) — **CC BY 4.0** (`https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/cori/medium`)
+- `en_US-joe-medium` (`en-US`) — **CC0 1.0** (`https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/joe/medium`)
+- `en_US-libritts_r-medium` (`en-US`) — **CC BY 4.0** (`https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/libritts_r/medium`)
+
+Cuando el audio pregenerado no esté disponible o falle la reproducción, la aplicación utiliza `window.speechSynthesis` del navegador como respaldo local.

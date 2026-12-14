@@ -53,6 +53,7 @@
   let index = 0;
   let clock = null;
   let prepClock = null;
+  let activeAudioEl = null;
   let recognizer = null;
 
   function migrateRecordEntry(entry) {
@@ -116,6 +117,7 @@
   const heading = text => Object.assign(element("h1", text), { tabIndex: -1 });
 
   function stop() {
+    if (activeAudioEl) { try { activeAudioEl.pause(); activeAudioEl.currentTime = 0; } catch {} activeAudioEl = null; }
     window.ReadBookVoices?.cancelAll();
     recognizer?.destroy();
     recognizer = null;
@@ -1127,16 +1129,23 @@
         audioGuide
       );
 
+      const audioEntry = window.ReadBookAudioManifest?.tracks?.[trackId]
+        || window.ReadBookAudioManifest?.tracks?.[`${level.toLowerCase()}-${trackId}`]
+        || null;
       const synthSupported = Boolean(window.speechSynthesis && window.SpeechSynthesisUtterance);
+      const audioSupported = Boolean(audioEntry || synthSupported);
       const voiceStatusEl = element("p", "", "exam-voice-status");
-      if (synthSupported && item.turns && window.ReadBookVoices?.assignDialogueVoices) {
+      if (audioEntry) {
+        const acc = (audioEntry.accents || []).join(", ") || "en-GB";
+        voiceStatusEl.textContent = `Audio real pregenerado (${acc}) · ${audioEntry.durationSec}s · Respaldo automático con síntesis de voz.`;
+      } else if (synthSupported && item.turns && window.ReadBookVoices?.assignDialogueVoices) {
         const dialogue = window.ReadBookVoices.assignDialogueVoices(window.speechSynthesis.getVoices?.() || [], item.turns);
         voiceStatusEl.textContent = dialogue.summaryText;
       }
 
       const prepRow = element("div", "", "exam-prep-row");
       const contingencyBox = element("div", "", "exam-contingency-box");
-      contingencyBox.hidden = synthSupported && !state.listeningContingency;
+      contingencyBox.hidden = audioSupported && !state.listeningContingency;
 
       const renderContingency = () => {
         contingencyBox.hidden = false;
@@ -1163,6 +1172,25 @@
         }
       };
 
+      function consumePlay() {
+        const consumed = getTrackPlays() + 1;
+        if (trackId !== "legacy") (state.trackPlays ??= {})[trackId] = consumed;
+        state.plays = Math.max(state.plays || 0, consumed);
+        save();
+        playbackLabel();
+      }
+
+      function speakWithSynth(onFail) {
+        const handle = item.turns && window.ReadBookVoices?.speakTurns
+          ? window.ReadBookVoices.speakTurns(item.turns, { rate: levelRate, onError: onFail })
+          : window.ReadBookVoices?.speakText(item.audio, { accent: "en-GB", rate: levelRate, onError: onFail });
+        if (handle) {
+          consumePlay();
+          return true;
+        }
+        return false;
+      }
+
       function triggerPlayback() {
         clearInterval(prepClock);
         prepClock = null;
@@ -1171,18 +1199,28 @@
           notice.textContent = "El navegador no pudo reproducir el audio.";
           renderContingency();
         };
-        const handle = item.turns && window.ReadBookVoices?.speakTurns
-          ? window.ReadBookVoices.speakTurns(item.turns, { rate: levelRate, onError: onFail })
-          : window.ReadBookVoices?.speakText(item.audio, { accent: "en-GB", rate: levelRate, onError: onFail });
-        if (handle) {
-          const consumed = getTrackPlays() + 1;
-          if (trackId !== "legacy") (state.trackPlays ??= {})[trackId] = consumed;
-          state.plays = Math.max(state.plays || 0, consumed);
-          save();
-          playbackLabel();
-        } else {
-          onFail();
+        if (audioEntry && typeof Audio === "function") {
+          if (activeAudioEl) { try { activeAudioEl.pause(); } catch {} }
+          const el = new Audio(audioEntry.src);
+          el.playbackRate = levelRate;
+          activeAudioEl = el;
+          let fellBack = false;
+          const fallbackToSynth = () => {
+            if (fellBack) return;
+            fellBack = true;
+            activeAudioEl = null;
+            if (!speakWithSynth(onFail)) onFail();
+          };
+          el.addEventListener("error", fallbackToSynth, { once: true });
+          const p = el.play();
+          if (p && typeof p.then === "function") {
+            p.then(() => { consumePlay(); }).catch(fallbackToSynth);
+          } else {
+            consumePlay();
+          }
+          return;
         }
+        if (!speakWithSynth(onFail)) onFail();
       }
 
       const start = button("Escuchar audio", triggerPlayback);
@@ -1209,15 +1247,15 @@
 
       function playbackLabel() {
         const count = getTrackPlays();
-        start.disabled = !synthSupported || count >= allowedPlays;
-        prepBtn.disabled = !synthSupported || count >= allowedPlays;
+        start.disabled = !audioSupported || count >= allowedPlays;
+        prepBtn.disabled = !audioSupported || count >= allowedPlays;
         start.textContent = ["Escuchar audio · 2 disponibles", "Escuchar audio · 1 disponible", "Dos escuchas utilizadas"][count];
       }
       playbackLabel();
       prepRow.append(start, prepBtn);
       prompt.append(prepRow);
       if (voiceStatusEl.textContent) prompt.append(voiceStatusEl);
-      if (!synthSupported || state.listeningContingency) renderContingency();
+      if (!audioSupported || state.listeningContingency) renderContingency();
       prompt.append(contingencyBox);
     }
     if (item.section === "Speaking") {
@@ -1384,6 +1422,45 @@
           guide.append(element("p", "Puntos a cubrir:"), ul);
           prompt.append(guide);
         }
+        const aiDetails = element("details", "", "exam-details");
+        const aiSummary = element("summary", "Corrección orientativa con IA (sin claves de API)");
+        const aiIntro = element("p", "Arma un prompt con tu consigna, borrador y rúbrica para pegarlo en un asistente externo. La nota resultante es orientativa.");
+        const aiPromptArea = element("textarea", "", "exam-textarea");
+        aiPromptArea.readOnly = true;
+        aiPromptArea.rows = 5;
+        const buildPromptText = () => {
+          const crit = rubricData().levels?.[level]?.criteria || {};
+          const critLines = Object.entries(crit).map(([k, v]) => `- ${k} (0–5): ${v?.["3"] || ""} | ${v?.["5"] || ""}`);
+          return [
+            `Evalúa este texto de nivel ${level} (${item.title}). Indica que la nota es orientativa.`,
+            `Consigna: ${item.text || ""}`,
+            ...(critLines.length ? ["Rúbrica (0–5):", ...critLines] : ["Rúbrica: Contenido, Logro comunicativo, Organización, Lenguaje (0–5)"]),
+            `Texto del estudiante:
+${input.value || "(Vacío)"}`
+          ].join("\n\n");
+        };
+        aiPromptArea.value = buildPromptText();
+        const aiStatus = element("p");
+        const aiCopyBtn = button("Armar y copiar prompt para IA", async () => {
+          aiPromptArea.value = buildPromptText();
+          try {
+            await navigator.clipboard.writeText(aiPromptArea.value);
+            aiStatus.textContent = "Prompt copiado. Pégalo en tu asistente y trae la respuesta abajo.";
+          } catch {
+            aiPromptArea.select();
+            aiStatus.textContent = "Prompt seleccionado: cópialo con Ctrl+C.";
+          }
+        });
+        const aiPasteLabel = element("label", "Pega aquí la evaluación del asistente:");
+        const aiPaste = element("textarea", "", "exam-textarea");
+        aiPaste.rows = 4;
+        aiPaste.value = state.aiFeedback?.[index] || "";
+        aiPaste.addEventListener("input", () => {
+          (state.aiFeedback ??= {})[index] = aiPaste.value;
+          save();
+        });
+        aiDetails.append(aiSummary, aiIntro, aiCopyBtn, aiStatus, aiPromptArea, aiPasteLabel, aiPaste);
+        form.append(aiDetails);
       }
       if (item.section === "Speaking") {
         form.append(element("p", "Tu navegador puede enviar el audio a su proveedor de reconocimiento."));
