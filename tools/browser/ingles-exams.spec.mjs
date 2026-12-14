@@ -12,7 +12,7 @@ async function auditExam(page, screen) {
 async function answerPartFive(scope) {
   const questions = scope.locator(".exam-reading-question");
   await expect(questions).toHaveCount(6);
-  const answers = await scope.locator("body").evaluate(() => window.ReadBookPartFive.C2[0].questions.map(question => question[2]));
+  const answers = await questions.first().evaluate(() => window.ReadBookPartFive.C2[0].questions.map(question => question[2]));
   for (const [i, answer] of answers.entries()) {
     const radios = questions.nth(i).getByRole("radio");
     await expect(radios).toHaveCount(4);
