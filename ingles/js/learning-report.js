@@ -260,10 +260,13 @@
     let examAttempted = 0;
     for (const entry of Object.values(examPractice)) {
       if (!entry || typeof entry !== "object") continue;
+      if (entry.listeningContingency === true || entry.listeningMode === "reading-contingency") continue;
       if (entry.status === "passed" || entry.status === "submitted" || entry.status === "expired") {
         examAttempted += 1;
         if (entry.status === "passed") examPassed += 1;
-        if (typeof entry.score === "number" && Number.isFinite(entry.score)) {
+        if (typeof entry.finalPercent === "number" && Number.isFinite(entry.finalPercent)) {
+          examScores.push(Math.max(0, Math.min(100, Math.round(entry.finalPercent))));
+        } else if (typeof entry.score === "number" && Number.isFinite(entry.score)) {
           examScores.push(Math.max(0, Math.min(100, Math.round(entry.score))));
         } else if (typeof entry.pct === "number" && Number.isFinite(entry.pct)) {
           examScores.push(Math.max(0, Math.min(100, Math.round(entry.pct))));

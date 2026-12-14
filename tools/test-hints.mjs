@@ -19,6 +19,11 @@ function test(name, fn) {
 
 console.log("=== TESTS UNITARIOS: SISTEMA DE PISTAS Y NIVELES ===");
 
+test("Normaliza pistas antiguas y estructuradas en orden", () => {
+  const input = ["Primera", { level: 2, text: "Usa <code>with</code>." }, null, {}];
+  assert.deepEqual(HL.normalizeHints(input), ["Primera", "Usa <code>with</code>."]);
+});
+
 test("Claves de localStorage están versionadas", () => {
   assert.equal(HL.STORAGE_HINTS_USED, "pybook_hints_used_v1");
   assert.equal(HL.STORAGE_FAILED_ATTEMPTS, "pybook_attempts_v1");

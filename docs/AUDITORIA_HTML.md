@@ -35,7 +35,7 @@ Alcance: `app.js` y todos los JavaScript bajo `js/`, incluidos `js/widgets/`. Se
 | [`js/highlighter.js:139`](../js/highlighter.js#L139) | `codeEl.innerHTML` | C | Código escrito en el editor, resaltado con escape |
 | [`js/judge.js:223`](../js/judge.js#L223) | `container.innerHTML` | B | Metadatos, archivos, enunciado y guía del ejercicio |
 | [`js/judge.js:351`](../js/judge.js#L351) | `debugPanel.innerHTML` | C | Mensaje del trazador |
-| [`js/judge.js:375`](../js/judge.js#L375) | `hintsListEl.innerHTML` | B | Pistas con formato tipográfico permitido |
+| [`js/judge.js:375`](../js/judge.js#L375) | `hintsListEl.innerHTML` | B | Pistas normalizadas con las etiquetas permitidas por html.exerciseText |
 | [`js/judge.js:569`](../js/judge.js#L569) | `reportEl.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz |
 | [`js/judge.js:669`](../js/judge.js#L669) | `reportEl.innerHTML` | C | Entradas, salida de Python y resultados del juez y análisis de estilo |
 | [`js/judge.js:707`](../js/judge.js#L707) | `reportEl.innerHTML` | C | Mensaje de error de ejecución o evaluación |
@@ -196,17 +196,16 @@ Alcance: `app.js` y todos los JavaScript bajo `js/`, incluidos `js/widgets/`. Se
 | `js/app/nav.js:8` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:4e2a3f9ad96b3a3d536c --> |
 | `js/app/render.js:82` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:440c7e65ccfb116619ec --> |
 
-| `js/judge.js:465` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:566b45559fb05ed86e90 --> |
 | `js/judge.js:516` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:6c0ccbaf048f686a6065 --> |
 | `js/judge.js:568` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:a5a4e30baf56fe842803 --> |
 
 
 
-| `js/judge.js:389` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:5d1ac013560f1d65bbab --> |
-| `js/judge.js:898` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:d8119cdba2135cec3fc1 --> |
+| `js/judge.js:389` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:61f560921ed9670c8f4b --> |
+| `js/judge.js:898` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:3b0338367b8d2d53a4ea --> |
 
 
 
 | `js/ingles-route.js:101` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:989f7adf5544959d155a --> |
-| `js/app/render.js:647` | A | HTML propio compilado desde las lecciones. La ruta de práctica de Inglés y el enlace al certamen usan nodos DOM. <!-- revisión:4ea697e4c1099a7a5e5b --> |
+| `js/app/render.js:647` | A | HTML propio compilado desde las lecciones. La ruta de práctica de Inglés y el enlace al certamen usan nodos DOM. <!-- revisión:302b351d7e8b90aa57b4 --> |
 | `js/mexam.js:142` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:23eff8077f0634e785a9 --> |

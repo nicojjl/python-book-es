@@ -318,24 +318,34 @@ function validateExercisesIntegrity(chapters, exercises) {
 // ---------------------------------------------------------------------------
 // 3, 4, 5, 6. EJECUCIÓN EN PYTHON (BATCH PARA VELOCIDAD Y AISLAMIENTO)
 // ---------------------------------------------------------------------------
-function runPythonBatch(tasks, vfsFiles, astAnalyzerPy) {
+function runPythonBatch(tasks, vfsFiles, astAnalyzerPy, mutationSource = "") {
   const runnerCode = `
 import ast, asyncio, builtins, importlib, io, json, os, shutil, sys, tempfile, traceback, types
 
 ${astAnalyzerPy || ""}
+${mutationSource}
 
 payload = json.load(sys.stdin)
 vfs_default = payload["vfs"]
 out_results = []
 
-def run_code_isolated(code, inputs, extra_files, allow_top_level_await=False, cli_args=None):
+def run_code_isolated(code, inputs, extra_files, allow_top_level_await=False, cli_args=None, line_budget=None):
     tmp = tempfile.mkdtemp(prefix="pybook_val_")
     orig_cwd = os.getcwd()
     orig_path = list(sys.path)
     orig_argv = list(sys.argv)
     orig_stdout, orig_stderr = sys.stdout, sys.stderr
     orig_input = builtins.input
+    orig_trace = sys.gettrace()
     buf = io.StringIO()
+
+    def limit_lines(frame, event, arg):
+        nonlocal line_budget
+        if event == "line" and (frame.f_code.co_filename == "<script>" or frame.f_code.co_filename.startswith(tmp)):
+            line_budget -= 1
+            if line_budget <= 0:
+                raise TimeoutError("Límite de pasos del análisis de mutación")
+        return limit_lines
     try:
         os.chdir(tmp)
         sys.path.insert(0, tmp)
@@ -378,10 +388,14 @@ def run_code_isolated(code, inputs, extra_files, allow_top_level_await=False, cl
         tmp_main.__file__ = "<script>"
         sys.modules["__main__"] = tmp_main
         try:
+            if line_budget is not None:
+                sys.settrace(limit_lines)
             res = eval(compiled, tmp_main.__dict__)
             if asyncio.iscoroutine(res):
                 asyncio.run(res)
         finally:
+            if line_budget is not None:
+                sys.settrace(orig_trace)
             if orig_main is not None:
                 sys.modules["__main__"] = orig_main
         return {"ok": True, "output": buf.getvalue()}
@@ -409,6 +423,8 @@ for task in payload["tasks"]:
     if kind == "ast":
         rep = json.loads(_analyze(task["code"], json.dumps(task["checks"])))
         out_results.append({"id": task["id"], "kind": "ast", "report": rep})
+    elif kind == "mutation-source":
+        out_results.append({"id": task["id"], "candidates": mutation_candidates(task["code"])})
     elif kind == "exec":
         files = {}
         if task.get("useVfs"):
@@ -420,7 +436,8 @@ for task in payload["tasks"]:
             task.get("inputs", []),
             files,
             allow_top_level_await=task.get("allowTopLevelAwait", False),
-            cli_args=task.get("args")
+            cli_args=task.get("args"),
+            line_budget=task.get("lineBudget")
         )
         r["id"] = task["id"]
         r["kind"] = "exec"
@@ -454,6 +471,7 @@ sys.stdout.write(json.dumps(out_results))
             id: t.id,
             kind: t.kind,
             ok: false,
+            runnerFailed: true,
             error: p1.error ? p1.error.message : (p1.stderr || "Error desconocido en python3")
           });
         } else {
@@ -967,6 +985,17 @@ for (const [exId, ex] of Object.entries(exercises)) {
       test: t
     });
   });
+}
+
+if (process.argv.includes("--mutation")) {
+  const { auditMutations } = await import("./test-mutation.mjs");
+  const sources = new URL("./mutation-candidates.py", import.meta.url);
+  const engine = (tasks, mutationSource) => runPythonBatch(tasks, vfsFiles, astAnalyzerPy, mutationSource);
+  const good = await auditMutations({
+    exercises, chapters, solTestTasks, astTasks, engine, matchTestOutput, applyTestVars,
+    mutationSource: fs.readFileSync(sources, "utf8")
+  });
+  process.exit(good ? 0 : 1);
 }
 
 // Run playgrounds

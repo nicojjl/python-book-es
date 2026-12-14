@@ -19,6 +19,7 @@ const BANK_CODE = fs.readFileSync(path.join(ROOT, "ingles/js/exam-bank.js"), "ut
 const PART5_CODE = fs.readFileSync(path.join(ROOT, "ingles/js/exam-reading-part5.js"), "utf8");
 const LISTENING_CODE = fs.readFileSync(path.join(ROOT, "ingles/js/exam-listening.js"), "utf8");
 const RUBRICS_CODE = fs.readFileSync(path.join(ROOT, "ingles/js/exam-rubrics.js"), "utf8");
+const ARCHIVE_CODE = fs.readFileSync(path.join(ROOT, "ingles/js/exam-archive.js"), "utf8");
 const WORKSPACE_CODE = fs.readFileSync(path.join(ROOT, "ingles/js/exam-workspace.js"), "utf8");
 
 function createMockDOM() {
@@ -281,6 +282,7 @@ function mountWorkspace({
   vm.runInNewContext(PART5_CODE, sandbox, { filename: "ingles/js/exam-reading-part5.js" });
   vm.runInNewContext(LISTENING_CODE, sandbox, { filename: "ingles/js/exam-listening.js" });
   vm.runInNewContext(RUBRICS_CODE, sandbox, { filename: "ingles/js/exam-rubrics.js" });
+  vm.runInNewContext(ARCHIVE_CODE, sandbox);
   vm.runInNewContext(WORKSPACE_CODE, sandbox, { filename: "ingles/js/exam-workspace.js" });
 
   const findButtons = (text) =>
@@ -569,6 +571,44 @@ console.log("=== TEST DE EXAM-WORKSPACE.JS ===");
   assert.ok(ctx2.appEl.textContent.includes("Pregunta 2 de 23"));
   assert.equal(ctx2.appEl.querySelector("input").value, "only");
   console.log("  ✅ Persistencia conserva índice y respuestas tras recarga simulada");
+
+  assert.equal(ctx2.getRecords()["C2-A"].contentRevision, 2);
+
+  const oldPaper = ctx2.sandbox.ReadBookExamArchive.partFive.C2[0];
+  const [oldPrompt, oldOptions, oldCorrect] = oldPaper.questions[0];
+  const oldAnswer = oldOptions[oldCorrect];
+  const priorAnswers = Array(4).fill(null).concat(oldAnswer);
+  const archivedStore = {
+    readbook_exam_practice_v1: JSON.stringify({
+      "C2-A": { status: "active", deadline: null, index: 4, plays: 0, answers: priorAnswers, contentRevision: 1 },
+    }),
+  };
+  const ctxArchived = mountWorkspace({ storageStore: archivedStore });
+  ctxArchived.selectModeAndLevel("Simulacro completo", "C2");
+  ctxArchived.clickButton("Continuar Versión A");
+  assert.ok(ctxArchived.appEl.textContent.includes(oldPrompt));
+  assert.ok(ctxArchived.appEl.textContent.includes("1 de 6 respondidas"));
+  assert.equal(ctxArchived.getRecords()["C2-A"].answers[4], oldAnswer);
+
+  const ambiguousStore = {
+    readbook_exam_practice_v1: JSON.stringify({
+      "C2-A": { status: "active", deadline: null, index: 10, plays: 0,
+        answers: Array(10).fill(null).concat("respuesta previa"), contentRevision: 1 },
+    }),
+  };
+  const ctxAmbiguous = mountWorkspace({ storageStore: ambiguousStore });
+  ctxAmbiguous.selectModeAndLevel("Simulacro completo", "C2");
+  ctxAmbiguous.clickButton("Continuar Versión A");
+  assert.ok(ctxAmbiguous.appEl.textContent.includes("número de revisión compartido"));
+  ctxAmbiguous.clickButton("Banco original · audio breve");
+  assert.equal(ctxAmbiguous.getRecords()["C2-A"].contentRevision, 4);
+  assert.equal(ctxAmbiguous.getRecords()["C2-A"].answers[10], "respuesta previa");
+  const ctxConfirmed = mountWorkspace({ storageStore: ambiguousStore });
+  ctxConfirmed.selectModeAndLevel("Simulacro completo", "C2");
+  ctxConfirmed.clickButton("Continuar Versión A");
+  assert.ok(!ctxConfirmed.appEl.textContent.includes("número de revisión compartido"));
+  assert.equal(ctxConfirmed.getRecords()["C2-A"].answers[10], "respuesta previa");
+
 
   // Borrador legado sin contentRevision === 1 usa spec.read (12 items en C2)
   const legacyStore = {
@@ -921,6 +961,14 @@ console.log("=== TEST DE EXAM-WORKSPACE.JS ===");
   ctxNoSynth.clickButton("Entregar");
   ctxNoSynth.clickButton("Guardar práctica revisada");
   assert.equal(ctxNoSynth.getRecords()["B1-A-Listening"].listeningMode, "reading-contingency");
+  assert.equal(ctxNoSynth.getRecords()["B1-A-Listening"].status, "practiced");
+  assert.equal(ctxNoSynth.getRecords()["B1-A-Listening"].finalPercent, undefined);
+  assert.ok(ctxNoSynth.appEl.textContent.includes("Práctica con transcripción guardada."));
+  assert.equal(ctxNoSynth.findButtons("Nuevo intento").length, 1);
+  ctxNoSynth.clickButton("Volver al catálogo");
+  assert.ok(ctxNoSynth.appEl.textContent.includes("Practicada con transcripción"));
+  assert.ok(ctxNoSynth.appEl.textContent.includes("0 de 3 versiones completadas"));
+
   console.log("  ✅ Listening multiparte, justicia, resaltado en revisión y modo contingencia");
 }
 

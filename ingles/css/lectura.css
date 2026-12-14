@@ -1,3 +1,5 @@
+@import url("reading-closing.css");
+
 /* Estilos del piloto Lectura en Inglés A1–C2 (hereda variables y 4 temas de css/base.css) */
 .topbar {
   position: sticky;

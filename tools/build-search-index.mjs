@@ -5,7 +5,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { gzipSync } from "node:zlib";
+import { gzipSync, gunzipSync } from "node:zlib";
 import { loadAllBookData } from "./load-book.mjs";
 import { readCertamenCatalog } from "./validate-certamenes.mjs";
 import { fileURLToPath } from "node:url";
@@ -109,8 +109,19 @@ export function buildSearchIndex({ write = true } = {}) {
 
   const outPath = path.join(ROOT, "data/search-index.json");
   // El contenedor JSON conserva la ruta pública y permite descomprimir de forma nativa.
-  const gzip = gzipSync(JSON.stringify(index), { level: 9 });
-  const json = JSON.stringify({ version: 1, gzip: gzip.toString("base64") }) + "\n";
+  const raw = JSON.stringify(index);
+  // Conserva los bytes publicados si el índice coincide. zlib genera flujos distintos entre versiones.
+  let json;
+  try {
+    const previous = fs.readFileSync(outPath, "utf8");
+    const payload = JSON.parse(previous);
+    if (payload.version === 1 && gunzipSync(Buffer.from(payload.gzip, "base64")).toString("utf8") === raw) {
+      json = previous;
+    }
+  } catch {
+    // La primera compilación y los índices dañados se reconstruyen.
+  }
+  json ??= JSON.stringify({ version: 1, gzip: gzipSync(raw, { level: 9 }).toString("base64") }) + "\n";
   if (write) {
     fs.writeFileSync(outPath, json, "utf8");
   }

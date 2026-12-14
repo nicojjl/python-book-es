@@ -106,8 +106,9 @@
 
           <fieldset data-listening-question data-answer="sam" data-correct-feedback="Correcto: el vecino se llama Sam." data-incorrect-feedback="Escucha el tercer o el último turno para oír el nombre del vecino.">
             <legend>5. Escribe el nombre del vecino que ya vivía en el edificio.</legend>
-            <label for="neighbor-name">Nombre del vecino</label>
-            <input id="neighbor-name" type="text" autocomplete="off" spellcheck="false" maxlength="30">
+            <label for="neighbor-name">Tu respuesta:</label>
+            <input id="neighbor-name" type="text" autocomplete="off" spellcheck="false" maxlength="30" placeholder="Nombre del vecino…" aria-describedby="neighbor-name-hint">
+            <small class="listening-answer-hint" id="neighbor-name-hint">Escribe el nombre propio tal como lo escuchaste.</small>
             <p class="listening-feedback" data-listening-feedback></p>
           </fieldset>
 

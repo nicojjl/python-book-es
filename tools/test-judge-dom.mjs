@@ -120,6 +120,7 @@ let debugPanelRendered = false;
 
 const storageMem = new Map();
 let mockPyOut = "0 0\n";
+let mockPythonOk = true;
 const sandbox = {
   console,
   setTimeout,
@@ -148,7 +149,7 @@ const sandbox = {
       set: (k, v) => storageMem.set(k, v),
       remove: (k) => storageMem.delete(k),
     },
-    runPythonCode: async () => ({ ok: true, rawOutput: mockPyOut, output: mockPyOut }),
+    runPythonCode: async () => ({ ok: mockPythonOk, rawOutput: mockPyOut, output: mockPyOut }),
     runWithInlineInput: async () => ({ ok: true, rawOutput: "OK\n", output: "OK\n" }),
     runAstCheck: async (_code, checks) => checks.map((c) => ({ ok: true, message: c.message || "OK" })),
     runDebugTrace: async (code) => {
@@ -168,11 +169,19 @@ sandbox.window = sandbox;
 sandbox.window.dispatchEvent = () => {};
 sandbox.navigator = { clipboard: { writeText: async () => {} } };
 
+const markupSandbox = { window: {} };
+vm.runInNewContext(fs.readFileSync(path.join(ROOT, "js/highlighter.js"), "utf8"), markupSandbox);
+sandbox.PyBook.html = markupSandbox.window.PyBook.html;
+
 // Cargar hints-logic.js y judge.js en el sandbox
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, "js/hints-logic.js"), "utf8"), sandbox, { filename: "js/hints-logic.js" });
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, "js/judge.js"), "utf8"), sandbox, { filename: "js/judge.js" });
 
+ex.hints = [{ level: 1, text: "Usa <code>with</code> <img src=x>" }];
 sandbox.PyBook.enhanceExerciseJudges();
+await hintBtn.click();
+assert.match(String(hintsList.innerHTML), /Usa <code>with<\/code> &lt;img/);
+assert.doesNotMatch(String(hintsList.innerHTML), /\[object Object\]|<img/);
 assert.ok(mount.innerHTML.includes("pset-badge"), "Debe renderizar .pset-badge");
 assert.ok(mount.innerHTML.includes("design-guide-box"), "Debe renderizar .design-guide-box");
 
@@ -202,4 +211,25 @@ assert.ok(reportEl.innerHTML.includes("judge-more-fails"), "D7: debe mostrar pri
 assert.ok(reportEl.innerHTML.includes("Categoría: falla un caso"), "D7: caso oculto debe mostrar categoría");
 console.log("  ✅ D7 verificado (diff por línea, pista contextual, categoría oculta y primer fallo primero)");
 
+ex.tests[0].vars = { dato: "<visible>" };
+ex.tests[0].args = ["argumento-visible"];
+ex.tests[0].appendCode = "print('llamada-visible')";
+const hidden = ex.tests.find(test => test.hidden);
+hidden.vars = { secreto: "dato-interno" };
+hidden.args = ["argumento-interno"];
+hidden.appendCode = "print('llamada-interna')";
+mockPythonOk = false;
+for (const [message, hint] of [
+  ["SyntaxError: invalid syntax", /sintaxis y la sangría/],
+  ["ValueError: dato", /se detuvo mientras se ejecutaba/],
+  ["Se agotó el tiempo.", /trabajo que hace tu algoritmo/],
+]) {
+  mockPyOut = message;
+  await checkBtn.click();
+  assert.match(reportEl.innerHTML, hint);
+  assert.match(reportEl.innerHTML, /&lt;visible&gt;/);
+  assert.match(reportEl.innerHTML, /argumento-visible/);
+  assert.match(reportEl.innerHTML, /llamada-visible/);
+  assert.doesNotMatch(reportEl.innerHTML, /dato-interno|argumento-interno|llamada-interna/);
+}
 console.log("\n✅ test:judge-dom OK.");

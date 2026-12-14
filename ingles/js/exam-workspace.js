@@ -3,6 +3,10 @@
   const app = document.querySelector("#exam-app");
   const theme = document.querySelector("#exam-theme");
   const bank = window.ReadBookExamBank;
+  const currentRevision = 2;
+  const revisedShortRevision = 3;
+  const archivedPartFiveRevision = 4;
+  const archive = window.ReadBookExamArchive;
   const versions = ["A", "B", "C"];
   const modesInfo = [
     ["Reading", "book", "Comprensión lectora", "Lee textos y responde preguntas sobre detalles, ideas e inferencias.", "Corrección al entregar"],
@@ -47,6 +51,7 @@
     const latest = loadRecords();
     if (selection && records[selection.key]) {
       const currentEntry = records[selection.key];
+      currentEntry.contentRevision = selection.revision;
       const latestEntry = latest[selection.key];
       if (latestEntry && latestEntry.attempts === currentEntry.attempts) {
         currentEntry.plays = Math.max(latestEntry.plays || 0, currentEntry.plays || 0);
@@ -94,7 +99,8 @@
   window.addEventListener("pagehide", stop);
   window.addEventListener("storage", event => {
     if (event.key !== storageKey) return;
-    const prevStatus = selection ? records[selection.key]?.status : null;
+    const before = selection ? records[selection.key] : null;
+    const prevStatus = before?.status;
     const prevPlays = selection ? records[selection.key]?.plays || 0 : 0;
     records = loadRecords();
     if (!selection) {
@@ -104,6 +110,10 @@
     const current = attempt();
     if (!current) {
       introduction();
+      return;
+    }
+    if (before && (before.contentRevision !== current.contentRevision || before.attempts !== current.attempts)) {
+      openExam(selection.level, selection.version, selection.versionIndex);
       return;
     }
     if (current.status !== "active") {
@@ -151,7 +161,9 @@
 
   const keyOf = (level, version) => [level, version, ...(mode === "complete" ? [] : [mode])].join("-");
   const attempt = () => records[selection.key];
-  const finished = key => records[key]?.status === "passed";
+  const usedListeningTranscript = entry =>
+    entry?.listeningContingency === true || entry?.listeningMode === "reading-contingency";
+  const finished = key => records[key]?.status === "passed" && !usedListeningTranscript(records[key]);
 
   function iconLabel(icon, label, className) {
     const item = element("span", "", className);
@@ -228,13 +240,16 @@
       progress.setAttribute("aria-label", "Versiones completadas de " + level);
       const full = mode === "complete";
       links.replaceChildren(...versions.map((version, i) => {
-        const state = records[keyOf(level, version)]?.status;
+        const entry = records[keyOf(level, version)];
+        const state = entry?.status;
         const title = "Versión " + version;
         const card = element("article", "", "exam-version-card");
         const tags = element("div", "", "exam-version-tags");
         tags.append(iconLabel("certamen-prep", full ? "Examen completo" : mode), element("span", title));
-        const status = { passed: "Completada", active: "En curso", expired: "Tiempo agotado", submitted: "Entregada" }[state]
-          || "Disponible · Sin iniciar";
+        const status = state === "practiced" || (state === "passed" && usedListeningTranscript(entry))
+          ? "Practicada con transcripción"
+          : ({ passed: "Completada", active: "En curso", expired: "Tiempo agotado", submitted: "Entregada" }[state]
+            || "Disponible · Sin iniciar");
         const action = state === "active" ? "Continuar" : state ? "Abrir" : "Iniciar";
         card.append(tags, element("h3", title),
           element("p", full ? "Todas las destrezas · Simulacro completo" : "Práctica de " + mode),
@@ -255,7 +270,7 @@
     if (hadContent) title.focus();
   }
 
-  function questions(level, spec, versionIndex, usePartFive) {
+  function questions(level, spec, versionIndex, revision) {
     const grammarSection = integratedGrammar(level) ? "Reading" : "Use of English";
     const [sentence, options, correct] = spec.grammar;
     const [cloze, gap] = spec.cloze;
@@ -276,14 +291,16 @@
       items.push({ section: grammarSection, title: "Parte 4 · Transformación", text: before, keyword, after, expected, range });
     }
     if (integratedGrammar(level)) items.unshift(reading);
-    else if (usePartFive) {
-      const paper = window.ReadBookPartFive[level][versionIndex];
+    else if (revision >= 1) {
+      const papers = (revision === 1 || revision === archivedPartFiveRevision) && archive
+        ? archive.partFive : window.ReadBookPartFive;
+      const paper = papers[level][versionIndex];
       items.push(...paper.questions.map(([question, options, correct]) => ({
         section: "Reading", title: "Parte 5 · Comprensión de lectura", readingPart5: paper,
         prompt: question, options, expected: [options[correct]],
       })));
     } else items.push(reading);
-    const listenSpec = usePartFive ? window.ReadBookExamListening?.[level]?.[versionIndex] : null;
+    const listenSpec = revision === currentRevision ? window.ReadBookExamListening?.[level]?.[versionIndex] : null;
     if (listenSpec) {
       const joinTurns = turns => turns.map(t => `${t.speaker}: ${t.text}`).join(" ");
       listenSpec.extracts.forEach((exItem, ei) => {
@@ -333,27 +350,70 @@
     return items;
   }
 
-  function selectItems(level, spec, versionIndex, usePartFive) {
-    const items = questions(level, spec, versionIndex, usePartFive);
+  function selectItems(level, spec, versionIndex, revision) {
+    const items = questions(level, spec, versionIndex, revision);
     return mode === "complete" ? items : items.filter(item => item.section === mode);
   }
 
-  function openExam(level, version, i) {
+  function openExam(level, version, i, chosenRevision) {
     stop();
-    const spec = bank[level][i];
     const key = keyOf(level, version);
     const previous = records[key];
-    selection = { level, version, key, spec, versionIndex: i,
-      items: selectItems(level, spec, i, !previous || previous.contentRevision === 1) };
+    let revision = chosenRevision ?? previous?.contentRevision ?? 0;
+    const oldSpec = archive?.bank[level][i] || bank[level][i];
+    if (!previous || (revision === 1 && previous.trackPlays)) {
+      revision = currentRevision;
+    } else if (chosenRevision === undefined && revision === 1 && Array.isArray(previous.answers)) {
+      // The rebalanced bank reused revision 1 before multiparte Listening was released.
+      // A saved choice that belongs only to the rebalanced options identifies that short form.
+      const candidates = [
+        [1, selectItems(level, oldSpec, i, 1), "Banco original · audio breve"],
+        [revisedShortRevision, selectItems(level, bank[level][i], i, revisedShortRevision), "Banco revisado · audio breve"],
+        [currentRevision, selectItems(level, bank[level][i], i, currentRevision), "Banco revisado · audio en varias partes"],
+      ];
+      const matches = items => items.filter((item, position) =>
+        item.options?.includes(previous.answers[position])).length;
+      const relevant = previous.answers.flatMap((answer, position) => answer?.trim() ? [position] : []);
+      const complete = candidates.filter(([, items]) => relevant.every(position => position < items.length));
+      const eligible = complete.length ? complete : candidates;
+      const best = Math.max(...eligible.map(([, items]) => matches(items)));
+      const plausible = eligible.filter(([, items]) => matches(items) === best);
+      const questionAt = (items, position) => {
+        const item = items[position];
+        return JSON.stringify([item?.section, item?.prompt, item?.text, item?.audio]);
+      };
+      revision = plausible[0][0];
+      if (plausible.length > 1 && relevant.some(position =>
+        new Set(plausible.map(([, items]) => questionAt(items, position))).size > 1)) {
+        const title = heading(`${level} · Versión ${version}`);
+        const choose = value => openExam(level, version, i, value === 1 ? archivedPartFiveRevision : value);
+        app.replaceChildren(title, element("p", "Este respaldo usó un número de revisión compartido. Elige el formato que recuerdas para recuperar las preguntas correctas."),
+          ...plausible.map(([value, , label]) => button(label, () => choose(value))),
+          button("Volver al catálogo", catalog));
+        title.focus();
+        return;
+      }
+    }
+    const spec = revision < currentRevision || revision === archivedPartFiveRevision ? oldSpec : bank[level][i];
+    selection = { level, version, key, spec, revision, versionIndex: i,
+      items: selectItems(level, spec, i, revision) };
     index = 0;
     if (!attempt()?.status || !Array.isArray(attempt().answers)) return introduction();
     index = Math.max(0, Math.min(attempt().index || 0, selection.items.length - 1));
+    if (chosenRevision !== undefined && !save()) {
+      const notice = element("p", "La revisión elegida está disponible durante esta sesión. El navegador no pudo guardarla.");
+      notice.setAttribute("role", "status");
+      if (attempt().status === "active") render();
+      else review();
+      app.prepend(notice);
+      return;
+    }
     return attempt().status === "active" ? render() : review();
   }
 
   function introduction() {
     stop();
-    const { level, version, spec } = selection;
+    const { level, version } = selection;
     const title = heading(`${level} · Versión ${version}`);
     const duration = element("select");
     duration.id = "exam-duration";
@@ -368,16 +428,18 @@
     const start = button("Empezar certamen", () => {
       const previous = attempt();
       records[selection.key] = {
-        status: "active", answers: [], plays: 0, index: 0, contentRevision: 1,
+        status: "active", answers: [], plays: 0, index: 0, contentRevision: currentRevision,
         attempts: (previous?.attempts || 0) + 1,
         deadline: Number(duration.value) ? Date.now() + Number(duration.value) * 60000 : null,
       };
-      selection.items = selectItems(level, spec, selection.versionIndex, true);
+      selection.revision = currentRevision;
+      selection.spec = bank[level][selection.versionIndex];
+      selection.items = selectItems(level, selection.spec, selection.versionIndex, currentRevision);
       index = 0;
       save();
       render();
     }, "exam-primary");
-    app.replaceChildren(title, element("p", spec.title),
+    app.replaceChildren(title, element("p", selection.spec.title),
       element("p", mode === "complete" ? "Todas las destrezas son obligatorias. El reloj sigue corriendo al salir." :
         `Práctica de ${mode}. Puedes elegir el tiempo o trabajar a tu ritmo. El avance se guarda por separado del simulacro completo.`),
       element("p", "Cada versión es una práctica abreviada, con material original y criterios propios del curso."),
@@ -530,9 +592,8 @@
     const notice = statusNotice();
     if (item.audio) {
       const trackId = item.listeningTrackId || "legacy";
-      if (!state.trackPlays || typeof state.trackPlays !== "object") state.trackPlays = {};
       const getTrackPlays = () => Math.min(
-        trackId === "legacy" ? Math.max(state.plays || 0, state.trackPlays[trackId] || 0) : (state.trackPlays[trackId] || 0),
+        trackId === "legacy" ? state.plays || 0 : state.trackPlays?.[trackId] || 0,
         2
       );
       const levelRate = LEVEL_RATES[level] || 1;
@@ -597,8 +658,9 @@
           ? window.ReadBookVoices.speakTurns(item.turns, { rate: levelRate, onError: onFail })
           : window.ReadBookVoices?.speakText(item.audio, { accent: "en-GB", rate: levelRate, onError: onFail });
         if (handle) {
-          state.trackPlays[trackId] = getTrackPlays() + 1;
-          state.plays = Math.max(state.plays || 0, state.trackPlays[trackId]);
+          const consumed = getTrackPlays() + 1;
+          if (trackId !== "legacy") (state.trackPlays ??= {})[trackId] = consumed;
+          state.plays = Math.max(state.plays || 0, consumed);
           save();
           playbackLabel();
         } else {
@@ -841,8 +903,10 @@
     if (!state.selfEval || typeof state.selfEval !== "object") state.selfEval = {};
     const { level, version, items, spec, versionIndex } = selection;
     const title = heading(`Resultado · ${level} · Versión ${version}`);
-    const objective = items.filter(item => !item.open).length;
-    const hits = items.reduce((total, item, i) => total + Number(!item.open && grade(item, state.answers[i])), 0);
+    const transcriptPractice = usedListeningTranscript(state);
+    const countsAsObjective = item => !item.open && !(transcriptPractice && item.section === "Listening");
+    const objective = items.filter(countsAsObjective).length;
+    const hits = items.reduce((total, item, i) => total + Number(countsAsObjective(item) && grade(item, state.answers[i])), 0);
     const openItems = items.map((item, i) => ({ item, i })).filter(({ item }) => item.open);
 
     function computeScores() {
@@ -876,6 +940,8 @@
           : `${hits} de ${objective} respuestas objetivas correctas · Autoevaluación pendiente (${s.scoredCount} de ${openItems.length} tareas puntuadas)`;
       } else if (objective) {
         score.textContent = `${hits} de ${objective} respuestas objetivas correctas`;
+      } else if (transcriptPractice && !s.openMax) {
+        score.textContent = "Práctica de lectura con transcripción, sin nota auditiva.";
       } else {
         score.textContent = s.allOpenScored
           ? `Autoevaluación guiada: ${s.openPoints} de ${s.openMax} pts (${s.openPct} %)`
@@ -1060,8 +1126,10 @@
       const needsRetry = objective > 0 && hits / objective < .75;
       const openFailed = openItems.length > 0 && scores.allOpenScored && scores.openPct < 60;
 
-      if (state.listeningContingency) state.listeningMode = "reading-contingency";
-    if (state.status === "passed") outcome.textContent = state.listeningContingency ? "Versión completada (Listening en modo lectura de contingencia)." : "Versión completada.";
+      if (transcriptPractice) state.listeningMode = "reading-contingency";
+      const completed = state.status === "passed" || state.status === "practiced";
+      if (completed) outcome.textContent = transcriptPractice
+        ? "Práctica con transcripción guardada." : "Versión completada.";
       else if (state.status === "expired") outcome.textContent = "Se acabó el tiempo. Puedes revisar e iniciar un nuevo intento.";
       else if (needsRetry) outcome.textContent = "Para completar la versión necesitas al menos el 75 % en las preguntas objetivas.";
       else if (openFailed) outcome.textContent = "Tu autoevaluación de producción está por debajo del 60 % (banda 3/5 promedio). Mejora tu respuesta o inicia un nuevo intento.";
@@ -1080,17 +1148,19 @@
           }
           state.openPoints = latest.openPoints;
           state.openMax = latest.openMax;
-          state.finalPercent = latest.finalPct;
-          state.status = "passed";
+          if (objective || latest.openMax) state.finalPercent = latest.finalPct;
+          state.status = transcriptPractice ? "practiced" : "passed";
           save();
           review();
         }, "exam-primary"));
       }
-      if (state.status === "expired" || needsRetry || openFailed) btns.push(button("Nuevo intento", introduction));
+      if (state.status === "expired" || needsRetry || openFailed || (completed && transcriptPractice)) {
+        btns.push(button("Nuevo intento", introduction));
+      }
       controls.replaceChildren(...btns);
     };
     updateControls();
-    const contingencyNote = state.listeningContingency ? [element("p", "Modo contingencia activado: la sección de Listening se realizó como práctica de lectura sin síntesis de voz y no cuenta como comprensión auditiva.", "exam-contingency-badge")] : [];
+    const contingencyNote = transcriptPractice ? [element("p", "Modo contingencia activado: la sección de Listening se realizó como práctica de lectura sin síntesis de voz y no cuenta como comprensión auditiva.", "exam-contingency-badge")] : [];
     app.replaceChildren(title, score, ...contingencyNote, outcome, controls, reviewList,
       ...(items.some(item => item.audio && !item.turns) ? [transcript] : []));
     title.focus();

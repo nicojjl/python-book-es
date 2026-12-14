@@ -1,0 +1,51 @@
+:is(.lesson-article, .chapter-article) .stage-card:has(#summary-input),
+:is(.lesson-article, .chapter-article) footer:has(#readbook-export-btn) {
+  padding: clamp(.9rem, 2.6vw, 1.45rem);
+  border-radius: .85rem;
+  background: var(--code-card-bg);
+  box-shadow: 0 2px 5px rgb(0 0 0 / .07);
+}
+:is(.lesson-article, .chapter-article) .stage-card:has(#summary-input) h2 {
+  margin: .7rem 0 .8rem;
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  line-height: 1.2;
+}
+:is(.lesson-article, .chapter-article) label[for="summary-input"] {
+  display: block;
+  margin-block-end: .4rem;
+}
+:is(.lesson-article, .chapter-article) #summary-input {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-height: 4.6rem;
+  padding: .65rem .8rem;
+  font: inherit;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--control-border);
+  border-radius: .6rem;
+  resize: vertical;
+}
+.summary-guidance {
+  display: block;
+  margin: .35rem 0 0;
+  color: var(--fg-muted);
+  text-align: end;
+}
+:is(.lesson-article, .chapter-article) [data-reveal-target="summary-model"] {
+  margin-block-start: .8rem;
+}
+:is(.lesson-article, .chapter-article) :is([data-reveal-target="summary-model"], footer:has(#readbook-export-btn) .ctrl-btn) {
+  min-height: 44px;
+  border-radius: .55rem;
+  background: var(--bg);
+}
+:is(.lesson-article, .chapter-article) footer:has(#readbook-export-btn) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+}
+.readbook-backup-label { color: var(--fg-muted); margin-inline-end: .45rem; }
+#readbook-backup-status:not(:empty) { flex-basis: 100%; }

@@ -201,7 +201,8 @@
         <span class="stage-badge">6 · Cierre (2 min) · Resumen en español</span>
         <h2 class="ing-u-5" id="stage-6">Resume lo leído en una frase</h2>
         <label for="summary-input">Escribe en español (1 frase) la información clave de los tres textos:</label>
-        <textarea id="summary-input" class="reading-textarea" rows="2" placeholder="Escribe tu resumen en español antes de revelar el modelo..."></textarea>
+        <textarea id="summary-input" class="reading-textarea" rows="2" maxlength="250" aria-describedby="summary-guidance" placeholder="Escribe tu resumen en español antes de revelar el modelo..."></textarea>
+        <small id="summary-guidance" class="summary-guidance">1 frase recomendada · Máx. 250 caracteres</small>
         <button type="button" class="ctrl-btn" data-reveal-target="summary-model" data-requires-input="summary-input" data-min-chars="12" data-hint-el="summary-hint" data-label-show="👁 Revelar resumen modelo" data-label-hide="Ocultar resumen modelo">👁 Revelar resumen modelo</button>
         <div id="summary-hint" class="status-bar ing-u-12" aria-live="polite"></div>
         <div id="summary-model" class="model-reveal">

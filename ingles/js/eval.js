@@ -199,7 +199,19 @@
     return true;
   }
 
-  const VALID_EXAM_STATUSES = new Set(["active", "submitted", "expired", "passed"]);
+  const VALID_EXAM_STATUSES = new Set(["active", "submitted", "expired", "passed", "practiced"]);
+
+  const isRecord = value => Boolean(value && typeof value === "object" && !Array.isArray(value));
+  const inRange = (value, min, max) => Number.isSafeInteger(value) && value >= min && value <= max;
+
+  function isValidExamSelfEval(selfEval) {
+    if (!isRecord(selfEval)) return false;
+    return Object.entries(selfEval).every(([position, task]) => /^\d+$/.test(position) && isRecord(task)
+      && (!Object.hasOwn(task, "scores") || (isRecord(task.scores)
+        && Object.values(task.scores).every(score => inRange(score, 0, 5))))
+      && (!Object.hasOwn(task, "checks") || (isRecord(task.checks)
+        && Object.values(task.checks).every(check => typeof check === "boolean"))));
+  }
 
   function isValidExamPractice(records) {
     if (!records || typeof records !== "object" || Array.isArray(records)) return false;
@@ -207,6 +219,16 @@
       if (typeof key !== "string" || !key.trim()) return false;
       if (!entry || typeof entry !== "object" || Array.isArray(entry)) return false;
       if (typeof entry.status !== "string" || !VALID_EXAM_STATUSES.has(entry.status)) return false;
+      if (Object.hasOwn(entry, "trackPlays") && (!isRecord(entry.trackPlays)
+        || Object.values(entry.trackPlays).some(count => !inRange(count, 0, 2)))) return false;
+      if (Object.hasOwn(entry, "selfEval") && !isValidExamSelfEval(entry.selfEval)) return false;
+      if (Object.hasOwn(entry, "listeningContingency") && typeof entry.listeningContingency !== "boolean") return false;
+      if (Object.hasOwn(entry, "listeningMode") && entry.listeningMode !== "reading-contingency") return false;
+      if (Object.hasOwn(entry, "finalPercent") && !inRange(entry.finalPercent, 0, 100)) return false;
+      for (const field of ["openPoints", "openMax"]) {
+        if (Object.hasOwn(entry, field) && !inRange(entry[field], 0, Number.MAX_SAFE_INTEGER)) return false;
+      }
+      if (entry.openPoints > entry.openMax) return false;
       if (!Array.isArray(entry.answers) || entry.answers.some((a) => a !== null && a !== undefined && typeof a !== "string")) return false;
       if (Object.hasOwn(entry, "plays") && (typeof entry.plays !== "number" || !Number.isFinite(entry.plays) || entry.plays < 0)) return false;
       if (Object.hasOwn(entry, "index") && (typeof entry.index !== "number" || !Number.isFinite(entry.index) || entry.index < 0)) return false;

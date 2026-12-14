@@ -24,6 +24,13 @@
     3: { stars: "★★★", label: "Reto" }
   };
 
+  function normalizeHints(hints) {
+    if (!Array.isArray(hints)) return [];
+    return hints
+      .map(hint => typeof hint === "string" ? hint : hint?.text)
+      .filter(text => typeof text === "string" && text.trim());
+  }
+
   function getLevelBadge(level) {
     const num = Number(level);
     return LEVEL_META[num] || null;
@@ -88,6 +95,7 @@
     STORAGE_HINTS_USED,
     STORAGE_FAILED_ATTEMPTS,
     MIN_FAILED_FOR_UNLOCK,
+    normalizeHints,
     getLevelBadge,
     clampHintsCount,
     revealNextHint,

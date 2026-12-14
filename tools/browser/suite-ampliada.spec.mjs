@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 test.describe("Suite ampliada T11 + T12", () => {
@@ -63,14 +64,16 @@ test.describe("Suite ampliada T11 + T12", () => {
     await expect(page.locator("#chapter-article h1")).toBeVisible();
     await context.setOffline(false);
 
-    const axeMod = await import("@axe-core/playwright").catch(() => null);
     for (const url of ["/#portada", "/#m1-leccion-1", "/ingles/index.html"]) {
       await page.goto(url);
       await expect(page.locator("h1")).toHaveCount(1);
-      if (axeMod?.default) {
-        const res = await new axeMod.default({ page }).analyze();
-        expect(res.violations).toEqual([]);
+      if (url === "/#m1-leccion-1") {
+        await expect(page.locator(".exercise-mount").first().getByRole("button", { name: /Comprobar/ })).toBeVisible();
       }
+      const result = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+      expect(result.violations.map(({ id, nodes }) => ({ id, targets: nodes.map(node => node.target) })), url)
+        .toEqual([]);
     }
   });
 });

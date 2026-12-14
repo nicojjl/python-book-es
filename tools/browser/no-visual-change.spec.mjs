@@ -63,8 +63,9 @@ const PAGES = [
   },
   {
     id: "11-certamen-preparacion",
-    url: "/index.html#m1-preparacion",
-    readySelector: "#chapter-content, main h1",
+    url: "/index.html#preparacion-certamen-m1",
+    readySelector: "#chapter-article h1",
+    heading: "Preparación",
   },
   {
     id: "12-ingles-examenes",
@@ -90,6 +91,9 @@ for (const pageDef of PAGES) {
 
       await page.goto(pageDef.url, { waitUntil: "domcontentloaded" });
       await expect(page.locator(pageDef.readySelector).first()).toBeVisible({ timeout: 20_000 });
+      if (pageDef.heading) {
+        await expect(page.locator(pageDef.readySelector)).toContainText(pageDef.heading);
+      }
       if (pageDef.frameSelector) {
         await expect(page.frameLocator(pageDef.frameSelector).locator("#exam-app")).toBeVisible({ timeout: 20_000 });
       }

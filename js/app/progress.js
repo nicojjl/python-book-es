@@ -4,6 +4,14 @@
   const PyBook = (window.PyBook = window.PyBook || {});
   const STORAGE_PROGRESS = "pybook_progress";
 
+  function setCompletionLabel(button, isDone) {
+    const check = document.createElement("span");
+    check.className = "complete-check";
+    check.setAttribute("aria-hidden", "true");
+    check.textContent = "✓";
+    button.replaceChildren(check, isDone ? " Lección completada" : " Marcar completada");
+  }
+
   function getCompletedSet() {
     const arr = PyBook.storage.get(STORAGE_PROGRESS, []);
     return new Set(Array.isArray(arr) ? arr : []);
@@ -88,18 +96,13 @@
     els.progressBar.style.width = `${pct}%`;
 
     const inglesMeta = englishLessons.find((l) => l.id === ctx.currentChapterId);
+    const isDone = inglesMeta
+      ? getInglesCompletedSet(inglesMeta.track).has(inglesMeta.lessonId)
+      : completed.has(ctx.currentChapterId);
     els.markCompleteBtn.hidden = false;
-    if (inglesMeta) {
-      const isDone = getInglesCompletedSet(inglesMeta.track).has(inglesMeta.lessonId);
-      els.markCompleteBtn.classList.toggle("completed", isDone);
-      els.markCompleteBtn.setAttribute("aria-pressed", isDone ? "true" : "false");
-      els.markCompleteBtn.textContent = isDone ? "✓ Lección completada" : "✓ Marcar completada";
-    } else {
-      const isDone = completed.has(ctx.currentChapterId);
-      els.markCompleteBtn.classList.toggle("completed", isDone);
-      els.markCompleteBtn.setAttribute("aria-pressed", isDone ? "true" : "false");
-      els.markCompleteBtn.textContent = isDone ? "✓ Lección completada" : "✓ Marcar completada";
-    }
+    els.markCompleteBtn.classList.toggle("completed", isDone);
+    els.markCompleteBtn.setAttribute("aria-pressed", String(isDone));
+    setCompletionLabel(els.markCompleteBtn, isDone);
 
     const certamenes = PyBook.storage.get(PyBook.storage.KEYS.CERTAMEN_ATTEMPTS.key, {});
     for (const mod of modules) {
