@@ -158,12 +158,12 @@ const speakingBody = speaking.map(([title, intro, prompt, panels, feedback], i) 
 
 for (const track of ["listening", "speaking"]) {
   const isListening = track === "listening";
-  const title = `Inglés · ${isListening ? "Listening" : "Speaking"} A1 · Simulacro Movers`;
+  const title = `Inglés · ${isListening ? "Listening" : "Speaking"} A1 · Práctica integrada A1`;
   const id = `${track}-a1-simulacro-movers`;
   const scripts = isListening ? ["storage", "tts-voices", "listening-player"] : ["storage", "tts-voices", "speech-recognition", "speaking-engine"];
   const body = isListening
     ? `<div class="listening-lesson" data-listening-lesson="${id}">
-<header class="lesson-header"><h1>Listening A1 · Simulacro Movers</h1><p>Práctica original de 25 preguntas. Dedica unos 25 minutos y escucha dos veces cada audio. La corrección aparece al entregar.</p></header>
+<header class="lesson-header"><h1>Listening A1 · Práctica integrada A1</h1><p>Práctica original de 25 preguntas. Dedica unos 25 minutos y escucha dos veces cada audio. La corrección aparece al entregar.</p></header>
 ${partsMenu(listening.map(part => part.title), "5 preguntas")}
 <form class="listening-exercises" data-movers-listening data-listening-quiz novalidate>
 <p data-movers-answered>0 de 25 respondidas</p>
@@ -175,17 +175,17 @@ ${listeningBody}
 ${listening.map((part, index) => `<details data-listening-transcript><summary>Parte ${index + 1}</summary><ol lang="en">${(part.turns || part.clips.flat()).map(turn => `<li>${escape(turn)}</li>`).join("")}</ol></details>`).join("\n")}
 </div></div></div>`
     : `<div class="speaking-lesson" data-speaking-lesson="${id}" data-movers-speaking>
-<header class="lesson-header"><h1>Speaking A1 · Simulacro Movers</h1><p>Cuatro tareas para responder en voz alta en 5 a 7 minutos. Usa la transcripción como apoyo. Revisa el contenido de tu respuesta con la pauta, con un compañero o con un profesor.</p><p>Tu navegador puede enviar el audio a su proveedor de reconocimiento.</p></header>
+<header class="lesson-header"><h1>Speaking A1 · Práctica integrada A1</h1><p>Cuatro tareas para responder en voz alta en 5 a 7 minutos. Usa la transcripción como apoyo. Revisa el contenido de tu respuesta con la pauta, con un compañero o con un profesor.</p><p>Tu navegador puede enviar el audio a su proveedor de reconocimiento.</p></header>
 ${partsMenu(speaking.map(part => part[0]))}
 ${speakingBody}<button type="button" data-movers-finish>Guardar práctica revisada</button><p data-movers-finish-status role="status"></p></div>`;
-  const footer = '<footer><p>Práctica independiente con materiales propios. <a href="https://www.cambridgeenglish.org/exams-and-tests/qualifications/young-learners/paper/movers/format/">Formato oficial A1 Movers</a>.</p></footer>';
+  const footer = '<footer><p>Práctica independiente con materiales 100 % originales alineados al nivel A1 del MCER. Sin afiliación ni aval de entidades certificadoras.</p></footer>';
   const file = `ingles/${track}/a1/simulacro-movers.html`;
   fs.writeFileSync(file, head(track, title, scripts) + "\n" + body + "\n" + footer + "\n</article></main></body></html>\n");
   const manifestPath = `ingles/data/${track}.json`;
   const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
   const group = manifest.levels.find(level => level.code === "A1").units.find(unit => unit.kind === "evaluation");
   if (!group.lessons.some(lesson => lesson.lessonId === id)) {
-    group.lessons.push({ id: "ingles-" + id, lessonId: id, kind: "evaluation", title, shortTitle: "Simulacro Movers A1", file,
+    group.lessons.push({ id: "ingles-" + id, lessonId: id, kind: "evaluation", title, shortTitle: "Práctica integrada A1 A1", file,
       description: isListening ? "Cinco partes y 25 preguntas originales de comprensión auditiva." : "Cuatro tareas orales originales con autoevaluación." });
     fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n");
   }

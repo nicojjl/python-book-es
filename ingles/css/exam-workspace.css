@@ -218,3 +218,55 @@ body.exam-standalone { margin: 0; background: var(--bg); color: var(--fg); font:
 #exam-app.exam-inline p { text-align: start; }
 #exam-app.exam-inline .exam-hero p { text-align: center; }
 #exam-app.exam-inline .exam-picker h2 { margin: 0; }
+
+/* Grupos extendidos: Cloze multi-hueco, Gapped Text y Multiple Matching */
+.exam-gap-badge {
+  display: inline-block;
+  padding: .05rem .35rem;
+  border: 1px solid var(--accent);
+  border-radius: .3rem;
+  background: var(--callout-bg);
+  font-weight: 700;
+  font-size: .88em;
+}
+.exam-gapped-pool, .exam-matching-texts {
+  display: grid;
+  gap: .6rem;
+  margin-top: .85rem;
+}
+.exam-pool-item, .exam-match-card {
+  padding: .65rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: .55rem;
+  background: var(--bg);
+}
+.exam-pool-item strong, .exam-match-card strong {
+  display: block;
+  margin-bottom: .25rem;
+  color: var(--accent-link);
+}
+.exam-pool-item p, .exam-match-card p { margin: 0; font-size: .95rem; }
+.exam-select { width: 100%; max-width: 100%; }
+.exam-extended-card {
+  margin: 0 .75rem .75rem;
+  padding: .9rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: .65rem;
+  background: var(--callout-bg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+}
+.exam-extended-card h3 { margin: .15rem 0; font: bold 1.15rem/1.25 "STIX Two Text", Georgia, serif; }
+.exam-extended-card p { margin: 0; color: var(--fg-muted); font-size: .85rem; }
+.exam-extended-badge {
+  display: inline-block;
+  padding: .12rem .45rem;
+  border-radius: 1rem;
+  background: var(--bg);
+  border: 1px solid var(--accent);
+  font-size: .74rem;
+  font-weight: 650;
+}

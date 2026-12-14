@@ -89,6 +89,12 @@ vm.runInNewContext(fs.readFileSync(path.join(ROOT, "ingles/js/exam-reading-part5
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, "ingles/js/exam-listening.js"), "utf8"), sb, {
   filename: "ingles/js/exam-listening.js",
 });
+const extPath = path.join(ROOT, "ingles/js/exam-extended-reading.js");
+if (fs.existsSync(extPath)) {
+  vm.runInNewContext(fs.readFileSync(extPath, "utf8"), sb, {
+    filename: "ingles/js/exam-extended-reading.js",
+  });
+}
 
 const bank = sb.ReadBookExamBank;
 const partFive = sb.ReadBookPartFive;
@@ -237,4 +243,47 @@ for (const level of LEVELS) {
   });
 }
 
-console.log(`✅ validate-exams OK (${LEVELS.length} niveles, ${totalVersions} versiones, ${totalPart5} textos Parte 5).`);
+let totalExtended = 0;
+const extBank = sb.ReadBookExtendedReading;
+if (extBank) {
+  for (const level of ["B2", "C1", "C2"]) {
+    const list = extBank[level];
+    if (!Array.isArray(list)) continue;
+    list.forEach((ext, idx) => {
+      const ep = `ExtendedReading ${level}[${idx}]`;
+      assert.ok(ext.part1 && ext.part1.items.length === 8, `${ep} Part 1 debe tener 8 ítems`);
+      ext.part1.items.forEach((it, i) => {
+        checkUniqueOptions(it.options, `${ep} P1[${i}]`);
+        checkIndex(it.correct, it.options, `${ep} P1[${i}]`);
+      });
+      assert.ok(ext.part2 && ext.part2.items.length === 8, `${ep} Part 2 debe tener 8 ítems`);
+      ext.part2.items.forEach((it, i) => assert.ok(Array.isArray(it.expected) && it.expected.length > 0, `${ep} P2[${i}] falta expected`));
+      assert.ok(ext.part3 && ext.part3.items.length === 8, `${ep} Part 3 debe tener 8 ítems`);
+      ext.part3.items.forEach((it, i) => assert.ok(it.keyword && Array.isArray(it.expected) && it.expected.length > 0, `${ep} P3[${i}] incompleto`));
+      assert.ok(ext.part4 && ext.part4.items.length === 6, `${ep} Part 4 debe tener 6 ítems`);
+      ext.part4.items.forEach((it, i) => {
+        const [minW, maxW] = TRANSFORM_RANGES[level];
+        for (const ans of it.expected) {
+          const w = normalize(ans).split(" ");
+          assert.ok(w.length >= minW && w.length <= maxW, `${ep} P4[${i}] "${ans}" fuera de rango ${minW}-${maxW}`);
+          assert.ok(w.includes(normalize(it.keyword)), `${ep} P4[${i}] falta clave ${it.keyword}`);
+        }
+      });
+      assert.ok(ext.part5 && ext.part5.questions.length === 6, `${ep} Part 5 debe tener 6 ítems`);
+      ext.part5.questions.forEach(([q, opts, corr], i) => {
+        assert.ok(q && q.trim(), `${ep} P5[${i}] falta pregunta`);
+        checkUniqueOptions(opts, `${ep} P5[${i}]`);
+        checkIndex(corr, opts, `${ep} P5[${i}]`);
+      });
+      assert.ok(ext.part6 && ext.part6.items.length === 6 && ext.part6.pool.length === 7, `${ep} Part 6 debe tener 6 huecos y 7 párrafos`);
+      const poolSet = new Set(ext.part6.pool.map(x => x.label));
+      ext.part6.items.forEach((it, i) => assert.ok(poolSet.has(it.expected), `${ep} P6[${i}] etiqueta inválida ${it.expected}`));
+      assert.ok(ext.part7 && ext.part7.items.length === 10 && ext.part7.texts.length >= 4, `${ep} Part 7 debe tener 10 ítems y >=4 textos`);
+      const textSet = new Set(ext.part7.texts.map(x => x.label));
+      ext.part7.items.forEach((it, i) => assert.ok(textSet.has(it.expected), `${ep} P7[${i}] etiqueta inválida ${it.expected}`));
+      totalExtended++;
+    });
+  }
+}
+
+console.log(`✅ validate-exams OK (${LEVELS.length} niveles, ${totalVersions} versiones, ${totalPart5} textos Parte 5, ${totalExtended} extendidas).`);

@@ -18,17 +18,18 @@
     ["Writing", "certamen-prep", "Expresión escrita", "Escribe según la consigna y revisa tu texto con una pauta.", "Pauta de revisión"],
     ["Speaking", "microphone", "Expresión oral", "Responde en voz alta y revisa tu respuesta.", "Micrófono opcional"],
     ["Use of English", "glossary", "Gramática y vocabulario · B2–C2", "Completa huecos, forma palabras y transforma oraciones.", "Cuatro formatos"],
-    ["complete", "certamen", "Todas las destrezas", "Combina las secciones de tu nivel en una práctica con reloj opcional.", "Tiempo configurable"],
+    ["complete", "certamen", "Todas las destrezas (abreviada)", "Combina las secciones de tu nivel en una práctica abreviada con reloj opcional.", "Tiempo configurable"],
   ];
   let mode = null;
   let selectedLevel = "A1";
+  const extendedRevision = 5;
   const levels = {
-    A1: { title: "Acceso", minutes: 25 },
-    A2: { title: "Key", minutes: 30 },
-    B1: { title: "Preliminary", minutes: 35 },
-    B2: { title: "First", minutes: 40 },
-    C1: { title: "Advanced", minutes: 45 },
-    C2: { title: "Proficiency", minutes: 45 },
+    A1: { title: "Básico", minutes: 25 },
+    A2: { title: "Elemental", minutes: 30 },
+    B1: { title: "Intermedio", minutes: 35 },
+    B2: { title: "Intermedio alto", minutes: 40 },
+    C1: { title: "Avanzado", minutes: 45 },
+    C2: { title: "Maestría", minutes: 45 },
   };
   const integratedGrammar = level => level === "A1" || level === "A2" || level === "B1";
   const LEVEL_RATES = { A1: 0.82, A2: 0.88, B1: 0.94, B2: 1.0, C1: 1.05, C2: 1.08 };
@@ -42,9 +43,22 @@
   let prepClock = null;
   let recognizer = null;
 
+  function migrateRecordEntry(entry) {
+    if (!entry || typeof entry !== "object" || Array.isArray(entry)) return null;
+    if (!Array.isArray(entry.answers)) entry.answers = [];
+    if (typeof entry.schemaVersion !== "number") entry.schemaVersion = 2;
+    return entry;
+  }
+
   function loadRecords() {
     const raw = store ? store.get(storageKey, {}) : {};
-    return raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+    const out = {};
+    for (const [k, v] of Object.entries(raw)) {
+      const migrated = migrateRecordEntry(v);
+      if (migrated) out[k] = migrated;
+    }
+    return out;
   }
 
   let records = loadRecords();
@@ -146,7 +160,9 @@
     });
   }
 
-  const keyOf = (level, version) => [level, version, ...(mode === "complete" ? [] : [mode])].join("-");
+  const keyOf = (level, version) => version === "Ext"
+    ? `${level}-Ext-ReadingUoE`
+    : [level, version, ...(mode === "complete" ? [] : [mode])].join("-");
   const attempt = () => records[selection.key];
   const usedListeningTranscript = entry =>
     entry?.listeningContingency === true || entry?.listeningMode === "reading-contingency";
@@ -169,14 +185,14 @@
     stop();
     selection = null;
     const title = heading("Certámenes de Inglés A1–C2");
-    const intro = element("p", "Elige una destreza para practicarla por separado o combina todas en un simulacro completo. Material 100 % original alineado al MCER, sin afiliación ni aval de entidades certificadoras externas.");
+    const intro = element("p", "Elige una destreza para practicarla por separado o combina todas en una práctica abreviada. Material 100 % original alineado al MCER, sin afiliación, patrocinio ni aval de Cambridge University Press & Assessment ni de entidades certificadoras. Los puntajes son orientativos del curso y no equivalen a un puntaje oficial.");
     const hero = element("div", "", "exam-hero");
     hero.append(iconLabel("diploma", "Práctica de certificación · Niveles MCER A1–C2", "exam-eyebrow"), title, intro);
     const modes = element("nav", "", "exam-modes");
     modes.setAttribute("aria-label", "Elegir destreza");
     for (const [choice, icon, subtitle, description, detail] of modesInfo) {
       const complete = choice === "complete";
-      const name = complete ? "Simulacro completo" : choice;
+      const name = complete ? "Práctica completa (abreviada)" : choice;
       const option = button("", () => {
         mode = choice;
         catalog();
@@ -186,7 +202,7 @@
         element("span", subtitle, "exam-mode-subtitle"),
         element("span", description, "exam-mode-description"),
         element("span", detail, "exam-mode-detail"),
-        element("span", complete ? "Elegir simulacro →" : "Practicar →", "exam-mode-action"));
+        element("span", complete ? "Elegir práctica abreviada →" : "Practicar →", "exam-mode-action"));
       if (choice === mode) option.setAttribute("aria-current", "true");
       modes.append(option);
     }
@@ -232,14 +248,14 @@
         const title = "Versión " + version;
         const card = element("article", "", "exam-version-card");
         const tags = element("div", "", "exam-version-tags");
-        tags.append(iconLabel("certamen-prep", full ? "Examen completo" : mode), element("span", title));
+        tags.append(iconLabel("certamen-prep", full ? "Práctica abreviada" : mode), element("span", title));
         const status = state === "practiced" || (state === "passed" && usedListeningTranscript(entry))
           ? "Practicada con transcripción"
           : ({ passed: "Completada", active: "En curso", expired: "Tiempo agotado", submitted: "Entregada" }[state]
             || "Disponible · Sin iniciar");
         const action = state === "active" ? "Continuar" : state ? "Abrir" : "Iniciar";
         card.append(tags, element("h3", title),
-          element("p", full ? "Todas las destrezas · Simulacro completo" : "Práctica de " + mode),
+          element("p", full ? "Todas las destrezas · Práctica abreviada" : "Práctica de " + mode),
           element("span", status, "exam-version-status"),
           button(action + " " + title, () => openExam(level, version, i)));
         return card;
@@ -247,17 +263,138 @@
     }
     levelSelect.addEventListener("change", () => {
       selectedLevel = levelSelect.value;
-      updateVersions();
+      refreshVersions();
     });
     levelLabel.append(levelSelect);
     header.append(levelLabel, meter);
-    picker.append(pickerTitle, header, links);
-    updateVersions();
+    const extendedSlot = element("div");
+    const refreshVersions = () => {
+      updateVersions();
+      const lvl = levelSelect.value;
+      const extSpec = window.ReadBookExtendedReading?.[lvl]?.[0];
+      if ((mode === "Reading" || mode === "Use of English") && extSpec) {
+        const extKey = keyOf(lvl, "Ext");
+        const extState = records[extKey]?.status;
+        const extAction = extState === "active" ? "Continuar" : extState ? "Abrir" : "Iniciar";
+        const extStatus = ({ passed: "Completada", active: "En curso", expired: "Tiempo agotado", submitted: "Entregada" }[extState] || "Disponible · Sin iniciar");
+        const extCard = element("article", "", "exam-extended-card");
+        const info = element("div");
+        info.append(
+          element("span", `Simulacro extendido · ${lvl} · ${extStatus}`, "exam-extended-badge"),
+          element("h3", extSpec.title),
+          element("p", "7 partes completas (Cloze, Formación, Transformación, Lectura, Párrafos extraídos y Emparejamiento). Puntaje orientativo.")
+        );
+        extCard.append(info, button(`${extAction} Versión Extendida`, () => openExam(lvl, "Ext", 0, extendedRevision), "exam-primary"));
+        extendedSlot.replaceChildren(extCard);
+      } else {
+        extendedSlot.replaceChildren();
+      }
+    };
+    picker.append(pickerTitle, header, links, extendedSlot);
+    refreshVersions();
     app.replaceChildren(hero, modes, picker);
     if (hadContent) title.focus();
   }
 
+  function buildExtendedReadingItems(extSpec) {
+    const items = [];
+    const p1 = extSpec.part1;
+    const p1Group = { groupId: "ext-p1", title: p1.title, instruction: p1.instruction, passageTitle: p1.passageTitle, passage: p1.passage };
+    for (const it of p1.items) {
+      items.push({
+        section: "Use of English",
+        title: p1.title,
+        passageGroup: p1Group,
+        prompt: `Hueco [${it.num}]`,
+        options: it.options,
+        expected: [it.options[it.correct]],
+        points: 1,
+      });
+    }
+    const p2 = extSpec.part2;
+    const p2Group = { groupId: "ext-p2", title: p2.title, instruction: p2.instruction, passageTitle: p2.passageTitle, passage: p2.passage };
+    for (const it of p2.items) {
+      items.push({
+        section: "Use of English",
+        title: p2.title,
+        passageGroup: p2Group,
+        prompt: `Hueco [${it.num}]`,
+        expected: it.expected,
+        points: 1,
+      });
+    }
+    const p3 = extSpec.part3;
+    const p3Group = { groupId: "ext-p3", title: p3.title, instruction: p3.instruction, passageTitle: p3.passageTitle, passage: p3.passage };
+    for (const it of p3.items) {
+      items.push({
+        section: "Use of English",
+        title: p3.title,
+        passageGroup: p3Group,
+        prompt: `Hueco [${it.num}]`,
+        keyword: it.keyword,
+        expected: it.expected,
+        points: 1,
+      });
+    }
+    const p4 = extSpec.part4;
+    p4.items.forEach((it, idx) => {
+      items.push({
+        section: "Use of English",
+        title: `${p4.title} · Ítem ${idx + 1}`,
+        text: it.before,
+        keyword: it.keyword,
+        after: it.after,
+        expected: it.expected,
+        range: it.range,
+        points: 2,
+      });
+    });
+    const p5 = extSpec.part5;
+    const p5Paper = { title: p5.passageTitle, passage: p5.passage, questions: p5.questions };
+    for (const [q, opts, corr] of p5.questions) {
+      items.push({
+        section: "Reading",
+        title: p5.title,
+        readingPart5: p5Paper,
+        prompt: q,
+        options: opts,
+        expected: [opts[corr]],
+        points: 2,
+      });
+    }
+    const p6 = extSpec.part6;
+    const g6Group = { groupId: "ext-p6", title: p6.title, instruction: p6.instruction, passageTitle: p6.passageTitle, passage: p6.passage, pool: p6.pool };
+    for (const it of p6.items) {
+      items.push({
+        section: "Reading",
+        title: p6.title,
+        gappedGroup: g6Group,
+        prompt: `Hueco [${it.num}]`,
+        poolLabels: p6.pool.map(x => x.label),
+        expected: [it.expected],
+        points: 2,
+      });
+    }
+    const p7 = extSpec.part7;
+    const m7Group = { groupId: "ext-p7", title: p7.title, instruction: p7.instruction, passageTitle: p7.passageTitle, texts: p7.texts };
+    for (const it of p7.items) {
+      items.push({
+        section: "Reading",
+        title: p7.title,
+        matchingGroup: m7Group,
+        prompt: it.prompt,
+        matchLabels: p7.texts.map(x => x.label),
+        expected: [it.expected],
+        points: 1,
+      });
+    }
+    return items;
+  }
+
   function questions(level, spec, versionIndex, revision) {
+    if (revision === extendedRevision && spec?.part1) {
+      return buildExtendedReadingItems(spec);
+    }
     const grammarSection = integratedGrammar(level) ? "Reading" : "Use of English";
     const [sentence, options, correct] = spec.grammar;
     const [cloze, gap] = spec.cloze;
@@ -339,6 +476,7 @@
 
   function selectItems(level, spec, versionIndex, revision) {
     const items = questions(level, spec, versionIndex, revision);
+    if (revision === extendedRevision) return items;
     return mode === "complete" ? items : items.filter(item => item.section === mode);
   }
 
@@ -348,7 +486,9 @@
     const previous = records[key];
     let revision = chosenRevision ?? previous?.contentRevision ?? 0;
     const oldSpec = archive?.bank[level][i] || bank[level][i];
-    if (!previous || (revision === 1 && previous.trackPlays)) {
+    if (version === "Ext") {
+      revision = extendedRevision;
+    } else if (!previous || (revision === 1 && previous.trackPlays)) {
       revision = currentRevision;
     } else if (chosenRevision === undefined && revision === 1 && Array.isArray(previous.answers)) {
       // The rebalanced bank reused revision 1 before multiparte Listening was released.
@@ -381,7 +521,9 @@
         return;
       }
     }
-    const spec = revision < currentRevision || revision === archivedPartFiveRevision ? oldSpec : bank[level][i];
+    const spec = version === "Ext"
+      ? window.ReadBookExtendedReading?.[level]?.[i]
+      : (revision < currentRevision || revision === archivedPartFiveRevision ? oldSpec : bank[level][i]);
     selection = { level, version, key, spec, revision, versionIndex: i,
       items: selectItems(level, spec, i, revision) };
     index = 0;
@@ -401,35 +543,42 @@
   function introduction() {
     stop();
     const { level, version } = selection;
-    const title = heading(`${level} · Versión ${version}`);
+    const isExt = version === "Ext";
+    const title = heading(`${level} · ${isExt ? "Versión Extendida" : "Versión " + version}`);
     const duration = element("select");
     duration.id = "exam-duration";
     const label = element("label", "Tiempo ");
     label.htmlFor = duration.id;
-    for (const minutes of [0, 10, 20, levels[level].minutes]) {
+    const defaultMins = isExt ? (selection.spec?.minutes || 75) : levels[level].minutes;
+    const timeChoices = isExt ? [0, 45, defaultMins] : [0, 10, 20, defaultMins];
+    for (const minutes of timeChoices) {
       const option = element("option", minutes ? `${minutes} min` : "Sin límite");
       option.value = String(minutes);
       duration.append(option);
     }
-    duration.value = String(mode === "complete" ? levels[level].minutes : 0);
+    duration.value = String(mode === "complete" || isExt ? defaultMins : 0);
     const start = button("Empezar certamen", () => {
       const previous = attempt();
+      const rev = isExt ? extendedRevision : currentRevision;
       records[selection.key] = {
-        status: "active", answers: [], plays: 0, index: 0, contentRevision: currentRevision,
+        status: "active", answers: [], plays: 0, index: 0, contentRevision: rev, schemaVersion: 2,
         attempts: (previous?.attempts || 0) + 1,
         deadline: Number(duration.value) ? Date.now() + Number(duration.value) * 60000 : null,
       };
-      selection.revision = currentRevision;
-      selection.spec = bank[level][selection.versionIndex];
-      selection.items = selectItems(level, selection.spec, selection.versionIndex, currentRevision);
+      selection.revision = rev;
+      selection.spec = isExt ? window.ReadBookExtendedReading?.[level]?.[selection.versionIndex] : bank[level][selection.versionIndex];
+      selection.items = selectItems(level, selection.spec, selection.versionIndex, rev);
       index = 0;
       save();
       render();
     }, "exam-primary");
     app.replaceChildren(title, element("p", selection.spec.title),
-      element("p", mode === "complete" ? "Todas las destrezas son obligatorias. El reloj sigue corriendo al salir." :
-        `Práctica de ${mode}. Puedes elegir el tiempo o trabajar a tu ritmo. El avance se guarda por separado del simulacro completo.`),
-      element("p", "Cada versión es una práctica abreviada, con material original y criterios propios del curso."),
+      element("p", isExt
+        ? "Simulacro extendido de Reading & Use of English (52 ítems · 70 puntos orientativos). El reloj sigue corriendo al salir."
+        : mode === "complete"
+          ? "Todas las destrezas son obligatorias en esta práctica abreviada. El reloj sigue corriendo al salir."
+          : `Práctica abreviada de ${mode}. Puedes elegir el tiempo o trabajar a tu ritmo. El avance se guarda por separado.`),
+      element("p", "Material 100 % original alineado al MCER, sin afiliación ni equivalencia de puntaje oficial."),
       label, duration, button("Volver al catálogo", catalog), start);
     title.focus();
   }
@@ -527,17 +676,14 @@
     const item = items[index];
     const paper = item.readingPart5;
     const lGroup = item.listeningGroup;
-    const first = paper
-      ? items.findIndex(question => question.readingPart5 === paper)
-      : lGroup
-        ? items.findIndex(question => question.listeningGroup === lGroup)
-        : index;
-    const last = paper
-      ? first + paper.questions.length - 1
-      : lGroup
-        ? items.reduce((acc, q, qi) => (q.listeningGroup === lGroup ? qi : acc), first)
-        : index;
-    const title = heading(`${level} · Versión ${version}`);
+    const pGroup = item.passageGroup;
+    const gGroup = item.gappedGroup;
+    const mGroup = item.matchingGroup;
+    const groupKey = paper ? "readingPart5" : lGroup ? "listeningGroup" : pGroup ? "passageGroup" : gGroup ? "gappedGroup" : mGroup ? "matchingGroup" : null;
+    const groupObj = item[groupKey];
+    const first = groupKey ? items.findIndex(q => q[groupKey] === groupObj) : index;
+    const last = groupKey ? items.reduce((acc, q, qi) => (q[groupKey] === groupObj ? qi : acc), first) : index;
+    const title = heading(`${level} · ${version === "Ext" ? "Versión Extendida" : "Versión " + version}`);
     const timer = element("time", "", "exam-clock");
     timer.setAttribute("aria-label", "Tiempo restante");
     const header = element("div", "", "exam-bar");
@@ -546,7 +692,7 @@
     progress.max = items.length;
     progress.value = index + 1;
     progress.setAttribute("aria-label", "Pregunta " + (index + 1) + " de " + items.length);
-    const location = element("p", (paper || lGroup) && last > first ? `Preguntas ${first + 1}–${last + 1} de ${items.length}` : `Pregunta ${index + 1} de ${items.length}`);
+    const location = element("p", groupKey && last > first ? `Preguntas ${first + 1}–${last + 1} de ${items.length}` : `Pregunta ${index + 1} de ${items.length}`);
     const tabbar = element("nav", "", "exam-sections");
     tabbar.setAttribute("aria-label", "Secciones del certamen");
     for (const section of new Set(items.map(q => q.section))) {
@@ -563,6 +709,57 @@
       passage.lang = "en";
       passage.append(element("h3", paper.title), ...paper.passage.map(text => element("p", text)));
       prompt.append(passage);
+    }
+    if (pGroup) {
+      if (pGroup.instruction) prompt.append(element("p", pGroup.instruction));
+      const passage = element("div", "", "exam-reading-passage exam-passage-group");
+      passage.lang = "en";
+      passage.append(element("h3", pGroup.passageTitle));
+      for (const para of pGroup.passage) {
+        const pEl = element("p");
+        const parts = para.split(/(\[\d+\]\s*___)/g);
+        for (const part of parts) {
+          if (/^\[\d+\]\s*___$/.test(part)) pEl.append(element("span", part, "exam-gap-badge"));
+          else if (part) pEl.append(part);
+        }
+        passage.append(pEl);
+      }
+      prompt.append(passage);
+    }
+    if (gGroup) {
+      if (gGroup.instruction) prompt.append(element("p", gGroup.instruction));
+      const passage = element("div", "", "exam-reading-passage");
+      passage.lang = "en";
+      passage.append(element("h3", gGroup.passageTitle));
+      for (const para of gGroup.passage) {
+        if (/^\[\d+\]\s*___$/.test(para.trim())) {
+          const gapP = element("p");
+          gapP.append(element("span", para.trim(), "exam-gap-badge"));
+          passage.append(gapP);
+        } else {
+          passage.append(element("p", para));
+        }
+      }
+      const poolBox = element("div", "", "exam-gapped-pool");
+      poolBox.lang = "en";
+      for (const entry of gGroup.pool) {
+        const card = element("div", "", "exam-pool-item");
+        card.append(element("strong", `Párrafo ${entry.label}`), element("p", entry.text));
+        poolBox.append(card);
+      }
+      prompt.append(passage, poolBox);
+    }
+    if (mGroup) {
+      if (mGroup.instruction) prompt.append(element("p", mGroup.instruction));
+      const box = element("div", "", "exam-matching-texts");
+      box.lang = "en";
+      box.append(element("h3", mGroup.passageTitle));
+      for (const tx of mGroup.texts) {
+        const card = element("div", "", "exam-match-card");
+        card.append(element("strong", `${tx.label} · ${tx.heading}`), element("p", tx.body));
+        box.append(card);
+      }
+      prompt.append(box);
     }
     if (item.text) {
       const text = element("p", item.text);
@@ -709,8 +906,9 @@
     }
 
     const form = element("section", "", "exam-card");
-    const fieldTitle = element("h2", paper ? "Preguntas de comprensión" : item.prompt || "Respuesta");
-    if (!paper && item.prompt) fieldTitle.lang = "en";
+    const isMultiGroup = Boolean(paper || (lGroup && last > first) || pGroup || gGroup || mGroup);
+    const fieldTitle = element("h2", paper ? "Preguntas de comprensión" : (pGroup || gGroup || mGroup) ? "Tus respuestas" : item.prompt || "Respuesta");
+    if (!isMultiGroup && item.prompt) fieldTitle.lang = "en";
     form.append(fieldTitle);
     const answered = paper ? element("p") : null;
     function updateReadingCount() {
@@ -723,7 +921,7 @@
       updateReadingCount();
       if (!save()) notice.textContent = "El navegador no pudo guardar el borrador.";
     };
-    if (paper || (lGroup && last > first)) {
+    if (isMultiGroup) {
       const groupCount = last - first + 1;
       const updateGroupCount = () => {
         if (!answered) return;
@@ -747,13 +945,34 @@
         const field = element("fieldset", "", "exam-reading-question");
         const legend = element("legend", `${i - first + 1}. ${question.prompt}`);
         legend.lang = "en";
-        if (question.options) {
+        if (question.poolLabels || question.matchLabels) {
+          const choices = question.poolLabels || question.matchLabels;
+          const sel = document.createElement("select");
+          sel.className = "exam-select";
+          sel.setAttribute("aria-label", question.prompt);
+          const emptyOpt = element("option", "Elegir opción");
+          emptyOpt.value = "";
+          sel.append(emptyOpt);
+          for (const ch of choices) {
+            const opt = element("option", ch);
+            opt.value = ch;
+            sel.append(opt);
+          }
+          sel.value = state.answers[i] || "";
+          sel.addEventListener("change", () => {
+            state.answers[i] = sel.value;
+            updateAll();
+            if (!save()) notice.textContent = "El navegador no pudo guardar el borrador.";
+          });
+          field.append(legend, sel);
+        } else if (question.options) {
           field.append(legend, ...optionsFor(question, i, state, (val, pos) => {
             state.answers[pos] = val;
             updateAll();
             if (!save()) notice.textContent = "El navegador no pudo guardar el borrador.";
           }));
         } else {
+          if (question.keyword) field.append(element("strong", question.keyword));
           const inp = document.createElement("input");
           inp.type = "text";
           inp.lang = "en";
@@ -889,11 +1108,13 @@
     const state = attempt();
     if (!state.selfEval || typeof state.selfEval !== "object") state.selfEval = {};
     const { level, version, items, spec, versionIndex } = selection;
-    const title = heading(`Resultado · ${level} · Versión ${version}`);
+    const title = heading(`Resultado · ${level} · ${version === "Ext" ? "Versión Extendida" : "Versión " + version}`);
     const transcriptPractice = usedListeningTranscript(state);
     const countsAsObjective = item => !item.open && !(transcriptPractice && item.section === "Listening");
     const objective = items.filter(countsAsObjective).length;
     const hits = items.reduce((total, item, i) => total + Number(countsAsObjective(item) && grade(item, state.answers[i])), 0);
+    const totalPts = items.reduce((total, item) => total + (countsAsObjective(item) ? (item.points || 1) : 0), 0);
+    const hitPts = items.reduce((total, item, i) => total + (countsAsObjective(item) && grade(item, state.answers[i]) ? (item.points || 1) : 0), 0);
     const openItems = items.map((item, i) => ({ item, i })).filter(({ item }) => item.open);
 
     function computeScores() {
@@ -909,7 +1130,7 @@
       }
       const openMax = openItems.length * 20;
       const allOpenScored = openItems.length === 0 || scoredCount === openItems.length;
-      const objPct = objective ? Math.round((hits / objective) * 100) : 100;
+      const objPct = totalPts ? Math.round((hitPts / totalPts) * 100) : 100;
       const openPct = openMax ? Math.round((openPoints / openMax) * 100) : 100;
       const finalPct = (objective && openMax) ? Math.round((objPct + openPct) / 2) : (openMax ? openPct : objPct);
       return { openPoints, openMax, scoredCount, allOpenScored, objPct, openPct, finalPct };
@@ -926,7 +1147,9 @@
           ? `${hits} de ${objective} respuestas objetivas correctas (${s.objPct} %) · Producción: ${s.openPoints} de ${s.openMax} pts (${s.openPct} %) · Nota combinada: ${s.finalPct} %`
           : `${hits} de ${objective} respuestas objetivas correctas · Autoevaluación pendiente (${s.scoredCount} de ${openItems.length} tareas puntuadas)`;
       } else if (objective) {
-        score.textContent = `${hits} de ${objective} respuestas objetivas correctas`;
+        score.textContent = totalPts !== objective
+          ? `${hits} de ${objective} ítems correctos · ${hitPts} de ${totalPts} pts orientativos (${s.objPct} % · sin equivalencia oficial)`
+          : `${hits} de ${objective} respuestas objetivas correctas`;
       } else if (transcriptPractice && !s.openMax) {
         score.textContent = "Práctica de lectura con transcripción, sin nota auditiva.";
       } else {
@@ -1105,12 +1328,14 @@
     }
 
     const transcript = element("details");
-    transcript.append(element("summary", "Transcripción de Listening"), element("p", spec.listen[0]));
-    transcript.lastChild.lang = "en";
+    if (spec?.listen?.[0]) {
+      transcript.append(element("summary", "Transcripción de Listening"), element("p", spec.listen[0]));
+      transcript.lastChild.lang = "en";
+    }
     updateControls = () => {
       const btns = [button("Volver al catálogo", catalog)];
       const scores = computeScores();
-      const needsRetry = objective > 0 && hits / objective < .75;
+      const needsRetry = totalPts > 0 && hitPts / totalPts < .75;
       const openFailed = openItems.length > 0 && scores.allOpenScored && scores.openPct < 60;
 
       if (transcriptPractice) state.listeningMode = "reading-contingency";

@@ -1,6 +1,6 @@
 # Plan de Alineación y Escalamiento: Simulacros de Inglés (B1–C2)
 
-> **Estado:** Plan de diseño y contenido (sin cambios aplicados todavía en el código ni en los textos de `ingles/`).  
+> **Estado:** Opción B (etiquetas MCER sin marcas comerciales), Fase 1 del motor UI (*cloze* multi-hueco, *gapped text*, *multiple matching* y puntuación ponderada) y B2 Reading & Use of English extendido (52 ítems · 70 pts) implementados. Pendientes: versiones extendidas de Reading & UoE para B1/C1/C2, ampliación de Listening/Speaking a formato completo y láminas visuales SVG.  
 > **Archivos auditados:** `ingles/js/exam-bank.js`, `ingles/js/exam-reading-part5.js`, `ingles/js/exam-workspace.js`.  
 > **Referencia oficial consultada:** Especificaciones públicas y *Exam Format* / *Handbooks for Teachers* de Cambridge English para **B1 Preliminary**, **B2 First**, **C1 Advanced** y **C2 Proficiency**.
 

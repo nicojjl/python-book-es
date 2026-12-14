@@ -55,7 +55,7 @@ const coreFiles = [
 let coreBytes = 0;
 for (const rel of coreFiles) {
   const fp = path.join(ROOT, rel);
-  if (fs.existsSync(fp)) coreBytes += fs.statSync(fp).size;
+  if (fs.existsSync(fp)) coreBytes += Buffer.byteLength(fs.readFileSync(fp, "utf8").replace(/\r\n/g, "\n"), "utf8");
 }
 
 assert.ok(

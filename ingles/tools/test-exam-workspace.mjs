@@ -17,6 +17,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const STORAGE_CODE = fs.readFileSync(path.join(ROOT, "ingles/js/storage.js"), "utf8");
 const BANK_CODE = fs.readFileSync(path.join(ROOT, "ingles/js/exam-bank.js"), "utf8");
 const PART5_CODE = fs.readFileSync(path.join(ROOT, "ingles/js/exam-reading-part5.js"), "utf8");
+const EXT_READ_CODE = fs.readFileSync(path.join(ROOT, "ingles/js/exam-extended-reading.js"), "utf8");
 const LISTENING_CODE = fs.readFileSync(path.join(ROOT, "ingles/js/exam-listening.js"), "utf8");
 const RUBRICS_CODE = fs.readFileSync(path.join(ROOT, "ingles/js/exam-rubrics.js"), "utf8");
 const ARCHIVE_CODE = fs.readFileSync(path.join(ROOT, "ingles/js/exam-archive.js"), "utf8");
@@ -280,6 +281,7 @@ function mountWorkspace({
   vm.runInNewContext(STORAGE_CODE, sandbox, { filename: "ingles/js/storage.js" });
   vm.runInNewContext(BANK_CODE, sandbox, { filename: "ingles/js/exam-bank.js" });
   vm.runInNewContext(PART5_CODE, sandbox, { filename: "ingles/js/exam-reading-part5.js" });
+  vm.runInNewContext(EXT_READ_CODE, sandbox, { filename: "ingles/js/exam-extended-reading.js" });
   vm.runInNewContext(LISTENING_CODE, sandbox, { filename: "ingles/js/exam-listening.js" });
   vm.runInNewContext(RUBRICS_CODE, sandbox, { filename: "ingles/js/exam-rubrics.js" });
   vm.runInNewContext(ARCHIVE_CODE, sandbox);
@@ -314,7 +316,7 @@ function mountWorkspace({
     sel.dispatch("change");
   };
   const selectModeAndLevel = (modeName, level) => {
-    clickButton(new RegExp(`^${modeName}`));
+    clickButton(new RegExp(`^${modeName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`));
     selectLevel(level);
   };
   const fillRubrics = (val = "4") => {
@@ -444,7 +446,7 @@ console.log("=== TEST DE EXAM-WORKSPACE.JS ===");
 {
   // 1a. 8 de 12 (66.7% < 75%) -> bloquea completitud y ofrece Nuevo intento
   const ctx = mountWorkspace();
-  ctx.selectModeAndLevel("Simulacro completo", "B2");
+  ctx.selectModeAndLevel("Práctica completa (abreviada)", "B2");
   ctx.clickButton("Iniciar Versión A");
   ctx.clickButton("Empezar certamen");
   answerB2Complete(ctx, { correctObjectiveCount: 12 });
@@ -457,7 +459,7 @@ console.log("=== TEST DE EXAM-WORKSPACE.JS ===");
 
   // 1b. Transformación fuera de rango o sin palabra clave falla aunque sea similar
   const ctxRange = mountWorkspace();
-  ctxRange.selectModeAndLevel("Simulacro completo", "B2");
+  ctxRange.selectModeAndLevel("Práctica completa (abreviada)", "B2");
   ctxRange.clickButton("Iniciar Versión A");
   ctxRange.clickButton("Empezar certamen");
   // Pone 1 sola palabra (fuera de rango 2-5)
@@ -471,7 +473,7 @@ console.log("=== TEST DE EXAM-WORKSPACE.JS ===");
 
   // 1c. Exactamente 9 de 12 (75%) -> permite confirmar y pasa a passed
   const ctxPass = mountWorkspace();
-  ctxPass.selectModeAndLevel("Simulacro completo", "B2");
+  ctxPass.selectModeAndLevel("Práctica completa (abreviada)", "B2");
   ctxPass.clickButton("Iniciar Versión A");
   ctxPass.clickButton("Empezar certamen");
   answerB2Complete(ctxPass, { correctObjectiveCount: 14 });
@@ -487,7 +489,7 @@ console.log("=== TEST DE EXAM-WORKSPACE.JS ===");
 // 2. Normalización en grade() (mayúsculas, espacios, apóstrofos tipográficos)
 {
   const ctx = mountWorkspace();
-  ctx.selectModeAndLevel("Simulacro completo", "B2");
+  ctx.selectModeAndLevel("Práctica completa (abreviada)", "B2");
   ctx.clickButton("Iniciar Versión A");
   ctx.clickButton("Empezar certamen");
   answerB2Complete(ctx, { correctObjectiveCount: 18, useCurlyApostrophe: true });
@@ -524,7 +526,7 @@ console.log("=== TEST DE EXAM-WORKSPACE.JS ===");
   const store = {};
   const t0 = 1_700_000_000_000;
   const ctx = mountWorkspace({ storageStore: store, initialTime: t0 });
-  ctx.selectModeAndLevel("Simulacro completo", "B1");
+  ctx.selectModeAndLevel("Práctica completa (abreviada)", "B1");
   ctx.clickButton("Iniciar Versión A");
   ctx.setDuration(10);
   ctx.clickButton("Empezar certamen");
@@ -546,7 +548,7 @@ console.log("=== TEST DE EXAM-WORKSPACE.JS ===");
     }),
   };
   const ctx2 = mountWorkspace({ storageStore: store2, initialTime: t0 });
-  ctx2.selectModeAndLevel("Simulacro completo", "B1");
+  ctx2.selectModeAndLevel("Práctica completa (abreviada)", "B1");
   ctx2.clickButton("Continuar Versión B");
   assert.equal(ctx2.getRecords()["B1-B"].status, "expired");
   assert.ok(ctx2.appEl.textContent.includes("Se acabó el tiempo."));
@@ -557,7 +559,7 @@ console.log("=== TEST DE EXAM-WORKSPACE.JS ===");
 {
   const store = {};
   const ctx1 = mountWorkspace({ storageStore: store });
-  ctx1.selectModeAndLevel("Simulacro completo", "C2");
+  ctx1.selectModeAndLevel("Práctica completa (abreviada)", "C2");
   ctx1.clickButton("Iniciar Versión A");
   ctx1.clickButton("Empezar certamen");
   ctx1.clickButton("Siguiente"); // index = 1 (Cloze)
@@ -565,7 +567,7 @@ console.log("=== TEST DE EXAM-WORKSPACE.JS ===");
 
   // Simula recarga de página con el mismo localStorage
   const ctx2 = mountWorkspace({ storageStore: store });
-  ctx2.selectModeAndLevel("Simulacro completo", "C2");
+  ctx2.selectModeAndLevel("Práctica completa (abreviada)", "C2");
   assert.ok(ctx2.appEl.textContent.includes("En curso"));
   ctx2.clickButton("Continuar Versión A");
   assert.ok(ctx2.appEl.textContent.includes("Pregunta 2 de 23"));
@@ -584,7 +586,7 @@ console.log("=== TEST DE EXAM-WORKSPACE.JS ===");
     }),
   };
   const ctxArchived = mountWorkspace({ storageStore: archivedStore });
-  ctxArchived.selectModeAndLevel("Simulacro completo", "C2");
+  ctxArchived.selectModeAndLevel("Práctica completa (abreviada)", "C2");
   ctxArchived.clickButton("Continuar Versión A");
   assert.ok(ctxArchived.appEl.textContent.includes(oldPrompt));
   assert.ok(ctxArchived.appEl.textContent.includes("1 de 6 respondidas"));
@@ -597,14 +599,14 @@ console.log("=== TEST DE EXAM-WORKSPACE.JS ===");
     }),
   };
   const ctxAmbiguous = mountWorkspace({ storageStore: ambiguousStore });
-  ctxAmbiguous.selectModeAndLevel("Simulacro completo", "C2");
+  ctxAmbiguous.selectModeAndLevel("Práctica completa (abreviada)", "C2");
   ctxAmbiguous.clickButton("Continuar Versión A");
   assert.ok(ctxAmbiguous.appEl.textContent.includes("número de revisión compartido"));
   ctxAmbiguous.clickButton("Banco original · audio breve");
   assert.equal(ctxAmbiguous.getRecords()["C2-A"].contentRevision, 4);
   assert.equal(ctxAmbiguous.getRecords()["C2-A"].answers[10], "respuesta previa");
   const ctxConfirmed = mountWorkspace({ storageStore: ambiguousStore });
-  ctxConfirmed.selectModeAndLevel("Simulacro completo", "C2");
+  ctxConfirmed.selectModeAndLevel("Práctica completa (abreviada)", "C2");
   ctxConfirmed.clickButton("Continuar Versión A");
   assert.ok(!ctxConfirmed.appEl.textContent.includes("número de revisión compartido"));
   assert.equal(ctxConfirmed.getRecords()["C2-A"].answers[10], "respuesta previa");
@@ -617,7 +619,7 @@ console.log("=== TEST DE EXAM-WORKSPACE.JS ===");
     }),
   };
   const ctxLegacy = mountWorkspace({ storageStore: legacyStore });
-  ctxLegacy.selectModeAndLevel("Simulacro completo", "C2");
+  ctxLegacy.selectModeAndLevel("Práctica completa (abreviada)", "C2");
   ctxLegacy.clickButton("Continuar Versión A");
   assert.ok(ctxLegacy.appEl.textContent.includes("Pregunta 5 de 12"));
   console.log("  ✅ Reanudación sin contentRevision=1 mantiene flujo legado de 12 preguntas (spec.read)");
@@ -819,7 +821,7 @@ console.log("=== TEST DE EXAM-WORKSPACE.JS ===");
 // 11. stop() limpia temporizador, síntesis de voz y micrófono en todas las salidas
 {
   const ctx = mountWorkspace({ recSupported: true });
-  ctx.selectModeAndLevel("Simulacro completo", "A1");
+  ctx.selectModeAndLevel("Práctica completa (abreviada)", "A1");
   ctx.clickButton("Iniciar Versión A");
   ctx.setDuration(10);
   ctx.clickButton("Empezar certamen");
@@ -970,6 +972,78 @@ console.log("=== TEST DE EXAM-WORKSPACE.JS ===");
   assert.ok(ctxNoSynth.appEl.textContent.includes("0 de 3 versiones completadas"));
 
   console.log("  ✅ Listening multiparte, justicia, resaltado en revisión y modo contingencia");
+}
+
+
+// 14. Versión Extendida B2 (52 ítems, 70 pts ponderados, multi-hueco, gapped text, matching y etiquetas MCER seguras)
+{
+  const ctx = mountWorkspace();
+  ctx.selectModeAndLevel("Reading", "B2");
+  const lvlOpts = ctx.appEl.querySelector(".exam-picker select").options.map(o => o.textContent);
+  assert.ok(!lvlOpts.some(t => /Preliminary|First|Advanced|Proficiency|Key/.test(t)), "No debe usar marcas comerciales en niveles");
+  ctx.clickButton("Iniciar Versión Extendida");
+  ctx.clickButton("Empezar certamen");
+  const ext = ctx.sandbox.ReadBookExtendedReading.B2[0];
+  // Part 1 (8 radios)
+  let fsets = ctx.appEl.querySelectorAll("fieldset");
+  assert.equal(fsets.length, 8);
+  ext.part1.items.forEach((it, idx) => {
+    fsets[idx].querySelectorAll("input").filter(r => r.type === "radio")[it.correct].click();
+  });
+  ctx.clickButton("Siguiente");
+  // Part 2 (8 inputs)
+  fsets = ctx.appEl.querySelectorAll("fieldset");
+  assert.equal(fsets.length, 8);
+  ext.part2.items.forEach((it, idx) => {
+    const inp = fsets[idx].querySelector("input");
+    inp.value = it.expected[0];
+    inp.dispatch("input");
+  });
+  ctx.clickButton("Siguiente");
+  // Part 3 (8 inputs)
+  fsets = ctx.appEl.querySelectorAll("fieldset");
+  assert.equal(fsets.length, 8);
+  ext.part3.items.forEach((it, idx) => {
+    const inp = fsets[idx].querySelector("input");
+    inp.value = it.expected[0];
+    inp.dispatch("input");
+  });
+  ctx.clickButton("Siguiente");
+  // Part 4 (6 transforms, 2 pts each)
+  for (const it of ext.part4.items) {
+    ctx.setInput(it.expected[0]);
+    ctx.clickButton("Siguiente");
+  }
+  // Part 5 (6 MCQs, 2 pts each)
+  fsets = ctx.appEl.querySelectorAll("fieldset");
+  assert.equal(fsets.length, 6);
+  ext.part5.questions.forEach(([, , corr], idx) => {
+    fsets[idx].querySelectorAll("input").filter(r => r.type === "radio")[corr].click();
+  });
+  ctx.clickButton("Siguiente");
+  // Part 6 (6 gapped selects, 2 pts each)
+  fsets = ctx.appEl.querySelectorAll("fieldset");
+  assert.equal(fsets.length, 6);
+  ext.part6.items.forEach((it, idx) => {
+    const sel = fsets[idx].querySelector("select");
+    sel.value = it.expected;
+    sel.dispatch("change");
+  });
+  ctx.clickButton("Siguiente");
+  // Part 7 (10 matching selects, 1 pt each)
+  fsets = ctx.appEl.querySelectorAll("fieldset");
+  assert.equal(fsets.length, 10);
+  ext.part7.items.forEach((it, idx) => {
+    const sel = fsets[idx].querySelector("select");
+    sel.value = it.expected;
+    sel.dispatch("change");
+  });
+  ctx.clickButton("Entregar");
+  assert.ok(ctx.appEl.textContent.includes("52 de 52 ítems correctos · 70 de 70 pts orientativos (100 % · sin equivalencia oficial)"));
+  ctx.clickButton("Guardar práctica revisada");
+  assert.equal(ctx.getRecords()["B2-Ext-ReadingUoE"].status, "passed");
+  assert.equal(ctx.getRecords()["B2-Ext-ReadingUoE"].contentRevision, 5);
+  console.log("  ✅ Versión Extendida B2 (52 ítems, 70 pts ponderados, multi-hueco, gapped text, matching y etiquetas MCER seguras)");
 }
 
 console.log("✅ test-exam-workspace OK (todas las pruebas pasaron).");

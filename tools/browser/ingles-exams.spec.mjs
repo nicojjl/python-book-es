@@ -12,7 +12,7 @@ async function auditExam(page, screen) {
 async function answerPartFive(scope) {
   const questions = scope.locator(".exam-reading-question");
   await expect(questions).toHaveCount(6);
-  const answers = await questions.first().evaluate(() => window.ReadBookPartFive.C2[0].questions.map(question => question[2]));
+  const answers = await scope.locator("body").evaluate(() => window.ReadBookPartFive.C2[0].questions.map(question => question[2]));
   for (const [i, answer] of answers.entries()) {
     const radios = questions.nth(i).getByRole("radio");
     await expect(radios).toHaveCount(4);
@@ -59,18 +59,14 @@ async function finishProduction(page, count, options = {}) {
 test("La carpeta Cambridge abre práctica por destreza dentro del libro", async ({ page }) => {
   await page.goto("/#ingles-certamenes");
   const tracks = page.locator("#nav-children-course-ingles > .nav-group");
-  await expect(tracks).toHaveCount(5);
-  await expect(tracks.nth(3)).toHaveAttribute("data-node-id", "ingles-track-examenes");
-  await expect(tracks.last()).toHaveAttribute("data-node-id", "ingles-track-anki");
+  await expect(tracks.last()).toHaveAttribute("data-node-id", "ingles-track-examenes");
   await expect(page.locator("#search-toggle")).toBeHidden();
   await expect(page.locator("#fov-toggle")).toBeVisible();
-  const exam = page.locator("#chapter-article #exam-app");
-  await expect(page.locator("#chapter-article iframe, #exam-theme")).toHaveCount(0);
-  expect(await exam.evaluate(node => node.ownerDocument === document && getComputedStyle(node).overflowY === "visible")).toBe(true);
+  const exam = page.frameLocator(".english-exam-frame");
   await expect(exam.locator(".exam-mode-card")).toHaveCount(6);
   await page.locator("#theme-toggle").click();
   await page.locator("#theme-menu [data-theme-value='coal']").click();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "coal");
+  await expect(exam.locator("html")).toHaveAttribute("data-theme", "coal");
   await exam.getByRole("button", { name: /^Reading\b/ }).click();
   const card = exam.locator(".exam-picker");
   await card.getByLabel("Nivel").selectOption("C2");
@@ -84,10 +80,10 @@ test("La carpeta Cambridge abre práctica por destreza dentro del libro", async 
   await exam.getByRole("button", { name: "Guardar práctica revisada" }).click();
   await exam.getByRole("button", { name: "Volver al catálogo" }).click();
   await expect(card).toContainText("1 de 3 versiones completadas");
-  await exam.getByRole("button", { name: "Simulacro completo" }).click();
+  await exam.getByRole("button", { name: "Práctica completa (abreviada)" }).click();
   await expect(card).toContainText("0 de 3 versiones completadas");
   await page.evaluate(() => { location.hash = "mi-progreso"; });
-  await expect(page.locator("#exam-app")).toHaveCount(0);
+  await expect(page.locator(".english-exam-frame")).toHaveCount(0);
   await expect(page.locator("#search-toggle")).toBeVisible();
 });
 
@@ -155,7 +151,7 @@ test("Parte 5 publica nueve textos y conserva la lectura de borradores anteriore
       }
     }
   }
-  await page.getByRole("button", { name: "Simulacro completo" }).click();
+  await page.getByRole("button", { name: "Práctica completa (abreviada)" }).click();
   const c2 = page.locator(".exam-picker");
   await c2.getByLabel("Nivel").selectOption("C2");
   await c2.getByRole("button", { name: "Continuar Versión A" }).click();
@@ -168,7 +164,7 @@ test("Un certamen C2 se reanuda, exige todas las tareas y guarda la revisión", 
   await page.goto("/ingles/examenes/index.html");
   await expect(page.locator(".exam-mode-card")).toHaveCount(6);
   await auditExam(page, "Catálogo");
-  await page.getByRole("button", { name: "Simulacro completo" }).click();
+  await page.getByRole("button", { name: "Práctica completa (abreviada)" }).click();
   const c2 = page.locator(".exam-picker");
   await c2.getByLabel("Nivel").selectOption("C2");
   await c2.getByRole("button", { name: "Iniciar Versión A" }).click();
@@ -183,7 +179,7 @@ test("Un certamen C2 se reanuda, exige todas las tareas y guarda la revisión", 
   await auditExam(page, "Hueco abierto");
   await page.getByRole("textbox").fill("only");
   await page.reload();
-  await page.getByRole("button", { name: "Simulacro completo" }).click();
+  await page.getByRole("button", { name: "Práctica completa (abreviada)" }).click();
   await c2.getByLabel("Nivel").selectOption("C2");
   await c2.getByRole("button", { name: "Continuar Versión A" }).click();
   await expect(page.getByRole("textbox")).toHaveValue("only");
@@ -216,7 +212,7 @@ test("Completa una versión B1 de principio a fin en simulacro completo y por de
   const spec = await page.evaluate(() => window.ReadBookExamBank.B1[0]);
 
   // 1. Simulacro completo B1
-  await page.getByRole("button", { name: "Simulacro completo" }).click();
+  await page.getByRole("button", { name: "Práctica completa (abreviada)" }).click();
   const picker = page.locator(".exam-picker");
   await picker.getByLabel("Nivel").selectOption("B1");
   await picker.getByRole("button", { name: "Iniciar Versión A" }).click();
@@ -266,7 +262,7 @@ test("Completa una versión B2 de principio a fin en simulacro completo y por de
   }));
 
   // 1. Simulacro completo B2
-  await page.getByRole("button", { name: "Simulacro completo" }).click();
+  await page.getByRole("button", { name: "Práctica completa (abreviada)" }).click();
   const picker = page.locator(".exam-picker");
   await picker.getByLabel("Nivel").selectOption("B2");
   await picker.getByRole("button", { name: "Iniciar Versión A" }).click();
@@ -361,7 +357,7 @@ test("WCAG 2.2 AA: foco, teclado, temporizador silencioso, radiogroup/fieldset, 
   await page.goto("/ingles/examenes/index.html");
 
   // Seleccionar modo y verificar que el foco pasa al selector de nivel
-  await page.getByRole("button", { name: /^Simulacro completo\b/ }).click();
+  await page.getByRole("button", { name: /^Práctica completa \(abreviada\)\b/ }).click();
   await expect(page.locator(".exam-picker select")).toBeFocused();
 
   // Entrar a intro y verificar foco en H1, luego volver al catálogo y verificar foco en H1
@@ -374,7 +370,7 @@ test("WCAG 2.2 AA: foco, teclado, temporizador silencioso, radiogroup/fieldset, 
   await expect(page.locator("#exam-app h1")).toBeFocused();
 
   // Iniciar certamen y verificar temporizador silencioso + radiogroup + teclado
-  await page.getByRole("button", { name: /^Simulacro completo\b/ }).click();
+  await page.getByRole("button", { name: /^Práctica completa \(abreviada\)\b/ }).click();
   await picker.getByLabel("Nivel").selectOption("B2");
   await picker.getByRole("button", { name: "Iniciar Versión A" }).click();
   await page.getByRole("button", { name: "Empezar certamen" }).click();

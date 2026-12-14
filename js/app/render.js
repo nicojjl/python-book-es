@@ -546,7 +546,7 @@
       window.scrollTo({ top: 0, behavior: "instant" });
       try {
         await Promise.all([loadInglesStyles("ingles/css/exam-workspace.css"), ...[
-          "storage", "tts-voices", "speech-recognition", "exam-bank", "exam-reading-part5",
+          "storage", "tts-voices", "speech-recognition", "exam-bank", "exam-reading-part5", "exam-extended-reading",
           "exam-listening", "exam-rubrics", "exam-archive", "learning-report",
         ].map(name => loadInglesScript("ingles/js/" + name + ".js"))]);
         await loadInglesScript("ingles/js/exam-workspace.js");
