@@ -509,17 +509,33 @@
 
 
     let listeningUtterance = null;
+    let listeningTimer = null;
+
+    function clearListeningTimer() {
+      if (listeningTimer) {
+        clearInterval(listeningTimer);
+        listeningTimer = null;
+      }
+    }
 
     function stopListeningSpeech() {
+      clearListeningTimer();
       if (!listeningUtterance) return;
       listeningUtterance = null;
-      win.speechSynthesis.cancel();
+      win?.speechSynthesis?.cancel?.();
+    }
+
+    function stopActiveAudioEl() {
+      if (state.activeAudioEl && typeof state.activeAudioEl.pause === "function") {
+        try { state.activeAudioEl.pause(); } catch {}
+      }
     }
 
     win?.addEventListener?.("pagehide", stopListeningSpeech);
 
     function resetListeningState() {
       stopListeningSpeech();
+      stopActiveAudioEl();
       state.listening = {
         input: "",
         result: null,
@@ -598,10 +614,21 @@
           render();
         }
         let startedAtMs = 0;
+        let hasBoundary = false;
+        let lastPercent = 0;
+        const rate = Math.max(0.5, Number(utterance.rate) || 1);
+        const charLen = Math.max(1, String(utterance.text || "").length);
+        const estDuration = Math.max(1.2, (charLen / 12) / rate);
+        const estimatePercent = (elapsedSec) => {
+          const linear = (elapsedSec / estDuration) * 100;
+          if (linear <= 85) return linear;
+          const overtime = Math.max(0, elapsedSec - estDuration * 0.85);
+          return Math.min(95, 85 + 10 * (1 - Math.exp(-overtime / Math.max(1.5, estDuration * 0.25))));
+        };
         const resolveSpeechSeconds = (eventElapsed) => {
           const raw = Number(eventElapsed);
           const realSeconds = startedAtMs ? Math.max(0, (Date.now() - startedAtMs) / 1000) : 0;
-          const maxPlausible = Math.max(8, Math.ceil((String(utterance.text || "").length / 4) / Math.max(0.5, Number(utterance.rate) || 1)));
+          const maxPlausible = Math.max(8, Math.ceil((charLen / 4) / rate));
           if (Number.isFinite(raw) && raw >= 0 && raw <= maxPlausible && (realSeconds < 0.25 || Math.abs(raw - realSeconds) <= 2)) {
             return raw;
           }
@@ -610,16 +637,33 @@
         utterance.onstart = () => {
           if (listeningUtterance !== utterance) return;
           startedAtMs = Date.now();
+          hasBoundary = false;
+          lastPercent = 0;
+          clearListeningTimer();
+          listeningTimer = setInterval(() => {
+            if (listeningUtterance !== utterance) {
+              clearListeningTimer();
+              return;
+            }
+            const elapsedSec = Math.max(0, (Date.now() - startedAtMs) / 1000);
+            if (!hasBoundary) {
+              lastPercent = Math.max(lastPercent, estimatePercent(elapsedSec));
+            }
+            updateListeningPlayback({ percent: lastPercent, seconds: elapsedSec, active: true });
+          }, 200);
           updateListeningPlayback({ percent: 0, seconds: 0, active: true });
         };
         utterance.onboundary = (event) => {
           if (listeningUtterance !== utterance) return;
           if (!startedAtMs) startedAtMs = Date.now();
-          const percent = Math.min(99, (event?.charIndex || 0) / Math.max(1, utterance.text.length) * 100);
-          updateListeningPlayback({ percent, seconds: resolveSpeechSeconds(event?.elapsedTime), active: true });
+          hasBoundary = true;
+          const boundaryPercent = Math.min(98, (event?.charIndex || 0) / charLen * 100);
+          lastPercent = Math.max(lastPercent, boundaryPercent);
+          updateListeningPlayback({ percent: lastPercent, seconds: resolveSpeechSeconds(event?.elapsedTime), active: true });
         };
         const finish = (error, eventElapsed) => {
           if (listeningUtterance !== utterance) return;
+          clearListeningTimer();
           listeningUtterance = null;
           const seconds = error ? 0 : resolveSpeechSeconds(eventElapsed);
           updateListeningPlayback({ percent: error ? 0 : 100, seconds, active: false });
@@ -1489,23 +1533,29 @@
         const canPlay = Boolean(audioSrc) || (browserSpeech && speechSupported);
         let audioEl = null;
         if (audioSrc) {
-          audioEl = el("audio", {
-            preload: "none",
-            src: audioSrc,
-            "aria-label": "Audio de escucha",
-          });
+          const existingAudio = state.activeAudioEl;
+          if (existingAudio && existingAudio.getAttribute?.("src") === audioSrc) {
+            audioEl = existingAudio;
+          } else {
+            stopActiveAudioEl();
+            audioEl = el("audio", {
+              preload: "none",
+              src: audioSrc,
+              "aria-label": "Audio de escucha",
+            });
+            audioEl.addEventListener("error", () => {
+              state.listening.audioError = true;
+              render();
+            });
+            const syncAudio = () => updateListeningPlayback({
+              percent: Number.isFinite(audioEl.duration) && audioEl.duration > 0 ? audioEl.currentTime / audioEl.duration * 100 : 0,
+              seconds: audioEl.currentTime,
+              active: !audioEl.paused && !audioEl.ended,
+            });
+            for (const event of ["timeupdate", "play", "pause", "ended"]) audioEl.addEventListener(event, syncAudio);
+            state.activeAudioEl = audioEl;
+          }
           audioEl.playbackRate = state.listening.slowRate ? 0.75 : 1;
-          audioEl.addEventListener("error", () => {
-            state.listening.audioError = true;
-            render();
-          });
-          const syncAudio = () => updateListeningPlayback({
-            percent: Number.isFinite(audioEl.duration) && audioEl.duration > 0 ? audioEl.currentTime / audioEl.duration * 100 : 0,
-            seconds: audioEl.currentTime,
-            active: !audioEl.paused && !audioEl.ended,
-          });
-          for (const event of ["timeupdate", "play", "pause", "ended"]) audioEl.addEventListener(event, syncAudio);
-          state.activeAudioEl = audioEl;
         } else {
           state.activeAudioEl = null;
           if (!canPlay) state.listening.audioError = true;
@@ -1893,6 +1943,7 @@
       handleKeyDown,
       destroy() {
         stopListeningSpeech();
+        stopActiveAudioEl();
         revokeActiveMediaUrls();
         win?.removeEventListener?.("pagehide", stopListeningSpeech);
         doc.removeEventListener("keydown", handleKeyDown);

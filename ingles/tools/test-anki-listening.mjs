@@ -456,4 +456,288 @@ console.log("=== TESTS ANKI-LISTENING (FASE 6) ===");
   console.log("  ✅ Dictado speechSynthesis: fin normal, elapsedTime exagerado, evento tardío, controles, atajos y salida");
 }
 
-console.log("\n✅ 5/5 pruebas de listening (Fase 6) pasaron.");
+
+// 6. Frase corta A1 y larga C2 a 1x y 0.75x: voz nativa (onboundary) y simulador sin onboundary
+{
+  const fakeIDB = createMemoryIndexedDB();
+  function makeNode(tag) {
+    return {
+      tagName: tag.toUpperCase(),
+      id: "",
+      children: [],
+      attributes: {},
+      dataset: {},
+      listeners: {},
+      style: {},
+      className: "",
+      textContent: "",
+      value: "",
+      disabled: false,
+      setAttribute(k, v) {
+        this.attributes[k] = String(v);
+        if (k === "id") this.id = String(v);
+        if (k.startsWith("data-")) {
+          const camel = k.slice(5).replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+          this.dataset[camel] = String(v);
+        }
+      },
+      getAttribute(k) { return this.attributes[k] || ""; },
+      appendChild(c) { this.children.push(c); return c; },
+      replaceChildren(...c) { this.children = c; },
+      addEventListener(ev, fn) { (this.listeners[ev] = this.listeners[ev] || []).push(fn); },
+      closest() { return null; },
+      focus() {},
+      querySelector(sel) {
+        const match = (n) => {
+          if (!n || n.nodeType === 3) return null;
+          if (sel.startsWith("#") && n.id === sel.slice(1)) return n;
+          if (sel.startsWith(".")) {
+            const cls = sel.slice(1);
+            if (String(n.className || "").split(/\s+/).includes(cls)) return n;
+          }
+          for (const ch of n.children || []) {
+            const found = match(ch);
+            if (found) return found;
+          }
+          return null;
+        };
+        for (const ch of this.children || []) {
+          const found = match(ch);
+          if (found) return found;
+        }
+        return null;
+      },
+    };
+  }
+
+  const rootEl = makeNode("div");
+  const liveEl = { textContent: "" };
+  const doc = {
+    documentElement: { dataset: {} },
+    getElementById(id) {
+      if (id === "anki-app") return rootEl;
+      if (id === "anki-live") return liveEl;
+      return null;
+    },
+    createElement: makeNode,
+    createTextNode(t) { return { nodeType: 3, textContent: String(t) }; },
+    addEventListener() {},
+    removeEventListener() {},
+  };
+
+  const spoken = [];
+  class MockUtterance {
+    constructor(t) { this.text = t; this.lang = ""; this.rate = 1; this.voice = null; }
+  }
+  const fakeWin = {
+    SpeechSynthesisUtterance: MockUtterance,
+    speechSynthesis: {
+      getVoices() { return [{ lang: "en-GB", localService: true, name: "NativeUK" }]; },
+      speak(u) { spoken.push(u); },
+      cancel() {},
+    },
+    addEventListener() {},
+    removeEventListener() {},
+  };
+
+  const longC2 = "Notwithstanding the compelling evidence presented by the committee, the overarching consensus remained remarkably elusive throughout the protracted negotiations.";
+  const db = await ankiDB.openDatabase({ dbName: "test_listening_a1_c2", indexedDB: fakeIDB });
+  const deckId = "deck:listen-a1-c2";
+  const nA1 = ankiDB.makeNoteId(deckId, "a1-01");
+  const nC2 = ankiDB.makeNoteId(deckId, "c2-01");
+  await db.upsertDeckContent({
+    deck: { id: deckId, title: "Listening A1-C2", level: "A1", source: "builtin" },
+    notes: [
+      { id: nA1, guid: "a1-01", modelType: "listening", fields: { target: "I am ready.", acceptedAnswers: ["I am ready."], speechLang: "en-GB" } },
+      { id: nC2, guid: "c2-01", modelType: "listening", fields: { target: longC2, acceptedAnswers: [longC2], speechLang: "en-GB" } },
+    ],
+    cards: [
+      { id: ankiDB.makeCardId(nA1, 0), noteId: nA1, ord: 0, kind: "listening", front: "Escucha", back: "I am ready.", audioRef: "" },
+      { id: ankiDB.makeCardId(nC2, 0), noteId: nC2, ord: 0, kind: "listening", front: "Escucha", back: longC2, audioRef: "" },
+    ],
+    media: [],
+  }, 3000);
+  db.close();
+
+  const app = await ankiUI.mount({ document: doc, window: fakeWin, indexedDB: fakeIDB, dbName: "test_listening_a1_c2" });
+  app.startStudy(deckId);
+  await new Promise((r) => setTimeout(r, 0));
+
+  // Simulador SIN onboundary en frase corta A1 a 1x (~450ms)
+  app.playListeningAudio(true);
+  const uA1_noBoundary = spoken.at(-1);
+  assert.equal(uA1_noBoundary.rate, 1);
+  uA1_noBoundary.onstart();
+  await new Promise((r) => setTimeout(r, 450));
+  const pA1_mid = Number(rootEl.querySelector(".anki-dictation-meter").value);
+  assert.ok(pA1_mid > 10 && pA1_mid < 100, "Sin onboundary, barra A1 debe avanzar sin llegar a 100%");
+  uA1_noBoundary.onend({ elapsedTime: 1.0 });
+  assert.equal(Number(rootEl.querySelector(".anki-dictation-meter").value), 100);
+
+  // Simulador SIN onboundary en frase corta A1 a 0.75x
+  app.toggleSlowRate();
+  app.playListeningAudio(true);
+  const uA1_slow = spoken.at(-1);
+  assert.equal(uA1_slow.rate, 0.75);
+  uA1_slow.onstart();
+  await new Promise((r) => setTimeout(r, 450));
+  const pA1_slow = Number(rootEl.querySelector(".anki-dictation-meter").value);
+  assert.ok(pA1_slow > 5 && pA1_slow < 100);
+  uA1_slow.onend({ elapsedTime: 1.4 });
+  assert.equal(Number(rootEl.querySelector(".anki-dictation-meter").value), 100);
+
+  // Pasar a frase larga C2
+  app.submitListeningAnswer("I am ready.");
+  await app.submitRating(3);
+
+  // Frase larga C2 a 0.75x SIN onboundary (no debe quedar clavada al final ni llegar a 100% antes de onend)
+  app.playListeningAudio(true);
+  const uC2_slow = spoken.at(-1);
+  assert.equal(uC2_slow.rate, 0.75);
+  uC2_slow.onstart();
+  await new Promise((r) => setTimeout(r, 450));
+  const pC2_slow = Number(rootEl.querySelector(".anki-dictation-meter").value);
+  assert.ok(pC2_slow > 0 && pC2_slow < 25, "C2 larga a 0.75x avanza proporcionalmente y no salta demasiado");
+  await new Promise((r) => setTimeout(r, 650));
+  uC2_slow.onend({ elapsedTime: 16 });
+  assert.equal(Number(rootEl.querySelector(".anki-dictation-meter").value), 100);
+  assert.equal(rootEl.querySelector(".anki-dictation-time").textContent, "0:01");
+
+  // Frase larga C2 a 1x CON voz nativa (con eventos onboundary)
+  app.toggleSlowRate(); // vuelve a 1x
+  app.playListeningAudio(true);
+  const uC2_native = spoken.at(-1);
+  assert.equal(uC2_native.rate, 1);
+  uC2_native.onstart();
+  uC2_native.onboundary({ charIndex: 40, elapsedTime: 3.1 });
+  const pNative1 = Number(rootEl.querySelector(".anki-dictation-meter").value);
+  uC2_native.onboundary({ charIndex: 120, elapsedTime: 9.2 });
+  const pNative2 = Number(rootEl.querySelector(".anki-dictation-meter").value);
+  assert.ok(pNative2 > pNative1 && pNative2 < 100);
+  assert.equal(rootEl.querySelector(".anki-dictation-time").textContent, "0:09");
+  uC2_native.onend({ elapsedTime: 12.4 });
+  assert.equal(Number(rootEl.querySelector(".anki-dictation-meter").value), 100);
+  assert.equal(rootEl.querySelector(".anki-dictation-time").textContent, "0:12");
+
+  app.destroy();
+  console.log("  ✅ Frase corta A1 y larga C2 a 1x y 0.75x (con onboundary y sin onboundary)");
+}
+
+// 7. Mazo importado con <audio>: cambiar la velocidad conserva la posición actual (currentTime)
+{
+  const fakeIDB = createMemoryIndexedDB();
+  function makeNode(tag) {
+    const node = {
+      tagName: tag.toUpperCase(),
+      id: "",
+      children: [],
+      attributes: {},
+      dataset: {},
+      listeners: {},
+      style: {},
+      className: "",
+      textContent: "",
+      value: "",
+      disabled: false,
+      playbackRate: 1,
+      currentTime: 0,
+      duration: 12,
+      paused: true,
+      ended: false,
+      setAttribute(k, v) {
+        this.attributes[k] = String(v);
+        if (k === "id") this.id = String(v);
+        if (k.startsWith("data-")) {
+          const camel = k.slice(5).replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+          this.dataset[camel] = String(v);
+        }
+      },
+      getAttribute(k) { return this.attributes[k] || ""; },
+      appendChild(c) { this.children.push(c); return c; },
+      replaceChildren(...c) { this.children = c; },
+      addEventListener(ev, fn) { (this.listeners[ev] = this.listeners[ev] || []).push(fn); },
+      closest() { return null; },
+      play() { this.paused = false; return Promise.resolve(); },
+      pause() { this.paused = true; },
+      querySelector(sel) {
+        const match = (n) => {
+          if (!n || n.nodeType === 3) return null;
+          if (sel.startsWith("#") && n.id === sel.slice(1)) return n;
+          if (sel.startsWith(".")) {
+            const cls = sel.slice(1);
+            if (String(n.className || "").split(/\s+/).includes(cls)) return n;
+          }
+          for (const ch of n.children || []) {
+            const found = match(ch);
+            if (found) return found;
+          }
+          return null;
+        };
+        for (const ch of this.children || []) {
+          const found = match(ch);
+          if (found) return found;
+        }
+        return null;
+      },
+    };
+    return node;
+  }
+
+  const rootEl = makeNode("div");
+  const liveEl = { textContent: "" };
+  const doc = {
+    documentElement: { dataset: {} },
+    getElementById(id) {
+      if (id === "anki-app") return rootEl;
+      if (id === "anki-live") return liveEl;
+      return null;
+    },
+    createElement: makeNode,
+    createTextNode(t) { return { nodeType: 3, textContent: String(t) }; },
+    addEventListener() {},
+    removeEventListener() {},
+  };
+
+  const db = await ankiDB.openDatabase({ dbName: "test_listening_imported_audio", indexedDB: fakeIDB });
+  const deckId = "deck:imported-audio-test";
+  const n1 = ankiDB.makeNoteId(deckId, "imp-01");
+  await db.upsertDeckContent({
+    deck: { id: deckId, title: "Imported Audio Deck", level: "B1", source: "apkg" },
+    notes: [
+      { id: n1, guid: "imp-01", modelType: "listening", fields: { target: "Imported sentence", acceptedAnswers: ["Imported sentence"] } },
+    ],
+    cards: [
+      { id: ankiDB.makeCardId(n1, 0), noteId: n1, ord: 0, kind: "listening", front: "Escucha", back: "Imported sentence", audioRef: "audio/imported_clip.mp3" },
+    ],
+    media: [],
+  }, 4000);
+  db.close();
+
+  const app = await ankiUI.mount({ document: doc, window: null, indexedDB: fakeIDB, dbName: "test_listening_imported_audio" });
+  app.startStudy(deckId);
+  await new Promise((r) => setTimeout(r, 0));
+
+  app.playListeningAudio(false);
+  const audioBefore = app.state.activeAudioEl;
+  audioBefore.currentTime = 5.4;
+  (audioBefore.listeners.timeupdate || []).forEach((fn) => fn());
+  assert.equal(rootEl.querySelector(".anki-dictation-time").textContent, "0:05");
+
+  // Cambiar a 0.75x conserva el elemento <audio> y la posición (5.4s)
+  app.toggleSlowRate();
+  assert.equal(app.state.activeAudioEl, audioBefore, "Debe conservar el mismo elemento <audio>");
+  assert.equal(app.state.activeAudioEl.currentTime, 5.4, "Cambiar velocidad debe conservar la posición");
+  assert.equal(app.state.activeAudioEl.playbackRate, 0.75);
+  assert.equal(app.state.activeAudioEl.paused, false);
+  assert.equal(rootEl.querySelector(".anki-dictation-time").textContent, "0:05");
+
+  // Volver a 1x también conserva la posición
+  app.toggleSlowRate();
+  assert.equal(app.state.activeAudioEl.currentTime, 5.4);
+  assert.equal(app.state.activeAudioEl.playbackRate, 1);
+
+  app.destroy();
+  console.log("  ✅ Mazo importado con <audio>: cambiar velocidad conserva la posición");
+}
+
+console.log("\n✅ 7/7 pruebas de listening (Fase 6) pasaron.");
