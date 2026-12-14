@@ -14,6 +14,50 @@
   "use strict";
 
   const DB_NAME = "readbook_anki_v1";
+  const BACKUP_VERSION = 1;
+  const MAX_BACKUP_BYTES = 150 * 1024 * 1024;
+
+  function hasForbiddenKeys(val) {
+    if (!val || typeof val !== "object") return false;
+    if (Array.isArray(val)) return val.some(hasForbiddenKeys);
+    for (const k of Object.keys(val)) {
+      if (k === "__proto__" || k === "constructor" || k === "prototype") return true;
+      if (hasForbiddenKeys(val[k])) return true;
+    }
+    return false;
+  }
+
+  async function blobToBase64(blob) {
+    if (!blob) return "";
+    const buf = typeof blob.arrayBuffer === "function"
+      ? await blob.arrayBuffer()
+      : await new Response(blob).arrayBuffer();
+    const bytes = new Uint8Array(buf);
+    if (typeof Buffer !== "undefined") {
+      return Buffer.from(bytes).toString("base64");
+    }
+    let bin = "";
+    const chunk = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunk) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(bin);
+  }
+
+  function base64ToBlob(b64, mimeType = "application/octet-stream") {
+    const clean = String(b64 || "");
+    let bytes;
+    if (typeof Buffer !== "undefined") {
+      bytes = new Uint8Array(Buffer.from(clean, "base64"));
+    } else {
+      const bin = atob(clean);
+      bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    }
+    return new Blob([bytes], { type: mimeType || "application/octet-stream" });
+  }
+
+
   const SCHEMA_VERSION = 2;
 
   const STORES = Object.freeze({
@@ -671,6 +715,190 @@
             });
           },
 
+          async getStorageStats() {
+            const storeNames = [STORES.DECKS, STORES.NOTES, STORES.CARDS, STORES.MEDIA, STORES.REVIEW_STATES, STORES.REVIEW_LOGS];
+            const [decks, notes, cards, media, reviewStates, reviewLogs] = await runTx(storeNames, "readonly", (tx) =>
+              Promise.all(storeNames.map((s) => reqToPromise(tx.objectStore(s).getAll())))
+            );
+            const perDeckBytes = new Map();
+            const addBytes = (deckId, bytes) => {
+              if (!deckId) return;
+              perDeckBytes.set(deckId, (perDeckBytes.get(deckId) || 0) + bytes);
+            };
+            let mediaBytes = 0;
+            for (const m of media) {
+              const sz = Number(m.byteLength || (m.blob && m.blob.size) || 0);
+              mediaBytes += sz;
+              addBytes(m.deckId, sz);
+            }
+            let textBytes = 0;
+            for (const row of [...decks, ...notes, ...cards, ...reviewStates, ...reviewLogs]) {
+              const sz = JSON.stringify(row).length;
+              textBytes += sz;
+              if (row.deckId) addBytes(row.deckId, sz);
+            }
+            const browserEst = await api.estimateStorage();
+            return {
+              totalBytes: mediaBytes + textBytes,
+              mediaBytes,
+              textBytes,
+              deckCount: decks.length,
+              cardCount: cards.length,
+              mediaCount: media.length,
+              logCount: reviewLogs.length,
+              perDeckBytes: Object.fromEntries(perDeckBytes.entries()),
+              browserEstimate: browserEst,
+            };
+          },
+
+          async clearAllData() {
+            const allStores = [STORES.DECKS, STORES.NOTES, STORES.CARDS, STORES.MEDIA, STORES.REVIEW_STATES, STORES.REVIEW_LOGS];
+            if (db.objectStoreNames.contains(STORES.META)) allStores.push(STORES.META);
+            return runTx(allStores, "readwrite", async (tx) => {
+              for (const s of allStores) {
+                await reqToPromise(tx.objectStore(s).clear());
+              }
+              return { cleared: true };
+            });
+          },
+
+          async exportBackup() {
+            const hasMeta = db.objectStoreNames.contains(STORES.META);
+            const readStores = [STORES.DECKS, STORES.NOTES, STORES.CARDS, STORES.MEDIA, STORES.REVIEW_STATES, STORES.REVIEW_LOGS];
+            if (hasMeta) readStores.push(STORES.META);
+            const results = await runTx(readStores, "readonly", (tx) =>
+              Promise.all(readStores.map((s) => reqToPromise(tx.objectStore(s).getAll())))
+            );
+            const [decks, notes, cards, mediaRows, reviewStates, reviewLogs, metaRows = []] = results;
+            const media = [];
+            for (const m of mediaRows) {
+              const base64 = await blobToBase64(m.blob);
+              media.push({
+                id: m.id,
+                deckId: m.deckId,
+                filename: m.filename,
+                mimeType: m.mimeType || (m.blob && m.blob.type) || "application/octet-stream",
+                byteLength: Number(m.byteLength || (m.blob && m.blob.size) || 0),
+                sha256: m.sha256 || null,
+                createdAt: m.createdAt || Date.now(),
+                base64,
+              });
+            }
+            return {
+              app: "LibroInteractivo-Anki",
+              schemaVersion: BACKUP_VERSION,
+              dbSchemaVersion: SCHEMA_VERSION,
+              exportedAt: new Date().toISOString(),
+              counts: {
+                decks: decks.length,
+                notes: notes.length,
+                cards: cards.length,
+                media: media.length,
+                reviewStates: reviewStates.length,
+                reviewLogs: reviewLogs.length,
+              },
+              data: {
+                decks,
+                notes,
+                cards,
+                media,
+                reviewStates,
+                reviewLogs,
+                meta: metaRows,
+              },
+            };
+          },
+
+          async importBackup(rawInput, options = {}) {
+            const mode = options.mode === "merge" ? "merge" : "replace";
+            let parsed = rawInput;
+            if (typeof rawInput === "string") {
+              if (rawInput.length > MAX_BACKUP_BYTES) {
+                throw new AnkiStorageError("BACKUP_TOO_LARGE", "El respaldo supera el límite permitido de 150 MB.");
+              }
+              try {
+                parsed = JSON.parse(rawInput);
+              } catch (err) {
+                throw new AnkiStorageError("INVALID_BACKUP", "El archivo de respaldo no es JSON válido.", err);
+              }
+            }
+            if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+              throw new AnkiStorageError("INVALID_BACKUP", "Estructura de respaldo inválida.");
+            }
+            if (hasForbiddenKeys(parsed)) {
+              throw new AnkiStorageError("INVALID_BACKUP", "El respaldo contiene claves no permitidas.");
+            }
+            if (parsed.app !== "LibroInteractivo-Anki") {
+              throw new AnkiStorageError("INVALID_BACKUP", "El archivo no corresponde a un respaldo de Anki de LibroInteractivo.");
+            }
+            if (parsed.schemaVersion !== BACKUP_VERSION) {
+              throw new AnkiStorageError(
+                "UNSUPPORTED_BACKUP_VERSION",
+                `Versión de respaldo no soportada: ${String(parsed.schemaVersion)}.`
+              );
+            }
+            const d = parsed.data;
+            if (!d || typeof d !== "object") {
+              throw new AnkiStorageError("INVALID_BACKUP", "Falta la sección data en el respaldo.");
+            }
+            for (const arrKey of ["decks", "notes", "cards", "media", "reviewStates", "reviewLogs"]) {
+              if (!Array.isArray(d[arrKey])) {
+                throw new AnkiStorageError("INVALID_BACKUP", `Falta o es inválido el arreglo ${arrKey}.`);
+              }
+            }
+
+            const preparedMedia = d.media.map((m) => {
+              if (!m || !m.id || !m.deckId || !m.filename) {
+                throw new AnkiStorageError("INVALID_BACKUP", "Registro de medio incompleto en el respaldo.");
+              }
+              const blob = base64ToBlob(m.base64, m.mimeType);
+              return createMediaRecord({
+                id: m.id,
+                deckId: m.deckId,
+                filename: m.filename,
+                mimeType: m.mimeType || blob.type,
+                byteLength: blob.size,
+                sha256: m.sha256 || null,
+                blob,
+                createdAt: m.createdAt || Date.now(),
+              });
+            });
+
+            const allStores = [STORES.DECKS, STORES.NOTES, STORES.CARDS, STORES.MEDIA, STORES.REVIEW_STATES, STORES.REVIEW_LOGS];
+            const hasMeta = db.objectStoreNames.contains(STORES.META);
+            if (hasMeta) allStores.push(STORES.META);
+
+            return runTx(allStores, "readwrite", async (tx) => {
+              if (mode === "replace") {
+                for (const s of allStores) {
+                  await reqToPromise(tx.objectStore(s).clear());
+                }
+              }
+              for (const deck of d.decks) await reqToPromise(tx.objectStore(STORES.DECKS).put(createDeckRecord(deck)));
+              for (const note of d.notes) await reqToPromise(tx.objectStore(STORES.NOTES).put(createNoteRecord(note)));
+              for (const card of d.cards) await reqToPromise(tx.objectStore(STORES.CARDS).put(createCardRecord(card)));
+              for (const med of preparedMedia) await reqToPromise(tx.objectStore(STORES.MEDIA).put(med));
+              for (const st of d.reviewStates) await reqToPromise(tx.objectStore(STORES.REVIEW_STATES).put(createReviewStateRecord(st)));
+              for (const lg of d.reviewLogs) await reqToPromise(tx.objectStore(STORES.REVIEW_LOGS).put(createReviewLogRecord(lg)));
+              if (hasMeta && Array.isArray(d.meta)) {
+                for (const m of d.meta) {
+                  if (m && typeof m.key === "string") {
+                    await reqToPromise(tx.objectStore(STORES.META).put({ key: m.key, value: m.value, updatedAt: m.updatedAt || Date.now() }));
+                  }
+                }
+              }
+              return {
+                restored: true,
+                decks: d.decks.length,
+                notes: d.notes.length,
+                cards: d.cards.length,
+                media: preparedMedia.length,
+                reviewStates: d.reviewStates.length,
+                reviewLogs: d.reviewLogs.length,
+              };
+            });
+          },
+
           async estimateStorage() {
             if (typeof navigator !== "undefined" && navigator.storage && typeof navigator.storage.estimate === "function") {
               try {
@@ -692,6 +920,7 @@
   return {
     DB_NAME,
     SCHEMA_VERSION,
+    BACKUP_VERSION,
     STORES,
     CARD_STATES,
     MODEL_TYPES,

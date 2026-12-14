@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "a8b58ed68e";
+const CACHE_VERSION = "174068fc00";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -802,6 +802,25 @@ self.addEventListener("message", (event) => {
       break;
     case "CACHE_OFFLINE_BUNDLE":
       event.waitUntil(cacheOfflineBundle());
+      break;
+    case "CACHE_ANKI_DECK":
+      event.waitUntil((async () => {
+        const rawUrls = Array.isArray(event.data?.urls) ? event.data.urls : [];
+        const safeUrls = [];
+        for (const u of rawUrls) {
+          try {
+            const parsed = new URL(String(u), self.registration.scope);
+            if (parsed.origin === self.location.origin && isEnglishUrl(parsed)) {
+              safeUrls.push(parsed.href);
+            }
+          } catch {
+            // Ignora URLs inválidas
+          }
+        }
+        if (safeUrls.length > 0) {
+          await cacheAssets(ENGLISH_CACHE, safeUrls);
+        }
+      })());
       break;
   }
 });

@@ -30,7 +30,7 @@ export function computeSwPayload({ extraHashSalt = "" } = {}) {
 
   const englishSet = new Set();
   const inglesDir = path.join(ROOT, "ingles");
-  const INGLES_EXTS = new Set([".html", ".css", ".js", ".json", ".woff2", ".wasm"]);
+  const INGLES_EXTS = new Set([".html", ".css", ".js", ".json", ".woff2", ".wasm", ".mp3", ".ogg", ".wav"]);
   function walkIngles(dir) {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
       if (entry.name.startsWith(".") || entry.name === "tools" || entry.name === "node_modules") continue;
@@ -295,6 +295,25 @@ self.addEventListener("message", (event) => {
       break;
     case "CACHE_OFFLINE_BUNDLE":
       event.waitUntil(cacheOfflineBundle());
+      break;
+    case "CACHE_ANKI_DECK":
+      event.waitUntil((async () => {
+        const rawUrls = Array.isArray(event.data?.urls) ? event.data.urls : [];
+        const safeUrls = [];
+        for (const u of rawUrls) {
+          try {
+            const parsed = new URL(String(u), self.registration.scope);
+            if (parsed.origin === self.location.origin && isEnglishUrl(parsed)) {
+              safeUrls.push(parsed.href);
+            }
+          } catch {
+            // Ignora URLs inválidas
+          }
+        }
+        if (safeUrls.length > 0) {
+          await cacheAssets(ENGLISH_CACHE, safeUrls);
+        }
+      })());
       break;
   }
 });

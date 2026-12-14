@@ -702,3 +702,89 @@ body {
   text-transform: uppercase;
   letter-spacing: 0.03em;
 }
+
+/* Fase 8: Respaldo, borrado, espacio usado y ajustes móviles/WCAG */
+.anki-btn {
+  min-height: 44px;
+}
+
+.anki-import-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.anki-backup-wrap {
+  display: inline-flex;
+  align-items: center;
+}
+
+.anki-storage-bar {
+  font-size: 0.9rem;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--callout-bg);
+  color: var(--fg-muted);
+  margin-bottom: 0.9rem;
+}
+
+.anki-deck-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.anki-btn-danger {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.anki-btn-danger:hover,
+.anki-btn-danger:focus-visible {
+  background: var(--danger);
+  color: var(--bg);
+}
+
+.anki-delete-confirm {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin-top: 0.65rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  border: 2px solid var(--danger);
+  background: var(--danger-bg);
+}
+
+.anki-delete-confirm p {
+  margin: 0 0 0.6rem;
+  font-weight: 600;
+}
+
+.anki-delete-confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+@media (max-width: 640px) {
+  .anki-header,
+  .anki-deck-card,
+  .anki-limits-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .anki-deck-actions,
+  .anki-import-bar {
+    width: 100%;
+  }
+
+  .anki-deck-actions .anki-btn,
+  .anki-import-bar .anki-btn {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+}

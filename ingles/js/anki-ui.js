@@ -311,6 +311,8 @@
         audioError: false,
       },
       activeAudioEl: null,
+      storageStats: null,
+      confirmDeleteDeckId: null,
     };
 
     function announce(msg) {
@@ -368,9 +370,13 @@
         }
         decks = await state.db.listDecks();
       }
-      if (!decks || decks.length === 0) {
+      const initialized = await state.db.getMeta("anki:initialized", false);
+      if ((!decks || decks.length === 0) && !initialized) {
         await state.db.upsertDeckContent(buildDemoDeckPayload(), now);
+        await state.db.setMeta("anki:initialized", true);
         decks = await state.db.listDecks();
+      } else if (decks && decks.length > 0 && !initialized) {
+        await state.db.setMeta("anki:initialized", true);
       }
       state.decks = decks;
       state.deckDetails.clear();
@@ -391,6 +397,9 @@
           now
         );
         state.deckDetails.set(deck.id, { deck, cards, notesMap, statesMap, counts });
+      }
+      if (typeof state.db.getStorageStats === "function") {
+        state.storageStats = await state.db.getStorageStats();
       }
     }
 
@@ -421,10 +430,36 @@
       render();
     }
 
+    function cacheDeckInServiceWorker(deckId) {
+      if (typeof navigator === "undefined" || !navigator.serviceWorker || !navigator.serviceWorker.controller) {
+        return;
+      }
+      const detail = state.deckDetails.get(deckId);
+      if (!detail) return;
+      const urls = [];
+      if (deckId === "deck:a1-vocab-100") urls.push("ingles/data/anki-a1-vocab.json");
+      if (deckId === "deck:a1-listening-40") urls.push("ingles/data/anki-a1-listening.json");
+      for (const card of detail.cards) {
+        if (card.audioRef && !String(card.audioRef).startsWith("media:")) {
+          const clean = String(card.audioRef).replace(/^\.\.\//, "ingles/");
+          if (clean.startsWith("ingles/")) urls.push(clean);
+        }
+      }
+      if (urls.length > 0) {
+        try {
+          navigator.serviceWorker.controller.postMessage({ type: "CACHE_ANKI_DECK", urls: [...new Set(urls)] });
+        } catch {
+          // Ignora errores de mensajería SW
+        }
+      }
+    }
+
     function startStudy(deckId) {
       const now = nowFn();
       const detail = state.deckDetails.get(deckId);
       if (!detail) return;
+      state.confirmDeleteDeckId = null;
+      cacheDeckInServiceWorker(deckId);
       state.activeDeckId = deckId;
       state.sessionStats = { reviewed: 0, ratings: { 1: 0, 2: 0, 3: 0, 4: 0 } };
       state.undoStack = [];
@@ -835,6 +870,99 @@
       render();
     }
 
+    function formatBytes(bytes) {
+      const n = Number(bytes || 0);
+      if (!Number.isFinite(n) || n <= 0) return "0 B";
+      if (n < 1024) return `${n} B`;
+      if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+      return `${(n / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    async function exportFullBackup() {
+      if (state.busy || typeof state.db.exportBackup !== "function") return;
+      state.busy = true;
+      state.errorMsg = "";
+      render();
+      try {
+        const backup = await state.db.exportBackup();
+        const json = JSON.stringify(backup);
+        if (typeof doc.createElement === "function" && typeof URL !== "undefined" && typeof URL.createObjectURL === "function") {
+          const blob = new Blob([json], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = doc.createElement("a");
+          a.href = url;
+          a.download = `anki-respaldo-${new Date(nowFn()).toISOString().slice(0, 10)}.json`;
+          doc.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+        state.infoMsg = `Respaldo exportado (${backup.counts.decks} mazos, ${backup.counts.cards} tarjetas, ${backup.counts.media} medios).`;
+        announce(state.infoMsg);
+        return backup;
+      } catch (err) {
+        state.errorMsg = err && err.message ? err.message : "No se pudo exportar el respaldo.";
+        announce(state.errorMsg);
+        return null;
+      } finally {
+        state.busy = false;
+        render();
+      }
+    }
+
+    async function importFullBackupText(text) {
+      if (state.busy || typeof state.db.importBackup !== "function") return null;
+      state.busy = true;
+      state.errorMsg = "";
+      state.infoMsg = "";
+      render();
+      try {
+        const res = await state.db.importBackup(text, { mode: "replace" });
+        await loadPersistentState();
+        state.infoMsg = `Respaldo restaurado (${res.decks} mazos, ${res.cards} tarjetas, ${res.media} medios).`;
+        announce(state.infoMsg);
+        return res;
+      } catch (err) {
+        state.errorMsg = err && err.message ? err.message : "No se pudo restaurar el respaldo.";
+        announce(state.errorMsg);
+        return null;
+      } finally {
+        state.busy = false;
+        render();
+      }
+    }
+
+    async function importFullBackupFile(file) {
+      if (!file) return;
+      try {
+        const text = typeof file.text === "function" ? await file.text() : await new Response(file).text();
+        await importFullBackupText(text);
+      } catch (err) {
+        state.errorMsg = err && err.message ? err.message : "Error al leer el archivo de respaldo.";
+        announce(state.errorMsg);
+        render();
+      }
+    }
+
+    async function confirmDeleteDeck(deckId) {
+      if (state.busy) return;
+      state.busy = true;
+      state.errorMsg = "";
+      try {
+        await state.db.deleteDeck(deckId, { keepProgress: false });
+        state.confirmDeleteDeckId = null;
+        await loadPersistentState();
+        state.infoMsg = "Mazo borrado junto con sus medios y progreso.";
+        announce(state.infoMsg);
+      } catch (err) {
+        state.errorMsg = err && err.message ? err.message : "No se pudo borrar el mazo.";
+        announce(state.errorMsg);
+      } finally {
+        state.busy = false;
+        render();
+      }
+    }
+
     function renderDecksView() {
       const fileInput = el("input", {
         id: "anki-apkg-input",
@@ -870,7 +998,49 @@
             textContent: "Repaso espaciado local con FSRS. Tus avances permanecen en este navegador.",
           }),
         ]),
-        el("div", { className: "anki-import-bar" }, [fileInput, importBtn]),
+        el("div", { className: "anki-import-bar" }, [
+          fileInput,
+          importBtn,
+          (() => {
+            const expBtn = el("button", {
+              type: "button",
+              className: "anki-btn",
+              "data-action": "export-backup",
+              disabled: state.busy,
+              textContent: "Exportar respaldo",
+            });
+            expBtn.addEventListener("click", exportFullBackup);
+            return expBtn;
+          })(),
+          (() => {
+            const bkpInput = el("input", {
+              id: "anki-backup-input",
+              type: "file",
+              accept: ".json,application/json",
+              className: "anki-file-input",
+              disabled: state.busy,
+            });
+            bkpInput.addEventListener("change", () => {
+              const f = bkpInput.files && bkpInput.files[0];
+              if (f) importFullBackupFile(f);
+              bkpInput.value = "";
+            });
+            const bkpLbl = el("label", {
+              for: "anki-backup-input",
+              className: "anki-btn",
+              role: "button",
+              tabindex: "0",
+              textContent: "Restaurar respaldo",
+            });
+            bkpLbl.addEventListener("keydown", (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                bkpInput.click();
+              }
+            });
+            return el("span", { className: "anki-backup-wrap" }, [bkpInput, bkpLbl]);
+          })(),
+        ]),
       ]);
 
       const newLimitInput = el("input", {
@@ -920,11 +1090,27 @@
         });
         studyBtn.addEventListener("click", () => startStudy(deck.id));
 
-        const li = el("li", { className: "anki-deck-card", "data-deck-id": deck.id }, [
+        const deckBytes = state.storageStats && state.storageStats.perDeckBytes
+          ? (state.storageStats.perDeckBytes[deck.id] || 0)
+          : 0;
+        const delBtn = el("button", {
+          type: "button",
+          className: "anki-btn anki-btn-danger",
+          "data-delete-deck": deck.id,
+          "aria-expanded": state.confirmDeleteDeckId === deck.id ? "true" : "false",
+          textContent: "Borrar",
+        });
+        delBtn.addEventListener("click", () => {
+          state.confirmDeleteDeckId = state.confirmDeleteDeckId === deck.id ? null : deck.id;
+          render();
+        });
+
+        const cardChildren = [
           el("div", { className: "anki-deck-info" }, [
             el("div", { className: "anki-deck-title-row" }, [
               el("h2", { className: "anki-deck-title", textContent: deck.title }),
               el("span", { className: "anki-level-pill", textContent: deck.level }),
+              el("span", { className: "anki-count-pill", textContent: formatBytes(deckBytes) }),
             ]),
             el("p", {
               className: "anki-deck-desc",
@@ -945,12 +1131,53 @@
               ]),
             ]),
           ]),
-          studyBtn,
-        ]);
+          el("div", { className: "anki-deck-actions" }, [studyBtn, delBtn]),
+        ];
+
+        if (state.confirmDeleteDeckId === deck.id) {
+          const confirmBtn = el("button", {
+            type: "button",
+            className: "anki-btn anki-btn-danger",
+            "data-confirm-delete": deck.id,
+            textContent: "Confirmar borrado",
+          });
+          confirmBtn.addEventListener("click", () => confirmDeleteDeck(deck.id));
+          const cancelDelBtn = el("button", {
+            type: "button",
+            className: "anki-btn",
+            "data-cancel-delete": deck.id,
+            textContent: "Cancelar",
+          });
+          cancelDelBtn.addEventListener("click", () => {
+            state.confirmDeleteDeckId = null;
+            render();
+          });
+          cardChildren.push(
+            el("div", { className: "anki-delete-confirm", role: "alertdialog", "aria-label": `Confirmar borrado de ${deck.title}` }, [
+              el("p", { textContent: `¿Borrar "${deck.title}", sus medios y todo su progreso?` }),
+              el("div", { className: "anki-delete-confirm-actions" }, [confirmBtn, cancelDelBtn]),
+            ])
+          );
+        }
+
+        const li = el("li", { className: "anki-deck-card", "data-deck-id": deck.id }, cardChildren);
         list.appendChild(li);
       }
 
       const blocks = [header];
+      if (state.storageStats) {
+        const s = state.storageStats;
+        const browserPart = s.browserEstimate && s.browserEstimate.supported && s.browserEstimate.quota
+          ? ` · Navegador: ${formatBytes(s.browserEstimate.usage)} / ${formatBytes(s.browserEstimate.quota)}`
+          : "";
+        blocks.push(
+          el("div", {
+            className: "anki-storage-bar",
+            "data-storage-summary": "true",
+            textContent: `Espacio usado en Anki: ${formatBytes(s.totalBytes)} (${formatBytes(s.mediaBytes)} en medios · ${s.deckCount} mazos · ${s.cardCount} tarjetas)${browserPart}`,
+          })
+        );
+      }
       if (state.infoMsg) {
         blocks.push(el("div", { className: "anki-callout", role: "status", textContent: state.infoMsg }));
       }
@@ -1414,6 +1641,9 @@
       saveLimits,
       startApkgImport,
       confirmApkgImport,
+      exportFullBackup,
+      importFullBackupText,
+      confirmDeleteDeck,
       cancelApkgImport,
       submitListeningAnswer,
       toggleSlowRate,
