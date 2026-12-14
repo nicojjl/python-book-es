@@ -343,3 +343,41 @@ body.exam-standalone { margin: 0; background: var(--bg); color: var(--fg); font:
   font-weight: 650;
   color: var(--accent-link);
 }
+
+/* Avisos breves y viñetas de historia en 3 imágenes (A2 Key) */
+.exam-short-notice {
+  margin: .5rem 0;
+  padding: .75rem .9rem;
+  border: 1px solid var(--border);
+  border-radius: .55rem;
+  background: var(--bg);
+  font: .95rem/1.45 system-ui, sans-serif;
+  white-space: pre-wrap;
+}
+.exam-picture-story {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .65rem;
+  margin: .65rem 0;
+}
+@media (max-width: 36rem) {
+  .exam-picture-story { grid-template-columns: minmax(0, 1fr); }
+}
+.exam-story-panel {
+  margin: 0;
+  padding: .5rem;
+  border: 1px solid var(--border);
+  border-radius: .55rem;
+  background: var(--bg);
+  text-align: center;
+}
+.exam-story-panel svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.exam-story-panel figcaption {
+  margin-top: .35rem;
+  font-size: .84rem;
+  color: var(--fg-muted);
+}

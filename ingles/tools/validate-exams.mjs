@@ -89,6 +89,12 @@ vm.runInNewContext(fs.readFileSync(path.join(ROOT, "ingles/js/exam-reading-part5
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, "ingles/js/exam-listening.js"), "utf8"), sb, {
   filename: "ingles/js/exam-listening.js",
 });
+const a2FullPath = path.join(ROOT, "ingles/js/exam-a2-full.js");
+if (fs.existsSync(a2FullPath)) {
+  vm.runInNewContext(fs.readFileSync(a2FullPath, "utf8"), sb, {
+    filename: "ingles/js/exam-a2-full.js",
+  });
+}
 const extPath = path.join(ROOT, "ingles/js/exam-extended-reading.js");
 if (fs.existsSync(extPath)) {
   vm.runInNewContext(fs.readFileSync(extPath, "utf8"), sb, {
@@ -360,6 +366,74 @@ if (extBank) {
       ext.part7.items.forEach((it, i) => assert.ok(textSet.has(it.expected), `${ep} P7[${i}] etiqueta inválida ${it.expected}`));
       totalExtended++;
     });
+  }
+}
+
+const fullExams = sb.ReadBookFullExams || {};
+for (const [lvl, fullSpec] of Object.entries(fullExams)) {
+  const lvlSpec = examSpecs.levels[lvl];
+  assert.ok(lvlSpec, `FullExam ${lvl}: falta en exam-specs.json`);
+  const rw = fullSpec.readingAndWriting;
+  if (rw && lvlSpec.papers.reading_and_writing) {
+    const rwCount = (rw.part1?.items?.length || 0)
+      + (rw.part2?.items?.length || 0)
+      + (rw.part3?.questions?.length || 0)
+      + (rw.part4?.items?.length || 0)
+      + (rw.part5?.items?.length || 0)
+      + (rw.part6 ? 1 : 0)
+      + (rw.part7 ? 1 : 0);
+    assert.equal(rwCount, lvlSpec.papers.reading_and_writing.itemsCount,
+      `FullExam ${lvl} reading_and_writing: ${rwCount} != ${lvlSpec.papers.reading_and_writing.itemsCount}`);
+    rw.part1.items.forEach((it, i) => {
+      checkUniqueOptions(it.options, `FullExam ${lvl} RW P1[${i}]`);
+      checkIndex(it.correct, it.options, `FullExam ${lvl} RW P1[${i}]`);
+    });
+    const p2Set = new Set(rw.part2.texts.map(t => t.label));
+    rw.part2.items.forEach((it, i) => assert.ok(p2Set.has(it.expected), `FullExam ${lvl} RW P2[${i}] inválido`));
+    rw.part3.questions.forEach(([q, opts, corr], i) => {
+      assert.ok(q && q.trim(), `FullExam ${lvl} RW P3[${i}] falta pregunta`);
+      checkUniqueOptions(opts, `FullExam ${lvl} RW P3[${i}]`);
+      checkIndex(corr, opts, `FullExam ${lvl} RW P3[${i}]`);
+    });
+    rw.part4.items.forEach((it, i) => {
+      checkUniqueOptions(it.options, `FullExam ${lvl} RW P4[${i}]`);
+      checkIndex(it.correct, it.options, `FullExam ${lvl} RW P4[${i}]`);
+    });
+    rw.part5.items.forEach((it, i) => assert.ok(Array.isArray(it.expected) && it.expected.length > 0, `FullExam ${lvl} RW P5[${i}]`));
+    assert.ok(Array.isArray(rw.part7.pictures) && rw.part7.pictures.length === 3, `FullExam ${lvl} RW P7 debe tener 3 viñetas`);
+  }
+  const lis = fullSpec.listening;
+  if (lis && lvlSpec.papers.listening) {
+    const lCount = (lis.part1?.items?.length || 0)
+      + (lis.part2?.questions?.length || 0)
+      + (lis.part3?.questions?.length || 0)
+      + (lis.part4?.items?.length || 0)
+      + (lis.part5?.items?.length || 0);
+    assert.equal(lCount, lvlSpec.papers.listening.itemsCount,
+      `FullExam ${lvl} listening: ${lCount} != ${lvlSpec.papers.listening.itemsCount}`);
+    for (const pk of ["part1", "part4"]) {
+      lis[pk].items.forEach((it, i) => {
+        const joined = it.turns.map(t => t.text).join(" ");
+        checkUniqueOptions(it.options, `FullExam ${lvl} L ${pk}[${i}]`);
+        checkIndex(it.correct, it.options, `FullExam ${lvl} L ${pk}[${i}]`);
+        assert.ok(joined.includes(it.evidence), `FullExam ${lvl} L ${pk}[${i}] evidencia ausente`);
+      });
+    }
+    const p2Joined = normalize(lis.part2.turns.map(t => t.text).join(" "));
+    lis.part2.questions.forEach((q, i) => {
+      assert.ok(q.expected.some(ans => expandNumericTokens(ans).some(v => p2Joined.includes(v))),
+        `FullExam ${lvl} L part2[${i}] respuesta ausente en turns`);
+    });
+    lis.part3.questions.forEach((q, i) => {
+      checkUniqueOptions(q.options, `FullExam ${lvl} L part3[${i}]`);
+      checkIndex(q.correct, q.options, `FullExam ${lvl} L part3[${i}]`);
+    });
+    const p5Set = new Set(lis.part5.options.map(o => o.label));
+    lis.part5.items.forEach((it, i) => assert.ok(p5Set.has(it.expected), `FullExam ${lvl} L part5[${i}] etiqueta inválida`));
+  }
+  if (fullSpec.speaking && lvlSpec.papers.speaking) {
+    assert.equal(fullSpec.speaking.parts.length, lvlSpec.papers.speaking.partsCount,
+      `FullExam ${lvl} speaking: partes != ${lvlSpec.papers.speaking.partsCount}`);
   }
 }
 

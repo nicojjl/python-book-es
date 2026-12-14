@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "18b3709557";
+const CACHE_VERSION = "ce613cf42f";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -334,6 +334,7 @@ const OFFLINE_ENGLISH_ASSETS = [
   "ingles/js/anki-worker.js",
   "ingles/js/diagnostico.js",
   "ingles/js/eval.js",
+  "ingles/js/exam-a2-full.js",
   "ingles/js/exam-archive.js",
   "ingles/js/exam-bank.js",
   "ingles/js/exam-extended-reading.js",

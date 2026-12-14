@@ -18,6 +18,7 @@ const STORAGE_CODE = fs.readFileSync(path.join(ROOT, "ingles/js/storage.js"), "u
 const BANK_CODE = fs.readFileSync(path.join(ROOT, "ingles/js/exam-bank.js"), "utf8");
 const PART5_CODE = fs.readFileSync(path.join(ROOT, "ingles/js/exam-reading-part5.js"), "utf8");
 const EXT_READ_CODE = fs.readFileSync(path.join(ROOT, "ingles/js/exam-extended-reading.js"), "utf8");
+const A2_FULL_CODE = fs.readFileSync(path.join(ROOT, "ingles/js/exam-a2-full.js"), "utf8");
 const LISTENING_CODE = fs.readFileSync(path.join(ROOT, "ingles/js/exam-listening.js"), "utf8");
 const RUBRICS_CODE = fs.readFileSync(path.join(ROOT, "ingles/js/exam-rubrics.js"), "utf8");
 const ARCHIVE_CODE = fs.readFileSync(path.join(ROOT, "ingles/js/exam-archive.js"), "utf8");
@@ -282,6 +283,7 @@ function mountWorkspace({
   vm.runInNewContext(BANK_CODE, sandbox, { filename: "ingles/js/exam-bank.js" });
   vm.runInNewContext(PART5_CODE, sandbox, { filename: "ingles/js/exam-reading-part5.js" });
   vm.runInNewContext(EXT_READ_CODE, sandbox, { filename: "ingles/js/exam-extended-reading.js" });
+  vm.runInNewContext(A2_FULL_CODE, sandbox, { filename: "ingles/js/exam-a2-full.js" });
   vm.runInNewContext(LISTENING_CODE, sandbox, { filename: "ingles/js/exam-listening.js" });
   vm.runInNewContext(RUBRICS_CODE, sandbox, { filename: "ingles/js/exam-rubrics.js" });
   vm.runInNewContext(ARCHIVE_CODE, sandbox);
@@ -1187,4 +1189,31 @@ console.log("✅ test-exam-workspace OK (todas las pruebas pasaron).");
   assert.ok(ctxDM.appEl.textContent.includes("Desglose por parte y debilidades"));
 
   console.log("  ✅ Fase 1 (huecos vivos, gapped text, doble tarea C1/C2, tiempos spec, crédito parcial y debilidades)");
+}
+
+// 16. Simulacro completo A2 Key (32 ítems R&W, 25 ítems Listening, 2 partes Speaking = 59 ítems)
+{
+  const ctxA2 = mountWorkspace();
+  ctxA2.selectModeAndLevel("Práctica completa", "A2");
+  ctxA2.clickButton("Iniciar Simulacro Completo");
+  ctxA2.clickButton("Empezar certamen");
+  assert.ok(ctxA2.appEl.textContent.includes("de 59"), "El simulacro completo A2 Key debe tener 59 ítems (32 R&W + 25 Listening + 2 Speaking)");
+
+  // Verificar que Listening A2 completo tiene exactamente 25 ítems
+  const ctxA2L = mountWorkspace();
+  ctxA2L.selectModeAndLevel("Listening", "A2");
+  ctxA2L.clickButton("Iniciar Simulacro Completo");
+  ctxA2L.clickButton("Empezar certamen");
+  assert.ok(ctxA2L.appEl.textContent.includes("de 25"), "Listening completo A2 Key debe tener 25 ítems");
+
+  // Verificar viñetas SVG en Parte 7 de Writing A2 completo (sin innerHTML)
+  const ctxA2W = mountWorkspace();
+  ctxA2W.selectModeAndLevel("Writing", "A2");
+  ctxA2W.clickButton("Iniciar Simulacro Completo");
+  ctxA2W.clickButton("Empezar certamen");
+  ctxA2W.clickButton("Siguiente");
+  const storyPanels = ctxA2W.appEl.querySelectorAll(".exam-story-panel");
+  assert.equal(storyPanels.length, 3, "Parte 7 de A2 Key debe mostrar 3 paneles ilustrados");
+
+  console.log("  ✅ Simulacro completo A2 Key (59 ítems según exam-specs.json)");
 }

@@ -23,6 +23,7 @@
   let mode = null;
   let selectedLevel = "A1";
   const extendedRevision = 5;
+  const fullRevision = 6;
   const levels = {
     A1: { title: "Básico", minutes: 25 },
     A2: { title: "Elemental", minutes: 30 },
@@ -173,7 +174,9 @@
 
   const keyOf = (level, version) => version === "Ext"
     ? `${level}-Ext-ReadingUoE`
-    : [level, version, ...(mode === "complete" ? [] : [mode])].join("-");
+    : version === "Full"
+      ? [level, "Full", ...(mode === "complete" ? [] : [mode])].join("-")
+      : [level, version, ...(mode === "complete" ? [] : [mode])].join("-");
   const attempt = () => records[selection.key];
   const usedListeningTranscript = entry =>
     entry?.listeningContingency === true || entry?.listeningMode === "reading-contingency";
@@ -282,7 +285,24 @@
     const refreshVersions = () => {
       updateVersions();
       const lvl = levelSelect.value;
+      const fullSpec = window.ReadBookFullExams?.[lvl];
       const extSpec = window.ReadBookExtendedReading?.[lvl]?.[0];
+      const cards = [];
+      if (fullSpec && mode !== "Use of English") {
+        const fullKey = keyOf(lvl, "Full");
+        const fullState = records[fullKey]?.status;
+        const fullAction = fullState === "active" ? "Continuar" : fullState ? "Abrir" : "Iniciar";
+        const fullStatus = ({ passed: "Completada", active: "En curso", expired: "Tiempo agotado", submitted: "Entregada" }[fullState] || "Disponible · Sin iniciar");
+        const fullCard = element("article", "", "exam-extended-card");
+        const info = element("div");
+        info.append(
+          element("span", `Simulacro completo · ${lvl} · ${fullStatus}`, "exam-extended-badge"),
+          element("h3", fullSpec.title),
+          element("p", "Formato completo según especificaciones: 32 ítems Reading & Writing, 25 ítems Listening y 2 partes Speaking.")
+        );
+        fullCard.append(info, button(`${fullAction} Simulacro Completo`, () => openExam(lvl, "Full", 0, fullRevision), "exam-primary"));
+        cards.push(fullCard);
+      }
       if ((mode === "Reading" || mode === "Use of English") && extSpec) {
         const extKey = keyOf(lvl, "Ext");
         const extState = records[extKey]?.status;
@@ -296,10 +316,9 @@
           element("p", "7 partes completas (Cloze, Formación, Transformación, Lectura, Párrafos extraídos y Emparejamiento). Puntaje orientativo.")
         );
         extCard.append(info, button(`${extAction} Versión Extendida`, () => openExam(lvl, "Ext", 0, extendedRevision), "exam-primary"));
-        extendedSlot.replaceChildren(extCard);
-      } else {
-        extendedSlot.replaceChildren();
+        cards.push(extCard);
       }
+      extendedSlot.replaceChildren(...cards);
     };
     picker.append(pickerTitle, header, links, extendedSlot);
     refreshVersions();
@@ -412,7 +431,192 @@
     return items;
   }
 
+  function buildFullExamItems(fullSpec, currentMode) {
+    const items = [];
+    const rw = fullSpec.readingAndWriting;
+    if (rw) {
+      if (rw.part1) {
+        rw.part1.items.forEach((it, idx) => {
+          items.push({
+            section: "Reading",
+            title: `${rw.part1.title} · Ítem ${idx + 1}`,
+            partLabel: rw.part1.title,
+            notice: it.notice,
+            prompt: it.prompt,
+            options: it.options,
+            expected: [it.options[it.correct]],
+            points: 1,
+          });
+        });
+      }
+      if (rw.part2) {
+        const m2Group = { groupId: "full-rw-p2", title: rw.part2.title, instruction: rw.part2.instruction, passageTitle: rw.part2.passageTitle, texts: rw.part2.texts };
+        rw.part2.items.forEach(it => {
+          items.push({
+            section: "Reading",
+            title: rw.part2.title,
+            partLabel: rw.part2.title,
+            matchingGroup: m2Group,
+            prompt: it.prompt,
+            matchLabels: rw.part2.texts.map(t => t.label),
+            expected: [it.expected],
+            points: 1,
+          });
+        });
+      }
+      if (rw.part3) {
+        const p3Paper = { title: rw.part3.passageTitle, passage: rw.part3.passage, questions: rw.part3.questions };
+        rw.part3.questions.forEach(([q, opts, corr]) => {
+          items.push({
+            section: "Reading",
+            title: rw.part3.title,
+            partLabel: rw.part3.title,
+            readingPart5: p3Paper,
+            prompt: q,
+            options: opts,
+            expected: [opts[corr]],
+            points: 1,
+          });
+        });
+      }
+      if (rw.part4) {
+        const p4Group = { groupId: "full-rw-p4", title: rw.part4.title, instruction: rw.part4.instruction, passageTitle: rw.part4.passageTitle, passage: rw.part4.passage };
+        rw.part4.items.forEach(it => {
+          items.push({
+            section: "Reading",
+            title: rw.part4.title,
+            partLabel: rw.part4.title,
+            gapNum: it.num,
+            passageGroup: p4Group,
+            prompt: `Hueco [${it.num}]`,
+            options: it.options,
+            expected: [it.options[it.correct]],
+            points: 1,
+          });
+        });
+      }
+      if (rw.part5) {
+        const p5Group = { groupId: "full-rw-p5", title: rw.part5.title, instruction: rw.part5.instruction, passageTitle: rw.part5.passageTitle, passage: rw.part5.passage };
+        rw.part5.items.forEach(it => {
+          items.push({
+            section: "Reading",
+            title: rw.part5.title,
+            partLabel: rw.part5.title,
+            gapNum: it.num,
+            passageGroup: p5Group,
+            prompt: `Hueco [${it.num}]`,
+            expected: it.expected,
+            points: 1,
+          });
+        });
+      }
+      if (rw.part6) {
+        items.push({
+          section: "Writing",
+          title: rw.part6.title,
+          text: rw.part6.prompt,
+          open: true,
+          taskIndex: 0,
+        });
+      }
+      if (rw.part7) {
+        items.push({
+          section: "Writing",
+          title: rw.part7.title,
+          text: rw.part7.prompt,
+          pictureStory: rw.part7.pictures,
+          open: true,
+          taskIndex: 1,
+        });
+      }
+    }
+    const lis = fullSpec.listening;
+    if (lis) {
+      const joinTurns = turns => turns.map(t => `${t.speaker}: ${t.text}`).join(" ");
+      for (const pk of ["part1", "part4"]) {
+        const part = lis[pk];
+        if (!part) continue;
+        part.items.forEach(it => {
+          items.push({
+            section: "Listening",
+            title: part.title,
+            partLabel: part.title,
+            listeningTrackId: it.id,
+            turns: it.turns,
+            audio: joinTurns(it.turns),
+            prompt: it.prompt,
+            options: it.options,
+            expected: [it.options[it.correct]],
+            points: 1,
+            evidence: it.evidence,
+            typicalError: it.typicalError,
+          });
+        });
+      }
+      for (const pk of ["part2", "part3", "part5"]) {
+        const part = lis[pk];
+        if (!part) continue;
+        const audioStr = joinTurns(part.turns);
+        if (pk === "part5") {
+          part.items.forEach(it => {
+            items.push({
+              section: "Listening",
+              title: part.title,
+              partLabel: part.title,
+              listeningTrackId: part.id,
+              listeningGroup: part.id,
+              turns: part.turns,
+              audio: audioStr,
+              prompt: it.prompt,
+              matchLabels: part.options.map(o => o.label),
+              matchOptions: part.options,
+              expected: [it.expected],
+              points: 1,
+              evidence: it.evidence,
+              typicalError: it.typicalError,
+            });
+          });
+        } else {
+          part.questions.forEach(q => {
+            items.push({
+              section: "Listening",
+              title: part.title,
+              partLabel: part.title,
+              listeningTrackId: part.id,
+              listeningGroup: part.id,
+              turns: part.turns,
+              audio: audioStr,
+              prompt: q.prompt,
+              ...(q.type === "mc"
+                ? { options: q.options, expected: [q.options[q.correct]] }
+                : { expected: q.expected }),
+              points: 1,
+              evidence: q.evidence,
+              typicalError: q.typicalError,
+            });
+          });
+        }
+      }
+    }
+    const spk = fullSpec.speaking;
+    if (spk?.parts) {
+      spk.parts.forEach((pt, idx) => {
+        items.push({
+          section: "Speaking",
+          title: pt.title,
+          text: pt.text,
+          open: true,
+          taskIndex: idx,
+        });
+      });
+    }
+    return currentMode === "complete" ? items : items.filter(it => it.section === currentMode);
+  }
+
   function questions(level, spec, versionIndex, revision) {
+    if (revision === fullRevision && spec?.readingAndWriting) {
+      return buildFullExamItems(spec, mode);
+    }
     if (revision === extendedRevision && spec?.part1) {
       return buildExtendedReadingItems(spec);
     }
@@ -532,7 +736,7 @@
 
   function selectItems(level, spec, versionIndex, revision) {
     const items = questions(level, spec, versionIndex, revision);
-    if (revision === extendedRevision) return items;
+    if (revision === extendedRevision || revision === fullRevision) return items;
     return mode === "complete" ? items : items.filter(item => item.section === mode);
   }
 
@@ -542,7 +746,9 @@
     const previous = records[key];
     let revision = chosenRevision ?? previous?.contentRevision ?? 0;
     const oldSpec = archive?.bank[level][i] || bank[level][i];
-    if (version === "Ext") {
+    if (version === "Full") {
+      revision = fullRevision;
+    } else if (version === "Ext") {
       revision = extendedRevision;
     } else if (!previous || (revision === 1 && previous.trackPlays)) {
       revision = currentRevision;
@@ -577,9 +783,11 @@
         return;
       }
     }
-    const spec = version === "Ext"
-      ? window.ReadBookExtendedReading?.[level]?.[i]
-      : (revision < currentRevision || revision === archivedPartFiveRevision ? oldSpec : bank[level][i]);
+    const spec = version === "Full"
+      ? window.ReadBookFullExams?.[level]
+      : version === "Ext"
+        ? window.ReadBookExtendedReading?.[level]?.[i]
+        : (revision < currentRevision || revision === archivedPartFiveRevision ? oldSpec : bank[level][i]);
     selection = { level, version, key, spec, revision, versionIndex: i,
       items: selectItems(level, spec, i, revision) };
     index = 0;
@@ -600,7 +808,8 @@
     stop();
     const { level, version } = selection;
     const isExt = version === "Ext";
-    const title = heading(`${level} · ${isExt ? "Versión Extendida" : "Versión " + version}`);
+    const isFull = version === "Full";
+    const title = heading(`${level} · ${isFull ? "Simulacro Completo" : isExt ? "Versión Extendida" : "Versión " + version}`);
     const duration = element("select");
     duration.id = "exam-duration";
     const label = element("label", "Tiempo ");
@@ -615,25 +824,27 @@
     duration.value = String(mode === "complete" || isExt ? defaultMins : 0);
     const start = button("Empezar certamen", () => {
       const previous = attempt();
-      const rev = isExt ? extendedRevision : currentRevision;
+      const rev = isFull ? fullRevision : isExt ? extendedRevision : currentRevision;
       records[selection.key] = {
         status: "active", answers: [], plays: 0, index: 0, contentRevision: rev, schemaVersion: 2,
         attempts: (previous?.attempts || 0) + 1,
         deadline: Number(duration.value) ? Date.now() + Number(duration.value) * 60000 : null,
       };
       selection.revision = rev;
-      selection.spec = isExt ? window.ReadBookExtendedReading?.[level]?.[selection.versionIndex] : bank[level][selection.versionIndex];
+      selection.spec = isFull ? window.ReadBookFullExams?.[level] : isExt ? window.ReadBookExtendedReading?.[level]?.[selection.versionIndex] : bank[level][selection.versionIndex];
       selection.items = selectItems(level, selection.spec, selection.versionIndex, rev);
       index = 0;
       save();
       render();
     }, "exam-primary");
     app.replaceChildren(title, element("p", selection.spec.title),
-      element("p", isExt
-        ? "Simulacro extendido de Reading & Use of English (52 ítems · 70 puntos orientativos). El reloj sigue corriendo al salir."
-        : mode === "complete"
-          ? "Todas las destrezas son obligatorias en esta práctica abreviada. El reloj sigue corriendo al salir."
-          : `Práctica abreviada de ${mode}. Puedes elegir el tiempo o trabajar a tu ritmo. El avance se guarda por separado.`),
+      element("p", isFull
+        ? "Simulacro completo alineado a especificaciones oficiales (formato íntegro por destreza). El reloj sigue corriendo al salir."
+        : isExt
+          ? "Simulacro extendido de Reading & Use of English (52 ítems · 70 puntos orientativos). El reloj sigue corriendo al salir."
+          : mode === "complete"
+            ? "Todas las destrezas son obligatorias en esta práctica abreviada. El reloj sigue corriendo al salir."
+            : `Práctica abreviada de ${mode}. Puedes elegir el tiempo o trabajar a tu ritmo. El avance se guarda por separado.`),
       element("p", `Tiempo de referencia según especificaciones (${level}): ${defaultMins} min · Máximo ${maxAudioPlays(level)} reproducciones de audio.`),
       element("p", "Material 100 % original alineado al MCER, sin afiliación ni equivalencia de puntaje oficial."),
       label, duration, button("Volver al catálogo", catalog), start);
@@ -741,7 +952,7 @@
     const groupObj = item[groupKey];
     const first = groupKey ? items.findIndex(q => q[groupKey] === groupObj) : index;
     const last = groupKey ? items.reduce((acc, q, qi) => (q[groupKey] === groupObj ? qi : acc), first) : index;
-    const title = heading(`${level} · ${version === "Ext" ? "Versión Extendida" : "Versión " + version}`);
+    const title = heading(`${level} · ${version === "Full" ? "Simulacro Completo" : version === "Ext" ? "Versión Extendida" : "Versión " + version}`);
     const timer = element("time", "", "exam-clock");
     timer.setAttribute("aria-label", "Tiempo restante");
     const header = element("div", "", "exam-bar");
@@ -846,6 +1057,41 @@
         tasksGrid.append(card);
       }
       prompt.append(tasksGrid);
+    }
+    if (item.notice) {
+      const nBox = element("pre", item.notice, "exam-short-notice");
+      nBox.lang = "en";
+      prompt.append(nBox);
+    }
+    if (Array.isArray(item.pictureStory)) {
+      const strip = element("div", "", "exam-picture-story");
+      for (const pic of item.pictureStory) {
+        const fig = element("figure", "", "exam-story-panel");
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("viewBox", "0 0 160 110");
+        svg.setAttribute("role", "img");
+        svg.setAttribute("aria-label", `Imagen ${pic.label}: ${pic.caption}`);
+        const bg = document.createElementNS(svg.namespaceURI, "rect");
+        bg.setAttribute("x", "2"); bg.setAttribute("y", "2"); bg.setAttribute("width", "156"); bg.setAttribute("height", "106");
+        bg.setAttribute("rx", "8"); bg.setAttribute("fill", "none"); bg.setAttribute("stroke", "currentColor");
+        const badge = document.createElementNS(svg.namespaceURI, "circle");
+        badge.setAttribute("cx", "22"); badge.setAttribute("cy", "22"); badge.setAttribute("r", "12");
+        badge.setAttribute("fill", "none"); badge.setAttribute("stroke", "currentColor");
+        const num = document.createElementNS(svg.namespaceURI, "text");
+        num.setAttribute("x", "22"); num.setAttribute("y", "26"); num.setAttribute("text-anchor", "middle");
+        num.setAttribute("font-size", "12"); num.setAttribute("fill", "currentColor");
+        num.textContent = pic.label;
+        const cap = document.createElementNS(svg.namespaceURI, "text");
+        cap.setAttribute("x", "80"); cap.setAttribute("y", "66"); cap.setAttribute("text-anchor", "middle");
+        cap.setAttribute("font-size", "11"); cap.setAttribute("fill", "currentColor");
+        cap.textContent = pic.scene;
+        svg.append(bg, badge, num, cap);
+        const figCap = element("figcaption", `${pic.label}. ${pic.caption}`);
+        figCap.lang = "en";
+        fig.append(svg, figCap);
+        strip.append(fig);
+      }
+      prompt.append(strip);
     }
     if (item.text) {
       const text = element("p", item.text);
@@ -1249,7 +1495,7 @@
     const state = attempt();
     if (!state.selfEval || typeof state.selfEval !== "object") state.selfEval = {};
     const { level, version, items, spec, versionIndex } = selection;
-    const title = heading(`Resultado · ${level} · ${version === "Ext" ? "Versión Extendida" : "Versión " + version}`);
+    const title = heading(`Resultado · ${level} · ${version === "Full" ? "Simulacro Completo" : version === "Ext" ? "Versión Extendida" : "Versión " + version}`);
     const transcriptPractice = usedListeningTranscript(state);
     const countsAsObjective = item => !item.open && !(transcriptPractice && item.section === "Listening");
     const objective = items.filter(countsAsObjective).length;
