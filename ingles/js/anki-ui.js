@@ -17,7 +17,7 @@
     ReadBook.ankiUI = factory(ReadBook.ankiDB, ReadBook.ankiScheduler, ReadBook.storage, ReadBook.ankiSanitizer, ReadBook.ankiListening);
     if (root.document && root.document.readyState === "loading") {
       root.document.addEventListener("DOMContentLoaded", () => {
-        if (root.document.getElementById("anki-app")) {
+        if (root.document.getElementById("anki-theme")) {
           ReadBook.ankiUI.mount({
             document: root.document,
             window: root,
@@ -26,7 +26,7 @@
           });
         }
       });
-    } else if (root.document && root.document.getElementById("anki-app")) {
+    } else if (root.document && root.document.getElementById("anki-theme")) {
       ReadBook.ankiUI.mount({
         document: root.document,
         window: root,
@@ -295,7 +295,11 @@
     dbName = ankiDB.DB_NAME,
     workerFactory = null,
     parseApkgFn = null,
+    assetBase = "",
+    signal,
+    standalone = true,
   } = {}) {
+    const assetUrl = (relative) => assetBase ? new URL(relative, assetBase).href : relative;
     const rootEl = doc.getElementById("anki-app");
     if (!rootEl) throw new Error("Falta #anki-app en el documento");
     const liveEl = doc.getElementById("anki-live");
@@ -337,24 +341,13 @@
       if (liveEl) liveEl.textContent = String(msg || "");
     }
 
-    // Tema compartido con Python y el resto de Inglés
-    const initialTheme =
-      storage && typeof storage.getTheme === "function"
-        ? storage.getTheme()
-        : (doc.documentElement && doc.documentElement.dataset && doc.documentElement.dataset.theme) || "paper";
-    applyTheme(doc, initialTheme, null);
-
-    const themeSelect = doc.getElementById("anki-theme");
-    if (themeSelect) {
-      themeSelect.addEventListener("change", () => {
-        applyTheme(doc, themeSelect.value, storage);
-      });
-    }
-    if (win && typeof win.addEventListener === "function") {
-      win.addEventListener("storage", (ev) => {
-        if (ev && ev.key === "pybook_theme" && ev.newValue) {
-          applyTheme(doc, ev.newValue, null);
-        }
+    if (standalone) {
+      const themeSelect = doc.getElementById("anki-theme");
+      const initialTheme = storage?.getTheme?.() || doc.documentElement?.dataset.theme || "paper";
+      applyTheme(doc, initialTheme, null);
+      themeSelect?.addEventListener("change", () => applyTheme(doc, themeSelect.value, storage));
+      win?.addEventListener?.("storage", (ev) => {
+        if (ev.key === "pybook_theme" && ev.newValue) applyTheme(doc, ev.newValue, null);
       });
     }
 
@@ -372,8 +365,9 @@
       if (typeof fetch === "function") {
         const byId = new Map((decks || []).map((d) => [d.id, d]));
         for (const url of BUILTIN_DECK_URLS) {
+          if (signal?.aborted) return;
           try {
-            const resp = await fetch(url);
+            const resp = await fetch(assetUrl(url), { signal });
             if (!resp || !resp.ok) continue;
             const raw = await resp.json();
             const payload = buildPayloadFromDeckJson(raw);
@@ -898,7 +892,7 @@
         return Promise.reject(new Error("Web Worker no disponible en este navegador."));
       }
       return new Promise((resolve, reject) => {
-        const worker = WorkerCtor("../js/anki-worker.js");
+        const worker = WorkerCtor(assetUrl("../js/anki-worker.js"));
         worker.addEventListener("message", (ev) => {
           const msg = ev && ev.data ? ev.data : {};
           if (msg.type === "progress") {
@@ -1756,6 +1750,7 @@
     }
 
     function render() {
+      if (signal?.aborted) return;
       const children = [];
       if (state.errorMsg) {
         children.push(el("div", { className: "anki-alert", role: "alert", textContent: state.errorMsg }));
@@ -1793,11 +1788,17 @@
       }
     }
 
-    doc.addEventListener("keydown", handleKeyDown);
-
     state.db = await ankiDB.openDatabase({ dbName, indexedDB: idbImpl });
-    await loadPersistentState();
-    render();
+    try {
+      if (!signal?.aborted) await loadPersistentState();
+    } catch (error) {
+      state.db.close();
+      throw error;
+    }
+    if (!signal?.aborted) {
+      doc.addEventListener("keydown", handleKeyDown);
+      render();
+    }
 
     return {
       state,

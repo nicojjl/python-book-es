@@ -63,6 +63,29 @@
     return promise;
   }
 
+  let ankiStyles;
+  async function loadAnkiAssets() {
+    if (!ankiStyles) {
+      ankiStyles = new Promise((resolve, reject) => {
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = "ingles/css/anki.css";
+        link.onload = resolve;
+        link.onerror = () => {
+          ankiStyles = null;
+          link.remove();
+          reject(new Error("No se pudieron cargar los estilos de Anki."));
+        };
+        document.head.appendChild(link);
+      });
+    }
+    await Promise.all([ankiStyles, ...[
+      "storage", "anki-db", "anki-sanitizer", "vendor/ts-fsrs.umd", "anki-listening",
+    ].map(name => loadInglesScript("ingles/js/" + name + ".js"))]);
+    await loadInglesScript("ingles/js/anki-scheduler.js");
+    await loadInglesScript("ingles/js/anki-ui.js");
+  }
+
   function initArticleDelegation(article) {
     if (delegationInitialized || !article) return;
     delegationInitialized = true;
@@ -535,15 +558,42 @@
       els.prevLink.classList.add("hidden");
       els.nextLink.classList.add("hidden");
       els.markCompleteBtn.hidden = true;
-      const frame = document.createElement("iframe");
-      frame.className = "english-exam-frame";
-      frame.title = "Anki · Tarjetas de repaso (A1–C2)";
-      frame.src = "ingles/anki/index.html?embedded=1";
-      els.article.replaceChildren(frame);
+      els.article.textContent = "Cargando mazos…";
       PyBook.nav.closeMobileSidebar();
       PyBook.nav.renderSidebar();
       PyBook.progress.updateProgressUI();
+      els.markCompleteBtn.hidden = true;
       window.scrollTo({ top: 0, behavior: "instant" });
+      try {
+        await loadAnkiAssets();
+        if (signal.aborted) return;
+        const live = document.createElement("div");
+        live.id = "anki-live";
+        live.className = "sr-only";
+        live.setAttribute("role", "status");
+        live.setAttribute("aria-live", "polite");
+        live.setAttribute("aria-atomic", "true");
+        const rootEl = document.createElement("section");
+        rootEl.id = "anki-app";
+        rootEl.className = "anki-shell anki-inline";
+        rootEl.setAttribute("aria-label", "Mazos y repaso");
+        els.article.replaceChildren(live, rootEl);
+        const instance = await window.ReadBook.ankiUI.mount({
+          document, window, signal, standalone: false,
+          assetBase: new URL("ingles/anki/", document.baseURI).href,
+        });
+        if (signal.aborted) instance.destroy();
+        else signal.addEventListener("abort", () => instance.destroy(), { once: true });
+      } catch {
+        if (!signal.aborted) {
+          const retry = document.createElement("button");
+          retry.type = "button";
+          retry.className = "code-btn";
+          retry.textContent = "Reintentar";
+          retry.addEventListener("click", () => renderChapter(chapterId), { signal });
+          els.article.replaceChildren("No se pudieron abrir los mazos. ", retry);
+        }
+      }
       return;
     }
 

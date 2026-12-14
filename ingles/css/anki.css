@@ -2,14 +2,14 @@
    Estilos para Anki · Tarjetas de repaso (A1–C2)
    Usa exclusivamente variables de ingles/css/themes.css (WCAG 2.2 AA)
    ========================================================================== */
-*,
-*::before,
-*::after {
+:where(.anki-shell, .anki-top),
+:where(.anki-shell, .anki-top) *,
+:where(.anki-shell, .anki-top) *::before,
+:where(.anki-shell, .anki-top) *::after {
   box-sizing: border-box;
 }
 
-html,
-body {
+body.anki-standalone {
   margin: 0;
   padding: 0;
   background: var(--bg);
@@ -18,7 +18,7 @@ body {
   line-height: 1.5;
 }
 
-.sr-only {
+.anki-standalone .sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -30,7 +30,7 @@ body {
   border: 0;
 }
 
-:focus-visible {
+:where(.anki-shell, .anki-top) :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
@@ -454,9 +454,9 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  :where(.anki-shell, .anki-top) *,
+  :where(.anki-shell, .anki-top) *::before,
+  :where(.anki-shell, .anki-top) *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
@@ -967,4 +967,24 @@ body {
 }
 @media (forced-colors: active) {
   .anki-reveal-row button::before { forced-color-adjust: none; background: ButtonText; }
+}
+
+/* El Anki integrado hereda la paleta general del libro. */
+.chapter-article .anki-inline {
+  --danger: var(--viz-del);
+  --danger-bg: var(--viz-del-bg);
+  --warn: var(--viz-mod);
+  --warn-bg: var(--viz-mod-bg);
+  --success: var(--viz-add);
+  --success-bg: var(--viz-add-bg);
+  --anki-info: var(--viz-copy);
+  font: normal 1rem/1.5 system-ui, sans-serif;
+}
+.chapter-article .anki-inline :is(p, li) { text-align: start; }
+.chapter-article .anki-inline :is(.anki-card-example, .anki-card-collocations, .anki-kbd-hint, .anki-ipa) {
+  text-align: center;
+}
+.chapter-article .anki-inline .anki-deck-list {
+  padding: 0;
+  list-style: none;
 }

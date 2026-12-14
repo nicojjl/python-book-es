@@ -48,3 +48,31 @@ test("Anki reproduce, repite y ralentiza la voz de los seis niveles", async ({ p
   }
 });
 
+
+test("Anki comparte documento, tema y progreso con LibroInteractivo", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto("/#ingles-anki");
+  const app = page.locator("#chapter-article #anki-app");
+  const deck = app.locator('[data-study-deck="deck:a1-vocab-100"]');
+  await expect(deck).toBeVisible();
+  await expect(app.locator("..").locator("iframe")).toHaveCount(0);
+  await expect(page.locator("#anki-theme, .anki-top")).toHaveCount(0);
+  await expect(page.locator("#mark-complete-btn")).toBeHidden();
+  await page.locator("#theme-toggle").click();
+  await page.locator("#theme-menu [data-theme-value='coal']").click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "coal");
+  expect(await app.evaluate(node => node.ownerDocument === document && getComputedStyle(node).overflowY === "visible")).toBe(true);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  await deck.click();
+  await app.getByRole("button", { name: "Mostrar respuesta", exact: true }).click();
+  await app.locator('button[data-rate="3"]').click();
+  await expect(app.locator("progress")).toHaveAttribute("value", "1");
+  await page.goto("/ingles/anki/index.html");
+  await expect(page.locator("#anki-theme")).toHaveValue("coal");
+  await expect(page.locator('[data-deck-id="deck:a1-vocab-100"] .anki-count-new')).toContainText("19");
+  await page.goto("/#ingles-anki");
+  await expect(deck).toBeVisible();
+  await page.evaluate(() => { location.hash = "m0-leccion-1"; });
+  await expect(app).toHaveCount(0);
+});
+
