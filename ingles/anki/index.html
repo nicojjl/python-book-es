@@ -7,17 +7,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Anki · Tarjetas de repaso (A1–C2) · LibroInteractivo</title>
   <link rel="stylesheet" href="../css/themes.css">
-  <link rel="stylesheet" href="../css/exam-workspace.css">
+  <link rel="stylesheet" href="../css/anki.css">
   <script defer src="../js/storage.js"></script>
   <script defer src="../js/anki-db.js"></script>
   <script defer src="../js/vendor/ts-fsrs.umd.js"></script>
   <script defer src="../js/anki-scheduler.js"></script>
+  <script defer src="../js/anki-ui.js"></script>
 </head>
 <body>
-  <main id="anki-app" class="exam-shell">
-    <h1>Anki · Tarjetas de repaso (A1–C2)</h1>
-    <p>Base de datos local preparada. La interfaz de estudio e importación se activará en las siguientes fases.</p>
-  </main>
+  <header class="anki-top">
+    <div class="anki-top-inner">
+      <a class="anki-brand" href="../../index.html"><svg class="anki-icon" aria-hidden="true"><use href="../../assets/sidebar-icons.svg#review"></use></svg>LibroInteractivo</a>
+      <div class="anki-theme-wrap">
+        <label for="anki-theme">Tema</label>
+        <select id="anki-theme" class="anki-select">
+          <option value="paper">Papel</option>
+          <option value="light">Claro</option>
+          <option value="coal">Carbón</option>
+          <option value="ayu">Ayu</option>
+        </select>
+      </div>
+    </div>
+  </header>
+  <div id="anki-live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <main id="anki-app" class="anki-shell"></main>
   <noscript>Activa JavaScript para usar las tarjetas de repaso.</noscript>
 </body>
 </html>
