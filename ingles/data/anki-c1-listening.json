@@ -1,0 +1,501 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "deckId": "deck:c1-listening-40",
+  "title": "C1 · Listening avanzado y registro (40 tarjetas)",
+  "description": "Cuarenta oraciones de nivel C1 con colocaciones, expresiones idiomáticas y variación de registro para escuchar y transcribir.",
+  "level": "C1",
+  "modelType": "listening",
+  "author": "Nicolás Silva de la Rivera / LibroInteractivo",
+  "license": "CC BY 4.0",
+  "createdAt": "2026-12-14",
+  "audioLicenseStatus": "pending_tts_approval",
+  "cards": [
+    {
+      "guid": "c1l-001",
+      "level": "C1",
+      "target": "Independent replication will bolster confidence in the empirical findings.",
+      "acceptedAnswers": [
+        "Independent replication will bolster confidence in the empirical findings."
+      ],
+      "translationEs": "La replicación independiente reforzará la confianza en los hallazgos empíricos.",
+      "collocation": "bolster confidence / empirical findings",
+      "register": "formal / científico",
+      "audioRef": "../assets/audio/anki-c1-listening/c1l-001.mp3"
+    },
+    {
+      "guid": "c1l-002",
+      "level": "C1",
+      "target": "By and large, participants favored shorter daily blocks for the sake of clarity.",
+      "acceptedAnswers": [
+        "By and large, participants favored shorter daily blocks for the sake of clarity."
+      ],
+      "translationEs": "En líneas generales, los participantes prefirieron bloques diarios más cortos en aras de la claridad.",
+      "collocation": "by and large / for the sake of clarity",
+      "register": "formal / académico",
+      "audioRef": "../assets/audio/anki-c1-listening/c1l-002.mp3"
+    },
+    {
+      "guid": "c1l-003",
+      "level": "C1",
+      "target": "Strict sandboxing prevents external scripts from circumventing browser restrictions.",
+      "acceptedAnswers": [
+        "Strict sandboxing prevents external scripts from circumventing browser restrictions."
+      ],
+      "translationEs": "El aislamiento estricto impide que scripts externos eludan las restricciones del navegador.",
+      "collocation": "circumvent restrictions",
+      "register": "técnico / formal",
+      "audioRef": "../assets/audio/anki-c1-listening/c1l-003.mp3"
+    },
+    {
+      "guid": "c1l-004",
+      "level": "C1",
+      "target": "We shouldn't cut corners on validation just to expedite the release.",
+      "acceptedAnswers": [
+        "We shouldn't cut corners on validation just to expedite the release.",
+        "We should not cut corners on validation just to expedite the release."
+      ],
+      "translationEs": "No deberíamos escatimar en validación solo para agilizar el lanzamiento.",
+      "collocation": "cut corners / expedite the release",
+      "register": "profesional",
+      "audioRef": "../assets/audio/anki-c1-listening/c1l-004.mp3"
+    },
+    {
+      "guid": "c1l-005",
+      "level": "C1",
+      "target": "In light of recent discrepancies, the committee asked auditors to ascertain the root cause.",
+      "acceptedAnswers": [
+        "In light of recent discrepancies, the committee asked auditors to ascertain the root cause."
+      ],
+      "translationEs": "A la luz de discrepancias recientes, el comité pidió a los auditores averiguar la causa raíz.",
+      "collocation": "in light of / ascertain the cause",
+      "register": "formal / administrativo",
+      "audioRef": "../assets/audio/anki-c1-listening/c1l-005.mp3"
+    },
+    {
+      "guid": "c1l-006",
+      "level": "C1",
+      "target": "Bear in mind that older hardware may struggle with intricate animations.",
+      "acceptedAnswers": [
+        "Bear in mind that older hardware may struggle with intricate animations."
+      ],
+      "translationEs": "Ten en cuenta que el hardware antiguo puede tener dificultades con animaciones complejas.",
+      "collocation": "bear in mind",
+      "register": "neutro / técnico",
+      "audioRef": "../assets/audio/anki-c1-listening/c1l-006.mp3"
+    },
+    {
+      "guid": "c1l-007",
+      "level": "C1",
+      "target": "Without primary logs, any estimate of the outage remains pure conjecture.",
+      "acceptedAnswers": [
+        "Without primary logs, any estimate of the outage remains pure conjecture."
+      ],
+      "translationEs": "Sin registros primarios, cualquier estimación de la caída sigue siendo pura conjetura.",
+      "collocation": "pure conjecture",
+      "register": "formal / técnico",
+      "audioRef": "../assets/audio/anki-c1-listening/c1l-007.mp3"
+    },
+    {
+      "guid": "c1l-008",
+      "level": "C1",
+      "target": "Her incisive critique shed light on why earlier prototypes fell short of expectations.",
+      "acceptedAnswers": [
+        "Her incisive critique shed light on why earlier prototypes fell short of expectations."
+      ],
+      "translationEs": "Su crítica incisiva arrojó luz sobre por qué los prototipos anteriores no cumplieron las expectativas.",
+      "collocation": "incisive critique / shed light on / fall short of expectations",
+      "register": "formal / crítico",
+      "audioRef": "../assets/audio/anki-c1-listening/c1l-008.mp3"
+    },
+    {
+      "guid": "c1l-009",
+      "level": "C1",
+      "target": "Under no circumstances should unverified content be disseminated as official guidance.",
+      "acceptedAnswers": [
+        "Under no circumstances should unverified content be disseminated as official guidance."
+      ],
+      "translationEs": "Bajo ninguna circunstancia debe difundirse contenido no verificado como guía oficial.",
+      "collocation": "under no circumstances / disseminate content",
+      "register": "formal / institucional",
+      "audioRef": "../assets/audio/anki-c1-listening/c1l-009.mp3"
+    },
+    {
+      "guid": "c1l-010",
+      "level": "C1",
+      "target": "Coastal wetlands help mitigate storm damage and foster resilient ecosystems.",
+      "acceptedAnswers": [
+        "Coastal wetlands help mitigate storm damage and foster resilient ecosystems."
+      ],
+      "translationEs": "Los humedales costeros ayudan a mitigar daños por tormentas y fomentan ecosistemas resilientes.",
+      "collocation": "mitigate damage / foster resilient ecosystems",
+      "register": "formal / ambiental",
+      "audioRef": "../assets/audio/anki-c1-listening/c1l-010.mp3"
+    },
+    {
+      "guid": "c1l-011",
+      "level": "C1",
+      "target": "Once you get the hang of the shortcuts, navigating long decks becomes effortless.",
+      "acceptedAnswers": [
+        "Once you get the hang of the shortcuts, navigating long decks becomes effortless."
+      ],
+      "translationEs": "Una vez que le agarras el truco a los atajos, navegar mazos largos resulta sin esfuerzo.",
+      "collocation": "get the hang of",
+      "register": "coloquial / cotidiano",
+      "audioRef": "../assets/audio/anki-c1-listening/c1l-011.mp3"
+    },
+    {
+      "guid": "c1l-012",
+      "level": "C1",
+      "target": "The report juxtaposed nineteenth-century rainfall records with contemporary satellite data.",
+      "acceptedAnswers": [
+        "The report juxtaposed nineteenth-century rainfall records with contemporary satellite data.",
+        "The report juxtaposed 19th-century rainfall records with contemporary satellite data."
+      ],
+      "translationEs": "El informe yuxtapuso registros de lluvia del siglo XIX con datos satelitales contemporáneos.",
+      "collocation": "juxtapose X with Y",
+      "register": "académico",
+      "audioRef": "../assets/audio/anki-c1-listening/c1l-012.mp3"
+    },
+    {
+      "guid": "c1l-013",
+      "level": "C1",
+      "target": "One final QA pass ought to iron out any remaining layout anomalies.",
+      "acceptedAnswers": [
+        "One final QA pass ought to iron out any remaining layout anomalies."
+      ],
+      "translationEs": "Una última revisión de calidad debería limar cualquier anomalía de diseño restante.",
+      "collocation": "iron out anomalies",
+      "register": "profesional / técnico",
+      "audioRef": "../assets/audio/anki-c1-listening/c1l-013.mp3"
+    },
+    {
+      "guid": "c1l-014",
+      "level": "C1",
+      "target": "He gave a candid assessment, conceding that the initial timeline had been arbitrary.",
+      "acceptedAnswers": [
+        "He gave a candid assessment, conceding that the initial timeline had been arbitrary."
+      ],
+      "translationEs": "Entregó una evaluación franca, admitiendo que el cronograma inicial había sido arbitrario.",
+      "collocation": "candid assessment / arbitrary timeline",
+      "register": "formal",
+      "audioRef": "../assets/audio/anki-c1-listening/c1l-014.mp3"
+    },
+    {
+      "guid": "c1l-015",
+      "level": "C1",
+      "target": "With a view to curbing waste, the council curtailed nonessential spending.",
+      "acceptedAnswers": [
+        "With a view to curbing waste, the council curtailed nonessential spending."
+      ],
+      "translationEs": "Con miras a frenar el desperdicio, el concejo recortó el gasto no esencial.",
+      "collocation": "with a view to / curtail spending",
+      "register": "formal / periodístico",
+      "audioRef": "../assets/audio/anki-c1-listening/c1l-015.mp3"
+    },
+    {
+      "guid": "c1l-016",
+      "level": "C1",
+      "target": "Chronic sleep deprivation is detrimental to long-term memory consolidation.",
+      "acceptedAnswers": [
+        "Chronic sleep deprivation is detrimental to long-term memory consolidation."
+      ],
+      "translationEs": "La privación crónica de sueño es perjudicial para la consolidación de la memoria a largo plazo.",
+      "collocation": "detrimental to",
+      "register": "académico / científico",
+      "audioRef": "../assets/audio/anki-c1-listening/c1l-016.mp3"
+    },
+    {
+      "guid": "c1l-017",
+      "level": "C1",
+      "target": "Even a seemingly trivial change can have far-reaching ramifications for legacy backups.",
+      "acceptedAnswers": [
+        "Even a seemingly trivial change can have far-reaching ramifications for legacy backups."
+      ],
+      "translationEs": "Incluso un cambio aparentemente trivial puede tener consecuencias de gran alcance para respaldos antiguos.",
+      "collocation": "far-reaching ramifications",
+      "register": "formal / técnico",
+      "audioRef": "../assets/audio/anki-c1-listening/c1l-017.mp3"
+    },
+    {
+      "guid": "c1l-018",
+      "level": "C1",
+      "target": "Automated bundling rendered the manual copy script largely redundant.",
+      "acceptedAnswers": [
+        "Automated bundling rendered the manual copy script largely redundant."
+      ],
+      "translationEs": "El empaquetado automatizado volvió en gran medida redundante al script de copia manual.",
+      "collocation": "render redundant",
+      "register": "técnico",
+      "audioRef": "../assets/audio/anki-c1-listening/c1l-018.mp3"
+    },
+    {
+      "guid": "c1l-019",
+      "level": "C1",
+      "target": "They tried restarting the service three times to no avail before checking the port.",
+      "acceptedAnswers": [
+        "They tried restarting the service three times to no avail before checking the port.",
+        "They tried restarting the service 3 times to no avail before checking the port."
+      ],
+      "translationEs": "Intentaron reiniciar el servicio tres veces en vano antes de revisar el puerto.",
+      "collocation": "to no avail",
+      "register": "formal / técnico",
+      "audioRef": "../assets/audio/anki-c1-listening/c1l-019.mp3"
+    },
+    {
+      "guid": "c1l-020",
+      "level": "C1",
+      "target": "We must take into account seasonal fluctuations when evaluating retention benchmarks.",
+      "acceptedAnswers": [
+        "We must take into account seasonal fluctuations when evaluating retention benchmarks."
+      ],
+      "translationEs": "Debemos tomar en consideración las fluctuaciones estacionales al evaluar los referentes de retención.",
+      "collocation": "take into account",
+      "register": "formal / analítico",
+      "audioRef": "../assets/audio/anki-c1-listening/c1l-020.mp3"
+    },
+    {
+      "guid": "c1l-021",
+      "level": "C1",
+      "target": "A quiet study space is far more conducive to retention than a noisy café.",
+      "acceptedAnswers": [
+        "A quiet study space is far more conducive to retention than a noisy café.",
+        "A quiet study space is far more conducive to retention than a noisy cafe."
+      ],
+      "translationEs": "Un espacio tranquilo de estudio es mucho más propicio para la retención que una cafetería ruidosa.",
+      "collocation": "conducive to",
+      "register": "formal",
+      "audioRef": "../assets/audio/anki-c1-listening/c1l-021.mp3"
+    },
+    {
+      "guid": "c1l-022",
+      "level": "C1",
+      "target": "The drought acted as a catalyst for modernizing regional water infrastructure.",
+      "acceptedAnswers": [
+        "The drought acted as a catalyst for modernizing regional water infrastructure."
+      ],
+      "translationEs": "La sequía actuó como catalizador para modernizar la infraestructura hídrica regional.",
+      "collocation": "act as a catalyst",
+      "register": "formal / periodístico",
+      "audioRef": "../assets/audio/anki-c1-listening/c1l-022.mp3"
+    },
+    {
+      "guid": "c1l-023",
+      "level": "C1",
+      "target": "Critics warned that complacency could exacerbate existing supply bottlenecks.",
+      "acceptedAnswers": [
+        "Critics warned that complacency could exacerbate existing supply bottlenecks."
+      ],
+      "translationEs": "Los críticos advirtieron que la complacencia podría exacerbar los cuellos de botella actuales.",
+      "collocation": "exacerbate bottlenecks",
+      "register": "periodístico / formal",
+      "audioRef": "../assets/audio/anki-c1-listening/c1l-023.mp3"
+    },
+    {
+      "guid": "c1l-024",
+      "level": "C1",
+      "target": "Uploading personal audio logs to third-party servers is completely out of the question.",
+      "acceptedAnswers": [
+        "Uploading personal audio logs to third-party servers is completely out of the question."
+      ],
+      "translationEs": "Subir registros de audio personales a servidores de terceros está completamente fuera de discusión.",
+      "collocation": "completely out of the question",
+      "register": "formal / enfático",
+      "audioRef": "../assets/audio/anki-c1-listening/c1l-024.mp3"
+    },
+    {
+      "guid": "c1l-025",
+      "level": "C1",
+      "target": "She articulated a pragmatic compromise that reconciled speed with strict privacy.",
+      "acceptedAnswers": [
+        "She articulated a pragmatic compromise that reconciled speed with strict privacy."
+      ],
+      "translationEs": "Articuló un compromiso pragmático que concilió velocidad con privacidad estricta.",
+      "collocation": "articulate a compromise / reconcile X with Y",
+      "register": "formal / profesional",
+      "audioRef": "../assets/audio/anki-c1-listening/c1l-025.mp3"
+    },
+    {
+      "guid": "c1l-026",
+      "level": "C1",
+      "target": "There's a dearth of longitudinal evidence substantiating that marketing claim.",
+      "acceptedAnswers": [
+        "There's a dearth of longitudinal evidence substantiating that marketing claim.",
+        "There is a dearth of longitudinal evidence substantiating that marketing claim."
+      ],
+      "translationEs": "Hay una escasez notable de evidencia longitudinal que sustente esa afirmación comercial.",
+      "collocation": "dearth of evidence / substantiate a claim",
+      "register": "académico",
+      "audioRef": "../assets/audio/anki-c1-listening/c1l-026.mp3"
+    },
+    {
+      "guid": "c1l-027",
+      "level": "C1",
+      "target": "Their interpretations diverge sharply on how the charter delineates municipal authority.",
+      "acceptedAnswers": [
+        "Their interpretations diverge sharply on how the charter delineates municipal authority."
+      ],
+      "translationEs": "Sus interpretaciones divergen marcadamente sobre cómo la carta delimita la autoridad municipal.",
+      "collocation": "diverge sharply / delineate authority",
+      "register": "formal / legal",
+      "audioRef": "../assets/audio/anki-c1-listening/c1l-027.mp3"
+    },
+    {
+      "guid": "c1l-028",
+      "level": "C1",
+      "target": "Meticulous proofreading caught a subtle typo that had inadvertently slipped into production.",
+      "acceptedAnswers": [
+        "Meticulous proofreading caught a subtle typo that had inadvertently slipped into production."
+      ],
+      "translationEs": "Una corrección meticulosa detectó una errata sutil que se había colado inadvertidamente en producción.",
+      "collocation": "meticulous proofreading / inadvertently",
+      "register": "profesional / técnico",
+      "audioRef": "../assets/audio/anki-c1-listening/c1l-028.mp3"
+    },
+    {
+      "guid": "c1l-029",
+      "level": "C1",
+      "target": "Publishing the raw dataset set an important precedent for open educational research.",
+      "acceptedAnswers": [
+        "Publishing the raw dataset set an important precedent for open educational research."
+      ],
+      "translationEs": "Publicar el conjunto de datos crudos sentó un precedente importante para la investigación educativa abierta.",
+      "collocation": "set a precedent",
+      "register": "formal / académico",
+      "audioRef": "../assets/audio/anki-c1-listening/c1l-029.mp3"
+    },
+    {
+      "guid": "c1l-030",
+      "level": "C1",
+      "target": "In the long run, consistent spaced review beats cramming by an order of magnitude.",
+      "acceptedAnswers": [
+        "In the long run, consistent spaced review beats cramming by an order of magnitude."
+      ],
+      "translationEs": "A la larga, el repaso espaciado constante supera al estudio intensivo de última hora por un orden de magnitud.",
+      "collocation": "in the long run / order of magnitude",
+      "register": "neutro / académico",
+      "audioRef": "../assets/audio/anki-c1-listening/c1l-030.mp3"
+    },
+    {
+      "guid": "c1l-031",
+      "level": "C1",
+      "target": "An impartial panel scrutinized every citation before approving the final manuscript.",
+      "acceptedAnswers": [
+        "An impartial panel scrutinized every citation before approving the final manuscript."
+      ],
+      "translationEs": "Un panel imparcial escrutó cada cita antes de aprobar el manuscrito final.",
+      "collocation": "impartial panel / scrutinize",
+      "register": "formal / académico",
+      "audioRef": "../assets/audio/anki-c1-listening/c1l-031.mp3"
+    },
+    {
+      "guid": "c1l-032",
+      "level": "C1",
+      "target": "Although the premise sounded plausible, the tenuous link collapsed under closer testing.",
+      "acceptedAnswers": [
+        "Although the premise sounded plausible, the tenuous link collapsed under closer testing."
+      ],
+      "translationEs": "Aunque la premisa sonaba plausible, el vínculo tenue se desmoronó bajo pruebas más rigurosas.",
+      "collocation": "sound plausible / tenuous link",
+      "register": "formal",
+      "audioRef": "../assets/audio/anki-c1-listening/c1l-032.mp3"
+    },
+    {
+      "guid": "c1l-033",
+      "level": "C1",
+      "target": "Local co-ops helped families make ends meet during the steep winter price spike.",
+      "acceptedAnswers": [
+        "Local co-ops helped families make ends meet during the steep winter price spike."
+      ],
+      "translationEs": "Las cooperativas locales ayudaron a las familias a llegar a fin de mes durante el alza invernal de precios.",
+      "collocation": "make ends meet",
+      "register": "neutro / periodístico",
+      "audioRef": "../assets/audio/anki-c1-listening/c1l-033.mp3"
+    },
+    {
+      "guid": "c1l-034",
+      "level": "C1",
+      "target": "He put forward a lucid proposal to augment offline storage without inflating bundle size.",
+      "acceptedAnswers": [
+        "He put forward a lucid proposal to augment offline storage without inflating bundle size."
+      ],
+      "translationEs": "Planteó una propuesta lúcida para ampliar el almacenamiento sin conexión sin inflar el paquete.",
+      "collocation": "put forward a proposal / lucid proposal",
+      "register": "formal / técnico",
+      "audioRef": "../assets/audio/anki-c1-listening/c1l-034.mp3"
+    },
+    {
+      "guid": "c1l-035",
+      "level": "C1",
+      "target": "Rapidly proliferating browser extensions have made pervasive tracking harder to block.",
+      "acceptedAnswers": [
+        "Rapidly proliferating browser extensions have made pervasive tracking harder to block."
+      ],
+      "translationEs": "Las extensiones de navegador que proliferan rápido han vuelto más difícil bloquear el rastreo omnipresente.",
+      "collocation": "proliferate rapidly / pervasive tracking",
+      "register": "técnico / formal",
+      "audioRef": "../assets/audio/anki-c1-listening/c1l-035.mp3"
+    },
+    {
+      "guid": "c1l-036",
+      "level": "C1",
+      "target": "It's imperative that we draw the line at unattributed quotes in reference guides.",
+      "acceptedAnswers": [
+        "It's imperative that we draw the line at unattributed quotes in reference guides.",
+        "It is imperative that we draw the line at unattributed quotes in reference guides."
+      ],
+      "translationEs": "Es imperativo que pongamos un límite a las citas sin atribución en guías de referencia.",
+      "collocation": "it is imperative that / draw the line at",
+      "register": "formal",
+      "audioRef": "../assets/audio/anki-c1-listening/c1l-036.mp3"
+    },
+    {
+      "guid": "c1l-037",
+      "level": "C1",
+      "target": "Repeated droughts have severely depleted aquifers across the central valley.",
+      "acceptedAnswers": [
+        "Repeated droughts have severely depleted aquifers across the central valley."
+      ],
+      "translationEs": "Las sequías repetidas han agotado gravemente los acuíferos en todo el valle central.",
+      "collocation": "severely depleted",
+      "register": "formal / ambiental",
+      "audioRef": "../assets/audio/anki-c1-listening/c1l-037.mp3"
+    },
+    {
+      "guid": "c1l-038",
+      "level": "C1",
+      "target": "The archive was on the verge of losing its tapes before volunteers stepped in.",
+      "acceptedAnswers": [
+        "The archive was on the verge of losing its tapes before volunteers stepped in."
+      ],
+      "translationEs": "El archivo estuvo al borde de perder sus cintas antes de que intervinieran voluntarios.",
+      "collocation": "on the verge of",
+      "register": "periodístico / neutro",
+      "audioRef": "../assets/audio/anki-c1-listening/c1l-038.mp3"
+    },
+    {
+      "guid": "c1l-039",
+      "level": "C1",
+      "target": "Separate working groups gradually coalesced around a single accessible standard.",
+      "acceptedAnswers": [
+        "Separate working groups gradually coalesced around a single accessible standard."
+      ],
+      "translationEs": "Grupos de trabajo separados convergieron gradualmente en torno a un único estándar accesible.",
+      "collocation": "coalesce around",
+      "register": "formal / técnico",
+      "audioRef": "../assets/audio/anki-c1-listening/c1l-039.mp3"
+    },
+    {
+      "guid": "c1l-040",
+      "level": "C1",
+      "target": "Sensitivity to cultural nuance is indispensable when translating idiomatic prose.",
+      "acceptedAnswers": [
+        "Sensitivity to cultural nuance is indispensable when translating idiomatic prose."
+      ],
+      "translationEs": "La sensibilidad al matiz cultural es indispensable al traducir prosa idiomática.",
+      "collocation": "cultural nuance / prove indispensable",
+      "register": "formal / literario",
+      "audioRef": "../assets/audio/anki-c1-listening/c1l-040.mp3"
+    }
+  ]
+}

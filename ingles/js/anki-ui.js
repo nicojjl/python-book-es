@@ -48,6 +48,8 @@
     "../data/anki-b1-listening.json",
     "../data/anki-b2-vocab.json",
     "../data/anki-b2-listening.json",
+    "../data/anki-c1-vocab.json",
+    "../data/anki-c1-listening.json",
   ]);
 
   function buildPayloadFromDeckJson(raw) {
@@ -96,8 +98,13 @@
           modelType: "basic",
           fields: {
             front: item.word,
-            back: item.meaningEs,
-            example: item.example || "",
+            back: item.register ? `${item.meaningEs} [${item.register}]` : item.meaningEs,
+            example: [
+              item.example || "",
+              item.collocation ? `Colocaciones: ${item.collocation}` : "",
+            ].filter(Boolean).join(" · "),
+            collocation: item.collocation || "",
+            register: item.register || "",
             level: item.level || deck.level,
           },
         });
@@ -451,6 +458,8 @@
       if (deckId === "deck:b1-listening-40") urls.push("ingles/data/anki-b1-listening.json");
       if (deckId === "deck:b2-vocab-100") urls.push("ingles/data/anki-b2-vocab.json");
       if (deckId === "deck:b2-listening-40") urls.push("ingles/data/anki-b2-listening.json");
+      if (deckId === "deck:c1-vocab-100") urls.push("ingles/data/anki-c1-vocab.json");
+      if (deckId === "deck:c1-listening-40") urls.push("ingles/data/anki-c1-listening.json");
       for (const card of detail.cards) {
         if (card.audioRef && !String(card.audioRef).startsWith("media:")) {
           const clean = String(card.audioRef).replace(/^\.\.\//, "ingles/");

@@ -1,0 +1,914 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "deckId": "deck:c1-vocab-100",
+  "title": "C1 · Léxico avanzado, colocaciones y registro (100 tarjetas)",
+  "description": "Cien términos, colocaciones y expresiones idiomáticas de nivel C1 con marca de registro y ejemplo en contexto, sin repetir vocabulario de A1–B2.",
+  "level": "C1",
+  "modelType": "basic",
+  "author": "Nicolás Silva de la Rivera / LibroInteractivo",
+  "license": "CC BY 4.0",
+  "createdAt": "2026-12-14",
+  "cards": [
+    {
+      "guid": "c1v-001",
+      "level": "C1",
+      "word": "alleviate",
+      "meaningEs": "aliviar / atenuar",
+      "example": "Targeted subsidies can alleviate short-term energy costs.",
+      "collocation": "alleviate poverty / alleviate symptoms / alleviate pressure",
+      "register": "formal / académico"
+    },
+    {
+      "guid": "c1v-002",
+      "level": "C1",
+      "word": "amass",
+      "meaningEs": "acumular / reunir en cantidad",
+      "example": "Over three decades, the archive managed to amass rare recordings.",
+      "collocation": "amass wealth / amass evidence / amass a fortune",
+      "register": "formal / periodístico"
+    },
+    {
+      "guid": "c1v-003",
+      "level": "C1",
+      "word": "anomaly",
+      "meaningEs": "anomalía / irregularidad",
+      "example": "A minor statistical anomaly prompted engineers to recheck the sensors.",
+      "collocation": "statistical anomaly / detect an anomaly / isolated anomaly",
+      "register": "técnico / académico"
+    },
+    {
+      "guid": "c1v-004",
+      "level": "C1",
+      "word": "arbitrary",
+      "meaningEs": "arbitrario",
+      "example": "Critics argued that the cutoff date was completely arbitrary.",
+      "collocation": "arbitrary decision / arbitrary rule / purely arbitrary",
+      "register": "formal"
+    },
+    {
+      "guid": "c1v-005",
+      "level": "C1",
+      "word": "articulate",
+      "meaningEs": "articular / expresar con claridad",
+      "example": "She articulated a compelling vision for regional rail.",
+      "collocation": "articulate a vision / clearly articulated / articulate speaker",
+      "register": "formal / profesional"
+    },
+    {
+      "guid": "c1v-006",
+      "level": "C1",
+      "word": "ascertain",
+      "meaningEs": "averiguar / cerciorarse",
+      "example": "Auditors worked to ascertain the exact cause of the discrepancy.",
+      "collocation": "ascertain the truth / ascertain whether / impossible to ascertain",
+      "register": "formal / legal"
+    },
+    {
+      "guid": "c1v-007",
+      "level": "C1",
+      "word": "augment",
+      "meaningEs": "aumentar / complementar",
+      "example": "Audio flashcards augment classroom conversation rather than replacing it.",
+      "collocation": "augment income / augment capacity / augment existing data",
+      "register": "formal / técnico"
+    },
+    {
+      "guid": "c1v-008",
+      "level": "C1",
+      "word": "auspicious",
+      "meaningEs": "auspicioso / prometedor",
+      "example": "An auspicious start to the harvest lifted rural exports.",
+      "collocation": "auspicious start / auspicious timing / auspicious sign",
+      "register": "formal / literario"
+    },
+    {
+      "guid": "c1v-009",
+      "level": "C1",
+      "word": "bolster",
+      "meaningEs": "reforzar / respaldar",
+      "example": "Independent replication will bolster confidence in the findings.",
+      "collocation": "bolster confidence / bolster support / bolster the economy",
+      "register": "formal / periodístico"
+    },
+    {
+      "guid": "c1v-010",
+      "level": "C1",
+      "word": "candid",
+      "meaningEs": "franco / sincero",
+      "example": "He gave a candid assessment of why the first prototype stalled.",
+      "collocation": "candid assessment / candidly admit / candid conversation",
+      "register": "neutro / profesional"
+    },
+    {
+      "guid": "c1v-011",
+      "level": "C1",
+      "word": "catalyst",
+      "meaningEs": "catalizador / detonante",
+      "example": "The drought acted as a catalyst for modernizing irrigation.",
+      "collocation": "act as a catalyst / catalyst for change / economic catalyst",
+      "register": "formal"
+    },
+    {
+      "guid": "c1v-012",
+      "level": "C1",
+      "word": "circumvent",
+      "meaningEs": "eludir / sortear",
+      "example": "Strict sandboxing stops scripts from circumventing browser limits.",
+      "collocation": "circumvent rules / circumvent restrictions / circumvent a ban",
+      "register": "formal / técnico"
+    },
+    {
+      "guid": "c1v-013",
+      "level": "C1",
+      "word": "coalesce",
+      "meaningEs": "fusionarse / converger",
+      "example": "Separate working groups began to coalesce around one standard.",
+      "collocation": "coalesce around / coalesce into / ideas coalesce",
+      "register": "formal / académico"
+    },
+    {
+      "guid": "c1v-014",
+      "level": "C1",
+      "word": "cohesive",
+      "meaningEs": "cohesionado / unido",
+      "example": "A cohesive team resolves conflicting priorities without friction.",
+      "collocation": "cohesive strategy / cohesive team / socially cohesive",
+      "register": "formal / profesional"
+    },
+    {
+      "guid": "c1v-015",
+      "level": "C1",
+      "word": "complacent",
+      "meaningEs": "complaciente / confiado en exceso",
+      "example": "High test scores must not make us complacent about security.",
+      "collocation": "become complacent / complacent attitude / dangerously complacent",
+      "register": "formal"
+    },
+    {
+      "guid": "c1v-016",
+      "level": "C1",
+      "word": "concede",
+      "meaningEs": "conceder / admitir a regañadientes",
+      "example": "Even opponents concede that the rail link cut travel times.",
+      "collocation": "concede defeat / concede a point / reluctantly concede",
+      "register": "formal"
+    },
+    {
+      "guid": "c1v-017",
+      "level": "C1",
+      "word": "conducive",
+      "meaningEs": "propicio / favorable",
+      "example": "A quiet room with warm lighting is conducive to deep focus.",
+      "collocation": "conducive to learning / conducive environment / conducive atmosphere",
+      "register": "formal"
+    },
+    {
+      "guid": "c1v-018",
+      "level": "C1",
+      "word": "conjecture",
+      "meaningEs": "conjetura / suposición",
+      "example": "Without primary logs, any timeline remains pure conjecture.",
+      "collocation": "pure conjecture / matter of conjecture / wild conjecture",
+      "register": "formal / académico"
+    },
+    {
+      "guid": "c1v-019",
+      "level": "C1",
+      "word": "consensus-building",
+      "meaningEs": "construcción de consenso",
+      "example": "Effective chairing relies on patient consensus-building.",
+      "collocation": "consensus-building process / foster consensus-building",
+      "register": "formal / institucional"
+    },
+    {
+      "guid": "c1v-020",
+      "level": "C1",
+      "word": "corroborate",
+      "meaningEs": "corroborar / confirmar",
+      "example": "Field measurements corroborated the satellite readings.",
+      "collocation": "corroborate evidence / corroborate a claim / independently corroborate",
+      "register": "formal / científico"
+    },
+    {
+      "guid": "c1v-021",
+      "level": "C1",
+      "word": "culminate",
+      "meaningEs": "culminar",
+      "example": "Years of restoration work will culminate in the museum's reopening.",
+      "collocation": "culminate in / culminate with / efforts culminate",
+      "register": "formal"
+    },
+    {
+      "guid": "c1v-022",
+      "level": "C1",
+      "word": "curtail",
+      "meaningEs": "restringir / recortar",
+      "example": "Water shortages forced farms to curtail winter planting.",
+      "collocation": "curtail spending / curtail rights / sharply curtail",
+      "register": "formal / periodístico"
+    },
+    {
+      "guid": "c1v-023",
+      "level": "C1",
+      "word": "dearth",
+      "meaningEs": "escasez / falta notable",
+      "example": "There is a dearth of reliable longitudinal studies on the topic.",
+      "collocation": "dearth of evidence / dearth of talent / acute dearth",
+      "register": "formal / culto"
+    },
+    {
+      "guid": "c1v-024",
+      "level": "C1",
+      "word": "delineate",
+      "meaningEs": "delimitar / trazar con precisión",
+      "example": "The charter clearly delineates federal and municipal duties.",
+      "collocation": "delineate boundaries / clearly delineate / delineate roles",
+      "register": "formal / legal"
+    },
+    {
+      "guid": "c1v-025",
+      "level": "C1",
+      "word": "deplete",
+      "meaningEs": "agotar / mermar",
+      "example": "Repeated heatwaves deplete soil moisture faster than rain restores it.",
+      "collocation": "deplete resources / deplete reserves / severely depleted",
+      "register": "formal / científico"
+    },
+    {
+      "guid": "c1v-026",
+      "level": "C1",
+      "word": "detrimental",
+      "meaningEs": "perjudicial / nocivo",
+      "example": "Chronic sleep loss is detrimental to memory consolidation.",
+      "collocation": "detrimental effect / detrimental to health / prove detrimental",
+      "register": "formal"
+    },
+    {
+      "guid": "c1v-027",
+      "level": "C1",
+      "word": "discrepancy",
+      "meaningEs": "discrepancia / divergencia",
+      "example": "We traced the discrepancy to an unescaped comma in the CSV.",
+      "collocation": "minor discrepancy / explain a discrepancy / glaring discrepancy",
+      "register": "formal / técnico"
+    },
+    {
+      "guid": "c1v-028",
+      "level": "C1",
+      "word": "disseminate",
+      "meaningEs": "difundir / divulgar",
+      "example": "Open journals disseminate research findings without paywalls.",
+      "collocation": "disseminate information / widely disseminate / disseminate results",
+      "register": "formal / académico"
+    },
+    {
+      "guid": "c1v-029",
+      "level": "C1",
+      "word": "diverge",
+      "meaningEs": "divergir / apartarse",
+      "example": "Their interpretations diverge sharply on the third clause.",
+      "collocation": "diverge from / diverge sharply / paths diverge",
+      "register": "formal"
+    },
+    {
+      "guid": "c1v-030",
+      "level": "C1",
+      "word": "eloquent",
+      "meaningEs": "elocuente",
+      "example": "Her eloquent defense of public libraries moved the entire hall.",
+      "collocation": "eloquent speech / eloquent reminder / remarkably eloquent",
+      "register": "formal / literario"
+    },
+    {
+      "guid": "c1v-031",
+      "level": "C1",
+      "word": "empirical",
+      "meaningEs": "empírico",
+      "example": "The claim rests on empirical observation rather than theory alone.",
+      "collocation": "empirical evidence / empirical study / strictly empirical",
+      "register": "académico"
+    },
+    {
+      "guid": "c1v-032",
+      "level": "C1",
+      "word": "encompass",
+      "meaningEs": "abarcar / englobar",
+      "example": "The audit will encompass both desktop and mobile workflows.",
+      "collocation": "encompass a wide range / fully encompass / scope encompasses",
+      "register": "formal"
+    },
+    {
+      "guid": "c1v-033",
+      "level": "C1",
+      "word": "endemic",
+      "meaningEs": "endémico / propio de un lugar",
+      "example": "Several endemic plant species thrive only on those coastal cliffs.",
+      "collocation": "endemic species / endemic to the region / remain endemic",
+      "register": "científico / formal"
+    },
+    {
+      "guid": "c1v-034",
+      "level": "C1",
+      "word": "ephemeral",
+      "meaningEs": "efímero / pasajero",
+      "example": "Social media trends are notoriously ephemeral compared with books.",
+      "collocation": "ephemeral nature / ephemeral fame / purely ephemeral",
+      "register": "culto / literario"
+    },
+    {
+      "guid": "c1v-035",
+      "level": "C1",
+      "word": "equitable",
+      "meaningEs": "equitativo",
+      "example": "The board proposed a more equitable distribution of grants.",
+      "collocation": "equitable access / equitable solution / fair and equitable",
+      "register": "formal / institucional"
+    },
+    {
+      "guid": "c1v-036",
+      "level": "C1",
+      "word": "erratic",
+      "meaningEs": "errático / irregular",
+      "example": "Erratic wind gusts delayed the ferry crossing by an hour.",
+      "collocation": "erratic behavior / erratic pattern / increasingly erratic",
+      "register": "formal / neutro"
+    },
+    {
+      "guid": "c1v-037",
+      "level": "C1",
+      "word": "exacerbate",
+      "meaningEs": "exacerbar / agravar",
+      "example": "Rising rents exacerbate staffing shortages in city hospitals.",
+      "collocation": "exacerbate the crisis / exacerbate inequalities / further exacerbate",
+      "register": "formal"
+    },
+    {
+      "guid": "c1v-038",
+      "level": "C1",
+      "word": "exemplify",
+      "meaningEs": "ejemplificar",
+      "example": "This case exemplifies how small defaults shape user behavior.",
+      "collocation": "exemplify the trend / clearly exemplify / prime example",
+      "register": "formal / académico"
+    },
+    {
+      "guid": "c1v-039",
+      "level": "C1",
+      "word": "exhaustive",
+      "meaningEs": "exhaustivo",
+      "example": "An exhaustive search of the archive turned up three letters.",
+      "collocation": "exhaustive list / exhaustive analysis / far from exhaustive",
+      "register": "formal"
+    },
+    {
+      "guid": "c1v-040",
+      "level": "C1",
+      "word": "expedite",
+      "meaningEs": "agilizar / acelerar un trámite",
+      "example": "Digital signatures expedite contract renewal across offices.",
+      "collocation": "expedite the process / expedite delivery / help expedite",
+      "register": "formal / administrativo"
+    },
+    {
+      "guid": "c1v-041",
+      "level": "C1",
+      "word": "fallacy",
+      "meaningEs": "falacia",
+      "example": "Assuming newer automatically means better is a common fallacy.",
+      "collocation": "logical fallacy / popular fallacy / expose a fallacy",
+      "register": "académico / argumentativo"
+    },
+    {
+      "guid": "c1v-042",
+      "level": "C1",
+      "word": "foster",
+      "meaningEs": "fomentar / propiciar",
+      "example": "Peer review sessions foster constructive critique among students.",
+      "collocation": "foster innovation / foster collaboration / foster trust",
+      "register": "formal"
+    },
+    {
+      "guid": "c1v-043",
+      "level": "C1",
+      "word": "frivolous",
+      "meaningEs": "frívolo / trivial",
+      "example": "The court dismissed the appeal as frivolous and unfounded.",
+      "collocation": "frivolous lawsuit / frivolous spending / dismiss as frivolous",
+      "register": "formal / legal"
+    },
+    {
+      "guid": "c1v-044",
+      "level": "C1",
+      "word": "galvanize",
+      "meaningEs": "galvanizar / impulsar a actuar",
+      "example": "The power outage galvanized residents to form a solar co-op.",
+      "collocation": "galvanize support / galvanize into action / galvanize public opinion",
+      "register": "periodístico / formal"
+    },
+    {
+      "guid": "c1v-045",
+      "level": "C1",
+      "word": "garner",
+      "meaningEs": "recabar / cosechar (apoyo)",
+      "example": "The pilot garnered positive feedback from rural teachers.",
+      "collocation": "garner support / garner praise / garner attention",
+      "register": "periodístico / formal"
+    },
+    {
+      "guid": "c1v-046",
+      "level": "C1",
+      "word": "harbinger",
+      "meaningEs": "presagio / precursor",
+      "example": "Early blossoms in July are often a harbinger of a mild winter.",
+      "collocation": "harbinger of change / grim harbinger / early harbinger",
+      "register": "literario / formal"
+    },
+    {
+      "guid": "c1v-047",
+      "level": "C1",
+      "word": "heed",
+      "meaningEs": "prestar atención / hacer caso",
+      "example": "Drivers should heed coastal flood warnings before setting out.",
+      "collocation": "heed advice / heed a warning / fail to heed",
+      "register": "formal"
+    },
+    {
+      "guid": "c1v-048",
+      "level": "C1",
+      "word": "imminent",
+      "meaningEs": "inminente",
+      "example": "Darkening clouds signaled an imminent downpour over the valley.",
+      "collocation": "imminent threat / imminent arrival / seemingly imminent",
+      "register": "formal"
+    },
+    {
+      "guid": "c1v-049",
+      "level": "C1",
+      "word": "impartial",
+      "meaningEs": "imparcial",
+      "example": "An impartial mediator helped both sides draft an agreement.",
+      "collocation": "impartial observer / remain impartial / impartial review",
+      "register": "formal / legal"
+    },
+    {
+      "guid": "c1v-050",
+      "level": "C1",
+      "word": "impede",
+      "meaningEs": "impedir / obstaculizar",
+      "example": "Broken links impede screen-reader navigation on complex forms.",
+      "collocation": "impede progress / impede access / severely impede",
+      "register": "formal"
+    },
+    {
+      "guid": "c1v-051",
+      "level": "C1",
+      "word": "imperative",
+      "meaningEs": "imperativo / imprescindible",
+      "example": "It is imperative to back up local databases before migrating.",
+      "collocation": "moral imperative / it is imperative that / urgent imperative",
+      "register": "formal"
+    },
+    {
+      "guid": "c1v-052",
+      "level": "C1",
+      "word": "inadvertently",
+      "meaningEs": "inadvertidamente / sin querer",
+      "example": "A hasty edit inadvertently broke the dark-mode contrast rule.",
+      "collocation": "inadvertently expose / inadvertently omit / quite inadvertently",
+      "register": "formal / técnico"
+    },
+    {
+      "guid": "c1v-053",
+      "level": "C1",
+      "word": "incisive",
+      "meaningEs": "incisivo / agudo",
+      "example": "Her incisive critique pinpointed the flaw in two sentences.",
+      "collocation": "incisive analysis / incisive question / remarkably incisive",
+      "register": "formal / crítico"
+    },
+    {
+      "guid": "c1v-054",
+      "level": "C1",
+      "word": "indigenous",
+      "meaningEs": "indígena / autóctono",
+      "example": "Indigenous irrigation canals still water fields across the oasis.",
+      "collocation": "indigenous communities / indigenous knowledge / indigenous flora",
+      "register": "formal / académico"
+    },
+    {
+      "guid": "c1v-055",
+      "level": "C1",
+      "word": "indispensable",
+      "meaningEs": "indispensable",
+      "example": "Version control has become indispensable for collaborative writing.",
+      "collocation": "indispensable tool / prove indispensable / virtually indispensable",
+      "register": "formal"
+    },
+    {
+      "guid": "c1v-056",
+      "level": "C1",
+      "word": "inhibit",
+      "meaningEs": "inhibir / frenar",
+      "example": "Fear of making mistakes can inhibit spontaneous speaking.",
+      "collocation": "inhibit growth / inhibit participation / strongly inhibit",
+      "register": "formal / científico"
+    },
+    {
+      "guid": "c1v-057",
+      "level": "C1",
+      "word": "intricate",
+      "meaningEs": "intrincado / complejo",
+      "example": "The clockmaker repaired the intricate brass gear by hand.",
+      "collocation": "intricate design / intricate network / remarkably intricate",
+      "register": "formal"
+    },
+    {
+      "guid": "c1v-058",
+      "level": "C1",
+      "word": "juxtapose",
+      "meaningEs": "yuxtaponer / contrastar",
+      "example": "The exhibit juxtaposes nineteenth-century maps with satellite views.",
+      "collocation": "juxtapose images / sharply juxtapose / juxtaposed with",
+      "register": "académico / artístico"
+    },
+    {
+      "guid": "c1v-059",
+      "level": "C1",
+      "word": "lucid",
+      "meaningEs": "lúcido / diáfano",
+      "example": "The preface offers a lucid explanation of the scoring model.",
+      "collocation": "lucid prose / lucid explanation / remain lucid",
+      "register": "formal"
+    },
+    {
+      "guid": "c1v-060",
+      "level": "C1",
+      "word": "magnitude",
+      "meaningEs": "magnitud",
+      "example": "Few anticipated the magnitude of the coastal storm surge.",
+      "collocation": "sheer magnitude / order of magnitude / gauge the magnitude",
+      "register": "formal / científico"
+    },
+    {
+      "guid": "c1v-061",
+      "level": "C1",
+      "word": "meticulous",
+      "meaningEs": "meticuloso",
+      "example": "Meticulous proofreading caught three subtle date mismatches.",
+      "collocation": "meticulous attention to detail / meticulous planning / painstakingly meticulous",
+      "register": "formal"
+    },
+    {
+      "guid": "c1v-062",
+      "level": "C1",
+      "word": "mitigate",
+      "meaningEs": "mitigar / atenuar",
+      "example": "Coastal wetlands help mitigate the force of winter swells.",
+      "collocation": "mitigate risk / mitigate the impact / help mitigate",
+      "register": "formal / técnico"
+    },
+    {
+      "guid": "c1v-063",
+      "level": "C1",
+      "word": "nuance",
+      "meaningEs": "matiz",
+      "example": "Translating humor requires sensitivity to cultural nuance.",
+      "collocation": "subtle nuance / grasp the nuances / rich in nuance",
+      "register": "formal / culto"
+    },
+    {
+      "guid": "c1v-064",
+      "level": "C1",
+      "word": "obsolete",
+      "meaningEs": "obsoleto",
+      "example": "Flash-based courses became obsolete once browsers dropped support.",
+      "collocation": "render obsolete / become obsolete / virtually obsolete",
+      "register": "neutro / técnico"
+    },
+    {
+      "guid": "c1v-065",
+      "level": "C1",
+      "word": "ostensibly",
+      "meaningEs": "aparentemente / supuestamente",
+      "example": "The memo was ostensibly routine, yet it changed every deadline.",
+      "collocation": "ostensibly designed to / ostensibly neutral",
+      "register": "formal"
+    },
+    {
+      "guid": "c1v-066",
+      "level": "C1",
+      "word": "paradigm",
+      "meaningEs": "paradigma",
+      "example": "Local-first apps represent a shift from the cloud-only paradigm.",
+      "collocation": "paradigm shift / dominant paradigm / new paradigm",
+      "register": "académico / técnico"
+    },
+    {
+      "guid": "c1v-067",
+      "level": "C1",
+      "word": "perpetuate",
+      "meaningEs": "perpetuar",
+      "example": "Unchecked stereotypes perpetuate barriers in hiring.",
+      "collocation": "perpetuate a myth / perpetuate inequality / inadvertently perpetuate",
+      "register": "formal"
+    },
+    {
+      "guid": "c1v-068",
+      "level": "C1",
+      "word": "pervasive",
+      "meaningEs": "omnipresente / muy extendido",
+      "example": "Algorithmic feeds have become pervasive in daily news reading.",
+      "collocation": "pervasive influence / pervasive problem / increasingly pervasive",
+      "register": "formal"
+    },
+    {
+      "guid": "c1v-069",
+      "level": "C1",
+      "word": "plausible",
+      "meaningEs": "plausible / verosímil",
+      "example": "That is a plausible explanation, though we still lack logs.",
+      "collocation": "plausible explanation / commercially plausible / sound plausible",
+      "register": "formal / neutro"
+    },
+    {
+      "guid": "c1v-070",
+      "level": "C1",
+      "word": "pragmatic",
+      "meaningEs": "pragmático",
+      "example": "A pragmatic compromise kept the release on schedule.",
+      "collocation": "pragmatic approach / pragmatic solution / strictly pragmatic",
+      "register": "formal / profesional"
+    },
+    {
+      "guid": "c1v-071",
+      "level": "C1",
+      "word": "precedent",
+      "meaningEs": "precedente",
+      "example": "Publishing the raw dataset set a helpful precedent for transparency.",
+      "collocation": "set a precedent / legal precedent / without precedent",
+      "register": "formal / legal"
+    },
+    {
+      "guid": "c1v-072",
+      "level": "C1",
+      "word": "preclude",
+      "meaningEs": "descartar / imposibilitar",
+      "example": "Offline caching does not preclude syncing updates when online.",
+      "collocation": "preclude the possibility / virtually preclude / rule out",
+      "register": "formal"
+    },
+    {
+      "guid": "c1v-073",
+      "level": "C1",
+      "word": "proliferate",
+      "meaningEs": "proliferar",
+      "example": "Community toolkits began to proliferate after the spec opened.",
+      "collocation": "proliferate rapidly / continue to proliferate",
+      "register": "formal"
+    },
+    {
+      "guid": "c1v-074",
+      "level": "C1",
+      "word": "ramification",
+      "meaningEs": "ramificación / consecuencia",
+      "example": "Every schema change has ramifications for older backups.",
+      "collocation": "far-reaching ramifications / legal ramifications / full ramifications",
+      "register": "formal"
+    },
+    {
+      "guid": "c1v-075",
+      "level": "C1",
+      "word": "reconcile",
+      "meaningEs": "conciliar / reconciliar",
+      "example": "We must reconcile speed with thorough input validation.",
+      "collocation": "reconcile differences / hard to reconcile / reconcile accounts",
+      "register": "formal"
+    },
+    {
+      "guid": "c1v-076",
+      "level": "C1",
+      "word": "redundant",
+      "meaningEs": "redundante / prescindible",
+      "example": "Automated bundling made the manual copy script redundant.",
+      "collocation": "render redundant / redundant check / largely redundant",
+      "register": "técnico / formal"
+    },
+    {
+      "guid": "c1v-077",
+      "level": "C1",
+      "word": "resilient",
+      "meaningEs": "resiliente",
+      "example": "Native coastal shrubs are resilient against salt spray and drought.",
+      "collocation": "resilient system / remarkably resilient / build resilient",
+      "register": "formal"
+    },
+    {
+      "guid": "c1v-078",
+      "level": "C1",
+      "word": "scrutinize",
+      "meaningEs": "escrutar / examinar con lupa",
+      "example": "Reviewers scrutinize every citation before approving publication.",
+      "collocation": "scrutinize closely / scrutinize claims / heavily scrutinized",
+      "register": "formal"
+    },
+    {
+      "guid": "c1v-079",
+      "level": "C1",
+      "word": "substantiate",
+      "meaningEs": "sustentar con pruebas",
+      "example": "Please substantiate your estimate with last quarter's metrics.",
+      "collocation": "substantiate a claim / fail to substantiate / fully substantiated",
+      "register": "formal / académico"
+    },
+    {
+      "guid": "c1v-080",
+      "level": "C1",
+      "word": "tenuous",
+      "meaningEs": "tenue / débil (vínculo)",
+      "example": "The link between those two variables turned out to be tenuous.",
+      "collocation": "tenuous link / tenuous grasp / increasingly tenuous",
+      "register": "formal"
+    },
+    {
+      "guid": "c1v-081",
+      "level": "C1",
+      "word": "bear in mind",
+      "meaningEs": "tener en cuenta",
+      "example": "Bear in mind that older browsers lack full compression support.",
+      "collocation": "bear in mind that / worth bearing in mind",
+      "register": "neutro / formal"
+    },
+    {
+      "guid": "c1v-082",
+      "level": "C1",
+      "word": "by and large",
+      "meaningEs": "en líneas generales / por lo general",
+      "example": "By and large, participants preferred shorter daily review blocks.",
+      "collocation": "by and large, ... / true by and large",
+      "register": "neutro / periodístico"
+    },
+    {
+      "guid": "c1v-083",
+      "level": "C1",
+      "word": "come to terms with",
+      "meaningEs": "asimilar / aceptar algo difícil",
+      "example": "Small shops had to come to terms with rising shipping costs.",
+      "collocation": "come to terms with reality / gradually come to terms with",
+      "register": "neutro / formal"
+    },
+    {
+      "guid": "c1v-084",
+      "level": "C1",
+      "word": "cut corners",
+      "meaningEs": "escatimar / hacer algo a la rápida",
+      "example": "Never cut corners on input sanitization when parsing external files.",
+      "collocation": "cut corners on safety / tempted to cut corners",
+      "register": "coloquial / profesional"
+    },
+    {
+      "guid": "c1v-085",
+      "level": "C1",
+      "word": "draw the line",
+      "meaningEs": "poner un límite",
+      "example": "We welcome community edits, but draw the line at unverified claims.",
+      "collocation": "draw the line at / hard to draw the line",
+      "register": "neutro / idiomático"
+    },
+    {
+      "guid": "c1v-086",
+      "level": "C1",
+      "word": "fall short of",
+      "meaningEs": "quedarse corto respecto a",
+      "example": "Initial battery tests fell short of the manufacturer's claim.",
+      "collocation": "fall short of expectations / fall far short of",
+      "register": "formal / periodístico"
+    },
+    {
+      "guid": "c1v-087",
+      "level": "C1",
+      "word": "for the sake of",
+      "meaningEs": "por el bien de / en aras de",
+      "example": "Keep function names clear for the sake of future maintainers.",
+      "collocation": "for the sake of clarity / for the sake of brevity",
+      "register": "neutro / formal"
+    },
+    {
+      "guid": "c1v-088",
+      "level": "C1",
+      "word": "get the hang of",
+      "meaningEs": "agarrarle el truco / dominar algo",
+      "example": "Once you get the hang of keyboard shortcuts, reviews fly by.",
+      "collocation": "get the hang of it / quickly get the hang of",
+      "register": "coloquial / cotidiano"
+    },
+    {
+      "guid": "c1v-089",
+      "level": "C1",
+      "word": "in light of",
+      "meaningEs": "a la luz de / en vista de",
+      "example": "In light of recent feedback, we simplified the export button.",
+      "collocation": "in light of new evidence / in light of recent events",
+      "register": "formal"
+    },
+    {
+      "guid": "c1v-090",
+      "level": "C1",
+      "word": "in the long run",
+      "meaningEs": "a la larga / a largo plazo",
+      "example": "Writing tests saves debugging hours in the long run.",
+      "collocation": "pay off in the long run / cheaper in the long run",
+      "register": "neutro"
+    },
+    {
+      "guid": "c1v-091",
+      "level": "C1",
+      "word": "iron out",
+      "meaningEs": "limar / resolver pequeños fallos",
+      "example": "One final QA pass will iron out the remaining layout glitches.",
+      "collocation": "iron out glitches / iron out differences / iron out details",
+      "register": "neutro / profesional"
+    },
+    {
+      "guid": "c1v-092",
+      "level": "C1",
+      "word": "make ends meet",
+      "meaningEs": "llegar a fin de mes",
+      "example": "Rising food prices made it harder for families to make ends meet.",
+      "collocation": "struggle to make ends meet / barely make ends meet",
+      "register": "neutro / cotidiano"
+    },
+    {
+      "guid": "c1v-093",
+      "level": "C1",
+      "word": "on the verge of",
+      "meaningEs": "a punto de / al borde de",
+      "example": "The botanical garden was on the verge of closing before donations arrived.",
+      "collocation": "on the verge of collapse / on the verge of a breakthrough",
+      "register": "neutro / formal"
+    },
+    {
+      "guid": "c1v-094",
+      "level": "C1",
+      "word": "out of the question",
+      "meaningEs": "fuera de discusión / imposible",
+      "example": "Uploading private study logs without consent is out of the question.",
+      "collocation": "completely out of the question / simply out of the question",
+      "register": "neutro / enfático"
+    },
+    {
+      "guid": "c1v-095",
+      "level": "C1",
+      "word": "put forward",
+      "meaningEs": "proponer / plantear",
+      "example": "Three engineers put forward a cleaner caching architecture.",
+      "collocation": "put forward a proposal / put forward an argument",
+      "register": "formal"
+    },
+    {
+      "guid": "c1v-096",
+      "level": "C1",
+      "word": "shed light on",
+      "meaningEs": "arrojar luz sobre / aclarar",
+      "example": "The interview transcripts shed light on why learners quit early.",
+      "collocation": "shed light on the issue / help shed light on",
+      "register": "formal / periodístico"
+    },
+    {
+      "guid": "c1v-097",
+      "level": "C1",
+      "word": "take into account",
+      "meaningEs": "tomar en consideración",
+      "example": "Algorithms should take into account timezone shifts when resetting quotas.",
+      "collocation": "take into account / take X into account",
+      "register": "neutro / formal"
+    },
+    {
+      "guid": "c1v-098",
+      "level": "C1",
+      "word": "to no avail",
+      "meaningEs": "en vano / sin éxito",
+      "example": "They restarted the router twice to no avail before calling support.",
+      "collocation": "try to no avail / all efforts were to no avail",
+      "register": "formal / literario"
+    },
+    {
+      "guid": "c1v-099",
+      "level": "C1",
+      "word": "under no circumstances",
+      "meaningEs": "bajo ninguna circunstancia",
+      "example": "Under no circumstances should untrusted HTML execute inline scripts.",
+      "collocation": "under no circumstances should / under no circumstances will",
+      "register": "formal / enfático"
+    },
+    {
+      "guid": "c1v-100",
+      "level": "C1",
+      "word": "with a view to",
+      "meaningEs": "con miras a / con el fin de",
+      "example": "We modularized the parser with a view to supporting future formats.",
+      "collocation": "with a view to improving / with a view to expanding",
+      "register": "formal"
+    }
+  ]
+}
