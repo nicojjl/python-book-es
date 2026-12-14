@@ -103,6 +103,81 @@ assert.ok(bank && typeof bank === "object", "Falta window.ReadBookExamBank");
 assert.ok(partFive && typeof partFive === "object", "Falta window.ReadBookPartFive");
 assert.ok(listenBank && typeof listenBank === "object", "Falta window.ReadBookExamListening");
 
+
+const examSpecs = JSON.parse(fs.readFileSync(path.join(ROOT, "ingles/data/exam-specs.json"), "utf8"));
+assert.equal(examSpecs.schemaVersion, 1, "exam-specs.json: schemaVersion debe ser 1");
+assert.ok(examSpecs.levels && typeof examSpecs.levels === "object", "exam-specs.json: falta levels");
+for (const level of LEVELS) {
+  const lvlSpec = examSpecs.levels[level];
+  assert.ok(lvlSpec && lvlSpec.papers, `exam-specs.json: falta nivel ${level}`);
+  for (const [paperKey, paper] of Object.entries(lvlSpec.papers)) {
+    assert.ok(Array.isArray(paper.parts) && paper.parts.length === paper.partsCount,
+      `exam-specs.json ${level}.${paperKey}: parts.length debe coincidir con partsCount`);
+    if (typeof paper.itemsCount === "number") {
+      const sumItems = paper.parts.reduce((acc, p) => acc + (typeof p.items === "number" ? p.items : 0), 0);
+      assert.equal(sumItems, paper.itemsCount,
+        `exam-specs.json ${level}.${paperKey}: suma de ítems (${sumItems}) != itemsCount (${paper.itemsCount})`);
+    }
+  }
+}
+
+const workspaceJs = fs.readFileSync(path.join(ROOT, "ingles/js/exam-workspace.js"), "utf8");
+assert.match(workspaceJs, /Práctica abreviada/, "exam-workspace.js debe etiquetar las versiones actuales como 'Práctica abreviada'");
+assert.match(workspaceJs, /práctica abreviada/, "exam-workspace.js debe etiquetar las versiones actuales como 'práctica abreviada'");
+
+function countPaperItems(level, spec, extList, listenList, idx) {
+  // Calcula ítems reales disponibles por destreza para validar simulacros "completo"
+  const ext = Array.isArray(extList) ? extList[idx] : null;
+  const lis = Array.isArray(listenList) ? listenList[idx] : null;
+  const counts = {
+    reading: 0,
+    reading_and_use_of_english: 0,
+    reading_and_writing: 0,
+    listening: 0,
+    writing: Array.isArray(spec.write) ? spec.write.length : 0,
+    speaking: Array.isArray(spec.speak) ? spec.speak.length : 0,
+  };
+  if (ext) {
+    const rParts = [ext.part1?.items, ext.part2?.items, ext.part3?.items, ext.part4?.items, ext.part5?.questions, ext.part6?.items, ext.part7?.items, ext.part8?.items]
+      .filter(Array.isArray)
+      .reduce((a, b) => a + b.length, 0);
+    counts.reading_and_use_of_english = rParts;
+    counts.reading = rParts;
+  } else {
+    counts.reading = (spec.grammar ? 1 : 0) + (spec.cloze ? 1 : 0) + (spec.read ? 1 : 0);
+    counts.reading_and_writing = counts.reading + counts.writing;
+  }
+  if (lis) {
+    const lEx = Array.isArray(lis.extracts) ? lis.extracts.length : 0;
+    const lParts = ["monologue", "dialogue", "interview"]
+      .reduce((a, k) => a + (Array.isArray(lis[k]?.questions) ? lis[k].questions.length : 0), 0);
+    counts.listening = lEx + lParts;
+  } else if (spec.listen) {
+    counts.listening = 2;
+  }
+  return counts;
+}
+
+function validateFullExamAgainstSpec(level, spec, idx, extList, listenList) {
+  const isMarkedFull = spec.scope === "full" || spec.isFullExam === true ||
+    (/\bcompleto\b/i.test(String(spec.title || "")) && !/abreviad/i.test(String(spec.title || "")));
+  if (!isMarkedFull) {
+    assert.ok(spec.scope !== "full", `${level}[${idx}]: versión abreviada no debe tener scope='full'`);
+    return;
+  }
+  const lvlSpec = examSpecs.levels[level];
+  const actual = countPaperItems(level, spec, extList, listenList, idx);
+  for (const [paperKey, paperSpec] of Object.entries(lvlSpec.papers)) {
+    if (typeof paperSpec.itemsCount === "number") {
+      const got = actual[paperKey] ?? 0;
+      assert.ok(
+        got >= paperSpec.itemsCount,
+        `Simulacro completo ${level}[${idx}] (${spec.title}): ${paperKey} tiene ${got} ítems, pero exam-specs.json exige ${paperSpec.itemsCount} (${paperSpec.partsCount} partes)`
+      );
+    }
+  }
+}
+
 let totalVersions = 0;
 let totalPart5 = 0;
 
@@ -240,6 +315,8 @@ for (const level of LEVELS) {
     // Writing & Speaking
     assert.ok(Array.isArray(spec.write) && spec.write.length >= 2, `${prefix}: faltan tareas de Writing`);
     assert.ok(Array.isArray(spec.speak) && spec.speak.length >= 2, `${prefix}: faltan consignas de Speaking`);
+
+    validateFullExamAgainstSpec(level, spec, idx, sb.ReadBookExtendedReading?.[level], lVersions);
   });
 }
 

@@ -29,8 +29,10 @@
     SPEAKING_COMPLETED: { key: "readbook_speaking_completed_v1", group: "progress", schemaVersion: 1 },
     SPEAKING_STATS: { key: "readbook_speaking_stats_v1", group: "progress", schemaVersion: 1 },
     QUIZ_STATS: { key: "readbook_quiz_stats_v1", group: "progress", schemaVersion: 1 },
-    DIAGNOSTIC: { key: "readbook_diagnostic_v1", group: "progress", schemaVersion: 1 },
+    DIAGNOSTIC: { key: "readbook_diagnostic_v1", group: "progress", schemaVersion: 2 },
     EXAM_PRACTICE: { key: "readbook_exam_practice_v1", group: "progress", schemaVersion: 1 },
+    USER_GOAL: { key: "readbook_goal_v1", group: "progress", schemaVersion: 1 },
+    STUDY_PLAN: { key: "readbook_study_plan_v1", group: "progress", schemaVersion: 1 },
     THEME: { key: "readbook_theme_v1", group: "prefs", schemaVersion: 1 },
     FOV: { key: "readbook_fov_v1", group: "prefs", schemaVersion: 1 },
   });
@@ -325,6 +327,87 @@
     return { stats: allStats[lessonId] };
   }
 
+
+  const CEFR_LEVELS = new Set(["A1", "A2", "B1", "B2", "C1", "C2"]);
+
+  function normalizeUserGoal(raw) {
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+    const lvl = String(raw.targetLevel || "").toUpperCase();
+    if (!CEFR_LEVELS.has(lvl)) return null;
+    const rawDate = typeof raw.targetDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(raw.targetDate.trim())
+      ? raw.targetDate.trim()
+      : null;
+    const minsNum = Number(raw.minutesPerDay);
+    const minutesPerDay = Number.isFinite(minsNum)
+      ? Math.max(10, Math.min(240, Math.round(minsNum)))
+      : 30;
+    return {
+      schemaVersion: 1,
+      targetLevel: lvl,
+      targetDate: rawDate,
+      minutesPerDay,
+      updatedAt: typeof raw.updatedAt === "string" ? raw.updatedAt : new Date().toISOString(),
+    };
+  }
+
+  function getUserGoal() {
+    return normalizeUserGoal(get(KEYS.USER_GOAL.key, null));
+  }
+
+  function setUserGoal(goal) {
+    const clean = normalizeUserGoal(goal);
+    if (!clean) return null;
+    set(KEYS.USER_GOAL.key, clean);
+    return clean;
+  }
+
+  function getStudyPlan() {
+    const raw = get(KEYS.STUDY_PLAN.key, null);
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+    return raw;
+  }
+
+  function setStudyPlan(plan) {
+    if (!plan || typeof plan !== "object" || Array.isArray(plan)) return null;
+    set(KEYS.STUDY_PLAN.key, plan);
+    return plan;
+  }
+
+  function migrateDiagnostic(raw) {
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+    if (raw.schemaVersion === 2 && raw.skills && typeof raw.skills === "object") {
+      return raw;
+    }
+    const level = CEFR_LEVELS.has(String(raw.recommendedLevel || "").toUpperCase())
+      ? String(raw.recommendedLevel).toUpperCase()
+      : "A1";
+    const migrated = {
+      ...raw,
+      schemaVersion: 2,
+      migratedFrom: raw.schemaVersion || 1,
+      recommendedLevel: level,
+      skills: raw.skills && typeof raw.skills === "object"
+        ? raw.skills
+        : {
+            reading: {
+              level,
+              uncertainty: "±1 banda",
+              note: "Migrado desde diagnóstico de lectura v1.",
+            },
+          },
+    };
+    return migrated;
+  }
+
+  function getDiagnostic() {
+    const raw = get(KEYS.DIAGNOSTIC.key, null);
+    const migrated = migrateDiagnostic(raw);
+    if (migrated && raw && raw.schemaVersion !== 2) {
+      set(KEYS.DIAGNOSTIC.key, migrated);
+    }
+    return migrated;
+  }
+
   function getTheme() {
     const shared = get(SHARED_THEME_KEY);
     if (THEMES.has(shared)) return shared;
@@ -384,6 +467,13 @@
     getQuizStats,
     normalizeQuizStats,
     recordQuizResult,
+    normalizeUserGoal,
+    getUserGoal,
+    setUserGoal,
+    getStudyPlan,
+    setStudyPlan,
+    migrateDiagnostic,
+    getDiagnostic,
     setTheme,
     createEvalAdapter,
   };

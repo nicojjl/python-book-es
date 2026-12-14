@@ -22,6 +22,8 @@
     leitner: LEITNER_KEY,
     diagnostic: "readbook_diagnostic_v1",
     examPractice: "readbook_exam_practice_v1",
+    userGoal: "readbook_goal_v1",
+    studyPlan: "readbook_study_plan_v1",
   });
 
   const DAY_MS = 24 * 60 * 60 * 1000;
@@ -264,6 +266,14 @@
     if (examPractice && typeof examPractice === "object" && !Array.isArray(examPractice)) {
       payload.examPractice = examPractice;
     }
+    const userGoal = safeParseJson(storage.getItem(PROGRESS_KEYS.userGoal), null);
+    if (userGoal && typeof userGoal === "object" && !Array.isArray(userGoal)) {
+      payload.userGoal = userGoal;
+    }
+    const studyPlan = safeParseJson(storage.getItem(PROGRESS_KEYS.studyPlan), null);
+    if (studyPlan && typeof studyPlan === "object" && !Array.isArray(studyPlan)) {
+      payload.studyPlan = studyPlan;
+    }
     return JSON.stringify(payload, null, 2);
   }
 
@@ -336,6 +346,14 @@
     if (hasExamPractice && !isValidExamPractice(data.examPractice)) {
       return { ok: false, error: "Historial de certámenes de inglés inválido." };
     }
+    const hasUserGoal = Object.hasOwn(data, "userGoal");
+    if (hasUserGoal && (!isRecord(data.userGoal) || typeof data.userGoal.targetLevel !== "string")) {
+      return { ok: false, error: "Meta de estudio inválida." };
+    }
+    const hasStudyPlan = Object.hasOwn(data, "studyPlan");
+    if (hasStudyPlan && !isRecord(data.studyPlan)) {
+      return { ok: false, error: "Plan de estudio inválido." };
+    }
     storage.setItem(PROGRESS_KEYS.completed, JSON.stringify(data.completed));
     storage.setItem(PROGRESS_KEYS.leitner, JSON.stringify(data.leitner));
     if (hasDiagnostic) storage.setItem(PROGRESS_KEYS.diagnostic, JSON.stringify(data.diagnostic));
@@ -344,6 +362,8 @@
     if (hasSpeakingStats) storage.setItem(PROGRESS_KEYS.speakingStats, JSON.stringify(data.speakingStats));
     if (hasQuizStats) storage.setItem(PROGRESS_KEYS.quizStats, JSON.stringify(data.quizStats));
     if (hasExamPractice) storage.setItem(PROGRESS_KEYS.examPractice, JSON.stringify(data.examPractice));
+    if (hasUserGoal) storage.setItem(PROGRESS_KEYS.userGoal, JSON.stringify(data.userGoal));
+    if (hasStudyPlan) storage.setItem(PROGRESS_KEYS.studyPlan, JSON.stringify(data.studyPlan));
     return { ok: true };
   }
 

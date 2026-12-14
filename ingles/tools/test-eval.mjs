@@ -9,6 +9,8 @@ const require = createRequire(import.meta.url);
 const evalMod = require("../js/eval.js");
 const storageMod = require("../js/storage.js");
 const reportMod = require("../js/learning-report.js");
+const plannerMod = require("../js/study-planner.js");
+const diagMod = require("../js/diagnostico.js");
 
 let passed = 0;
 function test(name, fn) {
@@ -26,11 +28,13 @@ test("ReadBook.storage usa únicamente claves readbook_* sin claves de Python", 
     "readbook_diagnostic_v1",
     "readbook_exam_practice_v1",
     "readbook_fov_v1",
+    "readbook_goal_v1",
     "readbook_leitner_v1",
     "readbook_listening_completed_v1",
     "readbook_quiz_stats_v1",
     "readbook_speaking_completed_v1",
     "readbook_speaking_stats_v1",
+    "readbook_study_plan_v1",
     "readbook_theme_v1",
   ]);
   assert.ok(keys.every((k) => k.startsWith("readbook_")));
@@ -421,3 +425,60 @@ test("ReadBookReport.analyzeLearningData detecta error más frecuente, palabras 
 });
 
 console.log(`\n✅ ${passed}/${passed} pruebas unitarias de ReadBook pasaron.`);
+
+
+test("migrateDiagnostic migra v1 a v2 conservando nivel recomendado sin perder progreso", () => {
+  const v1 = { schemaVersion: 1, recommendedLevel: "B2", recommendedUnit: "Unidad 1", summary: "Base v1" };
+  const v2 = storageMod.migrateDiagnostic(v1);
+  assert.equal(v2.schemaVersion, 2);
+  assert.equal(v2.recommendedLevel, "B2");
+  assert.equal(v2.skills.reading.level, "B2");
+});
+
+test("ReadBookPlanner evalúa fechas poco realistas, genera mezcla de 5 destrezas y recalcula atrasos", () => {
+  const now = new Date("2026-12-14T12:00:00Z");
+  const unreal = plannerMod.evaluateDateRealism({
+    currentLevel: "A1",
+    targetLevel: "C2",
+    targetDate: "2026-12-28",
+    minutesPerDay: 20,
+    now,
+  });
+  assert.equal(unreal.realistic, false);
+  assert.match(unreal.warning, /Meta exigente/);
+
+  const plan = plannerMod.generateWeeklyPlan({
+    goal: { targetLevel: "B1", targetDate: "2027-12-01", minutesPerDay: 40 },
+    diagnostic: { recommendedLevel: "A2" },
+    now,
+  });
+  const skills = new Set(plan.items.map((it) => it.skill));
+  for (const reqSkill of ["lectura", "anki", "listening", "writing", "speaking"]) {
+    assert.ok(skills.has(reqSkill), `Falta destreza ${reqSkill} en plan semanal`);
+  }
+
+  // Simular atraso al miércoles (dayIndex=2) sin haber completado Lunes/Martes
+  const wednesday = new Date("2026-12-16T12:00:00Z");
+  const recalc = plannerMod.recalculateWeeklyPlan(plan, {
+    goal: { targetLevel: "B1", targetDate: "2027-12-01", minutesPerDay: 40 },
+    now: wednesday,
+  });
+  assert.ok(recalc.behindCount > 0, "Debe detectar actividades atrasadas");
+  assert.ok(recalc.items.every((it) => it.dayIndex >= 2), "Las tareas atrasadas deben reubicarse a días restantes");
+});
+
+test("ReadBookDiagnostic calcula perfil multi-destreza hasta C2 con incertidumbre", () => {
+  const profile = diagMod.computeMultiSkillProfile({
+    a2b1: { correct: 4, total: 4, pct: 100 },
+    b2: { correct: 4, total: 4, pct: 100 },
+    c1: { correct: 4, total: 4, pct: 100 },
+    c2: { correct: 4, total: 4, pct: 100 },
+    use: { correct: 6, total: 6, pct: 100 },
+    listening: { correct: 4, total: 4, pct: 100 },
+  });
+  assert.equal(profile.recommendedLevel, "C2");
+  assert.equal(profile.skills.reading.level, "C2");
+  assert.equal(profile.skills.useOfEnglish.level, "C2");
+  assert.equal(profile.skills.listening.level, "C2");
+  assert.ok(profile.skills.reading.uncertainty.length > 0);
+});

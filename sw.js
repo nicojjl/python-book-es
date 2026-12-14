@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "ec440d80e3";
+const CACHE_VERSION = "18b3709557";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -316,6 +316,7 @@ const OFFLINE_ENGLISH_ASSETS = [
   "ingles/data/anki-c2-listening.json",
   "ingles/data/anki-c2-vocab.json",
   "ingles/data/cognates.json",
+  "ingles/data/exam-specs.json",
   "ingles/data/lessons.json",
   "ingles/data/listening.json",
   "ingles/data/speaking-dictionary.json",
@@ -331,6 +332,7 @@ const OFFLINE_ENGLISH_ASSETS = [
   "ingles/js/anki-scheduler.js",
   "ingles/js/anki-ui.js",
   "ingles/js/anki-worker.js",
+  "ingles/js/diagnostico.js",
   "ingles/js/eval.js",
   "ingles/js/exam-archive.js",
   "ingles/js/exam-bank.js",
@@ -346,6 +348,7 @@ const OFFLINE_ENGLISH_ASSETS = [
   "ingles/js/speaking-score.js",
   "ingles/js/speech-recognition.js",
   "ingles/js/storage.js",
+  "ingles/js/study-planner.js",
   "ingles/js/tts-voices.js",
   "ingles/js/vendor/fflate.umd.js",
   "ingles/js/vendor/fzstd.umd.js",

@@ -834,6 +834,7 @@
   }
 
   function initDiagnostic() {
+    if (typeof window !== "undefined" && window.ReadBookDiagnostic) return;
     const app = document.getElementById("diagnostic-app");
     if (!app) return;
 

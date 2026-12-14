@@ -1,0 +1,429 @@
+{
+  "schemaVersion": 1,
+  "consultedAt": "2026-12-14",
+  "sourceDomain": "cambridgeenglish.org",
+  "disclaimer": "Especificaciones estructurales consultadas en páginas públicas de formato de examen para orientar simulacros propios y 100 % originales. Sin afiliación ni equivalencia oficial.",
+  "levels": {
+    "A1": {
+      "examName": "A1 Movers",
+      "cefrLevel": "A1",
+      "audience": "children",
+      "audienceNote": "A1 Movers está diseñado para niños en edad escolar (Young Learners). Un adulto puede usar el nivel A1 como base hacia A2 Key.",
+      "sourceUrl": "https://www.cambridgeenglish.org/exams-and-tests/qualifications/young-learners/paper/movers/format/",
+      "consultedAt": "2026-12-14",
+      "papers": {
+        "listening": {
+          "title": "Listening",
+          "minutes": 25,
+          "minutesApprox": true,
+          "partsCount": 5,
+          "itemsCount": 25,
+          "audioPlays": 2,
+          "points": null,
+          "pointsNote": "Máximo 5 shields (escudos); escala numérica interna no publicada.",
+          "pointsVerified": false,
+          "wordCount": null,
+          "wordCountVerified": false,
+          "parts": [
+            { "part": 1, "name": "Matching names to picture", "items": 5, "pointsPerItem": null },
+            { "part": 2, "name": "Note/form completion", "items": 5, "pointsPerItem": null },
+            { "part": 3, "name": "Matching pictures", "items": 5, "pointsPerItem": null },
+            { "part": 4, "name": "3-option picture multiple choice", "items": 5, "pointsPerItem": null },
+            { "part": 5, "name": "Colouring and writing a simple word", "items": 5, "pointsPerItem": null }
+          ]
+        },
+        "reading_and_writing": {
+          "title": "Reading and Writing",
+          "minutes": 30,
+          "partsCount": 6,
+          "itemsCount": 35,
+          "points": null,
+          "pointsNote": "Máximo 5 shields (escudos).",
+          "pointsVerified": false,
+          "wordCount": null,
+          "wordCountVerified": false,
+          "parts": [
+            { "part": 1, "name": "Definitions to labelled pictures", "items": 5, "pointsPerItem": null },
+            { "part": 2, "name": "Short conversation (3-option responses)", "items": 6, "pointsPerItem": null },
+            { "part": 3, "name": "Gapped text + best title", "items": 6, "pointsPerItem": null },
+            { "part": 4, "name": "Factual text (3-option cloze)", "items": 5, "pointsPerItem": null },
+            { "part": 5, "name": "Story sentence completion (1–3 words)", "items": 7, "pointsPerItem": null },
+            { "part": 6, "name": "Picture prompts & sentence writing", "items": 6, "pointsPerItem": null }
+          ]
+        },
+        "speaking": {
+          "title": "Speaking",
+          "minutesMin": 5,
+          "minutesMax": 7,
+          "partsCount": 4,
+          "itemsCount": null,
+          "itemsVerified": false,
+          "points": null,
+          "pointsNote": "Máximo 5 shields (escudos).",
+          "pointsVerified": false,
+          "parts": [
+            { "part": 1, "name": "Spot 4 differences between two pictures", "items": 4 },
+            { "part": 2, "name": "Continue picture story (4 pictures)", "items": 1 },
+            { "part": 3, "name": "Odd one out (4 sets of 4 pictures)", "items": 4 },
+            { "part": 4, "name": "Personal questions", "items": null, "itemsVerified": false }
+          ]
+        }
+      }
+    },
+    "A2": {
+      "examName": "A2 Key",
+      "cefrLevel": "A2",
+      "audience": "general",
+      "availabilityNote": "El formato en papel de A2 Key se retira después de diciembre de 2027 (continúa en formato digital y A2 Key for Schools en ambos).",
+      "sourceUrl": "https://www.cambridgeenglish.org/exams-and-tests/qualifications/key/format/",
+      "consultedAt": "2026-12-14",
+      "papers": {
+        "reading_and_writing": {
+          "title": "Reading and Writing",
+          "minutes": 60,
+          "partsCount": 7,
+          "itemsCount": 32,
+          "points": 60,
+          "weightPct": 50,
+          "wordCount": null,
+          "wordCountNote": "Longitud total de lectura no especificada en la página de formato; escritura: Parte 6 >= 25 palabras, Parte 7 >= 35 palabras.",
+          "wordCountVerified": false,
+          "parts": [
+            { "part": 1, "name": "Multiple choice (short texts)", "items": 6, "pointsPerItem": 1 },
+            { "part": 2, "name": "Multiple matching (3 short texts)", "items": 7, "pointsPerItem": 1 },
+            { "part": 3, "name": "Multiple choice (long text)", "items": 5, "pointsPerItem": 1 },
+            { "part": 4, "name": "Multiple-choice cloze", "items": 6, "pointsPerItem": 1 },
+            { "part": 5, "name": "Open cloze", "items": 6, "pointsPerItem": 1 },
+            { "part": 6, "name": "Guided writing (email/note)", "items": 1, "maxPoints": 15, "minWords": 25 },
+            { "part": 7, "name": "Picture story (3 pictures)", "items": 1, "maxPoints": 15, "minWords": 35 }
+          ]
+        },
+        "listening": {
+          "title": "Listening",
+          "minutes": 30,
+          "transferMinutesIncluded": 6,
+          "partsCount": 5,
+          "itemsCount": 25,
+          "audioPlays": 2,
+          "points": 25,
+          "weightPct": 25,
+          "parts": [
+            { "part": 1, "name": "Multiple choice (5 short dialogues)", "items": 5, "pointsPerItem": 1 },
+            { "part": 2, "name": "Gap fill (monologue notes)", "items": 5, "pointsPerItem": 1 },
+            { "part": 3, "name": "Multiple choice (dialogue, 3 options)", "items": 5, "pointsPerItem": 1 },
+            { "part": 4, "name": "Multiple choice (gist/topic, 3 options)", "items": 5, "pointsPerItem": 1 },
+            { "part": 5, "name": "Matching (dialogue)", "items": 5, "pointsPerItem": 1 }
+          ]
+        },
+        "speaking": {
+          "title": "Speaking",
+          "minutesMin": 8,
+          "minutesMax": 10,
+          "minutesGroupOfThree": "13-15",
+          "partsCount": 2,
+          "itemsCount": null,
+          "itemsVerified": false,
+          "points": null,
+          "pointsVerified": false,
+          "weightPct": 25,
+          "parts": [
+            { "part": 1, "name": "Interview", "minutesMin": 3, "minutesMax": 4 },
+            { "part": 2, "name": "Discussion", "minutesMin": 5, "minutesMax": 6 }
+          ]
+        }
+      }
+    },
+    "B1": {
+      "examName": "B1 Preliminary",
+      "cefrLevel": "B1",
+      "audience": "general",
+      "sourceUrl": "https://www.cambridgeenglish.org/exams-and-tests/qualifications/preliminary/format/",
+      "consultedAt": "2026-12-14",
+      "papers": {
+        "reading": {
+          "title": "Reading",
+          "minutes": 45,
+          "partsCount": 6,
+          "itemsCount": 32,
+          "points": 32,
+          "weightPct": 25,
+          "wordCount": null,
+          "wordCountVerified": false,
+          "parts": [
+            { "part": 1, "name": "Multiple choice (short texts)", "items": 5, "pointsPerItem": 1 },
+            { "part": 2, "name": "Matching (5 descriptions to 8 texts)", "items": 5, "pointsPerItem": 1 },
+            { "part": 3, "name": "Multiple choice (longer text)", "items": 5, "pointsPerItem": 1 },
+            { "part": 4, "name": "Gapped text (5 sentences removed)", "items": 5, "pointsPerItem": 1 },
+            { "part": 5, "name": "Multiple-choice cloze", "items": 6, "pointsPerItem": 1 },
+            { "part": 6, "name": "Open cloze", "items": 6, "pointsPerItem": 1 }
+          ]
+        },
+        "writing": {
+          "title": "Writing",
+          "minutes": 45,
+          "partsCount": 2,
+          "itemsCount": 2,
+          "points": 40,
+          "weightPct": 25,
+          "wordCount": "~200 (100 por parte)",
+          "parts": [
+            { "part": 1, "name": "Email", "items": 1, "maxPoints": 20, "targetWords": 100 },
+            { "part": 2, "name": "Article or story (choice of 2)", "items": 1, "maxPoints": 20, "targetWords": 100 }
+          ]
+        },
+        "listening": {
+          "title": "Listening",
+          "minutes": 30,
+          "transferMinutesIncluded": 6,
+          "partsCount": 4,
+          "itemsCount": 25,
+          "audioPlays": 2,
+          "points": 25,
+          "weightPct": 25,
+          "parts": [
+            { "part": 1, "name": "Multiple choice (7 short recordings)", "items": 7, "pointsPerItem": 1 },
+            { "part": 2, "name": "Multiple choice (6 short dialogues)", "items": 6, "pointsPerItem": 1 },
+            { "part": 3, "name": "Gap fill (monologue)", "items": 6, "pointsPerItem": 1 },
+            { "part": 4, "name": "Multiple choice (interview)", "items": 6, "pointsPerItem": 1 }
+          ]
+        },
+        "speaking": {
+          "title": "Speaking",
+          "minutesMin": 10,
+          "minutesMax": 12,
+          "minutesGroupOfThree": "15-17",
+          "partsCount": 4,
+          "itemsCount": null,
+          "itemsVerified": false,
+          "points": null,
+          "pointsVerified": false,
+          "weightPct": 25,
+          "parts": [
+            { "part": 1, "name": "Interview", "minutes": 2 },
+            { "part": 2, "name": "Extended turn (colour photograph)", "minutes": 3 },
+            { "part": 3, "name": "Discussion", "minutes": 4 },
+            { "part": 4, "name": "General conversation", "minutes": 3 }
+          ]
+        }
+      }
+    },
+    "B2": {
+      "examName": "B2 First",
+      "cefrLevel": "B2",
+      "audience": "general",
+      "sourceUrl": "https://www.cambridgeenglish.org/exams-and-tests/qualifications/first/format/",
+      "consultedAt": "2026-12-14",
+      "papers": {
+        "reading_and_use_of_english": {
+          "title": "Reading and Use of English",
+          "minutes": 75,
+          "partsCount": 7,
+          "itemsCount": 52,
+          "points": 70,
+          "weightPct": 40,
+          "wordCountMin": 2200,
+          "wordCountMax": 2500,
+          "parts": [
+            { "part": 1, "name": "Multiple-choice cloze", "items": 8, "pointsPerItem": 1 },
+            { "part": 2, "name": "Open cloze", "items": 8, "pointsPerItem": 1 },
+            { "part": 3, "name": "Word formation", "items": 8, "pointsPerItem": 1 },
+            { "part": 4, "name": "Key word transformations", "items": 6, "maxPointsPerItem": 2, "wordLimit": "2-5" },
+            { "part": 5, "name": "Multiple choice", "items": 6, "pointsPerItem": 2 },
+            { "part": 6, "name": "Gapped text", "items": 6, "pointsPerItem": 2 },
+            { "part": 7, "name": "Multiple matching", "items": 10, "pointsPerItem": 1 }
+          ]
+        },
+        "writing": {
+          "title": "Writing",
+          "minutes": 80,
+          "partsCount": 2,
+          "itemsCount": 2,
+          "points": null,
+          "pointsVerified": false,
+          "pointsNote": "Peso oficial 20 % del total; puntaje bruto por criterio no impreso en la página de formato.",
+          "weightPct": 20,
+          "wordCount": "280-380 (140-190 por parte)",
+          "parts": [
+            { "part": 1, "name": "Compulsory essay", "items": 1, "minWords": 140, "maxWords": 190 },
+            { "part": 2, "name": "Situationally based writing (choice of 4)", "items": 1, "minWords": 140, "maxWords": 190 }
+          ]
+        },
+        "listening": {
+          "title": "Listening",
+          "minutes": 40,
+          "minutesApprox": true,
+          "partsCount": 4,
+          "itemsCount": 30,
+          "audioPlays": 2,
+          "points": 30,
+          "weightPct": 20,
+          "parts": [
+            { "part": 1, "name": "Multiple choice (8 short recordings)", "items": 8, "pointsPerItem": 1 },
+            { "part": 2, "name": "Sentence completion (monologue)", "items": 10, "pointsPerItem": 1 },
+            { "part": 3, "name": "Multiple matching (5 speakers)", "items": 5, "pointsPerItem": 1 },
+            { "part": 4, "name": "Multiple choice (interview)", "items": 7, "pointsPerItem": 1 }
+          ]
+        },
+        "speaking": {
+          "title": "Speaking",
+          "minutes": 14,
+          "minutesGroupOfThree": 20,
+          "partsCount": 4,
+          "itemsCount": null,
+          "itemsVerified": false,
+          "points": null,
+          "pointsVerified": false,
+          "weightPct": 20,
+          "parts": [
+            { "part": 1, "name": "Interview", "minutes": 2 },
+            { "part": 2, "name": "Long turn (pair of photographs)", "minutes": 1, "responseSeconds": 30 },
+            { "part": 3, "name": "Collaborative task", "minutes": 3 },
+            { "part": 4, "name": "Discussion", "minutes": 4 }
+          ]
+        }
+      }
+    },
+    "C1": {
+      "examName": "C1 Advanced",
+      "cefrLevel": "C1",
+      "audience": "general",
+      "sourceUrl": "https://www.cambridgeenglish.org/exams-and-tests/qualifications/advanced/format/",
+      "scalePdfUrl": "https://www.cambridgeenglish.org/fr/Images/646325-c1scale.pdf",
+      "consultedAt": "2026-12-14",
+      "papers": {
+        "reading_and_use_of_english": {
+          "title": "Reading and Use of English",
+          "minutes": 90,
+          "partsCount": 8,
+          "itemsCount": 56,
+          "points": 78,
+          "pointsBreakdown": { "reading": 50, "useOfEnglish": 28 },
+          "wordCountMin": 3000,
+          "wordCountMax": 3500,
+          "parts": [
+            { "part": 1, "name": "Multiple-choice cloze", "items": 8, "pointsPerItem": 1 },
+            { "part": 2, "name": "Open cloze", "items": 8, "pointsPerItem": 1 },
+            { "part": 3, "name": "Word formation", "items": 8, "pointsPerItem": 1 },
+            { "part": 4, "name": "Key word transformations", "items": 6, "maxPointsPerItem": 2, "wordLimit": "3-6" },
+            { "part": 5, "name": "Multiple choice", "items": 6, "pointsPerItem": 2 },
+            { "part": 6, "name": "Cross-text multiple matching", "items": 4, "pointsPerItem": 2 },
+            { "part": 7, "name": "Gapped text", "items": 6, "pointsPerItem": 2 },
+            { "part": 8, "name": "Multiple matching", "items": 10, "pointsPerItem": 1 }
+          ]
+        },
+        "writing": {
+          "title": "Writing",
+          "minutes": 90,
+          "partsCount": 2,
+          "itemsCount": 2,
+          "points": 40,
+          "wordCount": "440-520 (220-260 por parte)",
+          "parts": [
+            { "part": 1, "name": "Compulsory essay", "items": 1, "maxPoints": 20, "minWords": 220, "maxWords": 260 },
+            { "part": 2, "name": "Situationally based writing (choice of 3)", "items": 1, "maxPoints": 20, "minWords": 220, "maxWords": 260 }
+          ]
+        },
+        "listening": {
+          "title": "Listening",
+          "minutes": 40,
+          "minutesApprox": true,
+          "partsCount": 4,
+          "itemsCount": 30,
+          "audioPlays": 2,
+          "points": 30,
+          "parts": [
+            { "part": 1, "name": "Multiple choice (3 extracts, 2 Q each)", "items": 6, "pointsPerItem": 1 },
+            { "part": 2, "name": "Sentence completion (monologue)", "items": 8, "pointsPerItem": 1 },
+            { "part": 3, "name": "Multiple choice (conversation)", "items": 6, "pointsPerItem": 1 },
+            { "part": 4, "name": "Multiple matching (5 speakers, 2 tasks)", "items": 10, "pointsPerItem": 1 }
+          ]
+        },
+        "speaking": {
+          "title": "Speaking",
+          "minutes": 15,
+          "minutesGroupOfThree": 23,
+          "partsCount": 4,
+          "itemsCount": null,
+          "itemsVerified": false,
+          "points": 75,
+          "parts": [
+            { "part": 1, "name": "Interview", "minutes": 2 },
+            { "part": 2, "name": "Long turn (3 pictures, talk about 2)", "minutes": 1, "responseSeconds": 30 },
+            { "part": 3, "name": "Collaborative task", "minutes": 3 },
+            { "part": 4, "name": "Discussion", "minutes": 5 }
+          ]
+        }
+      }
+    },
+    "C2": {
+      "examName": "C2 Proficiency",
+      "cefrLevel": "C2",
+      "audience": "general",
+      "sourceUrl": "https://www.cambridgeenglish.org/exams-and-tests/qualifications/proficiency/format/",
+      "consultedAt": "2026-12-14",
+      "papers": {
+        "reading_and_use_of_english": {
+          "title": "Reading and Use of English",
+          "minutes": 90,
+          "partsCount": 7,
+          "itemsCount": 53,
+          "points": 72,
+          "wordCountApprox": 3000,
+          "parts": [
+            { "part": 1, "name": "Multiple-choice cloze", "items": 8, "pointsPerItem": 1 },
+            { "part": 2, "name": "Open cloze", "items": 8, "pointsPerItem": 1 },
+            { "part": 3, "name": "Word formation", "items": 8, "pointsPerItem": 1 },
+            { "part": 4, "name": "Key word transformations", "items": 6, "maxPointsPerItem": 2, "wordLimit": "3-8" },
+            { "part": 5, "name": "Multiple choice", "items": 6, "pointsPerItem": 2 },
+            { "part": 6, "name": "Gapped text", "items": 7, "pointsPerItem": 2 },
+            { "part": 7, "name": "Multiple matching", "items": 10, "pointsPerItem": 1 }
+          ]
+        },
+        "writing": {
+          "title": "Writing",
+          "minutes": 90,
+          "partsCount": 2,
+          "itemsCount": 2,
+          "points": null,
+          "pointsVerified": false,
+          "pointsNote": "Puntaje bruto por tarea no impreso en la página de formato.",
+          "wordCount": "520-600 (240-280 + 280-320)",
+          "parts": [
+            { "part": 1, "name": "Compulsory discursive essay (2 input texts)", "items": 1, "minWords": 240, "maxWords": 280 },
+            { "part": 2, "name": "Choice of 3 (article, letter, report, review)", "items": 1, "minWords": 280, "maxWords": 320 }
+          ]
+        },
+        "listening": {
+          "title": "Listening",
+          "minutes": 40,
+          "minutesApprox": true,
+          "partsCount": 4,
+          "itemsCount": 30,
+          "audioPlays": 2,
+          "points": 30,
+          "parts": [
+            { "part": 1, "name": "Multiple choice (3 recordings, 2 Q each)", "items": 6, "pointsPerItem": 1 },
+            { "part": 2, "name": "Sentence completion (monologue)", "items": 9, "pointsPerItem": 1 },
+            { "part": 3, "name": "Multiple choice (interacting speakers)", "items": 5, "pointsPerItem": 1 },
+            { "part": 4, "name": "Multiple matching (5 speakers, 2 tasks)", "items": 10, "pointsPerItem": 1 }
+          ]
+        },
+        "speaking": {
+          "title": "Speaking",
+          "minutes": 16,
+          "minutesGroupOfThree": 24,
+          "partsCount": 3,
+          "itemsCount": null,
+          "itemsVerified": false,
+          "points": null,
+          "pointsVerified": false,
+          "parts": [
+            { "part": 1, "name": "Interview", "minutes": 2 },
+            { "part": 2, "name": "Collaborative task", "minutes": 4 },
+            { "part": 3, "name": "Long turn and discussion", "minutes": 10 }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -15,18 +15,23 @@
     <article class="lesson-article">
       <div id="diagnostic-app">
       <header class="lesson-header">
-        <p class="stage-badge">Diagnóstico adaptativo · 4 etapas (A1–C1) · 5–8 minutos</p>
-        <h1>Diagnóstico inicial de Lectura en Inglés (A1–C2)</h1>
-        <p>Esta prueba evalúa <strong>solo comprensión lectora</strong>. Comienzas con un microtexto intermedio (A2/B1) y, según tu puntaje, el sistema baja a A1 o sube hacia B2 y C1 para indicarte exactamente en qué nivel y unidad empezar.</p>
+        <p class="stage-badge">Diagnóstico adaptativo multi-destreza (A1–C2) · 8–12 minutos</p>
+        <h1>Diagnóstico inicial de Inglés (A1–C2)</h1>
+        <p>Evalúa <strong>Lectura</strong> (hasta C2), <strong>Uso del idioma</strong> y <strong>Listening</strong>. Al terminar verás tu nivel estimado por destreza con su margen de incertidumbre, sin equivalencia ni puntaje oficial.</p>
       </header>
+
+      <section id="study-goal-root" class="stage-card" aria-label="Meta personal y plan semanal"></section>
 
       <div id="diag-saved-banner" class="diag-result-box hidden" role="status" aria-live="polite"></div>
 
       <div class="diag-stage-bar" id="diag-progress-bar" aria-label="Etapas del diagnóstico">
-        <span class="diag-pill is-active" data-pill="a2b1">1. A2/B1 base</span>
+        <span class="diag-pill is-active" data-pill="a2b1">1. A2/B1</span>
         <span class="diag-pill" data-pill="a1">2A. A1</span>
         <span class="diag-pill" data-pill="b2">2B. B2</span>
-        <span class="diag-pill" data-pill="c1">3. C1 (opcional)</span>
+        <span class="diag-pill" data-pill="c1">3. C1</span>
+        <span class="diag-pill" data-pill="c2">4. C2</span>
+        <span class="diag-pill" data-pill="use">5. Uso</span>
+        <span class="diag-pill" data-pill="listening">6. Listening</span>
       </div>
 
       <!-- ETAPA 1: A2/B1 (~120 palabras) -->
@@ -232,6 +237,199 @@
           </fieldset>
 
           <p class="diag-error status-bar" aria-live="polite"></p>
+          <button type="submit" class="ctrl-btn">Evaluar Etapa 3 (C1) →</button>
+        </form>
+      </section>
+
+
+      <!-- DECISIÓN OPCIONAL HACIA C2 -->
+      <section class="stage-card diag-stage hidden" id="diag-stage-c1-choice">
+        <span class="stage-badge">Excelente resultado en C1</span>
+        <h2>¿Quieres intentar la etapa C2?</h2>
+        <p id="diag-c1-choice-msg"></p>
+        <div class="ing-u-28">
+          <button type="button" class="ctrl-btn" id="diag-go-c2-btn">Continuar a Etapa 4 (C2) →</button>
+          <button type="button" class="ctrl-btn" id="diag-stop-c1-btn">Pasar a Uso del idioma →</button>
+        </div>
+      </section>
+
+      <!-- ETAPA 4: C2 (~165 palabras, 100% original) -->
+      <section class="stage-card diag-stage hidden" id="diag-stage-c2" data-stage="c2">
+        <span class="stage-badge">Etapa 4 · Microtexto C2</span>
+        <h2>On the Economics of Unfinished Dictionaries</h2>
+        <div class="microtext-card">
+          <div class="microtext-body" lang="en">
+            <p>Few scholarly enterprises expose the fragility of intellectual permanence more starkly than a multi-volume historical dictionary. Conceived in an era confident that exhaustive taxonomy could arrest linguistic drift, such projects routinely outlive both their founding editors and the philological assumptions that launched them. By the time compilers reach the letter T, earlier fascicles already read like period artifacts—not because the citations were careless, but because living usage refuses to hold still while committees adjudicate nuance.</p>
+            <p>Yet dismissing an unfinished lexicon as a monument to hubris misses its quieter utility. Precisely because its editorial criteria evolve mid-stream, the work preserves an unintentional stratigraphy of how successive generations framed meaning, authority, and register. In that sense, an incomplete dictionary achieves what a tidily sealed compendium rarely can: it turns the impossibility of closure into an honest record of a language in motion.</p>
+          </div>
+        </div>
+
+        <form class="diag-form" data-stage-form="c2">
+          <fieldset class="quiz-question" data-answer="b">
+            <legend>1. ¿Por qué los fascículos iniciales de un diccionario histórico envejecen antes de terminarse la obra?</legend>
+            <label class="quiz-option" data-feedback="El texto aclara explícitamente que no se debe a descuido en las citas."><input type="radio" name="d4_q1" value="a" /> Porque los primeros editores omitían verificar las fuentes literarias.</label>
+            <label class="quiz-option" data-feedback="Correcto: el uso vivo de la lengua cambia mientras la obra sigue en elaboración."><input type="radio" name="d4_q1" value="b" /> Porque la lengua viva continúa transformándose mientras los comités avanzan letra por letra.</label>
+            <label class="quiz-option" data-feedback="No menciona falta de financiamiento ni cierre de imprentas."><input type="radio" name="d4_q1" value="c" /> Porque las editoriales pierden las fichas al llegar a las últimas letras.</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="c">
+            <legend>2. ¿Qué sentido tiene la expresión «unintentional stratigraphy» en el segundo párrafo?</legend>
+            <label class="quiz-option" data-feedback="No alude a errores tipográficos acumulados."><input type="radio" name="d4_q2" value="a" /> Una acumulación accidental de erratas de imprenta.</label>
+            <label class="quiz-option" data-feedback="No se refiere a un índice geográfico de dialectos."><input type="radio" name="d4_q2" value="b" /> Un mapa geográfico deliberado de variantes regionales.</label>
+            <label class="quiz-option" data-feedback="Correcto: capas superpuestas que muestran cómo cambiaron los criterios editoriales entre generaciones."><input type="radio" name="d4_q2" value="c" /> Un registro involuntario por capas de cómo distintas épocas concibieron el significado y el registro.</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="a">
+            <legend>3. ¿Cuál es la postura del autor frente a los diccionarios inconclusos?</legend>
+            <label class="quiz-option" data-feedback="Correcto: rescata su valor honesto como testimonio de una lengua en movimiento."><input type="radio" name="d4_q3" value="a" /> Reivindica su valor documental precisamente porque evidencian el cambio continuo del idioma.</label>
+            <label class="quiz-option" data-feedback="Al contrario, critica que se los reduzca a monumentos de soberbia («misses its quieter utility»)."><input type="radio" name="d4_q3" value="b" /> Sostiene que deberían descartarse como ejemplos de arrogancia académica.</label>
+            <label class="quiz-option" data-feedback="No propone prohibir proyectos de varios volúmenes."><input type="radio" name="d4_q3" value="c" /> Propone reemplazar todos los diccionarios históricos por compendios breves de un solo tomo.</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="b">
+            <legend>4. En el texto, el verbo «arrest» en «arrest linguistic drift» significa:</legend>
+            <label class="quiz-option" data-feedback="No se refiere a sancionar legalmente a hablantes."><input type="radio" name="d4_q4" value="a" /> Sancionar penalmente usos informales.</label>
+            <label class="quiz-option" data-feedback="Correcto: detener o frenar la deriva o cambio lingüístico."><input type="radio" name="d4_q4" value="b" /> Detener o fijar el cambio progresivo de la lengua.</label>
+            <label class="quiz-option" data-feedback="El significado aquí es frenar el desplazamiento, no acelerarlo."><input type="radio" name="d4_q4" value="c" /> Acelerar la adopción de neologismos.</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <p class="diag-error status-bar" aria-live="polite"></p>
+          <button type="submit" class="ctrl-btn">Continuar a Uso del idioma →</button>
+        </form>
+      </section>
+
+      <!-- ETAPA 5: USO DEL IDIOMA (A1–C2) -->
+      <section class="stage-card diag-stage hidden" id="diag-stage-use" data-stage="use">
+        <span class="stage-badge">Etapa 5 · Uso del idioma (A1–C2) · 6 ítems</span>
+        <h2>Gramática, colocaciones y precisión léxica</h2>
+        <p>Completa cada oración eligiendo la opción más natural según el contexto y el registro.</p>
+
+        <form class="diag-form" data-stage-form="use">
+          <fieldset class="quiz-question" data-answer="c">
+            <legend>1. (A1) My brother ___ in a small clinic near the station.</legend>
+            <label class="quiz-option" data-feedback="Con tercera persona singular en presente simple se añade -s."><input type="radio" name="du_q1" value="a" /> work</label>
+            <label class="quiz-option" data-feedback="Falta el auxiliar 'is' para usar gerundio."><input type="radio" name="du_q1" value="b" /> working</label>
+            <label class="quiz-option" data-feedback="Correcto: 'My brother works...' en presente simple."><input type="radio" name="du_q1" value="c" /> works</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="b">
+            <legend>2. (A2) We have lived in this neighborhood ___ 2019.</legend>
+            <label class="quiz-option" data-feedback="'for' se usa con duración (five years), no con un punto de inicio."><input type="radio" name="du_q2" value="a" /> for</label>
+            <label class="quiz-option" data-feedback="Correcto: 'since' introduce un punto de inicio en el tiempo (since 2019)."><input type="radio" name="du_q2" value="b" /> since</label>
+            <label class="quiz-option" data-feedback="'during' no expresa continuidad hasta el presente con present perfect."><input type="radio" name="du_q2" value="c" /> during</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="a">
+            <legend>3. (B1) If she ___ earlier, she wouldn't have missed the ferry.</legend>
+            <label class="quiz-option" data-feedback="Correcto: tercer condicional usa 'had + participio' en la cláusula con 'if'."><input type="radio" name="du_q3" value="a" /> had left</label>
+            <label class="quiz-option" data-feedback="'would leave' no corresponde en la cláusula condicional de pasado hipotético."><input type="radio" name="du_q3" value="b" /> would leave</label>
+            <label class="quiz-option" data-feedback="El pasado simple no concuerda con 'wouldn't have missed'."><input type="radio" name="du_q3" value="c" /> left</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="c">
+            <legend>4. (B2) The committee decided to ___ the proposal until more data arrived.</legend>
+            <label class="quiz-option" data-feedback="'put out' significa apagar fuego o publicar, no posponer."><input type="radio" name="du_q4" value="a" /> put out</label>
+            <label class="quiz-option" data-feedback="'put up' significa alojar o colgar, no aplazar."><input type="radio" name="du_q4" value="b" /> put up</label>
+            <label class="quiz-option" data-feedback="Correcto: 'put off' significa posponer o aplazar."><input type="radio" name="du_q4" value="c" /> put off</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="b">
+            <legend>5. (C1) Seldom ___ such a meticulous synthesis of archival sources.</legend>
+            <label class="quiz-option" data-feedback="Tras adverbio negativo al inicio ('Seldom') se requiere inversión auxiliar-sujeto."><input type="radio" name="du_q5" value="a" /> I have encountered</label>
+            <label class="quiz-option" data-feedback="Correcto: inversión negativa 'Seldom have I encountered...'."><input type="radio" name="du_q5" value="b" /> have I encountered</label>
+            <label class="quiz-option" data-feedback="Falta el participio y la inversión correcta."><input type="radio" name="du_q5" value="c" /> did I encountered</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="a">
+            <legend>6. (C2) Her remarks were ___ diplomatic, yet everyone grasped the underlying rebuke.</legend>
+            <label class="quiz-option" data-feedback="Correcto: 'ostensibly' (aparentemente / en apariencia) encaja con el contraste 'yet'."><input type="radio" name="du_q6" value="a" /> ostensibly</label>
+            <label class="quiz-option" data-feedback="'adversely' significa de forma perjudicial y no modifica bien a 'diplomatic'."><input type="radio" name="du_q6" value="b" /> adversely</label>
+            <label class="quiz-option" data-feedback="'irrevocably' (irrevocablemente) no expresa apariencia frente a un reproche implícito."><input type="radio" name="du_q6" value="c" /> irrevocably</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <p class="diag-error status-bar" aria-live="polite"></p>
+          <button type="submit" class="ctrl-btn">Continuar a Listening →</button>
+        </form>
+      </section>
+
+      <!-- ETAPA 6: LISTENING (A1–C2) -->
+      <section class="stage-card diag-stage hidden" id="diag-stage-listening" data-stage="listening">
+        <span class="stage-badge">Etapa 6 · Listening (A1–C2) · 4 ítems</span>
+        <h2>Comprensión auditiva progresiva</h2>
+        <p>Reproduce cada audio con el botón correspondiente. Si tu navegador no tiene síntesis de voz disponible, abre la transcripción de respaldo.</p>
+
+        <form class="diag-form" data-stage-form="listening">
+          <fieldset class="quiz-question" data-answer="b">
+            <legend>1. (A1/A2) ¿Qué debe hacer la pasajera antes de subir al tren?</legend>
+            <div class="diag-audio-row">
+              <button type="button" class="ctrl-btn diag-audio-btn" data-audio-text="Attention passengers: the 10:15 train to Oakwood will leave from Platform 4 today. Please validate your paper ticket at the yellow machine before boarding.">▶ Escuchar audio 1</button>
+            </div>
+            <details class="diag-transcript-details">
+              <summary>Mostrar transcripción de respaldo</summary>
+              <p lang="en">Attention passengers: the 10:15 train to Oakwood will leave from Platform 4 today. Please validate your paper ticket at the yellow machine before boarding.</p>
+            </details>
+            <label class="quiz-option" data-feedback="El tren sale del andén 4, pero la acción pedida es validar el boleto."><input type="radio" name="dl_q1" value="a" /> Comprar un boleto nuevo en la máquina azul.</label>
+            <label class="quiz-option" data-feedback="Correcto: 'validate your paper ticket at the yellow machine before boarding'."><input type="radio" name="dl_q1" value="b" /> Validar su boleto de papel en la máquina amarilla.</label>
+            <label class="quiz-option" data-feedback="No menciona cambiar la hora del viaje."><input type="radio" name="dl_q1" value="c" /> Esperar en el andén 10 hasta las cuatro.</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="a">
+            <legend>2. (B1) ¿Por qué se pospuso la reunión del club de lectura?</legend>
+            <div class="diag-audio-row">
+              <button type="button" class="ctrl-btn diag-audio-btn" data-audio-text="Hi Maya, quick update about Thursday's book club. The community room is being repainted this week, so we're moving our meeting to next Tuesday at the same time. Could you bring your notes on chapter four?">▶ Escuchar audio 2</button>
+            </div>
+            <details class="diag-transcript-details">
+              <summary>Mostrar transcripción de respaldo</summary>
+              <p lang="en">Hi Maya, quick update about Thursday's book club. The community room is being repainted this week, so we're moving our meeting to next Tuesday at the same time. Could you bring your notes on chapter four?</p>
+            </details>
+            <label class="quiz-option" data-feedback="Correcto: están pintando la sala comunitaria esta semana."><input type="radio" name="dl_q2" value="a" /> Porque están pintando la sala comunitaria.</label>
+            <label class="quiz-option" data-feedback="Maya olvidó o no mencionó nada sobre cancelar por lluvia."><input type="radio" name="dl_q2" value="b" /> Porque nadie terminó el capítulo cuatro.</label>
+            <label class="quiz-option" data-feedback="La hora sigue siendo la misma («at the same time»)."><input type="radio" name="dl_q2" value="c" /> Porque cambiaron el horario de cierre.</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="c">
+            <legend>3. (B2) ¿Qué conclusión saca la hablante sobre el nuevo sistema de turnos?</legend>
+            <div class="diag-audio-row">
+              <button type="button" class="ctrl-btn diag-audio-btn" data-audio-text="At first, rotating shifts seemed like an administrative headache, and a few technicians resisted the change. Six months in, however, weekend bottlenecks have vanished and overtime costs dropped by eighteen percent, though handover notes still need tightening.">▶ Escuchar audio 3</button>
+            </div>
+            <details class="diag-transcript-details">
+              <summary>Mostrar transcripción de respaldo</summary>
+              <p lang="en">At first, rotating shifts seemed like an administrative headache, and a few technicians resisted the change. Six months in, however, weekend bottlenecks have vanished and overtime costs dropped by eighteen percent, though handover notes still need tightening.</p>
+            </details>
+            <label class="quiz-option" data-feedback="Eso fue solo la impresión inicial, no el balance tras seis meses."><input type="radio" name="dl_q3" value="a" /> Que el sistema fracasó y aumentó las horas extra.</label>
+            <label class="quiz-option" data-feedback="Dice que las notas de relevo aún deben mejorarse."><input type="radio" name="dl_q3" value="b" /> Que ya no quedan aspectos por ajustar en los relevos.</label>
+            <label class="quiz-option" data-feedback="Correcto: redujo cuellos de botella y horas extra, aunque las notas de traspaso necesitan ajuste."><input type="radio" name="dl_q3" value="c" /> Que mejoró la operación y bajó costos, con un detalle pendiente en los relevos.</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="b">
+            <legend>4. (C1/C2) ¿Qué matiz introduce el conferenciante sobre las métricas de productividad?</legend>
+            <div class="diag-audio-row">
+              <button type="button" class="ctrl-btn diag-audio-btn" data-audio-text="When institutions mistake measurable output for substantive progress, staff predictably optimize for whatever dashboard sits on their screen. Far from eliminating subjectivity, rigid quantification merely relocates judgment into the design of the metric itself—often out of public view.">▶ Escuchar audio 4</button>
+            </div>
+            <details class="diag-transcript-details">
+              <summary>Mostrar transcripción de respaldo</summary>
+              <p lang="en">When institutions mistake measurable output for substantive progress, staff predictably optimize for whatever dashboard sits on their screen. Far from eliminating subjectivity, rigid quantification merely relocates judgment into the design of the metric itself—often out of public view.</p>
+            </details>
+            <label class="quiz-option" data-feedback="Al contrario, afirma que la cuantificación rígida no elimina la subjetividad."><input type="radio" name="dl_q4" value="a" /> Que las métricas numéricas eliminan por completo el juicio subjetivo.</label>
+            <label class="quiz-option" data-feedback="Correcto: traslada el juicio subjetivo al diseño mismo del indicador, lejos del escrutinio público."><input type="radio" name="dl_q4" value="b" /> Que la cuantificación rígida oculta el juicio humano dentro del diseño de la métrica.</label>
+            <label class="quiz-option" data-feedback="No propone suprimir toda medición, sino advertir cómo se diseña."><input type="radio" name="dl_q4" value="c" /> Que los tableros de control impiden optimizar tareas rutinarias.</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <p class="diag-error status-bar" aria-live="polite"></p>
           <button type="submit" class="ctrl-btn">Finalizar diagnóstico →</button>
         </form>
       </section>
@@ -241,6 +439,7 @@
         <span class="stage-badge">Resultado guardado en readbook_diagnostic_v1</span>
         <h2 id="diag-result-title">Tu punto de inicio recomendado</h2>
         <p id="diag-result-summary"></p>
+        <div id="diag-skill-breakdown" class="learning-report-grid"></div>
         <p id="diag-result-breakdown" class="status-bar"></p>
         <div class="ing-u-29">
           <a class="ctrl-btn" id="diag-start-link">Comenzar en la unidad recomendada →</a>
@@ -256,6 +455,9 @@
 
   <script src="js/storage.js"></script>
   <script src="js/eval.js"></script>
+  <script src="js/tts-voices.js"></script>
+  <script src="js/study-planner.js"></script>
+  <script src="js/diagnostico.js"></script>
   <script src="js/learning-report.js"></script>
   <script src="js/lectura-glosas.js"></script>
 </body>

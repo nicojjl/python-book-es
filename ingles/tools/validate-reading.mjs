@@ -784,12 +784,12 @@ function runMain() {
     const diagPath = path.join(REPO_ROOT, manifest.diagnostic.file);
     assert.ok(fs.existsSync(diagPath), `Falta archivo de diagnóstico: ${manifest.diagnostic.file}`);
     const diagHtml = fs.readFileSync(diagPath, "utf8");
-    for (const stage of ["a2b1", "a1", "b2", "c1"]) {
+    for (const stage of ["a2b1", "a1", "b2", "c1", "c2", "use", "listening"]) {
       assert.match(diagHtml, new RegExp(`data-stage-form="${stage}"`), `Falta etapa ${stage} en ${manifest.diagnostic.file}`);
     }
     const diagQs = [...diagHtml.matchAll(/<fieldset class="quiz-question"[^>]*data-answer="([a-z])"[^>]*>/g)];
-    assert.equal(diagQs.length, 16, `Se esperaban 16 preguntas (4x4 etapas) en diagnóstico, encontradas: ${diagQs.length}`);
-    console.log("  ✅ Diagnóstico adaptativo: 4 etapas (a2b1/a1/b2/c1) · 16 preguntas verificadas");
+    assert.equal(diagQs.length, 30, `Se esperaban 30 preguntas (7 etapas A1–C2 + Uso + Listening) en diagnóstico, encontradas: ${diagQs.length}`);
+    console.log("  ✅ Diagnóstico adaptativo multi-destreza: 7 etapas (a2b1/a1/b2/c1/c2/use/listening) · 30 preguntas verificadas");
   }
 
   // Fuentes reales + NGSL 1.2 en THIRD_PARTY_NOTICES.md
