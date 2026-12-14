@@ -50,7 +50,8 @@ test("Listening alterna voces, permite pausar y cancela al salir de la SPA", asy
   });
   expect(latest.text).toContain("flat four");
   expect(latest.lang).toBe("en-US");
-  expect(latest.pitch).toBe(1.1);
+  // Con una sola voz, el segundo hablante se distingue por el tono de respaldo.
+  expect(latest.pitch).toBeCloseTo(1.232, 6);
   expect(latest.rate).toBeCloseTo(0.6375);
   await page.getByRole("button", { name: "¿No entendiste algo? Revisar resumen" }).click();
   await page.getByText("Ver transcripción completa en inglés", { exact: true }).click();
