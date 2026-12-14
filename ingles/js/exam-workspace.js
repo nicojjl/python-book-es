@@ -54,6 +54,7 @@
   let clock = null;
   let prepClock = null;
   let activeAudioEl = null;
+  let itemEnteredAt = Date.now();
   let recognizer = null;
 
   function migrateRecordEntry(entry) {
@@ -1597,6 +1598,22 @@ ${input.value || "(Vacío)"}`
     state.objPct = totalPts ? Math.round((hitPts / totalPts) * 100) : 100;
     save();
     window.ReadBookErrorBank?.recordExamErrors({ level, items, answers: state.answers, results: itemResults });
+    if (window.ReadBookPilot?.isOptedIn()) {
+      items.forEach((it, idx) => {
+        const r = itemResults[idx];
+        if (!r) return;
+        window.ReadBookPilot.recordItemAttempt({
+          itemId: `${level}-${version}-${it.id || idx}`,
+          level,
+          section: it.section || "",
+          part: it.part || "",
+          correct: r.isFull,
+          points: r.points,
+          maxPoints: r.maxPoints,
+          timeSpentMs: state.itemTimes?.[idx] || 0
+        });
+      });
+    }
 
     function computeScores() {
       let openPoints = 0;

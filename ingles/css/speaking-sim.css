@@ -92,7 +92,7 @@
 
 .sp-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   gap: 1rem;
 }
 
@@ -201,4 +201,23 @@
 .sp-audio-item audio {
   width: 100%;
   margin-top: 0.35rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent, #963f0e);
+  outline-offset: 2px;
+}
+
+button, select, input, a {
+  min-height: 44px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 420px) {
+  .wc-top-inner, .sp-top-inner, .pr-top-inner {
+    padding: 0.6rem 0.75rem;
+  }
+  .wc-main, .sp-main, .pr-main {
+    padding: 0.9rem 0.75rem 2.5rem;
+  }
 }

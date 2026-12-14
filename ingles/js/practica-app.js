@@ -40,7 +40,8 @@
       ["grammar", "2. Ruta de gramática"],
       ["traps", "3. Trampas de hispanohablantes"],
       ["strategy", "4. Estrategia de examen"],
-      ["readiness", "5. Semáforo de preparación"]
+      ["readiness", "5. Semáforo de preparación"],
+      ["pilot", "6. Piloto real (anónimo)"]
     ];
 
     const render = () => {
@@ -323,6 +324,61 @@
           grid.append(box);
         }
         card.append(grid);
+        app.append(card);
+      } else if (activeTab === "pilot") {
+        const pilot = window.ReadBookPilot;
+        const card = el("section", "", "pr-card");
+        card.append(
+          el("h2", "Piloto real · Exportación anónima y voluntaria"),
+          el("p", "Basado en docs/PILOTO_INGLES.md. Si activas la participación voluntaria, el navegador guarda solo en tu equipo aciertos y tiempos por ítem (sin datos personales) para detectar ítems demasiado fáciles, difíciles o ambiguos.", "pr-muted")
+        );
+        const optWrap = el("label", "");
+        const optChk = el("input");
+        optChk.type = "checkbox";
+        optChk.checked = Boolean(pilot?.isOptedIn());
+        optChk.addEventListener("change", () => {
+          pilot?.setOptIn(optChk.checked);
+          render();
+        });
+        optWrap.append(optChk, " Participar voluntariamente registrando aciertos y tiempos por ítem (100% local y anónimo)");
+        card.append(el("div", "", "pr-card").appendChild(optWrap).parentNode);
+
+        const report = pilot ? pilot.exportAnonymousPilotJson() : { summary: { totalAttempts: 0, uniqueItems: 0, overallAccuracyPct: 0, flaggedTooEasy: 0, flaggedTooHard: 0, flaggedAmbiguous: 0 }, items: [] };
+        card.append(
+          el("p", `Registros: ${report.summary.totalAttempts} intentos en ${report.summary.uniqueItems} ítems · Acierto global: ${report.summary.overallAccuracyPct}% · Demasiado fáciles: ${report.summary.flaggedTooEasy} · Demasiado difíciles: ${report.summary.flaggedTooHard} · Ambiguos: ${report.summary.flaggedAmbiguous}`)
+        );
+
+        const btnRow = el("div", "", "pr-btn-row");
+        const exportBtn = el("button", "Descargar JSON anónimo del piloto", "pr-btn");
+        exportBtn.type = "button";
+        exportBtn.addEventListener("click", () => {
+          const payload = JSON.stringify(pilot.exportAnonymousPilotJson(), null, 2);
+          const blob = new Blob([payload], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `piloto-ingles-anonimo-${report.exportedDate}.json`;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        });
+        const clearBtn = el("button", "Borrar datos del piloto", "pr-btn pr-btn-sec");
+        clearBtn.type = "button";
+        clearBtn.addEventListener("click", () => {
+          pilot?.clearPilotData();
+          render();
+        });
+        btnRow.append(exportBtn, clearBtn);
+        card.append(btnRow);
+
+        for (const it of report.items.slice(0, 30)) {
+          const row = el("div", "", "pr-card");
+          row.append(
+            el("span", it.flag, "pr-badge"),
+            el("strong", `${it.itemId} (${it.level} · ${it.section})`),
+            el("p", `Intentos: ${it.attempts} · Acierto: ${it.accuracyPct}% · Mediana de tiempo: ${Math.round(it.medianTimeMs / 1000)} s`, "pr-muted")
+          );
+          card.append(row);
+        }
         app.append(card);
       }
     };
