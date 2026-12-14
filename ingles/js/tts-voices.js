@@ -312,6 +312,202 @@
     };
   }
 
+
+  function voiceKey(voice) {
+    if (!voice) return "";
+    return voice.voiceURI || `${voice.name || ""}|${voice.lang || ""}`;
+  }
+
+  function rankVoices(list) {
+    return [...list].sort((a, b) => {
+      const score = (v) => (v.localService ? 2 : 0) + (v.default ? 1 : 0);
+      return score(b) - score(a);
+    });
+  }
+
+  function chooseDistinctVoice(voices, accent, usedKeys = new Set()) {
+    const list = Array.isArray(voices) ? voices : [];
+    const lang = normalizeLang(accent);
+    const exact = rankVoices(list.filter((voice) => normalizeLang(voice.lang) === lang));
+    const english = rankVoices(list.filter((voice) => /^en(?:-|$)/.test(normalizeLang(voice.lang))));
+
+    const unusedExact = exact.find((v) => !usedKeys.has(voiceKey(v)));
+    if (unusedExact) {
+      return { voice: unusedExact, mode: "distinct-native" };
+    }
+    const unusedEnglish = english.find((v) => !usedKeys.has(voiceKey(v)));
+    if (unusedEnglish) {
+      return { voice: unusedEnglish, mode: "distinct-english" };
+    }
+    const fallback = exact[0] || english[0] || null;
+    return { voice: fallback, mode: fallback ? "pitch-fallback" : "browser-default" };
+  }
+
+  const PITCH_OFFSETS = [1, 1.12, 0.9, 1.18];
+
+  function assignDialogueVoices(voices, turns) {
+    const list = Array.isArray(voices) ? voices : [];
+    const rows = Array.isArray(turns) ? turns : [];
+    const usedKeys = new Set();
+    const assignments = new Map();
+    let distinctCount = 0;
+    let pitchFallbackUsed = false;
+
+    for (const row of rows) {
+      const speaker = String(row?.speaker || "Voz");
+      if (assignments.has(speaker)) continue;
+      const idx = assignments.size;
+      const accent = String(row?.accent || "en-US");
+      const picked = chooseDistinctVoice(list, accent, usedKeys);
+      const key = voiceKey(picked.voice);
+      if (key && !usedKeys.has(key)) {
+        usedKeys.add(key);
+        distinctCount += 1;
+      } else if (idx > 0) {
+        pitchFallbackUsed = true;
+      }
+      const basePitch = Number.isFinite(Number(row?.pitch)) ? Number(row.pitch) : 1;
+      const pitchOffset = picked.mode === "pitch-fallback" || picked.mode === "browser-default"
+        ? Math.max(0.7, Math.min(1.5, basePitch * PITCH_OFFSETS[idx % PITCH_OFFSETS.length]))
+        : basePitch;
+      assignments.set(speaker, {
+        speaker,
+        accent,
+        voice: picked.voice,
+        lang: picked.voice?.lang || accent,
+        mode: picked.mode,
+        pitch: pitchOffset,
+      });
+    }
+
+    const totalSpeakers = assignments.size;
+    let summaryText = "";
+    if (!list.length) {
+      summaryText = totalSpeakers > 1
+        ? "Voces del navegador sin confirmar: diferenciación por tono y pausa entre turnos."
+        : "Voz automática del navegador.";
+    } else if (totalSpeakers <= 1) {
+      const only = assignments.values().next().value;
+      summaryText = only ? describeVoiceAvailability(list, only.accent).statusText : "";
+    } else if (pitchFallbackUsed) {
+      summaryText = `${distinctCount} voz/voces disponibles para ${totalSpeakers} hablantes: diferenciación por tono y pausa entre turnos.`;
+    } else {
+      summaryText = `${totalSpeakers} voces distintas asignadas (${[...assignments.values()].map((a) => accentLabel(a.accent)).join(" · ")}).`;
+    }
+
+    return {
+      assignments,
+      summaryText,
+      hasDistinctVoices: !pitchFallbackUsed && distinctCount >= totalSpeakers,
+    };
+  }
+
+  function speakTurns(
+    turns,
+    { rate = 1, volume = 1, maxChunkChars = 160, pauseMs = 260, onTurnStart, onEnd, onError } = {}
+  ) {
+    const synth = root.speechSynthesis;
+    const Utterance = root.SpeechSynthesisUtterance;
+    if (!synth || !Utterance) {
+      if (typeof onError === "function") onError(new Error("SpeechSynthesis no disponible"));
+      return null;
+    }
+
+    const rows = Array.isArray(turns) ? turns.filter((t) => typeof t?.text === "string" && t.text.trim()) : [];
+    if (!rows.length) {
+      if (typeof onEnd === "function") onEnd();
+      return null;
+    }
+
+    cancelAll();
+    const token = ++activePlayToken;
+    const voices = synth.getVoices ? synth.getVoices() : [];
+    const dialogue = assignDialogueVoices(voices, rows);
+    const safeVolume = Number.isFinite(Number(volume)) ? Math.max(0, Math.min(1, Number(volume))) : 1;
+    let cancelled = false;
+    let currentUtt = null;
+    let pauseTimer = null;
+
+    const cancel = () => {
+      if (cancelled) return;
+      cancelled = true;
+      currentUtt = null;
+      if (pauseTimer) {
+        clearTimeout(pauseTimer);
+        pauseTimer = null;
+      }
+    };
+    setActiveCanceller(cancel);
+
+    function speakTurnAt(tIdx) {
+      if (cancelled || token !== activePlayToken) return;
+      if (tIdx >= rows.length) {
+        if (activeCanceller === cancel) activeCanceller = null;
+        if (typeof onEnd === "function") onEnd();
+        return;
+      }
+      const turn = rows[tIdx];
+      const assigned = dialogue.assignments.get(String(turn.speaker || "Voz"));
+      const chunks = splitIntoSpeechChunks(turn.text, maxChunkChars);
+      const turnRate = Math.max(0.5, Math.min(2, (Number(rate) || 1) * (Number(turn.rate) || 1)));
+      const turnPitch = Math.max(0.5, Math.min(1.8, assigned?.pitch ?? (Number(turn.pitch) || 1)));
+      if (typeof onTurnStart === "function") onTurnStart(tIdx, rows.length, turn, assigned);
+
+      function speakChunk(cIdx) {
+        if (cancelled || token !== activePlayToken) return;
+        if (cIdx >= chunks.length) {
+          if (tIdx + 1 < rows.length && pauseMs > 0) {
+            pauseTimer = setTimeout(() => {
+              pauseTimer = null;
+              speakTurnAt(tIdx + 1);
+            }, pauseMs);
+          } else {
+            speakTurnAt(tIdx + 1);
+          }
+          return;
+        }
+        const utt = new Utterance(chunks[cIdx]);
+        utt.lang = assigned?.lang || turn.accent || "en-US";
+        utt.rate = turnRate;
+        utt.pitch = turnPitch;
+        utt.volume = safeVolume;
+        if (assigned?.voice) utt.voice = assigned.voice;
+        currentUtt = utt;
+
+        utt.onend = () => {
+          if (cancelled || token !== activePlayToken || currentUtt !== utt) return;
+          speakChunk(cIdx + 1);
+        };
+        utt.onerror = (err) => {
+          if (cancelled || token !== activePlayToken || currentUtt !== utt) return;
+          cancelled = true;
+          if (activeCanceller === cancel) activeCanceller = null;
+          if (typeof onError === "function") onError(err);
+        };
+
+        try {
+          if (synth.paused && typeof synth.resume === "function") synth.resume();
+          synth.speak(utt);
+        } catch (err) {
+          cancelled = true;
+          if (activeCanceller === cancel) activeCanceller = null;
+          if (typeof onError === "function") onError(err);
+        }
+      }
+
+      speakChunk(0);
+    }
+
+    speakTurnAt(0);
+    return {
+      dialogue,
+      cancel: () => {
+        if (activePlayToken === token) cancelAll();
+        else cancel();
+      },
+    };
+  }
+
   return {
     REGIONS,
     ACCENT_ORDER,
@@ -319,11 +515,14 @@
     accentFlag,
     accentLabel,
     chooseVoice,
+    chooseDistinctVoice,
+    assignDialogueVoices,
     describeVoiceAvailability,
     bindVolumeControls,
     splitIntoSpeechChunks,
     setActiveCanceller,
     cancelAll,
     speakText,
+    speakTurns,
   };
 });

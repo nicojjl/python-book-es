@@ -12,6 +12,7 @@
     accentFlag,
     accentLabel,
     chooseVoice,
+    assignDialogueVoices,
     describeVoiceAvailability,
     bindVolumeControls,
     splitIntoSpeechChunks,
@@ -301,8 +302,9 @@
         return;
       }
       const voices = synth.getVoices();
+      const dialogue = typeof assignDialogueVoices === "function" ? assignDialogueVoices(voices, turns) : null;
       const accents = [...new Set(turns.map(({ accent }) => accent))];
-      voiceStatus.textContent = accents.map((accent) => {
+      const baseText = accents.map((accent) => {
         if (utterance && accent === turn.accent && activeVoice) {
           return normalizeLang(activeVoice.lang) === normalizeLang(accent)
             ? `${accentLabel(accent)}: voz nativa`
@@ -310,6 +312,9 @@
         }
         return describeVoiceAvailability(voices, accent).statusText;
       }).join(" · ");
+      voiceStatus.textContent = dialogue && dialogue.assignments.size > 1
+        ? `${baseText} (${dialogue.summaryText})`
+        : baseText;
     }
 
     function clearActiveUtterance({ keepChunk = false } = {}) {
@@ -354,10 +359,13 @@
         pausedChunkIndex = chunkIdx;
         const chunkText = chunks[chunkIdx];
         const speech = new root.SpeechSynthesisUtterance(chunkText);
-        activeVoice = chooseVoice(synth.getVoices(), turn.accent);
+        const voices = synth.getVoices();
+        const dialogue = typeof assignDialogueVoices === "function" ? assignDialogueVoices(voices, turns) : null;
+        const assigned = dialogue?.assignments.get(turn.speaker);
+        activeVoice = assigned ? assigned.voice : chooseVoice(voices, turn.accent);
         if (activeVoice) speech.voice = activeVoice;
-        speech.lang = activeVoice?.lang || turn.accent;
-        speech.pitch = turn.pitch;
+        speech.lang = assigned?.lang || activeVoice?.lang || turn.accent;
+        speech.pitch = assigned?.pitch ?? turn.pitch;
         speech.volume = Number(volume.value) / 100;
         speech.rate = numberInRange(turn.rate * Number(speed.value), 0.1, 10);
 

@@ -24,6 +24,7 @@
     C2: { title: "Proficiency", minutes: 45 },
   };
   const integratedGrammar = level => level === "A1" || level === "A2" || level === "B1";
+  const LEVEL_RATES = { A1: 0.82, A2: 0.88, B1: 0.94, B2: 1.0, C1: 1.05, C2: 1.08 };
   const store = window.ReadBook?.storage;
   const storageKey = store?.KEYS?.EXAM_PRACTICE?.key || "readbook_exam_practice_v1";
   const normalize = text => String(text || "").trim().toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, " ").replace(/[.,]$/, "").trim();
@@ -31,6 +32,7 @@
   let selection = null;
   let index = 0;
   let clock = null;
+  let prepClock = null;
   let recognizer = null;
 
   function loadRecords() {
@@ -48,6 +50,13 @@
       const latestEntry = latest[selection.key];
       if (latestEntry && latestEntry.attempts === currentEntry.attempts) {
         currentEntry.plays = Math.max(latestEntry.plays || 0, currentEntry.plays || 0);
+        if (latestEntry.trackPlays || currentEntry.trackPlays) {
+          const merged = { ...(latestEntry.trackPlays || {}) };
+          for (const [k, v] of Object.entries(currentEntry.trackPlays || {})) {
+            merged[k] = Math.max(merged[k] || 0, v || 0);
+          }
+          currentEntry.trackPlays = merged;
+        }
       }
       records = { ...latest, [selection.key]: currentEntry };
     } else {
@@ -78,6 +87,8 @@
     recognizer = null;
     clearInterval(clock);
     clock = null;
+    clearInterval(prepClock);
+    prepClock = null;
   }
 
   window.addEventListener("pagehide", stop);
@@ -272,11 +283,51 @@
         prompt: question, options, expected: [options[correct]],
       })));
     } else items.push(reading);
-    const [audio, question, answers, answerIndex, detail, detailAnswers] = spec.listen;
-    items.push(
-      { section: "Listening", title: "Intención e idea principal", audio, prompt: question, options: answers, expected: [answers[answerIndex]] },
-      { section: "Listening", title: "Completar un dato", audio, prompt: detail, expected: detailAnswers },
-    );
+    const listenSpec = usePartFive ? window.ReadBookExamListening?.[level]?.[versionIndex] : null;
+    if (listenSpec) {
+      const joinTurns = turns => turns.map(t => `${t.speaker}: ${t.text}`).join(" ");
+      listenSpec.extracts.forEach((exItem, ei) => {
+        items.push({
+          section: "Listening",
+          title: `Parte 1 · ${exItem.title || `Extracto ${ei + 1}`}`,
+          listeningTrackId: exItem.id,
+          turns: exItem.turns,
+          audio: joinTurns(exItem.turns),
+          prompt: exItem.prompt,
+          options: exItem.options,
+          expected: [exItem.options[exItem.correct]],
+          evidence: exItem.evidence,
+          typicalError: exItem.typicalError,
+        });
+      });
+      for (const partKey of ["monologue", "dialogue", "interview"]) {
+        const part = listenSpec[partKey];
+        if (!part) continue;
+        const audioStr = joinTurns(part.turns);
+        part.questions.forEach(q => {
+          items.push({
+            section: "Listening",
+            title: part.title,
+            listeningTrackId: part.id,
+            listeningGroup: part.id,
+            turns: part.turns,
+            audio: audioStr,
+            prompt: q.prompt,
+            ...(q.type === "mc"
+              ? { options: q.options, expected: [q.options[q.correct]] }
+              : { expected: q.expected }),
+            evidence: q.evidence,
+            typicalError: q.typicalError,
+          });
+        });
+      }
+    } else {
+      const [audio, question, answers, answerIndex, detail, detailAnswers] = spec.listen;
+      items.push(
+        { section: "Listening", title: "Intención e idea principal", listeningTrackId: "legacy", listeningGroup: "legacy", audio, prompt: question, options: answers, expected: [answers[answerIndex]] },
+        { section: "Listening", title: "Completar un dato", listeningTrackId: "legacy", listeningGroup: "legacy", audio, prompt: detail, expected: detailAnswers },
+      );
+    }
     spec.write.forEach((text, i) => items.push({ section: "Writing", title: "Tarea escrita " + (i + 1), text, open: true, taskIndex: i }));
     spec.speak.forEach((text, i) => items.push({ section: "Speaking", title: "Consigna oral " + (i + 1), text, open: true, taskIndex: i }));
     return items;
@@ -426,8 +477,17 @@
     const { level, version, spec, items } = selection;
     const item = items[index];
     const paper = item.readingPart5;
-    const first = paper ? items.findIndex(question => question.readingPart5 === paper) : index;
-    const last = paper ? first + paper.questions.length - 1 : index;
+    const lGroup = item.listeningGroup;
+    const first = paper
+      ? items.findIndex(question => question.readingPart5 === paper)
+      : lGroup
+        ? items.findIndex(question => question.listeningGroup === lGroup)
+        : index;
+    const last = paper
+      ? first + paper.questions.length - 1
+      : lGroup
+        ? items.reduce((acc, q, qi) => (q.listeningGroup === lGroup ? qi : acc), first)
+        : index;
     const title = heading(`${level} · Versión ${version}`);
     const timer = element("time", "", "exam-clock");
     timer.setAttribute("aria-label", "Tiempo restante");
@@ -437,7 +497,7 @@
     progress.max = items.length;
     progress.value = index + 1;
     progress.setAttribute("aria-label", "Pregunta " + (index + 1) + " de " + items.length);
-    const location = element("p", paper ? `Preguntas ${first + 1}–${last + 1} de ${items.length}` : `Pregunta ${index + 1} de ${items.length}`);
+    const location = element("p", (paper || lGroup) && last > first ? `Preguntas ${first + 1}–${last + 1} de ${items.length}` : `Pregunta ${index + 1} de ${items.length}`);
     const tabbar = element("nav", "", "exam-sections");
     tabbar.setAttribute("aria-label", "Secciones del certamen");
     for (const section of new Set(items.map(q => q.section))) {
@@ -469,33 +529,117 @@
     if (item.range) prompt.append(element("p", `Usa de ${item.range[0]} a ${item.range[1]} palabras, incluida la palabra clave sin modificar.`));
     const notice = statusNotice();
     if (item.audio) {
+      const trackId = item.listeningTrackId || "legacy";
+      if (!state.trackPlays || typeof state.trackPlays !== "object") state.trackPlays = {};
+      const getTrackPlays = () => Math.min(
+        trackId === "legacy" ? Math.max(state.plays || 0, state.trackPlays[trackId] || 0) : (state.trackPlays[trackId] || 0),
+        2
+      );
+      const levelRate = LEVEL_RATES[level] || 1;
+      const trackQuestions = items.filter(q => (q.listeningTrackId || "legacy") === trackId && q.audio === item.audio);
       const audioGuide = element("ul");
-      for (const question of items.filter(question => question.audio === item.audio)) {
+      for (const question of trackQuestions) {
         const text = element("li", question.prompt);
         text.lang = "en";
         audioGuide.append(text);
       }
-      prompt.append(element("p", "Lee ambas preguntas antes de escuchar."), audioGuide);
-      const start = button("Escuchar audio", () => {
-        if (state.plays >= 2) return;
-        const handle = window.ReadBookVoices?.speakText(item.audio, {
-          accent: "en-GB", rate: integratedGrammar(level) ? 0.88 : 1,
-          onError: () => { notice.textContent = "El navegador no pudo reproducir el audio."; },
-        });
+      prompt.append(
+        element("p", `Ritmo del nivel (${level}): ${levelRate.toFixed(2)}× · Máximo 2 escuchas · Transcripción oculta hasta entregar.`),
+        element("p", trackQuestions.length > 1 ? "Lee las preguntas antes de escuchar:" : "Lee la pregunta antes de escuchar:"),
+        audioGuide
+      );
+
+      const synthSupported = Boolean(window.speechSynthesis && window.SpeechSynthesisUtterance);
+      const voiceStatusEl = element("p", "", "exam-voice-status");
+      if (synthSupported && item.turns && window.ReadBookVoices?.assignDialogueVoices) {
+        const dialogue = window.ReadBookVoices.assignDialogueVoices(window.speechSynthesis.getVoices?.() || [], item.turns);
+        voiceStatusEl.textContent = dialogue.summaryText;
+      }
+
+      const prepRow = element("div", "", "exam-prep-row");
+      const contingencyBox = element("div", "", "exam-contingency-box");
+      contingencyBox.hidden = synthSupported && !state.listeningContingency;
+
+      const renderContingency = () => {
+        contingencyBox.hidden = false;
+        if (state.listeningContingency) {
+          const badge = element("span", "Práctica de lectura (contingencia sin síntesis de voz — no cuenta como comprensión auditiva)", "exam-contingency-badge");
+          const list = element("ol", "", "exam-transcript-list");
+          const rows = item.turns || [{ speaker: "Audio", accent: "en-GB", text: item.audio }];
+          for (const tr of rows) {
+            const li = element("li");
+            const p = element("span", `${tr.speaker}: ${tr.text}`);
+            p.lang = "en";
+            li.append(p);
+            list.append(li);
+          }
+          contingencyBox.replaceChildren(badge, list);
+        } else {
+          const msg = element("p", "La síntesis de voz no está disponible o falló en este navegador. Si no tienes audio pregrabado, puedes activar el modo de lectura (etiquetado como práctica de lectura, no comprensión auditiva).");
+          const actBtn = button("Activar modo lectura (contingencia)", () => {
+            state.listeningContingency = true;
+            save();
+            renderContingency();
+          });
+          contingencyBox.replaceChildren(msg, actBtn);
+        }
+      };
+
+      function triggerPlayback() {
+        clearInterval(prepClock);
+        prepClock = null;
+        if (getTrackPlays() >= 2) return;
+        const onFail = () => {
+          notice.textContent = "El navegador no pudo reproducir el audio.";
+          renderContingency();
+        };
+        const handle = item.turns && window.ReadBookVoices?.speakTurns
+          ? window.ReadBookVoices.speakTurns(item.turns, { rate: levelRate, onError: onFail })
+          : window.ReadBookVoices?.speakText(item.audio, { accent: "en-GB", rate: levelRate, onError: onFail });
         if (handle) {
-          state.plays++;
+          state.trackPlays[trackId] = getTrackPlays() + 1;
+          state.plays = Math.max(state.plays || 0, state.trackPlays[trackId]);
           save();
           playbackLabel();
+        } else {
+          onFail();
         }
-      });
+      }
+
+      const start = button("Escuchar audio", triggerPlayback);
       start.dataset.examPlay = "";
+      const prepBtn = button("Pausa de lectura previa (15 s)", () => {
+        if (prepClock) {
+          clearInterval(prepClock);
+          prepClock = null;
+          prepBtn.textContent = "Pausa de lectura previa (15 s)";
+          return;
+        }
+        let rem = 15;
+        prepBtn.textContent = `Leyendo preguntas: ${rem} s (pulsa para cancelar)`;
+        prepClock = setInterval(() => {
+          rem -= 1;
+          if (rem <= 0) {
+            prepBtn.textContent = "Pausa de lectura previa (15 s)";
+            triggerPlayback();
+          } else {
+            prepBtn.textContent = `Leyendo preguntas: ${rem} s (pulsa para cancelar)`;
+          }
+        }, 1000);
+      });
+
       function playbackLabel() {
-        const count = Math.min(state.plays || 0, 2);
-        start.disabled = count >= 2;
+        const count = getTrackPlays();
+        start.disabled = !synthSupported || count >= 2;
+        prepBtn.disabled = !synthSupported || count >= 2;
         start.textContent = ["Escuchar audio · 2 disponibles", "Escuchar audio · 1 disponible", "Dos escuchas utilizadas"][count];
       }
       playbackLabel();
-      prompt.append(start);
+      prepRow.append(start, prepBtn);
+      prompt.append(prepRow);
+      if (voiceStatusEl.textContent) prompt.append(voiceStatusEl);
+      if (!synthSupported || state.listeningContingency) renderContingency();
+      prompt.append(contingencyBox);
     }
     if (item.section === "Speaking") {
       prompt.append(button("Escuchar consigna", () => window.ReadBookVoices?.speakText(item.text, { accent: "en-GB" })));
@@ -530,15 +674,50 @@
       updateReadingCount();
       if (!save()) notice.textContent = "El navegador no pudo guardar el borrador.";
     };
-    if (paper) {
-      updateReadingCount();
-      form.append(answered);
+    if (paper || (lGroup && last > first)) {
+      const groupCount = last - first + 1;
+      const updateGroupCount = () => {
+        if (!answered) return;
+        const count = items.slice(first, last + 1).filter((_, offset) => state.answers[first + offset]?.trim()).length;
+        answered.textContent = `${count} de ${groupCount} respondidas`;
+      };
+      const groupRemember = (value, position = index) => {
+        state.answers[position] = value;
+        updateGroupCount();
+        if (!save()) notice.textContent = "El navegador no pudo guardar el borrador.";
+      };
+      const countEl = answered || element("p");
+      const updateAll = () => {
+        const count = items.slice(first, last + 1).filter((_, offset) => state.answers[first + offset]?.trim()).length;
+        countEl.textContent = `${count} de ${groupCount} respondidas`;
+      };
+      updateAll();
+      form.append(countEl);
       for (let i = first; i <= last; i++) {
         const question = items[i];
         const field = element("fieldset", "", "exam-reading-question");
         const legend = element("legend", `${i - first + 1}. ${question.prompt}`);
         legend.lang = "en";
-        field.append(legend, ...optionsFor(question, i, state, remember));
+        if (question.options) {
+          field.append(legend, ...optionsFor(question, i, state, (val, pos) => {
+            state.answers[pos] = val;
+            updateAll();
+            if (!save()) notice.textContent = "El navegador no pudo guardar el borrador.";
+          }));
+        } else {
+          const inp = document.createElement("input");
+          inp.type = "text";
+          inp.lang = "en";
+          inp.autocomplete = "off";
+          inp.setAttribute("aria-label", question.prompt);
+          inp.value = state.answers[i] || "";
+          inp.addEventListener("input", () => {
+            state.answers[i] = inp.value;
+            updateAll();
+            if (!save()) notice.textContent = "El navegador no pudo guardar el borrador.";
+          });
+          field.append(legend, inp);
+        }
         form.append(field);
       }
     } else if (item.options) {
@@ -714,6 +893,34 @@
       row.append(element("strong", item.prompt || item.title), element("p", "Tu respuesta: " + (state.answers[i] || "Sin respuesta")));
       if (!item.open) {
         row.append(element("p", "Respuesta esperada: " + item.expected.join(" / ")));
+        if (item.typicalError) row.append(element("p", item.typicalError, "exam-typical-error"));
+        if (item.section === "Listening" && (item.turns || item.audio)) {
+          const det = element("details", "", "exam-details");
+          det.append(element("summary", "Transcripción con fragmento clave resaltado"));
+          const list = element("ol", "", "exam-transcript-list");
+          const rows = item.turns || [{ speaker: "Audio", accent: "en-GB", text: item.audio }];
+          const ev = item.evidence || "";
+          for (const tr of rows) {
+            const li = element("li");
+            const spk = element("strong", `${tr.speaker} (${tr.accent}): `);
+            const span = element("span");
+            span.lang = "en";
+            const pos = ev ? tr.text.indexOf(ev) : -1;
+            if (pos >= 0) {
+              span.append(
+                tr.text.slice(0, pos),
+                element("mark", ev, "exam-evidence"),
+                tr.text.slice(pos + ev.length)
+              );
+            } else {
+              span.textContent = tr.text;
+            }
+            li.append(spk, span);
+            list.append(li);
+          }
+          det.append(list);
+          row.append(det);
+        }
         reviewList.append(row);
         continue;
       }
@@ -853,7 +1060,8 @@
       const needsRetry = objective > 0 && hits / objective < .75;
       const openFailed = openItems.length > 0 && scores.allOpenScored && scores.openPct < 60;
 
-      if (state.status === "passed") outcome.textContent = "Versión completada.";
+      if (state.listeningContingency) state.listeningMode = "reading-contingency";
+    if (state.status === "passed") outcome.textContent = state.listeningContingency ? "Versión completada (Listening en modo lectura de contingencia)." : "Versión completada.";
       else if (state.status === "expired") outcome.textContent = "Se acabó el tiempo. Puedes revisar e iniciar un nuevo intento.";
       else if (needsRetry) outcome.textContent = "Para completar la versión necesitas al menos el 75 % en las preguntas objetivas.";
       else if (openFailed) outcome.textContent = "Tu autoevaluación de producción está por debajo del 60 % (banda 3/5 promedio). Mejora tu respuesta o inicia un nuevo intento.";
@@ -882,8 +1090,9 @@
       controls.replaceChildren(...btns);
     };
     updateControls();
-    app.replaceChildren(title, score, outcome, controls, reviewList,
-      ...(items.some(item => item.audio) ? [transcript] : []));
+    const contingencyNote = state.listeningContingency ? [element("p", "Modo contingencia activado: la sección de Listening se realizó como práctica de lectura sin síntesis de voz y no cuenta como comprensión auditiva.", "exam-contingency-badge")] : [];
+    app.replaceChildren(title, score, ...contingencyNote, outcome, controls, reviewList,
+      ...(items.some(item => item.audio && !item.turns) ? [transcript] : []));
     title.focus();
   }
 

@@ -79,4 +79,60 @@ try {
   globalThis.SpeechSynthesisUtterance = origUtt;
 }
 
+// 5. Selección multipersonaje y degradación por tono (assignDialogueVoices / speakTurns)
+{
+  const twoGbVoices = [
+    { name: "GB Alice", lang: "en-GB", localService: true, default: true, voiceURI: "gb1" },
+    { name: "GB Oliver", lang: "en-GB", localService: true, default: false, voiceURI: "gb2" },
+    { name: "US Maya", lang: "en-US", localService: false, default: false, voiceURI: "us1" },
+  ];
+  const dlg = voicesMod.assignDialogueVoices(twoGbVoices, [
+    { speaker: "A", accent: "en-GB", text: "Hello." },
+    { speaker: "B", accent: "en-GB", text: "Hi there." },
+  ]);
+  assert.equal(dlg.hasDistinctVoices, true);
+  assert.notEqual(dlg.assignments.get("A").voice.voiceURI, dlg.assignments.get("B").voice.voiceURI);
+
+  // Con una sola voz disponible, degrada diferenciando por pitch
+  const singleVoice = [{ name: "Only GB", lang: "en-GB", localService: true, default: true, voiceURI: "only1" }];
+  const dlgFallback = voicesMod.assignDialogueVoices(singleVoice, [
+    { speaker: "A", accent: "en-GB", text: "First." },
+    { speaker: "B", accent: "en-GB", text: "Second." },
+  ]);
+  assert.equal(dlgFallback.hasDistinctVoices, false);
+  assert.notEqual(dlgFallback.assignments.get("A").pitch, dlgFallback.assignments.get("B").pitch);
+  assert.match(dlgFallback.summaryText, /diferenciación por tono/i);
+
+  // speakTurns encadena turnos con la voz asignada
+  const origSynth = globalThis.speechSynthesis;
+  const origUtt = globalThis.SpeechSynthesisUtterance;
+  try {
+    const spoken = [];
+    globalThis.speechSynthesis = {
+      paused: false,
+      getVoices: () => twoGbVoices,
+      speak: (u) => spoken.push(u),
+      cancel: () => {},
+      resume: () => {},
+    };
+    globalThis.SpeechSynthesisUtterance = class {
+      constructor(text) { this.text = text; }
+    };
+    let done = false;
+    voicesMod.speakTurns([
+      { speaker: "A", accent: "en-GB", text: "Turn one." },
+      { speaker: "B", accent: "en-US", text: "Turn two." },
+    ], { rate: 0.9, pauseMs: 0, onEnd: () => { done = true; } });
+    assert.equal(spoken.length, 1);
+    assert.equal(spoken[0].rate, 0.9);
+    spoken[0].onend();
+    assert.equal(spoken.length, 2);
+    spoken[1].onend();
+    assert.equal(done, true);
+  } finally {
+    globalThis.speechSynthesis = origSynth;
+    globalThis.SpeechSynthesisUtterance = origUtt;
+  }
+}
+
 console.log("✅ test-tts-voices OK (UMD, chunking Chrome y cancelación global verificados).");

@@ -17,6 +17,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const STORAGE_CODE = fs.readFileSync(path.join(ROOT, "ingles/js/storage.js"), "utf8");
 const BANK_CODE = fs.readFileSync(path.join(ROOT, "ingles/js/exam-bank.js"), "utf8");
 const PART5_CODE = fs.readFileSync(path.join(ROOT, "ingles/js/exam-reading-part5.js"), "utf8");
+const LISTENING_CODE = fs.readFileSync(path.join(ROOT, "ingles/js/exam-listening.js"), "utf8");
 const RUBRICS_CODE = fs.readFileSync(path.join(ROOT, "ingles/js/exam-rubrics.js"), "utf8");
 const WORKSPACE_CODE = fs.readFileSync(path.join(ROOT, "ingles/js/exam-workspace.js"), "utf8");
 
@@ -190,6 +191,7 @@ function mountWorkspace({
   blockStorage = false,
   quotaOnWrite = false,
   recSupported = false,
+  synthSupported = true,
 } = {}) {
   const { document, appEl } = createMockDOM();
   let now = initialTime;
@@ -240,9 +242,15 @@ function mountWorkspace({
     clearInterval: (id) => {
       intervals.delete(id);
     },
+    ...(synthSupported ? {
+      speechSynthesis: { getVoices: () => [{ name: "GB 1", lang: "en-GB", localService: true, default: true }, { name: "US 1", lang: "en-US", localService: true, default: false }] },
+      SpeechSynthesisUtterance: class { constructor(t) { this.text = t; } },
+    } : {}),
     ReadBookVoices: {
       cancelAll() { voiceCancelCount++; },
       speakText: () => ({}),
+      speakTurns: () => ({}),
+      assignDialogueVoices: () => ({ summaryText: "2 voces distintas asignadas", assignments: new Map() }),
     },
     ReadBookSpeechRec: {
       isSupported: () => recSupported,
@@ -271,6 +279,7 @@ function mountWorkspace({
   vm.runInNewContext(STORAGE_CODE, sandbox, { filename: "ingles/js/storage.js" });
   vm.runInNewContext(BANK_CODE, sandbox, { filename: "ingles/js/exam-bank.js" });
   vm.runInNewContext(PART5_CODE, sandbox, { filename: "ingles/js/exam-reading-part5.js" });
+  vm.runInNewContext(LISTENING_CODE, sandbox, { filename: "ingles/js/exam-listening.js" });
   vm.runInNewContext(RUBRICS_CODE, sandbox, { filename: "ingles/js/exam-rubrics.js" });
   vm.runInNewContext(WORKSPACE_CODE, sandbox, { filename: "ingles/js/exam-workspace.js" });
 
@@ -341,7 +350,7 @@ function mountWorkspace({
   };
 }
 
-function answerB2Complete(ctx, { correctObjectiveCount = 12, useCurlyApostrophe = false, badTransform = null } = {}) {
+function answerB2Complete(ctx, { correctObjectiveCount = 18, useCurlyApostrophe = false, badTransform = null } = {}) {
   const spec = ctx.sandbox.ReadBookExamBank.B2[0];
   const paper = ctx.sandbox.ReadBookPartFive.B2[0];
   let objIndex = 0;
@@ -390,16 +399,34 @@ function answerB2Complete(ctx, { correctObjectiveCount = 12, useCurlyApostrophe 
   });
   ctx.clickButton("Siguiente");
 
-  // 10: Listening MC
-  const lCorrect = spec.listen[2][spec.listen[3]];
-  const lWrong = spec.listen[2].find((o) => o !== lCorrect);
-  chooseRadio(objIndex++ < correctObjectiveCount ? lCorrect : lWrong);
+  const lSpec = ctx.sandbox.ReadBookExamListening.B2[0];
+  // 10..11: Part 1 extracts (2 screens, 1 MC each)
+  for (const exItem of lSpec.extracts) {
+    const corr = exItem.options[exItem.correct];
+    const wrong = exItem.options.find((o) => o !== corr);
+    chooseRadio(objIndex++ < correctObjectiveCount ? corr : wrong);
+    ctx.clickButton("Siguiente");
+  }
+  // 12..13: Part 2 monologue (2 gap inputs on one screen)
+  const monoInputs = ctx.appEl.querySelectorAll("input").filter((inp) => inp.type === "text");
+  assert.equal(monoInputs.length, 2, "Part 2 monologue debe mostrar 2 huecos");
+  lSpec.monologue.questions.forEach((q, qi) => {
+    monoInputs[qi].value = objIndex++ < correctObjectiveCount ? q.expected[0] : "wronggap";
+    monoInputs[qi].dispatch("input");
+  });
   ctx.clickButton("Siguiente");
-
-  // 11: Listening detail
-  const lDetail = spec.listen[5][0];
-  ctx.setInput(objIndex++ < correctObjectiveCount ? lDetail : "wrongdetail");
-  ctx.clickButton("Siguiente");
+  // 14..17: Part 3 dialogue & Part 4 interview (2 screens, 2 MC fieldsets each)
+  for (const partKey of ["dialogue", "interview"]) {
+    const fsets = ctx.appEl.querySelectorAll("fieldset");
+    assert.equal(fsets.length, 2, `Part ${partKey} debe mostrar 2 preguntas`);
+    lSpec[partKey].questions.forEach((q, qi) => {
+      const radios = fsets[qi].querySelectorAll("input").filter((r) => r.type === "radio");
+      const wantCorrect = objIndex++ < correctObjectiveCount;
+      const chosenIdx = wantCorrect ? q.correct : (q.correct + 1) % q.options.length;
+      radios[chosenIdx].click();
+    });
+    ctx.clickButton("Siguiente");
+  }
 
   // Writing + Speaking
   const openCount = spec.write.length + spec.speak.length;
@@ -418,13 +445,13 @@ console.log("=== TEST DE EXAM-WORKSPACE.JS ===");
   ctx.selectModeAndLevel("Simulacro completo", "B2");
   ctx.clickButton("Iniciar Versión A");
   ctx.clickButton("Empezar certamen");
-  answerB2Complete(ctx, { correctObjectiveCount: 8 });
+  answerB2Complete(ctx, { correctObjectiveCount: 12 });
   ctx.clickButton("Entregar");
-  assert.ok(ctx.appEl.textContent.includes("8 de 12 respuestas objetivas correctas"));
+  assert.ok(ctx.appEl.textContent.includes("12 de 18 respuestas objetivas correctas"));
   assert.ok(ctx.appEl.textContent.includes("al menos el 75 %"));
   assert.equal(ctx.findButtons("Confirmar revisión de Writing y Speaking").length, 0);
   assert.equal(ctx.findButtons("Nuevo intento").length, 1);
-  console.log("  ✅ Umbral < 75% (8/12) bloquea aprobación y ofrece Nuevo intento");
+  console.log("  ✅ Umbral < 75% (12/18) bloquea aprobación y ofrece Nuevo intento");
 
   // 1b. Transformación fuera de rango o sin palabra clave falla aunque sea similar
   const ctxRange = mountWorkspace();
@@ -432,10 +459,10 @@ console.log("=== TEST DE EXAM-WORKSPACE.JS ===");
   ctxRange.clickButton("Iniciar Versión A");
   ctxRange.clickButton("Empezar certamen");
   // Pone 1 sola palabra (fuera de rango 2-5)
-  answerB2Complete(ctxRange, { correctObjectiveCount: 12, badTransform: "advice" });
+  answerB2Complete(ctxRange, { correctObjectiveCount: 18, badTransform: "advice" });
   ctxRange.clickButton("Entregar");
   assert.ok(
-    ctxRange.appEl.textContent.includes("11 de 12 respuestas objetivas correctas"),
+    ctxRange.appEl.textContent.includes("17 de 18 respuestas objetivas correctas"),
     "Transformación fuera de rango debe fallar"
   );
   console.log("  ✅ grade() rechaza transformación fuera de rango de palabras / sin palabra clave");
@@ -445,14 +472,14 @@ console.log("=== TEST DE EXAM-WORKSPACE.JS ===");
   ctxPass.selectModeAndLevel("Simulacro completo", "B2");
   ctxPass.clickButton("Iniciar Versión A");
   ctxPass.clickButton("Empezar certamen");
-  answerB2Complete(ctxPass, { correctObjectiveCount: 9 });
+  answerB2Complete(ctxPass, { correctObjectiveCount: 14 });
   ctxPass.clickButton("Entregar");
-  assert.ok(ctxPass.appEl.textContent.includes("9 de 12 respuestas objetivas correctas"));
+  assert.ok(ctxPass.appEl.textContent.includes("14 de 18 respuestas objetivas correctas"));
   ctxPass.fillRubrics(4);
   ctxPass.clickButton("Confirmar revisión de Writing y Speaking");
   assert.ok(ctxPass.appEl.textContent.includes("Versión completada."));
   assert.equal(ctxPass.getRecords()["B2-A"].status, "passed");
-  console.log("  ✅ Umbral >= 75% (9/12) permite confirmar y guarda estado passed");
+  console.log("  ✅ Umbral >= 75% (14/18) permite confirmar y guarda estado passed");
 }
 
 // 2. Normalización en grade() (mayúsculas, espacios, apóstrofos tipográficos)
@@ -461,9 +488,9 @@ console.log("=== TEST DE EXAM-WORKSPACE.JS ===");
   ctx.selectModeAndLevel("Simulacro completo", "B2");
   ctx.clickButton("Iniciar Versión A");
   ctx.clickButton("Empezar certamen");
-  answerB2Complete(ctx, { correctObjectiveCount: 12, useCurlyApostrophe: true });
+  answerB2Complete(ctx, { correctObjectiveCount: 18, useCurlyApostrophe: true });
   ctx.clickButton("Entregar");
-  assert.ok(ctx.appEl.textContent.includes("12 de 12 respuestas objetivas correctas"));
+  assert.ok(ctx.appEl.textContent.includes("18 de 18 respuestas objetivas correctas"));
   console.log("  ✅ grade() normaliza espacios, mayúsculas y apóstrofos tipográficos");
 }
 
@@ -539,7 +566,7 @@ console.log("=== TEST DE EXAM-WORKSPACE.JS ===");
   ctx2.selectModeAndLevel("Simulacro completo", "C2");
   assert.ok(ctx2.appEl.textContent.includes("En curso"));
   ctx2.clickButton("Continuar Versión A");
-  assert.ok(ctx2.appEl.textContent.includes("Pregunta 2 de 17"));
+  assert.ok(ctx2.appEl.textContent.includes("Pregunta 2 de 23"));
   assert.equal(ctx2.appEl.querySelector("input").value, "only");
   console.log("  ✅ Persistencia conserva índice y respuestas tras recarga simulada");
 
@@ -649,13 +676,24 @@ console.log("=== TEST DE EXAM-WORKSPACE.JS ===");
   });
   tabB.clickButton("Continuar Versión A");
 
-  // Tab A reproduce audio 2 veces y entrega
+  // Tab A reproduce audio del primer extracto 2 veces y completa las 4 partes
   tabA.clickButton(/Escuchar audio/);
   tabA.clickButton(/Escuchar audio/);
-  const a1Spec = tabA.sandbox.ReadBookExamBank.A1[0];
-  tabA.appEl.querySelectorAll("input").filter((r) => r.type === "radio")[a1Spec.listen[3]].click();
+  const a1L = tabA.sandbox.ReadBookExamListening.A1[0];
+  tabA.appEl.querySelectorAll("input").filter((r) => r.type === "radio")[a1L.extracts[0].correct].click();
   tabA.clickButton("Siguiente");
-  tabA.setInput(a1Spec.listen[5][0]);
+  tabA.appEl.querySelectorAll("input").filter((r) => r.type === "radio")[a1L.extracts[1].correct].click();
+  tabA.clickButton("Siguiente");
+  const a1Mono = tabA.appEl.querySelectorAll("input").filter((inp) => inp.type === "text");
+  a1L.monologue.questions.forEach((q, qi) => { a1Mono[qi].value = q.expected[0]; a1Mono[qi].dispatch("input"); });
+  tabA.clickButton("Siguiente");
+  for (const pk of ["dialogue", "interview"]) {
+    const fsets = tabA.appEl.querySelectorAll("fieldset");
+    a1L[pk].questions.forEach((q, qi) => {
+      fsets[qi].querySelectorAll("input").filter((r) => r.type === "radio")[q.correct].click();
+    });
+    if (pk === "dialogue") tabA.clickButton("Siguiente");
+  }
   tabA.clickButton("Entregar");
   tabA.clickButton("Guardar práctica revisada");
 
@@ -826,6 +864,64 @@ console.log("=== TEST DE EXAM-WORKSPACE.JS ===");
   assert.equal(ctxS.getRecords()["B1-A-Speaking"].status, "passed");
   assert.equal(ctxS.getRecords()["B1-A-Speaking"].finalPercent, 60);
   console.log("  ✅ Evaluación formativa de Writing y Speaking (rúbrica 0–5, análisis y nota combinada)");
+}
+
+// 13. Listening multiparte: ritmo por nivel, sin transcripción previa, resaltado + error típico y contingencia
+{
+  const ctxL = mountWorkspace();
+  ctxL.selectModeAndLevel("Listening", "A1");
+  ctxL.clickButton("Iniciar Versión A");
+  ctxL.clickButton("Empezar certamen");
+  assert.ok(ctxL.appEl.textContent.includes("Ritmo del nivel (A1): 0.82×"));
+  assert.ok(ctxL.appEl.textContent.includes("Transcripción oculta hasta entregar"));
+  assert.ok(!ctxL.appEl.textContent.includes("Just the apple cake, please."), "No debe mostrar transcripción antes de entregar");
+  const a1L = ctxL.sandbox.ReadBookExamListening.A1[0];
+  ctxL.appEl.querySelectorAll("input").filter((r) => r.type === "radio")[a1L.extracts[0].correct].click();
+  ctxL.clickButton("Siguiente");
+  ctxL.appEl.querySelectorAll("input").filter((r) => r.type === "radio")[a1L.extracts[1].correct].click();
+  ctxL.clickButton("Siguiente");
+  const mono = ctxL.appEl.querySelectorAll("input").filter((inp) => inp.type === "text");
+  a1L.monologue.questions.forEach((q, qi) => { mono[qi].value = q.expected[0]; mono[qi].dispatch("input"); });
+  ctxL.clickButton("Siguiente");
+  for (const pk of ["dialogue", "interview"]) {
+    const fsets = ctxL.appEl.querySelectorAll("fieldset");
+    a1L[pk].questions.forEach((q, qi) => {
+      fsets[qi].querySelectorAll("input").filter((r) => r.type === "radio")[q.correct].click();
+    });
+    if (pk === "dialogue") ctxL.clickButton("Siguiente");
+  }
+  ctxL.clickButton("Entregar");
+  assert.ok(ctxL.appEl.textContent.includes("8 de 8 respuestas objetivas correctas"));
+  assert.ok(ctxL.appEl.textContent.includes("Error típico:"));
+  const marks = ctxL.appEl.querySelectorAll("mark");
+  assert.ok(marks.length >= 8, "Cada pregunta debe resaltar su evidencia en la transcripción");
+
+  // Contingencia sin síntesis de voz
+  const ctxNoSynth = mountWorkspace({ synthSupported: false });
+  ctxNoSynth.selectModeAndLevel("Listening", "B1");
+  ctxNoSynth.clickButton("Iniciar Versión A");
+  ctxNoSynth.clickButton("Empezar certamen");
+  ctxNoSynth.clickButton("Activar modo lectura (contingencia)");
+  assert.ok(ctxNoSynth.appEl.textContent.includes("Práctica de lectura (contingencia sin síntesis de voz — no cuenta como comprensión auditiva)"));
+  const b1L = ctxNoSynth.sandbox.ReadBookExamListening.B1[0];
+  ctxNoSynth.appEl.querySelectorAll("input").filter((r) => r.type === "radio")[b1L.extracts[0].correct].click();
+  ctxNoSynth.clickButton("Siguiente");
+  ctxNoSynth.appEl.querySelectorAll("input").filter((r) => r.type === "radio")[b1L.extracts[1].correct].click();
+  ctxNoSynth.clickButton("Siguiente");
+  const b1Mono = ctxNoSynth.appEl.querySelectorAll("input").filter((inp) => inp.type === "text");
+  b1L.monologue.questions.forEach((q, qi) => { b1Mono[qi].value = q.expected[0]; b1Mono[qi].dispatch("input"); });
+  ctxNoSynth.clickButton("Siguiente");
+  for (const pk of ["dialogue", "interview"]) {
+    const fsets = ctxNoSynth.appEl.querySelectorAll("fieldset");
+    b1L[pk].questions.forEach((q, qi) => {
+      fsets[qi].querySelectorAll("input").filter((r) => r.type === "radio")[q.correct].click();
+    });
+    if (pk === "dialogue") ctxNoSynth.clickButton("Siguiente");
+  }
+  ctxNoSynth.clickButton("Entregar");
+  ctxNoSynth.clickButton("Guardar práctica revisada");
+  assert.equal(ctxNoSynth.getRecords()["B1-A-Listening"].listeningMode, "reading-contingency");
+  console.log("  ✅ Listening multiparte, justicia, resaltado en revisión y modo contingencia");
 }
 
 console.log("✅ test-exam-workspace OK (todas las pruebas pasaron).");

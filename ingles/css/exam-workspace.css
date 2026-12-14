@@ -185,3 +185,11 @@ progress { margin-block: .25rem .85rem; }
 .exam-details { margin-block: .5rem; padding: .5rem .7rem; border: 1px solid var(--border); border-radius: .55rem; background: var(--bg); }
 .exam-details summary { cursor: pointer; font-weight: 600; }
 .exam-example { margin-top: .5rem; padding-top: .45rem; border-top: 1px solid var(--border); }
+
+.exam-prep-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .5rem; }
+.exam-voice-status { color: var(--fg-muted); font-size: .85rem; margin: .4rem 0 0; }
+.exam-contingency-box { margin-top: .75rem; padding: .75rem; border: 1px solid var(--accent); border-radius: .6rem; background: var(--callout-bg); font-size: .92rem; }
+.exam-contingency-badge { display: inline-block; padding: .2rem .55rem; border-radius: .4rem; border: 1px solid var(--accent); font-size: .82rem; font-weight: 650; margin-bottom: .4rem; }
+.exam-transcript-list { margin: .45rem 0 0; padding-inline-start: 1.2rem; display: grid; gap: .35rem; }
+.exam-evidence { background: var(--callout-bg); color: var(--fg); border-bottom: 2px solid var(--accent); padding: 0 .15rem; font-weight: 600; }
+.exam-typical-error { color: var(--fg-muted); font-size: .92rem; margin: .35rem 0; }

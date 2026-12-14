@@ -86,11 +86,16 @@ vm.runInNewContext(fs.readFileSync(path.join(ROOT, "ingles/js/exam-bank.js"), "u
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, "ingles/js/exam-reading-part5.js"), "utf8"), sb, {
   filename: "ingles/js/exam-reading-part5.js",
 });
+vm.runInNewContext(fs.readFileSync(path.join(ROOT, "ingles/js/exam-listening.js"), "utf8"), sb, {
+  filename: "ingles/js/exam-listening.js",
+});
 
 const bank = sb.ReadBookExamBank;
 const partFive = sb.ReadBookPartFive;
+const listenBank = sb.ReadBookExamListening;
 assert.ok(bank && typeof bank === "object", "Falta window.ReadBookExamBank");
 assert.ok(partFive && typeof partFive === "object", "Falta window.ReadBookPartFive");
+assert.ok(listenBank && typeof listenBank === "object", "Falta window.ReadBookExamListening");
 
 let totalVersions = 0;
 let totalPart5 = 0;
@@ -119,6 +124,43 @@ for (const level of LEVELS) {
       totalPart5++;
     });
   }
+
+
+  // Validar banco multiparte de Listening
+  const lVersions = listenBank[level];
+  assert.ok(Array.isArray(lVersions) && lVersions.length >= versions.length, `${level}: faltan versiones en ReadBookExamListening`);
+  lVersions.forEach((lv, lIdx) => {
+    const lp = `Listening ${level}[${lIdx}]`;
+    assert.ok(Array.isArray(lv.extracts) && lv.extracts.length >= 2, `${lp}: faltan extractos Parte 1`);
+    lv.extracts.forEach((exItem, ei) => {
+      assert.ok(Array.isArray(exItem.turns) && exItem.turns.length >= 1, `${lp} P1[${ei}]: faltan turnos`);
+      const joined = exItem.turns.map((t) => t.text).join(" ");
+      checkUniqueOptions(exItem.options, `${lp} P1[${ei}]`);
+      checkIndex(exItem.correct, exItem.options, `${lp} P1[${ei}]`);
+      assert.ok(typeof exItem.evidence === "string" && joined.includes(exItem.evidence), `${lp} P1[${ei}]: evidencia no aparece en turns`);
+      assert.ok(typeof exItem.typicalError === "string" && exItem.typicalError.trim(), `${lp} P1[${ei}]: falta typicalError`);
+    });
+    for (const partKey of ["monologue", "dialogue", "interview"]) {
+      const part = lv[partKey];
+      assert.ok(part && Array.isArray(part.turns) && part.turns.length >= 1, `${lp} ${partKey}: faltan turnos`);
+      assert.ok(Array.isArray(part.questions) && part.questions.length >= 2, `${lp} ${partKey}: faltan preguntas`);
+      const joined = part.turns.map((t) => t.text).join(" ");
+      const normJoined = normalize(joined);
+      part.questions.forEach((q, qi) => {
+        assert.ok(typeof q.prompt === "string" && q.prompt.trim(), `${lp} ${partKey} Q${qi + 1}: falta prompt`);
+        assert.ok(typeof q.evidence === "string" && joined.includes(q.evidence), `${lp} ${partKey} Q${qi + 1}: evidencia no aparece en turns`);
+        assert.ok(typeof q.typicalError === "string" && q.typicalError.trim(), `${lp} ${partKey} Q${qi + 1}: falta typicalError`);
+        if (q.type === "mc") {
+          checkUniqueOptions(q.options, `${lp} ${partKey} Q${qi + 1}`);
+          checkIndex(q.correct, q.options, `${lp} ${partKey} Q${qi + 1}`);
+        } else {
+          assert.ok(Array.isArray(q.expected) && q.expected.length > 0, `${lp} ${partKey} Q${qi + 1}: faltan expected`);
+          const foundAns = q.expected.some((ans) => expandNumericTokens(ans).some((v) => normJoined.includes(v)));
+          assert.ok(foundAns, `${lp} ${partKey} Q${qi + 1}: respuesta esperada no aparece en turns`);
+        }
+      });
+    }
+  });
 
   versions.forEach((spec, idx) => {
     const prefix = `${level}[${idx}] (${spec.title || "sin título"})`;
