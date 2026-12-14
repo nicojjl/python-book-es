@@ -3,13 +3,45 @@ import { expect, test } from "@playwright/test";
 async function answerPartFive(scope) {
   const questions = scope.locator(".exam-reading-question");
   await expect(questions).toHaveCount(6);
-  const answers = [2, 0, 3, 1, 2, 0];
+  const answers = await scope.locator("body").evaluate(() => window.ReadBookPartFive.C2[0].questions.map(question => question[2]));
   for (const [i, answer] of answers.entries()) {
     const radios = questions.nth(i).getByRole("radio");
     await expect(radios).toHaveCount(4);
     await radios.nth(answer).check();
   }
   await expect(scope.getByText("6 de 6 respondidas")).toBeVisible();
+}
+
+async function answerListening(page, level) {
+  const listening = await page.evaluate(level => window.ReadBookExamListening[level][0], level);
+  for (const extract of listening.extracts) {
+    await expect(page.getByRole("radio")).toHaveCount(extract.options.length);
+    await page.getByRole("radio").nth(extract.correct).check();
+    await page.getByRole("button", { name: "Siguiente" }).click();
+  }
+  for (const part of [listening.monologue, listening.dialogue, listening.interview]) {
+    const fields = page.locator("#exam-app fieldset");
+    await expect(fields).toHaveCount(part.questions.length);
+    for (const [index, question] of part.questions.entries()) {
+      const field = fields.nth(index);
+      if (question.type === "mc") await field.getByRole("radio").nth(question.correct).check();
+      else await field.getByRole("textbox").fill(question.expected[0]);
+    }
+    await page.getByRole("button", { name: "Siguiente" }).click();
+  }
+  return listening.extracts.length + listening.monologue.questions.length
+    + listening.dialogue.questions.length + listening.interview.questions.length;
+}
+
+async function finishProduction(page, count) {
+  for (let i = 0; i < count; i++) {
+    await page.getByRole("textbox").fill("A clear response to the current task.");
+    if (i < count - 1) await page.getByRole("button", { name: "Siguiente" }).click();
+  }
+  await page.getByRole("button", { name: "Entregar" }).click();
+  const rubric = page.locator("[data-exam-rubric]");
+  await expect(rubric).toHaveCount(count * 4);
+  for (const select of await rubric.all()) await select.selectOption("4");
 }
 
 test("La carpeta Cambridge abre práctica por destreza dentro del libro", async ({ page }) => {
@@ -62,7 +94,7 @@ test("El catálogo ofrece A, B y C en A1–C2", async ({ page }) => {
   await picker.getByLabel("Nivel").selectOption("A1");
   await picker.getByRole("button", { name: "Iniciar Versión A" }).click();
   await page.getByRole("button", { name: "Empezar certamen" }).click();
-  await expect(page.getByText("Pregunta 1 de 2")).toBeVisible();
+  await expect(page.getByText("Pregunta 1 de 8")).toBeVisible();
   await expect(page.getByRole("button", { name: /Escuchar audio/ })).toBeVisible();
   await page.getByRole("button", { name: "Volver al catálogo" }).click();
   await page.setViewportSize({ width: 390, height: 850 });
@@ -105,7 +137,8 @@ test("Un certamen C2 se reanuda, exige todas las tareas y guarda la revisión", 
   await page.getByRole("button", { name: "Empezar certamen" }).click();
   await page.getByRole("button", { name: "Entregar" }).click();
   await expect(page.getByRole("status")).toContainText("Completa todas");
-  await page.getByRole("radio", { name: /allaying/ }).check();
+  const spec = await page.evaluate(() => window.ReadBookExamBank.C2[0]);
+  await page.getByRole("radio").nth(spec.grammar[2]).check();
   await page.getByRole("button", { name: "Siguiente" }).click();
   await page.getByRole("textbox").fill("only");
   await page.reload();
@@ -122,16 +155,11 @@ test("Un certamen C2 se reanuda, exige todas las tareas y guarda la revisión", 
   await page.getByRole("button", { name: "Siguiente" }).click();
   await answerPartFive(page);
   await page.getByRole("button", { name: "Siguiente" }).click();
-  await page.getByRole("radio", { name: /remained unequal/ }).check();
-  await page.getByRole("button", { name: "Siguiente" }).click();
-  await page.getByRole("textbox").fill("professional workshops");
-  for (let i = 0; i < 5; i++) {
-    await page.getByRole("button", { name: "Siguiente" }).click();
-    await page.getByRole("textbox").fill("A response to the current task.");
-  }
+  const listeningCount = await answerListening(page, "C2");
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
-  await page.getByRole("button", { name: "Entregar" }).click();
-  await expect(page.getByText("12 de 12 respuestas objetivas correctas")).toBeVisible();
+  await finishProduction(page, spec.write.length + spec.speak.length);
+  const objectiveCount = 10 + listeningCount;
+  await expect(page.getByText(new RegExp(`${objectiveCount} de ${objectiveCount} respuestas objetivas correctas`))).toBeVisible();
   await page.getByRole("button", { name: "Confirmar revisión de Writing y Speaking" }).click();
   await expect(page.getByRole("status")).toHaveText("Versión completada.");
   await page.getByRole("button", { name: "Volver al catálogo" }).click();
@@ -156,18 +184,10 @@ test("Completa una versión B1 de principio a fin en simulacro completo y por de
   await page.getByRole("button", { name: "Siguiente" }).click();
   await page.getByRole("textbox").fill(spec.cloze[1].split("|")[0]);
   await page.getByRole("button", { name: "Siguiente" }).click();
-  await page.getByRole("radio").nth(spec.listen[3]).check();
-  await page.getByRole("button", { name: "Siguiente" }).click();
-  await page.getByRole("textbox").fill(spec.listen[5][0]);
-
-  const openCount = spec.write.length + spec.speak.length;
-  for (let i = 0; i < openCount; i++) {
-    await page.getByRole("button", { name: "Siguiente" }).click();
-    await page.getByRole("textbox").fill("A clear response to the B1 task.");
-  }
-
-  await page.getByRole("button", { name: "Entregar" }).click();
-  await expect(page.getByText("5 de 5 respuestas objetivas correctas")).toBeVisible();
+  const listeningCount = await answerListening(page, "B1");
+  await finishProduction(page, spec.write.length + spec.speak.length);
+  const objectiveCount = 3 + listeningCount;
+  await expect(page.getByText(new RegExp(`${objectiveCount} de ${objectiveCount} respuestas objetivas correctas`))).toBeVisible();
   await page.getByRole("button", { name: "Confirmar revisión de Writing y Speaking" }).click();
   await expect(page.getByRole("status")).toHaveText("Versión completada.");
   await page.getByRole("button", { name: "Volver al catálogo" }).click();
@@ -225,18 +245,10 @@ test("Completa una versión B2 de principio a fin en simulacro completo y por de
   await expect(page.getByText("6 de 6 respondidas")).toBeVisible();
   await page.getByRole("button", { name: "Siguiente" }).click();
 
-  await page.getByRole("radio").nth(spec.listen[3]).check();
-  await page.getByRole("button", { name: "Siguiente" }).click();
-  await page.getByRole("textbox").fill(spec.listen[5][0]);
-
-  const openCount = spec.write.length + spec.speak.length;
-  for (let i = 0; i < openCount; i++) {
-    await page.getByRole("button", { name: "Siguiente" }).click();
-    await page.getByRole("textbox").fill("A clear response to the B2 task.");
-  }
-
-  await page.getByRole("button", { name: "Entregar" }).click();
-  await expect(page.getByText("12 de 12 respuestas objetivas correctas")).toBeVisible();
+  const listeningCount = await answerListening(page, "B2");
+  await finishProduction(page, spec.write.length + spec.speak.length);
+  const objectiveCount = 10 + listeningCount;
+  await expect(page.getByText(new RegExp(`${objectiveCount} de ${objectiveCount} respuestas objetivas correctas`))).toBeVisible();
   await page.getByRole("button", { name: "Confirmar revisión de Writing y Speaking" }).click();
   await expect(page.getByRole("status")).toHaveText("Versión completada.");
   await page.getByRole("button", { name: "Volver al catálogo" }).click();
@@ -267,8 +279,7 @@ test("Completa una versión B2 de principio a fin en simulacro completo y por de
 
 test("Sincroniza dos pestañas abiertas y exige completar Parte 5 antes de entregar", async ({ context, page }) => {
   await page.goto("/ingles/examenes/index.html");
-  const spec = await page.evaluate(() => window.ReadBookExamBank.B2[0]);
-  const part5 = await page.evaluate(() => window.ReadBookPartFive.B2[0]);
+  const part5 = await page.evaluate(() => window.ReadBookPartFive.B2[1]);
 
   await page.getByRole("button", { name: /^Reading\b/ }).click();
   const picker = page.locator(".exam-picker");
