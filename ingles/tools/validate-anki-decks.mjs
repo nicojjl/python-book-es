@@ -4,10 +4,19 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "../..");
-const DEFAULT_FILES = [
-  "ingles/data/anki-a1-vocab.json",
-  "ingles/data/anki-a1-listening.json",
-];
+const LEVEL_ORDER = ["A1", "A2", "B1", "B2", "C1", "C2"];
+function discoverDeckFiles() {
+  const out = [];
+  for (const lvl of LEVEL_ORDER) {
+    const low = lvl.toLowerCase();
+    for (const kind of ["vocab", "listening"]) {
+      const rel = `ingles/data/anki-${low}-${kind}.json`;
+      if (fs.existsSync(path.join(ROOT, rel))) out.push(rel);
+    }
+  }
+  return out;
+}
+const DEFAULT_FILES = discoverDeckFiles();
 
 function normKey(s) {
   return String(s || "")
@@ -35,6 +44,7 @@ export function validateDeckObject(deck, options = {}) {
     allowPendingAudio = false,
     baseDir = path.join(ROOT, "ingles/anki"),
     seenGlobalGuids = new Set(),
+    priorLevelWords = new Map(),
   } = options;
 
   const errors = [];
@@ -102,7 +112,23 @@ export function validateDeckObject(deck, options = {}) {
         if (seenContent.has(key)) {
           errors.push(`${label} (${guid || "?"}): palabra duplicada "${card.word}"`);
         }
+        if (priorLevelWords.has(key)) {
+          const prevLvl = priorLevelWords.get(key);
+          if (prevLvl !== deck.level && !(card.newSense === true && String(card.senseNote || "").trim())) {
+            errors.push(`${label} (${guid || "?"}): "${card.word}" ya existe en ${prevLvl} (marca newSense: true y senseNote si es un sentido nuevo)`);
+          }
+        }
         seenContent.add(key);
+        if (!priorLevelWords.has(key)) {
+          priorLevelWords.set(key, deck.level);
+        }
+      }
+      if (deck.level === "C1" || deck.level === "C2") {
+        for (const cf of ["collocation", "register"]) {
+          if (!String(card[cf] || "").trim()) {
+            errors.push(`${label} (${guid || "?"}): en ${deck.level} falta campo obligatorio "${cf}"`);
+          }
+        }
       }
     } else if (deck.modelType === "listening") {
       for (const f of ["target", "translationEs", "audioRef"]) {
@@ -149,8 +175,9 @@ export function validateDeckObject(deck, options = {}) {
   return { ok: errors.length === 0, errors, warnings, count: deck.cards.length };
 }
 
-export function validateDeckFiles(files = DEFAULT_FILES, options = {}) {
+export function validateDeckFiles(files = discoverDeckFiles(), options = {}) {
   const seenGlobalGuids = new Set();
+  const priorLevelWords = new Map();
   const results = [];
   let allOk = true;
 
@@ -162,7 +189,7 @@ export function validateDeckFiles(files = DEFAULT_FILES, options = {}) {
       continue;
     }
     const data = JSON.parse(fs.readFileSync(abs, "utf8"));
-    const res = validateDeckObject(data, { ...options, seenGlobalGuids });
+    const res = validateDeckObject(data, { ...options, seenGlobalGuids, priorLevelWords });
     if (!res.ok) allOk = false;
     results.push({ file: rel, ...res });
   }

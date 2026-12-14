@@ -98,4 +98,53 @@ test("Detecta audio faltante cuando requireAudio es true y pasa cuando el archiv
   fs.rmSync(tmpDir, { recursive: true, force: true });
 });
 
-console.log(`✅ ${passed}/4 pruebas de validador de mazos Anki pasaron.`);
+
+test("Rechaza vocabulario repetido de niveles anteriores salvo que tenga sentido nuevo", () => {
+  const prior = new Map([["book", "A1"]]);
+  const repeated = {
+    schemaVersion: 1,
+    version: 1,
+    deckId: "deck:a2-test",
+    title: "A2 test",
+    level: "A2",
+    modelType: "basic",
+    author: "Test",
+    license: "CC BY 4.0",
+    cards: [{ guid: "x1", level: "A2", word: "book", meaningEs: "libro", example: "Read a book." }],
+  };
+  const r1 = validateDeckObject(repeated, { requireAudio: false, priorLevelWords: new Map(prior) });
+  assert.equal(r1.ok, false);
+  assert.ok(r1.errors.some((e) => e.includes("ya existe en A1")));
+
+  repeated.cards[0].meaningEs = "reservar";
+  repeated.cards[0].example = "We need to book a hotel room.";
+  repeated.cards[0].newSense = true;
+  repeated.cards[0].senseNote = "Verbo: hacer una reserva (en A1 es sustantivo: libro)";
+  const r2 = validateDeckObject(repeated, { requireAudio: false, priorLevelWords: new Map(prior) });
+  assert.equal(r2.ok, true);
+});
+
+test("Exige colocaciones y registro en niveles C1 y C2", () => {
+  const c1 = {
+    schemaVersion: 1,
+    version: 1,
+    deckId: "deck:c1-test",
+    title: "C1 test",
+    level: "C1",
+    modelType: "basic",
+    author: "Test",
+    license: "CC BY 4.0",
+    cards: [{ guid: "c1-1", level: "C1", word: "mitigate", meaningEs: "mitigar", example: "Policies to mitigate risk." }],
+  };
+  const r1 = validateDeckObject(c1, { requireAudio: false });
+  assert.equal(r1.ok, false);
+  assert.ok(r1.errors.some((e) => e.includes('"collocation"')));
+  assert.ok(r1.errors.some((e) => e.includes('"register"')));
+
+  c1.cards[0].collocation = "mitigate the impact / mitigate risk";
+  c1.cards[0].register = "formal / académico";
+  const r2 = validateDeckObject(c1, { requireAudio: false });
+  assert.equal(r2.ok, true);
+});
+
+console.log(`✅ ${passed}/6 pruebas de validador de mazos Anki pasaron.`);

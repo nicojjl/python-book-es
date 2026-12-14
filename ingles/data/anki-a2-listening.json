@@ -1,0 +1,433 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "deckId": "deck:a2-listening-40",
+  "title": "A2 · Listening cotidiano (40 tarjetas)",
+  "description": "Cuarenta frases de nivel A2 para escuchar sin texto previo y transcribir con contracciones y vocabulario cotidiano.",
+  "level": "A2",
+  "modelType": "listening",
+  "author": "Nicolás Silva de la Rivera / LibroInteractivo",
+  "license": "CC BY 4.0",
+  "createdAt": "2026-12-14",
+  "audioLicenseStatus": "pending_tts_approval",
+  "cards": [
+    {
+      "guid": "a2l-001",
+      "level": "A2",
+      "target": "Did you check the weather forecast before leaving?",
+      "acceptedAnswers": [
+        "Did you check the weather forecast before leaving?"
+      ],
+      "translationEs": "¿Revisaste el pronóstico del tiempo antes de salir?",
+      "audioRef": "../assets/audio/anki-a2-listening/a2l-001.mp3"
+    },
+    {
+      "guid": "a2l-002",
+      "level": "A2",
+      "target": "Our flight was delayed because of heavy fog.",
+      "acceptedAnswers": [
+        "Our flight was delayed because of heavy fog."
+      ],
+      "translationEs": "Nuestro vuelo se retrasó por la neblina espesa.",
+      "audioRef": "../assets/audio/anki-a2-listening/a2l-002.mp3"
+    },
+    {
+      "guid": "a2l-003",
+      "level": "A2",
+      "target": "I'm going to the pharmacy to pick up some medicine.",
+      "acceptedAnswers": [
+        "I'm going to the pharmacy to pick up some medicine.",
+        "I am going to the pharmacy to pick up some medicine."
+      ],
+      "translationEs": "Voy a la farmacia a retirar unos medicamentos.",
+      "audioRef": "../assets/audio/anki-a2-listening/a2l-003.mp3"
+    },
+    {
+      "guid": "a2l-004",
+      "level": "A2",
+      "target": "Could you explain that last step one more time?",
+      "acceptedAnswers": [
+        "Could you explain that last step one more time?"
+      ],
+      "translationEs": "¿Podrías explicar ese último paso una vez más?",
+      "audioRef": "../assets/audio/anki-a2-listening/a2l-004.mp3"
+    },
+    {
+      "guid": "a2l-005",
+      "level": "A2",
+      "target": "We've already booked a quiet room near the beach.",
+      "acceptedAnswers": [
+        "We've already booked a quiet room near the beach.",
+        "We have already booked a quiet room near the beach."
+      ],
+      "translationEs": "Ya reservamos una habitación tranquila cerca de la playa.",
+      "audioRef": "../assets/audio/anki-a2-listening/a2l-005.mp3"
+    },
+    {
+      "guid": "a2l-006",
+      "level": "A2",
+      "target": "He didn't remember to bring his passport to the airport.",
+      "acceptedAnswers": [
+        "He didn't remember to bring his passport to the airport.",
+        "He did not remember to bring his passport to the airport."
+      ],
+      "translationEs": "Él no recordó traer su pasaporte al aeropuerto.",
+      "audioRef": "../assets/audio/anki-a2-listening/a2l-006.mp3"
+    },
+    {
+      "guid": "a2l-007",
+      "level": "A2",
+      "target": "Let's take the subway because the avenue is crowded.",
+      "acceptedAnswers": [
+        "Let's take the subway because the avenue is crowded.",
+        "Let us take the subway because the avenue is crowded."
+      ],
+      "translationEs": "Tomemos el metro porque la avenida está llena de gente.",
+      "audioRef": "../assets/audio/anki-a2-listening/a2l-007.mp3"
+    },
+    {
+      "guid": "a2l-008",
+      "level": "A2",
+      "target": "How long does the train journey usually take?",
+      "acceptedAnswers": [
+        "How long does the train journey usually take?"
+      ],
+      "translationEs": "¿Cuánto dura por lo general el viaje en tren?",
+      "audioRef": "../assets/audio/anki-a2-listening/a2l-008.mp3"
+    },
+    {
+      "guid": "a2l-009",
+      "level": "A2",
+      "target": "She's still waiting for her colleague at the corner.",
+      "acceptedAnswers": [
+        "She's still waiting for her colleague at the corner.",
+        "She is still waiting for her colleague at the corner."
+      ],
+      "translationEs": "Ella todavía está esperando a su colega en la esquina.",
+      "audioRef": "../assets/audio/anki-a2-listening/a2l-009.mp3"
+    },
+    {
+      "guid": "a2l-010",
+      "level": "A2",
+      "target": "Can I borrow your dictionary for a few minutes?",
+      "acceptedAnswers": [
+        "Can I borrow your dictionary for a few minutes?"
+      ],
+      "translationEs": "¿Puedo pedirte prestado tu diccionario unos minutos?",
+      "audioRef": "../assets/audio/anki-a2-listening/a2l-010.mp3"
+    },
+    {
+      "guid": "a2l-011",
+      "level": "A2",
+      "target": "I'd rather stay home tonight because I'm really tired.",
+      "acceptedAnswers": [
+        "I'd rather stay home tonight because I'm really tired.",
+        "I would rather stay home tonight because I am really tired.",
+        "I'd rather stay home tonight because I am really tired."
+      ],
+      "translationEs": "Prefiero quedarme en casa esta noche porque estoy muy cansado.",
+      "audioRef": "../assets/audio/anki-a2-listening/a2l-011.mp3"
+    },
+    {
+      "guid": "a2l-012",
+      "level": "A2",
+      "target": "They spent the whole weekend cleaning the apartment.",
+      "acceptedAnswers": [
+        "They spent the whole weekend cleaning the apartment."
+      ],
+      "translationEs": "Pasaron todo el fin de semana limpiando el departamento.",
+      "audioRef": "../assets/audio/anki-a2-listening/a2l-012.mp3"
+    },
+    {
+      "guid": "a2l-013",
+      "level": "A2",
+      "target": "Don't forget to keep the receipt in your wallet.",
+      "acceptedAnswers": [
+        "Don't forget to keep the receipt in your wallet.",
+        "Do not forget to keep the receipt in your wallet."
+      ],
+      "translationEs": "No olvides guardar la boleta en tu billetera.",
+      "audioRef": "../assets/audio/anki-a2-listening/a2l-013.mp3"
+    },
+    {
+      "guid": "a2l-014",
+      "level": "A2",
+      "target": "This jacket is comfortable, though it's a bit expensive.",
+      "acceptedAnswers": [
+        "This jacket is comfortable, though it's a bit expensive.",
+        "This jacket is comfortable, though it is a bit expensive."
+      ],
+      "translationEs": "Esta chaqueta es cómoda, aunque es un poco cara.",
+      "audioRef": "../assets/audio/anki-a2-listening/a2l-014.mp3"
+    },
+    {
+      "guid": "a2l-015",
+      "level": "A2",
+      "target": "We're planning to visit the history museum on Sunday.",
+      "acceptedAnswers": [
+        "We're planning to visit the history museum on Sunday.",
+        "We are planning to visit the history museum on Sunday."
+      ],
+      "translationEs": "Estamos planeando visitar el museo de historia el domingo.",
+      "audioRef": "../assets/audio/anki-a2-listening/a2l-015.mp3"
+    },
+    {
+      "guid": "a2l-016",
+      "level": "A2",
+      "target": "Walk across the bridge and turn right at the library.",
+      "acceptedAnswers": [
+        "Walk across the bridge and turn right at the library."
+      ],
+      "translationEs": "Cruza el puente y dobla a la derecha en la biblioteca.",
+      "audioRef": "../assets/audio/anki-a2-listening/a2l-016.mp3"
+    },
+    {
+      "guid": "a2l-017",
+      "level": "A2",
+      "target": "My dentist appointment was moved to next Tuesday.",
+      "acceptedAnswers": [
+        "My dentist appointment was moved to next Tuesday."
+      ],
+      "translationEs": "Mi cita con el dentista se movió para el próximo martes.",
+      "audioRef": "../assets/audio/anki-a2-listening/a2l-017.mp3"
+    },
+    {
+      "guid": "a2l-018",
+      "level": "A2",
+      "target": "Do you prefer paying in cash or by credit card?",
+      "acceptedAnswers": [
+        "Do you prefer paying in cash or by credit card?"
+      ],
+      "translationEs": "¿Prefieres pagar en efectivo o con tarjeta de crédito?",
+      "audioRef": "../assets/audio/anki-a2-listening/a2l-018.mp3"
+    },
+    {
+      "guid": "a2l-019",
+      "level": "A2",
+      "target": "The children enjoyed playing in the snow all afternoon.",
+      "acceptedAnswers": [
+        "The children enjoyed playing in the snow all afternoon."
+      ],
+      "translationEs": "Los niños disfrutaron jugando en la nieve toda la tarde.",
+      "audioRef": "../assets/audio/anki-a2-listening/a2l-019.mp3"
+    },
+    {
+      "guid": "a2l-020",
+      "level": "A2",
+      "target": "I'll lend you my umbrella so you don't get wet.",
+      "acceptedAnswers": [
+        "I'll lend you my umbrella so you don't get wet.",
+        "I will lend you my umbrella so you do not get wet.",
+        "I'll lend you my umbrella so you do not get wet."
+      ],
+      "translationEs": "Te prestaré mi paraguas para que no te mojes.",
+      "audioRef": "../assets/audio/anki-a2-listening/a2l-020.mp3"
+    },
+    {
+      "guid": "a2l-021",
+      "level": "A2",
+      "target": "Sometimes I listen to short stories during my commute.",
+      "acceptedAnswers": [
+        "Sometimes I listen to short stories during my commute."
+      ],
+      "translationEs": "A veces escucho cuentos cortos durante mi trayecto.",
+      "audioRef": "../assets/audio/anki-a2-listening/a2l-021.mp3"
+    },
+    {
+      "guid": "a2l-022",
+      "level": "A2",
+      "target": "Please put the fresh milk back inside the fridge.",
+      "acceptedAnswers": [
+        "Please put the fresh milk back inside the fridge."
+      ],
+      "translationEs": "Por favor, vuelve a guardar la leche fresca en el refrigerador.",
+      "audioRef": "../assets/audio/anki-a2-listening/a2l-022.mp3"
+    },
+    {
+      "guid": "a2l-023",
+      "level": "A2",
+      "target": "We couldn't find a cheaper hotel near the center.",
+      "acceptedAnswers": [
+        "We couldn't find a cheaper hotel near the center.",
+        "We could not find a cheaper hotel near the center."
+      ],
+      "translationEs": "No pudimos encontrar un hotel más barato cerca del centro.",
+      "audioRef": "../assets/audio/anki-a2-listening/a2l-023.mp3"
+    },
+    {
+      "guid": "a2l-024",
+      "level": "A2",
+      "target": "Learning from mistakes helps you speak with more confidence.",
+      "acceptedAnswers": [
+        "Learning from mistakes helps you speak with more confidence."
+      ],
+      "translationEs": "Aprender de los errores te ayuda a hablar con más confianza.",
+      "audioRef": "../assets/audio/anki-a2-listening/a2l-024.mp3"
+    },
+    {
+      "guid": "a2l-025",
+      "level": "A2",
+      "target": "The reading room is much quieter than the café.",
+      "acceptedAnswers": [
+        "The reading room is much quieter than the café.",
+        "The reading room is much quieter than the cafe."
+      ],
+      "translationEs": "La sala de lectura es mucho más silenciosa que la cafetería.",
+      "audioRef": "../assets/audio/anki-a2-listening/a2l-025.mp3"
+    },
+    {
+      "guid": "a2l-026",
+      "level": "A2",
+      "target": "Are you free to practice the dialogue together tomorrow?",
+      "acceptedAnswers": [
+        "Are you free to practice the dialogue together tomorrow?"
+      ],
+      "translationEs": "¿Tienes tiempo para practicar el diálogo juntos mañana?",
+      "audioRef": "../assets/audio/anki-a2-listening/a2l-026.mp3"
+    },
+    {
+      "guid": "a2l-027",
+      "level": "A2",
+      "target": "He fixed the broken chair in less than twenty minutes.",
+      "acceptedAnswers": [
+        "He fixed the broken chair in less than twenty minutes.",
+        "He fixed the broken chair in less than 20 minutes."
+      ],
+      "translationEs": "Él arregló la silla rota en menos de veinte minutos.",
+      "audioRef": "../assets/audio/anki-a2-listening/a2l-027.mp3"
+    },
+    {
+      "guid": "a2l-028",
+      "level": "A2",
+      "target": "Bring warm clothes because it gets windy near the river.",
+      "acceptedAnswers": [
+        "Bring warm clothes because it gets windy near the river."
+      ],
+      "translationEs": "Trae ropa abrigada porque corre viento cerca del río.",
+      "audioRef": "../assets/audio/anki-a2-listening/a2l-028.mp3"
+    },
+    {
+      "guid": "a2l-029",
+      "level": "A2",
+      "target": "I left a message on your phone earlier this morning.",
+      "acceptedAnswers": [
+        "I left a message on your phone earlier this morning."
+      ],
+      "translationEs": "Dejé un mensaje en tu teléfono más temprano esta mañana.",
+      "audioRef": "../assets/audio/anki-a2-listening/a2l-029.mp3"
+    },
+    {
+      "guid": "a2l-030",
+      "level": "A2",
+      "target": "Which restaurant did you choose for your birthday dinner?",
+      "acceptedAnswers": [
+        "Which restaurant did you choose for your birthday dinner?"
+      ],
+      "translationEs": "¿Qué restaurante elegiste para tu cena de cumpleaños?",
+      "audioRef": "../assets/audio/anki-a2-listening/a2l-030.mp3"
+    },
+    {
+      "guid": "a2l-031",
+      "level": "A2",
+      "target": "We arrived early enough to get seats near the front.",
+      "acceptedAnswers": [
+        "We arrived early enough to get seats near the front."
+      ],
+      "translationEs": "Llegamos lo suficientemente temprano para conseguir asientos adelante.",
+      "audioRef": "../assets/audio/anki-a2-listening/a2l-031.mp3"
+    },
+    {
+      "guid": "a2l-032",
+      "level": "A2",
+      "target": "She's saving money to travel abroad next summer.",
+      "acceptedAnswers": [
+        "She's saving money to travel abroad next summer.",
+        "She is saving money to travel abroad next summer."
+      ],
+      "translationEs": "Ella está ahorrando dinero para viajar al extranjero el próximo verano.",
+      "audioRef": "../assets/audio/anki-a2-listening/a2l-032.mp3"
+    },
+    {
+      "guid": "a2l-033",
+      "level": "A2",
+      "target": "Wash the vegetables well before preparing the soup.",
+      "acceptedAnswers": [
+        "Wash the vegetables well before preparing the soup."
+      ],
+      "translationEs": "Lava bien las verduras antes de preparar la sopa.",
+      "audioRef": "../assets/audio/anki-a2-listening/a2l-033.mp3"
+    },
+    {
+      "guid": "a2l-034",
+      "level": "A2",
+      "target": "There wasn't much traffic on the highway after eight.",
+      "acceptedAnswers": [
+        "There wasn't much traffic on the highway after eight.",
+        "There was not much traffic on the highway after 8.",
+        "There wasn't much traffic on the highway after 8."
+      ],
+      "translationEs": "No había mucho tráfico en la autopista después de las ocho.",
+      "audioRef": "../assets/audio/anki-a2-listening/a2l-034.mp3"
+    },
+    {
+      "guid": "a2l-035",
+      "level": "A2",
+      "target": "Would you mind sharing your class notes with me?",
+      "acceptedAnswers": [
+        "Would you mind sharing your class notes with me?"
+      ],
+      "translationEs": "¿Te molestaría compartir tus apuntes de clase conmigo?",
+      "audioRef": "../assets/audio/anki-a2-listening/a2l-035.mp3"
+    },
+    {
+      "guid": "a2l-036",
+      "level": "A2",
+      "target": "The biology exam was easier than we had expected.",
+      "acceptedAnswers": [
+        "The biology exam was easier than we had expected."
+      ],
+      "translationEs": "El examen de biología estuvo más fácil de lo que esperábamos.",
+      "audioRef": "../assets/audio/anki-a2-listening/a2l-036.mp3"
+    },
+    {
+      "guid": "a2l-037",
+      "level": "A2",
+      "target": "Put your luggage in the trunk before we leave.",
+      "acceptedAnswers": [
+        "Put your luggage in the trunk before we leave."
+      ],
+      "translationEs": "Pon tu equipaje en la maletera antes de que salgamos.",
+      "audioRef": "../assets/audio/anki-a2-listening/a2l-037.mp3"
+    },
+    {
+      "guid": "a2l-038",
+      "level": "A2",
+      "target": "I usually drink herbal tea when I have a headache.",
+      "acceptedAnswers": [
+        "I usually drink herbal tea when I have a headache."
+      ],
+      "translationEs": "Por lo general tomo té de hierbas cuando tengo dolor de cabeza.",
+      "audioRef": "../assets/audio/anki-a2-listening/a2l-038.mp3"
+    },
+    {
+      "guid": "a2l-039",
+      "level": "A2",
+      "target": "Every neighborhood here has its own weekend market.",
+      "acceptedAnswers": [
+        "Every neighborhood here has its own weekend market."
+      ],
+      "translationEs": "Cada barrio aquí tiene su propia feria de fin de semana.",
+      "audioRef": "../assets/audio/anki-a2-listening/a2l-039.mp3"
+    },
+    {
+      "guid": "a2l-040",
+      "level": "A2",
+      "target": "Thank you for teaching me how to cook this dish.",
+      "acceptedAnswers": [
+        "Thank you for teaching me how to cook this dish."
+      ],
+      "translationEs": "Gracias por enseñarme a cocinar este plato.",
+      "audioRef": "../assets/audio/anki-a2-listening/a2l-040.mp3"
+    }
+  ]
+}

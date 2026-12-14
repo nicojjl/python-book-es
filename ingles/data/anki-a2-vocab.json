@@ -1,0 +1,714 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "deckId": "deck:a2-vocab-100",
+  "title": "A2 · Vocabulario cotidiano (100 tarjetas)",
+  "description": "Cien palabras y expresiones de nivel A2 sobre viajes, rutina, clima, compras y verbos frecuentes, sin repetir vocabulario de A1.",
+  "level": "A2",
+  "modelType": "basic",
+  "author": "Nicolás Silva de la Rivera / LibroInteractivo",
+  "license": "CC BY 4.0",
+  "createdAt": "2026-12-14",
+  "cards": [
+    {
+      "guid": "a2v-001",
+      "level": "A2",
+      "word": "airport",
+      "meaningEs": "aeropuerto",
+      "example": "We arrived at the airport two hours before the flight."
+    },
+    {
+      "guid": "a2v-002",
+      "level": "A2",
+      "word": "flight",
+      "meaningEs": "vuelo",
+      "example": "Our flight to Madrid leaves at noon."
+    },
+    {
+      "guid": "a2v-003",
+      "level": "A2",
+      "word": "luggage",
+      "meaningEs": "equipaje",
+      "example": "Please keep your luggage next to your seat."
+    },
+    {
+      "guid": "a2v-004",
+      "level": "A2",
+      "word": "passport",
+      "meaningEs": "pasaporte",
+      "example": "Do not forget to bring your passport."
+    },
+    {
+      "guid": "a2v-005",
+      "level": "A2",
+      "word": "bridge",
+      "meaningEs": "puente",
+      "example": "Walk across the bridge to reach the museum."
+    },
+    {
+      "guid": "a2v-006",
+      "level": "A2",
+      "word": "corner",
+      "meaningEs": "esquina",
+      "example": "There is a bakery on the corner of the street."
+    },
+    {
+      "guid": "a2v-007",
+      "level": "A2",
+      "word": "traffic",
+      "meaningEs": "tráfico",
+      "example": "Heavy traffic made us ten minutes late."
+    },
+    {
+      "guid": "a2v-008",
+      "level": "A2",
+      "word": "subway",
+      "meaningEs": "metro / subterráneo",
+      "example": "Taking the subway is faster than driving."
+    },
+    {
+      "guid": "a2v-009",
+      "level": "A2",
+      "word": "journey",
+      "meaningEs": "viaje / trayecto",
+      "example": "The train journey along the coast was relaxing."
+    },
+    {
+      "guid": "a2v-010",
+      "level": "A2",
+      "word": "passenger",
+      "meaningEs": "pasajero / pasajera",
+      "example": "Every passenger must wear a seat belt."
+    },
+    {
+      "guid": "a2v-011",
+      "level": "A2",
+      "word": "neighborhood",
+      "meaningEs": "vecindario / barrio",
+      "example": "Our neighborhood has two parks and a library."
+    },
+    {
+      "guid": "a2v-012",
+      "level": "A2",
+      "word": "library",
+      "meaningEs": "biblioteca",
+      "example": "I borrow two English novels from the library every month."
+    },
+    {
+      "guid": "a2v-013",
+      "level": "A2",
+      "word": "museum",
+      "meaningEs": "museo",
+      "example": "The history museum is free on Sunday mornings."
+    },
+    {
+      "guid": "a2v-014",
+      "level": "A2",
+      "word": "pharmacy",
+      "meaningEs": "farmacia",
+      "example": "She went to the pharmacy to buy medicine."
+    },
+    {
+      "guid": "a2v-015",
+      "level": "A2",
+      "word": "restaurant",
+      "meaningEs": "restaurante",
+      "example": "Let us try that new Italian restaurant tonight."
+    },
+    {
+      "guid": "a2v-016",
+      "level": "A2",
+      "word": "schedule",
+      "meaningEs": "horario / agenda",
+      "example": "Check your schedule before booking the meeting."
+    },
+    {
+      "guid": "a2v-017",
+      "level": "A2",
+      "word": "meeting",
+      "meaningEs": "reunión",
+      "example": "We have a short team meeting at nine."
+    },
+    {
+      "guid": "a2v-018",
+      "level": "A2",
+      "word": "office",
+      "meaningEs": "oficina",
+      "example": "He works in a bright office downtown."
+    },
+    {
+      "guid": "a2v-019",
+      "level": "A2",
+      "word": "colleague",
+      "meaningEs": "colega / compañero de trabajo",
+      "example": "My colleague helped me finish the report."
+    },
+    {
+      "guid": "a2v-020",
+      "level": "A2",
+      "word": "homework",
+      "meaningEs": "tarea escolar",
+      "example": "Finish your homework before watching television."
+    },
+    {
+      "guid": "a2v-021",
+      "level": "A2",
+      "word": "exam",
+      "meaningEs": "examen",
+      "example": "She studied all weekend for the biology exam."
+    },
+    {
+      "guid": "a2v-022",
+      "level": "A2",
+      "word": "notebook",
+      "meaningEs": "cuaderno",
+      "example": "Write the new verbs in your notebook."
+    },
+    {
+      "guid": "a2v-023",
+      "level": "A2",
+      "word": "dictionary",
+      "meaningEs": "diccionario",
+      "example": "Use a dictionary when you see an unfamiliar word."
+    },
+    {
+      "guid": "a2v-024",
+      "level": "A2",
+      "word": "mistake",
+      "meaningEs": "error / equivocación",
+      "example": "Making a mistake is normal when learning."
+    },
+    {
+      "guid": "a2v-025",
+      "level": "A2",
+      "word": "practice",
+      "meaningEs": "práctica / practicar",
+      "example": "Daily practice improves your pronunciation."
+    },
+    {
+      "guid": "a2v-026",
+      "level": "A2",
+      "word": "hobby",
+      "meaningEs": "pasatiempo",
+      "example": "Photography is my favorite weekend hobby."
+    },
+    {
+      "guid": "a2v-027",
+      "level": "A2",
+      "word": "weekend",
+      "meaningEs": "fin de semana",
+      "example": "We usually visit our grandparents on the weekend."
+    },
+    {
+      "guid": "a2v-028",
+      "level": "A2",
+      "word": "holiday",
+      "meaningEs": "feriado / vacaciones",
+      "example": "Are you traveling anywhere during the summer holiday?"
+    },
+    {
+      "guid": "a2v-029",
+      "level": "A2",
+      "word": "appointment",
+      "meaningEs": "cita (médica o formal)",
+      "example": "I have a dentist appointment at four o'clock."
+    },
+    {
+      "guid": "a2v-030",
+      "level": "A2",
+      "word": "message",
+      "meaningEs": "mensaje",
+      "example": "Leave a voice message if I do not answer."
+    },
+    {
+      "guid": "a2v-031",
+      "level": "A2",
+      "word": "weather",
+      "meaningEs": "clima / tiempo",
+      "example": "The weather forecast says it will rain tomorrow."
+    },
+    {
+      "guid": "a2v-032",
+      "level": "A2",
+      "word": "rain",
+      "meaningEs": "lluvia / llover",
+      "example": "Take an umbrella because the rain is getting stronger."
+    },
+    {
+      "guid": "a2v-033",
+      "level": "A2",
+      "word": "wind",
+      "meaningEs": "viento",
+      "example": "A cold wind blew from the mountains."
+    },
+    {
+      "guid": "a2v-034",
+      "level": "A2",
+      "word": "cloud",
+      "meaningEs": "nube",
+      "example": "Dark clouds covered the sky before the storm."
+    },
+    {
+      "guid": "a2v-035",
+      "level": "A2",
+      "word": "snow",
+      "meaningEs": "nieve",
+      "example": "Children love playing in the snow in winter."
+    },
+    {
+      "guid": "a2v-036",
+      "level": "A2",
+      "word": "season",
+      "meaningEs": "estación del año",
+      "example": "Spring is my favorite season because of the flowers."
+    },
+    {
+      "guid": "a2v-037",
+      "level": "A2",
+      "word": "mountain",
+      "meaningEs": "montaña",
+      "example": "They hiked up the mountain early in the morning."
+    },
+    {
+      "guid": "a2v-038",
+      "level": "A2",
+      "word": "river",
+      "meaningEs": "río",
+      "example": "A clean river runs behind the village."
+    },
+    {
+      "guid": "a2v-039",
+      "level": "A2",
+      "word": "forest",
+      "meaningEs": "bosque",
+      "example": "We saw several birds walking through the forest."
+    },
+    {
+      "guid": "a2v-040",
+      "level": "A2",
+      "word": "health",
+      "meaningEs": "salud",
+      "example": "Regular exercise is essential for good health."
+    },
+    {
+      "guid": "a2v-041",
+      "level": "A2",
+      "word": "medicine",
+      "meaningEs": "medicina / remedio",
+      "example": "Take this medicine after eating."
+    },
+    {
+      "guid": "a2v-042",
+      "level": "A2",
+      "word": "headache",
+      "meaningEs": "dolor de cabeza",
+      "example": "I drank water and rested because of a headache."
+    },
+    {
+      "guid": "a2v-043",
+      "level": "A2",
+      "word": "tired",
+      "meaningEs": "cansado / cansada",
+      "example": "She felt tired after working ten hours."
+    },
+    {
+      "guid": "a2v-044",
+      "level": "A2",
+      "word": "hungry",
+      "meaningEs": "con hambre",
+      "example": "Let us cook pasta because everyone is hungry."
+    },
+    {
+      "guid": "a2v-045",
+      "level": "A2",
+      "word": "thirsty",
+      "meaningEs": "con sed",
+      "example": "After running, I was very thirsty."
+    },
+    {
+      "guid": "a2v-046",
+      "level": "A2",
+      "word": "price",
+      "meaningEs": "precio",
+      "example": "The price of fresh fruit is lower in summer."
+    },
+    {
+      "guid": "a2v-047",
+      "level": "A2",
+      "word": "cheap",
+      "meaningEs": "barato / económica",
+      "example": "We found a cheap hotel near the beach."
+    },
+    {
+      "guid": "a2v-048",
+      "level": "A2",
+      "word": "expensive",
+      "meaningEs": "caro / costoso",
+      "example": "That leather jacket is too expensive for me."
+    },
+    {
+      "guid": "a2v-049",
+      "level": "A2",
+      "word": "receipt",
+      "meaningEs": "boleta / recibo",
+      "example": "Keep the receipt in case you need to exchange it."
+    },
+    {
+      "guid": "a2v-050",
+      "level": "A2",
+      "word": "wallet",
+      "meaningEs": "billetera",
+      "example": "He checked his wallet for some coins."
+    },
+    {
+      "guid": "a2v-051",
+      "level": "A2",
+      "word": "cash",
+      "meaningEs": "efectivo",
+      "example": "This small café only accepts cash."
+    },
+    {
+      "guid": "a2v-052",
+      "level": "A2",
+      "word": "credit card",
+      "meaningEs": "tarjeta de crédito",
+      "example": "Can I pay with a credit card here?"
+    },
+    {
+      "guid": "a2v-053",
+      "level": "A2",
+      "word": "clothes",
+      "meaningEs": "ropa",
+      "example": "Pack warm clothes for the trip south."
+    },
+    {
+      "guid": "a2v-054",
+      "level": "A2",
+      "word": "jacket",
+      "meaningEs": "chaqueta",
+      "example": "Put on your jacket before going outside."
+    },
+    {
+      "guid": "a2v-055",
+      "level": "A2",
+      "word": "shoes",
+      "meaningEs": "zapatos",
+      "example": "These running shoes are very comfortable."
+    },
+    {
+      "guid": "a2v-056",
+      "level": "A2",
+      "word": "apartment",
+      "meaningEs": "departamento / piso",
+      "example": "They rented a quiet apartment on the third floor."
+    },
+    {
+      "guid": "a2v-057",
+      "level": "A2",
+      "word": "furniture",
+      "meaningEs": "muebles",
+      "example": "We bought simple wooden furniture for the living room."
+    },
+    {
+      "guid": "a2v-058",
+      "level": "A2",
+      "word": "fridge",
+      "meaningEs": "refrigerador / nevera",
+      "example": "Put the yogurt back in the fridge."
+    },
+    {
+      "guid": "a2v-059",
+      "level": "A2",
+      "word": "mirror",
+      "meaningEs": "espejo",
+      "example": "There is a round mirror above the sink."
+    },
+    {
+      "guid": "a2v-060",
+      "level": "A2",
+      "word": "towel",
+      "meaningEs": "toalla",
+      "example": "Please bring a clean towel to the pool."
+    },
+    {
+      "guid": "a2v-061",
+      "level": "A2",
+      "word": "arrive",
+      "meaningEs": "llegar",
+      "example": "What time does the bus arrive at the terminal?"
+    },
+    {
+      "guid": "a2v-062",
+      "level": "A2",
+      "word": "leave",
+      "meaningEs": "salir / irse / dejar",
+      "example": "We need to leave home at seven sharp."
+    },
+    {
+      "guid": "a2v-063",
+      "level": "A2",
+      "word": "travel",
+      "meaningEs": "viajar",
+      "example": "She hopes to travel around South America next year."
+    },
+    {
+      "guid": "a2v-064",
+      "level": "A2",
+      "word": "visit",
+      "meaningEs": "visitar",
+      "example": "We will visit our cousins this Saturday."
+    },
+    {
+      "guid": "a2v-065",
+      "level": "A2",
+      "word": "invite",
+      "meaningEs": "invitar",
+      "example": "Let us invite Marta to the barbecue."
+    },
+    {
+      "guid": "a2v-066",
+      "level": "A2",
+      "word": "borrow",
+      "meaningEs": "pedir prestado",
+      "example": "May I borrow your charger for ten minutes?"
+    },
+    {
+      "guid": "a2v-067",
+      "level": "A2",
+      "word": "lend",
+      "meaningEs": "prestar",
+      "example": "Can you lend me a pencil for the test?"
+    },
+    {
+      "guid": "a2v-068",
+      "level": "A2",
+      "word": "choose",
+      "meaningEs": "elegir",
+      "example": "You can choose between tea or orange juice."
+    },
+    {
+      "guid": "a2v-069",
+      "level": "A2",
+      "word": "decide",
+      "meaningEs": "decidir",
+      "example": "We need to decide where to stay tonight."
+    },
+    {
+      "guid": "a2v-070",
+      "level": "A2",
+      "word": "explain",
+      "meaningEs": "explicar",
+      "example": "Could you explain that grammar rule again?"
+    },
+    {
+      "guid": "a2v-071",
+      "level": "A2",
+      "word": "remember",
+      "meaningEs": "recordar",
+      "example": "I cannot remember where I parked the bicycle."
+    },
+    {
+      "guid": "a2v-072",
+      "level": "A2",
+      "word": "forget",
+      "meaningEs": "olvidar",
+      "example": "Do not forget to lock the back door."
+    },
+    {
+      "guid": "a2v-073",
+      "level": "A2",
+      "word": "learn",
+      "meaningEs": "aprender",
+      "example": "He wants to learn how to cook Thai food."
+    },
+    {
+      "guid": "a2v-074",
+      "level": "A2",
+      "word": "teach",
+      "meaningEs": "enseñar",
+      "example": "My sister will teach me to play the guitar."
+    },
+    {
+      "guid": "a2v-075",
+      "level": "A2",
+      "word": "spend",
+      "meaningEs": "gastar / pasar (tiempo)",
+      "example": "We spend two hours studying every evening."
+    },
+    {
+      "guid": "a2v-076",
+      "level": "A2",
+      "word": "save",
+      "meaningEs": "ahorrar / guardar",
+      "example": "I try to save part of my salary each month."
+    },
+    {
+      "guid": "a2v-077",
+      "level": "A2",
+      "word": "fix",
+      "meaningEs": "arreglar / reparar",
+      "example": "Can you fix the broken handle on the cupboard?"
+    },
+    {
+      "guid": "a2v-078",
+      "level": "A2",
+      "word": "clean",
+      "meaningEs": "limpiar",
+      "example": "We clean the kitchen right after dinner."
+    },
+    {
+      "guid": "a2v-079",
+      "level": "A2",
+      "word": "wash",
+      "meaningEs": "lavar",
+      "example": "Wash your hands before preparing the salad."
+    },
+    {
+      "guid": "a2v-080",
+      "level": "A2",
+      "word": "cook",
+      "meaningEs": "cocinar",
+      "example": "I learned to cook vegetable soup last winter."
+    },
+    {
+      "guid": "a2v-081",
+      "level": "A2",
+      "word": "wait",
+      "meaningEs": "esperar",
+      "example": "Wait here while I buy the museum tickets."
+    },
+    {
+      "guid": "a2v-082",
+      "level": "A2",
+      "word": "stay",
+      "meaningEs": "quedarse / alojarse",
+      "example": "We decided to stay one more night in Valparaíso."
+    },
+    {
+      "guid": "a2v-083",
+      "level": "A2",
+      "word": "enjoy",
+      "meaningEs": "disfrutar",
+      "example": "Did you enjoy the concert last night?"
+    },
+    {
+      "guid": "a2v-084",
+      "level": "A2",
+      "word": "prepare",
+      "meaningEs": "preparar",
+      "example": "Let us prepare snacks for the road trip."
+    },
+    {
+      "guid": "a2v-085",
+      "level": "A2",
+      "word": "share",
+      "meaningEs": "compartir",
+      "example": "They always share their notes with classmates."
+    },
+    {
+      "guid": "a2v-086",
+      "level": "A2",
+      "word": "early",
+      "meaningEs": "temprano",
+      "example": "If we wake up early, we will avoid the crowd."
+    },
+    {
+      "guid": "a2v-087",
+      "level": "A2",
+      "word": "late",
+      "meaningEs": "tarde (con retraso)",
+      "example": "Sorry I am late; the train stopped for ten minutes."
+    },
+    {
+      "guid": "a2v-088",
+      "level": "A2",
+      "word": "soon",
+      "meaningEs": "pronto",
+      "example": "The package should arrive soon."
+    },
+    {
+      "guid": "a2v-089",
+      "level": "A2",
+      "word": "already",
+      "meaningEs": "ya",
+      "example": "I have already finished reading that chapter."
+    },
+    {
+      "guid": "a2v-090",
+      "level": "A2",
+      "word": "still",
+      "meaningEs": "todavía / aún",
+      "example": "She is still waiting for the email reply."
+    },
+    {
+      "guid": "a2v-091",
+      "level": "A2",
+      "word": "usually",
+      "meaningEs": "usualmente / por lo general",
+      "example": "We usually walk to the market on Saturdays."
+    },
+    {
+      "guid": "a2v-092",
+      "level": "A2",
+      "word": "sometimes",
+      "meaningEs": "a veces",
+      "example": "Sometimes I listen to podcasts on the bus."
+    },
+    {
+      "guid": "a2v-093",
+      "level": "A2",
+      "word": "quiet",
+      "meaningEs": "tranquilo / silencioso",
+      "example": "The reading room is very quiet in the morning."
+    },
+    {
+      "guid": "a2v-094",
+      "level": "A2",
+      "word": "noisy",
+      "meaningEs": "ruidoso / ruidosa",
+      "example": "The avenue outside is too noisy at night."
+    },
+    {
+      "guid": "a2v-095",
+      "level": "A2",
+      "word": "crowded",
+      "meaningEs": "lleno de gente / concurrido",
+      "example": "The subway is crowded at eight in the morning."
+    },
+    {
+      "guid": "a2v-096",
+      "level": "A2",
+      "word": "comfortable",
+      "meaningEs": "cómodo / cómoda",
+      "example": "This armchair is really comfortable for reading."
+    },
+    {
+      "guid": "a2v-097",
+      "level": "A2",
+      "word": "difficult",
+      "meaningEs": "difícil",
+      "example": "The listening section was more difficult than I expected."
+    },
+    {
+      "guid": "a2v-098",
+      "level": "A2",
+      "word": "important",
+      "meaningEs": "importante",
+      "example": "Drinking enough water is important during summer."
+    },
+    {
+      "guid": "a2v-099",
+      "level": "A2",
+      "word": "different",
+      "meaningEs": "diferente / distinto",
+      "example": "Each region has a different style of music."
+    },
+    {
+      "guid": "a2v-100",
+      "level": "A2",
+      "word": "together",
+      "meaningEs": "juntos / juntas",
+      "example": "Let us practice the dialogue together."
+    }
+  ]
+}
