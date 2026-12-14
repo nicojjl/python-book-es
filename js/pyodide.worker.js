@@ -422,6 +422,18 @@ def _analyze(source, checks_json):
             ok = (not chk["requireKwArgs"]) or has_kw_args
         elif "requireDefaultArgs" in chk:
             ok = (not chk["requireDefaultArgs"]) or has_default_args
+        elif "requireCallSignatures" in chk:
+            ok = all(
+                any(
+                    isinstance(node, ast.Call)
+                    and isinstance(node.func, ast.Name)
+                    and node.func.id == signature["name"]
+                    and sum(not isinstance(arg, ast.Starred) for arg in node.args) >= signature.get("minArgs", 0)
+                    and set(signature.get("keywords", [])).issubset(keyword.arg for keyword in node.keywords)
+                    for node in ast.walk(tree)
+                )
+                for signature in chk["requireCallSignatures"]
+            )
         elif "requireKeywordCall" in chk:
             ok = (not chk["requireKeywordCall"]) or has_keyword_call
         elif "requireDocstring" in chk:

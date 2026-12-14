@@ -28,6 +28,7 @@ window.BOOK_EXERCISES = {
       {"label": "Caso borde: exactamente 2 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["1. Hervir el agua", "2. Servir el té caliente"], "hidden": true}
     ],
     astChecks: [
+      { requireCallSignatures: [{ name: "print", minArgs: 2 }], message: "Usa los argumentos de print() que pide el enunciado." },
       { requireCalls: ["print"], message: "Usa la función `print()`." },
       { forbidHardcoded: ["2. Servir el té caliente"], message: "Pasa `\"2.\"` y `\"Servir el té caliente\"` como dos argumentos separados por coma." }
     ]
@@ -58,6 +59,7 @@ window.BOOK_EXERCISES = {
       {"label": "Caso borde: exactamente 3 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["1. Subir en Plaza Sotomayor", "2. Pagar el pasaje", "3. Bajar en Cerro Alegre"], "hidden": true}
     ],
     astChecks: [
+      { requireCallSignatures: [{ name: "print", minArgs: 2 }], message: "Usa los argumentos de print() que pide el enunciado." },
       { requireCalls: ["print"], message: "Usa `print()` para mostrar cada paso." },
       { forbidHardcoded: ["3. Bajar en Cerro Alegre"], message: "Mantén dos argumentos separados por coma en la tercera línea." }
     ]
@@ -305,6 +307,7 @@ window.BOOK_EXERCISES = {
       {"label": "Caso borde: exactamente 2 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["Farmacia del Barrio", "Turno confirmado para: María y Matías"], "hidden": true}
     ],
     astChecks: [
+      { requireCallSignatures: [{ name: "print", minArgs: 2 }], message: "Usa los argumentos de print() que pide el enunciado." },
       { requireCalls: ["print"], message: "Usa la función `print()`." },
       { forbidHardcoded: ["Turno confirmado para: María y Matías"], message: "Pasa el rótulo y los nombres como dos argumentos separados por coma en `print()`." }
     ]
@@ -369,6 +372,7 @@ window.BOOK_EXERCISES = {
       {"label": "Caso borde: exactamente 2 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["Terminal Sur | Valparaíso | Andén 4", "Próxima parada: Viña del Mar — Salida confirmada"], "hidden": true}
     ],
     astChecks: [
+      { requireCallSignatures: [{ name: "print", minArgs: 2, keywords: ["sep"] }, { name: "print", keywords: ["end"] }], message: "Usa los argumentos de print() que pide el enunciado." },
       { requireCalls: ["print"], message: "Usa la función `print()`." },
       { requireKeywordCall: true, message: "Conserva los argumentos con nombre `sep=` y `end=` en `print()`." },
       { forbidHardcoded: ["Terminal Sur | Valparaíso | Andén 4", "Próxima parada: Viña del Mar — Salida confirmada"], message: "No hardcodees las líneas ya unidas: usa `sep` y `end`." }
@@ -5201,6 +5205,7 @@ def total_con_iva(monto, tasa=0.19):
       "En `resumen(self)` devuelve `f\"{self.titular}: ${self.saldo}\"`."
     ],
     tests: [
+      {"label": "Devuelve el saldo tras cargar", "inputs": [], "hidden": true, "appendCode": "c = CuentaKiosco('Ana', 740)\nprint(c.cargar(60), c.cargar(0.0))", "expectedOutput": "800 800"},
       {
         label: "Carga positiva y resumen",
         appendCode: 'c = CuentaKiosco("Camila", 1000)\nc.cargar(2500)\nprint("RET:", c.resumen())',
@@ -5606,6 +5611,7 @@ class BusElectrico:
       "En `BusElectrico.__init__` asigna `self.bateria = Bateria(kwh)`."
     ],
     tests: [
+      {"label": "Conserva la carga al alcanzar el mismo nivel", "inputs": [], "hidden": true, "appendCode": "b = Bateria(250.0)\nb.mejorar()\nprint(b.kwh)", "expectedOutput": "250.0"},
       {
         label: "Autonomía inicial y tras mejorar batería",
         appendCode: 'b = BusElectrico("BYD")\na1 = b.bateria.autonomia()\nb.bateria.mejorar()\na2 = b.bateria.autonomia()\nprint("RET:", a1, a2)',
@@ -7100,6 +7106,7 @@ def exportar_resumen(ruta_json, ruta_txt):
       { level: 3, text: "Escribe cada categoría en orden sorted(totales) con f'{cat}: ${totales[cat]}\\n', añade 'TOTAL: $...' al final y devuelve validos." }
     ],
     tests: [
+      {"label": "Omite el monto cero en el archivo", "inputs": [], "hidden": true, "appendCode": "import json\nwith open('umbral.json', 'w', encoding='utf-8') as f:\n    json.dump([{'categoria': 'cero', 'monto': 0}, {'categoria': 'agua', 'monto': 3}], f)\nprint(exportar_resumen('umbral.json', 'umbral.txt'))\nwith open('umbral.txt', encoding='utf-8') as f:\n    print(f.read().strip())", "expectedOutput": "1\nagua: $3\nTOTAL: $3"},
       {
         label: "Caso típico: ignora registro corrupto y ordena categorías",
         inputs: [],
@@ -8383,6 +8390,7 @@ def ordenar_envios(envios):
       { level: 3, text: "Asegúrate de colocar case {'tipo': 'pago'} después del caso con guarda m > 0, y case _: al final para devolver 'IGNORADO'." }
     ],
     tests: [
+      {"label": "Rechaza pago igual a cero", "inputs": [], "hidden": true, "appendCode": "print(procesar_movimiento({'tipo':'pago','monto':0}))", "expectedOutput": "RECHAZADO"},
       {
         label: "Caso típico: pago aprobado con clave extra y aviso con espacios",
         inputs: [],
@@ -9216,6 +9224,7 @@ class Fraccion:
       { level: 3, text: "Para sumar devuelve Fraccion(self.num * otro.den + otro.num * self.den, self.den * otro.den) para que se simplifique sola." }
     ],
     tests: [
+      {"label": "Orden estricto entre fracciones cercanas", "inputs": [], "hidden": true, "appendCode": "print(Fraccion(2, 3) < Fraccion(3, 4), Fraccion(3, 4) < Fraccion(2, 3))", "expectedOutput": "True False"},
       {
         label: "Caso típico: simplifica 6/8 a 3/4 y suma 1/2 + 1/4",
         inputs: [],
@@ -9282,6 +9291,7 @@ class Fraccion:
       { level: 3, text: "Recuerda devolver NotImplemented si otro no es instancia de Boleta." }
     ],
     tests: [
+      {"label": "Boletas con el mismo total no son menores", "inputs": [], "hidden": true, "appendCode": "print(Boleta(19, 500) < Boleta(20, 500))", "expectedOutput": "False"},
       {
         label: "Caso típico: formato y ordenamiento con sorted()",
         inputs: [],
@@ -9469,6 +9479,7 @@ class Fraccion:
       { level: 3, text: "Define @property def fahrenheit(self): sin setter para que sea de solo lectura." }
     ],
     tests: [
+      {"label": "Acepta exactamente el cero absoluto", "inputs": [], "hidden": true, "appendCode": "print(Temperatura(-273.15).celsius)", "expectedOutput": "-273.15"},
       {
         label: "Caso típico: convierte 25°C y actualiza por setter",
         inputs: [],
@@ -9536,6 +9547,7 @@ class Fraccion:
       { level: 3, text: "Valida con es_valida dentro de __init__ y lanza ValueError si no cumple." }
     ],
     tests: [
+      {"label": "Rechaza el año cero", "inputs": [], "hidden": true, "appendCode": "print(Fecha.es_valida(0, 1, 1))", "expectedOutput": "False"},
       {
         label: "Caso típico: construye desde cadena ISO y formatea",
         inputs: [],
@@ -10163,6 +10175,7 @@ class CuentaBancaria(AuditoriaMixin, CuentaBase):
       { level: 3, text: "Implementa __len__, __iter__ y @classmethod desde_diccionario(cls, datos)." }
     ],
     tests: [
+      {"label": "Cuenta bancaria con saldo inicial por defecto", "inputs": [], "hidden": true, "appendCode": "print(CuentaBancaria('Ana').saldo)", "expectedOutput": "0"},
       {
         label: "Caso típico: depósitos, retiros, len(), iteración y auditoría",
         inputs: [],
@@ -10284,6 +10297,7 @@ class MiniBanco:
       { level: 3, text: "En MiniBanco.transferir debita primero con c_origen.retirar(monto) y solo después llama a c_destino.depositar(monto)." }
     ],
     tests: [
+      {"label": "El depósito directo rechaza cero", "inputs": [], "hidden": true, "appendCode": "c = CuentaBancaria(\"Ana\", 50)\ntry:\n    c.depositar(0)\n    print(\"ACEPTADO\")\nexcept ValueError:\n    print(\"RECHAZADO\")\nprint(c.saldo)", "expectedOutput": "RECHAZADO\n50"},
       {
         label: "Caso típico: sobregiro permitido y transferencia exitosa",
         inputs: [],
@@ -10473,6 +10487,7 @@ def retirar_fondos(saldo, monto):
       { level: 3, text: "Si el retiro es válido devuelve saldo - monto." }
     ],
     tests: [
+      {"label": "El monto cero no es un retiro", "inputs": [], "hidden": true, "appendCode": "\ntry:\n    retirar_fondos(500, 0)\n    print(\"ACEPTADO\")\nexcept ValueError:\n    print(\"RECHAZADO\")", "expectedOutput": "RECHAZADO"},
       {
         label: "Caso típico: retiro válido y captura de SaldoInsuficiente con atributos",
         inputs: [],
@@ -11105,6 +11120,7 @@ class CuentaBancaria:
       { level: 3, text: "Conserva @property saldo sin setter para mantener la interfaz de M13." }
     ],
     tests: [
+      {"label": "Cuenta con excepciones y saldo por defecto", "inputs": [], "hidden": true, "appendCode": "print(CuentaBancaria('Ana').saldo)", "expectedOutput": "0"},
       {
         label: "Caso típico: operaciones válidas y errores específicos de dominio",
         inputs: [],
@@ -12446,6 +12462,7 @@ class MiniBanco:
       { level: 3, text: "En CuentaBancaria.__init__ anota (self, titular: str, saldo: int = 0, moneda: str = 'CLP') -> None." }
     ],
     tests: [
+      {"label": "Conserva el rechazo de depósitos nulos", "inputs": [], "hidden": true, "appendCode": "\ntry:\n    CuentaBancaria(\"Ana\").depositar(0)\n    print(\"ACEPTADO\")\nexcept MontoInvalidoError:\n    print(\"RECHAZADO\")", "expectedOutput": "RECHAZADO"},
       {
         label: "Caso típico: verifica anotaciones de CuentaBancaria con get_type_hints",
         inputs: [],
@@ -13101,6 +13118,7 @@ def k_mayores_heap(numeros, k):
 `,
     hints: [{"level": 1, "text": "En `TablaHashSimple`, calcula el cubeta con `idx = hash(clave) % self._capacidad` y recorre `self._cubetas[idx]` buscando `(k, v)`."}, {"level": 2, "text": "Si la clave ya existía en el cubeta, reemplaza el valor sin incrementar `self._total`."}, {"level": 3, "text": "Para `k_mayores_heap`, mantén un min-heap de a lo sumo `k` elementos con `heapq.heappush` y `heapq.heapreplace`, y devuelve `sorted(heap, reverse=True)`."}],
     tests: [
+      {"label": "Un montículo de un elemento acepta un máximo nuevo", "inputs": [], "hidden": true, "appendCode": "print(k_mayores_heap([4, 9, 2], 1))", "expectedOutput": "[9]"},
       { label: "Inserción, actualización, colisiones y KeyError", inputs: [], appendCode: `th = TablaHashSimple(2)
 th.poner('CL-1', 100)
 th.poner('CL-2', 200)
@@ -13652,6 +13670,7 @@ except ValueError:
 `,
     hints: [{"level": 1, "text": "Crea una tabla `dp = [monto + 1] * (monto + 1)` con `dp[0] = 0`, donde `monto + 1` representa infinito."}, {"level": 2, "text": "Para cada submonto `m` de `1` a `monto`, prueba cada `moneda <= m` y actualiza `dp[m] = min(dp[m], dp[m - moneda] + 1)`."}, {"level": 3, "text": "Al final, devuelve `dp[monto]` si es menor que `monto + 1`; de lo contrario devuelve `-1`."}],
     tests: [
+      {"label": "El centinela no puede coincidir con el óptimo", "inputs": [], "hidden": true, "appendCode": "print(cambio_minimo([1], 2), cambio_minimo([3], 1))", "expectedOutput": "2 -1"},
       { label: "Caso donde el enfoque voraz falla ([1, 3, 4] para 6 -> 2)", inputs: [], appendCode: `print(cambio_minimo([1, 3, 4], 6))
 print(cambio_minimo([10, 50, 100], 170))`, expectedOutput: "2\n4" },
       { label: "Casos borde: monto 0, imposible y sin monedas", inputs: [], appendCode: `print(cambio_minimo([2, 5], 0))
@@ -13754,6 +13773,7 @@ print(son_anagramas(s1, s2), son_anagramas(s1, s2[:-1] + 'x'))`, expectedOutput:
 `,
     hints: [{"level": 1, "text": "Si `not numeros`, lanza `ValueError`."}, {"level": 2, "text": "Inicializa `actual = mejor = numeros[0]` (nunca en `0`, para soportar listas donde todos los números son negativos)."}, {"level": 3, "text": "Para cada `x` en `numeros[1:]`, decide `actual = max(x, actual + x)` y actualiza `mejor = max(mejor, actual)`."}],
     tests: [
+      {"label": "El máximo puede sumar dos positivos adyacentes", "inputs": [], "hidden": true, "appendCode": "print(maximo_subarreglo([3, 4]))", "expectedOutput": "7"},
       { label: "Subarreglo típico con positivos y negativos", inputs: [], appendCode: `print(maximo_subarreglo([-2, 1, -3, 4, -1, 2, 1, -5, 4]))`, expectedOutput: "6" },
       { label: "Casos borde: todos negativos, un elemento y lista vacía", inputs: [], appendCode: `print(maximo_subarreglo([-8, -3, -6, -2, -5]))
 print(maximo_subarreglo([7]))
@@ -13819,6 +13839,7 @@ def buscar_movimiento_binario(cartola, marca_tiempo):
 `,
     hints: [{"level": 1, "text": "En `IndiceCuentas.registrar`, valida `saldo < 0` y duplicados lanzando `ValueError` antes de guardar en `self._cuentas`."}, {"level": 2, "text": "En `buscar_movimiento_binario`, compara `cartola[medio][0]` contra `marca_tiempo`."}, {"level": 3, "text": "Guarda `ts = cartola[medio][0]` en una variable local para hacer solo un acceso a `cartola` por iteración."}],
     tests: [
+      {"label": "Encuentra el único movimiento de una cartola", "inputs": [], "hidden": true, "appendCode": "print(buscar_movimiento_binario([(100, 20, 'Abono')], 100))", "expectedOutput": "0"},
       { label: "Registro, consulta O(1) y búsqueda en cartola", inputs: [], appendCode: `idx = IndiceCuentas()
 idx.registrar('CL-01', 'Camila', 50000)
 print(idx.obtener('CL-01')['titular'], idx.obtener('CL-01')['saldo'])
@@ -14696,6 +14717,7 @@ def importar_extracto(banco, texto):
 `,
     hints: [{"level": 1, "text": "Reutiliza `banco.obtener(cuenta)` dentro de `try ... except KeyError:` para contabilizar cuentas inexistentes en `errores_negocio`."}, {"level": 2, "text": "Antes de aplicar un `CARGO`, comprueba `cta['saldo'] >= monto`; si no alcanza, incrementa `errores_negocio` sin tocar el saldo."}, {"level": 3, "text": "Devuelve exactamente las llaves `'aplicados'`, `'errores_formato'` y `'errores_negocio'`."}],
     tests: [
+      {"label": "Admite una cuenta con saldo cero para el primer abono", "inputs": [], "hidden": true, "appendCode": "b = IndiceCuentas()\nb.registrar('CL-01','Ana',0)\nprint(b.obtener('CL-01')['saldo'])", "expectedOutput": "0"},
       { label: "Caso típico: abono, cargo válido, sobregiro, cuenta ausente y formato roto", inputs: [], appendCode: `b = IndiceCuentas()
 b.registrar('CL-01', 'Ana', 10000)
 ext = """2026-11-28 | ABONO | CL-01 | 5000 | Sueldo
@@ -14880,6 +14902,7 @@ class CuentaProtegida:
 `,
     hints: [{"level": 1, "text": "Crea `self._lock = threading.Lock()` en `__init__` y valida `saldo_inicial < 0`."}, {"level": 2, "text": "Usa `with self._lock:` en `depositar`, `retirar` y `saldo` para garantizar exclusión mutua."}, {"level": 3, "text": "En `retirar`, verifica `monto > self._saldo` dentro del `with self._lock:` antes de descontar."}],
     tests: [
+      {"label": "La cuenta protegida parte en cero", "inputs": [], "hidden": true, "appendCode": "print(CuentaProtegida().saldo())", "expectedOutput": "0"},
       { label: "Caso típico: depósitos y retiros protegidos", inputs: [], appendCode: `c = CuentaProtegida(1000)
 c.depositar(500)
 c.retirar(300)
@@ -14963,6 +14986,7 @@ print(procesar_cola_caja([('Ana', 0), ('Luis', -10), ('Ana', 300)]))`, expectedO
 `,
     hints: [{"level": 1, "text": "Valida `trabajadores < 1` lanzando `ValueError` y devuelve `[]` si `datos` está vacía."}, {"level": 2, "text": "Calcula el tamaño de lote techo con `(len(datos) + trabajadores - 1) // trabajadores`."}, {"level": 3, "text": "Usa rebanado `[datos[i:i + tam] for i in range(0, len(datos), tam)]`."}],
     tests: [
+      {"label": "Un trabajador recibe un solo lote", "inputs": [], "hidden": true, "appendCode": "print(repartir_lotes([3, 1, 4], 1))", "expectedOutput": "[[3, 1, 4]]"},
       { label: "Caso típico: 10 elementos en 3 trabajadores", inputs: [], appendCode: `print(repartir_lotes(list(range(1, 11)), 3))`, expectedOutput: "[[1, 2, 3, 4], [5, 6, 7, 8], [9, 10]]" },
       { label: "Casos borde: lista vacía, más trabajadores que datos y trabajadores=0", inputs: [], appendCode: `print(repartir_lotes([], 4))
 print(repartir_lotes([7, 8], 5))
@@ -15125,6 +15149,7 @@ async def descargar_con_limite(items, limite):
 `,
     hints: [{"level": 1, "text": "Valida `if limite < 1: raise ValueError(...)` y `if not items: return ([], 0)`."}, {"level": 2, "text": "Usa `nonlocal activas, pico` dentro de `_bajar(item)` y actualiza `activas` dentro de `async with sem:` antes y después de `await asyncio.sleep(0)`."}, {"level": 3, "text": "Devuelve `(resultados, pico)` tras `await asyncio.gather(...)`."}],
     tests: [
+      {"label": "Un permiso procesa los ítems de uno en uno", "inputs": [], "hidden": true, "appendCode": "import asyncio\nprint(asyncio.run(descargar_con_limite(['a','b'], 1)))", "expectedOutput": "(['descargado:a', 'descargado:b'], 1)"},
       { label: "Caso típico: 5 ítems con límite 2", inputs: [], appendCode: `import asyncio
 res, pico = asyncio.run(descargar_con_limite(['a','b','c','d','e'], 2))
 print(res, pico)`, expectedOutput: "['descargado:a', 'descargado:b', 'descargado:c', 'descargado:d', 'descargado:e'] 2" },
@@ -16367,6 +16392,7 @@ class BancoSQLite:
 `,
     hints: [{"level": 1, "text": "Envuelve el descuento en origen, el abono en destino y el `INSERT INTO transacciones` dentro de un único `with self.con:`."}, {"level": 2, "text": "No hagas `commit()` intermedios dentro de `transferir`."}, {"level": 3, "text": "Si falla cualquier `UPDATE` (por ejemplo `CHECK (saldo >= 0)`) o `obtener()` (lanza `KeyError`), `with self.con:` hace `rollback()` automático."}],
     tests: [
+      {"label": "SQLite admite saldo cero", "inputs": [], "hidden": true, "appendCode": "b = BancoSQLite()\nb.registrar('A','Ana',0)\nprint(b.obtener('A')['saldo'])\nb.con.close()", "expectedOutput": "0"},
       { label: "Caso típico: transferencia válida + fallo por sobregiro deja saldos intactos", inputs: [], appendCode: `b = BancoSQLite()
 b.registrar('A','Ana',10000)
 b.registrar('B','Luis',2000)
@@ -17313,6 +17339,7 @@ def main(argv=None, repo=None, err_stream=None):
       "Usa csv.DictWriter con fieldnames=['id', 'titular', 'saldo'] y newline=''."
     ],
     tests: [
+      {"label": "Exportar sin ruta devuelve el error del parser", "inputs": [], "hidden": true, "appendCode": "from contextlib import redirect_stderr\nfrom io import StringIO\nwith redirect_stderr(StringIO()):\n    print(main(['exportar']))", "expectedOutput": "2"},
       { label: "Idéntico comportamiento en RepoMemoria y RepoSQLite + exportación idempotente", inputs: [], appendCode: `import io, sqlite3, tempfile
 from pathlib import Path
 
@@ -17426,6 +17453,7 @@ def resumir_respuesta(estado, cabeceras):
       "Devuelve la tupla (st.phrase, 200 <= st.value < 300, tipo)."
     ],
     tests: [
+      {"label": "HTTP 200 incluye el extremo inferior", "inputs": [], "hidden": true, "appendCode": "print(resumir_respuesta(200, {})[1])", "expectedOutput": "True"},
       { label: "201 Created con Content-Type en minúsculas", inputs: [], appendCode: `print(resumir_respuesta(201, {"content-type": "application/json"}))`, expectedOutput: "('Created', True, 'application/json')" },
       { label: "Caso borde: 404 sin cabecera Content-Type", inputs: [], appendCode: `print(resumir_respuesta(404, {}))`, expectedOutput: "('Not Found', False, 'desconocido')" },
       { label: "Caso oculto: 409 con cabecera mixta", inputs: [], hidden: true, appendCode: `print(resumir_respuesta(409, {"Content-Type": "text/plain"}))`, expectedOutput: "('Conflict', False, 'text/plain')" },
@@ -17624,6 +17652,7 @@ def consultar_con_reintentos(url, transporte, max_intentos=3):
       "Si r['estado'] >= 500 o TimeoutError, continúa hasta i == max_intentos."
     ],
     tests: [
+      {"label": "HTTP 400 termina tras la primera llamada", "inputs": [], "hidden": true, "appendCode": "print(consultar_con_reintentos('/u', lambda *_: {'estado': 400, 'cuerpo': ''}))", "expectedOutput": "(False, 1, 400)"},
       { label: "503 seguido de 200 recupera en intento 2", inputs: [], appendCode: `it = iter([{"estado": 503, "cuerpo": ""}, {"estado": 200, "cuerpo": '{"ok": 1}'}])
 print(consultar_con_reintentos("/u", lambda m, u: next(it)))`, expectedOutput: "(True, 2, {'ok': 1})" },
       { label: "Caso borde: 404 se detiene en intento 1", inputs: [], appendCode: `llamadas = 0
@@ -17760,6 +17789,7 @@ def manejar_stock(solicitud, inventario):
       "Usa json.dumps(..., sort_keys=True)."
     ],
     tests: [
+      {"label": "Ruta desconocida y retiro del stock exacto", "inputs": [], "hidden": true, "appendCode": "inv = {'A': 2}\nprint(manejar_stock({'ruta': '/otra'}, inv)['estado'], inv['A'])\nprint(manejar_stock({'metodo': 'POST', 'ruta': '/items/A/retiros', 'cuerpo': '{\"cantidad\":2}'}, inv)['estado'], inv['A'])", "expectedOutput": "404 2\n200 0"},
       { label: "GET 200 y POST 200 actualizan inventario", inputs: [], appendCode: `inv = {"A": 10}
 print(manejar_stock({"metodo": "POST", "ruta": "/items/A/retiros", "cuerpo": '{"cantidad": 3}'}, inv))
 print(manejar_stock({"metodo": "GET", "ruta": "/items/A"}, inv)["cuerpo"])`, expectedOutput: '{\'estado\': 200, \'cuerpo\': \'{"id": "A", "stock": 7}\'}\n{"id": "A", "stock": 7}' },
@@ -17849,6 +17879,7 @@ def validar_seguridad(solicitud, token_esperado, max_bytes=1024):
       "Mide len(cuerpo.encode('utf-8')) > max_bytes para devolver 413."
     ],
     tests: [
+      {"label": "El cuerpo cabe si iguala exactamente el límite UTF-8", "inputs": [], "hidden": true, "appendCode": "s={'cabeceras':{'Authorization':'Bearer prueba'},'cuerpo':'té'}\nprint(validar_seguridad(s, 'prueba', 3))", "expectedOutput": "200"},
       { label: "Token válido y tamaño permitido -> 200", inputs: [], appendCode: `print(validar_seguridad({"cabeceras": {"authorization": "Bearer tok-demo"}, "cuerpo": "{}"}, "tok-demo", 100))`, expectedOutput: "200" },
       { label: "Caso borde: cuerpo excede límite -> 413", inputs: [], appendCode: `print(validar_seguridad({"cabeceras": {"Authorization": "Bearer tok-demo"}, "cuerpo": "x" * 20}, "tok-demo", 10))`, expectedOutput: "413" },
       { label: "Caso oculto: token ausente o erróneo -> 401", inputs: [], hidden: true, appendCode: `print(validar_seguridad({"cabeceras": {}, "cuerpo": "x" * 50}, "tok-demo", 10), validar_seguridad({"cabeceras": {"Authorization": "Bearer malo"}, "cuerpo": "{}"}, "tok-demo"))`, expectedOutput: "401 401" },
@@ -17945,6 +17976,7 @@ def manejar_basico(solicitud, repo, token_esperado="tok-demo-seguro"):
       "Usa sort_keys=True y Content-Type: application/json; charset=utf-8."
     ],
     tests: [
+      {"label": "Depósito cero devuelve 422 sin repositorio", "inputs": [], "hidden": true, "appendCode": "s={'metodo':'POST','ruta':'/cuentas/A/depositos','cabeceras':{'Authorization':'Bearer tok-demo-seguro'},'cuerpo':'{\"monto\":0}'}\nprint(manejar_basico(s, object())['estado'])", "expectedOutput": "422"},
       { label: "GET 200 y POST deposito 201", inputs: [], appendCode: `class R:
     def __init__(self): self.c = {"A": {"id": "A", "titular": "Ana", "saldo": 1000}}
     def obtener(self, i):
@@ -18010,6 +18042,7 @@ def manejar_transferencia(cuerpo_raw, repo):
       "Devuelve 201 con JSON ordenado por claves."
     ],
     tests: [
+      {"label": "Transferencia cero se rechaza antes del repositorio", "inputs": [], "hidden": true, "appendCode": "print(manejar_transferencia('{\"origen\":\"A\",\"destino\":\"B\",\"monto\":0}', object())['estado'])", "expectedOutput": "422"},
       { label: "Transferencia válida 201 y saldo insuficiente 409 sin mutar", inputs: [], appendCode: `class R:
     def __init__(self): self.c = {"A": 5000, "B": 1000}
     def transferir(self, o, d, m):
@@ -18106,6 +18139,7 @@ def manejar(solicitud, repo, token_esperado="tok-demo-seguro"):
       "Captura KeyError (404) y (ValueError, sqlite3.IntegrityError) (409)."
     ],
     tests: [
+      {"label": "El manejador integrado rechaza depósito cero", "inputs": [], "hidden": true, "appendCode": "s={'metodo':'POST','ruta':'/cuentas/A/depositos','cabeceras':{'Authorization':'Bearer tok-demo-seguro'},'cuerpo':'{\"monto\":0}'}\nprint(manejar(s, object())['estado'])", "expectedOutput": "422"},
       { label: "Misma secuencia produce idénticas respuestas en JSON/Memoria y SQLite", inputs: [], appendCode: `import sqlite3
 class RepoMem:
     def __init__(self): self.c = {"A": {"id": "A", "titular": "Ana", "saldo": 5000}, "B": {"id": "B", "titular": "Beto", "saldo": 1000}}
@@ -18684,6 +18718,7 @@ def ingestar_movimientos(texto_csv):
       "Extrae mes con f['fecha'].strip()[:7]."
     ],
     tests: [
+      {"label": "CSV descarta un monto exactamente cero", "inputs": [], "hidden": true, "appendCode": "print(ingestar_movimientos('id_tx,fecha,categoria,monto\\nX,2026-01-01,Pan,0\\n'))", "expectedOutput": "([], 1, 0)"},
       { label: "Descarta duplicado y formato inválido", inputs: [], appendCode: `c = "id_tx,fecha,categoria,monto\\nT1,2026-10-01,Comida,1200.50\\nT1,2026-10-01,Comida,1200.50\\nT2,2026-10-02,Luz,\\nT3,2026-10-03,Luz,-10\\n"
 v, df, dd = ingestar_movimientos(c)
 print(len(v), v[0]["mes"], v[0]["monto"], df, dd)`, expectedOutput: "1 2026-10 1200.50 2 1" },
@@ -18737,6 +18772,7 @@ def analizar_movimientos(movs):
       "Ordena atipicos con sorted(...)."
     ],
     tests: [
+      {"label": "Distingue igualdad y exceso del doble de la mediana", "inputs": [], "hidden": true, "appendCode": "from decimal import Decimal\nm = [{'id_tx':str(i),'categoria':'Pan','mes':'2026-01','monto':Decimal(n)} for i,n in enumerate([10,10,10,16,20])]\nprint(analizar_movimientos(m)['atipicos'])", "expectedOutput": "[]"},
       { label: "Agrupa por categoría/mes y detecta atípico", inputs: [], appendCode: `from decimal import Decimal
 m = [
     {"id_tx": "T1", "mes": "2026-10", "categoria": "Comida", "monto": Decimal("1000")},
@@ -18832,6 +18868,7 @@ def generar_reporte_minibanco(texto_csv, csv_salida_path):
       "Exporta las categorías ordenadas con csv.DictWriter(..., newline='')."
     ],
     tests: [
+      {"label": "El reporte no agrega filas con monto cero", "inputs": [], "hidden": true, "appendCode": "r = generar_reporte_minibanco('id_tx,fecha,categoria,monto\\nX,2026-01-01,Pan,0\\n', 'resumen.csv')\nprint(r['validas'], r['descartadas_formato'])", "expectedOutput": "0 1"},
       { label: "Reporte integral con inválidas, duplicadas, histograma y CSV", inputs: [], appendCode: `from pathlib import Path
 import tempfile
 c = "id_tx,fecha,categoria,monto\\nT1,2026-10-01,Comida,1000.00\\nT1,2026-10-01,Comida,1000.00\\nT2,2026-10-02,Luz,500.00\\nT3,2026-10-03,Luz,mal\\n"
@@ -18900,6 +18937,7 @@ def cargar_catalogo_feria(texto_csv):
       "Detecta duplicados si pid ya está en cat."
     ],
     tests: [
+      {"label": "El catálogo descarta precio cero", "inputs": [], "hidden": true, "appendCode": "print(cargar_catalogo_feria('id,nombre,categoria,precio,stock\\nP1,Pan,Pan,0,4\\n'))", "expectedOutput": "({}, 1, 0)"},
       { label: "Catálogo con coma interna, duplicado y fila inválida", inputs: [], appendCode: `c = 'id,nombre,categoria,precio,stock\\nP1,"Miel, 500g",Dulces,4800.50,5\\nP1,Miel,Dulces,4800.50,5\\nP2,Pan,Panaderia,mal,3\\n'
 cat, df, dd = cargar_catalogo_feria(c)
 print(len(cat), cat["P1"]["precio"], df, dd)`, expectedOutput: "1 4800.50 1 1" },
@@ -18949,6 +18987,7 @@ def resumen_ventas_feria(ventas):
       "Ordena categorías con sorted(por_cat) y alinea etiquetas con ljust."
     ],
     tests: [
+      {"label": "El histograma de totales cero tiene barras vacías", "inputs": [], "hidden": true, "appendCode": "from decimal import Decimal\nr = resumen_ventas_feria([{'categoria':'Pan','total':Decimal('0')}])\nprint('#' in r['histograma'], r['media'])", "expectedOutput": "False 0.00"},
       { label: "Resumen con dos categorías y barras", inputs: [], appendCode: `from decimal import Decimal
 v = [{"categoria": "Pan", "total": Decimal("1000.00")}, {"categoria": "Miel", "total": Decimal("500.00")}, {"categoria": "Pan", "total": Decimal("500.00")}]
 r = resumen_ventas_feria(v)
@@ -19037,6 +19076,7 @@ def manejar_feria(solicitud, estado):
       "En GET /reporte formatea Decimal como string ':.2f' para serializar con json.dumps."
     ],
     tests: [
+      {"label": "La última unidad puede venderse", "inputs": [], "hidden": true, "appendCode": "from decimal import Decimal\ns={'productos':{'P':{'id':'P','nombre':'Pan','categoria':'Pan','precio':Decimal('2'),'stock':1}},'ventas':[]}\nr=manejar_feria({'metodo':'POST','ruta':'/ventas','cuerpo':'{\"id\":\"P\",\"cantidad\":1}'},s)\nprint(r['estado'],s['productos']['P']['stock'],len(s['ventas']))", "expectedOutput": "201 0 1"},
       { label: "Aceptación 1: GET producto existente (200) y ausente (404)", inputs: [], appendCode: `from decimal import Decimal
 est = {"productos": {"P1": {"id": "P1", "nombre": "Miel", "categoria": "Dulces", "precio": Decimal("4500.00"), "stock": 5}}, "ventas": []}
 print(manejar_feria({"metodo": "GET", "ruta": "/productos/P1"}, est)["estado"], manejar_feria({"metodo": "GET", "ruta": "/productos/X"}, est)["estado"])`, expectedOutput: "200 404" },
@@ -19119,6 +19159,7 @@ print(correr() == correr(), correr())`, expectedOutput: 'True {"media": "0.15", 
       "Acumula con res.get(rubro, 0) + u."
     ],
     tests: [
+      {"label": "Ignora un rubro nuevo con cero unidades", "inputs": [], "hidden": true, "appendCode": "print(agrupar_stock([('Pan', 0), ('Miel', 1)]))", "expectedOutput": "{'Miel': 1}"},
       { label: "Suma rubros repetidos e ignora negativos", inputs: [], appendCode: `print(sorted(agrupar_stock([("Pan", 5), ("Te", -2), ("Pan", 3)]).items()))`, expectedOutput: "[('Pan', 8)]" },
       { label: "Caso borde: lista vacía", inputs: [], appendCode: `print(agrupar_stock([]))`, expectedOutput: "{}" },
       { label: "Caso oculto: múltiples rubros", inputs: [], hidden: true, appendCode: `print(sorted(agrupar_stock([("A", 1), ("B", 2), ("A", 4)]).items()))`, expectedOutput: "[('A', 5), ('B', 2)]" },
@@ -19665,6 +19706,7 @@ print(asyncio.run(sumar_seguro([2] * 50)))`, expectedOutput: "100" },
       "En __eq__, __lt__, __add__ y __sub__, verifica if not isinstance(otro, Dinero): return NotImplemented antes de comparar monedas."
     ],
     "tests": [
+      {"label": "Montos iguales no son estrictamente menores", "inputs": [], "hidden": true, "appendCode": "print(Dinero(50, 'CLP') < Dinero(50, 'CLP'))", "expectedOutput": "False"},
       {
         "label": "Creación, normalización de moneda y __repr__",
         "inputs": [],
@@ -20104,6 +20146,7 @@ print(asyncio.run(sumar_seguro([2] * 50)))`, expectedOutput: "100" },
       "Inserta (-monto) para origen y (+monto) para destino en la tabla movimientos dentro de la misma transacción."
     ],
     "tests": [
+      {"label": "SQLite acepta la cuenta con saldo inicial por defecto", "inputs": [], "hidden": true, "appendCode": "b=BancoSQLite()\nb.crear_cuenta('A','Ana')\nprint(b.saldo('A'))\nb.con.close()", "expectedOutput": "0"},
       {
         "label": "Crear cuentas y consultar saldos",
         "inputs": [],
