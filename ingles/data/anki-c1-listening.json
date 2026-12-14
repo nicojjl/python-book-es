@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 1,
+  "version": 2,
   "deckId": "deck:c1-listening-40",
   "title": "C1 · Listening avanzado y registro (40 tarjetas)",
   "description": "Cuarenta oraciones de nivel C1 con colocaciones, expresiones idiomáticas y variación de registro para escuchar y transcribir.",
@@ -9,7 +9,6 @@
   "author": "Nicolás Silva de la Rivera / LibroInteractivo",
   "license": "CC BY 4.0",
   "createdAt": "2026-12-14",
-  "audioLicenseStatus": "pending_tts_approval",
   "cards": [
     {
       "guid": "c1l-001",
@@ -20,8 +19,7 @@
       ],
       "translationEs": "La replicación independiente reforzará la confianza en los hallazgos empíricos.",
       "collocation": "bolster confidence / empirical findings",
-      "register": "formal / científico",
-      "audioRef": "../assets/audio/anki-c1-listening/c1l-001.mp3"
+      "register": "formal / científico"
     },
     {
       "guid": "c1l-002",
@@ -32,8 +30,7 @@
       ],
       "translationEs": "En líneas generales, los participantes prefirieron bloques diarios más cortos en aras de la claridad.",
       "collocation": "by and large / for the sake of clarity",
-      "register": "formal / académico",
-      "audioRef": "../assets/audio/anki-c1-listening/c1l-002.mp3"
+      "register": "formal / académico"
     },
     {
       "guid": "c1l-003",
@@ -44,8 +41,7 @@
       ],
       "translationEs": "El aislamiento estricto impide que scripts externos eludan las restricciones del navegador.",
       "collocation": "circumvent restrictions",
-      "register": "técnico / formal",
-      "audioRef": "../assets/audio/anki-c1-listening/c1l-003.mp3"
+      "register": "técnico / formal"
     },
     {
       "guid": "c1l-004",
@@ -57,8 +53,7 @@
       ],
       "translationEs": "No deberíamos escatimar en validación solo para agilizar el lanzamiento.",
       "collocation": "cut corners / expedite the release",
-      "register": "profesional",
-      "audioRef": "../assets/audio/anki-c1-listening/c1l-004.mp3"
+      "register": "profesional"
     },
     {
       "guid": "c1l-005",
@@ -69,8 +64,7 @@
       ],
       "translationEs": "A la luz de discrepancias recientes, el comité pidió a los auditores averiguar la causa raíz.",
       "collocation": "in light of / ascertain the cause",
-      "register": "formal / administrativo",
-      "audioRef": "../assets/audio/anki-c1-listening/c1l-005.mp3"
+      "register": "formal / administrativo"
     },
     {
       "guid": "c1l-006",
@@ -81,8 +75,7 @@
       ],
       "translationEs": "Ten en cuenta que el hardware antiguo puede tener dificultades con animaciones complejas.",
       "collocation": "bear in mind",
-      "register": "neutro / técnico",
-      "audioRef": "../assets/audio/anki-c1-listening/c1l-006.mp3"
+      "register": "neutro / técnico"
     },
     {
       "guid": "c1l-007",
@@ -93,8 +86,7 @@
       ],
       "translationEs": "Sin registros primarios, cualquier estimación de la caída sigue siendo pura conjetura.",
       "collocation": "pure conjecture",
-      "register": "formal / técnico",
-      "audioRef": "../assets/audio/anki-c1-listening/c1l-007.mp3"
+      "register": "formal / técnico"
     },
     {
       "guid": "c1l-008",
@@ -105,8 +97,7 @@
       ],
       "translationEs": "Su crítica incisiva arrojó luz sobre por qué los prototipos anteriores no cumplieron las expectativas.",
       "collocation": "incisive critique / shed light on / fall short of expectations",
-      "register": "formal / crítico",
-      "audioRef": "../assets/audio/anki-c1-listening/c1l-008.mp3"
+      "register": "formal / crítico"
     },
     {
       "guid": "c1l-009",
@@ -117,8 +108,7 @@
       ],
       "translationEs": "Bajo ninguna circunstancia debe difundirse contenido no verificado como guía oficial.",
       "collocation": "under no circumstances / disseminate content",
-      "register": "formal / institucional",
-      "audioRef": "../assets/audio/anki-c1-listening/c1l-009.mp3"
+      "register": "formal / institucional"
     },
     {
       "guid": "c1l-010",
@@ -129,8 +119,7 @@
       ],
       "translationEs": "Los humedales costeros ayudan a mitigar daños por tormentas y fomentan ecosistemas resilientes.",
       "collocation": "mitigate damage / foster resilient ecosystems",
-      "register": "formal / ambiental",
-      "audioRef": "../assets/audio/anki-c1-listening/c1l-010.mp3"
+      "register": "formal / ambiental"
     },
     {
       "guid": "c1l-011",
@@ -141,8 +130,7 @@
       ],
       "translationEs": "Una vez que le agarras el truco a los atajos, navegar mazos largos resulta sin esfuerzo.",
       "collocation": "get the hang of",
-      "register": "coloquial / cotidiano",
-      "audioRef": "../assets/audio/anki-c1-listening/c1l-011.mp3"
+      "register": "coloquial / cotidiano"
     },
     {
       "guid": "c1l-012",
@@ -154,8 +142,7 @@
       ],
       "translationEs": "El informe yuxtapuso registros de lluvia del siglo XIX con datos satelitales contemporáneos.",
       "collocation": "juxtapose X with Y",
-      "register": "académico",
-      "audioRef": "../assets/audio/anki-c1-listening/c1l-012.mp3"
+      "register": "académico"
     },
     {
       "guid": "c1l-013",
@@ -166,8 +153,7 @@
       ],
       "translationEs": "Una última revisión de calidad debería limar cualquier anomalía de diseño restante.",
       "collocation": "iron out anomalies",
-      "register": "profesional / técnico",
-      "audioRef": "../assets/audio/anki-c1-listening/c1l-013.mp3"
+      "register": "profesional / técnico"
     },
     {
       "guid": "c1l-014",
@@ -178,8 +164,7 @@
       ],
       "translationEs": "Entregó una evaluación franca, admitiendo que el cronograma inicial había sido arbitrario.",
       "collocation": "candid assessment / arbitrary timeline",
-      "register": "formal",
-      "audioRef": "../assets/audio/anki-c1-listening/c1l-014.mp3"
+      "register": "formal"
     },
     {
       "guid": "c1l-015",
@@ -190,8 +175,7 @@
       ],
       "translationEs": "Con miras a frenar el desperdicio, el concejo recortó el gasto no esencial.",
       "collocation": "with a view to / curtail spending",
-      "register": "formal / periodístico",
-      "audioRef": "../assets/audio/anki-c1-listening/c1l-015.mp3"
+      "register": "formal / periodístico"
     },
     {
       "guid": "c1l-016",
@@ -202,8 +186,7 @@
       ],
       "translationEs": "La privación crónica de sueño es perjudicial para la consolidación de la memoria a largo plazo.",
       "collocation": "detrimental to",
-      "register": "académico / científico",
-      "audioRef": "../assets/audio/anki-c1-listening/c1l-016.mp3"
+      "register": "académico / científico"
     },
     {
       "guid": "c1l-017",
@@ -214,8 +197,7 @@
       ],
       "translationEs": "Incluso un cambio aparentemente trivial puede tener consecuencias de gran alcance para respaldos antiguos.",
       "collocation": "far-reaching ramifications",
-      "register": "formal / técnico",
-      "audioRef": "../assets/audio/anki-c1-listening/c1l-017.mp3"
+      "register": "formal / técnico"
     },
     {
       "guid": "c1l-018",
@@ -226,8 +208,7 @@
       ],
       "translationEs": "El empaquetado automatizado volvió en gran medida redundante al script de copia manual.",
       "collocation": "render redundant",
-      "register": "técnico",
-      "audioRef": "../assets/audio/anki-c1-listening/c1l-018.mp3"
+      "register": "técnico"
     },
     {
       "guid": "c1l-019",
@@ -239,8 +220,7 @@
       ],
       "translationEs": "Intentaron reiniciar el servicio tres veces en vano antes de revisar el puerto.",
       "collocation": "to no avail",
-      "register": "formal / técnico",
-      "audioRef": "../assets/audio/anki-c1-listening/c1l-019.mp3"
+      "register": "formal / técnico"
     },
     {
       "guid": "c1l-020",
@@ -251,8 +231,7 @@
       ],
       "translationEs": "Debemos tomar en consideración las fluctuaciones estacionales al evaluar los referentes de retención.",
       "collocation": "take into account",
-      "register": "formal / analítico",
-      "audioRef": "../assets/audio/anki-c1-listening/c1l-020.mp3"
+      "register": "formal / analítico"
     },
     {
       "guid": "c1l-021",
@@ -264,8 +243,7 @@
       ],
       "translationEs": "Un espacio tranquilo de estudio es mucho más propicio para la retención que una cafetería ruidosa.",
       "collocation": "conducive to",
-      "register": "formal",
-      "audioRef": "../assets/audio/anki-c1-listening/c1l-021.mp3"
+      "register": "formal"
     },
     {
       "guid": "c1l-022",
@@ -276,8 +254,7 @@
       ],
       "translationEs": "La sequía actuó como catalizador para modernizar la infraestructura hídrica regional.",
       "collocation": "act as a catalyst",
-      "register": "formal / periodístico",
-      "audioRef": "../assets/audio/anki-c1-listening/c1l-022.mp3"
+      "register": "formal / periodístico"
     },
     {
       "guid": "c1l-023",
@@ -288,8 +265,7 @@
       ],
       "translationEs": "Los críticos advirtieron que la complacencia podría exacerbar los cuellos de botella actuales.",
       "collocation": "exacerbate bottlenecks",
-      "register": "periodístico / formal",
-      "audioRef": "../assets/audio/anki-c1-listening/c1l-023.mp3"
+      "register": "periodístico / formal"
     },
     {
       "guid": "c1l-024",
@@ -300,8 +276,7 @@
       ],
       "translationEs": "Subir registros de audio personales a servidores de terceros está completamente fuera de discusión.",
       "collocation": "completely out of the question",
-      "register": "formal / enfático",
-      "audioRef": "../assets/audio/anki-c1-listening/c1l-024.mp3"
+      "register": "formal / enfático"
     },
     {
       "guid": "c1l-025",
@@ -312,8 +287,7 @@
       ],
       "translationEs": "Articuló un compromiso pragmático que concilió velocidad con privacidad estricta.",
       "collocation": "articulate a compromise / reconcile X with Y",
-      "register": "formal / profesional",
-      "audioRef": "../assets/audio/anki-c1-listening/c1l-025.mp3"
+      "register": "formal / profesional"
     },
     {
       "guid": "c1l-026",
@@ -325,8 +299,7 @@
       ],
       "translationEs": "Hay una escasez notable de evidencia longitudinal que sustente esa afirmación comercial.",
       "collocation": "dearth of evidence / substantiate a claim",
-      "register": "académico",
-      "audioRef": "../assets/audio/anki-c1-listening/c1l-026.mp3"
+      "register": "académico"
     },
     {
       "guid": "c1l-027",
@@ -337,8 +310,7 @@
       ],
       "translationEs": "Sus interpretaciones divergen marcadamente sobre cómo la carta delimita la autoridad municipal.",
       "collocation": "diverge sharply / delineate authority",
-      "register": "formal / legal",
-      "audioRef": "../assets/audio/anki-c1-listening/c1l-027.mp3"
+      "register": "formal / legal"
     },
     {
       "guid": "c1l-028",
@@ -349,8 +321,7 @@
       ],
       "translationEs": "Una corrección meticulosa detectó una errata sutil que se había colado inadvertidamente en producción.",
       "collocation": "meticulous proofreading / inadvertently",
-      "register": "profesional / técnico",
-      "audioRef": "../assets/audio/anki-c1-listening/c1l-028.mp3"
+      "register": "profesional / técnico"
     },
     {
       "guid": "c1l-029",
@@ -361,8 +332,7 @@
       ],
       "translationEs": "Publicar el conjunto de datos crudos sentó un precedente importante para la investigación educativa abierta.",
       "collocation": "set a precedent",
-      "register": "formal / académico",
-      "audioRef": "../assets/audio/anki-c1-listening/c1l-029.mp3"
+      "register": "formal / académico"
     },
     {
       "guid": "c1l-030",
@@ -373,8 +343,7 @@
       ],
       "translationEs": "A la larga, el repaso espaciado constante supera al estudio intensivo de última hora por un orden de magnitud.",
       "collocation": "in the long run / order of magnitude",
-      "register": "neutro / académico",
-      "audioRef": "../assets/audio/anki-c1-listening/c1l-030.mp3"
+      "register": "neutro / académico"
     },
     {
       "guid": "c1l-031",
@@ -385,8 +354,7 @@
       ],
       "translationEs": "Un panel imparcial escrutó cada cita antes de aprobar el manuscrito final.",
       "collocation": "impartial panel / scrutinize",
-      "register": "formal / académico",
-      "audioRef": "../assets/audio/anki-c1-listening/c1l-031.mp3"
+      "register": "formal / académico"
     },
     {
       "guid": "c1l-032",
@@ -397,8 +365,7 @@
       ],
       "translationEs": "Aunque la premisa sonaba plausible, el vínculo tenue se desmoronó bajo pruebas más rigurosas.",
       "collocation": "sound plausible / tenuous link",
-      "register": "formal",
-      "audioRef": "../assets/audio/anki-c1-listening/c1l-032.mp3"
+      "register": "formal"
     },
     {
       "guid": "c1l-033",
@@ -409,8 +376,7 @@
       ],
       "translationEs": "Las cooperativas locales ayudaron a las familias a llegar a fin de mes durante el alza invernal de precios.",
       "collocation": "make ends meet",
-      "register": "neutro / periodístico",
-      "audioRef": "../assets/audio/anki-c1-listening/c1l-033.mp3"
+      "register": "neutro / periodístico"
     },
     {
       "guid": "c1l-034",
@@ -421,8 +387,7 @@
       ],
       "translationEs": "Planteó una propuesta lúcida para ampliar el almacenamiento sin conexión sin inflar el paquete.",
       "collocation": "put forward a proposal / lucid proposal",
-      "register": "formal / técnico",
-      "audioRef": "../assets/audio/anki-c1-listening/c1l-034.mp3"
+      "register": "formal / técnico"
     },
     {
       "guid": "c1l-035",
@@ -433,8 +398,7 @@
       ],
       "translationEs": "Las extensiones de navegador que proliferan rápido han vuelto más difícil bloquear el rastreo omnipresente.",
       "collocation": "proliferate rapidly / pervasive tracking",
-      "register": "técnico / formal",
-      "audioRef": "../assets/audio/anki-c1-listening/c1l-035.mp3"
+      "register": "técnico / formal"
     },
     {
       "guid": "c1l-036",
@@ -446,8 +410,7 @@
       ],
       "translationEs": "Es imperativo que pongamos un límite a las citas sin atribución en guías de referencia.",
       "collocation": "it is imperative that / draw the line at",
-      "register": "formal",
-      "audioRef": "../assets/audio/anki-c1-listening/c1l-036.mp3"
+      "register": "formal"
     },
     {
       "guid": "c1l-037",
@@ -458,8 +421,7 @@
       ],
       "translationEs": "Las sequías repetidas han agotado gravemente los acuíferos en todo el valle central.",
       "collocation": "severely depleted",
-      "register": "formal / ambiental",
-      "audioRef": "../assets/audio/anki-c1-listening/c1l-037.mp3"
+      "register": "formal / ambiental"
     },
     {
       "guid": "c1l-038",
@@ -470,8 +432,7 @@
       ],
       "translationEs": "El archivo estuvo al borde de perder sus cintas antes de que intervinieran voluntarios.",
       "collocation": "on the verge of",
-      "register": "periodístico / neutro",
-      "audioRef": "../assets/audio/anki-c1-listening/c1l-038.mp3"
+      "register": "periodístico / neutro"
     },
     {
       "guid": "c1l-039",
@@ -482,8 +443,7 @@
       ],
       "translationEs": "Grupos de trabajo separados convergieron gradualmente en torno a un único estándar accesible.",
       "collocation": "coalesce around",
-      "register": "formal / técnico",
-      "audioRef": "../assets/audio/anki-c1-listening/c1l-039.mp3"
+      "register": "formal / técnico"
     },
     {
       "guid": "c1l-040",
@@ -494,8 +454,9 @@
       ],
       "translationEs": "La sensibilidad al matiz cultural es indispensable al traducir prosa idiomática.",
       "collocation": "cultural nuance / prove indispensable",
-      "register": "formal / literario",
-      "audioRef": "../assets/audio/anki-c1-listening/c1l-040.mp3"
+      "register": "formal / literario"
     }
-  ]
+  ],
+  "audioMode": "browser",
+  "speechLang": "en-US"
 }

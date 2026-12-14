@@ -82,6 +82,7 @@
             acceptedAnswers: Array.isArray(item.acceptedAnswers) ? item.acceptedAnswers : [item.target],
             translationEs: item.translationEs || "",
             audioRef: item.audioRef || "",
+            speechLang: raw.audioMode === "browser" ? raw.speechLang : "",
             level: item.level || deck.level,
           },
         });
@@ -513,7 +514,18 @@
     }
 
 
+    let listeningUtterance = null;
+
+    function stopListeningSpeech() {
+      if (!listeningUtterance) return;
+      listeningUtterance = null;
+      win.speechSynthesis.cancel();
+    }
+
+    win?.addEventListener?.("pagehide", stopListeningSpeech);
+
     function resetListeningState() {
+      stopListeningSpeech();
       state.listening = {
         input: "",
         result: null,
@@ -552,6 +564,42 @@
     }
 
     function playListeningAudio(restart = false) {
+      const card = state.currentPick?.card;
+      const detail = state.deckDetails.get(state.activeDeckId);
+      const fields = detail?.notesMap.get(card?.noteId)?.fields;
+      if (detail?.deck.source === "builtin" && fields?.speechLang && !state.activeAudioEl) {
+        const synth = win?.speechSynthesis;
+        if (!synth || !win.SpeechSynthesisUtterance) return;
+        if (listeningUtterance && !restart) return;
+        stopListeningSpeech();
+        const utterance = new win.SpeechSynthesisUtterance(fields.target);
+        const englishVoices = (synth.getVoices?.() || []).filter(voice => /^en(?:[-_]|$)/i.test(voice.lang));
+        const lang = fields.speechLang.toLowerCase();
+        const voice = englishVoices.find(item => item.localService && item.lang.toLowerCase() === lang)
+          || englishVoices.find(item => item.lang.toLowerCase() === lang)
+          || englishVoices.find(item => item.localService)
+          || englishVoices[0];
+        utterance.lang = voice?.lang || fields.speechLang;
+        if (voice) utterance.voice = voice;
+        utterance.rate = state.listening.slowRate ? 0.75 : 1;
+        listeningUtterance = utterance;
+        if (state.listening.audioError) {
+          state.listening.audioError = false;
+          render();
+        }
+        const finish = (error) => {
+          if (listeningUtterance !== utterance) return;
+          listeningUtterance = null;
+          if (error) {
+            state.listening.audioError = true;
+            render();
+          }
+        };
+        utterance.onend = () => finish(false);
+        utterance.onerror = () => finish(true);
+        try { synth.speak(utterance); } catch { finish(true); }
+        return;
+      }
       const audio = state.activeAudioEl;
       if (!audio) {
         state.listening.audioError = true;
@@ -580,10 +628,12 @@
     }
 
     function toggleSlowRate() {
+      const restartSpeech = Boolean(listeningUtterance);
       state.listening.slowRate = !state.listening.slowRate;
       if (state.activeAudioEl) {
         state.activeAudioEl.playbackRate = state.listening.slowRate ? 0.75 : 1;
       }
+      if (restartSpeech) playListeningAudio(true);
       announce(state.listening.slowRate ? "Velocidad lenta activada (0.75x)." : "Velocidad normal (1x).");
       render();
     }
@@ -796,6 +846,7 @@
 
 
     function revokeActiveMediaUrls() {
+      stopListeningSpeech();
       const urlApi = (win && win.URL) || (typeof URL !== "undefined" ? URL : null);
       if (urlApi && typeof urlApi.revokeObjectURL === "function") {
         for (const u of state.activeCardMediaUrls.values()) {
@@ -1399,6 +1450,9 @@
 
       if (isListening) {
         const audioSrc = getListeningAudioSrc(card);
+        const browserSpeech = detail.deck.source === "builtin" && Boolean(fields.speechLang);
+        const speechSupported = Boolean(win?.speechSynthesis && win.SpeechSynthesisUtterance);
+        const canPlay = Boolean(audioSrc) || (browserSpeech && speechSupported);
         let audioEl = null;
         if (audioSrc) {
           audioEl = el("audio", {
@@ -1414,14 +1468,14 @@
           state.activeAudioEl = audioEl;
         } else {
           state.activeAudioEl = null;
-          state.listening.audioError = true;
+          if (!canPlay) state.listening.audioError = true;
         }
 
         const playBtn = el("button", {
           type: "button",
           id: "anki-listen-play",
           className: "anki-btn anki-btn-primary",
-          disabled: !audioSrc,
+          disabled: !canPlay,
           textContent: "Reproducir",
         });
         playBtn.addEventListener("click", () => playListeningAudio(false));
@@ -1430,7 +1484,7 @@
           type: "button",
           id: "anki-listen-replay",
           className: "anki-btn",
-          disabled: !audioSrc,
+          disabled: !canPlay,
           textContent: "Repetir",
         });
         replayBtn.addEventListener("click", () => playListeningAudio(true));
@@ -1438,6 +1492,7 @@
         const slowBtn = el("button", {
           type: "button",
           id: "anki-listen-slow",
+          disabled: !canPlay,
           className: "anki-btn",
           "aria-pressed": state.listening.slowRate ? "true" : "false",
           textContent: state.listening.slowRate ? "Velocidad lenta (0.75×) ✓" : "Velocidad lenta (0.75×)",
@@ -1460,8 +1515,10 @@
           retryBtn.addEventListener("click", retryListeningAudio);
           stageChildren.push(
             el("div", { className: "anki-audio-error", role: "alert" }, [
-              el("span", { textContent: "No se pudo cargar el audio de esta tarjeta." }),
-              retryBtn,
+              el("span", { textContent: browserSpeech
+                ? (speechSupported ? "No se pudo reproducir la voz en inglés. Revisa las voces del navegador." : "Este navegador no ofrece síntesis de voz.")
+                : "No se pudo cargar el audio de esta tarjeta." }),
+              ...(!browserSpeech || speechSupported ? [retryBtn] : []),
             ])
           );
         }
@@ -1725,7 +1782,7 @@
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (state.view !== "study" || !state.currentPick) return;
 
-      if ((e.code === "Space" || e.key === " ") && !state.revealed) {
+      if ((e.code === "Space" || e.key === " ") && !state.revealed && state.currentPick.card.kind !== "listening") {
         if (typeof e.preventDefault === "function") e.preventDefault();
         revealAnswer();
         return;
@@ -1764,6 +1821,7 @@
       handleKeyDown,
       destroy() {
         revokeActiveMediaUrls();
+        win?.removeEventListener?.("pagehide", stopListeningSpeech);
         doc.removeEventListener("keydown", handleKeyDown);
         if (state.db) state.db.close();
       },

@@ -131,7 +131,11 @@ export function validateDeckObject(deck, options = {}) {
         }
       }
     } else if (deck.modelType === "listening") {
-      for (const f of ["target", "translationEs", "audioRef"]) {
+      const browserSpeech = deck.audioMode === "browser";
+      if (browserSpeech && (!/^en(?:-[A-Za-z]{2})?$/.test(deck.speechLang || "") || card.audioRef)) {
+        errors.push(label + ": la voz del navegador requiere un código de inglés y no admite audioRef.");
+      }
+      for (const f of browserSpeech ? ["target", "translationEs"] : ["target", "translationEs", "audioRef"]) {
         if (!String(card[f] || "").trim()) {
           errors.push(`${label} (${guid || "?"}): campo incompleto "${f}"`);
         }
