@@ -226,6 +226,7 @@
       difficulty: Number.isFinite(Number(input.difficulty)) ? Number(input.difficulty) : 0,
       elapsedDays: Number.isFinite(Number(input.elapsedDays)) ? Number(input.elapsedDays) : 0,
       scheduledDays: Number.isFinite(Number(input.scheduledDays)) ? Number(input.scheduledDays) : 0,
+      learningSteps: Number.isFinite(Number(input.learningSteps)) ? Math.max(0, Math.floor(Number(input.learningSteps))) : 0,
       reps: Number.isFinite(Number(input.reps)) ? Math.max(0, Math.floor(Number(input.reps))) : 0,
       lapses: Number.isFinite(Number(input.lapses)) ? Math.max(0, Math.floor(Number(input.lapses))) : 0,
       lastReview: input.lastReview != null && Number.isFinite(Number(input.lastReview)) ? Number(input.lastReview) : null,
@@ -523,6 +524,17 @@
             return runTx([STORES.REVIEW_LOGS], "readonly", (tx) =>
               getAllByIndex(tx.objectStore(STORES.REVIEW_LOGS), "by_deckId", id)
             );
+          },
+
+          async undoReviewTransition({ restoredState, removedLogId }, now = Date.now()) {
+            const stateRecord = createReviewStateRecord(restoredState, now);
+            return runTx([STORES.REVIEW_STATES, STORES.REVIEW_LOGS], "readwrite", async (tx) => {
+              await reqToPromise(tx.objectStore(STORES.REVIEW_STATES).put(stateRecord));
+              if (removedLogId) {
+                await reqToPromise(tx.objectStore(STORES.REVIEW_LOGS).delete(String(removedLogId)));
+              }
+              return { restoredState: stateRecord, removedLogId: removedLogId || null };
+            });
           },
 
           async saveReviewTransition({ reviewState, reviewLog }, now = Date.now()) {

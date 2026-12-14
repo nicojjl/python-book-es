@@ -53,3 +53,8 @@ Se reproducen los discursos o selecciones en su inglés histórico. Los ensayos 
 | --- | --- | --- | --- |
 | C2-U4-L1 | Abraham Lincoln (1809–1865) | *Gettysburg Address* (19 de noviembre de 1863) y *Second Inaugural Address* (4 de marzo de 1865), íntegros según la transcripción de la recopilación editada por Arthur Brooks Lapsley | [Recopilación digital](https://www.gutenberg.org/cache/epub/3253/pg3253.txt) · [Gettysburg, Library of Congress](https://www.loc.gov/exhibits/gettysburg-address/) · [Segundo discurso inaugural, Library of Congress](https://www.loc.gov/resource/mal.4361300/?st=text) |
 | C2-U4-L2 | Frederick Douglass (1818–1895) | *What to the Slave Is the Fourth of July?*, oración del 5 de julio de 1852. Dos selecciones del extracto publicado en *My Bondage and My Freedom* (1855) | [Transcripción digital](https://www.gutenberg.org/ebooks/202) · [Extracto de 1855, UCSB](https://www.presidency.ucsb.edu/documents/what-the-slave-the-fourth-july) · [Fechas, Library of Congress](https://www.loc.gov/collections/frederick-douglass-papers/articles-and-essays/frederick-douglass-timeline/) |
+
+### ts-fsrs (`ingles/js/vendor/ts-fsrs.umd.js`)
+- **Versión:** 6.0.1 (incluye `@open-spaced-repetition/srs-kit` 1.0.1 empaquetado).
+- **Licencia:** MIT (`ts-fsrs`) y BSD-3-Clause (`@open-spaced-repetition/srs-kit`).
+- **Uso:** planificador FSRS en el navegador para el módulo de tarjetas de repaso (`ingles/js/anki-scheduler.js`).
