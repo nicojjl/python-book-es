@@ -2083,3 +2083,14 @@ main:has(.welcome-page) > :is(.chapter-actions, .chapter-pager) { display: none;
 @media (max-width: 42rem) {
   .welcome-courses, .welcome-page .welcome-steps { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Paleta de LibroInteractivo para el repaso integrado. */
+.anki-inline {
+  --danger: var(--viz-del);
+  --danger-bg: var(--viz-del-bg);
+  --warn: var(--viz-mod);
+  --warn-bg: var(--viz-mod-bg);
+  --success: var(--viz-add);
+  --success-bg: var(--viz-add-bg);
+  --anki-info: var(--viz-copy);
+}

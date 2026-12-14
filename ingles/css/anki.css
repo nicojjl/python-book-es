@@ -971,13 +971,6 @@ body.anki-standalone {
 
 /* El Anki integrado hereda la paleta general del libro. */
 .chapter-article .anki-inline {
-  --danger: var(--viz-del);
-  --danger-bg: var(--viz-del-bg);
-  --warn: var(--viz-mod);
-  --warn-bg: var(--viz-mod-bg);
-  --success: var(--viz-add);
-  --success-bg: var(--viz-add-bg);
-  --anki-info: var(--viz-copy);
   font: normal 1rem/1.5 system-ui, sans-serif;
 }
 .chapter-article .anki-inline :is(p, li) { text-align: start; }
