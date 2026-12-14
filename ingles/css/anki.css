@@ -609,3 +609,96 @@ body {
   overflow-wrap: anywhere;
   position: relative;
 }
+
+.anki-listening-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 0.9rem 0;
+}
+
+.anki-listening-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: center;
+  margin: 0.75rem 0;
+}
+
+.anki-listening-input {
+  flex: 1 1 260px;
+  max-width: 440px;
+  min-height: 44px;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--control-border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+  font-size: 1.05rem;
+}
+
+.anki-audio-error {
+  background: var(--danger-bg);
+  border: 1px solid var(--danger);
+  border-radius: 8px;
+  padding: 0.7rem 0.9rem;
+  margin: 0.75rem auto;
+  max-width: 460px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  font-size: 0.92rem;
+}
+
+.anki-diff-box {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 0.85rem 0;
+  padding: 0.75rem;
+  border-radius: 8px;
+  background: var(--callout-bg);
+  border: 1px solid var(--border);
+}
+
+.anki-diff-token {
+  padding: 0.15rem 0.45rem;
+  border-radius: 6px;
+  font-size: 1.02rem;
+  text-decoration: none;
+}
+
+.anki-diff-equal {
+  background: var(--success-bg);
+  border: 1px solid var(--success);
+}
+
+.anki-diff-missing {
+  background: var(--danger-bg);
+  border: 1px solid var(--danger);
+  font-weight: 600;
+}
+
+.anki-diff-extra {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn);
+  font-weight: 600;
+}
+
+.anki-rate-suggested {
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.anki-suggest-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}

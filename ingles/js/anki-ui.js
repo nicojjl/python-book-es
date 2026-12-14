@@ -9,11 +9,12 @@
       require("./anki-db.js"),
       require("./anki-scheduler.js"),
       null,
-      require("./anki-sanitizer.js")
+      require("./anki-sanitizer.js"),
+      require("./anki-listening.js")
     );
   } else {
     const ReadBook = (root.ReadBook = root.ReadBook || {});
-    ReadBook.ankiUI = factory(ReadBook.ankiDB, ReadBook.ankiScheduler, ReadBook.storage, ReadBook.ankiSanitizer);
+    ReadBook.ankiUI = factory(ReadBook.ankiDB, ReadBook.ankiScheduler, ReadBook.storage, ReadBook.ankiSanitizer, ReadBook.ankiListening);
     if (root.document && root.document.readyState === "loading") {
       root.document.addEventListener("DOMContentLoaded", () => {
         if (root.document.getElementById("anki-app")) {
@@ -34,7 +35,7 @@
       });
     }
   }
-})(typeof self !== "undefined" ? self : this, function (ankiDB, ankiScheduler, defaultStorage, ankiSanitizer) {
+})(typeof self !== "undefined" ? self : this, function (ankiDB, ankiScheduler, defaultStorage, ankiSanitizer, ankiListening) {
   "use strict";
 
   const DEMO_DECK_ID = "deck:demo-a1-10";
@@ -235,6 +236,13 @@
       pendingImport: null,
       mediaUrls: new Map(),
       activeCardMediaUrls: new Map(),
+      listening: {
+        input: "",
+        result: null,
+        slowRate: false,
+        audioError: false,
+      },
+      activeAudioEl: null,
     };
 
     function announce(msg) {
@@ -335,6 +343,7 @@
       state.undoStack = [];
       state.revealed = false;
       state.errorMsg = "";
+      resetListeningState();
       state.dailyTracker = ankiScheduler.normalizeDailyTracker(state.dailyTracker, now, {
         resetHour: state.limits.resetHour,
       });
@@ -352,6 +361,108 @@
       } else {
         render();
       }
+    }
+
+
+    function resetListeningState() {
+      state.listening = {
+        input: "",
+        result: null,
+        slowRate: state.listening ? Boolean(state.listening.slowRate) : false,
+        audioError: false,
+      };
+      state.activeAudioEl = null;
+    }
+
+    function getListeningAudioSrc(card) {
+      if (!card) return "";
+      if (card.audioRef && state.activeCardMediaUrls.has(card.audioRef)) {
+        return state.activeCardMediaUrls.get(card.audioRef);
+      }
+      if (card.audioRef && !String(card.audioRef).startsWith("media:")) {
+        const raw = String(card.audioRef).trim();
+        if (raw && !raw.includes("..") && !/^(?:https?:|javascript:|data:)/i.test(raw)) {
+          return raw;
+        }
+      }
+      return "";
+    }
+
+    function getAcceptedListeningAnswers(card, note) {
+      const list = [];
+      if (note && note.fields) {
+        if (Array.isArray(note.fields.acceptedAnswers)) list.push(...note.fields.acceptedAnswers);
+        else if (typeof note.fields.acceptedAnswers === "string" && note.fields.acceptedAnswers.trim()) {
+          list.push(...note.fields.acceptedAnswers.split("|").map((s) => s.trim()).filter(Boolean));
+        }
+        if (note.fields.target) list.push(note.fields.target);
+        if (note.fields.answer) list.push(note.fields.answer);
+      }
+      if (card && card.back) list.push(card.back);
+      return [...new Set(list.map((s) => String(s || "").trim()).filter(Boolean))];
+    }
+
+    function playListeningAudio(restart = false) {
+      const audio = state.activeAudioEl;
+      if (!audio) {
+        state.listening.audioError = true;
+        render();
+        return;
+      }
+      try {
+        state.listening.audioError = false;
+        audio.playbackRate = state.listening.slowRate ? 0.75 : 1;
+        if (restart && typeof audio.currentTime === "number") {
+          audio.currentTime = 0;
+        }
+        if (typeof audio.play === "function") {
+          const p = audio.play();
+          if (p && typeof p.catch === "function") {
+            p.catch(() => {
+              state.listening.audioError = true;
+              render();
+            });
+          }
+        }
+      } catch {
+        state.listening.audioError = true;
+        render();
+      }
+    }
+
+    function toggleSlowRate() {
+      state.listening.slowRate = !state.listening.slowRate;
+      if (state.activeAudioEl) {
+        state.activeAudioEl.playbackRate = state.listening.slowRate ? 0.75 : 1;
+      }
+      announce(state.listening.slowRate ? "Velocidad lenta activada (0.75x)." : "Velocidad normal (1x).");
+      render();
+    }
+
+    function retryListeningAudio() {
+      state.listening.audioError = false;
+      render();
+      playListeningAudio(true);
+    }
+
+    function submitListeningAnswer(inputOverride) {
+      if (state.view !== "study" || !state.currentPick) return;
+      const { card } = state.currentPick;
+      if (card.kind !== "listening") return;
+      if (typeof inputOverride === "string") {
+        state.listening.input = inputOverride;
+      }
+      const detail = state.deckDetails.get(state.activeDeckId);
+      const note = detail ? detail.notesMap.get(card.noteId) : null;
+      const accepted = getAcceptedListeningAnswers(card, note);
+      state.listening.result = ankiListening.compareAnswer(state.listening.input, accepted);
+      state.revealed = true;
+      announce(
+        state.listening.result.exactMatch
+          ? "Respuesta correcta."
+          : "Revisa las diferencias y elige una calificación."
+      );
+      render();
     }
 
     function revealAnswer() {
@@ -402,6 +513,7 @@
 
         refreshDeckCounts(state.activeDeckId);
         state.revealed = false;
+        resetListeningState();
         state.currentPick = ankiScheduler.pickNextCard(
           detail.cards,
           detail.statesMap,
@@ -462,6 +574,7 @@
           };
           state.revealed = false;
           await loadCardMediaUrls(restoredCard);
+          resetListeningState();
           state.view = "study";
         }
         announce("Última respuesta deshecha.");
@@ -475,6 +588,7 @@
 
     function backToDecks() {
       revokeActiveMediaUrls();
+      resetListeningState();
       state.view = "decks";
       state.activeDeckId = null;
       state.currentPick = null;
@@ -880,59 +994,204 @@
         ]),
       ]);
 
-      const frontNode = renderSafeRichContent(doc, win, card.front, state.activeCardMediaUrls, "anki-card-front");
-      const stageChildren = [el("div", {}, [frontNode])];
-      if (card.audioRef && state.activeCardMediaUrls.has(card.audioRef)) {
-        const audioEl = el("audio", {
-          controls: "controls",
-          preload: "none",
-          src: state.activeCardMediaUrls.get(card.audioRef),
+      const stageChildren = [];
+      const isListening = card.kind === "listening";
+
+      if (isListening) {
+        const audioSrc = getListeningAudioSrc(card);
+        let audioEl = null;
+        if (audioSrc) {
+          audioEl = el("audio", {
+            preload: "none",
+            src: audioSrc,
+            "aria-label": "Audio de escucha",
+          });
+          audioEl.playbackRate = state.listening.slowRate ? 0.75 : 1;
+          audioEl.addEventListener("error", () => {
+            state.listening.audioError = true;
+            render();
+          });
+          state.activeAudioEl = audioEl;
+        } else {
+          state.activeAudioEl = null;
+          state.listening.audioError = true;
+        }
+
+        const playBtn = el("button", {
+          type: "button",
+          id: "anki-listen-play",
+          className: "anki-btn anki-btn-primary",
+          disabled: !audioSrc,
+          textContent: "Reproducir",
         });
-        stageChildren.push(el("div", { className: "anki-card-media" }, [audioEl]));
+        playBtn.addEventListener("click", () => playListeningAudio(false));
+
+        const replayBtn = el("button", {
+          type: "button",
+          id: "anki-listen-replay",
+          className: "anki-btn",
+          disabled: !audioSrc,
+          textContent: "Repetir",
+        });
+        replayBtn.addEventListener("click", () => playListeningAudio(true));
+
+        const slowBtn = el("button", {
+          type: "button",
+          id: "anki-listen-slow",
+          className: "anki-btn",
+          "aria-pressed": state.listening.slowRate ? "true" : "false",
+          textContent: state.listening.slowRate ? "Velocidad lenta (0.75×) ✓" : "Velocidad lenta (0.75×)",
+        });
+        slowBtn.addEventListener("click", toggleSlowRate);
+
+        stageChildren.push(
+          el("p", { className: "anki-subtitle", textContent: "Escucha el audio y escribe exactamente lo que oyes:" }),
+          el("div", { className: "anki-listening-controls" }, [playBtn, replayBtn, slowBtn])
+        );
+        if (audioEl) stageChildren.push(audioEl);
+
+        if (state.listening.audioError) {
+          const retryBtn = el("button", {
+            type: "button",
+            id: "anki-listen-retry",
+            className: "anki-btn",
+            textContent: "Reintentar",
+          });
+          retryBtn.addEventListener("click", retryListeningAudio);
+          stageChildren.push(
+            el("div", { className: "anki-audio-error", role: "alert" }, [
+              el("span", { textContent: "No se pudo cargar el audio de esta tarjeta." }),
+              retryBtn,
+            ])
+          );
+        }
+
+        if (!state.revealed) {
+          const inputEl = el("input", {
+            type: "text",
+            id: "anki-listening-input",
+            className: "anki-listening-input",
+            value: state.listening.input,
+            placeholder: "Escribe lo que escuchas...",
+            autocomplete: "off",
+            spellcheck: "false",
+            "aria-label": "Respuesta de escucha",
+          });
+          inputEl.addEventListener("input", () => {
+            state.listening.input = inputEl.value;
+          });
+          inputEl.addEventListener("keydown", (e) => {
+            if (e && e.key === "Enter") {
+              if (typeof e.preventDefault === "function") e.preventDefault();
+              submitListeningAnswer(inputEl.value);
+            }
+          });
+          const checkBtn = el("button", {
+            type: "button",
+            id: "anki-listen-check",
+            className: "anki-btn anki-btn-primary",
+            textContent: "Comprobar",
+          });
+          checkBtn.addEventListener("click", () => submitListeningAnswer(inputEl.value));
+          stageChildren.push(el("div", { className: "anki-listening-form" }, [inputEl, checkBtn]));
+        }
+      } else {
+        const frontNode = renderSafeRichContent(doc, win, card.front, state.activeCardMediaUrls, "anki-card-front");
+        stageChildren.push(el("div", {}, [frontNode]));
+        if (card.audioRef && state.activeCardMediaUrls.has(card.audioRef)) {
+          const audioEl = el("audio", {
+            controls: "controls",
+            preload: "none",
+            src: state.activeCardMediaUrls.get(card.audioRef),
+            "aria-label": "Audio de tarjeta",
+          });
+          stageChildren.push(el("div", { className: "anki-card-media" }, [audioEl]));
+        }
       }
 
       if (!state.revealed) {
-        const revealBtn = el("button", {
-          type: "button",
-          className: "anki-btn anki-btn-primary",
-          id: "anki-reveal-btn",
-          textContent: "Mostrar respuesta",
-        });
-        revealBtn.addEventListener("click", revealAnswer);
-        stageChildren.push(
-          el("div", { className: "anki-reveal-row" }, [revealBtn]),
-          el("p", { className: "anki-kbd-hint" }, [
-            "Atajo: pulsa ",
-            el("span", { className: "anki-kbd", textContent: "Espacio" }),
-            " para mostrar la respuesta.",
-          ])
-        );
+        if (!isListening) {
+          const revealBtn = el("button", {
+            type: "button",
+            className: "anki-btn anki-btn-primary",
+            id: "anki-reveal-btn",
+            textContent: "Mostrar respuesta",
+          });
+          revealBtn.addEventListener("click", revealAnswer);
+          stageChildren.push(
+            el("div", { className: "anki-reveal-row" }, [revealBtn]),
+            el("p", { className: "anki-kbd-hint" }, [
+              "Atajo: pulsa ",
+              el("span", { className: "anki-kbd", textContent: "Espacio" }),
+              " para mostrar la respuesta.",
+            ])
+          );
+        }
       } else {
         const previews = scheduler.previewRatings(reviewState, now);
+        const suggestedNum =
+          isListening && state.listening.result && state.listening.result.suggestion
+            ? state.listening.result.suggestion.rating
+            : null;
         const grid = el("div", { className: "anki-ratings-grid" });
         for (const p of previews) {
+          const isSuggested = suggestedNum === p.rating;
+          const btnChildren = [
+            el("span", { className: "anki-rate-label", textContent: `${p.rating}. ${p.label}` }),
+            el("span", { className: "anki-rate-interval", textContent: p.intervalLabel }),
+          ];
+          if (isSuggested) {
+            btnChildren.push(el("span", { className: "anki-suggest-badge", textContent: "Sugerida" }));
+          }
           const rBtn = el(
             "button",
             {
               type: "button",
-              className: `anki-rate-btn anki-rate-${p.key}`,
+              className: `anki-rate-btn anki-rate-${p.key}${isSuggested ? " anki-rate-suggested" : ""}`,
               "data-rate": String(p.rating),
               disabled: state.busy,
             },
-            [
-              el("span", { className: "anki-rate-label", textContent: `${p.rating}. ${p.label}` }),
-              el("span", { className: "anki-rate-interval", textContent: p.intervalLabel }),
-            ]
+            btnChildren
           );
           rBtn.addEventListener("click", () => submitRating(p.rating));
           grid.appendChild(rBtn);
         }
 
-        const backNode = renderSafeRichContent(doc, win, card.back, state.activeCardMediaUrls, "anki-card-back");
-        const answerNodes = [
-          el("hr", { className: "anki-card-divider" }),
-          backNode,
-        ];
+        const answerNodes = [el("hr", { className: "anki-card-divider" })];
+        if (isListening && state.listening.result) {
+          const diffEls = state.listening.result.diff.map((tok) => {
+            if (tok.status === "equal") {
+              return el("span", { className: "anki-diff-token anki-diff-equal", textContent: tok.text });
+            }
+            if (tok.status === "missing") {
+              return el("del", {
+                className: "anki-diff-token anki-diff-missing",
+                "aria-label": `Faltó: ${tok.text}`,
+                textContent: `− ${tok.text}`,
+              });
+            }
+            return el("ins", {
+              className: "anki-diff-token anki-diff-extra",
+              "aria-label": `Sobra: ${tok.text}`,
+              textContent: `+ ${tok.text}`,
+            });
+          });
+          if (diffEls.length > 0) {
+            answerNodes.push(el("div", { className: "anki-diff-box", "aria-label": "Diferencias palabra por palabra" }, diffEls));
+          }
+          answerNodes.push(
+            el("p", {
+              className: "anki-card-back",
+              textContent: state.listening.result.matchedTarget || card.back,
+            })
+          );
+          if (note && note.fields && note.fields.translation) {
+            answerNodes.push(el("p", { className: "anki-card-example", textContent: note.fields.translation }));
+          }
+        } else {
+          answerNodes.push(renderSafeRichContent(doc, win, card.back, state.activeCardMediaUrls, "anki-card-back"));
+        }
+
         if (example) {
           answerNodes.push(el("p", { className: "anki-card-example", textContent: example }));
         }
@@ -1069,6 +1328,10 @@
       startApkgImport,
       confirmApkgImport,
       cancelApkgImport,
+      submitListeningAnswer,
+      toggleSlowRate,
+      retryListeningAudio,
+      playListeningAudio,
       handleKeyDown,
       destroy() {
         revokeActiveMediaUrls();
