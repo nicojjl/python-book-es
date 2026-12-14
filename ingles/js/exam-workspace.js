@@ -5,6 +5,7 @@
   const bank = window.ReadBookExamBank;
   const currentRevision = 2;
   const revisedShortRevision = 3;
+  const archivedPartFiveRevision = 4;
   const archive = window.ReadBookExamArchive;
   const versions = ["A", "B", "C"];
   const modesInfo = [
@@ -291,7 +292,8 @@
     }
     if (integratedGrammar(level)) items.unshift(reading);
     else if (revision >= 1) {
-      const papers = revision === 1 && archive ? archive.partFive : window.ReadBookPartFive;
+      const papers = (revision === 1 || revision === archivedPartFiveRevision) && archive
+        ? archive.partFive : window.ReadBookPartFive;
       const paper = papers[level][versionIndex];
       items.push(...paper.questions.map(([question, options, correct]) => ({
         section: "Reading", title: "Parte 5 · Comprensión de lectura", readingPart5: paper,
@@ -384,7 +386,7 @@
       if (plausible.length > 1 && relevant.some(position =>
         new Set(plausible.map(([, items]) => questionAt(items, position))).size > 1)) {
         const title = heading(`${level} · Versión ${version}`);
-        const choose = value => openExam(level, version, i, value);
+        const choose = value => openExam(level, version, i, value === 1 ? archivedPartFiveRevision : value);
         app.replaceChildren(title, element("p", "Este respaldo usó un número de revisión compartido. Elige el formato que recuerdas para recuperar las preguntas correctas."),
           ...plausible.map(([value, , label]) => button(label, () => choose(value))),
           button("Volver al catálogo", catalog));
@@ -392,7 +394,7 @@
         return;
       }
     }
-    const spec = revision < currentRevision ? oldSpec : bank[level][i];
+    const spec = revision < currentRevision || revision === archivedPartFiveRevision ? oldSpec : bank[level][i];
     selection = { level, version, key, spec, revision, versionIndex: i,
       items: selectItems(level, spec, i, revision) };
     index = 0;

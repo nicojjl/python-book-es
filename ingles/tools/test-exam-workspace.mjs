@@ -600,9 +600,15 @@ console.log("=== TEST DE EXAM-WORKSPACE.JS ===");
   ctxAmbiguous.selectModeAndLevel("Simulacro completo", "C2");
   ctxAmbiguous.clickButton("Continuar Versión A");
   assert.ok(ctxAmbiguous.appEl.textContent.includes("número de revisión compartido"));
-  ctxAmbiguous.clickButton("Banco revisado · audio breve");
-  assert.equal(ctxAmbiguous.getRecords()["C2-A"].contentRevision, 3);
+  ctxAmbiguous.clickButton("Banco original · audio breve");
+  assert.equal(ctxAmbiguous.getRecords()["C2-A"].contentRevision, 4);
   assert.equal(ctxAmbiguous.getRecords()["C2-A"].answers[10], "respuesta previa");
+  const ctxConfirmed = mountWorkspace({ storageStore: ambiguousStore });
+  ctxConfirmed.selectModeAndLevel("Simulacro completo", "C2");
+  ctxConfirmed.clickButton("Continuar Versión A");
+  assert.ok(!ctxConfirmed.appEl.textContent.includes("número de revisión compartido"));
+  assert.equal(ctxConfirmed.getRecords()["C2-A"].answers[10], "respuesta previa");
+
 
   // Borrador legado sin contentRevision === 1 usa spec.read (12 items en C2)
   const legacyStore = {
