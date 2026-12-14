@@ -35,6 +35,9 @@ jobs:
       - name: Ejecutar suite completa (npm test)
         run: npm test
 
+      - name: Medir la detección de mutantes del juez
+        run: npm run test:mutation
+
   browser:
     name: Prueba de navegador (Chromium)
 

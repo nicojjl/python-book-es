@@ -1,4 +1,13 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+
+async function auditExam(page, screen) {
+  const result = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+    .analyze();
+  expect(result.violations.map(({ id, nodes }) => ({ id, targets: nodes.map(node => node.target) })), screen)
+    .toEqual([]);
+}
 
 async function answerPartFive(scope) {
   const questions = scope.locator(".exam-reading-question");
@@ -12,7 +21,7 @@ async function answerPartFive(scope) {
   await expect(scope.getByText("6 de 6 respondidas")).toBeVisible();
 }
 
-async function answerListening(page, level) {
+async function answerListening(page, level, { listeningOnly = false } = {}) {
   const listening = await page.evaluate(level => window.ReadBookExamListening[level][0], level);
   for (const extract of listening.extracts) {
     await expect(page.getByRole("radio")).toHaveCount(extract.options.length);
@@ -27,14 +36,17 @@ async function answerListening(page, level) {
       if (question.type === "mc") await field.getByRole("radio").nth(question.correct).check();
       else await field.getByRole("textbox").fill(question.expected[0]);
     }
-    await page.getByRole("button", { name: "Siguiente" }).click();
+    if (!listeningOnly || part !== listening.interview) {
+      await page.getByRole("button", { name: "Siguiente" }).click();
+    }
   }
   return listening.extracts.length + listening.monologue.questions.length
     + listening.dialogue.questions.length + listening.interview.questions.length;
 }
 
-async function finishProduction(page, count) {
+async function finishProduction(page, count, options = {}) {
   for (let i = 0; i < count; i++) {
+    if (options.audit && (i === 0 || i === options.writing)) await auditExam(page, i === 0 ? "Writing" : "Speaking");
     await page.getByRole("textbox").fill("A clear response to the current task.");
     if (i < count - 1) await page.getByRole("button", { name: "Siguiente" }).click();
   }
@@ -101,6 +113,26 @@ test("El catálogo ofrece A, B y C en A1–C2", async ({ page }) => {
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
 
+test("La contingencia de Listening guarda la práctica y deja el progreso auditivo en cero", async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(window, "speechSynthesis", { value: undefined }));
+  await page.goto("/ingles/examenes/index.html");
+  await page.getByRole("button", { name: /^Listening\b/ }).click();
+  const picker = page.locator(".exam-picker");
+  await picker.getByLabel("Nivel").selectOption("B1");
+  await picker.getByRole("button", { name: "Iniciar Versión A" }).click();
+  await page.getByRole("button", { name: "Empezar certamen" }).click();
+  await page.getByRole("button", { name: "Activar modo lectura (contingencia)" }).click();
+  await auditExam(page, "Listening con transcripción de contingencia");
+  await answerListening(page, "B1", { listeningOnly: true });
+  await page.getByRole("button", { name: "Entregar" }).click();
+  await page.getByRole("button", { name: "Guardar práctica revisada" }).click();
+  await expect(page.getByRole("status")).toHaveText("Práctica con transcripción guardada.");
+  await expect(page.getByRole("button", { name: "Nuevo intento" })).toBeVisible();
+  await page.getByRole("button", { name: "Volver al catálogo" }).click();
+  await expect(picker).toContainText("Practicada con transcripción");
+  await expect(picker.getByRole("progressbar")).toHaveJSProperty("value", 0);
+});
+
 test("Parte 5 publica nueve textos y conserva la lectura de borradores anteriores", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("readbook_exam_practice_v1", JSON.stringify({
     "C2-A": { status: "active", deadline: Date.now() + 600000, index: 4, plays: 0, answers: [] },
@@ -130,16 +162,21 @@ test("Parte 5 publica nueve textos y conserva la lectura de borradores anteriore
 test("Un certamen C2 se reanuda, exige todas las tareas y guarda la revisión", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 850 });
   await page.goto("/ingles/examenes/index.html");
+  await expect(page.locator(".exam-mode-card")).toHaveCount(6);
+  await auditExam(page, "Catálogo");
   await page.getByRole("button", { name: "Simulacro completo" }).click();
   const c2 = page.locator(".exam-picker");
   await c2.getByLabel("Nivel").selectOption("C2");
   await c2.getByRole("button", { name: "Iniciar Versión A" }).click();
+  await auditExam(page, "Introducción");
   await page.getByRole("button", { name: "Empezar certamen" }).click();
+  await auditExam(page, "Opción múltiple");
   await page.getByRole("button", { name: "Entregar" }).click();
   await expect(page.getByRole("status")).toContainText("Completa todas");
   const spec = await page.evaluate(() => window.ReadBookExamBank.C2[0]);
   await page.getByRole("radio").nth(spec.grammar[2]).check();
   await page.getByRole("button", { name: "Siguiente" }).click();
+  await auditExam(page, "Hueco abierto");
   await page.getByRole("textbox").fill("only");
   await page.reload();
   await page.getByRole("button", { name: "Simulacro completo" }).click();
@@ -154,10 +191,13 @@ test("Un certamen C2 se reanuda, exige todas las tareas y guarda la revisión", 
   await page.getByRole("textbox").fill("did it come to light");
   await page.getByRole("button", { name: "Siguiente" }).click();
   await answerPartFive(page);
+  await auditExam(page, "Lectura, Parte 5");
   await page.getByRole("button", { name: "Siguiente" }).click();
+  await auditExam(page, "Listening");
   const listeningCount = await answerListening(page, "C2");
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
-  await finishProduction(page, spec.write.length + spec.speak.length);
+  await finishProduction(page, spec.write.length + spec.speak.length, { audit: true, writing: spec.write.length });
+  await auditExam(page, "Resultado y rúbricas");
   const objectiveCount = 10 + listeningCount;
   await expect(page.getByText(new RegExp(`${objectiveCount} de ${objectiveCount} respuestas objetivas correctas`))).toBeVisible();
   await page.getByRole("button", { name: "Confirmar revisión de Writing y Speaking" }).click();

@@ -154,7 +154,7 @@
     if (!p.timeoutMs || p.action === "init" || p.execTimer) return;
     p.execTimer = setTimeout(() => {
       resetWorker(
-        "Tu programa parece estar en un bucle infinito. ¿Olvidaste actualizar la variable de la condición?"
+        "Se agotó el tiempo. Revisa si hay un bucle infinito o si tu algoritmo hace demasiado trabajo para esta entrada."
       );
       setStatus("Python 3 listo");
     }, p.timeoutMs);

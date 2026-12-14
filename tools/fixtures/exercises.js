@@ -13585,6 +13585,9 @@ print(contar_islas([['0', '0'], ['0', '0']]))
 print(contar_islas([['1', '1'], ['1', '1']]))`, expectedOutput: "0\n0\n1" },
       { label: "Diagonales no conectan islas (oculto)", inputs: [], hidden: true, appendCode: `m = [['1', '0', '1'], ['0', '1', '0'], ['1', '0', '1']]
 print(contar_islas(m))`, expectedOutput: "5" },
+      { label: "Una sola fila, una sola celda y fila vacía (oculto)", inputs: [], hidden: true, appendCode: `print(contar_islas([['1', '0', '1']]))
+print(contar_islas([['1']]))
+print(contar_islas([[]]))`, expectedOutput: "2\n1\n0" },
     ],
     astChecks: [{"requireDefs": ["contar_islas"], "message": "Define contar_islas(mapa)"}, {"requireLoops": ["for"], "message": "Recorre la cuadrícula con bucles for"}, {"requireSet": true, "message": "Usa un conjunto visitados para no mutar la matriz"}],
   },

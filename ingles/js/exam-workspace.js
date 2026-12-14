@@ -160,7 +160,9 @@
 
   const keyOf = (level, version) => [level, version, ...(mode === "complete" ? [] : [mode])].join("-");
   const attempt = () => records[selection.key];
-  const finished = key => records[key]?.status === "passed";
+  const usedListeningTranscript = entry =>
+    entry?.listeningContingency === true || entry?.listeningMode === "reading-contingency";
+  const finished = key => records[key]?.status === "passed" && !usedListeningTranscript(records[key]);
 
   function iconLabel(icon, label, className) {
     const item = element("span", "", className);
@@ -237,13 +239,16 @@
       progress.setAttribute("aria-label", "Versiones completadas de " + level);
       const full = mode === "complete";
       links.replaceChildren(...versions.map((version, i) => {
-        const state = records[keyOf(level, version)]?.status;
+        const entry = records[keyOf(level, version)];
+        const state = entry?.status;
         const title = "Versión " + version;
         const card = element("article", "", "exam-version-card");
         const tags = element("div", "", "exam-version-tags");
         tags.append(iconLabel("certamen-prep", full ? "Examen completo" : mode), element("span", title));
-        const status = { passed: "Completada", active: "En curso", expired: "Tiempo agotado", submitted: "Entregada" }[state]
-          || "Disponible · Sin iniciar";
+        const status = state === "practiced" || (state === "passed" && usedListeningTranscript(entry))
+          ? "Practicada con transcripción"
+          : ({ passed: "Completada", active: "En curso", expired: "Tiempo agotado", submitted: "Entregada" }[state]
+            || "Disponible · Sin iniciar");
         const action = state === "active" ? "Continuar" : state ? "Abrir" : "Iniciar";
         card.append(tags, element("h3", title),
           element("p", full ? "Todas las destrezas · Simulacro completo" : "Práctica de " + mode),
@@ -348,22 +353,44 @@
     return mode === "complete" ? items : items.filter(item => item.section === mode);
   }
 
-  function openExam(level, version, i) {
+  function openExam(level, version, i, chosenRevision) {
     stop();
     const key = keyOf(level, version);
     const previous = records[key];
-    let revision = previous?.contentRevision || 0;
+    let revision = chosenRevision ?? previous?.contentRevision ?? 0;
     const oldSpec = archive?.bank[level][i] || bank[level][i];
     if (!previous || (revision === 1 && previous.trackPlays)) {
       revision = currentRevision;
-    } else if (revision === 1 && Array.isArray(previous.answers)) {
+    } else if (chosenRevision === undefined && revision === 1 && Array.isArray(previous.answers)) {
       // The rebalanced bank reused revision 1 before multiparte Listening was released.
       // A saved choice that belongs only to the rebalanced options identifies that short form.
-      const original = selectItems(level, oldSpec, i, 1);
-      const revised = selectItems(level, bank[level][i], i, revisedShortRevision);
+      const candidates = [
+        [1, selectItems(level, oldSpec, i, 1), "Banco original · audio breve"],
+        [revisedShortRevision, selectItems(level, bank[level][i], i, revisedShortRevision), "Banco revisado · audio breve"],
+        [currentRevision, selectItems(level, bank[level][i], i, currentRevision), "Banco revisado · audio en varias partes"],
+      ];
       const matches = items => items.filter((item, position) =>
         item.options?.includes(previous.answers[position])).length;
-      if (matches(revised) > matches(original)) revision = revisedShortRevision;
+      const relevant = previous.answers.flatMap((answer, position) => answer?.trim() ? [position] : []);
+      const complete = candidates.filter(([, items]) => relevant.every(position => position < items.length));
+      const eligible = complete.length ? complete : candidates;
+      const best = Math.max(...eligible.map(([, items]) => matches(items)));
+      const plausible = eligible.filter(([, items]) => matches(items) === best);
+      const questionAt = (items, position) => {
+        const item = items[position];
+        return JSON.stringify([item?.section, item?.prompt, item?.text, item?.audio]);
+      };
+      revision = plausible[0][0];
+      if (plausible.length > 1 && relevant.some(position =>
+        new Set(plausible.map(([, items]) => questionAt(items, position))).size > 1)) {
+        const title = heading(`${level} · Versión ${version}`);
+        const choose = value => openExam(level, version, i, value);
+        app.replaceChildren(title, element("p", "Este respaldo usó un número de revisión compartido. Elige el formato que recuerdas para recuperar las preguntas correctas."),
+          ...plausible.map(([value, , label]) => button(label, () => choose(value))),
+          button("Volver al catálogo", catalog));
+        title.focus();
+        return;
+      }
     }
     const spec = revision < currentRevision ? oldSpec : bank[level][i];
     selection = { level, version, key, spec, revision, versionIndex: i,
@@ -371,6 +398,14 @@
     index = 0;
     if (!attempt()?.status || !Array.isArray(attempt().answers)) return introduction();
     index = Math.max(0, Math.min(attempt().index || 0, selection.items.length - 1));
+    if (chosenRevision !== undefined && !save()) {
+      const notice = element("p", "La revisión elegida está disponible durante esta sesión. El navegador no pudo guardarla.");
+      notice.setAttribute("role", "status");
+      if (attempt().status === "active") render();
+      else review();
+      app.prepend(notice);
+      return;
+    }
     return attempt().status === "active" ? render() : review();
   }
 
@@ -866,8 +901,10 @@
     if (!state.selfEval || typeof state.selfEval !== "object") state.selfEval = {};
     const { level, version, items, spec, versionIndex } = selection;
     const title = heading(`Resultado · ${level} · Versión ${version}`);
-    const objective = items.filter(item => !item.open).length;
-    const hits = items.reduce((total, item, i) => total + Number(!item.open && grade(item, state.answers[i])), 0);
+    const transcriptPractice = usedListeningTranscript(state);
+    const countsAsObjective = item => !item.open && !(transcriptPractice && item.section === "Listening");
+    const objective = items.filter(countsAsObjective).length;
+    const hits = items.reduce((total, item, i) => total + Number(countsAsObjective(item) && grade(item, state.answers[i])), 0);
     const openItems = items.map((item, i) => ({ item, i })).filter(({ item }) => item.open);
 
     function computeScores() {
@@ -901,6 +938,8 @@
           : `${hits} de ${objective} respuestas objetivas correctas · Autoevaluación pendiente (${s.scoredCount} de ${openItems.length} tareas puntuadas)`;
       } else if (objective) {
         score.textContent = `${hits} de ${objective} respuestas objetivas correctas`;
+      } else if (transcriptPractice && !s.openMax) {
+        score.textContent = "Práctica de lectura con transcripción, sin nota auditiva.";
       } else {
         score.textContent = s.allOpenScored
           ? `Autoevaluación guiada: ${s.openPoints} de ${s.openMax} pts (${s.openPct} %)`
@@ -1085,8 +1124,10 @@
       const needsRetry = objective > 0 && hits / objective < .75;
       const openFailed = openItems.length > 0 && scores.allOpenScored && scores.openPct < 60;
 
-      if (state.listeningContingency) state.listeningMode = "reading-contingency";
-    if (state.status === "passed") outcome.textContent = state.listeningContingency ? "Versión completada (Listening en modo lectura de contingencia)." : "Versión completada.";
+      if (transcriptPractice) state.listeningMode = "reading-contingency";
+      const completed = state.status === "passed" || state.status === "practiced";
+      if (completed) outcome.textContent = transcriptPractice
+        ? "Práctica con transcripción guardada." : "Versión completada.";
       else if (state.status === "expired") outcome.textContent = "Se acabó el tiempo. Puedes revisar e iniciar un nuevo intento.";
       else if (needsRetry) outcome.textContent = "Para completar la versión necesitas al menos el 75 % en las preguntas objetivas.";
       else if (openFailed) outcome.textContent = "Tu autoevaluación de producción está por debajo del 60 % (banda 3/5 promedio). Mejora tu respuesta o inicia un nuevo intento.";
@@ -1105,17 +1146,19 @@
           }
           state.openPoints = latest.openPoints;
           state.openMax = latest.openMax;
-          state.finalPercent = latest.finalPct;
-          state.status = "passed";
+          if (objective || latest.openMax) state.finalPercent = latest.finalPct;
+          state.status = transcriptPractice ? "practiced" : "passed";
           save();
           review();
         }, "exam-primary"));
       }
-      if (state.status === "expired" || needsRetry || openFailed) btns.push(button("Nuevo intento", introduction));
+      if (state.status === "expired" || needsRetry || openFailed || (completed && transcriptPractice)) {
+        btns.push(button("Nuevo intento", introduction));
+      }
       controls.replaceChildren(...btns);
     };
     updateControls();
-    const contingencyNote = state.listeningContingency ? [element("p", "Modo contingencia activado: la sección de Listening se realizó como práctica de lectura sin síntesis de voz y no cuenta como comprensión auditiva.", "exam-contingency-badge")] : [];
+    const contingencyNote = transcriptPractice ? [element("p", "Modo contingencia activado: la sección de Listening se realizó como práctica de lectura sin síntesis de voz y no cuenta como comprensión auditiva.", "exam-contingency-badge")] : [];
     app.replaceChildren(title, score, ...contingencyNote, outcome, controls, reviewList,
       ...(items.some(item => item.audio && !item.turns) ? [transcript] : []));
     title.focus();

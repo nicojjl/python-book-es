@@ -590,6 +590,20 @@ console.log("=== TEST DE EXAM-WORKSPACE.JS ===");
   assert.ok(ctxArchived.appEl.textContent.includes("1 de 6 respondidas"));
   assert.equal(ctxArchived.getRecords()["C2-A"].answers[4], oldAnswer);
 
+  const ambiguousStore = {
+    readbook_exam_practice_v1: JSON.stringify({
+      "C2-A": { status: "active", deadline: null, index: 10, plays: 0,
+        answers: Array(10).fill(null).concat("respuesta previa"), contentRevision: 1 },
+    }),
+  };
+  const ctxAmbiguous = mountWorkspace({ storageStore: ambiguousStore });
+  ctxAmbiguous.selectModeAndLevel("Simulacro completo", "C2");
+  ctxAmbiguous.clickButton("Continuar Versión A");
+  assert.ok(ctxAmbiguous.appEl.textContent.includes("número de revisión compartido"));
+  ctxAmbiguous.clickButton("Banco revisado · audio breve");
+  assert.equal(ctxAmbiguous.getRecords()["C2-A"].contentRevision, 3);
+  assert.equal(ctxAmbiguous.getRecords()["C2-A"].answers[10], "respuesta previa");
+
   // Borrador legado sin contentRevision === 1 usa spec.read (12 items en C2)
   const legacyStore = {
     readbook_exam_practice_v1: JSON.stringify({
@@ -941,6 +955,14 @@ console.log("=== TEST DE EXAM-WORKSPACE.JS ===");
   ctxNoSynth.clickButton("Entregar");
   ctxNoSynth.clickButton("Guardar práctica revisada");
   assert.equal(ctxNoSynth.getRecords()["B1-A-Listening"].listeningMode, "reading-contingency");
+  assert.equal(ctxNoSynth.getRecords()["B1-A-Listening"].status, "practiced");
+  assert.equal(ctxNoSynth.getRecords()["B1-A-Listening"].finalPercent, undefined);
+  assert.ok(ctxNoSynth.appEl.textContent.includes("Práctica con transcripción guardada."));
+  assert.equal(ctxNoSynth.findButtons("Nuevo intento").length, 1);
+  ctxNoSynth.clickButton("Volver al catálogo");
+  assert.ok(ctxNoSynth.appEl.textContent.includes("Practicada con transcripción"));
+  assert.ok(ctxNoSynth.appEl.textContent.includes("0 de 3 versiones completadas"));
+
   console.log("  ✅ Listening multiparte, justicia, resaltado en revisión y modo contingencia");
 }
 

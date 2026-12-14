@@ -302,7 +302,14 @@
 
   function detectDiffHint(expectedRaw, actualRaw, resOk) {
     if (!resOk) {
-      return "Tu código lanzó un error al ejecutarse; revisa el mensaje y la línea indicada.";
+      const error = String(actualRaw ?? "");
+      if (/\b(?:SyntaxError|IndentationError|TabError)\b/.test(error)) {
+        return "Python no pudo leer tu código. Revisa la sintaxis y la sangría en la línea indicada.";
+      }
+      if (/se agotó el tiempo|TimeoutError/i.test(error)) {
+        return "Se agotó el tiempo de ejecución. Revisa la condición de salida y el trabajo que hace tu algoritmo.";
+      }
+      return "Tu código se detuvo mientras se ejecutaba. Revisa la excepción y la línea indicada.";
     }
     const exp = String(expectedRaw ?? "").replace(/\r\n/g, "\n");
     const act = String(actualRaw ?? "").replace(/\r\n/g, "\n");
@@ -784,6 +791,9 @@
               passed,
               resOk: Boolean(res.ok),
               inputs: t.hidden ? [] : t.inputs || [],
+              vars: t.hidden ? null : t.vars,
+              args: t.hidden ? [] : t.args || [],
+              appendCode: t.hidden ? "" : t.appendCode || "",
               expected: expectedText,
               actual: t.hidden
                 ? passed
@@ -870,8 +880,17 @@
             if (r.hidden) {
               return `<div class="judge-item-details">Categoría: ${escapeHtml(r.hiddenCategory)}</div>`;
             }
-            const inputLine = r.inputs.length ? `<div><strong>Entrada:</strong> <code>${escapeHtml(r.inputs.join(", "))}</code></div>` : "";
-            const diffHtml = renderLineDiffHtml(r.expected, r.actual, escapeHtml);
+            const details = [
+              ["Entrada", r.inputs.length ? r.inputs.join(", ") : ""],
+              ["Variables", r.vars && Object.keys(r.vars).length ? JSON.stringify(r.vars) : ""],
+              ["Argumentos", r.args.length ? JSON.stringify(r.args) : ""],
+              ["Código de prueba", r.appendCode]
+            ];
+            const inputLine = details.filter(([, value]) => value)
+              .map(([label, value]) => `<div><strong>${escapeHtml(label)}:</strong> <code>${escapeHtml(value)}</code></div>`)
+              .join("");
+            const diffHtml = r.resOk ? renderLineDiffHtml(r.expected, r.actual, escapeHtml)
+              : `<pre class="judge-item-error">${escapeHtml(r.actual)}</pre>`;
             const hintLine = r.diffHint ? `<div class="judge-diff-hint">💡 <strong>Pista:</strong> ${escapeHtml(r.diffHint)}</div>` : "";
             return `<div class="judge-item-details">${inputLine}${diffHtml}${hintLine}</div>`;
           };

@@ -324,6 +324,43 @@ test("recordQuizResult registra puntajes y desglose por tipo de pregunta y se re
   assert.equal(evalMod.importProgressSnapshot(JSON.stringify(invalid), adapter).ok, false);
 });
 
+test("El respaldo conserva las revisiones publicadas y rechaza datos de evaluación mal formados", () => {
+  const stored = new Map();
+  const adapter = { getItem: key => stored.get(key) ?? null, setItem: (key, value) => stored.set(key, value) };
+  const current = {
+    status: "passed", answers: ["A"], contentRevision: 2, trackPlays: { p1: 2 },
+    selfEval: { 0: { checks: { 0: true }, scores: { Contenido: 4 } } },
+    openPoints: 16, openMax: 20, finalPercent: 80,
+    listeningContingency: true, listeningMode: "reading-contingency"
+  };
+  const records = {
+    "C2-A": { status: "active", answers: [null, "only"], index: 1 },
+    "C2-B": { status: "active", answers: ["only"], contentRevision: 1 },
+    "C2-C": { status: "active", answers: ["only"], contentRevision: 3 },
+    "B1-A-Listening": current,
+  };
+  const key = "readbook_exam_practice_v1";
+  stored.set(key, JSON.stringify(records));
+  const exported = evalMod.exportProgressSnapshot(adapter);
+  stored.clear();
+  assert.equal(evalMod.importProgressSnapshot(exported, adapter).ok, true);
+  assert.deepEqual(JSON.parse(stored.get(key)), records);
+  for (const corrupted of [
+    { trackPlays: { p1: 3 } }, { selfEval: { 0: { scores: { Contenido: "5" } } } },
+    { selfEval: { 0: { checks: { 0: 1 } } } }, { listeningContingency: "false" },
+    { listeningMode: "audio" }, { openPoints: 21 }, { finalPercent: 101 },
+  ]) {
+    const payload = JSON.parse(exported);
+    Object.assign(payload.examPractice["B1-A-Listening"], corrupted);
+    assert.equal(evalMod.importProgressSnapshot(JSON.stringify(payload), adapter).ok, false);
+    assert.deepEqual(JSON.parse(stored.get(key)), records);
+  }
+  const report = reportMod.analyzeLearningData({
+    examPractice: { contingency: current, regular: { status: "passed", finalPercent: 82 } }
+  });
+  assert.equal(report.skills.find(skill => skill.completed === 1).avgScore, 82);
+});
+
 test("ReadBookReport.analyzeLearningData detecta error más frecuente, palabras difíciles y destreza más débil", () => {
   const analysis = reportMod.analyzeLearningData({
     completed: ["a1-u1-l1"],

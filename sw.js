@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "9c7a3d8cf6";
+const CACHE_VERSION = "ed679634f2";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -53,7 +53,7 @@ const PRECACHE_SHELL = [
   "data/certamenes/mportafolio.js",
   "data/certamenes/mweb.js",
   "data/glossary.json",
-  "data/manifest.js?v=67fd4d0b",
+  "data/manifest.js?v=95e0f179",
   "index.html",
   "js/app/certamen.js?v=6f159c1d",
   "js/app/html.js?v=0f1fdb13",
@@ -486,7 +486,7 @@ const OFFLINE_DATA_ASSETS = [
   "data/exercises/mod-13.js?v=1dd8fe06",
   "data/exercises/mod-14.js?v=a09d12f9",
   "data/exercises/mod-15.js?v=09968e58",
-  "data/exercises/mod-16.js?v=465eec2f",
+  "data/exercises/mod-16.js?v=e858ae9c",
   "data/exercises/mod-17.js?v=a137e669",
   "data/exercises/mod-18.js?v=dc253cbb",
   "data/exercises/mod-2.js?v=823cc0d4",
@@ -573,10 +573,10 @@ const OFFLINE_DATA_ASSETS = [
   "js/highlighter.js?v=2a7ae9d8",
   "js/hints-logic.js?v=94784687",
   "js/ingles-route.js?v=c6a6f638",
-  "js/judge.js?v=bd020482",
+  "js/judge.js?v=970d1d54",
   "js/pomodoro/logic.js?v=e36e9af0",
   "js/pomodoro/ui.js?v=ff775002",
-  "js/pyodide.js?v=1abaffb8",
+  "js/pyodide.js?v=ce9419a2",
   "js/search.worker.mjs?v=ae5904fa",
   "js/widgets/core.js?v=70df230a",
   "js/widgets/mod0.js?v=352ba929",
