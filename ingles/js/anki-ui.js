@@ -106,6 +106,8 @@
               item.collocation ? `Colocaciones: ${item.collocation}` : "",
             ].filter(Boolean).join(" · "),
             collocation: item.collocation || "",
+            exampleSentence: item.example || "",
+            ipa: item.ipa || "",
             register: item.register || "",
             level: item.level || deck.level,
           },
@@ -612,11 +614,55 @@
       render();
     }
 
+    function motionAllowed() {
+      return !win.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+        && !doc.documentElement?.hasAttribute?.("data-motion-off")
+        && !win.frameElement?.ownerDocument?.documentElement?.hasAttribute?.("data-motion-off");
+    }
+
+    function bindCardSwipe(stage, reveal) {
+      let gesture;
+      stage.addEventListener("pointerdown", (event) => {
+        if (!event.isPrimary || event.button !== 0 || event.target.closest("button, input, textarea, a, audio, select, label, [contenteditable]")) return;
+        gesture = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      });
+      stage.addEventListener("pointermove", (event) => {
+        if (gesture?.id !== event.pointerId) return;
+        const dx = event.clientX - gesture.x;
+        const dy = event.clientY - gesture.y;
+        if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) gesture = undefined;
+        else if (dx < -12 && motionAllowed()) {
+          stage.setPointerCapture?.(event.pointerId);
+          stage.style.translate = Math.max(dx * .42, -64) + "px 0";
+        }
+      });
+      const finish = (event) => {
+        if (gesture?.id !== event.pointerId) return;
+        const dx = gesture.x - event.clientX;
+        const dy = Math.abs(gesture.y - event.clientY);
+        gesture = undefined;
+        stage.style.removeProperty("translate");
+        if (event.type === "pointerup" && dx >= 62 && dx > dy * 1.5) reveal();
+      };
+      stage.addEventListener("pointerup", finish);
+      stage.addEventListener("pointercancel", finish);
+      stage.addEventListener("lostpointercapture", finish);
+    }
+
+    function animateCardIn() {
+      if (!motionAllowed()) return;
+      doc.getElementById("anki-app")?.querySelector?.(".anki-card-stage")?.animate?.(
+        [{ opacity: .78, translate: "15px 0" }, { opacity: 1, translate: "0 0" }],
+        { duration: 220, easing: "ease-out" }
+      );
+    }
+
     function revealAnswer() {
       if (state.view !== "study" || !state.currentPick || state.revealed) return;
       state.revealed = true;
       announce("Respuesta mostrada.");
       render();
+      animateCardIn();
     }
 
     async function submitRating(rating) {
@@ -677,6 +723,7 @@
       } finally {
         state.busy = false;
         render();
+        if (!state.errorMsg && state.view === "study") animateCardIn();
       }
     }
 
@@ -1290,7 +1337,12 @@
       const detail = state.deckDetails.get(state.activeDeckId);
       const { card, reviewState } = state.currentPick;
       const note = detail.notesMap.get(card.noteId);
-      const example = note && note.fields && note.fields.example ? note.fields.example : "";
+      const fields = note?.fields || {};
+      const example = fields.exampleSentence || fields.example || "";
+      const collocation = fields.collocation;
+      const total = detail.cards.length;
+      const reviewed = Math.min(state.sessionStats.reviewed, total);
+      const deckTitle = detail.deck.title.replace(/\s*\(\d+ tarjetas\)$/, "");
       const counts = detail.counts;
       const now = nowFn();
 
@@ -1298,7 +1350,7 @@
         type: "button",
         className: "anki-btn",
         id: "anki-back-decks",
-        textContent: "← Mazos",
+        textContent: "← Volver a Mazos",
       });
       backBtn.addEventListener("click", backToDecks);
 
@@ -1314,7 +1366,8 @@
       const topBar = el("div", { className: "anki-session-bar" }, [
         el("div", { className: "anki-session-meta" }, [
           backBtn,
-          el("strong", { textContent: detail.deck.title }),
+          el("strong", { textContent: deckTitle }),
+          el("span", { className: "anki-card-meta", textContent: total + " tarjetas" }),
         ]),
         el("div", { className: "anki-session-meta" }, [
           el("span", { className: "anki-count-pill anki-count-new" }, [
@@ -1333,8 +1386,16 @@
         ]),
       ]);
 
-      const stageChildren = [];
       const isListening = card.kind === "listening";
+      const meta = el("div", { className: "anki-face-meta" }, [
+        el("span", {
+          className: "anki-card-meta",
+          textContent: ["Tarjeta " + Math.min(reviewed + 1, total) + " de " + total,
+            (fields.level || detail.deck.level) && "Nivel " + (fields.level || detail.deck.level),
+            isListening ? "Listening" : "Vocabulario"].filter(Boolean).join(" · "),
+        }),
+      ]);
+      const stageChildren = [meta];
 
       if (isListening) {
         const audioSrc = getListeningAudioSrc(card);
@@ -1436,7 +1497,20 @@
         }
       } else {
         const frontNode = renderSafeRichContent(doc, win, card.front, state.activeCardMediaUrls, "anki-card-front");
-        stageChildren.push(el("div", {}, [frontNode]));
+        stageChildren.push(el("div", { className: "anki-card-prompt" }, [
+          frontNode,
+          ...(fields.ipa ? [el("p", { className: "anki-ipa", textContent: fields.ipa })] : []),
+        ]));
+        if (!card.audioRef && win.speechSynthesis && win.SpeechSynthesisUtterance && frontNode.textContent.trim()) {
+          const listen = el("button", { type: "button", className: "anki-btn anki-pronounce", textContent: "Escuchar" });
+          listen.addEventListener("click", () => {
+            const utterance = new win.SpeechSynthesisUtterance(frontNode.textContent.trim());
+            utterance.lang = "en";
+            win.speechSynthesis.cancel();
+            win.speechSynthesis.speak(utterance);
+          });
+          meta.appendChild(listen);
+        }
         if (card.audioRef && state.activeCardMediaUrls.has(card.audioRef)) {
           const audioEl = el("audio", {
             controls: "controls",
@@ -1528,14 +1602,20 @@
             answerNodes.push(el("p", { className: "anki-card-example", textContent: note.fields.translation }));
           }
         } else {
-          answerNodes.push(renderSafeRichContent(doc, win, card.back, state.activeCardMediaUrls, "anki-card-back"));
+          answerNodes.push(el("div", { className: "anki-meaning" }, [
+            renderSafeRichContent(doc, win, card.back, state.activeCardMediaUrls, "anki-card-back"),
+            el("span", { className: "anki-meaning-label", textContent: fields.exampleSentence ? "Significado" : "Respuesta" }),
+          ]));
         }
 
         if (example) {
           answerNodes.push(el("p", { className: "anki-card-example", textContent: example }));
         }
+        if (collocation && !example.includes("Colocaciones:")) {
+          answerNodes.push(el("p", { className: "anki-card-collocations", textContent: "Colocaciones: " + collocation }));
+        }
         stageChildren.push(
-          el("div", {}, answerNodes),
+          el("div", { className: "anki-card-answer" }, answerNodes),
           grid,
           el("p", { className: "anki-kbd-hint" }, [
             "Atajos: ",
@@ -1548,7 +1628,14 @@
       }
 
       const stage = el("section", { className: "anki-card-stage", "aria-label": "Tarjeta en estudio" }, stageChildren);
-      return [topBar, stage];
+      if (!isListening && !state.revealed) bindCardSwipe(stage, revealAnswer);
+      const progress = el("div", { className: "anki-study-progress" }, [
+        el("progress", { max: String(total), value: String(reviewed), "aria-label": "Tarjetas repasadas" }),
+        el("span", { textContent: reviewed + " / " + total + " tarjetas" }),
+      ]);
+      return [el("div", { className: "anki-study" }, [
+        topBar, progress, el("div", { className: "anki-card-stack" }, [stage]),
+      ])];
     }
 
     function renderSummaryView() {

@@ -4,6 +4,7 @@
    ========================================================================== */
 :root,
 [data-theme="paper"] {
+  --anki-info: #315b76;
   --reading-fov: 1;
   --bg: #f8f3eb;
   --fg: #262422;
@@ -32,6 +33,7 @@
 }
 
 [data-theme="light"] {
+  --anki-info: #205f88;
   --bg: #ffffff;
   --fg: #1f2328;
   --fg-muted: #59636e;
@@ -57,6 +59,7 @@
 }
 
 [data-theme="coal"] {
+  --anki-info: #9bd0ed;
   --bg: #16181a;
   --fg: #d8dce2;
   --fg-muted: #939aa5;
@@ -82,6 +85,7 @@
 }
 
 [data-theme="ayu"] {
+  --anki-info: #94cdea;
   --bg: #0f1419;
   --fg: #c9c7c0;
   --fg-muted: #8a94a6;

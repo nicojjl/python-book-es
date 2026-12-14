@@ -30,7 +30,7 @@ export function computeSwPayload({ extraHashSalt = "" } = {}) {
 
   const englishSet = new Set();
   const inglesDir = path.join(ROOT, "ingles");
-  const INGLES_EXTS = new Set([".html", ".css", ".js", ".json", ".woff2", ".wasm", ".mp3", ".ogg", ".wav"]);
+  const INGLES_EXTS = new Set([".html", ".css", ".js", ".json", ".woff2", ".wasm", ".mp3", ".ogg", ".wav", ".svg"]);
   function walkIngles(dir) {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
       if (entry.name.startsWith(".") || entry.name === "tools" || entry.name === "node_modules") continue;
@@ -81,6 +81,8 @@ export function computeSwPayload({ extraHashSalt = "" } = {}) {
     .update(fs.readFileSync(path.join(ROOT, "ingles/js/speaking-engine.js")))
     .update(fs.readFileSync(path.join(ROOT, "ingles/data/speaking-dictionary.json")))
     .update(fs.readFileSync(path.join(ROOT, "ingles/css/speaking.css")))
+    .update(fs.readFileSync(path.join(ROOT, "ingles/css/anki.css")))
+    .update(fs.readFileSync(path.join(ROOT, "ingles/js/anki-ui.js")))
     .update(JSON.stringify(["lectura.css", "lectura-inline.css", "reading-closing.css", "listening.css"].map(file =>
       fs.readFileSync(path.join(ROOT, "ingles/css", file), "utf8"))))
     .update(renderSwSource({ cacheVersion: "", precacheShell: [], offlineEnglishAssets: [], offlineDataAssets: [] }))

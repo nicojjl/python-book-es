@@ -788,3 +788,168 @@ body {
     text-align: center;
   }
 }
+
+/* Una sola composición para vocabulario, escucha y mazos importados. */
+.anki-shell:has(.anki-study), .anki-top-inner { max-width: 37rem; }
+.anki-top { background: transparent; border: 0; padding-block-end: 0; }
+.anki-top-inner {
+  padding: .45rem 1rem;
+  background: color-mix(in srgb, var(--code-card-bg) 75%, var(--bg));
+  border-bottom: 1px solid var(--border);
+}
+.anki-study { min-width: 0; padding-inline: .1rem; }
+.anki-study .anki-session-bar {
+  display: grid;
+  justify-content: stretch;
+  gap: .55rem;
+  margin-bottom: .75rem;
+}
+.anki-study .anki-session-meta { gap: .45rem; font-size: .88rem; }
+.anki-study .anki-session-meta strong { overflow-wrap: anywhere; font-weight: 600; }
+.anki-study .anki-count-pill {
+  font-size: .86rem;
+  border-color: color-mix(in srgb, currentColor 24%, transparent);
+}
+.anki-study .anki-count-pill::before { content: "●" / ""; font-size: .58em; }
+.anki-study .anki-count-pill strong { color: inherit; }
+.anki-study .anki-count-new {
+  background: color-mix(in srgb, var(--anki-info) 12%, var(--code-card-bg));
+  color: var(--anki-info);
+}
+.anki-study .anki-count-learn { background: var(--danger-bg); color: var(--danger); }
+.anki-study .anki-count-review { background: var(--success-bg); color: var(--success); }
+.anki-study-progress {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  color: var(--fg-muted);
+  font-size: .8rem;
+}
+.anki-study-progress progress {
+  min-width: 0;
+  flex: 1;
+  height: .45rem;
+  border: 0;
+  border-radius: 1rem;
+  overflow: hidden;
+  appearance: none;
+  background: var(--callout-bg);
+  accent-color: var(--accent);
+}
+.anki-study-progress progress::-webkit-progress-bar { background: var(--callout-bg); }
+.anki-study-progress progress::-webkit-progress-value { background: var(--accent); }
+.anki-study-progress progress::-moz-progress-bar { background: var(--accent); }
+.anki-card-stack {
+  isolation: isolate;
+  position: relative;
+  margin-block: 3rem 1.7rem;
+}
+.anki-card-stack::before, .anki-card-stack::after {
+  content: "";
+  position: absolute;
+  inset: .18rem .36rem;
+  z-index: -1;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--code-card-bg);
+  box-shadow: var(--shadow);
+  pointer-events: none;
+}
+.anki-card-stack::before { transform: rotate(-2deg) scaleY(1.025); }
+.anki-card-stack::after { transform: rotate(2deg) scaleY(1.035); }
+.anki-card-stage {
+  min-height: 17.25rem;
+  padding: clamp(.9rem, 2.5vw, 1.4rem);
+  border-radius: 1rem;
+  gap: .9rem;
+  touch-action: pan-y pinch-zoom;
+}
+.anki-face-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .35rem .65rem;
+}
+.anki-card-meta, .anki-meaning-label {
+  padding: .1rem .45rem;
+  border: 1px solid var(--border);
+  border-radius: .4rem;
+  background: var(--callout-bg);
+  color: var(--fg-muted);
+  font-size: .74rem;
+}
+.anki-study :is(.anki-session-meta button, .anki-pronounce) { padding-inline: .7rem; font-size: .82rem; }
+.anki-pronounce::before { content: "◖))" / ""; margin-inline-end: .35em; }
+.anki-card-front {
+  font: 500 clamp(2rem, 6vw, 2.9rem)/1.12 Georgia, serif;
+  overflow-wrap: anywhere;
+}
+.anki-ipa { margin: .45rem 0 0; text-align: center; color: var(--fg-muted); }
+.anki-reveal-row { margin-block: .35rem; }
+.anki-reveal-row button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .48em;
+}
+.anki-reveal-row button::before {
+  content: "";
+  inline-size: 1.1em;
+  block-size: 1.1em;
+  flex: none;
+  background: currentColor;
+  mask: url("anki-eye.svg") center / contain no-repeat;
+}
+.anki-meaning { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: .3rem .5rem; }
+.anki-meaning .anki-card-back { color: var(--accent-link); font-weight: 650; }
+.anki-card-answer .anki-card-example { font-style: italic; }
+.anki-card-collocations { text-align: center; color: var(--fg-muted); font-size: .88rem; margin: .35rem 0 0; }
+.anki-card-stage .anki-ratings-grid { margin-block-start: .35rem; }
+.anki-card-stage .anki-rate-easy {
+  background: color-mix(in srgb, var(--anki-info) 12%, var(--code-card-bg));
+  border-color: var(--anki-info);
+}
+.anki-card-stage .anki-kbd-hint {
+  align-self: center;
+  padding: .25rem .6rem;
+  border: 1px solid var(--border);
+  border-radius: .5rem;
+  background: var(--callout-bg);
+  margin: 0;
+}
+@media (max-width: 480px) {
+  .anki-card-stack { margin-block-start: 2rem; }
+  .anki-card-stage .anki-ratings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+
+/* Controles neutros sobre una superficie clara, con borde y foco definidos. */
+.anki-theme-control {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.anki-theme-control .anki-icon {
+  position: absolute;
+  inset-inline-start: .7rem;
+  inline-size: .9rem;
+  block-size: .9rem;
+  pointer-events: none;
+}
+.anki-theme-control .anki-select {
+  padding-inline-start: 2rem;
+}
+.anki-study :is(.anki-session-meta .anki-btn, .anki-pronounce),
+.anki-theme-control .anki-select,
+.anki-card-stage .anki-kbd-hint,
+.anki-card-meta {
+  background: var(--code-card-bg);
+}
+.anki-study :is(.anki-session-meta .anki-btn, .anki-pronounce):hover:not(:disabled),
+.anki-theme-control .anki-select:hover {
+  background: color-mix(in srgb, var(--accent) 6%, var(--code-card-bg));
+}
+@media (forced-colors: active) {
+  .anki-reveal-row button::before { forced-color-adjust: none; background: ButtonText; }
+}
