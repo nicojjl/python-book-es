@@ -50,6 +50,8 @@
     "../data/anki-b2-listening.json",
     "../data/anki-c1-vocab.json",
     "../data/anki-c1-listening.json",
+    "../data/anki-c2-vocab.json",
+    "../data/anki-c2-listening.json",
   ]);
 
   function buildPayloadFromDeckJson(raw) {
@@ -460,6 +462,8 @@
       if (deckId === "deck:b2-listening-40") urls.push("ingles/data/anki-b2-listening.json");
       if (deckId === "deck:c1-vocab-100") urls.push("ingles/data/anki-c1-vocab.json");
       if (deckId === "deck:c1-listening-40") urls.push("ingles/data/anki-c1-listening.json");
+      if (deckId === "deck:c2-vocab-100") urls.push("ingles/data/anki-c2-vocab.json");
+      if (deckId === "deck:c2-listening-40") urls.push("ingles/data/anki-c2-listening.json");
       for (const card of detail.cards) {
         if (card.audioRef && !String(card.audioRef).startsWith("media:")) {
           const clean = String(card.audioRef).replace(/^\.\.\//, "ingles/");

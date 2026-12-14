@@ -1,0 +1,498 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "deckId": "deck:c2-listening-40",
+  "title": "C2 · Listening maestría, registro y colocaciones (40 tarjetas)",
+  "description": "Cuarenta oraciones de nivel C2 con léxico culto, locuciones idiomáticas y matices de registro para escuchar y transcribir.",
+  "level": "C2",
+  "modelType": "listening",
+  "author": "Nicolás Silva de la Rivera / LibroInteractivo",
+  "license": "CC BY 4.0",
+  "createdAt": "2026-12-14",
+  "audioLicenseStatus": "pending_tts_approval",
+  "cards": [
+    {
+      "guid": "c2l-001",
+      "level": "C2",
+      "target": "Even a cursory glance at the appendix reveals a conspicuous discrepancy in the totals.",
+      "acceptedAnswers": [
+        "Even a cursory glance at the appendix reveals a conspicuous discrepancy in the totals."
+      ],
+      "translationEs": "Incluso un vistazo somero al apéndice revela una discrepancia llamativa en los totales.",
+      "collocation": "cursory glance / conspicuous discrepancy",
+      "register": "formal / analítico",
+      "audioRef": "../assets/audio/anki-c2-listening/c2l-001.mp3"
+    },
+    {
+      "guid": "c2l-002",
+      "level": "C2",
+      "target": "To all appearances, the migration completed cleanly without corrupting a single record.",
+      "acceptedAnswers": [
+        "To all appearances, the migration completed cleanly without corrupting a single record."
+      ],
+      "translationEs": "Según todas las apariencias, la migración terminó limpiamente sin corromper un solo registro.",
+      "collocation": "to all appearances",
+      "register": "formal / técnico",
+      "audioRef": "../assets/audio/anki-c2-listening/c2l-002.mp3"
+    },
+    {
+      "guid": "c2l-003",
+      "level": "C2",
+      "target": "When sanitizing untrusted archives, it's always wise to err on the side of caution.",
+      "acceptedAnswers": [
+        "When sanitizing untrusted archives, it's always wise to err on the side of caution.",
+        "When sanitizing untrusted archives, it is always wise to err on the side of caution."
+      ],
+      "translationEs": "Al sanear archivos no confiables, siempre conviene pecar de precavido.",
+      "collocation": "err on the side of caution",
+      "register": "profesional / técnico",
+      "audioRef": "../assets/audio/anki-c2-listening/c2l-003.mp3"
+    },
+    {
+      "guid": "c2l-004",
+      "level": "C2",
+      "target": "Never conflate statistical correlation with direct causal proof in clinical reports.",
+      "acceptedAnswers": [
+        "Never conflate statistical correlation with direct causal proof in clinical reports."
+      ],
+      "translationEs": "Nunca confundas correlación estadística con prueba causal directa en informes clínicos.",
+      "collocation": "conflate X with Y",
+      "register": "académico / científico",
+      "audioRef": "../assets/audio/anki-c2-listening/c2l-004.mp3"
+    },
+    {
+      "guid": "c2l-005",
+      "level": "C2",
+      "target": "Static linting nips undefined style variables in the bud before any build ships.",
+      "acceptedAnswers": [
+        "Static linting nips undefined style variables in the bud before any build ships."
+      ],
+      "translationEs": "El análisis estático corta de raíz las variables de estilo indefinidas antes de publicar.",
+      "collocation": "nip in the bud",
+      "register": "idiomático / técnico",
+      "audioRef": "../assets/audio/anki-c2-listening/c2l-005.mp3"
+    },
+    {
+      "guid": "c2l-006",
+      "level": "C2",
+      "target": "She offered a cogent rebuttal that cast serious doubt on the earlier timeline.",
+      "acceptedAnswers": [
+        "She offered a cogent rebuttal that cast serious doubt on the earlier timeline."
+      ],
+      "translationEs": "Presentó una refutación sólida que puso seriamente en duda la cronología anterior.",
+      "collocation": "cogent rebuttal / cast serious doubt on",
+      "register": "formal / legal",
+      "audioRef": "../assets/audio/anki-c2-listening/c2l-006.mp3"
+    },
+    {
+      "guid": "c2l-007",
+      "level": "C2",
+      "target": "Far be it from me to dismiss his thesis, yet the central premise begs the question.",
+      "acceptedAnswers": [
+        "Far be it from me to dismiss his thesis, yet the central premise begs the question."
+      ],
+      "translationEs": "Lejos de mí descartar su tesis, pero la premisa central da por sentado lo que debe probar.",
+      "collocation": "far be it from me / beg the question",
+      "register": "culto / argumentativo",
+      "audioRef": "../assets/audio/anki-c2-listening/c2l-007.mp3"
+    },
+    {
+      "guid": "c2l-008",
+      "level": "C2",
+      "target": "Paradoxically enough, imposing stricter layout constraints engendered far cleaner prose.",
+      "acceptedAnswers": [
+        "Paradoxically enough, imposing stricter layout constraints engendered far cleaner prose."
+      ],
+      "translationEs": "Paradójicamente, imponer restricciones de diseño más estrictas generó una prosa mucho más limpia.",
+      "collocation": "paradoxically enough / engender",
+      "register": "formal / ensayístico",
+      "audioRef": "../assets/audio/anki-c2-listening/c2l-008.mp3"
+    },
+    {
+      "guid": "c2l-009",
+      "level": "C2",
+      "target": "Their unverified claims fly in the face of decades of empirical observation.",
+      "acceptedAnswers": [
+        "Their unverified claims fly in the face of decades of empirical observation."
+      ],
+      "translationEs": "Sus afirmaciones sin verificar van en contra de décadas de observación empírica.",
+      "collocation": "fly in the face of",
+      "register": "formal / idiomático",
+      "audioRef": "../assets/audio/anki-c2-listening/c2l-009.mp3"
+    },
+    {
+      "guid": "c2l-010",
+      "level": "C2",
+      "target": "Grant funding ought to be commensurate with the arduous archival work involved.",
+      "acceptedAnswers": [
+        "Grant funding ought to be commensurate with the arduous archival work involved."
+      ],
+      "translationEs": "El financiamiento debe ser proporcional al arduo trabajo de archivo involucrado.",
+      "collocation": "commensurate with / arduous work",
+      "register": "formal / institucional",
+      "audioRef": "../assets/audio/anki-c2-listening/c2l-010.mp3"
+    },
+    {
+      "guid": "c2l-011",
+      "level": "C2",
+      "target": "For all intents and purposes, the offline index responds instantaneously on modern phones.",
+      "acceptedAnswers": [
+        "For all intents and purposes, the offline index responds instantaneously on modern phones."
+      ],
+      "translationEs": "A todos los efectos prácticos, el índice sin conexión responde al instante en teléfonos modernos.",
+      "collocation": "for all intents and purposes",
+      "register": "formal / técnico",
+      "audioRef": "../assets/audio/anki-c2-listening/c2l-011.mp3"
+    },
+    {
+      "guid": "c2l-012",
+      "level": "C2",
+      "target": "After an acrimonious debate, the board reached a circumspect compromise on zoning.",
+      "acceptedAnswers": [
+        "After an acrimonious debate, the board reached a circumspect compromise on zoning."
+      ],
+      "translationEs": "Tras un debate enconado, la junta alcanzó un compromiso cauteloso sobre zonificación.",
+      "collocation": "acrimonious debate / circumspect compromise",
+      "register": "formal / periodístico",
+      "audioRef": "../assets/audio/anki-c2-listening/c2l-012.mp3"
+    },
+    {
+      "guid": "c2l-013",
+      "level": "C2",
+      "target": "New archival letters lend credence to what was once dismissed as an apocryphal tale.",
+      "acceptedAnswers": [
+        "New archival letters lend credence to what was once dismissed as an apocryphal tale."
+      ],
+      "translationEs": "Nuevas cartas de archivo dan crédito a lo que antes se descartaba como un relato apócrifo.",
+      "collocation": "lend credence to / apocryphal tale",
+      "register": "literario / académico",
+      "audioRef": "../assets/audio/anki-c2-listening/c2l-013.mp3"
+    },
+    {
+      "guid": "c2l-014",
+      "level": "C2",
+      "target": "That rigid dichotomy between speed and thoroughness is at odds with good engineering.",
+      "acceptedAnswers": [
+        "That rigid dichotomy between speed and thoroughness is at odds with good engineering."
+      ],
+      "translationEs": "Esa dicotomía rígida entre velocidad y rigurosidad está reñida con la buena ingeniería.",
+      "collocation": "rigid dichotomy / at odds with",
+      "register": "académico / técnico",
+      "audioRef": "../assets/audio/anki-c2-listening/c2l-014.mp3"
+    },
+    {
+      "guid": "c2l-015",
+      "level": "C2",
+      "target": "Most synchronization bugs stem from subtle race conditions during concurrent writes.",
+      "acceptedAnswers": [
+        "Most synchronization bugs stem from subtle race conditions during concurrent writes."
+      ],
+      "translationEs": "La mayoría de los fallos de sincronización provienen de condiciones de carrera sutiles en escrituras simultáneas.",
+      "collocation": "stem from",
+      "register": "técnico",
+      "audioRef": "../assets/audio/anki-c2-listening/c2l-015.mp3"
+    },
+    {
+      "guid": "c2l-016",
+      "level": "C2",
+      "target": "Take any sweeping forecast extrapolated from a single dry season with a grain of salt.",
+      "acceptedAnswers": [
+        "Take any sweeping forecast extrapolated from a single dry season with a grain of salt."
+      ],
+      "translationEs": "Toma con pinzas cualquier pronóstico tajante extrapolado de una sola estación seca.",
+      "collocation": "extrapolate from / with a grain of salt",
+      "register": "neutro / analítico",
+      "audioRef": "../assets/audio/anki-c2-listening/c2l-016.mp3"
+    },
+    {
+      "guid": "c2l-017",
+      "level": "C2",
+      "target": "Annotated diagrams elucidate intricate mechanisms far better than arcane jargon.",
+      "acceptedAnswers": [
+        "Annotated diagrams elucidate intricate mechanisms far better than arcane jargon."
+      ],
+      "translationEs": "Los diagramas anotados esclarecen mecanismos complejos mucho mejor que la jerga hermética.",
+      "collocation": "elucidate / arcane jargon",
+      "register": "académico / técnico",
+      "audioRef": "../assets/audio/anki-c2-listening/c2l-017.mp3"
+    },
+    {
+      "guid": "c2l-018",
+      "level": "C2",
+      "target": "By the same token, omitting automated checks gives rise to regressions in production.",
+      "acceptedAnswers": [
+        "By the same token, omitting automated checks gives rise to regressions in production."
+      ],
+      "translationEs": "Por la misma razón, omitir pruebas automatizadas da lugar a regresiones en producción.",
+      "collocation": "by the same token / give rise to",
+      "register": "formal / técnico",
+      "audioRef": "../assets/audio/anki-c2-listening/c2l-018.mp3"
+    },
+    {
+      "guid": "c2l-019",
+      "level": "C2",
+      "target": "Assiduous curation turned disparate field recordings into a cohesive compendium.",
+      "acceptedAnswers": [
+        "Assiduous curation turned disparate field recordings into a cohesive compendium."
+      ],
+      "translationEs": "Una curaduría diligente convirtió grabaciones de campo dispares en un compendio cohesionado.",
+      "collocation": "assiduous curation / disparate / compendium",
+      "register": "culto / editorial",
+      "audioRef": "../assets/audio/anki-c2-listening/c2l-019.mp3"
+    },
+    {
+      "guid": "c2l-020",
+      "level": "C2",
+      "target": "Once stamped with a cryptographic hash, the release manifest becomes immutable.",
+      "acceptedAnswers": [
+        "Once stamped with a cryptographic hash, the release manifest becomes immutable."
+      ],
+      "translationEs": "Una vez sellado con un hash criptográfico, el manifiesto de publicación se vuelve inmutable.",
+      "collocation": "immutable",
+      "register": "técnico",
+      "audioRef": "../assets/audio/anki-c2-listening/c2l-020.mp3"
+    },
+    {
+      "guid": "c2l-021",
+      "level": "C2",
+      "target": "Quiet incremental refinement is the very antithesis of reckless rewriting.",
+      "acceptedAnswers": [
+        "Quiet incremental refinement is the very antithesis of reckless rewriting."
+      ],
+      "translationEs": "El refinamiento incremental silencioso es la mismísima antítesis de reescribir sin cuidado.",
+      "collocation": "the very antithesis of",
+      "register": "culto / crítico",
+      "audioRef": "../assets/audio/anki-c2-listening/c2l-021.mp3"
+    },
+    {
+      "guid": "c2l-022",
+      "level": "C2",
+      "target": "Shaded coastal corridors help ameliorate the debilitating effects of summer heatwaves.",
+      "acceptedAnswers": [
+        "Shaded coastal corridors help ameliorate the debilitating effects of summer heatwaves."
+      ],
+      "translationEs": "Los corredores costeros sombreados ayudan a mitigar los efectos debilitantes de las olas de calor.",
+      "collocation": "ameliorate / debilitating effects",
+      "register": "formal / ambiental",
+      "audioRef": "../assets/audio/anki-c2-listening/c2l-022.mp3"
+    },
+    {
+      "guid": "c2l-023",
+      "level": "C2",
+      "target": "His facetious aside was conspicuously out of step with the decorum of the hearing.",
+      "acceptedAnswers": [
+        "His facetious aside was conspicuously out of step with the decorum of the hearing."
+      ],
+      "translationEs": "Su comentario jocoso estuvo llamativamente fuera de tono con el decoro de la audiencia.",
+      "collocation": "facetious / decorum",
+      "register": "culto / formal",
+      "audioRef": "../assets/audio/anki-c2-listening/c2l-023.mp3"
+    },
+    {
+      "guid": "c2l-024",
+      "level": "C2",
+      "target": "Without regular speaking practice, active vocabulary can gradually atrophy over time.",
+      "acceptedAnswers": [
+        "Without regular speaking practice, active vocabulary can gradually atrophy over time."
+      ],
+      "translationEs": "Sin práctica oral regular, el vocabulario activo puede atrofiarse gradualmente con el tiempo.",
+      "collocation": "gradually atrophy",
+      "register": "formal",
+      "audioRef": "../assets/audio/anki-c2-listening/c2l-024.mp3"
+    },
+    {
+      "guid": "c2l-025",
+      "level": "C2",
+      "target": "Time-stamped audit logs exculpated the team from any suggestion of chicanery.",
+      "acceptedAnswers": [
+        "Time-stamped audit logs exculpated the team from any suggestion of chicanery."
+      ],
+      "translationEs": "Los registros de auditoría con marca temporal exculparon al equipo de toda sospecha de artimaña.",
+      "collocation": "exculpate / chicanery",
+      "register": "legal / formal",
+      "audioRef": "../assets/audio/anki-c2-listening/c2l-025.mp3"
+    },
+    {
+      "guid": "c2l-026",
+      "level": "C2",
+      "target": "Local neural synthesis is now roughly on par with commercial studio narration.",
+      "acceptedAnswers": [
+        "Local neural synthesis is now roughly on par with commercial studio narration."
+      ],
+      "translationEs": "La síntesis neuronal local está hoy prácticamente a la par de la narración comercial de estudio.",
+      "collocation": "on par with",
+      "register": "profesional / técnico",
+      "audioRef": "../assets/audio/anki-c2-listening/c2l-026.mp3"
+    },
+    {
+      "guid": "c2l-027",
+      "level": "C2",
+      "target": "The preface obliquely alludes to earlier drafts without dwelling on banal details.",
+      "acceptedAnswers": [
+        "The preface obliquely alludes to earlier drafts without dwelling on banal details."
+      ],
+      "translationEs": "El prefacio alude oblicuamente a borradores previos sin detenerse en detalles banales.",
+      "collocation": "obliquely allude to / banal",
+      "register": "literario / crítico",
+      "audioRef": "../assets/audio/anki-c2-listening/c2l-027.mp3"
+    },
+    {
+      "guid": "c2l-028",
+      "level": "C2",
+      "target": "After years of patient grafting, the community orchard finally came to fruition.",
+      "acceptedAnswers": [
+        "After years of patient grafting, the community orchard finally came to fruition."
+      ],
+      "translationEs": "Tras años de injertos pacientes, el huerto comunitario finalmente llegó a buen término.",
+      "collocation": "come to fruition",
+      "register": "formal",
+      "audioRef": "../assets/audio/anki-c2-listening/c2l-028.mp3"
+    },
+    {
+      "guid": "c2l-029",
+      "level": "C2",
+      "target": "Inexorable demographic shifts brought a concomitant strain on rural clinics.",
+      "acceptedAnswers": [
+        "Inexorable demographic shifts brought a concomitant strain on rural clinics."
+      ],
+      "translationEs": "Los cambios demográficos inexorables trajeron una presión concomitante sobre las clínicas rurales.",
+      "collocation": "inexorable / concomitant",
+      "register": "académico / periodístico",
+      "audioRef": "../assets/audio/anki-c2-listening/c2l-029.mp3"
+    },
+    {
+      "guid": "c2l-030",
+      "level": "C2",
+      "target": "An egregious miscalculation remained unnoticed only because nobody read the cryptic log.",
+      "acceptedAnswers": [
+        "An egregious miscalculation remained unnoticed only because nobody read the cryptic log."
+      ],
+      "translationEs": "Un error de cálculo flagrante pasó inadvertido solo porque nadie leyó el registro críptico.",
+      "collocation": "egregious / cryptic",
+      "register": "formal / técnico",
+      "audioRef": "../assets/audio/anki-c2-listening/c2l-030.mp3"
+    },
+    {
+      "guid": "c2l-031",
+      "level": "C2",
+      "target": "Open formats gradually eroded the hegemony of proprietary desktop suites.",
+      "acceptedAnswers": [
+        "Open formats gradually eroded the hegemony of proprietary desktop suites."
+      ],
+      "translationEs": "Los formatos abiertos erosionaron gradualmente la hegemonía de las suites de escritorio propietarias.",
+      "collocation": "hegemony",
+      "register": "académico / técnico",
+      "audioRef": "../assets/audio/anki-c2-listening/c2l-031.mp3"
+    },
+    {
+      "guid": "c2l-032",
+      "level": "C2",
+      "target": "The pilot succeeded inasmuch as independent learners retained words past ninety days.",
+      "acceptedAnswers": [
+        "The pilot succeeded inasmuch as independent learners retained words past ninety days.",
+        "The pilot succeeded inasmuch as independent learners retained words past 90 days."
+      ],
+      "translationEs": "El piloto tuvo éxito en la medida en que los aprendices autónomos retuvieron palabras más allá de noventa días.",
+      "collocation": "inasmuch as",
+      "register": "formal / académico",
+      "audioRef": "../assets/audio/anki-c2-listening/c2l-032.mp3"
+    },
+    {
+      "guid": "c2l-033",
+      "level": "C2",
+      "target": "That austere stone library stands impervious to both winter gales and passing fads.",
+      "acceptedAnswers": [
+        "That austere stone library stands impervious to both winter gales and passing fads."
+      ],
+      "translationEs": "Esa austera biblioteca de piedra permanece impermeable tanto a los temporales de invierno como a las modas pasajeras.",
+      "collocation": "austere / impervious to",
+      "register": "literario",
+      "audioRef": "../assets/audio/anki-c2-listening/c2l-033.mp3"
+    },
+    {
+      "guid": "c2l-034",
+      "level": "C2",
+      "target": "Unchecked cynicism has a corrosive effect on any volunteer community.",
+      "acceptedAnswers": [
+        "Unchecked cynicism has a corrosive effect on any volunteer community."
+      ],
+      "translationEs": "El cinismo sin freno tiene un efecto corrosivo sobre cualquier comunidad de voluntarios.",
+      "collocation": "corrosive effect",
+      "register": "formal",
+      "audioRef": "../assets/audio/anki-c2-listening/c2l-034.mp3"
+    },
+    {
+      "guid": "c2l-035",
+      "level": "C2",
+      "target": "Public officials cannot disregard environmental safeguards with total impunity.",
+      "acceptedAnswers": [
+        "Public officials cannot disregard environmental safeguards with total impunity."
+      ],
+      "translationEs": "Los funcionarios públicos no pueden desoír las salvaguardas ambientales con total impunidad.",
+      "collocation": "with total impunity",
+      "register": "formal / legal",
+      "audioRef": "../assets/audio/anki-c2-listening/c2l-035.mp3"
+    },
+    {
+      "guid": "c2l-036",
+      "level": "C2",
+      "target": "Her erudite commentary illuminated every historical nuance of the treaty.",
+      "acceptedAnswers": [
+        "Her erudite commentary illuminated every historical nuance of the treaty."
+      ],
+      "translationEs": "Su comentario erudito iluminó cada matiz histórico del tratado.",
+      "collocation": "erudite commentary",
+      "register": "culto / académico",
+      "audioRef": "../assets/audio/anki-c2-listening/c2l-036.mp3"
+    },
+    {
+      "guid": "c2l-037",
+      "level": "C2",
+      "target": "A fortuitous archive discovery resolved a decade-old dispute over authorship.",
+      "acceptedAnswers": [
+        "A fortuitous archive discovery resolved a decade-old dispute over authorship."
+      ],
+      "translationEs": "Un hallazgo fortuito de archivo resolvió una disputa de una década sobre autoría.",
+      "collocation": "fortuitous discovery",
+      "register": "formal",
+      "audioRef": "../assets/audio/anki-c2-listening/c2l-037.mp3"
+    },
+    {
+      "guid": "c2l-038",
+      "level": "C2",
+      "target": "Fastidious proofreading caught two anachronistic dates in the nineteenth-century chapter.",
+      "acceptedAnswers": [
+        "Fastidious proofreading caught two anachronistic dates in the nineteenth-century chapter.",
+        "Fastidious proofreading caught 2 anachronistic dates in the 19th-century chapter."
+      ],
+      "translationEs": "Una corrección exigente detectó dos fechas anacrónicas en el capítulo del siglo XIX.",
+      "collocation": "fastidious / anachronistic",
+      "register": "editorial / culto",
+      "audioRef": "../assets/audio/anki-c2-listening/c2l-038.mp3"
+    },
+    {
+      "guid": "c2l-039",
+      "level": "C2",
+      "target": "Brevity and precision are the twin hallmarks of lucid technical writing.",
+      "acceptedAnswers": [
+        "Brevity and precision are the twin hallmarks of lucid technical writing."
+      ],
+      "translationEs": "La brevedad y la precisión son los dos sellos distintivos de la escritura técnica lúcida.",
+      "collocation": "brevity and precision",
+      "register": "formal",
+      "audioRef": "../assets/audio/anki-c2-listening/c2l-039.mp3"
+    },
+    {
+      "guid": "c2l-040",
+      "level": "C2",
+      "target": "That coastal crossing left an indelible memory that outlasted every passing hardship.",
+      "acceptedAnswers": [
+        "That coastal crossing left an indelible memory that outlasted every passing hardship."
+      ],
+      "translationEs": "Esa travesía costera dejó un recuerdo imborrable que sobrevivió a cada penuria pasajera.",
+      "collocation": "indelible memory",
+      "register": "literario",
+      "audioRef": "../assets/audio/anki-c2-listening/c2l-040.mp3"
+    }
+  ]
+}

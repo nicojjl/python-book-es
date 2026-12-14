@@ -1,0 +1,914 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "deckId": "deck:c2-vocab-100",
+  "title": "C2 · Maestría, matiz, colocaciones y registro (100 tarjetas)",
+  "description": "Cien términos cultos, colocaciones precisas y locuciones idiomáticas de nivel C2 con marca de registro y ejemplo en contexto, sin repetir vocabulario de A1–C1.",
+  "level": "C2",
+  "modelType": "basic",
+  "author": "Nicolás Silva de la Rivera / LibroInteractivo",
+  "license": "CC BY 4.0",
+  "createdAt": "2026-12-14",
+  "cards": [
+    {
+      "guid": "c2v-001",
+      "level": "C2",
+      "word": "aberration",
+      "meaningEs": "aberración / desviación anómala",
+      "example": "The sudden frost in November proved to be a brief climatic aberration.",
+      "collocation": "statistical aberration / temporary aberration / mere aberration",
+      "register": "culto / académico"
+    },
+    {
+      "guid": "c2v-002",
+      "level": "C2",
+      "word": "acrimonious",
+      "meaningEs": "acre / enconado",
+      "example": "After an acrimonious dispute over royalties, both parties settled out of court.",
+      "collocation": "acrimonious debate / acrimonious split / turn acrimonious",
+      "register": "formal / periodístico"
+    },
+    {
+      "guid": "c2v-003",
+      "level": "C2",
+      "word": "admonish",
+      "meaningEs": "amonestar / reprender con firmeza",
+      "example": "The judge admonished counsel for submitting unverified citations.",
+      "collocation": "admonish someone for / sternly admonish",
+      "register": "formal / legal"
+    },
+    {
+      "guid": "c2v-004",
+      "level": "C2",
+      "word": "aesthetic",
+      "meaningEs": "estético / relativo a la estética",
+      "example": "Minimalist layout choices serve both an aesthetic and a cognitive purpose.",
+      "collocation": "aesthetic appeal / aesthetic sensibility / purely aesthetic",
+      "register": "académico / artístico"
+    },
+    {
+      "guid": "c2v-005",
+      "level": "C2",
+      "word": "ambivalent",
+      "meaningEs": "ambivalente",
+      "example": "Many readers remain ambivalent about replacing printed manuals with screens.",
+      "collocation": "feel ambivalent about / ambivalent attitude / deeply ambivalent",
+      "register": "formal"
+    },
+    {
+      "guid": "c2v-006",
+      "level": "C2",
+      "word": "ameliorate",
+      "meaningEs": "mejorar / mitigar una situación adversa",
+      "example": "Shaded street trees help ameliorate summer heat islands in dense cities.",
+      "collocation": "ameliorate conditions / ameliorate the impact / seek to ameliorate",
+      "register": "formal / académico"
+    },
+    {
+      "guid": "c2v-007",
+      "level": "C2",
+      "word": "anachronistic",
+      "meaningEs": "anacrónico",
+      "example": "Using modal popups for simple alerts feels oddly anachronistic today.",
+      "collocation": "anachronistic practice / seem anachronistic / wildly anachronistic",
+      "register": "culto / crítico"
+    },
+    {
+      "guid": "c2v-008",
+      "level": "C2",
+      "word": "antithesis",
+      "meaningEs": "antítesis",
+      "example": "Quiet incremental refinement is the antithesis of hasty rewriting.",
+      "collocation": "the very antithesis of / stand in antithesis to",
+      "register": "culto / argumentativo"
+    },
+    {
+      "guid": "c2v-009",
+      "level": "C2",
+      "word": "apocryphal",
+      "meaningEs": "apócrifo / de autenticidad dudosa",
+      "example": "That famous quote about clocks is almost certainly apocryphal.",
+      "collocation": "apocryphal story / widely dismissed as apocryphal",
+      "register": "literario / académico"
+    },
+    {
+      "guid": "c2v-010",
+      "level": "C2",
+      "word": "arcane",
+      "meaningEs": "arcano / hermético",
+      "example": "Older tax statutes are written in arcane legal prose.",
+      "collocation": "arcane rules / arcane terminology / seemingly arcane",
+      "register": "culto"
+    },
+    {
+      "guid": "c2v-011",
+      "level": "C2",
+      "word": "arduous",
+      "meaningEs": "arduo",
+      "example": "Digitizing fragile glass negatives proved an arduous three-year undertaking.",
+      "collocation": "arduous task / arduous journey / long and arduous",
+      "register": "formal"
+    },
+    {
+      "guid": "c2v-012",
+      "level": "C2",
+      "word": "assiduous",
+      "meaningEs": "asiduo / diligente",
+      "example": "Assiduous note-taking turned scattered lectures into a coherent reference.",
+      "collocation": "assiduous attention / assiduous effort / assiduously document",
+      "register": "culto / formal"
+    },
+    {
+      "guid": "c2v-013",
+      "level": "C2",
+      "word": "atrophy",
+      "meaningEs": "atrofia / atrofiarse",
+      "example": "Without regular speaking practice, active recall can gradually atrophy.",
+      "collocation": "muscle atrophy / allow skills to atrophy",
+      "register": "científico / figurado"
+    },
+    {
+      "guid": "c2v-014",
+      "level": "C2",
+      "word": "austere",
+      "meaningEs": "austero / sobrio",
+      "example": "The monastery's austere stone courtyard echoed every footstep.",
+      "collocation": "austere beauty / austere prose / austere lifestyle",
+      "register": "literario / formal"
+    },
+    {
+      "guid": "c2v-015",
+      "level": "C2",
+      "word": "axiom",
+      "meaningEs": "axioma",
+      "example": "Never trusting external input is a foundational axiom of web security.",
+      "collocation": "central axiom / treat as an axiom / self-evident axiom",
+      "register": "académico / técnico"
+    },
+    {
+      "guid": "c2v-016",
+      "level": "C2",
+      "word": "banal",
+      "meaningEs": "banal / trillado",
+      "example": "Strip out banal filler phrases so every sentence carries weight.",
+      "collocation": "banal remark / hopelessly banal / descend into the banal",
+      "register": "culto / crítico"
+    },
+    {
+      "guid": "c2v-017",
+      "level": "C2",
+      "word": "bellicose",
+      "meaningEs": "belicoso",
+      "example": "Bellicose rhetoric rarely helps resolve technical trade negotiations.",
+      "collocation": "bellicose tone / bellicose stance",
+      "register": "formal / político"
+    },
+    {
+      "guid": "c2v-018",
+      "level": "C2",
+      "word": "benevolent",
+      "meaningEs": "benévolo",
+      "example": "A benevolent mentor offers candid corrections without condescension.",
+      "collocation": "benevolent gesture / benevolent oversight",
+      "register": "formal / literario"
+    },
+    {
+      "guid": "c2v-019",
+      "level": "C2",
+      "word": "brevity",
+      "meaningEs": "brevedad",
+      "example": "Good reference entries prize clarity and brevity over ornament.",
+      "collocation": "brevity of style / for brevity's sake / admirable brevity",
+      "register": "formal"
+    },
+    {
+      "guid": "c2v-020",
+      "level": "C2",
+      "word": "capricious",
+      "meaningEs": "caprichoso / impredecible",
+      "example": "Mountain weather in spring is notoriously capricious.",
+      "collocation": "capricious weather / capricious enforcement",
+      "register": "culto / literario"
+    },
+    {
+      "guid": "c2v-021",
+      "level": "C2",
+      "word": "castigate",
+      "meaningEs": "fustigar / criticar con dureza",
+      "example": "The editorial castigated regulators for ignoring repeated safety warnings.",
+      "collocation": "castigate someone for / publicly castigate",
+      "register": "formal / periodístico"
+    },
+    {
+      "guid": "c2v-022",
+      "level": "C2",
+      "word": "chicanery",
+      "meaningEs": "chicana / artimaña",
+      "example": "Transparent audit trails leave little room for accounting chicanery.",
+      "collocation": "legal chicanery / political chicanery / resort to chicanery",
+      "register": "culto / legal"
+    },
+    {
+      "guid": "c2v-023",
+      "level": "C2",
+      "word": "circumspect",
+      "meaningEs": "circunspecto / cauteloso",
+      "example": "Be circumspect when generalizing from a small pilot sample.",
+      "collocation": "remain circumspect / circumspect approach",
+      "register": "formal"
+    },
+    {
+      "guid": "c2v-024",
+      "level": "C2",
+      "word": "clandestine",
+      "meaningEs": "clandestino",
+      "example": "Clandestine radio broadcasts kept news circulating during the blockade.",
+      "collocation": "clandestine network / clandestine meeting",
+      "register": "formal / histórico"
+    },
+    {
+      "guid": "c2v-025",
+      "level": "C2",
+      "word": "cogent",
+      "meaningEs": "convincente / sólido",
+      "example": "She offered a cogent rebuttal grounded in primary census records.",
+      "collocation": "cogent argument / cogently argue / clear and cogent",
+      "register": "académico / legal"
+    },
+    {
+      "guid": "c2v-026",
+      "level": "C2",
+      "word": "commensurate",
+      "meaningEs": "proporcional / acorde",
+      "example": "Grant funding should be commensurate with the scope of the archive.",
+      "collocation": "commensurate with / roughly commensurate",
+      "register": "formal / administrativo"
+    },
+    {
+      "guid": "c2v-027",
+      "level": "C2",
+      "word": "compendium",
+      "meaningEs": "compendio",
+      "example": "The handbook serves as a compact compendium of botanical terms.",
+      "collocation": "comprehensive compendium / handy compendium",
+      "register": "culto / editorial"
+    },
+    {
+      "guid": "c2v-028",
+      "level": "C2",
+      "word": "concomitant",
+      "meaningEs": "concomitante / simultáneo",
+      "example": "Urban expansion brought a concomitant rise in water demand.",
+      "collocation": "concomitant rise / concomitant risk / with concomitant",
+      "register": "académico"
+    },
+    {
+      "guid": "c2v-029",
+      "level": "C2",
+      "word": "conflate",
+      "meaningEs": "confundir / mezclar indebidamente",
+      "example": "Never conflate correlation with direct causal proof.",
+      "collocation": "conflate X with Y / mistakenly conflate",
+      "register": "académico / crítico"
+    },
+    {
+      "guid": "c2v-030",
+      "level": "C2",
+      "word": "congenial",
+      "meaningEs": "afín / agradable",
+      "example": "A quiet reading room creates a congenial setting for deep study.",
+      "collocation": "congenial atmosphere / congenial colleague",
+      "register": "formal"
+    },
+    {
+      "guid": "c2v-031",
+      "level": "C2",
+      "word": "conspicuous",
+      "meaningEs": "conspicuo / llamativo",
+      "example": "One glaring omission was conspicuous in the final summary.",
+      "collocation": "conspicuous absence / conspicuously absent",
+      "register": "formal"
+    },
+    {
+      "guid": "c2v-032",
+      "level": "C2",
+      "word": "contentious",
+      "meaningEs": "contencioso / polémico",
+      "example": "Zoning reform remained the most contentious item on the docket.",
+      "collocation": "contentious issue / highly contentious / remain contentious",
+      "register": "formal / periodístico"
+    },
+    {
+      "guid": "c2v-033",
+      "level": "C2",
+      "word": "corrosive",
+      "meaningEs": "corrosivo / destructivo",
+      "example": "Cynicism has a corrosive effect on collaborative peer review.",
+      "collocation": "corrosive effect / corrosive influence / chemically corrosive",
+      "register": "formal / figurado"
+    },
+    {
+      "guid": "c2v-034",
+      "level": "C2",
+      "word": "credence",
+      "meaningEs": "crédito / credibilidad",
+      "example": "New archival letters lend credence to her historical thesis.",
+      "collocation": "lend credence to / give credence to",
+      "register": "formal"
+    },
+    {
+      "guid": "c2v-035",
+      "level": "C2",
+      "word": "cryptic",
+      "meaningEs": "críptico / enigmático",
+      "example": "The legacy script failed with a cryptic numeric exit code.",
+      "collocation": "cryptic message / cryptic remark / remain cryptic",
+      "register": "neutro / técnico"
+    },
+    {
+      "guid": "c2v-036",
+      "level": "C2",
+      "word": "cursory",
+      "meaningEs": "superficial / somero",
+      "example": "Even a cursory glance at the table reveals two inverted columns.",
+      "collocation": "cursory glance / cursory inspection / merely cursory",
+      "register": "formal"
+    },
+    {
+      "guid": "c2v-037",
+      "level": "C2",
+      "word": "debilitating",
+      "meaningEs": "debilitante / incapacitante",
+      "example": "Debilitating migraines forced him to pause fieldwork for a month.",
+      "collocation": "debilitating effect / debilitating condition",
+      "register": "formal / médico"
+    },
+    {
+      "guid": "c2v-038",
+      "level": "C2",
+      "word": "decorum",
+      "meaningEs": "decoro / compostura",
+      "example": "Parliamentary debates require strict adherence to procedural decorum.",
+      "collocation": "maintain decorum / sense of decorum",
+      "register": "formal / institucional"
+    },
+    {
+      "guid": "c2v-039",
+      "level": "C2",
+      "word": "deleterious",
+      "meaningEs": "deletéreo / dañino",
+      "example": "Deleterious side effects emerged only after prolonged exposure.",
+      "collocation": "deleterious effect / prove deleterious",
+      "register": "científico / formal"
+    },
+    {
+      "guid": "c2v-040",
+      "level": "C2",
+      "word": "demarcate",
+      "meaningEs": "demarcar / trazar límites",
+      "example": "Stone markers demarcate the northern boundary of the reserve.",
+      "collocation": "demarcate territory / clearly demarcate",
+      "register": "formal / técnico"
+    },
+    {
+      "guid": "c2v-041",
+      "level": "C2",
+      "word": "denigrate",
+      "meaningEs": "denigrar / desacreditar",
+      "example": "Sound criticism challenges claims without denigrating the author.",
+      "collocation": "denigrate the work / unfairly denigrate",
+      "register": "formal"
+    },
+    {
+      "guid": "c2v-042",
+      "level": "C2",
+      "word": "desultory",
+      "meaningEs": "inconexa / sin método",
+      "example": "Desultory cramming yields far weaker retention than spaced review.",
+      "collocation": "desultory effort / desultory conversation",
+      "register": "culto / literario"
+    },
+    {
+      "guid": "c2v-043",
+      "level": "C2",
+      "word": "diatribe",
+      "meaningEs": "diatriba",
+      "example": "The reviewer's scathing diatribe overlooked the book's empirical appendix.",
+      "collocation": "launch into a diatribe / bitter diatribe",
+      "register": "culto / crítico"
+    },
+    {
+      "guid": "c2v-044",
+      "level": "C2",
+      "word": "dichotomy",
+      "meaningEs": "dicotomía",
+      "example": "The false dichotomy between speed and accuracy misses smart tooling.",
+      "collocation": "false dichotomy / sharp dichotomy",
+      "register": "académico"
+    },
+    {
+      "guid": "c2v-045",
+      "level": "C2",
+      "word": "diffident",
+      "meaningEs": "tímido / falto de confianza",
+      "example": "Though diffident at first, he spoke fluently once the debate warmed up.",
+      "collocation": "diffident manner / strangely diffident",
+      "register": "culto / literario"
+    },
+    {
+      "guid": "c2v-046",
+      "level": "C2",
+      "word": "dilettante",
+      "meaningEs": "diletante / aficionado superficial",
+      "example": "True craft demands patience rather than the impatience of a dilettante.",
+      "collocation": "mere dilettante / intellectual dilettante",
+      "register": "culto"
+    },
+    {
+      "guid": "c2v-047",
+      "level": "C2",
+      "word": "disparate",
+      "meaningEs": "dispar / heterogéneo",
+      "example": "The parser unifies disparate export formats into one clean schema.",
+      "collocation": "disparate sources / disparate elements / wildly disparate",
+      "register": "formal / técnico"
+    },
+    {
+      "guid": "c2v-048",
+      "level": "C2",
+      "word": "propagate",
+      "meaningEs": "propagar / difundir en cascada",
+      "example": "Open repositories propagate verified corrections across mirrors.",
+      "collocation": "propagate changes / widely propagate",
+      "register": "técnico / formal"
+    },
+    {
+      "guid": "c2v-049",
+      "level": "C2",
+      "word": "dogmatic",
+      "meaningEs": "dogmático",
+      "example": "Avoid dogmatic rules when real-world usage varies by region.",
+      "collocation": "dogmatic stance / rigidly dogmatic",
+      "register": "formal"
+    },
+    {
+      "guid": "c2v-050",
+      "level": "C2",
+      "word": "ebullient",
+      "meaningEs": "ebullente / desbordante de entusiasmo",
+      "example": "Her ebullient opening remarks energized an otherwise weary audience.",
+      "collocation": "ebullient mood / ebullient personality",
+      "register": "literario"
+    },
+    {
+      "guid": "c2v-051",
+      "level": "C2",
+      "word": "eclectic",
+      "meaningEs": "ecléctico",
+      "example": "His bookshelf holds an eclectic mix of linguistics, botany, and jazz.",
+      "collocation": "eclectic mix / eclectic taste",
+      "register": "neutro / culto"
+    },
+    {
+      "guid": "c2v-052",
+      "level": "C2",
+      "word": "efficacious",
+      "meaningEs": "eficaz (en producir el efecto buscado)",
+      "example": "Early vaccination campaigns proved remarkably efficacious.",
+      "collocation": "prove efficacious / highly efficacious",
+      "register": "científico / formal"
+    },
+    {
+      "guid": "c2v-053",
+      "level": "C2",
+      "word": "egregious",
+      "meaningEs": "flagrante / escandaloso",
+      "example": "An egregious rounding error distorted the entire quarterly forecast.",
+      "collocation": "egregious error / egregious violation",
+      "register": "formal / legal"
+    },
+    {
+      "guid": "c2v-054",
+      "level": "C2",
+      "word": "elucidate",
+      "meaningEs": "elucidar / esclarecer",
+      "example": "Annotated diagrams help elucidate complex thermodynamic cycles.",
+      "collocation": "elucidate the mechanism / help elucidate",
+      "register": "académico"
+    },
+    {
+      "guid": "c2v-055",
+      "level": "C2",
+      "word": "emulate",
+      "meaningEs": "emular / imitar con mérito",
+      "example": "Small regional presses tried to emulate the cooperative's distribution model.",
+      "collocation": "emulate a model / seek to emulate",
+      "register": "formal"
+    },
+    {
+      "guid": "c2v-056",
+      "level": "C2",
+      "word": "enervate",
+      "meaningEs": "enervar / debilitar el ánimo",
+      "example": "Endless administrative forms enervate even the most dedicated researchers.",
+      "collocation": "enervating heat / enervating routine",
+      "register": "culto / literario"
+    },
+    {
+      "guid": "c2v-057",
+      "level": "C2",
+      "word": "engender",
+      "meaningEs": "engendrar / generar",
+      "example": "Clear error messages engender trust when users recover from mistakes.",
+      "collocation": "engender trust / engender resentment",
+      "register": "formal"
+    },
+    {
+      "guid": "c2v-058",
+      "level": "C2",
+      "word": "epistemology",
+      "meaningEs": "epistemología",
+      "example": "The seminar bridges statistical inference and classical epistemology.",
+      "collocation": "scientific epistemology / questions of epistemology",
+      "register": "académico / filosófico"
+    },
+    {
+      "guid": "c2v-059",
+      "level": "C2",
+      "word": "equivocal",
+      "meaningEs": "equívoco / ambiguo adrede",
+      "example": "The spokesperson offered an equivocal reply that pleased neither side.",
+      "collocation": "equivocal answer / remain equivocal",
+      "register": "formal"
+    },
+    {
+      "guid": "c2v-060",
+      "level": "C2",
+      "word": "erudite",
+      "meaningEs": "erudito",
+      "example": "Her erudite footnotes illuminated every seventeenth-century allusion.",
+      "collocation": "erudite scholar / erudite commentary",
+      "register": "culto"
+    },
+    {
+      "guid": "c2v-061",
+      "level": "C2",
+      "word": "esoteric",
+      "meaningEs": "esotérico / reservado a iniciados",
+      "example": "Keep interface labels plain rather than using esoteric jargon.",
+      "collocation": "esoteric jargon / esoteric subject",
+      "register": "culto / técnico"
+    },
+    {
+      "guid": "c2v-062",
+      "level": "C2",
+      "word": "evanescent",
+      "meaningEs": "evanescente / fugaz",
+      "example": "Morning mist over the fjord was evanescent, vanishing before nine.",
+      "collocation": "evanescent mist / evanescent beauty",
+      "register": "literario"
+    },
+    {
+      "guid": "c2v-063",
+      "level": "C2",
+      "word": "exculpate",
+      "meaningEs": "exculpar",
+      "example": "Time-stamped server logs exculpated the night-shift operator.",
+      "collocation": "exculpate from / exculpating evidence",
+      "register": "legal / formal"
+    },
+    {
+      "guid": "c2v-064",
+      "level": "C2",
+      "word": "exigent",
+      "meaningEs": "exigente / apremiante",
+      "example": "Exigent clinical standards leave zero margin for unlabeled vials.",
+      "collocation": "exigent circumstances / exigent demands",
+      "register": "formal / legal"
+    },
+    {
+      "guid": "c2v-065",
+      "level": "C2",
+      "word": "extrapolate",
+      "meaningEs": "extrapolar",
+      "example": "Do not extrapolate global trends from a single coastal station.",
+      "collocation": "extrapolate from / dangerously extrapolate",
+      "register": "científico / analítico"
+    },
+    {
+      "guid": "c2v-066",
+      "level": "C2",
+      "word": "facetious",
+      "meaningEs": "chistoso fuera de lugar / jocoso",
+      "example": "His facetious comment fell flat during the budget hearing.",
+      "collocation": "facetious remark / merely facetious",
+      "register": "culto / cotidiano"
+    },
+    {
+      "guid": "c2v-067",
+      "level": "C2",
+      "word": "fastidious",
+      "meaningEs": "fastidioso / exigente en extremo",
+      "example": "A fastidious archivist logs humidity and ink tone for every folio.",
+      "collocation": "fastidious attention / fastidious about",
+      "register": "culto"
+    },
+    {
+      "guid": "c2v-068",
+      "level": "C2",
+      "word": "fortuitous",
+      "meaningEs": "fortuito / afortunado por azar",
+      "example": "A fortuitous train delay led to meeting his future coauthor.",
+      "collocation": "fortuitous encounter / purely fortuitous",
+      "register": "formal"
+    },
+    {
+      "guid": "c2v-069",
+      "level": "C2",
+      "word": "garrulous",
+      "meaningEs": "locuaz / parlanchín",
+      "example": "The garrulous host kept guests laughing past midnight.",
+      "collocation": "garrulous neighbor / grow garrulous",
+      "register": "literario"
+    },
+    {
+      "guid": "c2v-070",
+      "level": "C2",
+      "word": "gregarious",
+      "meaningEs": "gregario / sociable",
+      "example": "Gregarious by nature, she thrived in busy community workshops.",
+      "collocation": "gregarious nature / naturally gregarious",
+      "register": "formal"
+    },
+    {
+      "guid": "c2v-071",
+      "level": "C2",
+      "word": "hackneyed",
+      "meaningEs": "trillado / manido",
+      "example": "Avoid hackneyed metaphors when drafting crisp technical prose.",
+      "collocation": "hackneyed phrase / hackneyed cliché",
+      "register": "crítico / literario"
+    },
+    {
+      "guid": "c2v-072",
+      "level": "C2",
+      "word": "hegemony",
+      "meaningEs": "hegemonía",
+      "example": "Open formats challenged the hegemony of proprietary office suites.",
+      "collocation": "cultural hegemony / challenge the hegemony",
+      "register": "académico / político"
+    },
+    {
+      "guid": "c2v-073",
+      "level": "C2",
+      "word": "iconoclast",
+      "meaningEs": "iconoclasta",
+      "example": "As an architectural iconoclast, he favored timber over steel towers.",
+      "collocation": "intellectual iconoclast / bold iconoclast",
+      "register": "culto"
+    },
+    {
+      "guid": "c2v-074",
+      "level": "C2",
+      "word": "immutable",
+      "meaningEs": "inmutable",
+      "example": "Once stamped with a hash, the release manifest becomes immutable.",
+      "collocation": "immutable law / immutable record",
+      "register": "técnico / formal"
+    },
+    {
+      "guid": "c2v-075",
+      "level": "C2",
+      "word": "impervious",
+      "meaningEs": "impermeable / inmune",
+      "example": "Granite cliffs stood impervious to centuries of winter gales.",
+      "collocation": "impervious to criticism / impervious to water",
+      "register": "formal"
+    },
+    {
+      "guid": "c2v-076",
+      "level": "C2",
+      "word": "implacable",
+      "meaningEs": "implacable",
+      "example": "Implacable deadlines forced the editorial desk to trim two essays.",
+      "collocation": "implacable foe / implacable logic",
+      "register": "formal / literario"
+    },
+    {
+      "guid": "c2v-077",
+      "level": "C2",
+      "word": "incongruous",
+      "meaningEs": "incongruente / fuera de lugar",
+      "example": "A neon billboard looked incongruous beside the adobe chapel.",
+      "collocation": "seem incongruous / incongruous detail",
+      "register": "formal"
+    },
+    {
+      "guid": "c2v-078",
+      "level": "C2",
+      "word": "indelible",
+      "meaningEs": "indeleble / imborrable",
+      "example": "That winter crossing left an indelible impression on the whole crew.",
+      "collocation": "indelible mark / indelible memory",
+      "register": "literario / formal"
+    },
+    {
+      "guid": "c2v-079",
+      "level": "C2",
+      "word": "ineffable",
+      "meaningEs": "inefable",
+      "example": "Standing above the cloud deck brought a sense of ineffable calm.",
+      "collocation": "ineffable joy / ineffable beauty",
+      "register": "literario"
+    },
+    {
+      "guid": "c2v-080",
+      "level": "C2",
+      "word": "inexorable",
+      "meaningEs": "inexorable",
+      "example": "Aging batteries face an inexorable decline in peak capacity.",
+      "collocation": "inexorable rise / inexorable decline",
+      "register": "formal"
+    },
+    {
+      "guid": "c2v-081",
+      "level": "C2",
+      "word": "a moot point",
+      "meaningEs": "un punto discutible / irrelevante ya",
+      "example": "Whether we liked the old API is a moot point now that it is retired.",
+      "collocation": "become a moot point / remain a moot point",
+      "register": "formal / idiomático"
+    },
+    {
+      "guid": "c2v-082",
+      "level": "C2",
+      "word": "allude to",
+      "meaningEs": "aludir a",
+      "example": "The preface briefly alludes to earlier drafts without citing them.",
+      "collocation": "obliquely allude to / allude to the fact",
+      "register": "formal"
+    },
+    {
+      "guid": "c2v-083",
+      "level": "C2",
+      "word": "at odds with",
+      "meaningEs": "en desacuerdo / reñido con",
+      "example": "Loose type checks are at odds with predictable offline storage.",
+      "collocation": "be at odds with / sharply at odds with",
+      "register": "formal / periodístico"
+    },
+    {
+      "guid": "c2v-084",
+      "level": "C2",
+      "word": "beg the question",
+      "meaningEs": "dar por sentado lo que se debe probar",
+      "example": "Claiming it works because it is popular begs the question.",
+      "collocation": "beg the question of / this begs the question",
+      "register": "académico / lógico"
+    },
+    {
+      "guid": "c2v-085",
+      "level": "C2",
+      "word": "by the same token",
+      "meaningEs": "por la misma razón / análogamente",
+      "example": "Strict limits protect memory; by the same token, they block huge media.",
+      "collocation": "by the same token, ...",
+      "register": "formal / argumentativo"
+    },
+    {
+      "guid": "c2v-086",
+      "level": "C2",
+      "word": "cast doubt on",
+      "meaningEs": "poner en duda",
+      "example": "Missing timestamps cast doubt on the sequence of events.",
+      "collocation": "cast doubt on / cast serious doubt on",
+      "register": "formal / periodístico"
+    },
+    {
+      "guid": "c2v-087",
+      "level": "C2",
+      "word": "come to fruition",
+      "meaningEs": "llegar a buen término / materializarse",
+      "example": "After two winters of grafting, the orchard project came to fruition.",
+      "collocation": "plans come to fruition / finally come to fruition",
+      "register": "formal"
+    },
+    {
+      "guid": "c2v-088",
+      "level": "C2",
+      "word": "err on the side of caution",
+      "meaningEs": "pecar de precavido",
+      "example": "When validating untrusted archives, always err on the side of caution.",
+      "collocation": "err on the side of caution",
+      "register": "profesional / idiomático"
+    },
+    {
+      "guid": "c2v-089",
+      "level": "C2",
+      "word": "far be it from me",
+      "meaningEs": "lejos de mí (pretender)",
+      "example": "Far be it from me to dictate your aesthetic choices, yet contrast fails here.",
+      "collocation": "far be it from me to + verb",
+      "register": "culto / cortesía formal"
+    },
+    {
+      "guid": "c2v-090",
+      "level": "C2",
+      "word": "fly in the face of",
+      "meaningEs": "ir en contra de / desafiar",
+      "example": "Skipping backups flies in the face of basic engineering hygiene.",
+      "collocation": "fly in the face of evidence / fly in the face of logic",
+      "register": "idiomático / enfático"
+    },
+    {
+      "guid": "c2v-091",
+      "level": "C2",
+      "word": "for all intents and purposes",
+      "meaningEs": "a todos los efectos prácticos",
+      "example": "Once indexed locally, the deck is for all intents and purposes instant.",
+      "collocation": "for all intents and purposes",
+      "register": "formal / idiomático"
+    },
+    {
+      "guid": "c2v-092",
+      "level": "C2",
+      "word": "give rise to",
+      "meaningEs": "dar lugar a / originar",
+      "example": "Silent schema changes give rise to subtle migration bugs.",
+      "collocation": "give rise to / give rise to concern",
+      "register": "formal / académico"
+    },
+    {
+      "guid": "c2v-093",
+      "level": "C2",
+      "word": "inasmuch as",
+      "meaningEs": "en la medida en que / puesto que",
+      "example": "The pilot succeeded inasmuch as learners kept reviewing after week four.",
+      "collocation": "inasmuch as ...",
+      "register": "formal / legal"
+    },
+    {
+      "guid": "c2v-094",
+      "level": "C2",
+      "word": "nip in the bud",
+      "meaningEs": "cortar de raíz / atajar a tiempo",
+      "example": "Static linting nips undefined CSS variables in the bud before release.",
+      "collocation": "nip a problem in the bud",
+      "register": "idiomático / neutro"
+    },
+    {
+      "guid": "c2v-095",
+      "level": "C2",
+      "word": "on par with",
+      "meaningEs": "a la par de / al nivel de",
+      "example": "Local neural voices are now roughly on par with cloud narration.",
+      "collocation": "on par with / roughly on par with",
+      "register": "profesional / periodístico"
+    },
+    {
+      "guid": "c2v-096",
+      "level": "C2",
+      "word": "paradoxically enough",
+      "meaningEs": "paradójicamente",
+      "example": "Paradoxically enough, adding constraints made the layout cleaner.",
+      "collocation": "paradoxically enough, ...",
+      "register": "formal / ensayístico"
+    },
+    {
+      "guid": "c2v-097",
+      "level": "C2",
+      "word": "stem from",
+      "meaningEs": "provenir de / derivarse de",
+      "example": "Most merge conflicts stem from editing generated manifest files.",
+      "collocation": "stem from / largely stem from",
+      "register": "formal"
+    },
+    {
+      "guid": "c2v-098",
+      "level": "C2",
+      "word": "take with a grain of salt",
+      "meaningEs": "tomar con pinzas / escepticismo",
+      "example": "Take self-reported study hours with a grain of salt.",
+      "collocation": "take X with a grain of salt / pinch of salt",
+      "register": "coloquial / idiomático"
+    },
+    {
+      "guid": "c2v-099",
+      "level": "C2",
+      "word": "to all appearances",
+      "meaningEs": "según todas las apariencias",
+      "example": "To all appearances, the migration completed without losing a single log.",
+      "collocation": "to all appearances, ...",
+      "register": "formal / literario"
+    },
+    {
+      "guid": "c2v-100",
+      "level": "C2",
+      "word": "with impunity",
+      "meaningEs": "con impunidad",
+      "example": "Unauthenticated endpoints cannot be left open with impunity.",
+      "collocation": "act with impunity / with total impunity",
+      "register": "formal / legal"
+    }
+  ]
+}
