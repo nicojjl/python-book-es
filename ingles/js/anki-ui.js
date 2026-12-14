@@ -597,17 +597,31 @@
           state.listening.audioError = false;
           render();
         }
+        let startedAtMs = 0;
+        const resolveSpeechSeconds = (eventElapsed) => {
+          const raw = Number(eventElapsed);
+          const realSeconds = startedAtMs ? Math.max(0, (Date.now() - startedAtMs) / 1000) : 0;
+          const maxPlausible = Math.max(8, Math.ceil((String(utterance.text || "").length / 4) / Math.max(0.5, Number(utterance.rate) || 1)));
+          if (Number.isFinite(raw) && raw >= 0 && raw <= maxPlausible && (realSeconds < 0.25 || Math.abs(raw - realSeconds) <= 2)) {
+            return raw;
+          }
+          return Math.min(realSeconds, maxPlausible);
+        };
         utterance.onstart = () => {
-          if (listeningUtterance === utterance) updateListeningPlayback({ percent: 0, seconds: 0, active: true });
+          if (listeningUtterance !== utterance) return;
+          startedAtMs = Date.now();
+          updateListeningPlayback({ percent: 0, seconds: 0, active: true });
         };
         utterance.onboundary = (event) => {
           if (listeningUtterance !== utterance) return;
-          const percent = Math.min(99, (event.charIndex || 0) / Math.max(1, utterance.text.length) * 100);
-          updateListeningPlayback({ percent, seconds: event.elapsedTime, active: true });
+          if (!startedAtMs) startedAtMs = Date.now();
+          const percent = Math.min(99, (event?.charIndex || 0) / Math.max(1, utterance.text.length) * 100);
+          updateListeningPlayback({ percent, seconds: resolveSpeechSeconds(event?.elapsedTime), active: true });
         };
-        const finish = (error, seconds = state.listening.playback?.seconds) => {
+        const finish = (error, eventElapsed) => {
           if (listeningUtterance !== utterance) return;
           listeningUtterance = null;
+          const seconds = error ? 0 : resolveSpeechSeconds(eventElapsed);
           updateListeningPlayback({ percent: error ? 0 : 100, seconds, active: false });
           if (error) {
             state.listening.audioError = true;
@@ -1878,6 +1892,7 @@
       playListeningAudio,
       handleKeyDown,
       destroy() {
+        stopListeningSpeech();
         revokeActiveMediaUrls();
         win?.removeEventListener?.("pagehide", stopListeningSpeech);
         doc.removeEventListener("keydown", handleKeyDown);
