@@ -63,23 +63,27 @@
     return promise;
   }
 
-  let ankiStyles;
+  const inglesStyles = new Map();
+  function loadInglesStyles(src) {
+    if (inglesStyles.has(src)) return inglesStyles.get(src);
+    const pending = new Promise((resolve, reject) => {
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = src;
+      link.onload = resolve;
+      link.onerror = () => {
+        inglesStyles.delete(src);
+        link.remove();
+        reject(new Error("No se pudieron cargar los estilos."));
+      };
+      document.head.appendChild(link);
+    });
+    inglesStyles.set(src, pending);
+    return pending;
+  }
+
   async function loadAnkiAssets() {
-    if (!ankiStyles) {
-      ankiStyles = new Promise((resolve, reject) => {
-        const link = document.createElement("link");
-        link.rel = "stylesheet";
-        link.href = "ingles/css/anki.css";
-        link.onload = resolve;
-        link.onerror = () => {
-          ankiStyles = null;
-          link.remove();
-          reject(new Error("No se pudieron cargar los estilos de Anki."));
-        };
-        document.head.appendChild(link);
-      });
-    }
-    await Promise.all([ankiStyles, ...[
+    await Promise.all([loadInglesStyles("ingles/css/anki.css"), ...[
       "storage", "anki-db", "anki-sanitizer", "vendor/ts-fsrs.umd", "anki-listening",
     ].map(name => loadInglesScript("ingles/js/" + name + ".js"))]);
     await loadInglesScript("ingles/js/anki-scheduler.js");
@@ -535,15 +539,44 @@
       els.prevLink.classList.add("hidden");
       els.nextLink.classList.add("hidden");
       els.markCompleteBtn.hidden = true;
-      const frame = document.createElement("iframe");
-      frame.className = "english-exam-frame";
-      frame.title = "Práctica y simulacros de Inglés";
-      frame.src = "ingles/examenes/index.html?embedded=1";
-      els.article.replaceChildren(frame);
+      els.article.textContent = "Cargando certámenes de Inglés…";
       PyBook.nav.closeMobileSidebar();
       PyBook.nav.renderSidebar();
       PyBook.progress.updateProgressUI();
       window.scrollTo({ top: 0, behavior: "instant" });
+      try {
+        await Promise.all([loadInglesStyles("ingles/css/exam-workspace.css"), ...[
+          "storage", "tts-voices", "speech-recognition", "exam-bank", "exam-reading-part5",
+          "exam-listening", "exam-rubrics", "exam-archive", "learning-report",
+        ].map(name => loadInglesScript("ingles/js/" + name + ".js"))]);
+        await loadInglesScript("ingles/js/exam-workspace.js");
+        if (signal.aborted) return;
+        const app = document.createElement("section");
+        app.id = "exam-app";
+        app.className = "exam-inline";
+        app.setAttribute("aria-label", "Práctica y simulacros de Inglés");
+        const report = document.createElement("details");
+        report.className = "exam-report-shell exam-report-details";
+        const label = document.createElement("summary");
+        label.textContent = "Mi informe de aprendizaje";
+        const reportBody = document.createElement("div");
+        report.append(label, reportBody);
+        report.addEventListener("toggle", () => {
+          if (report.open) window.ReadBookReport?.render(reportBody, { storage: window.ReadBook.storage });
+        }, { signal });
+        els.article.replaceChildren(app, report);
+        const stop = window.ReadBookExamWorkspace.mount(app, { iconBase: "assets/sidebar-icons.svg" });
+        signal.addEventListener("abort", stop, { once: true });
+      } catch {
+        if (!signal.aborted) {
+          const retry = document.createElement("button");
+          retry.type = "button";
+          retry.className = "code-btn";
+          retry.textContent = "Reintentar";
+          retry.addEventListener("click", () => renderChapter(chapterId), { signal });
+          els.article.replaceChildren("No se pudieron abrir los certámenes. ", retry);
+        }
+      }
       return;
     }
 

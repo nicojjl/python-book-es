@@ -1530,13 +1530,6 @@ body.focus-mode .main-wrapper {
     gap: 6px;
   }
 }
-.english-exam-frame {
-  display: block;
-  width: 100%;
-  min-height: 38rem;
-  border: 0;
-}
-
 body[data-lesson-id="ingles-certamenes"] #search-toggle { display: none; }
 
 .content-area > .chapter-actions {

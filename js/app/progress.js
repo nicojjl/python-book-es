@@ -99,7 +99,7 @@
     const isDone = inglesMeta
       ? getInglesCompletedSet(inglesMeta.track).has(inglesMeta.lessonId)
       : completed.has(ctx.currentChapterId);
-    els.markCompleteBtn.hidden = ctx.currentChapterId === "ingles-anki";
+    els.markCompleteBtn.hidden = ["ingles-anki", "ingles-certamenes"].includes(ctx.currentChapterId);
     els.markCompleteBtn.classList.toggle("completed", isDone);
     els.markCompleteBtn.setAttribute("aria-pressed", String(isDone));
     setCompletionLabel(els.markCompleteBtn, isDone);

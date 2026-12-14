@@ -1,7 +1,11 @@
-(function () {
-  "use strict";
-  const app = document.querySelector("#exam-app");
+"use strict";
+
+(function (mount) {
+  window.ReadBookExamWorkspace = { mount };
   const theme = document.querySelector("#exam-theme");
+  const app = document.querySelector("#exam-app");
+  if (app && theme) mount(app, { theme });
+})(function mountExamWorkspace(app, { theme, iconBase = "../../assets/sidebar-icons.svg" } = {}) {
   const bank = window.ReadBookExamBank;
   const currentRevision = 2;
   const revisedShortRevision = 3;
@@ -16,7 +20,6 @@
     ["Use of English", "glossary", "Gramática y vocabulario · B2–C2", "Completa huecos, forma palabras y transforma oraciones.", "Cuatro formatos"],
     ["complete", "certamen", "Todas las destrezas", "Combina las secciones de tu nivel en una práctica con reloj opcional.", "Tiempo configurable"],
   ];
-  const frame = new URLSearchParams(location.search).has("embedded") ? window.frameElement : null;
   let mode = null;
   let selectedLevel = "A1";
   const levels = {
@@ -97,7 +100,7 @@
   }
 
   window.addEventListener("pagehide", stop);
-  window.addEventListener("storage", event => {
+  const syncRecords = event => {
     if (event.key !== storageKey) return;
     const before = selection ? records[selection.key] : null;
     const prevStatus = before?.status;
@@ -130,34 +133,18 @@
         playBtn.textContent = ["Escuchar audio · 2 disponibles", "Escuchar audio · 1 disponible", "Dos escuchas utilizadas"][count];
       }
     }
-  });
-  const preferred = window.ReadBook?.storage?.get("readbook_theme_v1");
-  if (Array.from(theme.options).some(option => option.value === preferred)) theme.value = preferred;
-  document.documentElement.dataset.theme = theme.value;
-  if (frame) {
-    document.querySelector(".exam-top").hidden = true;
-    const parentRoot = frame.ownerDocument.documentElement;
-    const syncTheme = () => {
-      document.documentElement.dataset.theme = parentRoot.dataset.theme || "paper";
-      const zoom = parentRoot.style.getPropertyValue("--reading-fov");
-      document.documentElement.style.setProperty("--reading-fov", zoom || "1");
-    };
-    const settings = new MutationObserver(syncTheme);
-    settings.observe(parentRoot, { attributes: true, attributeFilter: ["data-theme", "style"] });
-    syncTheme();
-    const size = new ResizeObserver(() => {
-      frame.style.height = Math.ceil(document.body.getBoundingClientRect().height) + "px";
-    });
-    size.observe(document.body);
-    window.addEventListener("pagehide", () => {
-      settings.disconnect();
-      size.disconnect();
-    }, { once: true });
-  }
-  theme.addEventListener("change", () => {
+  };
+  window.addEventListener("storage", syncRecords);
+  if (theme) {
+    const preferred = store?.getTheme?.() || store?.get("readbook_theme_v1");
+    if (Array.from(theme.options).some(option => option.value === preferred)) theme.value = preferred;
     document.documentElement.dataset.theme = theme.value;
-    window.ReadBook?.storage?.set("readbook_theme_v1", theme.value);
-  });
+    theme.addEventListener("change", () => {
+      document.documentElement.dataset.theme = theme.value;
+      if (store?.setTheme) store.setTheme(theme.value);
+      else store?.set("readbook_theme_v1", theme.value);
+    });
+  }
 
   const keyOf = (level, version) => [level, version, ...(mode === "complete" ? [] : [mode])].join("-");
   const attempt = () => records[selection.key];
@@ -171,7 +158,7 @@
     const use = document.createElementNS(svg.namespaceURI, "use");
     svg.setAttribute("class", "exam-icon");
     svg.setAttribute("aria-hidden", "true");
-    use.setAttribute("href", "../../assets/sidebar-icons.svg#" + icon);
+    use.setAttribute("href", iconBase + "#" + icon);
     svg.append(use);
     item.append(svg, label);
     return item;
@@ -1167,4 +1154,9 @@
   }
 
   catalog();
-})();
+  return () => {
+    stop();
+    window.removeEventListener("pagehide", stop);
+    window.removeEventListener("storage", syncRecords);
+  };
+});

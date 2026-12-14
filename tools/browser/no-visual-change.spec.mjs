@@ -53,8 +53,7 @@ const PAGES = [
   {
     id: "09-certamen-catalogo",
     url: "/index.html#ingles-certamenes",
-    readySelector: "iframe.english-exam-frame",
-    frameSelector: "iframe.english-exam-frame",
+    readySelector: "#exam-app .exam-mode-card",
   },
   {
     id: "10-certamen-python",
@@ -93,9 +92,6 @@ for (const pageDef of PAGES) {
       await expect(page.locator(pageDef.readySelector).first()).toBeVisible({ timeout: 20_000 });
       if (pageDef.heading) {
         await expect(page.locator(pageDef.readySelector)).toContainText(pageDef.heading);
-      }
-      if (pageDef.frameSelector) {
-        await expect(page.frameLocator(pageDef.frameSelector).locator("#exam-app")).toBeVisible({ timeout: 20_000 });
       }
 
       await page.evaluate(

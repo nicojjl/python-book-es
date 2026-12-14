@@ -4,20 +4,20 @@
   font-weight: 700;
   font-display: swap;
 }
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 1rem/1.55 system-ui, sans-serif; }
-a { color: var(--accent-link); }
-button, select, input, textarea { font: inherit; color: inherit; }
-button, select, input, textarea {
+:where(#exam-app, .exam-top, .exam-report-shell) * { box-sizing: border-box; }
+body.exam-standalone { margin: 0; background: var(--bg); color: var(--fg); font: 1rem/1.55 system-ui, sans-serif; }
+:where(#exam-app, .exam-top) a { color: var(--accent-link); }
+:where(#exam-app, .exam-top) :is(button, select, input, textarea) { font: inherit; color: inherit; }
+:where(#exam-app, .exam-top) :is(button, select, input, textarea) {
   border: 1px solid var(--control-border);
   border-radius: .55rem;
   background: var(--bg);
   padding: .65rem .85rem;
 }
-button, select { min-height: 2.75rem; }
-button { cursor: pointer; }
-button:disabled { cursor: default; opacity: .65; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+:where(#exam-app, .exam-top) :is(button, select) { min-height: 2.75rem; }
+:where(#exam-app) button { cursor: pointer; }
+:where(#exam-app) button:disabled { cursor: default; opacity: .65; }
+:where(#exam-app, .exam-top, .exam-report-shell) :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .exam-top, .exam-bar, .exam-actions, .exam-versions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
 .exam-top { padding: .65rem max(1rem, calc((100% - 68rem) / 2)); border-bottom: 1px solid var(--border); }
 .exam-top a { margin-inline-end: auto; font-weight: 700; }
@@ -34,9 +34,9 @@ button:disabled { cursor: default; opacity: .65; }
 .exam-prompt p { margin-block: .65rem; }
 .exam-option { display: flex; align-items: center; gap: .65rem; min-height: 2.75rem; margin-block: .5rem; padding: .55rem; border: 1px solid var(--border); border-radius: .5rem; }
 .exam-option:has(:checked) { border-color: var(--accent); background: var(--callout-bg); }
-.exam-option input, progress { accent-color: var(--accent); }
-.exam-card input[type="text"], .exam-card textarea, progress { width: 100%; }
-progress { margin-block: .25rem .85rem; }
+.exam-option input, #exam-app progress { accent-color: var(--accent); }
+.exam-card input[type="text"], .exam-card textarea, #exam-app progress { width: 100%; }
+#exam-app progress { margin-block: .25rem .85rem; }
 .exam-actions { margin-top: 1rem; }
 .exam-actions .exam-primary { margin-inline-start: auto; }
 .exam-primary { background: var(--accent-hover); color: var(--code-card-bg); font-weight: 700; }
@@ -196,18 +196,25 @@ progress { margin-block: .25rem .85rem; }
 
 
 /* Informe de aprendizaje (ReadBookReport) */
-.learning-report-details > summary { cursor: pointer; font-weight: 700; }
-.learning-report-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
-.learning-report-title { margin: 0; font-size: 1.05rem; }
-.learning-report-summary { margin: 0 0 12px; font-size: 0.9rem; }
-.learning-report-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-.learning-report-card { border: 1px solid var(--border); border-radius: 10px; padding: 12px; background: var(--code-card-bg); }
-.learning-report-card-title { margin: 0 0 6px; font-size: 0.95rem; }
-.learning-report-kpi { margin: 0 0 6px; font-weight: 700; font-size: 0.92rem; }
-.learning-report-tip, .learning-report-empty { margin: 0 0 6px; font-size: 0.86rem; color: var(--muted); }
-.learning-report-list { margin: 6px 0 0; padding-left: 18px; font-size: 0.85rem; }
-.learning-report-list li { margin-bottom: 3px; }
+.exam-report-shell .learning-report-details > summary { cursor: pointer; font-weight: 700; }
+.exam-report-shell .learning-report-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.exam-report-shell .learning-report-title { margin: 0; font-size: 1.05rem; }
+.exam-report-shell .learning-report-summary { margin: 0 0 12px; font-size: 0.9rem; }
+.exam-report-shell .learning-report-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.exam-report-shell .learning-report-card { border: 1px solid var(--border); border-radius: 10px; padding: 12px; background: var(--code-card-bg); }
+.exam-report-shell .learning-report-card-title { margin: 0 0 6px; font-size: 0.95rem; }
+.exam-report-shell .learning-report-kpi { margin: 0 0 6px; font-weight: 700; font-size: 0.92rem; }
+.exam-report-shell .learning-report-tip, .exam-report-shell .learning-report-empty { margin: 0 0 6px; font-size: 0.86rem; color: var(--fg-muted); }
+.exam-report-shell .learning-report-list { margin: 6px 0 0; padding-left: 18px; font-size: 0.85rem; }
+.exam-report-shell .learning-report-list li { margin-bottom: 3px; }
 
 .exam-report-shell { max-width: 960px; margin: 16px auto 32px; padding: 0 16px; }
 .exam-report-details { border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; background: var(--code-card-bg); }
 .exam-report-details > summary { cursor: pointer; font-weight: 700; }
+
+
+#exam-app.exam-inline { font: 1rem/1.55 system-ui, sans-serif; }
+#exam-app.exam-inline h1 { border: 0; padding: 0; }
+#exam-app.exam-inline p { text-align: start; }
+#exam-app.exam-inline .exam-hero p { text-align: center; }
+#exam-app.exam-inline .exam-picker h2 { margin: 0; }
