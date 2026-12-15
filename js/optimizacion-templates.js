@@ -562,6 +562,20 @@
     `;
   }
 
+  async function mountOptStepper(root, animation) {
+    if (!root || !animation) return;
+    root.classList.add("pb-stepper", "opt-stepper");
+    if (typeof PyBook.mountStepper !== "function" && typeof PyBook.ensureWidgets === "function") {
+      await PyBook.ensureWidgets(["stepper"]);
+    }
+    if (typeof PyBook.mountStepper === "function" && root.isConnected !== false) {
+      PyBook.mountStepper(root, {
+        eyebrow: "Optimización · Animación didáctica",
+        ...animation,
+      });
+    }
+  }
+
   PyBook.optTemplates = {
     DEFAULT_SECTION_ORDER,
     LAYOUT_PRESETS,
@@ -575,5 +589,6 @@
     renderTranslationTable,
     renderSimplexTableau,
     renderGraphStage,
+    mountOptStepper,
   };
 })();

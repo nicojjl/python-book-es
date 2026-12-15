@@ -4,128 +4,49 @@
   const PyBook = (window.PyBook = window.PyBook || {});
   PyBook.optLessonSpecs = PyBook.optLessonSpecs || {};
 
-  const ANIM_STEPS = [
-    {
-      id: "datos",
-      label: "1. Parámetros y unidades",
-      phrase: "«100 kWh eléctricos/sem (4 kWh/h GPU, 2 kWh/h FPGA); 90 min de calibración (2 min/h GPU, 3 min/h FPGA); mínimo 5 h FPGA; rendimiento 50 pts/h GPU y 40 pts/h FPGA.»",
-      math: "c = (50, 40) [pts/h] · b = (100 [kWh], 90 [min], 5 [h])",
-      check: "Cada dato fijo tiene magnitud y unidad explícita antes de escribir ecuaciones.",
-    },
-    {
-      id: "variables",
-      label: "2. Variables y dominio",
-      phrase: "«¿Cuántas horas semanales asignar a nodos GPU y cuántas a nodos FPGA?»",
-      math: "x1 >= 0 [h GPU/sem],   x2 >= 0 [h FPGA/sem]   (dominio continuo no negativo)",
-      check: "Las variables representan decisiones bajo nuestro control; horas negativas carecen de sentido físico.",
-    },
-    {
-      id: "restricciones",
-      label: "3. Restricciones y desigualdades",
-      phrase: "«Sin superar 100 kWh ni 90 min de calibración, asegurando al menos 5 h de FPGA.»",
-      math: "4 x1 + 2 x2 <= 100  [kWh]\n2 x1 + 3 x2 <= 90   [min]\nx2 >= 5             [h]",
-      check: "Topes ('sin superar') usan <=; cuotas mínimas ('al menos') usan >=. [kWh/h]·[h] = [kWh].",
-    },
-    {
-      id: "objetivo",
-      label: "4. Función objetivo",
-      phrase: "«Maximizar el puntaje total de procesamiento semanal del clúster.»",
-      math: "max Z = 50 x1 + 40 x2  [puntos/sem]",
-      check: "Ambos términos suman [pts/h]·[h] = [pts]. El modelo completo queda cerrado y verificable.",
-    },
-  ];
-
-  function mountO11Animation(root) {
-    if (!root) return;
-    const { html } = PyBook._ctx;
-    let idx = 0;
-    let timer = null;
-
-    const stopTimer = () => {
-      if (timer) {
-        clearInterval(timer);
-        timer = null;
-      }
-    };
-
-    const render = () => {
-      const step = ANIM_STEPS[idx];
-      const playing = Boolean(timer);
-      PyBook.setSafeHtml(
-        root,
-        html`
-          <div class="opt-anim-box" role="region" aria-label="Animación paso a paso del enunciado al modelo">
-            <div class="opt-anim-tabs" role="tablist" aria-label="Etapas de modelamiento">
-              ${ANIM_STEPS.map(
-                (s, i) => html`
-                  <button type="button" role="tab" class="code-btn opt-anim-tab ${i === idx ? "is-active" : ""}" aria-selected="${i === idx ? "true" : "false"}" data-step-idx="${i}">
-                    ${s.label}
-                  </button>
-                `
-              )}
-            </div>
-            <div class="opt-anim-stage">
-              <div class="opt-anim-card opt-anim-source">
-                <div class="opt-formula-caption">Fragmento del encargo</div>
-                <p>${step.phrase}</p>
-              </div>
-              <div class="opt-anim-arrow" aria-hidden="true">→</div>
-              <div class="opt-anim-card opt-anim-target">
-                <div class="opt-formula-caption">Traducción matemática</div>
-                <pre class="opt-formula-block"><code>${step.math}</code></pre>
-              </div>
-            </div>
-            <p class="opt-panel-note"><strong>Chequeo dimensional y de sentido:</strong> ${step.check}</p>
-            <div class="opt-anim-controls">
-              <button type="button" class="code-btn" data-anim-prev ${idx === 0 ? "disabled" : ""}>← Anterior</button>
-              <button type="button" class="code-btn opt-primary-btn" data-anim-toggle>${playing ? "Pausar" : "Reproducir"}</button>
-              <button type="button" class="code-btn" data-anim-next ${idx === ANIM_STEPS.length - 1 ? "disabled" : ""}>Siguiente →</button>
-            </div>
-          </div>
-        `
-      );
-
-      root.querySelectorAll("[data-step-idx]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          stopTimer();
-          idx = Number(btn.dataset.stepIdx);
-          render();
-        });
-      });
-      root.querySelector("[data-anim-prev]")?.addEventListener("click", () => {
-        stopTimer();
-        if (idx > 0) {
-          idx -= 1;
-          render();
-        }
-      });
-      root.querySelector("[data-anim-next]")?.addEventListener("click", () => {
-        stopTimer();
-        if (idx < ANIM_STEPS.length - 1) {
-          idx += 1;
-          render();
-        }
-      });
-      root.querySelector("[data-anim-toggle]")?.addEventListener("click", () => {
-        if (timer) {
-          stopTimer();
-          render();
-          return;
-        }
-        const prefersReduced = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        const intervalMs = prefersReduced ? 3200 : 2200;
-        timer = setInterval(() => {
-          idx = (idx + 1) % ANIM_STEPS.length;
-          render();
-        }, intervalMs);
-        render();
-      });
-    };
-
-    render();
-    const signal = PyBook._ctx?.activeRenderController?.signal;
-    if (signal) signal.addEventListener("abort", stopTimer, { once: true });
-  }
+  const O11_ANIMATION = {
+    id: "opt-o1-1-anim",
+    title: "Paso del encargo a un modelo matemático verificable",
+    kind: "compare",
+    steps: [
+      {
+        say: "Fijamos datos conocidos y unidades antes de elegir variables.",
+        items: [
+          { label: "Decisión matemática", detail: "Separar parámetros fijos de las incógnitas y unificar unidades por fila.", active: true },
+          { label: "Estado del modelo", detail: "c = (50, 40) pts/h; topes b = (100 kWh, 90 min, min 5 h)" },
+          { label: "Por qué cambia el estado", detail: "Sin fijar parámetros y unidades primero, los coeficientes mezclarían horas con minutos." },
+        ],
+        textAlternative: "Paso 1: Se extraen los datos fijos del problema (50 y 40 puntos/h; 100 kWh y 90 min de límite; mínimo 5 h de FPGA) con sus unidades explícitas para evitar errores dimensionales en las ecuaciones posteriores.",
+      },
+      {
+        say: "Definimos variables continuas y restringimos su dominio físico.",
+        items: [
+          { label: "Decisión matemática", detail: "Elegir x1 (h GPU) y x2 (h FPGA) con dominio x1 >= 0, x2 >= 0.", active: true },
+          { label: "Estado del modelo", detail: "Variables activas: x1 >= 0 [h], x2 >= 0 [h]" },
+          { label: "Por qué cambia el estado", detail: "Queda delimitado el cuadrante no negativo donde las horas tienen sentido físico." },
+        ],
+        textAlternative: "Paso 2: Se definen x1 como las horas semanales de GPU y x2 como las horas de FPGA, imponiendo x1 >= 0 y x2 >= 0 porque las horas de uso no pueden ser negativas.",
+      },
+      {
+        say: "Traducimos topes y cuotas mínimas en desigualdades consistentes.",
+        items: [
+          { label: "Decisión matemática", detail: "Asignar <= a límites máximos (energía, calibración) y >= a cuotas mínimas (FPGA).", active: true },
+          { label: "Estado del modelo", detail: "4x1 + 2x2 <= 100 [kWh]; 2x1 + 3x2 <= 90 [min]; x2 >= 5 [h]" },
+          { label: "Por qué cambia el estado", detail: "Cada restricción recorta el cuadrante no negativo formando la región factible poliedral." },
+        ],
+        textAlternative: "Paso 3: Los topes máximos se expresan con menor o igual (4x1 + 2x2 <= 100 kWh y 2x1 + 3x2 <= 90 min) y el mínimo contractual con mayor o igual (x2 >= 5 h), reduciendo el espacio a la región factible.",
+      },
+      {
+        say: "Cerramos el modelo con una función objetivo lineal en puntos.",
+        items: [
+          { label: "Decisión matemática", detail: "Maximizar la suma ponderada Z = 50x1 + 40x2 sobre la región factible.", active: true },
+          { label: "Estado del modelo", detail: "max Z = 50x1 + 40x2 sujeto a las 3 restricciones y x1, x2 >= 0" },
+          { label: "Por qué cambia el estado", detail: "Ahora es posible ordenar los planes factibles y seleccionar el óptimo (15, 20) con Z* = 1550." },
+        ],
+        textAlternative: "Paso 4: Se incorpora la función objetivo max Z = 50x1 + 40x2 [puntos], completando el modelo de programación lineal listo para resolverse.",
+      },
+    ],
+  };
 
   function mountO11Guided(root) {
     if (!root) return;
@@ -368,7 +289,7 @@
     cierre: "Cierre: ya cuentas con un protocolo verificable para pasar de un encargo verbal a un modelo matemático consistente. En la siguiente clase distinguirás cuándo basta encontrar una solución factible (CSP) y cuándo optimizar un objetivo (COP).",
     nextLesson: { id: "opt-o1-2", label: "Continuar con O1-2: CSP vs. COP →" },
     mount(article) {
-      mountO11Animation(article.querySelector("#opt-o1-1-anim"));
+      PyBook.optTemplates.mountOptStepper(article.querySelector("#opt-o1-1-anim"), O11_ANIMATION);
       mountO11Guided(article.querySelector("#opt-o1-1-prac"));
       mountO11Exercises(article.querySelector("#opt-o1-1-ejercicios"));
     },

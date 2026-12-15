@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "0580930c96";
+const CACHE_VERSION = "bc3edf0205";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -54,7 +54,7 @@ const PRECACHE_SHELL = [
   "data/certamenes/mportafolio.js",
   "data/certamenes/mweb.js",
   "data/glossary.json",
-  "data/manifest.js?v=a6604041",
+  "data/manifest.js?v=737306d7",
   "index.html",
   "js/app/certamen.js?v=6f159c1d",
   "js/app/html.js?v=44cb196b",
@@ -651,7 +651,7 @@ const OFFLINE_DATA_ASSETS = [
   "js/widgets/mod7.js?v=04624667",
   "js/widgets/mod8.js?v=dd0e4f4a",
   "js/widgets/mod9.js?v=b2c091a6",
-  "js/widgets/stepper.js?v=d77b6bfc"
+  "js/widgets/stepper.js?v=14c8b782"
 ];
 
 async function safeCachePut(cache, req, res) {

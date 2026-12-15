@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("O1-1 Del encargo al modelo: animación, 3 ejercicios, cierre y móvil", async ({ page }) => {
+test("O1-1 Del encargo al modelo: stepper adaptado, 3 ejercicios, cierre y móvil", async ({ page }) => {
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (msg) => {
@@ -10,11 +10,23 @@ test("O1-1 Del encargo al modelo: animación, 3 ejercicios, cierre y móvil", as
   await page.goto("/index.html#opt-o1-1", { waitUntil: "domcontentloaded" });
   await expect(page.locator("#chapter-article h1")).toContainText("O1-1 · Del encargo al modelo");
 
-  // Animación paso a paso
-  const animNext = page.locator("[data-anim-next]");
-  await expect(animNext).toBeVisible();
-  await animNext.click();
-  await expect(page.locator(".opt-anim-target")).toContainText("x1 >= 0");
+  // Motor de animaciones adaptado (stepper.js)
+  const stepper = page.locator("#opt-o1-1-anim");
+  await expect(stepper).toHaveAttribute("role", "region");
+  await expect(stepper.getByRole("button", { name: "Anterior" })).toBeDisabled();
+  await expect(stepper.getByRole("button", { name: "Siguiente" })).toBeVisible();
+  await expect(stepper.getByRole("button", { name: "Reproducir" })).toBeVisible();
+  await expect(stepper.getByRole("button", { name: "Reiniciar" })).toBeVisible();
+  await expect(stepper.getByLabel("Velocidad").locator("option")).toHaveText(["0.5×", "1×", "2×"]);
+  await expect(stepper.locator(":scope > .stepper-status")).toContainText("Paso 1 de 4");
+  await expect(stepper.locator("summary")).toContainText("Explicación textual equivalente");
+
+  // Navegación por teclado y botón Reiniciar
+  await stepper.focus();
+  await stepper.press("ArrowRight");
+  await expect(stepper.locator(":scope > .stepper-status")).toContainText("Paso 2 de 4");
+  await stepper.getByRole("button", { name: "Reiniciar" }).click();
+  await expect(stepper.locator(":scope > .stepper-status")).toContainText("Paso 1 de 4");
 
   // Práctica guiada: error de unidades -> correcto
   await page.locator('[data-g-ans="units"]').click();
@@ -44,7 +56,7 @@ test("O1-1 Del encargo al modelo: animación, 3 ejercicios, cierre y móvil", as
   await page.locator("[data-check-ex3]").click();
   await expect(page.locator("[data-fb-ex3]")).toContainText("Z* = 1550");
 
-  // Verificar que en móvil (360px) no hay desborde horizontal del documento
+  // Verificar móvil (360px) sin desborde horizontal
   await page.setViewportSize({ width: 360, height: 800 });
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
   expect(overflow).toBe(false);

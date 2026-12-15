@@ -207,7 +207,7 @@
     announcement.setAttribute("aria-atomic", "true");
     const feedback = text("p", "");
     feedback.setAttribute("role", "status");
-    root.append(text("p", "Python · Animación didáctica", "stepper-eyebrow"), text("h3", animation.title), controls, progress, view, announcement, question, feedback);
+    root.append(text("p", animation.eyebrow || "Python · Animación didáctica", "stepper-eyebrow"), text("h3", animation.title), controls, progress, view, announcement, question, feedback);
 
     let index = 0;
     let timer;
@@ -289,6 +289,11 @@
       renderData(view, animation, step);
       const alternative = view.querySelector(".stepper-alternative");
       if (alternative && tableOpen) alternative.open = true;
+      if (step.textAlternative) {
+        const textAlt = text("details", "", "stepper-alternative stepper-text-alternative");
+        textAlt.append(text("summary", "Explicación textual equivalente"), text("p", step.textAlternative));
+        view.append(textAlt);
+      }
       announcement.replaceChildren(
         text("strong", "Paso " + (index + 1) + " de " + animation.steps.length),
         ". " + step.say
@@ -344,6 +349,8 @@
     });
     draw();
   }
+
+  PyBook.mountStepper = mountStepper;
 
   PyBook.widgets.register("stepper", () => {
     for (const root of document.querySelectorAll(".pb-stepper[data-anim]")) {
