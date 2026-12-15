@@ -66,7 +66,7 @@ assert med == decimal.Decimal("8000")
 print("MINI_BANCO_CHAIN_M13_TO_V10_OK", saldo_final, med)
 `;
 
-const res = spawnSync(PYTHON_BIN, ["-c", pyChain], { encoding: "utf8" });
+const res = spawnSync(PYTHON_BIN, ["-X", "utf8", "-c", pyChain], { encoding: "utf8", env: { ...process.env, PYTHONUTF8: "1", PYTHONIOENCODING: "utf-8" } });
 if (res.status !== 0 || !res.stdout.includes("MINI_BANCO_CHAIN_M13_TO_V10_OK")) {
   console.error("Fallo en cadena Mini Banco:", res.stderr || res.stdout);
   process.exit(1);

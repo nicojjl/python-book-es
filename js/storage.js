@@ -30,6 +30,7 @@
     PROJECT_CHECKS: { key: "pybook_project_checks_v1", group: "progress", exportable: true },
     MEXAM_HISTORY: { key: "pybook_mexam_history_v1", group: "progress", exportable: true },
     CERTAMEN_ATTEMPTS: { key: "pybook_certamen_v1", group: "progress", exportable: true },
+    OPT_PROGRESS: { key: "pybook_opt_progress_v1", group: "progress", exportable: true },
     SCHEMA_VERSION: { key: "pybook_schema_version", group: "misc", exportable: false },
     BACKUP_META: { key: "pybook_backup_meta_v1", group: "misc", exportable: false },
   };

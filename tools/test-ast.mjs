@@ -25,7 +25,7 @@ const exercises = sb.BOOK_EXERCISES;
 
 function runAst(code, checks) {
   const py = `${AST_PY}\nimport json\nprint(_analyze(${JSON.stringify(code)}, ${JSON.stringify(JSON.stringify(checks))}))`;
-  const proc = spawnSync(PYTHON_BIN, ["-c", py], { encoding: "utf8" });
+  const proc = spawnSync(PYTHON_BIN, ["-X", "utf8", "-c", py], { encoding: "utf8", env: { ...process.env, PYTHONUTF8: "1", PYTHONIOENCODING: "utf-8" } });
   assert.equal(proc.status, 0, proc.stderr);
   return JSON.parse(proc.stdout);
 }

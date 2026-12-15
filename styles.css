@@ -3680,6 +3680,203 @@ main:has(.welcome-page) > :is(.chapter-actions, .chapter-pager) { display: none;
   --anki-info: var(--viz-copy);
 }
 
+/* === Curso de Optimización (INF30625) === */
+.opt-welcome,
+.opt-lesson-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.opt-hero {
+  background: var(--code-card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.opt-eyebrow {
+  margin: 0 0 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+
+.opt-hero h1,
+.opt-lesson-header h1 {
+  margin: 0 0 0.75rem;
+}
+
+.opt-lead {
+  margin: 0 0 1rem;
+  color: var(--fg-muted);
+}
+
+.opt-stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 1.1rem;
+}
+
+.opt-stat-chip {
+  background: var(--callout-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.9rem;
+}
+
+.opt-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.opt-primary-btn {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff !important;
+  text-decoration: none;
+}
+
+.opt-primary-btn:hover {
+  background: var(--accent-hover);
+}
+
+.opt-syllabus-grid,
+.opt-eval-cards,
+.opt-meta-grid {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.opt-meta-grid {
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.opt-module-card,
+.opt-meta-card {
+  background: var(--code-card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.9rem 1.1rem;
+}
+
+.opt-module-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.opt-module-summary-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.opt-module-title {
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.opt-module-meta {
+  font-size: 0.85rem;
+  color: var(--fg-muted);
+}
+
+.opt-syllabus-list,
+.opt-eval-list {
+  list-style: none;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.opt-syllabus-link,
+.opt-eval-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  text-decoration: none;
+  color: var(--fg);
+  background: var(--bg);
+}
+
+.opt-syllabus-link:hover,
+.opt-eval-link:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.opt-syllabus-item.is-done .opt-syllabus-link {
+  border-color: var(--viz-add);
+  background: var(--viz-add-bg);
+}
+
+.opt-syllabus-code {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.opt-syllabus-title {
+  flex: 1;
+}
+
+.opt-syllabus-status {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.opt-badge,
+.opt-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--callout-bg);
+  color: var(--fg);
+  white-space: nowrap;
+}
+
+.opt-badge-official {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.opt-lesson-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.65rem;
+}
+
+.opt-breadcrumb {
+  font-size: 0.9rem;
+  color: var(--fg-muted);
+}
+
+.opt-meta-card h2 {
+  margin-top: 0;
+  font-size: 1.05rem;
+}
+
 /* ==========================================================================
    Widgets interactivos del Módulo 2 (Listas)
    ========================================================================== */

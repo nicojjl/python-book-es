@@ -158,7 +158,8 @@ sys.stdout.write(json.dumps(res_out))
   const BATCH = 35;
   for (let i = 0; i < tasks.length; i += BATCH) {
     const chunk = tasks.slice(i, i + BATCH);
-    const proc = spawnSync(PYTHON_BIN, ["-c", pyRunner], {
+    const proc = spawnSync(PYTHON_BIN, ["-X", "utf8", "-c", pyRunner], {
+      env: { ...process.env, PYTHONUTF8: "1", PYTHONIOENCODING: "utf-8" },
       input: JSON.stringify({ vfs, tasks: chunk }),
       encoding: "utf8",
       timeout: 30000,
@@ -241,7 +242,8 @@ for it in items:
 sys.stdout.write(json.dumps(out))
 `;
 
-  const proc = spawnSync(PYTHON_BIN, ["-c", pyScanner], {
+  const proc = spawnSync(PYTHON_BIN, ["-X", "utf8", "-c", pyScanner], {
+    env: { ...process.env, PYTHONUTF8: "1", PYTHONIOENCODING: "utf-8" },
     input: JSON.stringify(items),
     encoding: "utf8",
     maxBuffer: 10 * 1024 * 1024

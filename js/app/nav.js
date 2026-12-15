@@ -34,45 +34,67 @@
     return list;
   }
 
-  const tracks = [
-    ["texto", "ingles", "lessons"],
-    ["listening", "listening", "listening"],
-    ["speaking", "speaking", "speaking"]
-  ];
-
-  function ensureManifest([track, key, file]) {
+  function ensureInglesManifest() {
     const ctx = PyBook._ctx;
-    const manifest = key + "Manifest";
-    const pending = manifest + "Promise";
-    const failed = manifest + "Failed";
-    if (ctx[manifest]) return Promise.resolve(ctx[manifest]);
-    if (ctx[pending]) return ctx[pending];
-    ctx[failed] = false;
-    ctx[pending] = fetch(`ingles/data/${file}.json`)
+    if (ctx.inglesManifest) return Promise.resolve(ctx.inglesManifest);
+    if (ctx.inglesManifestPromise) return ctx.inglesManifestPromise;
+    ctx.inglesManifestPromise = fetch("ingles/data/lessons.json")
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
       })
       .then((data) => {
-        ctx[key + "Lessons"] = flattenInglesManifest(data, track);
-        ctx[manifest] = data;
-        return data;
+        ctx.inglesManifest = data;
+        ctx.inglesLessons = flattenInglesManifest(data, "texto");
+        return ctx.inglesManifest;
       })
       .catch((err) => {
-        ctx[pending] = null;
-        ctx[failed] = true;
+        ctx.inglesManifestPromise = null;
         throw err;
       });
-    return ctx[pending];
+    return ctx.inglesManifestPromise;
   }
 
-  const [ensureInglesManifest, ensureListeningManifest, ensureSpeakingManifest] =
-    tracks.map((track) => () => ensureManifest(track));
+  function ensureListeningManifest() {
+    const ctx = PyBook._ctx;
+    if (ctx.listeningManifest) return Promise.resolve(ctx.listeningManifest);
+    if (ctx.listeningManifestPromise) return ctx.listeningManifestPromise;
+    ctx.listeningManifestPromise = fetch("ingles/data/listening.json")
+      .then((res) => (res.ok ? res.json() : null))
+      .catch(() => null)
+      .then((data) => {
+        ctx.listeningManifest = data || { levels: [] };
+        ctx.listeningLessons = flattenInglesManifest(ctx.listeningManifest, "listening");
+        return ctx.listeningManifest;
+      });
+    return ctx.listeningManifestPromise;
+  }
+
+  function ensureSpeakingManifest() {
+    const ctx = PyBook._ctx;
+    if (ctx.speakingManifest) return Promise.resolve(ctx.speakingManifest);
+    if (ctx.speakingManifestPromise) return ctx.speakingManifestPromise;
+    ctx.speakingManifestPromise = fetch("ingles/data/speaking.json")
+      .then((res) => (res.ok ? res.json() : null))
+      .catch(() => null)
+      .then((data) => {
+        ctx.speakingManifest = data || { levels: [] };
+        ctx.speakingLessons = flattenInglesManifest(ctx.speakingManifest, "speaking");
+        return ctx.speakingManifest;
+      });
+    return ctx.speakingManifestPromise;
+  }
 
   function inglesUnitNodeId(nodePrefix, unitId) {
     if (nodePrefix === "ingles-listening") return `ingles-listening-${unitId}`;
     if (nodePrefix === "ingles-speaking") return `ingles-speaking-${unitId}`;
     return unitId;
+  }
+
+  function navRowBtns(nodeId, expanded, label, btnHtml, rowCls = "is-module", extra = "", btnCls = "nav-module-btn") {
+    const cid = `nav-children-${nodeId}`;
+    const exp = expanded ? "true" : "false";
+    return PyBook.html`<div class="nav-row ${rowCls}"><button type="button" class="nav-toggle-caret" aria-expanded="${exp}" aria-controls="${cid}" aria-label="Expandir o colapsar ${label}">▸</button><button type="button" class="${btnCls}" aria-expanded="${exp}" aria-controls="${cid}">${btnHtml}</button>${extra}</div>`;
   }
 
   function renderInglesOutline(manifest, nodePrefix) {
@@ -122,35 +144,13 @@
             </li>
           `;
         });
-        return html`
-          <li class="nav-group ${unitExpanded ? "is-expanded" : ""}" data-node-id="${unitNodeId}">
-            <div class="nav-row is-module">
-              <button type="button" class="nav-toggle-caret" aria-expanded="${unitExpanded ? "true" : "false"}" aria-controls="nav-children-${unitNodeId}" aria-label="Expandir o colapsar ${unit.title}">▸</button>
-              <button type="button" class="nav-module-btn" aria-expanded="${unitExpanded ? "true" : "false"}" aria-controls="nav-children-${unitNodeId}">${unitDisplayTitle}</button>
-              <span class="nav-status-icon" aria-hidden="true">${unitMark}</span>
-            </div>
-            <ul id="nav-children-${unitNodeId}" class="nav-list nav-children">
-              ${lessonsHtml}
-            </ul>
-          </li>
-        `;
+        return html`<li class="nav-group ${unitExpanded ? "is-expanded" : ""}" data-node-id="${unitNodeId}">${navRowBtns(unitNodeId, unitExpanded, unit.title, unitDisplayTitle, "is-module", html`<span class="nav-status-icon" aria-hidden="true">${unitMark}</span>`)}<ul id="nav-children-${unitNodeId}" class="nav-list nav-children">${lessonsHtml}</ul></li>`;
       });
 
       const lvlAllLessons = (lvl.units || []).flatMap((u) => u.lessons || []);
       const lvlDoneCount = lvlAllLessons.filter((l) => inglesDone.has(l.lessonId)).length;
       const lvlMark = lvlAllLessons.length > 0 && lvlDoneCount === lvlAllLessons.length ? "✓" : "";
-      parts.push(html`
-        <li class="nav-group ${lvlExpanded ? "is-expanded" : ""}" data-node-id="${levelNodeId}">
-          <div class="nav-row is-module nav-track-row">
-            <button type="button" class="nav-toggle-caret" aria-expanded="${lvlExpanded ? "true" : "false"}" aria-controls="nav-children-${levelNodeId}" aria-label="Expandir o colapsar ${lvl.title}">▸</button>
-            <button type="button" class="nav-module-btn" aria-expanded="${lvlExpanded ? "true" : "false"}" aria-controls="nav-children-${levelNodeId}">${lvl.title}</button>
-            <span class="nav-status-icon" aria-hidden="true">${lvlMark}</span>
-          </div>
-          <ul id="nav-children-${levelNodeId}" class="nav-list nav-children">
-            ${unitsHtml}
-          </ul>
-        </li>
-      `);
+      parts.push(html`<li class="nav-group ${lvlExpanded ? "is-expanded" : ""}" data-node-id="${levelNodeId}">${navRowBtns(levelNodeId, lvlExpanded, lvl.title, lvl.title, "is-module nav-track-row", html`<span class="nav-status-icon" aria-hidden="true">${lvlMark}</span>`)}<ul id="nav-children-${levelNodeId}" class="nav-list nav-children">${unitsHtml}</ul></li>`);
     }
 
     return raw(parts.map((p) => p.value).join(""));
@@ -165,17 +165,7 @@
     const { expandedNodes, html, raw } = ctx;
     const expanded = expandedNodes.has(id);
     const listId = `nav-children-${id}`;
-    return html`
-      <li class="nav-group ${expanded ? "is-expanded" : ""}" data-node-id="${id}">
-        <div class="nav-row is-module nav-track-row">
-          <button type="button" class="nav-toggle-caret" aria-expanded="${expanded ? "true" : "false"}" aria-controls="${listId}" aria-label="Expandir o colapsar ${title}">▸</button>
-          <button type="button" class="nav-module-btn" aria-expanded="${expanded ? "true" : "false"}" aria-controls="${listId}" aria-label="${title}"${badge ? html` aria-describedby="${id}-badge"` : ""}>${icon ? sidebarIcon(icon) : ""}<span>${title}</span>${badge ? html` <span id="${id}-badge" class="nav-extra-badge">${badge}</span>` : ""}</button>
-        </div>
-        <ul id="${listId}" class="nav-list nav-children">
-          ${children}
-        </ul>
-      </li>
-    `;
+    return html`<li class="nav-group ${expanded ? "is-expanded" : ""}" data-node-id="${id}">${navRowBtns(id, expanded, title, html`${icon ? sidebarIcon(icon) : ""}<span>${title}</span>${badge ? html` <span id="${id}-badge" class="nav-extra-badge">${badge}</span>` : ""}`, "is-module nav-track-row")}<ul id="${listId}" class="nav-list nav-children">${children}</ul></li>`;
   }
 
   function renderSidebar() {
@@ -238,8 +228,6 @@
       }
     ].filter((t) => t.mods.length > 0);
 
-    const pythonIcon = raw('<svg class="sidebar-icon" aria-hidden="true" focusable="false"><use href="assets/sidebar-icons.svg#python"></use></svg>');
-    const englishIcon = raw('<svg class="sidebar-icon" aria-hidden="true" focusable="false"><use href="assets/sidebar-icons.svg#english"></use></svg>');
     const prepIcon = raw('<svg class="nav-entry-icon" aria-hidden="true" focusable="false"><use href="assets/sidebar-icons.svg#certamen-prep"></use></svg>');
 
     const tracksHtml = tracks.map((track) => {
@@ -289,11 +277,7 @@
 
         return html`
           <li class="nav-group ${modExpanded ? "is-expanded" : ""}" data-node-id="${mod.id}">
-            <div class="nav-row is-module">
-              <button type="button" class="nav-toggle-caret" aria-expanded="${modExpanded ? "true" : "false"}" aria-controls="${modListId}" aria-label="Expandir o colapsar módulo">▸</button>
-              <button type="button" class="nav-module-btn" aria-expanded="${modExpanded ? "true" : "false"}" aria-controls="${modListId}">${mod.title} ${extraTag}</button>
-              <span class="nav-status-icon" data-module-status="${mod.id}" aria-hidden="true"></span>
-            </div>
+            ${navRowBtns(mod.id, modExpanded, "módulo", html`${mod.title} ${extraTag}`, "is-module", html`<span class="nav-status-icon" data-module-status="${mod.id}" aria-hidden="true"></span>`)}
             <ul id="${modListId}" class="nav-list nav-children">
               ${chaptersHtml}
               ${mod.id === "mod-0" ? html`<li><a href="#mdiag-inicial" class="nav-label">Evaluación diagnóstica</a></li>` : raw("")}
@@ -312,60 +296,28 @@
         `;
       });
 
-      return html`
-        <li class="nav-group ${trackExpanded ? "is-expanded" : ""}" data-node-id="${track.id}">
-          <div class="nav-row is-module nav-track-row">
-            <button type="button" class="nav-toggle-caret" aria-expanded="${trackExpanded ? "true" : "false"}" aria-controls="${trackListId}" aria-label="Expandir o colapsar bloque">▸</button>
-            <button type="button" class="nav-module-btn" aria-expanded="${trackExpanded ? "true" : "false"}" aria-controls="${trackListId}">${sidebarIcon("folder")}<span>${track.title}</span></button>
-          </div>
-          <ul id="${trackListId}" class="nav-list nav-children">
-            ${modsHtml}
-          </ul>
-        </li>
-      `;
+      return html`<li class="nav-group ${trackExpanded ? "is-expanded" : ""}" data-node-id="${track.id}">${navRowBtns(track.id, trackExpanded, "bloque", html`${sidebarIcon("folder")}<span>${track.title}</span>`, "is-module nav-track-row")}<ul id="${trackListId}" class="nav-list nav-children">${modsHtml}</ul></li>`;
     });
 
-    const courseExpanded = expandedNodes.has("course-python");
-    const inglesExpanded = expandedNodes.has("course-ingles");
     const navMessage = (msg) =>
       html`<li><div class="nav-row"><span class="nav-caret-spacer" aria-hidden="true"></span><span class="nav-label">${msg}</span></div></li>`;
+    const renderCourseRoot = (id, label, icon, body) => html`<li class="nav-group ${expandedNodes.has(id) ? "is-expanded" : ""}" data-node-id="${id}">${navRowBtns(id, expandedNodes.has(id), `curso ${label}`, html`${icon}<span>${label}</span>`, "is-module nav-track-row nav-course-root", "", "nav-module-btn nav-course-btn")}<ul id="nav-children-${id}" class="nav-list nav-children">${body}</ul></li>`;
 
-    const syllabusMessage = (key, emptyMessage) => navMessage(
-      ctx[`${key}ManifestFailed`] ? "No se pudo cargar el temario. Cierra y vuelve a abrir para reintentar." :
-        ctx[`${key}Manifest`] ? emptyMessage : "Cargando temario..."
-    );
     const textoHtml = renderInglesOutline(ctx.inglesManifest, "ingles");
     const listeningHtml = renderInglesOutline(ctx.listeningManifest, "ingles-listening");
     const speakingHtml = renderInglesOutline(ctx.speakingManifest, "ingles-speaking");
+    const optHtml = PyBook._renderOptimizacionOutline ? PyBook._renderOptimizacionOutline(ctx.optCatalog) : raw("");
+    const inglesBody = html`
+      ${renderInglesTrack("ingles-track-texto", "Inglés · Texto (A1–C2)", textoHtml.value ? textoHtml : navMessage("Cargando temario..."), { icon: "book" })}
+      ${renderInglesTrack("ingles-track-listening", "Inglés · Listening (A1–C2)", listeningHtml.value ? listeningHtml : navMessage(ctx.listeningManifest ? "Las lecciones de Listening estarán disponibles próximamente." : "Cargando temario..."), { icon: "speaker" })}
+      ${renderInglesTrack("ingles-track-speaking", "Inglés · Speaking (A1–C2)", speakingHtml.value ? speakingHtml : navMessage(ctx.speakingManifest ? "Las lecciones de Speaking estarán disponibles próximamente." : "Cargando temario..."), { icon: "microphone" })}
+      ${renderInglesTrack("ingles-track-examenes", "Certámenes por destreza (MCER A1–C2)", html`<li><div class="nav-row"><a href="#ingles-certamenes" class="nav-label" data-id="ingles-certamenes">Elegir destreza o simulacro</a></div></li>`, { icon: "certamen" })}
+      ${renderInglesTrack("ingles-track-anki", "Anki · Tarjetas de repaso (A1–C2)", html`<li><div class="nav-row"><a href="#ingles-anki" class="nav-label" data-id="ingles-anki">Abrir mazos y repaso</a></div></li>`, { icon: "review" })}
+    `;
 
     PyBook.setSafeHtml(
       els.nav,
-      html`
-        <ul class="nav-list">
-          <li class="nav-group ${courseExpanded ? "is-expanded" : ""}" data-node-id="course-python">
-            <div class="nav-row is-module nav-track-row nav-course-root">
-              <button type="button" class="nav-toggle-caret" aria-expanded="${courseExpanded ? "true" : "false"}" aria-controls="nav-children-course-python" aria-label="Expandir o colapsar curso Python">▸</button>
-              <button type="button" class="nav-module-btn nav-course-btn" aria-expanded="${courseExpanded ? "true" : "false"}" aria-controls="nav-children-course-python">${pythonIcon}<span>Python</span></button>
-            </div>
-            <ul id="nav-children-course-python" class="nav-list nav-children">
-              ${tracksHtml}
-            </ul>
-          </li>
-          <li class="nav-group ${inglesExpanded ? "is-expanded" : ""}" data-node-id="course-ingles">
-            <div class="nav-row is-module nav-track-row nav-course-root">
-              <button type="button" class="nav-toggle-caret" aria-expanded="${inglesExpanded ? "true" : "false"}" aria-controls="nav-children-course-ingles" aria-label="Expandir o colapsar curso Inglés">▸</button>
-              <button type="button" class="nav-module-btn nav-course-btn" aria-expanded="${inglesExpanded ? "true" : "false"}" aria-controls="nav-children-course-ingles">${englishIcon}<span>Inglés</span></button>
-            </div>
-            <ul id="nav-children-course-ingles" class="nav-list nav-children">
-              ${renderInglesTrack("ingles-track-texto", "Inglés · Texto (A1–C2)", textoHtml.value ? textoHtml : syllabusMessage("ingles", "Todavía no hay lecciones de Texto."), { icon: "book" })}
-              ${renderInglesTrack("ingles-track-listening", "Inglés · Listening (A1–C2)", listeningHtml.value ? listeningHtml : syllabusMessage("listening", "Las lecciones de Listening estarán disponibles próximamente."), { icon: "speaker" })}
-              ${renderInglesTrack("ingles-track-speaking", "Inglés · Speaking (A1–C2)", speakingHtml.value ? speakingHtml : syllabusMessage("speaking", "Las lecciones de Speaking estarán disponibles próximamente."), { icon: "microphone" })}
-              ${renderInglesTrack("ingles-track-examenes", "Certámenes por destreza (MCER A1–C2)", html`<li><div class="nav-row"><a href="#ingles-certamenes" class="nav-label" data-id="ingles-certamenes">Elegir destreza o simulacro</a></div></li>`, { icon: "certamen" })}
-              ${renderInglesTrack("ingles-track-anki", "Anki · Tarjetas de repaso (A1–C2)", html`<li><div class="nav-row"><a href="#ingles-anki" class="nav-label" data-id="ingles-anki">Abrir mazos y repaso</a></div></li>`, { icon: "review" })}
-            </ul>
-          </li>
-        </ul>
-      `
+      html`<ul class="nav-list">${renderCourseRoot("course-python", "Python", sidebarIcon("python"), tracksHtml)}${renderCourseRoot("course-ingles", "Inglés", sidebarIcon("english"), inglesBody)}${renderCourseRoot("course-optimizacion", "Optimización", sidebarIcon("optimizacion"), optHtml.value ? optHtml : navMessage("Cargando temario..."))}</ul>`
     );
     void escapeHtml;
   }
@@ -406,11 +358,6 @@
     if (!ctx) return;
     const { els, expandedNodes } = ctx;
 
-    function refreshSidebar() {
-      renderSidebar();
-      PyBook.progress.updateProgressUI();
-    }
-
     els.nav.addEventListener("click", (e) => {
       const caret = e.target.closest(".nav-toggle-caret");
       const modBtn = e.target.closest(".nav-module-btn");
@@ -421,12 +368,17 @@
         if (nodeId) {
           const nextExpanded = !expandedNodes.has(nodeId);
           if (nextExpanded) {
-            for (const track of tracks) {
-              const [id, key] = track;
-              if ((nodeId === "course-ingles" || nodeId === `ingles-track-${id}`) &&
-                  !ctx[key + "Manifest"] && !ctx[key + "ManifestPromise"]) {
-                ensureManifest(track).then(refreshSidebar, refreshSidebar);
-              }
+            if (nodeId === "course-ingles" && (!PyBook._ctx.inglesManifest || !PyBook._ctx.listeningManifest || !PyBook._ctx.speakingManifest)) {
+              Promise.allSettled([ensureInglesManifest(), ensureListeningManifest(), ensureSpeakingManifest()]).then(() => {
+                renderSidebar();
+                PyBook.progress.updateProgressUI();
+              });
+            }
+            if (nodeId === "course-optimizacion" && !PyBook._ctx.optCatalog) {
+              PyBook.ensureOptimizacionRoute?.().then(() => PyBook._ensureOptimizacionCatalog?.()).then(() => {
+                renderSidebar();
+                PyBook.progress.updateProgressUI();
+              });
             }
             expandedNodes.add(nodeId);
             group.classList.add("is-expanded");
@@ -540,7 +492,7 @@
       }
     });
 
-    resetButton.addEventListener("click", async (event) => {
+    resetButton.addEventListener("click", (event) => {
       if (event.detail > 1) return;
       resetStep += 1;
       if (resetStep < 3) {
@@ -548,23 +500,13 @@
         resetLabel.textContent = resetStep === 1 ? "¿Seguro?" : "Sí, reiniciar";
         resetButton.setAttribute("aria-label", resetStep === 1 ? "Confirmar reinicio" : "Sí, borrar progreso");
         resetStatus.textContent = resetStep === 1
-          ? "¿Estás seguro? Se borrará el progreso de Python e Inglés y los borradores de Python."
+          ? "¿Estás seguro? Se borrará el progreso guardado (Python y Optimización) y sus borradores."
           : "¿Seguro de nuevo? Pulsa una vez más para borrar el progreso.";
         clearTimeout(resetTimeout);
         resetTimeout = setTimeout(cancelReset, 15000);
         return;
       }
       cancelReset();
-      resetButton.disabled = true;
-      try {
-        await PyBook._loadInglesScript("ingles/js/storage.js");
-        window.ReadBook.storage.clearGroups("progress");
-      } catch {
-        resetStatus.textContent = "No se pudo reiniciar el progreso. Inténtalo de nuevo.";
-        return;
-      } finally {
-        resetButton.disabled = false;
-      }
       PyBook.storage.clearGroups(["progress", "drafts", "hints", "vfs"]);
       if (PyBook.storage.KEYS && PyBook.storage.KEYS.BACKUP_META) {
         PyBook.storage.remove(PyBook.storage.KEYS.BACKUP_META.key);

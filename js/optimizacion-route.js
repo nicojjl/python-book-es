@@ -1,0 +1,492 @@
+(function () {
+  "use strict";
+
+  const PyBook = (window.PyBook = window.PyBook || {});
+
+  function categoryLabel(cat) {
+    if (cat === "repaso_previo") return "Repaso previo";
+    if (cat === "extension") return "Extensión del curso";
+    return "Oficial INF30625";
+  }
+
+  function categoryBadgeClass(cat) {
+    if (cat === "repaso_previo") return "opt-badge opt-badge-prep";
+    if (cat === "extension") return "opt-badge opt-badge-ext";
+    return "opt-badge opt-badge-official";
+  }
+
+  function formatWeeks(weeks) {
+    if (!Array.isArray(weeks) || !weeks.length) return "";
+    return weeks.length === 1 ? `Semana ${weeks[0]}` : `Semanas ${weeks[0]}–${weeks[weeks.length - 1]}`;
+  }
+
+  function buildOrderedClassChain(catalog) {
+    const items = [{ id: catalog.welcomeId || "optimizacion-bienvenida", title: "Bienvenida y temario" }];
+    for (const mod of catalog.modules || []) {
+      for (const lesson of mod.lessons || []) {
+        items.push(lesson);
+      }
+    }
+    return items;
+  }
+
+  function setPrevNext(prevItem, nextItem) {
+    const els = PyBook._ctx?.els;
+    if (!els) return;
+    if (prevItem) {
+      els.prevLink.href = `#${prevItem.id}`;
+      els.prevTitle.textContent = prevItem.title;
+      els.prevLink.classList.remove("hidden");
+    } else {
+      els.prevLink.classList.add("hidden");
+    }
+    if (nextItem) {
+      els.nextLink.href = `#${nextItem.id}`;
+      els.nextTitle.textContent = nextItem.title;
+      els.nextLink.classList.remove("hidden");
+    } else {
+      els.nextLink.classList.add("hidden");
+    }
+  }
+
+  function renderWelcome(catalog) {
+    const ctx = PyBook._ctx;
+    const { els, html, raw } = ctx;
+    const doneSet = PyBook.progress.getOptCompletedSet();
+    const allLessons = (catalog.modules || []).flatMap((m) => m.lessons || []);
+    const doneCount = allLessons.filter((l) => doneSet.has(l.id)).length;
+    const totalCount = allLessons.length;
+    const pct = totalCount ? Math.round((doneCount / totalCount) * 100) : 0;
+    const formula = catalog.course?.evaluationFormula || {};
+
+    const modulesHtml = (catalog.modules || []).map((mod) => {
+      const modLessons = mod.lessons || [];
+      const modDone = modLessons.filter((l) => doneSet.has(l.id)).length;
+      const isOpen = mod.id === "opt-o0" || mod.id === "opt-o1" || modDone > 0;
+      const lessonItems = modLessons.map((lesson) => {
+        const isDone = doneSet.has(lesson.id);
+        return html`
+          <li class="opt-syllabus-item ${isDone ? "is-done" : ""}">
+            <a href="#${lesson.id}" class="opt-syllabus-link">
+              <span class="opt-syllabus-code">${lesson.code}</span>
+              <span class="opt-syllabus-title">${lesson.rawTitle}</span>
+              <span class="opt-syllabus-status" aria-label="${isDone ? "Completada" : "Pendiente"}">${isDone ? "✓" : "→"}</span>
+            </a>
+          </li>
+        `;
+      });
+
+      return html`
+        <details class="opt-module-card" data-opt-module="${mod.id}"${raw(isOpen ? " open" : "")}>
+          <summary class="opt-module-summary">
+            <span class="opt-module-summary-main">
+              <span class="opt-module-title">${mod.title}</span>
+              <span class="opt-module-meta">${formatWeeks(mod.weeks)} · ${modDone}/${modLessons.length} clases</span>
+            </span>
+            <span class="${categoryBadgeClass(mod.category)}">${categoryLabel(mod.category)}</span>
+          </summary>
+          <ul class="opt-syllabus-list">
+            ${lessonItems}
+          </ul>
+        </details>
+      `;
+    });
+
+    const controlsHtml = (catalog.controls || []).map((c) => {
+      const isDone = doneSet.has(c.id);
+      return html`
+        <li>
+          <a href="#${c.id}" class="opt-eval-link">
+            <strong>${c.code}</strong> · Semana ${c.week} — ${c.focus}
+            ${isDone ? raw(' <span aria-label="Completado">✓</span>') : raw("")}
+          </a>
+        </li>
+      `;
+    });
+
+    const projectsHtml = (catalog.projects || []).map((p) => {
+      const isDone = doneSet.has(p.id);
+      return html`
+        <li>
+          <a href="#${p.id}" class="opt-eval-link">
+            <strong>${p.code}</strong> · Semana ${p.week} — ${p.title.replace(/^P\d+\s*·\s*/, "")}
+            ${isDone ? raw(' <span aria-label="Completado">✓</span>') : raw("")}
+          </a>
+        </li>
+      `;
+    });
+
+    PyBook.setSafeHtml(
+      els.article,
+      html`
+        <section class="opt-welcome">
+          <header class="opt-hero">
+            <p class="opt-eyebrow">${catalog.course?.code || "INF30625"} · ${catalog.course?.institution || "UTFSM"}</p>
+            <h1>Optimización: Modelamiento, Algoritmos y Toma de Decisiones</h1>
+            <p class="opt-lead">
+              Curso universitario en español con rigor matemático y aplicaciones en informática, telemática, electrónica, logística e ingeniería.
+              Ruta planificada de ${catalog.course?.weeks || 17} semanas (${catalog.course?.sctCredits || 5} SCT-Chile) alineada al programa oficial.
+            </p>
+            <div class="opt-stats-row">
+              <div class="opt-stat-chip"><strong>${doneCount}/${totalCount}</strong> clases (${pct}%)</div>
+              <div class="opt-stat-chip"><strong>${(catalog.controls || []).length}</strong> controles (${Math.round((formula.controlsWeight || 0.5) * 100)}%)</div>
+              <div class="opt-stat-chip"><strong>${(catalog.projects || []).length}</strong> proyectos (${Math.round((formula.projectsWeight || 0.5) * 100)}%)</div>
+              <div class="opt-stat-chip">Nota mínima: <strong>${formula.minFinalGrade || 55}</strong></div>
+            </div>
+            <div class="opt-hero-actions">
+              <a href="#${allLessons[0]?.id || "opt-o0-1"}" class="code-btn opt-primary-btn">Comenzar con ${allLessons[0]?.code || "O0-1"} →</a>
+              <button type="button" class="code-btn" id="opt-expand-all-btn">Expandir temario</button>
+              <button type="button" class="code-btn" id="opt-collapse-all-btn">Colapsar temario</button>
+            </div>
+          </header>
+
+          <section class="opt-section" aria-labelledby="opt-temario-heading">
+            <h2 id="opt-temario-heading">Temario por módulos (O0–O12)</h2>
+            <div class="opt-syllabus-grid">
+              ${modulesHtml}
+            </div>
+          </section>
+
+          <section class="opt-section opt-eval-grid" aria-labelledby="opt-eval-heading">
+            <h2 id="opt-eval-heading">Evaluaciones del curso</h2>
+            <div class="opt-eval-cards">
+              <details class="opt-module-card" open>
+                <summary class="opt-module-summary">
+                  <span class="opt-module-title">Controles (C1–C7)</span>
+                  <span class="opt-module-meta">50% de la nota final · Con ≥ ${formula.minControlsAvg || 50}</span>
+                </summary>
+                <ul class="opt-eval-list">${controlsHtml}</ul>
+              </details>
+              <details class="opt-module-card" open>
+                <summary class="opt-module-summary">
+                  <span class="opt-module-title">Proyectos aplicados (P1–P3)</span>
+                  <span class="opt-module-meta">50% de la nota final · Pro ≥ ${formula.minProjectsAvg || 50}</span>
+                </summary>
+                <ul class="opt-eval-list">${projectsHtml}</ul>
+              </details>
+            </div>
+          </section>
+        </section>
+      `
+    );
+
+    const expandAllBtn = els.article.querySelector("#opt-expand-all-btn");
+    const collapseAllBtn = els.article.querySelector("#opt-collapse-all-btn");
+    expandAllBtn?.addEventListener("click", () => {
+      els.article.querySelectorAll("details[data-opt-module]").forEach((d) => { d.open = true; });
+    });
+    collapseAllBtn?.addEventListener("click", () => {
+      els.article.querySelectorAll("details[data-opt-module]").forEach((d) => { d.open = false; });
+    });
+  }
+
+  function renderLesson(catalog, lesson) {
+    const ctx = PyBook._ctx;
+    const { els, html } = ctx;
+    const prereqs = (lesson.prerrequisitos || []).map((p) => html`<li>${p}</li>`);
+    const officialTags = (lesson.officialIds || []).length
+      ? lesson.officialIds.map((id) => html`<span class="opt-tag">${id}</span>`)
+      : [html`<span class="opt-tag">${categoryLabel(lesson.category)}</span>`];
+
+    PyBook.setSafeHtml(
+      els.article,
+      html`
+        <article class="opt-lesson-shell">
+          <nav class="opt-breadcrumb" aria-label="Ruta del curso">
+            <a href="#${catalog.welcomeId || "optimizacion-bienvenida"}">Optimización (INF30625)</a>
+            <span aria-hidden="true"> / </span>
+            <span>${lesson.moduleTitle}</span>
+          </nav>
+
+          <header class="opt-lesson-header">
+            <div class="opt-lesson-badges">
+              <span class="${categoryBadgeClass(lesson.category)}">${categoryLabel(lesson.category)}</span>
+              <span class="opt-tag">${formatWeeks(lesson.weeks)}</span>
+              ${officialTags}
+            </div>
+            <h1>${lesson.title}</h1>
+          </header>
+
+          <section class="callout">
+            <div class="callout-title">Objetivo verificable</div>
+            <p>${lesson.objetivoVerificable}</p>
+          </section>
+
+          <section class="opt-meta-grid">
+            <div class="opt-meta-card">
+              <h2>Prerrequisitos</h2>
+              ${prereqs.length ? html`<ul>${prereqs}</ul>` : html`<p>Sin prerrequisitos adicionales.</p>`}
+            </div>
+            <div class="opt-meta-card">
+              <h2>Práctica y evaluación</h2>
+              <ul>
+                <li><strong>Ejercicio de comprobación:</strong> <code>${lesson.ejercicioComprobacion}</code></li>
+                <li><strong>Práctica asociada:</strong> ${lesson.practica}</li>
+                <li><strong>Evaluación:</strong> ${lesson.evaluacion}</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="callout" role="note">
+            <div class="callout-title">Estado de la unidad</div>
+            <p>
+              Esta clase forma parte de la estructura oficial del curso de Optimización (<code>${lesson.id}</code>).
+              Su desarrollo interactivo, visualizaciones y ejercicios ejecutables se incorporarán en las siguientes fases.
+            </p>
+          </section>
+        </article>
+      `
+    );
+  }
+
+  function renderAssessment(catalog, item) {
+    const ctx = PyBook._ctx;
+    const { els, html } = ctx;
+    const unitLinks = (item.units || []).map((unitCode) => {
+      const mod = (catalog.modules || []).find((m) => m.code === unitCode);
+      const targetId = mod?.lessons?.[0]?.id || catalog.welcomeId || "optimizacion-bienvenida";
+      return html`<li><a href="#${targetId}">${mod ? mod.title : unitCode}</a></li>`;
+    });
+
+    const deliverablesHtml = Array.isArray(item.deliverables) && item.deliverables.length
+      ? html`<div class="opt-meta-card"><h2>Entregables esperados</h2><ul>${item.deliverables.map((d) => html`<li>${d}</li>`)}</ul></div>`
+      : html`<div class="opt-meta-card"><h2>Foco evaluativo</h2><p>${item.focus}</p></div>`;
+
+    PyBook.setSafeHtml(
+      els.article,
+      html`
+        <article class="opt-lesson-shell">
+          <nav class="opt-breadcrumb" aria-label="Ruta del curso">
+            <a href="#${catalog.welcomeId || "optimizacion-bienvenida"}">Optimización (INF30625)</a>
+            <span aria-hidden="true"> / </span>
+            <span>${item.type === "control" ? "Controles" : "Proyectos"}</span>
+          </nav>
+
+          <header class="opt-lesson-header">
+            <div class="opt-lesson-badges">
+              <span class="opt-badge opt-badge-official">${item.type === "control" ? "Control formativo/sumativo" : "Proyecto aplicado"}</span>
+              <span class="opt-tag">Semana ${item.week}</span>
+              ${(item.officialIds || []).map((id) => html`<span class="opt-tag">${id}</span>`)}
+            </div>
+            <h1>${item.title}</h1>
+          </header>
+
+          <section class="opt-meta-grid">
+            <div class="opt-meta-card">
+              <h2>Unidades cubiertas</h2>
+              <ul>${unitLinks}</ul>
+            </div>
+            ${deliverablesHtml}
+          </section>
+        </article>
+      `
+    );
+  }
+
+  async function renderOptimizacionRoute(routeId, token) {
+    const ctx = PyBook._ctx;
+    if (!ctx) return false;
+    const { els, expandedNodes, html } = ctx;
+    const catalog = await ensureOptimizacionCatalog();
+    if (token !== ctx.activeRenderToken) return true;
+
+    const welcomeId = catalog?.welcomeId || "optimizacion-bienvenida";
+    const classChain = catalog ? buildOrderedClassChain(catalog) : [];
+    const controls = catalog?.controls || [];
+    const projects = catalog?.projects || [];
+
+    const lessonIdx = classChain.findIndex((item) => item.id === routeId);
+    const controlIdx = controls.findIndex((item) => item.id === routeId);
+    const projectIdx = projects.findIndex((item) => item.id === routeId);
+
+    ctx.currentChapterId = routeId;
+    document.body.dataset.course = "optimizacion";
+    document.body.dataset.lessonId = routeId;
+    expandedNodes.add("course-optimizacion");
+
+    let pageTitle = "Optimización (INF30625)";
+    if (routeId === welcomeId && catalog) {
+      pageTitle = "Optimización · Bienvenida y temario";
+      setPrevNext(null, classChain[1] || null);
+      renderWelcome(catalog);
+    } else if (lessonIdx > 0) {
+      const lesson = classChain[lessonIdx];
+      pageTitle = lesson.title;
+      expandedNodes.add(lesson.moduleId);
+      setPrevNext(classChain[lessonIdx - 1] || null, classChain[lessonIdx + 1] || null);
+      renderLesson(catalog, lesson);
+    } else if (controlIdx >= 0) {
+      const ctrl = controls[controlIdx];
+      pageTitle = ctrl.title;
+      expandedNodes.add("opt-controles");
+      setPrevNext(
+        controls[controlIdx - 1] || { id: welcomeId, title: "Bienvenida y temario" },
+        controls[controlIdx + 1] || projects[0] || null
+      );
+      renderAssessment(catalog, ctrl);
+    } else if (projectIdx >= 0) {
+      const proj = projects[projectIdx];
+      pageTitle = proj.title;
+      expandedNodes.add("opt-proyectos");
+      setPrevNext(
+        projects[projectIdx - 1] || controls[controls.length - 1] || { id: welcomeId, title: "Bienvenida y temario" },
+        projects[projectIdx + 1] || null
+      );
+      renderAssessment(catalog, proj);
+    } else {
+      pageTitle = "Ruta no encontrada";
+      setPrevNext({ id: welcomeId, title: "Bienvenida y temario" }, null);
+      PyBook.setSafeHtml(
+        els.article,
+        html`
+          <section class="callout" role="alert">
+            <div class="callout-title">Ruta de Optimización no encontrada</div>
+            <p>No existe una clase o evaluación registrada para <code>${routeId}</code>.</p>
+            <p><a href="#${welcomeId}">Ir al temario de Optimización</a> · <a href="#portada">Volver a la portada</a></p>
+          </section>
+        `
+      );
+    }
+
+    els.topbarTitle.textContent = pageTitle;
+    document.title = `${pageTitle} — LibroInteractivo`;
+    PyBook.nav.closeMobileSidebar();
+    PyBook.nav.renderSidebar();
+    PyBook.progress.updateProgressUI();
+    if (els.markCompleteBtn) {
+      els.markCompleteBtn.hidden = routeId === welcomeId || (lessonIdx <= 0 && controlIdx < 0 && projectIdx < 0);
+    }
+
+    const wasInitial = ctx.isInitialPageLoad;
+    ctx.isInitialPageLoad = false;
+    window.scrollTo({ top: 0, behavior: "instant" });
+    if (!wasInitial) {
+      const h1 = els.article.querySelector("h1");
+      if (h1) {
+        h1.setAttribute("tabindex", "-1");
+        h1.focus({ preventScroll: true });
+      }
+      PyBook.announce(`Vista cargada: ${pageTitle}`);
+    }
+    return true;
+  }
+
+  function ensureOptimizacionCatalog() {
+    const ctx = PyBook._ctx;
+    if (!ctx) return Promise.resolve(null);
+    if (ctx.optCatalog) return Promise.resolve(ctx.optCatalog);
+    if (ctx.optCatalogPromise) return ctx.optCatalogPromise;
+    ctx.optCatalogPromise = fetch("optimizacion/data/catalog.json")
+      .then((res) => (res.ok ? res.json() : null))
+      .catch(() => null)
+      .then((data) => {
+        ctx.optCatalog = data || { welcomeId: "optimizacion-bienvenida", modules: [], controls: [], projects: [] };
+        ctx.optLessons = (ctx.optCatalog.modules || []).flatMap((m) => m.lessons || []);
+        return ctx.optCatalog;
+      });
+    return ctx.optCatalogPromise;
+  }
+
+  function renderOptimizacionOutline(catalog) {
+    const ctx = PyBook._ctx;
+    const { expandedNodes, html, raw } = ctx;
+    if (!catalog) return raw("");
+    const optDone = PyBook.progress.getOptCompletedSet();
+    const welcomeId = catalog.welcomeId || "optimizacion-bienvenida";
+    const isWelcome = welcomeId === ctx.currentChapterId;
+    const parts = [
+      html`
+        <li>
+          <div class="nav-row ${isWelcome ? "active" : ""}" data-chapter-row="${welcomeId}">
+            <span class="nav-caret-spacer" aria-hidden="true"></span>
+            <a href="#${welcomeId}" class="nav-label" data-id="${welcomeId}"${raw(isWelcome ? ' aria-current="page"' : "")}>Bienvenida y temario</a>
+          </div>
+        </li>
+      `,
+    ];
+
+    for (const mod of catalog.modules || []) {
+      const modExpanded = expandedNodes.has(mod.id);
+      const lessons = mod.lessons || [];
+      const modDone = lessons.length > 0 && lessons.every((l) => optDone.has(l.id));
+      const modMark = modDone ? "✓" : "";
+      const lessonsHtml = lessons.map((lesson) => {
+        const mark = optDone.has(lesson.id) ? "✓" : "";
+        const isCurrent = lesson.id === ctx.currentChapterId;
+        return html`
+          <li>
+            <div class="nav-row ${isCurrent ? "active" : ""}" data-chapter-row="${lesson.id}">
+              <span class="nav-caret-spacer" aria-hidden="true"></span>
+              <a href="#${lesson.id}" class="nav-label" data-id="${lesson.id}"${raw(isCurrent ? ' aria-current="page"' : "")}>${lesson.shortTitle}</a>
+              <span class="nav-status-icon" aria-hidden="true">${mark}</span>
+            </div>
+          </li>
+        `;
+      });
+      parts.push(html`
+        <li class="nav-group ${modExpanded ? "is-expanded" : ""}" data-node-id="${mod.id}">
+          <div class="nav-row is-module">
+            <button type="button" class="nav-toggle-caret" aria-expanded="${modExpanded ? "true" : "false"}" aria-controls="nav-children-${mod.id}" aria-label="Expandir o colapsar ${mod.title}">▸</button>
+            <button type="button" class="nav-module-btn" aria-expanded="${modExpanded ? "true" : "false"}" aria-controls="nav-children-${mod.id}">${mod.title}</button>
+            <span class="nav-status-icon" aria-hidden="true">${modMark}</span>
+          </div>
+          <ul id="nav-children-${mod.id}" class="nav-list nav-children">
+            ${lessonsHtml}
+          </ul>
+        </li>
+      `);
+    }
+
+    const renderEvalGroup = (groupId, title, items) => {
+      if (!items || !items.length) return raw("");
+      const expanded = expandedNodes.has(groupId);
+      const groupDone = items.every((item) => optDone.has(item.id));
+      const rows = items.map((item) => {
+        const mark = optDone.has(item.id) ? "✓" : "";
+        const isCurrent = item.id === ctx.currentChapterId;
+        return html`
+          <li>
+            <div class="nav-row ${isCurrent ? "active" : ""}" data-chapter-row="${item.id}">
+              <span class="nav-caret-spacer" aria-hidden="true"></span>
+              <a href="#${item.id}" class="nav-label" data-id="${item.id}"${raw(isCurrent ? ' aria-current="page"' : "")}>${item.shortTitle}</a>
+              <span class="nav-status-icon" aria-hidden="true">${mark}</span>
+            </div>
+          </li>
+        `;
+      });
+      return html`
+        <li class="nav-group ${expanded ? "is-expanded" : ""}" data-node-id="${groupId}">
+          <div class="nav-row is-module">
+            <button type="button" class="nav-toggle-caret" aria-expanded="${expanded ? "true" : "false"}" aria-controls="nav-children-${groupId}" aria-label="Expandir o colapsar ${title}">▸</button>
+            <button type="button" class="nav-module-btn" aria-expanded="${expanded ? "true" : "false"}" aria-controls="nav-children-${groupId}">${title}</button>
+            <span class="nav-status-icon" aria-hidden="true">${groupDone ? "✓" : ""}</span>
+          </div>
+          <ul id="nav-children-${groupId}" class="nav-list nav-children">
+            ${rows}
+          </ul>
+        </li>
+      `;
+    };
+
+    parts.push(renderEvalGroup("opt-controles", "Controles (C1–C7)", catalog.controls));
+    parts.push(renderEvalGroup("opt-proyectos", "Proyectos (P1–P3)", catalog.projects));
+    return html`${parts}`;
+  }
+
+  PyBook._ensureOptimizacionCatalog = ensureOptimizacionCatalog;
+  PyBook._renderOptimizacionOutline = renderOptimizacionOutline;
+  PyBook._toggleOptComplete = () => {
+    const ctx = PyBook._ctx;
+    if (!ctx || typeof ctx.currentChapterId !== "string" || !ctx.currentChapterId.startsWith("opt-")) return false;
+    const done = PyBook.progress.getOptCompletedSet();
+    const willBeDone = !done.has(ctx.currentChapterId);
+    if (willBeDone) done.add(ctx.currentChapterId);
+    else done.delete(ctx.currentChapterId);
+    PyBook.progress.saveOptCompletedSet(done);
+    PyBook.nav.renderSidebar();
+    PyBook.progress.updateProgressUI();
+    PyBook.announce(willBeDone ? "Unidad de Optimización marcada como completada" : "Unidad de Optimización desmarcada");
+    return true;
+  };
+  PyBook._renderOptimizacionRoute = renderOptimizacionRoute;
+})();

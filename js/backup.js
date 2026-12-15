@@ -259,6 +259,14 @@
         payload.certamenes = certamenes;
         jsonStr = JSON.stringify(payload, null, 2);
       }
+
+      const optKey = storage.KEYS.OPT_PROGRESS?.key;
+      const optCompleted = optKey ? storage.get(optKey, null) : null;
+      if (Array.isArray(optCompleted) && optCompleted.length > 0) {
+        const payload = JSON.parse(jsonStr);
+        payload.optimizacion = { completed: optCompleted };
+        jsonStr = JSON.stringify(payload, null, 2);
+      }
       const dateTag = new Date().toISOString().slice(0, 10);
       downloadBlob(`python-book-respaldo-${dateTag}.json`, jsonStr, "application/json;charset=utf-8");
 
@@ -308,9 +316,24 @@
         });
         if (!result.ok) return result;
       }
+      const optKey = storage.KEYS.OPT_PROGRESS?.key;
+      const hasOpt = data?.schema === "pybook_progress_export_v1" &&
+        data.version === 1 && Object.hasOwn(data, "optimizacion");
+      if (hasOpt) {
+        const opt = data.optimizacion;
+        const validOpt = opt && typeof opt === "object" && !Array.isArray(opt) &&
+          Array.isArray(opt.completed) &&
+          opt.completed.every((id) => typeof id === "string" && id.trim().length > 0);
+        if (!optKey || !validOpt) {
+          return { ok: false, error: "El progreso de Optimización del respaldo es inválido." };
+        }
+      }
       const res = evalMod.importProgressSnapshot(rawJson, buildStorageAdapterForEval());
       if (res.ok && hasCertamenes && !storage.set(certamenKey, data.certamenes)) {
         return { ok: false, error: "No se pudo guardar el historial de certámenes." };
+      }
+      if (res.ok && hasOpt && !storage.set(optKey, [...new Set(data.optimizacion.completed)])) {
+        return { ok: false, error: "No se pudo guardar el progreso de Optimización." };
       }
       if (res.ok && englishWrites.size) {
         const adapter = englishStorage.createEvalAdapter();

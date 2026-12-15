@@ -46,7 +46,10 @@
     progressBar: document.getElementById("progress-bar"),
     resetProgressBtn: document.getElementById("reset-progress-btn"),
     inglesProgressPercent: document.getElementById("ingles-progress-percent"),
-    inglesProgressBar: document.getElementById("ingles-progress-bar")
+    inglesProgressBar: document.getElementById("ingles-progress-bar"),
+    optProgressSummary: document.getElementById("opt-progress-summary"),
+    optProgressPercent: document.getElementById("opt-progress-percent"),
+    optProgressBar: document.getElementById("opt-progress-bar")
   };
 
   const ctx = (PyBook._ctx = {
@@ -178,6 +181,19 @@
       }
     }
     initPomodoroLazy();
+    const baseRenderChapter = PyBook.render.renderChapter;
+    PyBook.render.renderChapter = async function (chapterId, ...rest) {
+      if (typeof chapterId === "string" && (chapterId === "optimizacion-bienvenida" || chapterId.startsWith("opt-"))) {
+        const myToken = ++ctx.activeRenderToken;
+        if (ctx.activeRenderController) ctx.activeRenderController.abort();
+        ctx.activeRenderController = new AbortController();
+        await PyBook.ensureOptimizacionRoute();
+        if (myToken !== ctx.activeRenderToken) return;
+        await PyBook._renderOptimizacionRoute(chapterId, myToken);
+        return;
+      }
+      return baseRenderChapter(chapterId, ...rest);
+    };
     PyBook.nav.renderSidebar();
     PyBook.progress.updateProgressUI();
     PyBook.nav.initSidebarControls();
@@ -199,6 +215,7 @@
           PyBook.announce(willBeDone ? "Lección de inglés marcada como completada" : "Lección de inglés desmarcada");
           return;
         }
+        if (PyBook._toggleOptComplete?.()) return;
         const completed = PyBook.progress.getCompletedSet();
         const willBeDone = !completed.has(ctx.currentChapterId);
         if (willBeDone) completed.add(ctx.currentChapterId);

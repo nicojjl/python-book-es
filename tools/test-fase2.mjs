@@ -25,7 +25,7 @@ const styleMatch = workerSrc.match(/if \(action === "style_check"\)[\s\S]*?const
 assert.ok(styleMatch, "style_check debe existir en js/pyodide.worker.js");
 const stylePy = styleMatch[1].replace(/\\\\/g, "\\");
 
-const runPy = (script) => execFileSync(PYTHON_BIN, ["-c", script], { encoding: "utf8" }).trim();
+const runPy = (script) => execFileSync(PYTHON_BIN, ["-X", "utf8", "-c", script], { encoding: "utf8", env: { ...process.env, PYTHONUTF8: "1", PYTHONIOENCODING: "utf-8" } }).trim();
 
 const cleanOut = runPy(`
 __style_code__ = """def calcular_iva(monto):

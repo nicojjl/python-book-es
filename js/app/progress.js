@@ -62,6 +62,10 @@
     window.ReadBook?.storage?.set?.(inglesCompletionKey(track), [...set]);
   }
 
+  const optKey = () => PyBook.storage.KEYS?.OPT_PROGRESS?.key || "pybook_opt_progress_v1";
+  const getOptCompletedSet = () => { const a = PyBook.storage.get(optKey(), []); return new Set(Array.isArray(a) ? a : []); };
+  const saveOptCompletedSet = (s) => PyBook.storage.set(optKey(), [...s]);
+
   function updateProgressUI() {
     const ctx = PyBook._ctx;
     if (!ctx) return;
@@ -95,11 +99,25 @@
     }
     els.progressBar.style.width = `${pct}%`;
 
+    const optDoneSet = getOptCompletedSet();
+    const optLessons = ctx.optLessons || [];
+    const optTotal = optLessons.length || 29;
+    const optCount = optLessons.length ? optLessons.filter((l) => optDoneSet.has(l.id)).length : [...optDoneSet].filter((id) => /^opt-o\d+-\d+$/.test(id)).length;
+    const optPct = Math.round((optCount * 100) / optTotal);
+    if (els.optProgressSummary) {
+      els.optProgressSummary.textContent = `Optimización: ${optCount}/${optTotal}`;
+      els.optProgressPercent.textContent = `${optPct}%`;
+      els.optProgressBar.style.width = `${optPct}%`;
+    }
+
     const inglesMeta = englishLessons.find((l) => l.id === ctx.currentChapterId);
+    const isOptItem = typeof ctx.currentChapterId === "string" && ctx.currentChapterId.startsWith("opt-");
     const isDone = inglesMeta
       ? getInglesCompletedSet(inglesMeta.track).has(inglesMeta.lessonId)
-      : completed.has(ctx.currentChapterId);
-    els.markCompleteBtn.hidden = ["ingles-anki", "ingles-certamenes"].includes(ctx.currentChapterId);
+      : isOptItem
+        ? optDoneSet.has(ctx.currentChapterId)
+        : completed.has(ctx.currentChapterId);
+    els.markCompleteBtn.hidden = ["ingles-anki", "ingles-certamenes", "optimizacion-bienvenida"].includes(ctx.currentChapterId);
     els.markCompleteBtn.classList.toggle("completed", isDone);
     els.markCompleteBtn.setAttribute("aria-pressed", String(isDone));
     setCompletionLabel(els.markCompleteBtn, isDone);
@@ -148,6 +166,8 @@
     buildStatusIcon,
     getInglesCompletedSet,
     saveInglesCompletedSet,
+    getOptCompletedSet,
+    saveOptCompletedSet,
     updateProgressUI
   };
 })();
