@@ -1,0 +1,424 @@
+(function () {
+  "use strict";
+
+  const PyBook = (window.PyBook = window.PyBook || {});
+  PyBook.optLessonSpecs = PyBook.optLessonSpecs || {};
+
+  const DIAG_QUESTIONS = [
+    {
+      id: "sistemas",
+      topic: "Sistemas lineales",
+      reviewId: "opt-o0-1",
+      reviewLabel: "Repasar sistemas lineales y pivoteo (O0-1)",
+      prompt: "1. Sistemas lineales: Si 2x + y = 10 y x + 2y = 8, ¿cuál es el punto de intersección (x, y)?",
+      options: [
+        { value: "ok", label: "(4, 2)" },
+        { value: "swap", label: "(2, 4)" },
+        { value: "bad", label: "(5, 3)" },
+      ],
+      why: "Restando 2 veces la segunda ecuación a la primera: -3y = -6 → y = 2, luego x = 4.",
+    },
+    {
+      id: "inecuaciones",
+      topic: "Inecuaciones",
+      reviewId: "opt-o0-2",
+      reviewLabel: "Repasar inecuaciones y semiplanos (O0-2)",
+      prompt: "2. Inecuaciones: Al despejar x en -3x <= 12, ¿qué desigualdad resulta?",
+      options: [
+        { value: "flip", label: "x <= -4" },
+        { value: "ok", label: "x >= -4" },
+        { value: "sign", label: "x >= 4" },
+      ],
+      why: "Dividir por un número negativo (-3) invierte el sentido de la desigualdad.",
+    },
+    {
+      id: "rectas",
+      topic: "Rectas",
+      reviewId: "opt-o0-2",
+      reviewLabel: "Repasar rectas e interceptos (O0-2)",
+      prompt: "3. Rectas: ¿Dónde corta al eje y (x = 0) la recta 4x + 2y = 20?",
+      options: [
+        { value: "x", label: "(5, 0)" },
+        { value: "ok", label: "(0, 10)" },
+        { value: "bad", label: "(0, 5)" },
+      ],
+      why: "Con x = 0 queda 2y = 20, por lo que y = 10 y el intercepto vertical es (0, 10).",
+    },
+    {
+      id: "matrices",
+      topic: "Matrices",
+      reviewId: "opt-o0-1",
+      reviewLabel: "Repasar producto matriz-vector (O0-1)",
+      prompt: "4. Matrices: Si A tiene dimensión 3×2 y x es un vector 2×1, ¿qué dimensión tiene Ax?",
+      options: [
+        { value: "ok", label: "3×1" },
+        { value: "2x2", label: "2×2" },
+        { value: "undef", label: "No está definido" },
+      ],
+      why: "Un producto (3×2)(2×1) es válido porque coinciden las columnas de A (2) con las filas de x (2), dando un vector 3×1.",
+    },
+    {
+      id: "sumatorias",
+      topic: "Sumatorias",
+      reviewId: "opt-o0-2",
+      reviewLabel: "Repasar sumatorias y producto punto (O0-2)",
+      prompt: "5. Sumatorias: Con c = [3, 5, 2] y x = [2, 1, 4], ¿cuánto vale sum_{i=1..3} c_i x_i?",
+      options: [
+        { value: "17", label: "17" },
+        { value: "ok", label: "19" },
+        { value: "21", label: "21" },
+      ],
+      why: "3·2 + 5·1 + 2·4 = 6 + 5 + 8 = 19.",
+    },
+    {
+      id: "codigo",
+      topic: "Lectura de código elemental",
+      reviewId: "opt-o0-2",
+      reviewLabel: "Repasar lectura de código en Python (O0-2)",
+      prompt: "6. Código Python: ¿Qué imprime `sum(a * b for a, b in zip([4, 2], [3, 5])) <= 20`?",
+      options: [
+        { value: "ok", label: "False (porque 22 <= 20 es falso)" },
+        { value: "true", label: "True (porque 20 <= 20 es verdadero)" },
+        { value: "err", label: "Error de sintaxis por zip" },
+      ],
+      why: "4*3 + 2*5 = 12 + 10 = 22, y 22 <= 20 evalúa a False.",
+    },
+  ];
+
+  function renderDiagnostic(catalog) {
+    const { els, html } = PyBook._ctx;
+    const welcomeId = catalog?.welcomeId || "optimizacion-bienvenida";
+
+    PyBook.setSafeHtml(
+      els.article,
+      html`
+        <article class="opt-lesson-shell opt-template-diag">
+          <nav class="opt-breadcrumb" aria-label="Ruta del curso">
+            <a href="#${welcomeId}">Optimización (INF30625)</a>
+            <span aria-hidden="true"> / </span>
+            <span>O0 · Diagnóstico de entrada</span>
+          </nav>
+
+          <header class="opt-lesson-header">
+            <div class="opt-lesson-badges">
+              <span class="opt-badge opt-badge-prep">Diagnóstico formativo · Sin nota</span>
+              <span class="opt-tag">Semana 1</span>
+              <span class="opt-tag">6 temas base</span>
+            </div>
+            <h1>O0 · Diagnóstico breve de prerrequisitos</h1>
+            <p class="opt-lead">
+              Comprueba en 3 minutos qué herramientas de álgebra lineal, geometría y Python ya dominas y qué conviene repasar antes de modelar en O1. Este diagnóstico no lleva calificación.
+            </p>
+          </header>
+
+          <form id="opt-o0-diag-form" class="opt-ex-stack">
+            ${DIAG_QUESTIONS.map(
+              (q) => html`
+                <fieldset class="opt-ex-card">
+                  <legend><strong>${q.prompt}</strong></legend>
+                  <div class="opt-ex-options">
+                    ${q.options.map(
+                      (opt) => html`
+                        <label>
+                          <input type="radio" name="diag-${q.id}" value="${opt.value}" />
+                          <span>${opt.label}</span>
+                        </label>
+                      `
+                    )}
+                  </div>
+                </fieldset>
+              `
+            )}
+            <div class="opt-hero-actions">
+              <button type="submit" class="code-btn opt-primary-btn">Ver recomendación de repaso</button>
+              <button type="button" class="code-btn" id="opt-o0-diag-reset">Limpiar respuestas</button>
+            </div>
+          </form>
+
+          <section id="opt-o0-diag-result" class="opt-diag-result" aria-live="polite"></section>
+        </article>
+      `
+    );
+
+    const form = els.article.querySelector("#opt-o0-diag-form");
+    const resultBox = els.article.querySelector("#opt-o0-diag-result");
+    const resetBtn = els.article.querySelector("#opt-o0-diag-reset");
+
+    resetBtn?.addEventListener("click", () => {
+      form?.reset();
+      resultBox?.replaceChildren();
+    });
+
+    form?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const rows = DIAG_QUESTIONS.map((q) => {
+        const chosen = form.querySelector(`input[name="diag-${q.id}"]:checked`)?.value || "";
+        const ok = chosen === "ok";
+        return { ...q, chosen, ok };
+      });
+      const weak = rows.filter((r) => !r.ok);
+      const readyCount = rows.length - weak.length;
+
+      PyBook.setSafeHtml(
+        resultBox,
+        html`
+          <section class="callout">
+            <div class="callout-title">Resultado formativo (sin calificación): ${readyCount} de ${rows.length} temas listos</div>
+            <p>
+              ${weak.length === 0
+                ? "Tienes los 6 prerrequisitos cubiertos. Puedes avanzar directamente a O1-1 o revisar los ejemplos de red en O0-1 y O0-2."
+                : `Te conviene reforzar ${weak.length} tema(s) antes de modelar en O1. Usa los enlaces directos de abajo para ir al repaso corto correspondiente.`}
+            </p>
+            <div class="opt-table-wrap">
+              <table class="opt-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Tema</th>
+                    <th scope="col">Estado</th>
+                    <th scope="col">Repaso corto recomendado</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${rows.map(
+                    (r) => html`
+                      <tr>
+                        <th scope="row">${r.topic}</th>
+                        <td>${r.ok ? "Dominado" : r.chosen ? "Conviene repasar" : "Sin responder"}</td>
+                        <td><a href="#${r.reviewId}">${r.reviewLabel}</a>${r.ok ? "" : html` — <span>${r.why}</span>`}</td>
+                      </tr>
+                    `
+                  )}
+                </tbody>
+              </table>
+            </div>
+            <p class="opt-cierre-note">
+              <a href="#opt-o0-1" class="code-btn">Ir a O0-1 (Sistemas y matrices)</a>
+              <a href="#opt-o0-2" class="code-btn">Ir a O0-2 (Semiplanos, sumatorias y código)</a>
+              <a href="#opt-o1-1" class="code-btn opt-primary-btn">Ir a O1-1 (Del encargo al modelo) →</a>
+            </p>
+          </section>
+        `
+      );
+    });
+  }
+
+  const O01_ANIMATION = {
+    id: "opt-o0-1-anim",
+    title: "Intersección de dos rectas mediante eliminación lineal",
+    kind: "compare",
+    steps: [
+      {
+        say: "Partimos con dos ecuaciones de balance de tráfico en el enlace troncal.",
+        items: [
+          { label: "Decisión matemática", detail: "Escribir el sistema 2x1 + x2 = 10 y x1 + 2x2 = 8 en forma matricial.", active: true },
+          { label: "Estado del sistema", detail: "E1: 2x1 + x2 = 10 | E2: x1 + 2x2 = 8 (dos rectas no paralelas)" },
+          { label: "Por qué cambia el estado", detail: "Las pendientes (-2 y -0,5) son distintas, por lo que existe un único punto de corte." },
+        ],
+        textAlternative: "Paso 1: Las rectas 2x1 + x2 = 10 (pendiente -2) y x1 + 2x2 = 8 (pendiente -1/2) tienen pendientes distintas y se cruzan en un único punto.",
+      },
+      {
+        say: "Eliminamos x1 de la segunda fila usando pivoteo gaussiano.",
+        items: [
+          { label: "Decisión matemática", detail: "Aplicar E2 <- E2 - 0,5 · E1 para anular el coeficiente de x1.", active: true },
+          { label: "Estado del sistema", detail: "E1: 2x1 + x2 = 10 | E2': 1,5 x2 = 3" },
+          { label: "Por qué cambia el estado", detail: "Al eliminar x1 de la segunda ecuación obtenemos una recta horizontal equivalente x2 = 2 sin alterar la intersección." },
+        ],
+        textAlternative: "Paso 2: Al restar 0,5 veces E1 de E2, la segunda ecuación se reduce a 1,5 x2 = 3, es decir, x2 = 2.",
+      },
+      {
+        say: "Sustituimos hacia atrás para fijar el punto exacto de intersección.",
+        items: [
+          { label: "Decisión matemática", detail: "Reemplazar x2 = 2 en E1: 2x1 + 2 = 10 → x1 = 4.", active: true },
+          { label: "Estado del sistema", detail: "Intersección única: (x1, x2) = (4, 2)" },
+          { label: "Por qué cambia el estado", detail: "(4, 2) satisface simultáneamente ambas rectas: 2(4)+2 = 10 y 4+2(2) = 8." },
+        ],
+        textAlternative: "Paso 3: Sustituyendo x2 = 2 en 2x1 + x2 = 10 resulta x1 = 4. El punto (4, 2) pertenece a ambas rectas.",
+      },
+    ],
+  };
+
+  const O02_ANIMATION = {
+    id: "opt-o0-2-anim",
+    title: "Cómo una desigualdad selecciona un semiplano",
+    kind: "compare",
+    steps: [
+      {
+        say: "Trazamos primero la recta frontera reemplazando <= por =.",
+        items: [
+          { label: "Decisión matemática", detail: "Convertir 2x1 + x2 <= 10 en la recta frontera 2x1 + x2 = 10.", active: true },
+          { label: "Estado geométrico", detail: "Frontera entre (0, 10) y (5, 0) divide el plano en dos semiplanos." },
+          { label: "Por qué cambia el estado", detail: "La igualdad define el límite exacto donde la restricción de ancho de banda se satura." },
+        ],
+        textAlternative: "Paso 1: La recta 2x1 + x2 = 10 pasa por (0, 10) y (5, 0) y parte el plano en dos regiones.",
+      },
+      {
+        say: "Evaluamos un punto de prueba fuera de la recta, como el origen (0, 0).",
+        items: [
+          { label: "Decisión matemática", detail: "Sustituir (0, 0) en 2x1 + x2 <= 10 → 0 <= 10 (Verdadero).", active: true },
+          { label: "Estado geométrico", detail: "El punto de prueba (0, 0) cumple la desigualdad." },
+          { label: "Por qué cambia el estado", detail: "Por continuidad lineal, todo punto del mismo lado de la frontera que (0, 0) también cumple <= 10." },
+        ],
+        textAlternative: "Paso 2: Al evaluar (0, 0) se obtiene 0 <= 10 (verdadero), confirmando que el lado del origen es factible.",
+      },
+      {
+        say: "Seleccionamos el semiplano factible y descartamos el lado opuesto.",
+        items: [
+          { label: "Decisión matemática", detail: "Conservar el semiplano que contiene a (0, 0) incluida la frontera.", active: true },
+          { label: "Estado geométrico", detail: "Región válida: semiplano inferior-izquierdo; punto (4, 4) da 12 > 10 (descartado)." },
+          { label: "Por qué cambia el estado", detail: "Cada restricción lineal futura intersectará este semiplano reduciendo la región factible." },
+        ],
+        textAlternative: "Paso 3: Se selecciona el semiplano que contiene al origen (incluyendo la recta frontera por ser <=) y se descartan puntos como (4, 4) que suman 12 > 10.",
+      },
+    ],
+  };
+
+  PyBook.optLessonSpecs["opt-o0-1"] = {
+    layoutMode: "estandar",
+    preguntaInicial: {
+      prompt: "En una red de enlaces de campus con dos rutas troncales (flujos x1 y x2 en Gbps), ¿cómo hallamos el reparto exacto que satura dos restricciones de tráfico y cómo lo escribimos en forma matricial Ax = b?",
+      context: "Hilo conductor de O0: preparamos las herramientas de álgebra lineal y Python sobre una red de enlaces antes de modelar problemas completos en O1. Si vienes del diagnóstico, aquí repasas Sistemas lineales y Matrices.",
+    },
+    intuicion: "Cada ecuación lineal en dos variables representa una recta. Resolver un sistema 2×2 equivale geométricamente a encontrar el punto donde dos rectas se cruzan, y el pivoteo gaussiano automatiza esa búsqueda para sistemas de cualquier tamaño.",
+    notacion: {
+      summary: "Repaso corto de Sistemas lineales y Matrices: un sistema de m ecuaciones y n incógnitas se compacta como A x = b, donde A es m×n, x es n×1 y b es m×1.",
+      formula: "A = [[2, 1], [1, 2]]  (2x2),   x = [x1, x2]^T  (2x1),   b = [10, 8]^T  (2x1)\nA x = b  <=>  2x1 + x2 = 10,   x1 + 2x2 = 8",
+      caption: "Forma matricial del balance de tráfico",
+    },
+    ejemploResuelto: {
+      statement: "Resolvemos el sistema 3×3 de flujo en nodos mediante pivoteo gaussiano: E1: x1 + x2 + x3 = 9, E2: 2x1 + x2 = 8, E3: x2 + 2x3 = 10.",
+      steps: [
+        "Operación E2 <- E2 - 2·E1: obtenemos -x2 - 2x3 = -10 (equivalente a x2 + 2x3 = 10).",
+        "Notamos que E2' y E3 son la misma ecuación: x2 + 2x3 = 10, por lo que x3 es variable libre (parametrizable) y el sistema tiene infinitas soluciones de la forma x2 = 10 - 2x3, x1 = x3 - 1.",
+        "Chequeo de dimensión: la matriz aumentada [A|b] tiene dimensión 3×4.",
+      ],
+      conclusion: "El pivoteo gaussiano detecta tanto soluciones únicas como variables libres cuando dos restricciones son dependientes.",
+    },
+    visualizacion: {
+      title: "Animación: intersección de dos rectas",
+      summary: "Observa cómo el pivoteo gaussiano transforma el sistema sin mover el punto de intersección.",
+      interactiveMountId: "opt-o0-1-anim",
+    },
+    practicaGuiada: {
+      prompt: "Antes de resolver el ejercicio autónomo, recuerda: en un producto matriz-vector A x, el número de columnas de A debe coincidir con el número de filas de x.",
+      hint: "Si A es 3×2 y x es 2×1, el resultado A x tiene dimensión 3×1 (una fila por cada restricción).",
+    },
+    ejerciciosMountId: "opt-o0-1-ej",
+    resumen: [
+      "Un sistema lineal 2×2 no paralelo tiene solución única dada por la intersección de sus rectas.",
+      "El pivoteo gaussiano usa operaciones elementales de fila para triangular el sistema e identificar variables básicas y libres.",
+      "La forma matricial Ax = b permite expresar cientos de restricciones de manera compacta.",
+    ],
+    cierre: "Cierre: dominado el equilibrio algebraico y matricial, en O0-2 pasarás a desigualdades (semiplanos), sumatorias y verificación en Python.",
+    nextLesson: { id: "opt-o0-2", label: "Continuar con O0-2: Semiplanos y Python →" },
+    mount(article) {
+      PyBook.optTemplates.mountOptStepper(article.querySelector("#opt-o0-1-anim"), O01_ANIMATION);
+      const host = article.querySelector("#opt-o0-1-ej");
+      if (!host) return;
+      const { html } = PyBook._ctx;
+      PyBook.setSafeHtml(
+        host,
+        html`
+          <div class="opt-ex-card">
+            <p><strong>Ejercicio de salida (O0-1):</strong> Al aplicar pivoteo sobre <code>E1: x1 + 3x2 = 11</code> y <code>E2: 2x1 + x2 = 7</code>, ¿qué valor toma <code>x2</code> tras eliminar <code>x1</code>?</p>
+            <div class="opt-ex3-inputs">
+              <label><code>x2 =</code> <input type="number" id="o01-x2-input" /></label>
+              <button type="button" class="code-btn" id="o01-check-btn">Comprobar pivoteo</button>
+            </div>
+            <p class="opt-feedback" id="o01-fb" aria-live="polite"></p>
+          </div>
+        `
+      );
+      const fb = host.querySelector("#o01-fb");
+      host.querySelector("#o01-check-btn")?.addEventListener("click", () => {
+        const val = Number(host.querySelector("#o01-x2-input")?.value);
+        if (val === 3) {
+          fb.textContent = "Correcto: E2 - 2·E1 da -5x2 = -15, luego x2 = 3 (y x1 = 2).";
+          fb.dataset.state = "ok";
+        } else {
+          fb.textContent = "Revisa la resta de filas: E2 - 2·E1 deja (1 - 6)x2 = 7 - 22, es decir -5x2 = -15.";
+          fb.dataset.state = "err";
+        }
+      });
+    },
+  };
+
+  PyBook.optLessonSpecs["opt-o0-2"] = {
+    layoutMode: "estandar",
+    preguntaInicial: {
+      prompt: "En la misma red de campus, ¿cómo verificamos geométricamente y en Python si un vector de tráfico x = (x1, x2) respeta un límite de capacidad 2x1 + x2 <= 10 y calculamos su costo acumulado sum_i c_i x_i?",
+      context: "Repaso corto de Inecuaciones, Rectas, Sumatorias y Lectura de código elemental.",
+    },
+    intuicion: "Una ecuación divide el plano con una recta; una inecuación elige uno de los dos lados (un semiplano). En Python, verificar un modelo significa evaluar una suma ponderada y comprobar que todas las desigualdades devuelvan True.",
+    notacion: {
+      summary: "Cuatro piezas de repaso rápido antes de O1:",
+      formula: "Recta: ax + by = c  (interceptos (c/a, 0) y (0, c/b))\nInecuación: -kx <= m  <=>  kx >= -m  (invertir al dividir por negativo)\nSumatoria: sum_{i=1..n} c_i x_i  <=>  sum(c[i]*x[i] for i in range(n))",
+      caption: "Síntesis: rectas, inecuaciones, sumatorias y Python",
+    },
+    ejemploResuelto: {
+      statement: "Evaluamos el plan x = [3, 4] en la red con c = [5, 2] y límite 2x1 + x2 <= 10:",
+      steps: [
+        "Semiplano: 2(3) + 4 = 10 <= 10 → el punto está justo sobre la recta frontera, luego es factible.",
+        "Sumatoria de costo: sum c_i x_i = 5·3 + 2·4 = 15 + 8 = 23.",
+        "Grafo en Python: `red = {'N1': [('N2', 10)], 'N2': []}` representa nodos y capacidades salientes en O(1) por nodo.",
+      ],
+      conclusion: "El vector (3, 4) es factible en la frontera del semiplano con costo 23.",
+    },
+    visualizacion: {
+      title: "Animación: selección de un semiplano",
+      summary: "Observa cómo la frontera y un punto de prueba determinan qué lado del plano cumple la desigualdad.",
+      interactiveMountId: "opt-o0-2-anim",
+    },
+    practicaGuiada: {
+      prompt: "Antes de pasar a O1-1, verifica la lectura de código: en `all(a*x1 + b*x2 <= cap for a, b, cap in reglas)`, ¿qué devuelve `all(...)` si una sola regla falla?",
+      hint: "`all(...)` devuelve `False` en cuanto cualquier restricción es falsa.",
+    },
+    ejerciciosMountId: "opt-o0-2-ej",
+    resumen: [
+      "Dividir o multiplicar una inecuación por un número negativo invierte su sentido.",
+      "Un punto de prueba fuera de la recta frontera determina qué semiplano es factible.",
+      "Las sumatorias lineales se traducen directamente a `sum(a*b for a, b in zip(c, x))` en Python.",
+    ],
+    cierre: "Cierre de O0: ya tienes los prerrequisitos listos. Si alguna duda persiste, repite el diagnóstico sin nota o avanza a modelar en O1-1.",
+    nextLesson: { id: "opt-o1-1", label: "Comenzar O1-1: Del encargo al modelo →" },
+    mount(article) {
+      PyBook.optTemplates.mountOptStepper(article.querySelector("#opt-o0-2-anim"), O02_ANIMATION);
+      const host = article.querySelector("#opt-o0-2-ej");
+      if (!host) return;
+      const { html } = PyBook._ctx;
+      PyBook.setSafeHtml(
+        host,
+        html`
+          <div class="opt-ex-card">
+            <p><strong>Ejercicio de salida (O0-2):</strong> Dado <code>c = [4, 3]</code>, <code>x = [2, 3]</code> y la restricción <code>2*x[0] + x[1] &lt;= 6</code>, ¿cuál es el costo <code>sum(c_i x_i)</code> y el estado de factibilidad?</p>
+            <div class="opt-ex-options">
+              <label><input type="radio" name="o02-ex" value="feas" /> Costo 17 y Factible</label>
+              <label><input type="radio" name="o02-ex" value="ok" /> Costo 17 e Infactible (porque 2(2)+3 = 7 &gt; 6)</label>
+              <label><input type="radio" name="o02-ex" value="badsum" /> Costo 15 e Infactible</label>
+            </div>
+            <button type="button" class="code-btn" id="o02-check-btn">Verificar respuesta</button>
+            <p class="opt-feedback" id="o02-fb" aria-live="polite"></p>
+          </div>
+        `
+      );
+      const fb = host.querySelector("#o02-fb");
+      host.querySelector("#o02-check-btn")?.addEventListener("click", () => {
+        const val = host.querySelector('input[name="o02-ex"]:checked')?.value;
+        if (val === "ok") {
+          fb.textContent = "Correcto: sum c_i x_i = 4·2 + 3·3 = 17, pero 2(2)+3 = 7 viola el tope <= 6.";
+          fb.dataset.state = "ok";
+        } else if (val === "feas") {
+          fb.textContent = "El costo 17 es correcto, pero 2(2)+3 = 7 supera el límite 6 (punto en el semiplano prohibido).";
+          fb.dataset.state = "err";
+        } else {
+          fb.textContent = "Revisa la sumatoria: 4*2 + 3*3 = 8 + 9 = 17, y 7 > 6 es infactible.";
+          fb.dataset.state = "err";
+        }
+      });
+    },
+  };
+
+  PyBook.optO0Diagnostic = {
+    id: "opt-o0-diagnostico",
+    render: renderDiagnostic,
+  };
+})();

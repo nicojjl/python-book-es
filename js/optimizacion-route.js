@@ -134,7 +134,8 @@
               <div class="opt-stat-chip">Nota mínima: <strong>${formula.minFinalGrade || 55}</strong></div>
             </div>
             <div class="opt-hero-actions">
-              <a href="#${allLessons[0]?.id || "opt-o0-1"}" class="code-btn opt-primary-btn">Comenzar con ${allLessons[0]?.code || "O0-1"} →</a>
+              <a href="#opt-o0-diagnostico" class="code-btn opt-primary-btn">Diagnóstico de entrada (sin nota)</a>
+              <a href="#${allLessons[0]?.id || "opt-o0-1"}" class="code-btn">Comenzar con ${allLessons[0]?.code || "O0-1"} →</a>
               <button type="button" class="code-btn" id="opt-expand-all-btn">Expandir temario</button>
               <button type="button" class="code-btn" id="opt-collapse-all-btn">Colapsar temario</button>
             </div>
@@ -278,7 +279,12 @@
     expandedNodes.add("course-optimizacion");
 
     let pageTitle = "Optimización (INF30625)";
-    if (routeId === welcomeId && catalog) {
+    if (routeId === "opt-o0-diagnostico" && PyBook.optO0Diagnostic) {
+      pageTitle = "O0 · Diagnóstico de entrada (sin nota)";
+      expandedNodes.add("opt-o0");
+      setPrevNext({ id: welcomeId, title: "Bienvenida y temario" }, classChain[1] || null);
+      PyBook.optO0Diagnostic.render(catalog);
+    } else if (routeId === welcomeId && catalog) {
       pageTitle = "Optimización · Bienvenida y temario";
       setPrevNext(null, classChain[1] || null);
       renderWelcome(catalog);
@@ -421,6 +427,16 @@
       const lessons = mod.lessons || [];
       const modDone = lessons.length > 0 && lessons.every((l) => optDone.has(l.id));
       const modMark = modDone ? "✓" : "";
+      const diagRow = mod.id === "opt-o0"
+        ? html`
+            <li>
+              <div class="nav-row ${"opt-o0-diagnostico" === ctx.currentChapterId ? "active" : ""}" data-chapter-row="opt-o0-diagnostico">
+                <span class="nav-caret-spacer" aria-hidden="true"></span>
+                <a href="#opt-o0-diagnostico" class="nav-label" data-id="opt-o0-diagnostico"${raw("opt-o0-diagnostico" === ctx.currentChapterId ? ' aria-current="page"' : "")}>O0 · Diagnóstico (sin nota)</a>
+              </div>
+            </li>
+          `
+        : raw("");
       const lessonsHtml = lessons.map((lesson) => {
         const mark = optDone.has(lesson.id) ? "✓" : "";
         const isCurrent = lesson.id === ctx.currentChapterId;
@@ -442,7 +458,7 @@
             <span class="nav-status-icon" aria-hidden="true">${modMark}</span>
           </div>
           <ul id="nav-children-${mod.id}" class="nav-list nav-children">
-            ${lessonsHtml}
+            ${diagRow}${lessonsHtml}
           </ul>
         </li>
       `);
