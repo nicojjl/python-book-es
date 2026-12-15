@@ -1,0 +1,795 @@
+(function () {
+  "use strict";
+
+  const PyBook = (window.PyBook = window.PyBook || {});
+  PyBook.optLessonSpecs = PyBook.optLessonSpecs || {};
+
+  // Clip polygon against half-plane a*x + b*y <= c (or >= c)
+  function clipHalfPlane(poly, a, b, op, c) {
+    const sign = op === ">=" ? -1 : 1;
+    const A = a * sign;
+    const B = b * sign;
+    const C = c * sign;
+    const inside = (p) => A * p.x + B * p.y <= C + 1e-9;
+    const intersect = (p1, p2) => {
+      const d1 = A * p1.x + B * p1.y - C;
+      const d2 = A * p2.x + B * p2.y - C;
+      const denom = d1 - d2;
+      if (Math.abs(denom) < 1e-12) return p1;
+      const t = d1 / denom;
+      return { x: p1.x + t * (p2.x - p1.x), y: p1.y + t * (p2.y - p1.y) };
+    };
+    const out = [];
+    for (let i = 0; i < poly.length; i += 1) {
+      const curr = poly[i];
+      const prev = poly[(i + poly.length - 1) % poly.length];
+      const currIn = inside(curr);
+      const prevIn = inside(prev);
+      if (currIn) {
+        if (!prevIn) out.push(intersect(prev, curr));
+        out.push(curr);
+      } else if (prevIn) {
+        out.push(intersect(prev, curr));
+      }
+    }
+    return out;
+  }
+
+  function dedupeVertices(pts) {
+    const res = [];
+    for (const p of pts) {
+      if (!res.some((q) => Math.hypot(q.x - p.x, q.y - p.y) < 1e-6)) {
+        res.push({ x: Math.round(p.x * 100) / 100, y: Math.round(p.y * 100) / 100 });
+      }
+    }
+    return res;
+  }
+
+  function mountInteractiveLPGraph(root) {
+    if (!root) return;
+    const { html, raw } = PyBook._ctx;
+    const state = {
+      c1: 60,
+      c2: 50,
+      zLevel: 400,
+      constraints: [
+        { id: "r1", label: "Energía", a: 2, b: 1, op: "<=", rhs: 16, active: true },
+        { id: "r2", label: "Refrigeración", a: 1, b: 2, op: "<=", rhs: 14, active: true },
+        { id: "r3", label: "Tope CPU (redundante)", a: 1, b: 0, op: "<=", rhs: 10, active: true },
+      ],
+    };
+
+    const W = 440;
+    const H = 340;
+    const PAD = 38;
+    const MAX_XY = 14;
+    const toX = (x) => PAD + (x / MAX_XY) * (W - 2 * PAD);
+    const toY = (y) => H - PAD - (y / MAX_XY) * (H - 2 * PAD);
+
+    function renderGraph() {
+      let poly = [
+        { x: 0, y: 0 },
+        { x: MAX_XY, y: 0 },
+        { x: MAX_XY, y: MAX_XY },
+        { x: 0, y: MAX_XY },
+      ];
+      for (const con of state.constraints) {
+        if (!con.active) continue;
+        poly = clipHalfPlane(poly, con.a, con.b, con.op, con.rhs);
+      }
+      const verts = dedupeVertices(poly);
+      const interiorVerts = verts.filter((v) => v.x < MAX_XY - 0.05 && v.y < MAX_XY - 0.05);
+      let best = null;
+      for (const v of verts) {
+        const z = state.c1 * v.x + state.c2 * v.y;
+        if (!best || z > best.z) best = { ...v, z };
+      }
+
+      const gridLines = [];
+      for (let g = 0; g <= MAX_XY; g += 2) {
+        gridLines.push(
+          `<line x1="${toX(g)}" y1="${toY(0)}" x2="${toX(g)}" y2="${toY(MAX_XY)}" stroke="currentColor" stroke-opacity="0.12" />`,
+          `<line x1="${toX(0)}" y1="${toY(g)}" x2="${toX(MAX_XY)}" y2="${toY(g)}" stroke="currentColor" stroke-opacity="0.12" />`,
+          `<text x="${toX(g)}" y="${toY(0) + 16}" font-size="10" text-anchor="middle" fill="currentColor">${g}</text>`,
+          `<text x="${toX(0) - 10}" y="${toY(g) + 3}" font-size="10" text-anchor="end" fill="currentColor">${g}</text>`
+        );
+      }
+
+      const polyStr = verts.map((p) => `${toX(p.x).toFixed(1)},${toY(p.y).toFixed(1)}`).join(" ");
+
+      const lineEls = state.constraints
+        .filter((c) => c.active)
+        .map((c, idx) => {
+          const colors = ["#2563eb", "#059669", "#d97706", "#9333ea", "#dc2626"];
+          const color = colors[idx % colors.length];
+          let pA;
+          let pB;
+          if (Math.abs(c.b) > 1e-9) {
+            pA = { x: 0, y: c.rhs / c.b };
+            pB = { x: MAX_XY, y: (c.rhs - c.a * MAX_XY) / c.b };
+          } else {
+            const xVal = c.rhs / (c.a || 1);
+            pA = { x: xVal, y: 0 };
+            pB = { x: xVal, y: MAX_XY };
+          }
+          return `<line x1="${toX(pA.x)}" y1="${toY(pA.y)}" x2="${toX(pB.x)}" y2="${toY(pB.y)}" stroke="${color}" stroke-width="2" />`;
+        });
+
+      // Objective level line: c1*x + c2*y = zLevel
+      const zY0 = state.c2 ? state.zLevel / state.c2 : 0;
+      const zYMax = state.c2 ? (state.zLevel - state.c1 * MAX_XY) / state.c2 : 0;
+      const levelLine = `<line x1="${toX(0)}" y1="${toY(zY0)}" x2="${toX(MAX_XY)}" y2="${toY(zYMax)}" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6 4" />`;
+
+      const vertDots = interiorVerts.map((v) => {
+        const zVal = Math.round((state.c1 * v.x + state.c2 * v.y) * 10) / 10;
+        const isBest = best && Math.abs(v.x - best.x) < 1e-4 && Math.abs(v.y - best.y) < 1e-4;
+        return `<circle cx="${toX(v.x)}" cy="${toY(v.y)}" r="${isBest ? 6 : 4}" fill="${isBest ? "#dc2626" : "#1d4ed8"}" />
+          <text x="${toX(v.x) + 7}" y="${toY(v.y) - 6}" font-size="10" font-weight="${isBest ? "700" : "500"}" fill="currentColor">(${v.x},${v.y}) Z=${zVal}</text>`;
+      });
+
+      const constraintsListHtml = state.constraints.map(
+        (c, i) => html`
+          <label class="opt-graph-con-item">
+            <input type="checkbox" data-toggle-con="${i}" ${raw(c.active ? "checked" : "")} />
+            <span><strong>${c.label}:</strong> <code>${c.a}x1 + ${c.b}x2 ${c.op} ${c.rhs}</code></span>
+          </label>
+        `
+      );
+
+      let statusHtml = "";
+      if (!verts.length) {
+        statusHtml = "<strong>Región factible vacía (infactible):</strong> las restricciones activas no comparten ningún punto.";
+      } else if (best) {
+        const activeList = state.constraints
+          .filter((c) => c.active)
+          .map((c) => {
+            const lhs = c.a * best.x + c.b * best.y;
+            const slack = Math.round((c.rhs - lhs) * 100) / 100;
+            return `${c.label}: ${Math.abs(slack) < 1e-4 ? "activa (holgura = 0)" : `holgura = ${slack}`}`;
+          })
+          .join(" · ");
+        statusHtml = `Óptimo en la ventana: <strong>(${best.x}, ${best.y})</strong> con <strong>Z = ${Math.round(best.z * 10) / 10}</strong>. ${activeList}`;
+      }
+
+      PyBook.setSafeHtml(
+        root,
+        html`
+          <div class="opt-interactive-lp">
+            <div class="opt-lp-svg-wrap">
+              <svg viewBox="0 0 ${W} ${H}" class="opt-lp-svg" role="img" aria-label="Plano de programación lineal con región factible, restricciones y recta de nivel del objetivo">
+                <defs>
+                  <clipPath id="opt-lp-clip">
+                    <rect x="${PAD}" y="${PAD}" width="${W - 2 * PAD}" height="${H - 2 * PAD}" />
+                  </clipPath>
+                </defs>
+                ${raw(gridLines.join(""))}
+                <line x1="${toX(0)}" y1="${toY(0)}" x2="${toX(MAX_XY)}" y2="${toY(0)}" stroke="currentColor" stroke-width="1.5" />
+                <line x1="${toX(0)}" y1="${toY(0)}" x2="${toX(0)}" y2="${toY(MAX_XY)}" stroke="currentColor" stroke-width="1.5" />
+                <g clip-path="url(#opt-lp-clip)">
+                  ${verts.length ? raw(`<polygon points="${polyStr}" fill="#2563eb" fill-opacity="0.22" stroke="#1d4ed8" stroke-width="1.5" />`) : ""}
+                  ${raw(lineEls.join(""))}
+                  ${raw(levelLine)}
+                </g>
+                ${raw(vertDots.join(""))}
+                <text x="${W - PAD}" y="${H - 6}" font-size="11" text-anchor="end" fill="currentColor">x1 (inferencia)</text>
+                <text x="${PAD + 4}" y="${PAD - 10}" font-size="11" fill="currentColor">x2 (entrenamiento)</text>
+              </svg>
+            </div>
+            <div class="opt-lp-controls">
+              <label class="opt-lp-slider">
+                <span>Recta de nivel <code>Z = ${state.c1}x1 + ${state.c2}x2 = ${state.zLevel}</code>:</span>
+                <input type="range" min="0" max="900" step="20" value="${state.zLevel}" data-z-slider />
+              </label>
+              <div class="opt-lp-con-list">${constraintsListHtml}</div>
+              <form class="opt-lp-add-form" data-add-con-form>
+                <strong>Agregar restricción:</strong>
+                <div class="opt-lp-add-row">
+                  <input type="number" step="1" value="1" data-add-a aria-label="Coeficiente x1" /> <code>x1 +</code>
+                  <input type="number" step="1" value="1" data-add-b aria-label="Coeficiente x2" /> <code>x2</code>
+                  <select data-add-op aria-label="Operador">
+                    <option value="<=">&lt;=</option>
+                    <option value=">=">&gt;=</option>
+                  </select>
+                  <input type="number" step="1" value="9" data-add-rhs aria-label="Lado derecho" />
+                  <button type="submit" class="code-btn">Agregar</button>
+                </div>
+              </form>
+              <p class="opt-lp-status" aria-live="polite">${raw(statusHtml)}</p>
+            </div>
+          </div>
+        `
+      );
+
+      root.querySelector("[data-z-slider]")?.addEventListener("input", (e) => {
+        state.zLevel = Number(e.target.value);
+        renderGraph();
+      });
+      root.querySelectorAll("[data-toggle-con]").forEach((cb) => {
+        cb.addEventListener("change", (e) => {
+          const idx = Number(e.target.dataset.toggleCon);
+          if (state.constraints[idx]) {
+            state.constraints[idx].active = e.target.checked;
+            renderGraph();
+          }
+        });
+      });
+      root.querySelector("[data-add-con-form]")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const a = Number(root.querySelector("[data-add-a]")?.value);
+        const b = Number(root.querySelector("[data-add-b]")?.value);
+        const op = root.querySelector("[data-add-op]")?.value || "<=";
+        const rhs = Number(root.querySelector("[data-add-rhs]")?.value);
+        if (!Number.isFinite(a) || !Number.isFinite(b) || !Number.isFinite(rhs)) return;
+        state.constraints.push({
+          id: `custom-${state.constraints.length + 1}`,
+          label: `Extra ${state.constraints.length - 2}`,
+          a,
+          b,
+          op,
+          rhs,
+          active: true,
+        });
+        renderGraph();
+      });
+    }
+
+    renderGraph();
+  }
+
+  const O21_ANIMATION = {
+    id: "opt-o2-1-anim",
+    title: "Construcción geométrica del óptimo único",
+    eyebrow: "Animación paso a paso",
+    kind: "compare",
+    steps: [
+      {
+        say: "Graficamos cada recta frontera y conservamos el semiplano que cumple <=.",
+        items: [
+          { label: "Decisión matemática", detail: "Trazar 2x1 + x2 = 16 (pasa por (8,0) y (0,16)) y probar (0,0): 0 <= 16.", active: true },
+          { label: "Estado geométrico", detail: "El origen cumple, así que retenemos el semiplano hacia (0,0)." },
+          { label: "Por qué cambia el estado", detail: "Recortamos el primer cuadrante x1, x2 >= 0 a un triángulo inicial." },
+        ],
+        textAlternative: "Paso 1: Se grafica 2x1 + x2 = 16 y se evalúa el punto de prueba (0,0). Como 0 <= 16 es verdadero, la región factible queda debajo de la recta.",
+      },
+      {
+        say: "Intersectamos la segunda restricción y verificamos si la tercera recorta algo.",
+        items: [
+          { label: "Decisión matemática", detail: "Intersectar x1 + 2x2 <= 14 y comprobar x1 <= 10 sobre la región.", active: true },
+          { label: "Estado geométrico", detail: "Vértices: (0,0), (8,0), (6,4) y (0,7). La recta x1 <= 10 nunca toca la región." },
+          { label: "Por qué cambia el estado", detail: "x1 <= 10 es redundante: eliminarla deja exactamente el mismo polígono factible." },
+        ],
+        textAlternative: "Paso 2: Al intersectar 2x1 + x2 = 16 con x1 + 2x2 = 14 nace el vértice (6, 4). La restricción x1 <= 10 resulta redundante porque x1 ya está acotado por 8.",
+      },
+      {
+        say: "Desplazamos la recta de nivel 60x1 + 50x2 = Z en dirección del gradiente (60, 50).",
+        items: [
+          { label: "Decisión matemática", detail: "Mover la recta de nivel hasta el último punto de contacto con el polígono.", active: true },
+          { label: "Estado geométrico", detail: "Z(0,7)=350, Z(8,0)=480, Z(6,4)=560 -> óptimo único en (6, 4)." },
+          { label: "Por qué cambia el estado", detail: "En (6, 4) las restricciones R1 y R2 son activas (holgura = 0), mientras R3 tiene holgura 4." },
+        ],
+        textAlternative: "Paso 3: Al empujar la recta de nivel 60x1 + 50x2 = Z hasta el límite superior de la región factible, el último vértice tocado es (6, 4) con Z* = 560, donde R1 y R2 están activas y R3 tiene holgura 4.",
+      },
+    ],
+  };
+
+  function mountO21Guided(root) {
+    if (!root) return;
+    const { html } = PyBook._ctx;
+    PyBook.setSafeHtml(
+      root,
+      html`
+        <div class="opt-guided-check">
+          <p><strong>Comprueba antes de seguir:</strong> En el óptimo <code>(6, 4)</code>, la restricción <code>x1 &lt;= 10</code> da <code>6 &lt;= 10</code>. ¿Cómo se clasifica?</p>
+          <div class="opt-guided-actions">
+            <button type="button" class="code-btn" data-g-ans="act">Activa (holgura 0)</button>
+            <button type="button" class="code-btn" data-g-ans="ok">Con holgura (s = 4) y redundante</button>
+            <button type="button" class="code-btn" data-g-ans="inf">Infactible</button>
+          </div>
+          <p class="opt-feedback" aria-live="polite"></p>
+        </div>
+      `
+    );
+    const fb = root.querySelector(".opt-feedback");
+    root.querySelectorAll("[data-g-ans]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const k = btn.dataset.gAns;
+        if (k === "ok") {
+          fb.textContent = "Correcto: en (6, 4) sobran 10 - 6 = 4 unidades (holgura), y quitar x1 <= 10 no altera el polígono factible (redundante).";
+          fb.dataset.state = "ok";
+        } else {
+          fb.textContent = "Revisa: 6 < 10 es estricto, luego la holgura es 10 - 6 = 4 > 0 (no es activa ni infactible).";
+          fb.dataset.state = "err";
+        }
+      });
+    });
+  }
+
+  function mountO21Exercises(root) {
+    if (!root) return;
+    const { html } = PyBook._ctx;
+    PyBook.setSafeHtml(
+      root,
+      html`
+        <div class="opt-ex-stack">
+          <section class="opt-ex-card" data-ex="1">
+            <h3>Ejercicio 1 · Calcular intersección de fronteras</h3>
+            <p>¿Cuál es el vértice donde se intersectan <code>2x1 + x2 = 16</code> y <code>x1 + 2x2 = 14</code>?</p>
+            <div class="opt-ex-options">
+              <label><input type="radio" name="o21-ex1" value="ok" /> (6, 4)</label>
+              <label><input type="radio" name="o21-ex1" value="swap" /> (4, 6)</label>
+              <label><input type="radio" name="o21-ex1" value="b" /> (8, 0)</label>
+            </div>
+            <button type="button" class="code-btn" data-check-ex1>Verificar Ejercicio 1</button>
+            <p class="opt-feedback" data-fb-ex1 aria-live="polite"></p>
+          </section>
+
+          <section class="opt-ex-card" data-ex="2">
+            <h3>Ejercicio 2 · Activa vs. holgura vs. redundante</h3>
+            <p>En el vértice óptimo <code>(6, 4)</code> del modelo <code>2x1 + x2 &lt;= 16</code>, <code>x1 + 2x2 &lt;= 14</code>, <code>x1 &lt;= 10</code>, clasifica:</p>
+            <div class="opt-ex2-grid">
+              <label>Restricción <code>2x1 + x2 &lt;= 16</code>:
+                <select data-ex2-r1 aria-label="Estado de R1">
+                  <option value="">-- elegir --</option>
+                  <option value="act">Activa (holgura = 0)</option>
+                  <option value="hol">Con holgura &gt; 0</option>
+                </select>
+              </label>
+              <label>Restricción <code>x1 &lt;= 10</code>:
+                <select data-ex2-r3 aria-label="Estado de R3">
+                  <option value="">-- elegir --</option>
+                  <option value="act">Activa</option>
+                  <option value="red">Con holgura y redundante</option>
+                </select>
+              </label>
+            </div>
+            <button type="button" class="code-btn" data-check-ex2>Verificar Ejercicio 2</button>
+            <p class="opt-feedback" data-fb-ex2 aria-live="polite"></p>
+          </section>
+
+          <section class="opt-ex-card" data-ex="3">
+            <h3>Ejercicio 3 · Evaluar nueva recta de nivel en el gráfico</h3>
+            <p>Si el objetivo cambia a <code>max Z = 20 x1 + 50 x2</code> sobre la misma región factible (vértices <code>(0,0)</code>, <code>(8,0)</code>, <code>(6,4)</code>, <code>(0,7)</code>), ¿qué vértice maximiza ahora <code>Z</code> y cuál es <code>Z*</code>?</p>
+            <div class="opt-ex3-inputs">
+              <label><code>x1*</code>: <input type="number" data-ex3-x1 value="0" /></label>
+              <label><code>x2*</code>: <input type="number" data-ex3-x2 value="7" /></label>
+              <label><code>Z*</code>: <input type="number" data-ex3-z value="350" /></label>
+            </div>
+            <button type="button" class="code-btn" data-check-ex3>Verificar óptimo</button>
+            <p class="opt-feedback" data-fb-ex3 aria-live="polite"></p>
+          </section>
+        </div>
+      `
+    );
+
+    const fb1 = root.querySelector("[data-fb-ex1]");
+    root.querySelector("[data-check-ex1]")?.addEventListener("click", () => {
+      const val = root.querySelector('input[name="o21-ex1"]:checked')?.value;
+      if (val === "ok") {
+        fb1.textContent = "Correcto: 2(6) + 4 = 16 y 6 + 2(4) = 14.";
+        fb1.dataset.state = "ok";
+      } else {
+        fb1.textContent = "Revisa sustituyendo en ambas rectas: en (4, 6), 2(4)+6=14 != 16.";
+        fb1.dataset.state = "err";
+      }
+    });
+
+    const fb2 = root.querySelector("[data-fb-ex2]");
+    root.querySelector("[data-check-ex2]")?.addEventListener("click", () => {
+      const r1 = root.querySelector("[data-ex2-r1]")?.value;
+      const r3 = root.querySelector("[data-ex2-r3]")?.value;
+      if (r1 === "act" && r3 === "red") {
+        fb2.textContent = "Correcto: 2(6)+4 = 16 es activa (holgura 0) y x1 <= 10 es redundante con holgura 4.";
+        fb2.dataset.state = "ok";
+      } else {
+        fb2.textContent = "Evalúa cada lado izquierdo en (6, 4) y compara con su cota.";
+        fb2.dataset.state = "err";
+      }
+    });
+
+    const fb3 = root.querySelector("[data-fb-ex3]");
+    root.querySelector("[data-check-ex3]")?.addEventListener("click", () => {
+      const x1 = Number(root.querySelector("[data-ex3-x1]")?.value);
+      const x2 = Number(root.querySelector("[data-ex3-x2]")?.value);
+      const z = Number(root.querySelector("[data-ex3-z]")?.value);
+      if (x1 === 0 && x2 === 7 && z === 350) {
+        fb3.textContent = "Exacto: Z(0,7) = 350 > Z(6,4) = 320 > Z(8,0) = 160. El nuevo óptimo salta a (0, 7).";
+        fb3.dataset.state = "ok";
+      } else {
+        fb3.textContent = "Evalúa Z = 20x1 + 50x2 en (0,7), (6,4) y (8,0) para comparar.";
+        fb3.dataset.state = "err";
+      }
+    });
+  }
+
+  PyBook.optLessonSpecs["opt-o2-1"] = {
+    layoutMode: "grafico",
+    preguntaInicial: {
+      prompt: "¿Cómo encontramos gráficamente el plan óptimo de servidores de inferencia (x1) y entrenamiento (x2) y qué nos dice la holgura de cada restricción?",
+      context: "En nuestro centro de datos queremos maximizar Z = 60 x1 + 50 x2 sujeto a energía (2x1 + x2 <= 16), refrigeración (x1 + 2x2 <= 14), un tope auxiliar de CPU (x1 <= 10) y x1, x2 >= 0.",
+    },
+    visualizacion: {
+      title: "Gráfico interactivo: agrega restricciones y mueve la recta de nivel",
+      summary: "Activa/desactiva restricciones, agrega nuevas desigualdades y desliza Z para ver en vivo cómo cambia la región factible y el óptimo.",
+      interactiveMountId: "opt-o2-1-graph",
+    },
+    intuicion: "Cada desigualdad lineal parte el plano en dos semiplanos; intersectarlos forma un polígono convexo llamado región factible. El óptimo siempre toca al menos un vértice cuando movemos la recta de nivel en la dirección del gradiente (60, 50). Si una restricción se cumple con igualdad en el óptimo se llama activa; si sobra margen tiene holgura; y si quitarla no cambia el polígono, es redundante.",
+    notacion: {
+      summary: "Modelo lineal de 2 variables con restricciones activas, con holgura y redundante:",
+      formula: "max Z = 60 x1 + 50 x2\ns.a.  2 x1 +   x2 <= 16   (R1: energía)\n        x1 + 2 x2 <= 14   (R2: refrigeración)\n        x1        <= 10   (R3: tope CPU, redundante)\n      x1 >= 0, x2 >= 0",
+      caption: "PL en 2D — Centro de datos",
+    },
+    ejemploResuelto: {
+      statement: "Calculamos todos los vértices del polígono factible y evaluamos Z = 60x1 + 50x2:",
+      steps: [
+        "Vértices: (0, 0) -> Z = 0; (0, 7) -> Z = 350; (8, 0) -> Z = 480; intersección de R1 y R2 en (6, 4) -> Z = 60(6) + 50(4) = 560.",
+        "Chequeo de holguras en (6, 4): s1 = 16 - (12 + 4) = 0 (activa); s2 = 14 - (6 + 8) = 0 (activa); s3 = 10 - 6 = 4 (con holgura y redundante).",
+      ],
+      conclusion: "El óptimo único es (6, 4) con Z* = 560.",
+    },
+    practicaGuiada: {
+      prompt: "Antes de pasar a los ejercicios, clasifica la restricción x1 <= 10 en el óptimo (6, 4):",
+      interactiveMountId: "opt-o2-1-prac",
+      hint: "Calcula la holgura 10 - x1 y pregúntate si esa recta toca el polígono factible.",
+    },
+    ejerciciosMountId: "opt-o2-1-ejercicios",
+    resumen: [
+      "La intersección de semiplanos lineales forma un poliedro convexo cuyos vértices concentran los candidatos óptimos.",
+      "Una restricción es activa si su holgura es 0 en el óptimo; es redundante si al eliminarla la región factible no cambia.",
+    ],
+    cierre: "Ya sabes graficar semiplanos, calcular vértices y leer holguras. En O2-2 veremos qué ocurre cuando hay múltiples óptimos, infactibilidad o un objetivo no acotado.",
+    nextLesson: { id: "opt-o2-2", label: "Continuar con O2-2: Casos especiales en PL →" },
+    mount(article) {
+      mountInteractiveLPGraph(article.querySelector("#opt-o2-1-graph"));
+      mountO21Guided(article.querySelector("#opt-o2-1-prac"));
+      mountO21Exercises(article.querySelector("#opt-o2-1-ejercicios"));
+    },
+  };
+
+  function mountO22RegimeExplorer(root) {
+    if (!root) return;
+    const { html, raw } = PyBook._ctx;
+    const regimes = {
+      unico: {
+        title: "Óptimo único",
+        desc: "La recta de nivel Z = 60x1 + 50x2 toca un solo vértice (6, 4) con Z* = 560.",
+        poly: "38,302 255,302 201,215 38,150",
+        line: "x1='140' y1='60' x2='280' y2='285'",
+      },
+      multiples: {
+        title: "Múltiples óptimos (arista óptima)",
+        desc: "Z = 40x1 + 20x2 es paralela a 2x1 + x2 = 16: todo el segmento entre (6, 4) y (8, 0) logra Z* = 320.",
+        poly: "38,302 255,302 201,215 38,150",
+        line: "x1='165' y1='157' x2='265' y2='318'",
+      },
+      infactible: {
+        title: "Infactible (región vacía)",
+        desc: "Al exigir x1 + x2 >= 16 junto a 2x1 + x2 <= 16 y x1 + 2x2 <= 14, los semiplanos se separan y F = vacio.",
+        poly: "",
+        line: "x1='90' y1='60' x2='320' y2='290'",
+      },
+      noacotado: {
+        title: "Objetivo no acotado (Z -> +inf)",
+        desc: "Con x1 - x2 <= 4 y x2 >= 1 (x1, x2 >= 0), la dirección (1, 1) permanece siempre factible y hace crecer Z = 3x1 + 2x2 sin límite.",
+        poly: "38,280 140,280 360,60 38,60",
+        line: "x1='180' y1='60' x2='360' y2='300'",
+      },
+    };
+    let active = "multiples";
+
+    function draw() {
+      const r = regimes[active];
+      PyBook.setSafeHtml(
+        root,
+        html`
+          <div class="opt-regime-box">
+            <div class="opt-guided-actions">
+              ${Object.keys(regimes).map(
+                (k) => html`<button type="button" class="code-btn ${k === active ? "opt-primary-btn" : ""}" data-reg="${k}">${regimes[k].title}</button>`
+              )}
+            </div>
+            <svg viewBox="0 0 400 320" class="opt-lp-svg" role="img" aria-label="${r.title}">
+              <line x1="38" y1="302" x2="380" y2="302" stroke="currentColor" stroke-width="1.5" />
+              <line x1="38" y1="302" x2="38" y2="25" stroke="currentColor" stroke-width="1.5" />
+              ${r.poly ? raw(`<polygon points="${r.poly}" fill="#2563eb" fill-opacity="0.22" stroke="#1d4ed8" stroke-width="2" />`) : ""}
+              <line ${raw(r.line)} stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6 4" />
+            </svg>
+            <p class="opt-lp-status" aria-live="polite"><strong>${r.title}:</strong> ${r.desc}</p>
+          </div>
+        `
+      );
+      root.querySelectorAll("[data-reg]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          active = btn.dataset.reg;
+          draw();
+        });
+      });
+    }
+    draw();
+  }
+
+  const O22_ANIMATION = {
+    id: "opt-o2-2-anim",
+    title: "Diagnóstico de los 4 regímenes geométricos",
+    eyebrow: "Animación paso a paso",
+    kind: "compare",
+    steps: [
+      {
+        say: "Óptimo único: la recta de nivel corta un único vértice.",
+        items: [
+          { label: "Decisión matemática", detail: "Comparar la pendiente de Z con las aristas del polígono.", active: true },
+          { label: "Estado geométrico", detail: "Pendiente estrictamente intermedia -> 1 solo vértice óptimo (6, 4)." },
+          { label: "Por qué cambia el estado", detail: "Cualquier otro vértice tiene un Z estrictamente menor." },
+        ],
+        textAlternative: "Paso 1: Cuando la pendiente de la función objetivo no coincide con ninguna restricción activa, el óptimo es único.",
+      },
+      {
+        say: "Múltiples óptimos: la recta de nivel es paralela a una restricción activa.",
+        items: [
+          { label: "Decisión matemática", detail: "Verificar c = (40, 20) = 20 · (2, 1), paralelo a 2x1 + x2 <= 16.", active: true },
+          { label: "Estado geométrico", detail: "Z(6, 4) = Z(8, 0) = 320; toda la arista entre ambos es óptima." },
+          { label: "Por qué cambia el estado", detail: "Existen infinitas soluciones óptimas en combinación convexa." },
+        ],
+        textAlternative: "Paso 2: Si el gradiente del objetivo es proporcional al de una restricción activa en el borde óptimo, toda la arista es óptima.",
+      },
+      {
+        say: "Infactibilidad y no acotación: dos fallas estructurales opuestas.",
+        items: [
+          { label: "Decisión matemática", detail: "Distinguir F = vacio (infactible) de F abierto en dirección creciente de Z (no acotado).", active: true },
+          { label: "Estado geométrico", detail: "Sin puntos factibles no existe solución; sin cota en la dirección de mejora Z -> +inf." },
+          { label: "Por qué cambia el estado", detail: "Ambas situaciones revelan errores de formulación que deben corregirse." },
+        ],
+        textAlternative: "Paso 3: Infactibilidad significa región factible vacía; objetivo no acotado significa que podemos mejorar Z indefinidamente sin salir de F.",
+      },
+    ],
+  };
+
+  function mountO22Exercises(root) {
+    if (!root) return;
+    const { html } = PyBook._ctx;
+    PyBook.setSafeHtml(
+      root,
+      html`
+        <div class="opt-ex-stack">
+          <section class="opt-ex-card" data-ex="1">
+            <h3>Ejercicio 1 · Detectar múltiples óptimos</h3>
+            <p>Sobre <code>2x1 + x2 &lt;= 16</code> y <code>x1 + 2x2 &lt;= 14</code> (<code>x1, x2 &gt;= 0</code>), si queremos <code>max Z = 40 x1 + 20 x2</code>, ¿por qué hay infinitos óptimos?</p>
+            <div class="opt-ex-options">
+              <label><input type="radio" name="o22-ex1" value="ok" /> Porque (40, 20) es paralelo a (2, 1) y la arista entre (6, 4) y (8, 0) alcanza Z* = 320</label>
+              <label><input type="radio" name="o22-ex1" value="no" /> Porque la región factible es no acotada</label>
+            </div>
+            <button type="button" class="code-btn" data-check-ex1>Verificar Ejercicio 1</button>
+            <p class="opt-feedback" data-fb-ex1 aria-live="polite"></p>
+          </section>
+
+          <section class="opt-ex-card" data-ex="2">
+            <h3>Ejercicio 2 · Diagnosticar infactibilidad vs. no acotación</h3>
+            <div class="opt-ex2-grid">
+              <label><code>max Z = 3x1 + 2x2</code> con <code>x1 - x2 &lt;= 4, x2 &gt;= 1, x1, x2 &gt;= 0</code>:
+                <select data-ex2-a aria-label="Caso A">
+                  <option value="">-- elegir --</option>
+                  <option value="unb">Objetivo no acotado</option>
+                  <option value="inf">Infactible</option>
+                </select>
+              </label>
+              <label><code>2x1 + x2 &lt;= 16, x1 + 2x2 &lt;= 14, x1 + x2 &gt;= 16</code>:
+                <select data-ex2-b aria-label="Caso B">
+                  <option value="">-- elegir --</option>
+                  <option value="unb">Objetivo no acotado</option>
+                  <option value="inf">Infactible</option>
+                </select>
+              </label>
+            </div>
+            <button type="button" class="code-btn" data-check-ex2>Verificar Ejercicio 2</button>
+            <p class="opt-feedback" data-fb-ex2 aria-live="polite"></p>
+          </section>
+        </div>
+      `
+    );
+
+    const fb1 = root.querySelector("[data-fb-ex1]");
+    root.querySelector("[data-check-ex1]")?.addEventListener("click", () => {
+      const val = root.querySelector('input[name="o22-ex1"]:checked')?.value;
+      fb1.textContent = val === "ok"
+        ? "Correcto: todo punto de la arista entre (6, 4) y (8, 0) da Z = 320."
+        : "No es no acotada: es un polígono cerrado, pero la recta de nivel coincide con la arista activa.";
+      fb1.dataset.state = val === "ok" ? "ok" : "err";
+    });
+
+    const fb2 = root.querySelector("[data-fb-ex2]");
+    root.querySelector("[data-check-ex2]")?.addEventListener("click", () => {
+      const a = root.querySelector("[data-ex2-a]")?.value;
+      const b = root.querySelector("[data-ex2-b]")?.value;
+      if (a === "unb" && b === "inf") {
+        fb2.textContent = "Correcto: el primero crece sin cota en dirección (1,1); el segundo tiene intersección vacía.";
+        fb2.dataset.state = "ok";
+      } else {
+        fb2.textContent = "Verifica si existe algún punto factible en B y si Z puede crecer indefinidamente en A.";
+        fb2.dataset.state = "err";
+      }
+    });
+  }
+
+  PyBook.optLessonSpecs["opt-o2-2"] = {
+    layoutMode: "grafico",
+    preguntaInicial: {
+      prompt: "¿Qué ocurre geométricamente cuando un modelo PL no tiene un único vértice óptimo?",
+      context: "Exploramos los 4 regímenes posibles en 2D sobre variantes del centro de datos: óptimo único, múltiples óptimos en una arista, región vacía (infactible) y objetivo no acotado.",
+    },
+    visualizacion: {
+      title: "Explorador de los 4 regímenes geométricos",
+      summary: "Alterna entre los 4 casos para comparar región factible y recta de nivel.",
+      interactiveMountId: "opt-o2-2-graph",
+    },
+    intuicion: "Un PL puede fallar por exceso de restricciones (infactibilidad) o por falta de cotas en la dirección de mejora (no acotación). Y cuando está bien acotado, si la recta de nivel es paralela a una arista activa, toda la arista es óptima.",
+    notacion: {
+      summary: "Criterios geométricos de los 4 casos:",
+      formula: "1) Óptimo único: 1 vértice maximiza Z\n2) Múltiples óptimos: grad(Z) // grad(R_activa) -> arista completa óptima\n3) Infactible: F = vacio\n4) Objetivo no acotado: existe dirección d con x0 + t d in F y grad(Z)·d > 0",
+      caption: "Clasificación geométrica de soluciones en PL",
+    },
+    ejemploResuelto: {
+      statement: "Con c = (40, 20) sobre 2x1 + x2 <= 16 y x1 + 2x2 <= 14:",
+      steps: [
+        "Z(6, 4) = 40(6) + 20(4) = 320; Z(8, 0) = 40(8) + 20(0) = 320.",
+        "El punto medio (7, 2) también es factible y cumple Z(7, 2) = 280 + 40 = 320.",
+      ],
+      conclusion: "Cualquier combinación convexa lambda(6,4) + (1-lambda)(8,0) con lambda in [0,1] es óptima.",
+    },
+    practicaGuiada: {
+      prompt: "Usa el selector superior para comparar cómo cambia el polígono y la recta roja en los 4 casos.",
+      interactiveMountId: "opt-o2-2-anim",
+      hint: "Fíjate en si la región azul está vacía, cerrada o abierta.",
+    },
+    ejerciciosMountId: "opt-o2-2-ejercicios",
+    resumen: [
+      "Múltiples óptimos ocurren cuando la recta de nivel coincide con la pendiente de una arista óptima.",
+      "Infactibilidad (F = vacío) y objetivo no acotado (Z -> +inf) indican errores en las restricciones.",
+    ],
+    cierre: "Queda una distinción clave: ¿una región factible no acotada implica siempre un objetivo no acotado? Lo comprobaremos en O2-3.",
+    nextLesson: { id: "opt-o2-3", label: "Continuar con O2-3: Región no acotada con óptimo finito →" },
+    mount(article) {
+      mountO22RegimeExplorer(article.querySelector("#opt-o2-2-graph"));
+      PyBook.optTemplates.mountOptStepper(article.querySelector("#opt-o2-2-anim"), O22_ANIMATION);
+      mountO22Exercises(article.querySelector("#opt-o2-2-ejercicios"));
+    },
+  };
+
+  function mountO23UnboundedFiniteGraph(root) {
+    if (!root) return;
+    const { html, raw } = PyBook._ctx;
+    let objMode = "min";
+
+    function draw() {
+      const W = 420;
+      const H = 320;
+      const PAD = 38;
+      const M = 14;
+      const toX = (x) => PAD + (x / M) * (W - 2 * PAD);
+      const toY = (y) => H - PAD - (y / M) * (H - 2 * PAD);
+
+      // Unbounded region x1+x2 >= 6, x1+3x2 >= 12, x1,x2 >= 0 clipped to [0,14]^2
+      let poly = [
+        { x: 0, y: 0 },
+        { x: M, y: 0 },
+        { x: M, y: M },
+        { x: 0, y: M },
+      ];
+      poly = clipHalfPlane(poly, 1, 1, ">=", 6);
+      poly = clipHalfPlane(poly, 1, 3, ">=", 12);
+      const polyStr = poly.map((p) => `${toX(p.x).toFixed(1)},${toY(p.y).toFixed(1)}`).join(" ");
+
+      const lineZ = objMode === "min"
+        ? `x1="${toX(8)}" y1="${toY(0)}" x2="${toX(0)}" y2="${toY(4.8)}"`
+        : `x1="${toX(14)}" y1="${toY(2)}" x2="${toX(3)}" y2="${toY(8.6)}"`;
+
+      PyBook.setSafeHtml(
+        root,
+        html`
+          <div class="opt-regime-box">
+            <div class="opt-guided-actions">
+              <button type="button" class="code-btn ${objMode === "min" ? "opt-primary-btn" : ""}" data-obj="min">min Z = 30x1 + 50x2 (Óptimo finito)</button>
+              <button type="button" class="code-btn ${objMode === "max" ? "opt-primary-btn" : ""}" data-obj="max">max Z = 30x1 + 50x2 (Objetivo no acotado)</button>
+            </div>
+            <svg viewBox="0 0 ${W} ${H}" class="opt-lp-svg" role="img" aria-label="Región factible no acotada con mínimo finito">
+              <line x1="${toX(0)}" y1="${toY(0)}" x2="${toX(M)}" y2="${toY(0)}" stroke="currentColor" stroke-width="1.5" />
+              <line x1="${toX(0)}" y1="${toY(0)}" x2="${toX(0)}" y2="${toY(M)}" stroke="currentColor" stroke-width="1.5" />
+              <polygon points="${polyStr}" fill="#059669" fill-opacity="0.2" stroke="#059669" stroke-width="1.5" />
+              <line x1="${toX(0)}" y1="${toY(6)}" x2="${toX(6)}" y2="${toY(0)}" stroke="#2563eb" stroke-width="2" />
+              <line x1="${toX(0)}" y1="${toY(4)}" x2="${toX(12)}" y2="${toY(0)}" stroke="#7c3aed" stroke-width="2" />
+              <line ${raw(lineZ)} stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6 4" />
+              <circle cx="${toX(3)}" cy="${toY(3)}" r="5" fill="#dc2626" />
+              <text x="${toX(3) + 8}" y="${toY(3) - 6}" font-size="11" font-weight="700" fill="currentColor">(3, 3) Z=240</text>
+              <circle cx="${toX(0)}" cy="${toY(6)}" r="4" fill="#1d4ed8" />
+              <text x="${toX(0) + 6}" y="${toY(6) - 6}" font-size="10" fill="currentColor">(0, 6) Z=300</text>
+              <circle cx="${toX(12)}" cy="${toY(0)}" r="4" fill="#1d4ed8" />
+              <text x="${toX(12) - 24}" y="${toY(0) - 8}" font-size="10" fill="currentColor">(12, 0) Z=360</text>
+            </svg>
+            <p class="opt-lp-status" aria-live="polite">
+              ${objMode === "min"
+                ? "Aunque la región factible es no acotada hacia arriba y la derecha, minimizar Z = 30x1 + 50x2 empuja la recta hacia el origen y alcanza un mínimo FINITO en (3, 3) con Z* = 240."
+                : "Sobre la MISMA región no acotada, maximizar Z = 30x1 + 50x2 empuja la recta hacia (+inf, +inf) y vuelve el objetivo NO ACOTADO."}
+            </p>
+          </div>
+        `
+      );
+      root.querySelectorAll("[data-obj]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          objMode = btn.dataset.obj;
+          draw();
+        });
+      });
+    }
+    draw();
+  }
+
+  function mountO23Exercises(root) {
+    if (!root) return;
+    const { html } = PyBook._ctx;
+    PyBook.setSafeHtml(
+      root,
+      html`
+        <div class="opt-ex-stack">
+          <section class="opt-ex-card" data-ex="1">
+            <h3>Ejercicio 1 · Distinguir región no acotada de objetivo no acotado</h3>
+            <p>Para <code>min Z = 30 x1 + 50 x2</code> sujeto a <code>x1 + x2 &gt;= 6</code>, <code>x1 + 3 x2 &gt;= 12</code>, <code>x1, x2 &gt;= 0</code>, ¿cuál afirmación es verdadera?</p>
+            <div class="opt-ex-options">
+              <label><input type="radio" name="o23-ex1" value="bad" /> Como la región es no acotada, el problema no tiene solución óptima finita</label>
+              <label><input type="radio" name="o23-ex1" value="ok" /> La región es no acotada, pero el mínimo es finito y ocurre en (3, 3) con Z* = 240</label>
+            </div>
+            <button type="button" class="code-btn" data-check-ex1>Verificar Ejercicio 1</button>
+            <p class="opt-feedback" data-fb-ex1 aria-live="polite"></p>
+          </section>
+        </div>
+      `
+    );
+    const fb1 = root.querySelector("[data-fb-ex1]");
+    root.querySelector("[data-check-ex1]")?.addEventListener("click", () => {
+      const val = root.querySelector('input[name="o23-ex1"]:checked')?.value;
+      fb1.textContent = val === "ok"
+        ? "Correcto: región no acotada no implica objetivo no acotado; depende de hacia dónde apunta el gradiente."
+        : "Cuidado: al minimizar con costos positivos (30, 50), alejarse al infinito solo empeora Z.";
+      fb1.dataset.state = val === "ok" ? "ok" : "err";
+    });
+  }
+
+  PyBook.optLessonSpecs["opt-o2-3"] = {
+    layoutMode: "grafico",
+    preguntaInicial: {
+      prompt: "¿Si una región factible es no acotada, significa automáticamente que la función objetivo es no acotada?",
+      context: "Analizamos un modelo de respaldo mínimo en centro de datos: min Z = 30x1 + 50x2 sujeto a x1 + x2 >= 6, x1 + 3x2 >= 12 y x1, x2 >= 0.",
+    },
+    visualizacion: {
+      title: "Gráfico comparativo: misma región no acotada, dos objetivos",
+      summary: "Alterna entre minimizar y maximizar Z = 30x1 + 50x2 para comprobar la diferencia entre región no acotada y objetivo no acotado.",
+      interactiveMountId: "opt-o2-3-graph",
+    },
+    intuicion: "Que la región factible F se extienda al infinito solo significa que existen direcciones válidas sin tope superior. Si queremos minimizar y esas direcciones aumentan el costo Z, la solución óptima se detiene en un vértice finito del borde inferior. El objetivo solo es no acotado cuando podemos movernos al infinito mejorando Z.",
+    notacion: {
+      summary: "Modelo con región factible no acotada y óptimo finito:",
+      formula: "min Z = 30 x1 + 50 x2\ns.a.  x1 +   x2 >= 6\n      x1 + 3 x2 >= 12\n      x1 >= 0, x2 >= 0",
+      caption: "Región no acotada con mínimo finito en (3, 3)",
+    },
+    ejemploResuelto: {
+      statement: "Calculamos los vértices inferiores de la región no acotada:",
+      steps: [
+        "Vértices: (0, 6) -> Z = 300; intersección de x1+x2=6 y x1+3x2=12 en (3, 3) -> Z = 30(3) + 50(3) = 240; (12, 0) -> Z = 360.",
+        "Cualquier movimiento hacia (+inf, +inf) suma 30 dx1 + 50 dx2 > 0, empeorando el costo mínimo.",
+      ],
+      conclusion: "La región es no acotada, pero el óptimo es finito: (3, 3) con Z* = 240.",
+    },
+    practicaGuiada: {
+      prompt: "Comprueba en el gráfico qué pasa si cambias min por max sobre el mismo poliedro abierto.",
+      hint: "Observa hacia dónde apunta el vector gradiente (30, 50) al maximizar vs. al minimizar.",
+    },
+    ejerciciosMountId: "opt-o2-3-ejercicios",
+    resumen: [
+      "Región factible no acotada != objetivo no acotado.",
+      "Un óptimo finito existe sobre una región no acotada siempre que todas las direcciones de recesión empeoren (o mantengan) el objetivo.",
+    ],
+    cierre: "Completaste O2 · Programación lineal y método gráfico. En O3 escalaremos a más de 2 variables con el método Simplex.",
+    nextLesson: { id: "opt-o3-1", label: "Continuar con O3-1 →" },
+    mount(article) {
+      mountO23UnboundedFiniteGraph(article.querySelector("#opt-o2-3-graph"));
+      mountO23Exercises(article.querySelector("#opt-o2-3-ejercicios"));
+    },
+  };
+})();

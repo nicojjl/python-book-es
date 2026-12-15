@@ -2601,3 +2601,70 @@ main:has(.welcome-page) > :is(.chapter-actions, .chapter-pager) { display: none;
     transform: rotate(90deg);
   }
 }
+
+/* Optimización O2 · Gráfico interactivo PL */
+.opt-interactive-lp {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+.opt-lp-svg {
+  width: 100%;
+  height: auto;
+  max-width: 460px;
+  display: block;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.opt-lp-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.opt-lp-slider {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.92rem;
+}
+.opt-lp-con-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.opt-graph-con-item {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+}
+.opt-lp-add-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+}
+.opt-lp-add-row input[type="number"] {
+  width: 3.4rem;
+  padding: 0.25rem 0.35rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+}
+.opt-lp-status {
+  margin: 0;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+@media (max-width: 720px) {
+  .opt-interactive-lp {
+    grid-template-columns: 1fr;
+  }
+}
