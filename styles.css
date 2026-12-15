@@ -3877,6 +3877,212 @@ main:has(.welcome-page) > :is(.chapter-actions, .chapter-pager) { display: none;
   font-size: 1.05rem;
 }
 
+/* === Plantillas compartidas de Optimización (Fase 3) === */
+.opt-sections-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.opt-focus-primary {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent-soft);
+}
+
+.opt-graph-stage,
+.opt-simplex-panel {
+  background: var(--code-card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.15rem;
+}
+
+.opt-layout-grafico .opt-graph-stage {
+  border-width: 2px;
+  border-color: var(--accent);
+  padding: 1.35rem;
+}
+
+.opt-graph-canvas {
+  min-height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  border: 1px dashed var(--control-border);
+  border-radius: 10px;
+  padding: 1rem;
+  margin-bottom: 0.9rem;
+  overflow-x: auto;
+}
+
+.opt-graph-canvas svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.opt-panel-title {
+  font-weight: 700;
+  font-size: 1.02rem;
+  margin-bottom: 0.75rem;
+  color: var(--fg);
+}
+
+.opt-panel-note {
+  margin: 0.65rem 0 0;
+  font-size: 0.9rem;
+  color: var(--fg-muted);
+}
+
+.opt-formula-wrap {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.75rem 0.95rem;
+  margin: 0.65rem 0;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.opt-formula-caption {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--fg-muted);
+  margin-bottom: 0.35rem;
+}
+
+.opt-formula-block {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--fg);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.opt-formula-inline {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.86rem;
+  white-space: nowrap;
+}
+
+.opt-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--code-card-bg);
+}
+
+.opt-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  color: var(--fg);
+}
+
+.opt-table th,
+.opt-table td {
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.opt-table thead th {
+  background: var(--table-header-bg);
+  font-weight: 700;
+}
+
+.opt-table tr:last-child th,
+.opt-table tr:last-child td {
+  border-bottom: none;
+}
+
+.opt-table th:last-child,
+.opt-table td:last-child {
+  border-right: none;
+}
+
+.opt-simplex-table .is-pivot-row {
+  background: var(--accent-soft);
+}
+
+.opt-simplex-table .is-pivot-col {
+  background: var(--callout-bg);
+}
+
+.opt-simplex-table .is-pivot-cell {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  font-weight: 700;
+}
+
+.opt-pivot-tag {
+  display: inline-block;
+  margin-left: 0.3rem;
+  padding: 0.08rem 0.38rem;
+  border-radius: 4px;
+  border: 1px solid var(--accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--bg);
+}
+
+.opt-table tr.is-optimal-row {
+  background: var(--viz-add-bg);
+}
+
+.opt-step-list,
+.opt-exercise-list {
+  margin: 0.65rem 0 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.opt-hint-details {
+  margin-top: 0.65rem;
+}
+
+.opt-prereq-inline {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--fg-muted);
+}
+
+@media (max-width: 640px) {
+  .opt-graph-stage,
+  .opt-simplex-panel,
+  .opt-meta-card {
+    padding: 0.85rem;
+  }
+
+  .opt-graph-canvas {
+    min-height: 190px;
+    padding: 0.65rem;
+  }
+
+  .opt-table {
+    font-size: 0.84rem;
+  }
+
+  .opt-table th,
+  .opt-table td {
+    padding: 0.45rem 0.55rem;
+  }
+
+  .opt-formula-block {
+    font-size: 0.84rem;
+  }
+}
+
 /* ==========================================================================
    Widgets interactivos del Módulo 2 (Listas)
    ========================================================================== */

@@ -1,0 +1,562 @@
+(function () {
+  "use strict";
+
+  const PyBook = (window.PyBook = window.PyBook || {});
+
+  const DEFAULT_SECTION_ORDER = [
+    "preguntaInicial",
+    "intuicion",
+    "notacion",
+    "ejemploResuelto",
+    "visualizacion",
+    "practicaGuiada",
+    "ejerciciosAutonomos",
+    "resumen",
+  ];
+
+  const LAYOUT_PRESETS = {
+    estandar: DEFAULT_SECTION_ORDER,
+    grafico: [
+      "preguntaInicial",
+      "visualizacion",
+      "intuicion",
+      "notacion",
+      "ejemploResuelto",
+      "practicaGuiada",
+      "ejerciciosAutonomos",
+      "resumen",
+    ],
+    simplex: [
+      "preguntaInicial",
+      "ejemploResuelto",
+      "visualizacion",
+      "notacion",
+      "intuicion",
+      "practicaGuiada",
+      "ejerciciosAutonomos",
+      "resumen",
+    ],
+    modelamiento: [
+      "preguntaInicial",
+      "notacion",
+      "ejemploResuelto",
+      "intuicion",
+      "visualizacion",
+      "practicaGuiada",
+      "ejerciciosAutonomos",
+      "resumen",
+    ],
+  };
+
+  function categoryLabel(cat) {
+    if (cat === "repaso_previo") return "Repaso previo";
+    if (cat === "extension") return "Extensión del curso";
+    return "Oficial INF30625";
+  }
+
+  function categoryBadgeClass(cat) {
+    if (cat === "repaso_previo") return "opt-badge opt-badge-prep";
+    if (cat === "extension") return "opt-badge opt-badge-ext";
+    return "opt-badge opt-badge-official";
+  }
+
+  function formatWeeks(weeks) {
+    if (!Array.isArray(weeks) || !weeks.length) return "";
+    return weeks.length === 1 ? `Semana ${weeks[0]}` : `Semanas ${weeks[0]}–${weeks[weeks.length - 1]}`;
+  }
+
+  function resolveSectionOrder(spec = {}) {
+    if (Array.isArray(spec.sectionOrder) && spec.sectionOrder.length) {
+      const seen = new Set();
+      const custom = [];
+      for (const key of spec.sectionOrder) {
+        if (DEFAULT_SECTION_ORDER.includes(key) && !seen.has(key)) {
+          seen.add(key);
+          custom.push(key);
+        }
+      }
+      for (const key of DEFAULT_SECTION_ORDER) {
+        if (!seen.has(key)) custom.push(key);
+      }
+      return custom;
+    }
+    const mode = spec.layoutMode && LAYOUT_PRESETS[spec.layoutMode] ? spec.layoutMode : "estandar";
+    return LAYOUT_PRESETS[mode];
+  }
+
+  function renderFormulaBlock(html, formula, caption = "") {
+    if (!formula) return "";
+    return html`
+      <div class="opt-formula-wrap" role="region" aria-label="${caption || "Expresión matemática"}">
+        ${caption ? html`<div class="opt-formula-caption">${caption}</div>` : ""}
+        <div class="opt-formula-block"><code>${formula}</code></div>
+      </div>
+    `;
+  }
+
+  function renderTranslationTable(html, rows) {
+    if (!Array.isArray(rows) || !rows.length) return "";
+    return html`
+      <div class="opt-table-wrap">
+        <table class="opt-table opt-translation-table">
+          <thead>
+            <tr>
+              <th scope="col">Enunciado</th>
+              <th scope="col">Expresión matemática</th>
+              <th scope="col">Rol en el modelo</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(
+              (r) => html`
+                <tr>
+                  <td>${r.enunciado}</td>
+                  <td><code class="opt-formula-inline">${r.ecuacion}</code></td>
+                  <td>${r.rol || "Restricción"}</td>
+                </tr>
+              `
+            )}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  function renderSimplexTableau(html, tableau) {
+    if (!tableau || !Array.isArray(tableau.columns) || !Array.isArray(tableau.rows)) return "";
+    const pRow = Number.isInteger(tableau.pivotRow) ? tableau.pivotRow : -1;
+    const pCol = Number.isInteger(tableau.pivotCol) ? tableau.pivotCol : -1;
+    return html`
+      <div class="opt-simplex-panel">
+        ${tableau.title ? html`<div class="opt-panel-title">${tableau.title}</div>` : ""}
+        <div class="opt-table-wrap">
+          <table class="opt-table opt-simplex-table">
+            <thead>
+              <tr>
+                ${tableau.columns.map((col, cIdx) => {
+                  const isPCol = cIdx === pCol;
+                  return html`<th scope="col" class="${isPCol ? "is-pivot-col" : ""}">${col}${isPCol ? html` <span class="opt-pivot-tag">Entra</span>` : ""}</th>`;
+                })}
+              </tr>
+            </thead>
+            <tbody>
+              ${tableau.rows.map((row, rIdx) => {
+                const isPRow = rIdx === pRow;
+                return html`
+                  <tr class="${isPRow ? "is-pivot-row" : ""}">
+                    ${row.map((cell, cIdx) => {
+                      const isPCol = cIdx === pCol;
+                      const isPCell = isPRow && isPCol;
+                      const cls = [isPRow ? "is-pivot-row" : "", isPCol ? "is-pivot-col" : "", isPCell ? "is-pivot-cell" : ""]
+                        .filter(Boolean)
+                        .join(" ");
+                      if (cIdx === 0) {
+                        return html`<th scope="row" class="${cls}">${cell}${isPRow ? html` <span class="opt-pivot-tag">Sale</span>` : ""}</th>`;
+                      }
+                      return html`<td class="${cls}"><code>${cell}</code>${isPCell ? html` <span class="opt-pivot-tag">Pivote</span>` : ""}</td>`;
+                    })}
+                  </tr>
+                `;
+              })}
+            </tbody>
+          </table>
+        </div>
+        ${tableau.note ? html`<p class="opt-panel-note">${tableau.note}</p>` : ""}
+      </div>
+    `;
+  }
+
+  function renderGraphStage(html, raw, graph) {
+    if (!graph) return "";
+    const vertices = Array.isArray(graph.vertices) ? graph.vertices : [];
+    return html`
+      <div class="opt-graph-stage">
+        <div class="opt-panel-title">${graph.title || "Región factible y recta de nivel"}</div>
+        <div class="opt-graph-canvas" id="${graph.mountId || "opt-graph-mount"}" role="region" aria-label="${graph.title || "Región factible"}">
+          ${graph.svg ? raw(graph.svg) : html`<p class="opt-graph-placeholder">${graph.summary || "Espacio principal reservado para la región factible interactiva."}</p>`}
+        </div>
+        ${vertices.length
+          ? html`
+              <div class="opt-table-wrap">
+                <table class="opt-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Vértice</th>
+                      <th scope="col">Coordenadas</th>
+                      <th scope="col">Valor objetivo Z</th>
+                      <th scope="col">Estado</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${vertices.map(
+                      (v) => html`
+                        <tr class="${v.optimal ? "is-optimal-row" : ""}">
+                          <th scope="row">${v.label}</th>
+                          <td><code>${v.coords}</code></td>
+                          <td><code>${v.z}</code></td>
+                          <td>${v.optimal ? "Óptimo" : v.status || "Factible"}</td>
+                        </tr>
+                      `
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            `
+          : ""}
+      </div>
+    `;
+  }
+
+  function renderBreadcrumb(html, catalog, sectionLabel) {
+    return html`
+      <nav class="opt-breadcrumb" aria-label="Ruta del curso">
+        <a href="#${catalog.welcomeId || "optimizacion-bienvenida"}">Optimización (INF30625)</a>
+        <span aria-hidden="true"> / </span>
+        <span>${sectionLabel}</span>
+      </nav>
+    `;
+  }
+
+  function renderLesson(catalog, lesson, spec = {}) {
+    const { html, raw } = PyBook._ctx;
+    const layoutMode = spec.layoutMode || "estandar";
+    const order = resolveSectionOrder(spec);
+    const officialTags = (lesson.officialIds || []).length
+      ? lesson.officialIds.map((id) => html`<span class="opt-tag">${id}</span>`)
+      : [html`<span class="opt-tag">${categoryLabel(lesson.category)}</span>`];
+
+    const blocks = {
+      preguntaInicial: () => {
+        const q = spec.preguntaInicial || {
+          prompt: lesson.objetivoVerificable,
+          context: `En esta clase abordarás ${lesson.rawTitle.toLowerCase()} desde un problema concreto de ingeniería.`,
+        };
+        return html`
+          <section class="callout opt-block opt-block-pregunta" data-opt-section="preguntaInicial">
+            <div class="callout-title">Pregunta inicial</div>
+            <p><strong>${q.prompt}</strong></p>
+            ${q.context ? html`<p>${q.context}</p>` : ""}
+            ${q.translationRows ? renderTranslationTable(html, q.translationRows) : ""}
+          </section>
+        `;
+      },
+      intuicion: () => {
+        const text = spec.intuicion || `La idea central de ${lesson.rawTitle} es traducir restricciones operativas y una meta cuantificable en una estructura matemática verificable.`;
+        return html`
+          <section class="opt-meta-card opt-block opt-block-intuicion" data-opt-section="intuicion">
+            <h2>Intuición</h2>
+            <p>${text}</p>
+          </section>
+        `;
+      },
+      notacion: () => {
+        const n = spec.notacion || {};
+        return html`
+          <section class="opt-meta-card opt-block opt-block-notacion ${layoutMode === "modelamiento" ? "opt-focus-primary" : ""}" data-opt-section="notacion">
+            <h2>Notación y formulación</h2>
+            ${n.summary ? html`<p>${n.summary}</p>` : ""}
+            ${renderFormulaBlock(html, n.formula, n.caption || "Modelo matemático")}
+            ${renderTranslationTable(html, n.translationRows)}
+          </section>
+        `;
+      },
+      ejemploResuelto: () => {
+        const ex = spec.ejemploResuelto || {};
+        const steps = Array.isArray(ex.steps) ? ex.steps : [];
+        return html`
+          <section class="opt-meta-card opt-block opt-block-ejemplo ${layoutMode === "simplex" ? "opt-focus-primary" : ""}" data-opt-section="ejemploResuelto">
+            <h2>Ejemplo resuelto</h2>
+            ${ex.statement ? html`<p>${ex.statement}</p>` : ""}
+            ${renderSimplexTableau(html, ex.tableau)}
+            ${steps.length ? html`<ol class="opt-step-list">${steps.map((s) => html`<li>${s}</li>`)}</ol>` : ""}
+            ${ex.conclusion ? html`<p class="opt-conclusion"><strong>Conclusión:</strong> ${ex.conclusion}</p>` : ""}
+          </section>
+        `;
+      },
+      visualizacion: () => {
+        const viz = spec.visualizacion || {
+          title: `Visualización · ${lesson.code}`,
+          summary: `Espacio visual para explorar ${lesson.rawTitle}.`,
+        };
+        return html`
+          <section class="opt-block opt-block-visualizacion ${layoutMode === "grafico" ? "opt-focus-primary" : ""}" data-opt-section="visualizacion">
+            ${viz.tableau ? renderSimplexTableau(html, viz.tableau) : renderGraphStage(html, raw, viz)}
+          </section>
+        `;
+      },
+      practicaGuiada: () => {
+        const g = spec.practicaGuiada || {
+          prompt: lesson.practica,
+          hint: "Verifica unidades, sentido de desigualdades y variables básicas antes de iterar.",
+        };
+        return html`
+          <section class="opt-meta-card opt-block opt-block-practica" data-opt-section="practicaGuiada">
+            <h2>Práctica guiada</h2>
+            <p>${g.prompt}</p>
+            ${g.hint ? html`<details class="opt-hint-details"><summary>Ver pista</summary><p>${g.hint}</p></details>` : ""}
+          </section>
+        `;
+      },
+      ejerciciosAutonomos: () => {
+        const items = Array.isArray(spec.ejerciciosAutonomos) && spec.ejerciciosAutonomos.length
+          ? spec.ejerciciosAutonomos
+          : [{ id: lesson.ejercicioComprobacion, prompt: lesson.objetivoVerificable }];
+        return html`
+          <section class="opt-meta-card opt-block opt-block-autonomos" data-opt-section="ejerciciosAutonomos">
+            <h2>Ejercicios autónomos</h2>
+            <ul class="opt-exercise-list">
+              ${items.map(
+                (item) => html`<li><code>${item.id}</code> — ${item.prompt}</li>`
+              )}
+            </ul>
+          </section>
+        `;
+      },
+      resumen: () => {
+        const points = Array.isArray(spec.resumen) && spec.resumen.length
+          ? spec.resumen
+          : [
+              `Objetivo: ${lesson.objetivoVerificable}`,
+              `Práctica asociada: ${lesson.practica}`,
+              `Evaluación: ${lesson.evaluacion}`,
+            ];
+        return html`
+          <section class="callout opt-block opt-block-resumen" data-opt-section="resumen">
+            <div class="callout-title">Resumen de la clase</div>
+            <ul>${points.map((pt) => html`<li>${pt}</li>`)}</ul>
+          </section>
+        `;
+      },
+    };
+
+    const renderedSections = order
+      .filter((key) => {
+        if (spec.hiddenSections && spec.hiddenSections.includes(key)) return false;
+        return typeof blocks[key] === "function";
+      })
+      .map((key) => blocks[key]());
+
+    const prereqs = (lesson.prerrequisitos || []).map((p) => html`<li>${p}</li>`);
+
+    return html`
+      <article class="opt-lesson-shell opt-layout-${layoutMode}">
+        ${renderBreadcrumb(html, catalog, lesson.moduleTitle)}
+        <header class="opt-lesson-header">
+          <div class="opt-lesson-badges">
+            <span class="${categoryBadgeClass(lesson.category)}">${categoryLabel(lesson.category)}</span>
+            <span class="opt-tag">${formatWeeks(lesson.weeks)}</span>
+            <span class="opt-tag">Diseño: ${layoutMode}</span>
+            ${officialTags}
+          </div>
+          <h1>${lesson.title}</h1>
+          <p class="opt-prereq-inline">
+            <strong>Prerrequisitos:</strong> ${(lesson.prerrequisitos || []).join(" · ") || "Ninguno"}
+          </p>
+        </header>
+        <div class="opt-sections-flow">
+          ${renderedSections}
+        </div>
+        ${prereqs.length ? html`<aside class="opt-meta-card opt-prereq-box"><h2>Dependencias de ruta</h2><ul>${prereqs}</ul></aside>` : ""}
+      </article>
+    `;
+  }
+
+  function renderPrep(catalog, prepSpec) {
+    const { html } = PyBook._ctx;
+    const targetHref = prepSpec.targetId ? `#${prepSpec.targetId}` : `#${catalog.welcomeId || "optimizacion-bienvenida"}`;
+    return html`
+      <article class="opt-lesson-shell opt-template-prep">
+        ${renderBreadcrumb(html, catalog, "Preparación evaluativa")}
+        <header class="opt-lesson-header">
+          <div class="opt-lesson-badges">
+            <span class="opt-badge opt-badge-prep">Preparación</span>
+            ${prepSpec.week ? html`<span class="opt-tag">Semana ${prepSpec.week}</span>` : ""}
+          </div>
+          <h1>${prepSpec.title}</h1>
+          <p class="opt-lead">${prepSpec.summary || "Guía de repaso y verificación previa a la evaluación."}</p>
+        </header>
+        <section class="opt-meta-grid">
+          <div class="opt-meta-card">
+            <h2>Lista de verificación</h2>
+            <ul>${(prepSpec.checklist || []).map((item) => html`<li>${item}</li>`)}</ul>
+          </div>
+          <div class="opt-meta-card">
+            <h2>Errores frecuentes a evitar</h2>
+            <ul>${(prepSpec.pitfalls || []).map((item) => html`<li>${item}</li>`)}</ul>
+          </div>
+        </section>
+        ${prepSpec.warmupFormula ? renderFormulaBlock(html, prepSpec.warmupFormula, "Ejercicio de calentamiento") : ""}
+        <p><a href="${targetHref}" class="code-btn opt-primary-btn">Ir a la evaluación →</a></p>
+      </article>
+    `;
+  }
+
+  function renderControl(catalog, ctrl, spec = {}) {
+    const { html } = PyBook._ctx;
+    const unitLinks = (ctrl.units || []).map((unitCode) => {
+      const mod = (catalog.modules || []).find((m) => m.code === unitCode);
+      const targetId = mod?.lessons?.[0]?.id || catalog.welcomeId || "optimizacion-bienvenida";
+      return html`<li><a href="#${targetId}">${mod ? mod.title : unitCode}</a></li>`;
+    });
+    const questions = Array.isArray(spec.items) ? spec.items : [
+      { label: "Ítem 1 · Modelamiento y formulación", points: 50, prompt: ctrl.focus },
+      { label: "Ítem 2 · Resolución y verificación", points: 50, prompt: "Justifica cada paso y verifica factibilidad e interpretación." },
+    ];
+    return html`
+      <article class="opt-lesson-shell opt-template-control">
+        ${renderBreadcrumb(html, catalog, "Controles (Con · 50%)")}
+        <header class="opt-lesson-header">
+          <div class="opt-lesson-badges">
+            <span class="opt-badge opt-badge-official">Control ${ctrl.code}</span>
+            <span class="opt-tag">Semana ${ctrl.week}</span>
+            ${(ctrl.officialIds || []).map((id) => html`<span class="opt-tag">${id}</span>`)}
+          </div>
+          <h1>${ctrl.title}</h1>
+          <p class="opt-lead">Regla INF30625: promedio de controles Con ≥ 50 para aprobar el componente teórico.</p>
+        </header>
+        <section class="opt-meta-grid">
+          <div class="opt-meta-card">
+            <h2>Unidades evaluadas</h2>
+            <ul>${unitLinks}</ul>
+          </div>
+          <div class="opt-meta-card">
+            <h2>Estructura del control</h2>
+            <ul>
+              ${questions.map((q) => html`<li><strong>${q.label}</strong> (${q.points} pts): ${q.prompt}</li>`)}
+            </ul>
+          </div>
+        </section>
+        ${spec.prepId ? html`<p><a href="#${spec.prepId}" class="code-btn">Abrir guía de preparación</a></p>` : ""}
+      </article>
+    `;
+  }
+
+  function renderResult(catalog, resultSpec) {
+    const { html } = PyBook._ctx;
+    const score = Number(resultSpec.score ?? 0);
+    const minPass = Number(resultSpec.minPass ?? 50);
+    const passed = score >= minPass;
+    const criteria = Array.isArray(resultSpec.criteria) ? resultSpec.criteria : [];
+    return html`
+      <article class="opt-lesson-shell opt-template-result">
+        ${renderBreadcrumb(html, catalog, "Resultado e informe")}
+        <header class="opt-lesson-header">
+          <div class="opt-lesson-badges">
+            <span class="${passed ? "opt-badge opt-badge-official" : "opt-badge opt-badge-ext"}">${passed ? "Aprobado" : "Requiere refuerzo"}</span>
+            <span class="opt-tag">Puntaje: ${score}/100 (mínimo ${minPass})</span>
+          </div>
+          <h1>${resultSpec.title}</h1>
+        </header>
+        ${criteria.length
+          ? html`
+              <div class="opt-table-wrap">
+                <table class="opt-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Criterio</th>
+                      <th scope="col">Puntaje</th>
+                      <th scope="col">Retroalimentación</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${criteria.map(
+                      (c) => html`
+                        <tr>
+                          <th scope="row">${c.name}</th>
+                          <td><code>${c.earned}/${c.max}</code></td>
+                          <td>${c.feedback}</td>
+                        </tr>
+                      `
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            `
+          : ""}
+        ${Array.isArray(resultSpec.nextSteps) && resultSpec.nextSteps.length
+          ? html`
+              <section class="callout">
+                <div class="callout-title">Siguientes pasos recomendados</div>
+                <ul>${resultSpec.nextSteps.map((s) => html`<li>${s}</li>`)}</ul>
+              </section>
+            `
+          : ""}
+      </article>
+    `;
+  }
+
+  function renderProject(catalog, proj, spec = {}) {
+    const { html } = PyBook._ctx;
+    const unitLinks = (proj.units || []).map((unitCode) => {
+      const mod = (catalog.modules || []).find((m) => m.code === unitCode);
+      const targetId = mod?.lessons?.[0]?.id || catalog.welcomeId || "optimizacion-bienvenida";
+      return html`<li><a href="#${targetId}">${mod ? mod.title : unitCode}</a></li>`;
+    });
+    const rubric = Array.isArray(spec.rubric) && spec.rubric.length
+      ? spec.rubric
+      : [
+          { criterion: "Formulación matemática exacta", weight: "35%" },
+          { criterion: "Implementación reproducible en Python", weight: "35%" },
+          { criterion: "Análisis de resultados e interpretación", weight: "30%" },
+        ];
+    return html`
+      <article class="opt-lesson-shell opt-template-project">
+        ${renderBreadcrumb(html, catalog, "Proyectos aplicados (Pro · 50%)")}
+        <header class="opt-lesson-header">
+          <div class="opt-lesson-badges">
+            <span class="opt-badge opt-badge-official">Proyecto ${proj.code}</span>
+            <span class="opt-tag">Semana ${proj.week}</span>
+            ${(proj.officialIds || []).map((id) => html`<span class="opt-tag">${id}</span>`)}
+          </div>
+          <h1>${proj.title}</h1>
+          <p class="opt-lead">Regla INF30625: promedio de proyectos Pro ≥ 50 y reproducibilidad computacional completa.</p>
+        </header>
+        <section class="opt-meta-grid">
+          <div class="opt-meta-card">
+            <h2>Unidades integradas</h2>
+            <ul>${unitLinks}</ul>
+          </div>
+          <div class="opt-meta-card">
+            <h2>Entregables esperados</h2>
+            <ul>${(proj.deliverables || []).map((d) => html`<li>${d}</li>`)}</ul>
+          </div>
+        </section>
+        <div class="opt-table-wrap">
+          <table class="opt-table">
+            <thead>
+              <tr>
+                <th scope="col">Criterio de rúbrica</th>
+                <th scope="col">Ponderación</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rubric.map(
+                (r) => html`
+                  <tr>
+                    <th scope="row">${r.criterion}</th>
+                    <td><code>${r.weight}</code></td>
+                  </tr>
+                `
+              )}
+            </tbody>
+          </table>
+        </div>
+      </article>
+    `;
+  }
+
+  PyBook.optTemplates = {
+    DEFAULT_SECTION_ORDER,
+    LAYOUT_PRESETS,
+    resolveSectionOrder,
+    renderLesson,
+    renderPrep,
+    renderControl,
+    renderResult,
+    renderProject,
+    renderFormulaBlock,
+    renderTranslationTable,
+    renderSimplexTableau,
+    renderGraphStage,
+  };
+})();

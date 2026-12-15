@@ -154,6 +154,7 @@ for (const file of [
   "js/app/progress.js",
   "js/app/nav.js",
   "js/app/render.js",
+  "js/optimizacion-templates.js",
   "js/optimizacion-route.js",
 ]) {
   vm.runInNewContext(fs.readFileSync(path.join(ROOT, file), "utf8"), sandbox, { filename: file });

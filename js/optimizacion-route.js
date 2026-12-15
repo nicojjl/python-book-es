@@ -180,107 +180,79 @@
     });
   }
 
+  function inferLayoutMode(lesson) {
+    const code = lesson.moduleCode || "";
+    if (code === "O3" || code === "O6") return "grafico";
+    if (code === "O4") return "simplex";
+    if (code === "O1" || code === "O2") return "modelamiento";
+    return "estandar";
+  }
+
+  function defaultSpecForLesson(lesson) {
+    const layoutMode = inferLayoutMode(lesson);
+    const spec = { layoutMode };
+    if (layoutMode === "modelamiento") {
+      spec.notacion = {
+        summary: "Traducción estructurada desde el enunciado de ingeniería hacia parámetros, variables de decisión, restricciones y función objetivo.",
+        formula: "min / max  Z = c^T x   sujeto a   A x <= b,   x >= 0",
+        caption: "Esquema general de formulación",
+        translationRows: [
+          { enunciado: "Recursos disponibles o cotas de capacidad", ecuacion: "a_i^T x <= b_i", rol: "Restricción de capacidad" },
+          { enunciado: "Decisión cuantitativa a determinar", ecuacion: "x_j >= 0", rol: "Variable de decisión" },
+          { enunciado: "Métrica de costo, latencia o beneficio", ecuacion: "Z = sum_j c_j x_j", rol: "Función objetivo" },
+        ],
+      };
+    } else if (layoutMode === "grafico") {
+      spec.visualizacion = {
+        title: `Región factible · ${lesson.code}`,
+        summary: "Espacio principal para trazar restricciones lineales, identificar vértices y desplazar rectas de nivel.",
+        vertices: [
+          { label: "A", coords: "(0, 0)", z: "0", status: "Factible" },
+          { label: "B", coords: "(x1*, x2*)", z: "Z*", optimal: true },
+        ],
+      };
+    } else if (layoutMode === "simplex") {
+      spec.ejemploResuelto = {
+        statement: "Tabla Simplex inicial: identifica la columna entrante por costo reducido más favorable y la fila saliente por razón mínima.",
+        tableau: {
+          title: `Tabla Simplex · ${lesson.code}`,
+          columns: ["Base", "x1", "x2", "s1", "s2", "LD"],
+          rows: [
+            ["s1", "2", "1", "1", "0", "8"],
+            ["s2", "1", "2", "0", "1", "8"],
+            ["Z", "-3", "-2", "0", "0", "0"],
+          ],
+          pivotRow: 0,
+          pivotCol: 1,
+          note: "La columna x1 entra a la base y la fila s1 sale por razón mínima (8/2 = 4 < 8/1 = 8).",
+        },
+        steps: [
+          "Normalizar la fila pivote dividiendo por el elemento pivote.",
+          "Anular el resto de la columna pivote mediante operaciones elementales de fila.",
+        ],
+      };
+    }
+    return spec;
+  }
+
   function renderLesson(catalog, lesson) {
-    const ctx = PyBook._ctx;
-    const { els, html } = ctx;
-    const prereqs = (lesson.prerrequisitos || []).map((p) => html`<li>${p}</li>`);
-    const officialTags = (lesson.officialIds || []).length
-      ? lesson.officialIds.map((id) => html`<span class="opt-tag">${id}</span>`)
-      : [html`<span class="opt-tag">${categoryLabel(lesson.category)}</span>`];
-
-    PyBook.setSafeHtml(
-      els.article,
-      html`
-        <article class="opt-lesson-shell">
-          <nav class="opt-breadcrumb" aria-label="Ruta del curso">
-            <a href="#${catalog.welcomeId || "optimizacion-bienvenida"}">Optimización (INF30625)</a>
-            <span aria-hidden="true"> / </span>
-            <span>${lesson.moduleTitle}</span>
-          </nav>
-
-          <header class="opt-lesson-header">
-            <div class="opt-lesson-badges">
-              <span class="${categoryBadgeClass(lesson.category)}">${categoryLabel(lesson.category)}</span>
-              <span class="opt-tag">${formatWeeks(lesson.weeks)}</span>
-              ${officialTags}
-            </div>
-            <h1>${lesson.title}</h1>
-          </header>
-
-          <section class="callout">
-            <div class="callout-title">Objetivo verificable</div>
-            <p>${lesson.objetivoVerificable}</p>
-          </section>
-
-          <section class="opt-meta-grid">
-            <div class="opt-meta-card">
-              <h2>Prerrequisitos</h2>
-              ${prereqs.length ? html`<ul>${prereqs}</ul>` : html`<p>Sin prerrequisitos adicionales.</p>`}
-            </div>
-            <div class="opt-meta-card">
-              <h2>Práctica y evaluación</h2>
-              <ul>
-                <li><strong>Ejercicio de comprobación:</strong> <code>${lesson.ejercicioComprobacion}</code></li>
-                <li><strong>Práctica asociada:</strong> ${lesson.practica}</li>
-                <li><strong>Evaluación:</strong> ${lesson.evaluacion}</li>
-              </ul>
-            </div>
-          </section>
-
-          <section class="callout" role="note">
-            <div class="callout-title">Estado de la unidad</div>
-            <p>
-              Esta clase forma parte de la estructura oficial del curso de Optimización (<code>${lesson.id}</code>).
-              Su desarrollo interactivo, visualizaciones y ejercicios ejecutables se incorporarán en las siguientes fases.
-            </p>
-          </section>
-        </article>
-      `
-    );
+    const { els } = PyBook._ctx;
+    const spec = defaultSpecForLesson(lesson);
+    PyBook.setSafeHtml(els.article, PyBook.optTemplates.renderLesson(catalog, lesson, spec));
   }
 
   function renderAssessment(catalog, item) {
-    const ctx = PyBook._ctx;
-    const { els, html } = ctx;
-    const unitLinks = (item.units || []).map((unitCode) => {
-      const mod = (catalog.modules || []).find((m) => m.code === unitCode);
-      const targetId = mod?.lessons?.[0]?.id || catalog.welcomeId || "optimizacion-bienvenida";
-      return html`<li><a href="#${targetId}">${mod ? mod.title : unitCode}</a></li>`;
-    });
-
-    const deliverablesHtml = Array.isArray(item.deliverables) && item.deliverables.length
-      ? html`<div class="opt-meta-card"><h2>Entregables esperados</h2><ul>${item.deliverables.map((d) => html`<li>${d}</li>`)}</ul></div>`
-      : html`<div class="opt-meta-card"><h2>Foco evaluativo</h2><p>${item.focus}</p></div>`;
-
-    PyBook.setSafeHtml(
-      els.article,
-      html`
-        <article class="opt-lesson-shell">
-          <nav class="opt-breadcrumb" aria-label="Ruta del curso">
-            <a href="#${catalog.welcomeId || "optimizacion-bienvenida"}">Optimización (INF30625)</a>
-            <span aria-hidden="true"> / </span>
-            <span>${item.type === "control" ? "Controles" : "Proyectos"}</span>
-          </nav>
-
-          <header class="opt-lesson-header">
-            <div class="opt-lesson-badges">
-              <span class="opt-badge opt-badge-official">${item.type === "control" ? "Control formativo/sumativo" : "Proyecto aplicado"}</span>
-              <span class="opt-tag">Semana ${item.week}</span>
-              ${(item.officialIds || []).map((id) => html`<span class="opt-tag">${id}</span>`)}
-            </div>
-            <h1>${item.title}</h1>
-          </header>
-
-          <section class="opt-meta-grid">
-            <div class="opt-meta-card">
-              <h2>Unidades cubiertas</h2>
-              <ul>${unitLinks}</ul>
-            </div>
-            ${deliverablesHtml}
-          </section>
-        </article>
-      `
-    );
+    const { els } = PyBook._ctx;
+    if (item.type === "control") {
+      PyBook.setSafeHtml(
+        els.article,
+        PyBook.optTemplates.renderControl(catalog, item, {
+          prepId: `opt-prep-${item.code.toLowerCase()}`,
+        })
+      );
+      return;
+    }
+    PyBook.setSafeHtml(els.article, PyBook.optTemplates.renderProject(catalog, item));
   }
 
   async function renderOptimizacionRoute(routeId, token) {
@@ -333,6 +305,44 @@
         projects[projectIdx + 1] || null
       );
       renderAssessment(catalog, proj);
+    } else if (/^opt-prep-(c\d+|p\d+)$/.test(routeId)) {
+      const code = routeId.replace("opt-prep-", "").toUpperCase();
+      const target = controls.find((c) => c.code === code) || projects.find((p) => p.code === code);
+      pageTitle = `Preparación · ${code}`;
+      expandedNodes.add(target?.type === "proyecto" ? "opt-proyectos" : "opt-controles");
+      setPrevNext(target || { id: welcomeId, title: "Bienvenida y temario" }, null);
+      PyBook.setSafeHtml(
+        els.article,
+        PyBook.optTemplates.renderPrep(catalog, {
+          title: `Preparación para ${target ? target.title : code}`,
+          week: target?.week,
+          targetId: target?.id,
+          checklist: (target?.units || []).map((u) => `Repasar unidad ${u} y su ejercicio de comprobación.`),
+          pitfalls: [
+            "Omitir unidades o signos de no negatividad al formular.",
+            "No verificar factibilidad de la solución antes de interpretar el óptimo.",
+          ],
+        })
+      );
+    } else if (/^opt-resultado-(c\d+|p\d+)$/.test(routeId)) {
+      const code = routeId.replace("opt-resultado-", "").toUpperCase();
+      const target = controls.find((c) => c.code === code) || projects.find((p) => p.code === code);
+      pageTitle = `Resultado · ${code}`;
+      expandedNodes.add(target?.type === "proyecto" ? "opt-proyectos" : "opt-controles");
+      setPrevNext(target || { id: welcomeId, title: "Bienvenida y temario" }, null);
+      PyBook.setSafeHtml(
+        els.article,
+        PyBook.optTemplates.renderResult(catalog, {
+          title: `Informe de desempeño · ${code}`,
+          score: 0,
+          minPass: 50,
+          criteria: [
+            { name: "Formulación", earned: 0, max: 50, feedback: "Pendiente de intento." },
+            { name: "Resolución e interpretación", earned: 0, max: 50, feedback: "Pendiente de intento." },
+          ],
+          nextSteps: [`Completar las unidades ${(target?.units || []).join(", ")} y rendir ${code}.`],
+        })
+      );
     } else {
       pageTitle = "Ruta no encontrada";
       setPrevNext({ id: welcomeId, title: "Bienvenida y temario" }, null);
