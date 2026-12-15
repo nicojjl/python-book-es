@@ -1257,6 +1257,13 @@ console.log("✅ test-exam-workspace OK (todas las pruebas pasaron).");
     createdAudio[0].emit("error");
     assert.equal(synthFallbackCalls, 1, "Debe activar el respaldo por síntesis de voz");
     assert.ok(playBtnAfterStart.textContent.includes("1 disponible"), "El respaldo por síntesis NO debe descontar una segunda escucha por el mismo clic");
+    ctxFail.clickButton("Escuchar audio · 1 disponible");
+    createdAudio[1].emit("error");
+    await Promise.resolve();
+    await Promise.resolve();
+    assert.equal(synthFallbackCalls, 2, "El error que llega antes de resolver play() activa un solo respaldo");
+    assert.ok(playBtnAfterStart.textContent.includes("Dos escuchas utilizadas"), "El segundo clic consume el último cupo");
+    assert.equal(Object.values(ctxFail.getRecords())[0].trackPlays["a2f-l1-1"], 2, "El contador persistido tampoco supera el cupo");
     console.log("  ✅ Audio que empieza a sonar y falla después no descuenta una segunda escucha");
   } finally {
     if (origAudio === undefined) delete globalThis.Audio;

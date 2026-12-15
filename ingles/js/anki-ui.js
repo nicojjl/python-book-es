@@ -614,8 +614,7 @@
           state.listening.audioError = false;
           render();
         }
-        let startedAtMs = 0;
-        let hasBoundary = false;
+        let startedAtMs = null;
         let lastPercent = 0;
         const rate = Math.max(0.5, Number(utterance.rate) || 1);
         const charLen = Math.max(1, String(utterance.text || "").length);
@@ -628,17 +627,16 @@
         };
         const resolveSpeechSeconds = (eventElapsed) => {
           const raw = Number(eventElapsed);
-          const realSeconds = startedAtMs ? Math.max(0, (nowFn() - startedAtMs) / 1000) : 0;
+          const realSeconds = startedAtMs === null ? 0 : Math.max(0, (nowFn() - startedAtMs) / 1000);
           const maxPlausible = Math.max(8, Math.ceil((charLen / 4) / rate));
           if (Number.isFinite(raw) && raw >= 0 && raw <= maxPlausible && (realSeconds < 0.25 || Math.abs(raw - realSeconds) <= 2)) {
             return raw;
           }
-          return Math.min(realSeconds, maxPlausible);
+          return realSeconds;
         };
         utterance.onstart = () => {
           if (listeningUtterance !== utterance) return;
           startedAtMs = nowFn();
-          hasBoundary = false;
           lastPercent = 0;
           clearListeningTimer();
           listeningTimer = setInterval(() => {
@@ -647,17 +645,14 @@
               return;
             }
             const elapsedSec = Math.max(0, (nowFn() - startedAtMs) / 1000);
-            if (!hasBoundary) {
-              lastPercent = Math.max(lastPercent, estimatePercent(elapsedSec));
-            }
+            lastPercent = Math.max(lastPercent, estimatePercent(elapsedSec));
             updateListeningPlayback({ percent: lastPercent, seconds: elapsedSec, active: true });
           }, 200);
           updateListeningPlayback({ percent: 0, seconds: 0, active: true });
         };
         utterance.onboundary = (event) => {
           if (listeningUtterance !== utterance) return;
-          if (!startedAtMs) startedAtMs = nowFn();
-          hasBoundary = true;
+          if (startedAtMs === null) return;
           const boundaryPercent = Math.min(98, (event?.charIndex || 0) / charLen * 100);
           lastPercent = Math.max(lastPercent, boundaryPercent);
           updateListeningPlayback({ percent: lastPercent, seconds: resolveSpeechSeconds(event?.elapsedTime), active: true });

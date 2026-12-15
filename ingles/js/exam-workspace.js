@@ -119,7 +119,9 @@
   const heading = text => Object.assign(element("h1", text), { tabIndex: -1 });
 
   function stop() {
-    if (activeAudioEl) { try { activeAudioEl.pause(); activeAudioEl.currentTime = 0; } catch {} activeAudioEl = null; }
+    const audio = activeAudioEl;
+    activeAudioEl = null;
+    if (audio) { try { audio.pause(); audio.currentTime = 0; } catch {} }
     window.ReadBookVoices?.cancelAll();
     recognizer?.destroy();
     recognizer = null;
@@ -1195,20 +1197,25 @@
         return false;
       }
 
+      let pendingAudio = false;
+
       function triggerPlayback() {
         clearInterval(prepClock);
         prepClock = null;
-        if (getTrackPlays() >= allowedPlays) return;
+        if (pendingAudio || getTrackPlays() >= allowedPlays) return;
         const onFail = () => {
           notice.textContent = "El navegador no pudo reproducir el audio.";
           renderContingency();
         };
         if (audioEntry && typeof Audio === "function") {
-          if (activeAudioEl) { try { activeAudioEl.pause(); } catch {} }
+          const previous = activeAudioEl;
+          activeAudioEl = null;
+          if (previous) { try { previous.pause(); } catch {} }
           const el = new Audio(resolveAsset(audioEntry.src));
           el.playbackRate = levelRate;
           activeAudioEl = el;
-          let fellBack = false;
+          pendingAudio = true;
+          playbackLabel();
           let playConsumed = false;
           const consumeOnce = () => {
             if (playConsumed) return;
@@ -1216,17 +1223,25 @@
             consumePlay();
           };
           const fallbackToSynth = () => {
-            if (fellBack) return;
-            fellBack = true;
+            if (activeAudioEl !== el) return;
             activeAudioEl = null;
-            if (!speakWithSynth(onFail, !playConsumed)) onFail();
+            pendingAudio = false;
+            if (speakWithSynth(onFail, false)) consumeOnce();
+            else onFail();
+            playbackLabel();
           };
           el.addEventListener("error", fallbackToSynth, { once: true });
-          const p = el.play();
-          if (p && typeof p.then === "function") {
-            p.then(() => { consumeOnce(); }).catch(fallbackToSynth);
-          } else {
+          const started = () => {
+            if (activeAudioEl !== el) return;
+            pendingAudio = false;
             consumeOnce();
+          };
+          try {
+            const playback = el.play();
+            if (playback && typeof playback.then === "function") playback.then(started, fallbackToSynth);
+            else started();
+          } catch {
+            fallbackToSynth();
           }
           return;
         }
@@ -1257,8 +1272,8 @@
 
       function playbackLabel() {
         const count = getTrackPlays();
-        start.disabled = !audioSupported || count >= allowedPlays;
-        prepBtn.disabled = !audioSupported || count >= allowedPlays;
+        start.disabled = pendingAudio || !audioSupported || count >= allowedPlays;
+        prepBtn.disabled = pendingAudio || !audioSupported || count >= allowedPlays;
         start.textContent = ["Escuchar audio · 2 disponibles", "Escuchar audio · 1 disponible", "Dos escuchas utilizadas"][count];
       }
       playbackLabel();
