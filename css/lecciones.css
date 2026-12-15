@@ -2781,3 +2781,35 @@ main:has(.welcome-page) > :is(.chapter-actions, .chapter-pager) { display: none;
   text-decoration: none;
   font-size: 0.75rem;
 }
+
+/* Optimización O7 · Red de transporte sincronizada */
+.opt-net-sync {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 1rem;
+  align-items: start;
+}
+.opt-transport-table td,
+.opt-transport-table th {
+  text-align: center;
+  font-size: 0.88rem;
+}
+.opt-tr-input {
+  width: 3.6rem;
+  padding: 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+  text-align: center;
+}
+.opt-transport-table small {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--fg-muted);
+}
+@media (max-width: 760px) {
+  .opt-net-sync {
+    grid-template-columns: 1fr;
+  }
+}
