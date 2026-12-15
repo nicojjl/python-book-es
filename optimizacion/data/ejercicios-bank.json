@@ -1,0 +1,1635 @@
+{
+  "schemaVersion": "1.0.0",
+  "bankVersion": "2026.12.1",
+  "updatedAt": "2026-12-15",
+  "courseCode": "INF30625",
+  "modulesPrep": {
+    "O0": {
+      "title": "Nivelación algebraica y lectura geométrica",
+      "repasoBreve": [
+        "Una desigualdad lineal a_1 x_1 + a_2 x_2 <= b define un semiplano cerrado en R^2 cuya frontera es la recta a_1 x_1 + a_2 x_2 = b.",
+        "Un conjunto convexo contiene todo segmento rectilíneo entre dos cualesquiera de sus puntos; la intersección de semiplanos siempre es convexa.",
+        "El gradiente grad f(x) = (df/dx_1, df/dx_2) apunta en la dirección de máximo crecimiento lineal local."
+      ]
+    },
+    "O1": {
+      "title": "Modelamiento matemático y clasificación de modelos",
+      "repasoBreve": [
+        "Todo modelo de optimización declara cuatro bloques: conjuntos e índices, parámetros (datos), variables de decisión, función objetivo y restricciones.",
+        "Un problema de satisfacción (CSP) busca cualquier punto factible; uno de optimización (COP) maximiza o minimiza Z sobre el conjunto factible.",
+        "En modelos multiperíodo, el balance de inventario exige I_t = I_{t-1} + producción_t - demanda_t con consistencia dimensional."
+      ]
+    },
+    "O2": {
+      "title": "Programación lineal (PL) y método gráfico",
+      "repasoBreve": [
+        "En PL, tanto la función objetivo como todas las restricciones son lineales y las variables son continuas.",
+        "Si existe solución óptima finita en un poliedro con vértices, al menos un vértice alcanza el valor óptimo Z*.",
+        "Los casos especiales son: óptimos múltiples (recta de nivel paralela a una restricción activa), región infactible y región no acotada (que aun así puede tener óptimo finito según la dirección de c)."
+      ]
+    },
+    "O3": {
+      "title": "Método Simplex",
+      "repasoBreve": [
+        "El Simplex convierte desigualdades a forma estándar con variables de holgura s_i >= 0 y recorre vértices adyacentes sin empeorar Z.",
+        "Criterio de entrada (maximización): variable no básica con costo reducido más negativo en la fila Z (o positivo según convención de signo). Criterio de salida: razón mínima b_i / a_ir para a_ir > 0.",
+        "Si el origen no es factible (restricciones >= o =), se requiere inicialización (Fase I) antes de optimizar Z."
+      ]
+    },
+    "O4": {
+      "title": "Programación lineal entera y binaria (PLE / MILP)",
+      "repasoBreve": [
+        "Las variables enteras (Z_+) modelan unidades indivisibles; las binarias ({0,1}) modelan decisiones sí/no (selección, apertura, turnos).",
+        "Redondear el óptimo continuo de la relajación lineal puede violar restricciones o producir soluciones subóptimas.",
+        "Restricciones lógicas clave: a lo más k (sum y_j <= k), implicación (y_A <= y_B) y activación con cota superior (x_j <= M_j y_j)."
+      ]
+    },
+    "O5": {
+      "title": "Relajación, cotas y ramificación y acotamiento (Branch & Bound)",
+      "repasoBreve": [
+        "La relajación lineal elimina la integralidad y entrega una cota optimista: cota superior en maximización y cota inferior en minimización.",
+        "La incumbente Z_inc es la mejor solución entera factible encontrada hasta el momento.",
+        "Una rama se poda por tres motivos: (1) infactibilidad, (2) solución entera (actualiza incumbente si mejora), o (3) por cota (si su cota relajada no puede superar a Z_inc)."
+      ]
+    },
+    "O6": {
+      "title": "Programación con restricciones (CP)",
+      "repasoBreve": [
+        "CP trabaja con variables discretas sobre dominios finitos D(x_i), restricciones globales (AllDifferent, NoOverlap) y propagación.",
+        "La propagación elimina valores inconsistentes de los dominios antes o durante la búsqueda con retroceso (backtracking).",
+        "Una instancia CP puede buscar solo factibilidad o minimizar/maximizar una función objetivo sobre soluciones factibles."
+      ]
+    },
+    "O7": {
+      "title": "Problema de transporte",
+      "repasoBreve": [
+        "Modela envíos x_ij >= 0 desde orígenes i (oferta S_i) hacia destinos j (demanda D_j) minimizando sum c_ij x_ij.",
+        "Si sum S_i = sum D_j el modelo está balanceado; si sum S_i > sum D_j, la oferta lleva <= y la demanda >= o = según política.",
+        "Las rutas prohibidas se excluyen fijando x_ij = 0 (o eliminando el arco) y las capacidades de arco imponen x_ij <= u_ij."
+      ]
+    },
+    "O8": {
+      "title": "Problema de transbordo y flujo en redes",
+      "repasoBreve": [
+        "Agrega nodos intermedios (hubs o routers) donde se cumple conservación de flujo: flujo entrante - flujo saliente = 0 (si b_k = 0).",
+        "Para cualquier nodo k: sum_{(i,k) in A} x_ik - sum_{(k,j) in A} x_kj = oferta/demanda neta.",
+        "Consolidar flujo por un intermediario conviene cuando la suma de costos por los tramos con hub es menor que el arco directo o cuando este está saturado."
+      ]
+    },
+    "O9": {
+      "title": "Problema de asignación",
+      "repasoBreve": [
+        "Caso especial de transporte 1 a 1 con matriz de costos c_ij y variables binarias x_ij in {0,1}.",
+        "Restricciones cuadradas: cada persona toma exactamente una tarea y cada tarea se asigna a exactamente una persona.",
+        "Elegir el mínimo por fila de forma miope puede generar conflictos o un costo global mayor; en matrices rectangulares o con incompatibilidades se ajustan igualdades a <= o x_ij = 0."
+      ]
+    },
+    "O10": {
+      "title": "Vendedor viajero (TSP)",
+      "repasoBreve": [
+        "Busca un ciclo hamiltoniano cerrado de costo mínimo que visite cada nodo exactamente una vez.",
+        "Las restricciones de grado (sum_j x_ij = 1, sum_i x_ij = 1) son necesarias pero insuficientes: permiten subciclos disjuntos.",
+        "Para garantizar un único recorrido se agregan restricciones de eliminación de subciclos (DFJ sobre subconjuntos S o variables de orden MTZ)."
+      ]
+    },
+    "O11": {
+      "title": "Implementación computacional y verificación",
+      "repasoBreve": [
+        "Flujo profesional: leer datos estructurados -> construir modelo indexado -> invocar solver (Python + scipy.optimize) -> interpretar estado -> verificar independientemente.",
+        "Estados críticos: óptimo certificado, factible sin optimalidad certificada, infactible y no acotado.",
+        "Nunca aceptes un resultado del solver sin comprobar factibilidad y valor objetivo sobre las ecuaciones originales."
+      ]
+    },
+    "O12": {
+      "title": "Integración, políticas, sensibilidad y defensa técnica",
+      "repasoBreve": [
+        "Los problemas reales mezclan datos irrelevantes, supuestos explícitos y políticas alternativas (por ejemplo PL vs. MILP con redundancia).",
+        "El análisis de sensibilidad evalúa cómo cambian el óptimo Z* y las holguras al variar parámetros de demanda o capacidad.",
+        "Toda defensa técnica se sostiene en 4 pilares: dominio de variables, justificación de restricciones, idoneidad del método y límites de la conclusión."
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "O0-CON-01",
+      "moduleCode": "O0",
+      "tipo": "conceptual",
+      "rolPrep": "deteccion_errores",
+      "objetivo": "Detectar errores al interpretar el sentido de una desigualdad lineal en R^2.",
+      "dificultad": "Básica",
+      "tiempoEstimadoMin": 5,
+      "enunciado": "Un estudiante grafica la restricción 2x_1 + x_2 <= 6. Traza la recta 2x_1 + x_2 = 6 y sombrea la región donde está el punto (4, 2) argumentando que ambos coeficientes son positivos. ¿Qué debe revisar?",
+      "pistas": [
+        "Evalúa el punto de prueba (0, 0) y el punto (4, 2) en el lado izquierdo 2x_1 + x_2.",
+        "Compara el valor obtenido con el lado derecho 6."
+      ],
+      "opciones": [
+        {
+          "id": "a",
+          "texto": "Debe revisar el paso de verificación con punto de prueba: en (4, 2) se obtiene 2(4)+2 = 10 > 6, por lo que ese semiplano viola <= 6.",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Correcto: el paso de prueba de semiplano con (0,0) da 0 <= 6 (válido), mientras (4,2) da 10 > 6."
+        },
+        {
+          "id": "b",
+          "texto": "Debe revisar el supuesto de linealidad porque la recta tiene pendiente negativa.",
+          "esCorrecta": false,
+          "revisarTipo": "supuesto",
+          "diagnostico": "Revisa el paso de evaluación del punto de prueba: una recta con pendiente negativa sigue siendo lineal; el error está en qué lado del semiplano cumple <= 6."
+        },
+        {
+          "id": "c",
+          "texto": "Debe revisar la ecuación cambiando <= por >= para que (4, 2) quede incluido.",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Revisa el paso de graficación, no cambies la ecuación del problema: el enunciado exige <= 6."
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "Al evaluar (0, 0) en 2x_1 + x_2 <= 6 se obtiene 0 <= 6 (verdadero). En cambio, (4, 2) entrega 2(4) + 2 = 10 > 6 (falso). Por tanto, la región factible es el semiplano que contiene al origen, debajo de la recta."
+    },
+    {
+      "id": "O0-CAL-01",
+      "moduleCode": "O0",
+      "tipo": "calculo",
+      "rolPrep": "practica_guiada",
+      "objetivo": "Calcular la intersección de dos rectas frontera y evaluar una función lineal.",
+      "dificultad": "Básica",
+      "tiempoEstimadoMin": 7,
+      "enunciado": "Calcula el punto de intersección entre x_1 + x_2 = 5 y 2x_1 - x_2 = 4, y evalúa f(x_1, x_2) = 10x_1 + 6x_2 en dicho punto.",
+      "pistas": [
+        "Suma ambas ecuaciones para eliminar x_2 directamente.",
+        "Sustituye x_1 en x_1 + x_2 = 5 y luego evalúa f."
+      ],
+      "opciones": [
+        {
+          "id": "a",
+          "texto": "(3, 2) con f = 42",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Correcto: 3x_1 = 9 -> x_1 = 3, x_2 = 2, y f(3,2) = 30 + 12 = 42."
+        },
+        {
+          "id": "b",
+          "texto": "(2, 3) con f = 38",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Revisa el paso de resolución del sistema: en (2, 3), 2(2) - 3 = 1 != 4."
+        },
+        {
+          "id": "c",
+          "texto": "(3, 2) con f = 36",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Revisa la ecuación de evaluación f(x_1, x_2) = 10(3) + 6(2) = 42, no 36."
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "Sumando x_1 + x_2 = 5 y 2x_1 - x_2 = 4 se obtiene 3x_1 = 9 -> x_1 = 3. Luego x_2 = 5 - 3 = 2. Evaluando: f(3, 2) = 10(3) + 6(2) = 42."
+    },
+    {
+      "id": "O0-FOR-01",
+      "moduleCode": "O0",
+      "tipo": "formulacion",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Expresar geométricamente una restricción de ancho de banda compartido.",
+      "dificultad": "Básica",
+      "tiempoEstimadoMin": 8,
+      "enunciado": "Un enlace telemático de 120 Mbps transporta flujos de video (x_1 Mbps) y telemetría (x_2 Mbps). Por política de calidad, la telemetría debe recibir al menos un tercio del tráfico de video. ¿Qué par de desigualdades representa correctamente ambas condiciones?",
+      "pistas": [
+        "La capacidad total del enlace acota la suma x_1 + x_2.",
+        "Que x_2 sea al menos un tercio de x_1 se escribe x_2 >= (1/3) x_1 o 3x_2 - x_1 >= 0."
+      ],
+      "opciones": [
+        {
+          "id": "a",
+          "texto": "x_1 + x_2 <= 120 y x_1 - 3x_2 <= 0 (con x_1, x_2 >= 0)",
+          "esCorrecta": true,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Correcto: x_1 + x_2 <= 120 modela el enlace y x_2 >= x_1/3 equivale a x_1 - 3x_2 <= 0."
+        },
+        {
+          "id": "b",
+          "texto": "x_1 + x_2 <= 120 y 3x_1 - x_2 <= 0",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Revisa la ecuación de proporción: 3x_1 <= x_2 exige que la telemetría sea al menos el triple del video, no un tercio."
+        },
+        {
+          "id": "c",
+          "texto": "x_1 + x_2 = 120 y x_2 <= x_1 / 3",
+          "esCorrecta": false,
+          "revisarTipo": "supuesto",
+          "diagnostico": "Revisa el supuesto de saturación y el sentido de 'al menos': el enlace no está obligado a usarse al 100% y 'al menos' es >=."
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "1) Capacidad: x_1 + x_2 <= 120. 2) Política de calidad: x_2 >= (1/3)x_1, equivalente a x_1 - 3x_2 <= 0. 3) No negatividad: x_1, x_2 >= 0."
+    },
+    {
+      "id": "O1-CON-01",
+      "moduleCode": "O1",
+      "tipo": "conceptual",
+      "rolPrep": "deteccion_errores",
+      "objetivo": "Identificar errores de consistencia dimensional y balance multiperíodo.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 6,
+      "enunciado": "En un modelo de inventario semanal se escribió: I_t = I_{t-1} + p_t + d_t, donde p_t es producción en cajas y d_t es demanda en pallets. ¿Qué debe corregir primero el estudiante?",
+      "pistas": [
+        "La demanda sale del inventario, no entra.",
+        "Verifica además las unidades de p_t y d_t."
+      ],
+      "opciones": [
+        {
+          "id": "a",
+          "texto": "Debe revisar la ecuación de balance (d_t debe restarse, no sumarse) y el supuesto de unidades homogéneas (cajas vs. pallets).",
+          "esCorrecta": true,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Correcto: la ecuación correcta es I_t = I_{t-1} + p_t - d_t con todas las variables en la misma unidad física."
+        },
+        {
+          "id": "b",
+          "texto": "Debe revisar solo el paso de declarar I_t como variable binaria.",
+          "esCorrecta": false,
+          "revisarTipo": "supuesto",
+          "diagnostico": "Revisa la ecuación de conservación: el inventario es continuo o entero no negativo, y el error grave es el signo +d_t y la mezcla de unidades."
+        },
+        {
+          "id": "c",
+          "texto": "La ecuación es correcta si se maximiza I_t.",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Revisa la ecuación física del inventario: sumar la demanda haría crecer el stock cuando se vende producto."
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "Todo balance de flujo/inventario cumple entrada - salida: I_t = I_{t-1} + p_t - d_t. Además, p_t, d_t e I_t deben medirse en la misma unidad (por ejemplo, convertir pallets a cajas antes de sumar)."
+    },
+    {
+      "id": "O1-CAL-01",
+      "moduleCode": "O1",
+      "tipo": "calculo",
+      "rolPrep": "practica_guiada",
+      "objetivo": "Verificar el inventario final y costo total de un plan de 2 períodos.",
+      "dificultad": "Básica",
+      "tiempoEstimadoMin": 8,
+      "enunciado": "Con I_0 = 10, demandas d_1 = 25, d_2 = 20, producciones p_1 = 30, p_2 = 15, costo de producción $4/unidad y costo de mantener inventario al cierre de cada período $1/unidad, calcula I_1, I_2 y el costo total.",
+      "pistas": [
+        "Aplica I_t = I_{t-1} + p_t - d_t para t=1 y t=2.",
+        "Suma 4(p_1 + p_2) + 1(I_1 + I_2)."
+      ],
+      "opciones": [
+        {
+          "id": "a",
+          "texto": "I_1 = 15, I_2 = 10, Costo total = $205",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Correcto: I_1 = 10+30-25 = 15, I_2 = 15+15-20 = 10; costo = 4(45) + 1(15+10) = 180 + 25 = $205."
+        },
+        {
+          "id": "b",
+          "texto": "I_1 = 15, I_2 = 10, Costo total = $180",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Revisa la ecuación del costo objetivo: olvidaste sumar el costo de almacenamiento 1*(I_1 + I_2) = $25."
+        },
+        {
+          "id": "c",
+          "texto": "I_1 = 5, I_2 = 0, Costo total = $185",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Revisa el paso de cálculo de I_1: olvidaste incluir el inventario inicial I_0 = 10."
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "I_1 = 10 + 30 - 25 = 15. I_2 = 15 + 15 - 20 = 10. Costo de producción = 4(30 + 15) = 180. Costo de inventario = 1(15 + 10) = 25. Total = $205."
+    },
+    {
+      "id": "O1-FOR-01",
+      "moduleCode": "O1",
+      "tipo": "formulacion",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Distinguir entre CSP y COP y formular un modelo indexado de servidores.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 12,
+      "enunciado": "Una empresa asigna cargas x_i (en vCPU) a servidores i in S, cada uno con capacidad C_i y costo eléctrico c_i por vCPU, para cubrir una demanda total D. ¿Qué diferencia a un modelo COP bien formulado frente a un CSP?",
+      "pistas": [
+        "Un CSP solo exige que sum_{i in S} x_i >= D y 0 <= x_i <= C_i.",
+        "Un COP añade una métrica de optimización sobre el conjunto factible."
+      ],
+      "opciones": [
+        {
+          "id": "a",
+          "texto": "El COP añade min Z = sum_{i in S} c_i x_i sobre las mismas restricciones de capacidad y demanda.",
+          "esCorrecta": true,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Correcto: el CSP verifica factibilidad y el COP optimiza la función objetivo Z sobre la región factible."
+        },
+        {
+          "id": "b",
+          "texto": "El COP reemplaza las restricciones de capacidad por una sola igualdad.",
+          "esCorrecta": false,
+          "revisarTipo": "supuesto",
+          "diagnostico": "Revisa el supuesto de factibilidad: un COP conserva todas las restricciones físicas de capacidad."
+        },
+        {
+          "id": "c",
+          "texto": "El CSP siempre entrega la solución de menor costo eléctrico.",
+          "esCorrecta": false,
+          "revisarTipo": "supuesto",
+          "diagnostico": "Revisa el supuesto sobre CSP: un CSP se detiene en la primera solución factible sin minimizar costos."
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "Conjunto: S. Parámetros: C_i, c_i, D. Variables: x_i >= 0. Restricciones: 0 <= x_i <= C_i (para todo i in S) y sum_{i in S} x_i >= D. Solo hasta aquí es un CSP; al agregar min Z = sum_{i in S} c_i x_i pasa a ser un COP."
+    },
+    {
+      "id": "O2-CON-01",
+      "moduleCode": "O2",
+      "tipo": "conceptual",
+      "rolPrep": "deteccion_errores",
+      "objetivo": "Detectar el error de asumir que toda región no acotada implica óptimo infinito.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 6,
+      "enunciado": "Al graficar min Z = 3x_1 + 2x_2 sujeto a x_1 + x_2 >= 4, x_1, x_2 >= 0, un estudiante afirma: 'Como la región factible es no acotada hacia arriba y a la derecha, el problema es no acotado y no tiene óptimo'. ¿Qué debe revisar?",
+      "pistas": [
+        "Observa los signos de los costos en min Z y la dirección hacia donde crece la región.",
+        "Evalúa Z en los vértices (4, 0) y (0, 4)."
+      ],
+      "opciones": [
+        {
+          "id": "a",
+          "texto": "Debe revisar el supuesto que confunde región no acotada con función objetivo no acotada: al minimizar 3x_1 + 2x_2, alejarse aumenta Z, por lo que el óptimo es finito en (0, 4) con Z* = 8.",
+          "esCorrecta": true,
+          "revisarTipo": "supuesto",
+          "diagnostico": "Correcto: una región no acotada puede tener óptimo finito si la dirección de mejora apunta hacia la frontera acotada."
+        },
+        {
+          "id": "b",
+          "texto": "Debe revisar la ecuación cambiando min por max para acotar la región.",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Revisa el supuesto geométrico: la región sigue siendo la misma; lo que cambia al minimizar vs. maximizar es si Z diverge."
+        },
+        {
+          "id": "c",
+          "texto": "Debe revisar el paso de incluir x_1, x_2 >= 0 porque eso la hace infactible.",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Revisa el paso de evaluación de vértices: (0, 4) y (4, 0) son perfectamente factibles."
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "La región x_1 + x_2 >= 4 en el primer cuadrante es no acotada, pero al minimizar Z = 3x_1 + 2x_2, las curvas de nivel decrecen hacia el origen. Los vértices son (4, 0) con Z=12 y (0, 4) con Z=8. El mínimo global finito es (0, 4) con Z* = 8."
+    },
+    {
+      "id": "O2-CAL-01",
+      "moduleCode": "O2",
+      "tipo": "calculo",
+      "rolPrep": "practica_guiada",
+      "objetivo": "Encontrar el óptimo gráfico evaluando vértices y detectando restricciones activas.",
+      "dificultad": "Básica",
+      "tiempoEstimadoMin": 10,
+      "enunciado": "Maximiza Z = 5x_1 + 4x_2 sujeto a: 2x_1 + x_2 <= 10, x_1 + 2x_2 <= 8, x_1, x_2 >= 0.",
+      "pistas": [
+        "Lista los cuatro vértices: (0,0), (5,0), (0,4) y la intersección de ambas rectas.",
+        "Resuelve 2x_1 + x_2 = 10 y x_1 + 2x_2 = 8."
+      ],
+      "opciones": [
+        {
+          "id": "a",
+          "texto": "x* = (4, 2) con Z* = 28",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Correcto: en (4, 2) ambas restricciones son activas y Z = 5(4) + 4(2) = 28 > 25 > 16."
+        },
+        {
+          "id": "b",
+          "texto": "x* = (5, 0) con Z* = 25",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Revisa el paso de comparar todos los vértices: faltó evaluar el vértice interior (4, 2) que da Z = 28."
+        },
+        {
+          "id": "c",
+          "texto": "x* = (2, 4) con Z* = 26",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Revisa la ecuación x_1 + 2x_2 <= 8: en (2, 4) se obtiene 2 + 8 = 10 > 8 (infactible)."
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "Vértices factibles: (0,0)->0, (5,0)->25, (0,4)->16. Intersección: de x_2 = 10 - 2x_1 en x_1 + 2(10 - 2x_1) = 8 -> -3x_1 = -12 -> x_1 = 4, x_2 = 2. Z(4,2) = 20 + 8 = 28 (óptimo)."
+    },
+    {
+      "id": "O2-FOR-01",
+      "moduleCode": "O2",
+      "tipo": "formulacion",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Identificar óptimos múltiples al comparar la pendiente de la función objetivo.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 12,
+      "enunciado": "En max Z = c_1 x_1 + c_2 x_2 sobre el poliedro del ejercicio anterior (2x_1 + x_2 <= 10, x_1 + 2x_2 <= 8, x >= 0), ¿qué valores de (c_1, c_2) producen infinitos óptimos sobre el segmento entre (4, 2) y (5, 0)?",
+      "pistas": [
+        "La recta Z = k debe ser paralela a la restricción activa 2x_1 + x_2 = 10.",
+        "Compara la razón c_1 / c_2 con 2 / 1."
+      ],
+      "opciones": [
+        {
+          "id": "a",
+          "texto": "(c_1, c_2) = (6, 3), pues la recta de nivel es paralela a 2x_1 + x_2 = 10 y ambos vértices dan Z = 30.",
+          "esCorrecta": true,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Correcto: 6x_1 + 3x_2 = 3(2x_1 + x_2) es paralelo a la frontera activa entre (4,2) y (5,0)."
+        },
+        {
+          "id": "b",
+          "texto": "(c_1, c_2) = (3, 6), pues es paralelo a x_1 + 2x_2 = 8.",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Revisa la ecuación de la arista objetivo: (4,2)-(5,0) pertenece a 2x_1 + x_2 = 10, no a x_1 + 2x_2 = 8."
+        },
+        {
+          "id": "c",
+          "texto": "(c_1, c_2) = (5, 4), porque los coeficientes están en razón 5:4.",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Revisa el paso de comparación de pendientes: con (5,4) solo (4,2) es óptimo único."
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "La arista entre (4,2) y (5,0) yace sobre 2x_1 + x_2 = 10. Para que existan óptimos múltiples sobre esa arista, grad Z = (c_1, c_2) debe ser múltiplo positivo de (2, 1), como (6, 3)."
+    },
+    {
+      "id": "O3-CON-01",
+      "moduleCode": "O3",
+      "tipo": "conceptual",
+      "rolPrep": "deteccion_errores",
+      "objetivo": "Detectar un error en la prueba de razón mínima del Simplex.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 6,
+      "enunciado": "En una tabla Simplex entra x_1. Las filas muestran: fila 1 (s_1): b_1=8, a_{11}=-2; fila 2 (s_2): b_2=9, a_{21}=3. Un estudiante elige salir s_1 porque 8/|-2| = 4 es menor que 9/3 = 3? No, porque -4 < 3. ¿Qué paso violó?",
+      "pistas": [
+        "¿Qué ocurre con el valor de s_1 cuando x_1 aumenta si su coeficiente en la fila es negativo (-2)?",
+        "La prueba de razón mínima solo considera denominadores estrictamente positivos."
+      ],
+      "opciones": [
+        {
+          "id": "a",
+          "texto": "Debe revisar el paso de razón mínima: solo se dividen coeficientes a_{i,r} > 0; con a_{11} = -2, s_1 crece al subir x_1 y nunca se vuelve negativa, por lo que sale s_2 (9/3 = 3).",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Correcto: pivotar sobre un coeficiente negativo violaría la no negatividad de las variables básicas."
+        },
+        {
+          "id": "b",
+          "texto": "Debe revisar la ecuación cambiando el signo de b_1 a -8.",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Revisa el paso de selección de fila saliente; alterar b_1 rompería la factibilidad de la tabla."
+        },
+        {
+          "id": "c",
+          "texto": "Debe revisar el supuesto diciendo que el problema es no acotado.",
+          "esCorrecta": false,
+          "revisarTipo": "supuesto",
+          "diagnostico": "Revisa el supuesto de no acotamiento: solo sería no acotado si TODOS los a_{i,r} <= 0, pero aquí a_{21} = 3 > 0."
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "De s_1 - 2x_1 = 8 se tiene s_1 = 8 + 2x_1 >= 0 para todo x_1 >= 0. De s_2 + 3x_1 = 9 se tiene x_1 <= 9/3 = 3. Por tanto sale s_2 y pivotea en a_{21} = 3."
+    },
+    {
+      "id": "O3-CAL-01",
+      "moduleCode": "O3",
+      "tipo": "calculo",
+      "rolPrep": "practica_guiada",
+      "objetivo": "Ejecutar un pivoteo Simplex y leer la nueva solución básica factible.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 10,
+      "enunciado": "Para max Z = 3x_1 + 2x_2 sujeto a 2x_1 + x_2 + s_1 = 8 y x_1 + 2x_2 + s_2 = 8, entra x_1 y sale s_1 (pivote = 2 en fila 1). Tras pivotar, ¿cuál es la solución básica y el valor de Z?",
+      "pistas": [
+        "Divide la fila 1 por 2: x_1 + 0.5x_2 + 0.5s_1 = 4.",
+        "Actualiza Z = 3(4) + 2(0) = 12."
+      ],
+      "opciones": [
+        {
+          "id": "a",
+          "texto": "x_1 = 4, x_2 = 0, s_1 = 0, s_2 = 4, Z = 12",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Correcto: al entrar x_1=4, s_2 = 8 - 4 = 4 y Z = 12."
+        },
+        {
+          "id": "b",
+          "texto": "x_1 = 8, x_2 = 0, s_1 = 0, s_2 = 0, Z = 24",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Revisa la ecuación 2x_1 + x_2 + s_1 = 8: olvidaste dividir el lado derecho 8 por el pivote 2."
+        },
+        {
+          "id": "c",
+          "texto": "x_1 = 4, x_2 = 2, s_1 = 0, s_2 = 0, Z = 16",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Revisa el paso de pivoteo: en una sola iteración entra solo x_1; x_2 sigue siendo no básica (= 0)."
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "Fila 1 normalizada: x_1 + 0.5x_2 + 0.5s_1 = 4 -> x_1 = 4. Fila 2 - Fila 1': 1.5x_2 - 0.5s_1 + s_2 = 4 -> s_2 = 4. Fila Z + 3*Fila 1': Z - 0.5x_2 + 1.5s_1 = 12 -> Z = 12 (aún puede entrar x_2)."
+    },
+    {
+      "id": "O3-FOR-01",
+      "moduleCode": "O3",
+      "tipo": "formulacion",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Llevar un modelo a forma estándar e identificar cuándo se requiere Fase I.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 10,
+      "enunciado": "Considera min Z = 4x_1 + 5x_2 sujeto a x_1 + x_2 >= 6, x_1 <= 4, x_1, x_2 >= 0. ¿Cómo se escribe la forma estándar y por qué no basta el origen como base inicial?",
+      "pistas": [
+        "Una restricción >= requiere restar una variable de exceso e_1 >= 0.",
+        "Evalúa x_1 = 0, x_2 = 0 en la primera restricción."
+      ],
+      "opciones": [
+        {
+          "id": "a",
+          "texto": "x_1 + x_2 - e_1 = 6 y x_1 + s_2 = 4; en (0,0) resultaría e_1 = -6 < 0, por lo que requiere Fase I (variables artificiales).",
+          "esCorrecta": true,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Correcto: el exceso se resta y (0,0) es infactible, exigiendo inicialización (Fase I)."
+        },
+        {
+          "id": "b",
+          "texto": "x_1 + x_2 + s_1 = 6 y x_1 + s_2 = 4; el origen es factible con s_1=6.",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Revisa la ecuación de la primera restricción: es >= 6, no <= 6; sumar s_1 invierte el sentido."
+        },
+        {
+          "id": "c",
+          "texto": "x_1 + x_2 - e_1 = 6 y x_1 - s_2 = 4; no requiere Fase I.",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Revisa el signo de holgura en x_1 <= 4 (se suma +s_2) y verifica que (0,0) viola x_1 + x_2 >= 6."
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "Forma estándar: x_1 + x_2 - e_1 = 6, x_1 + s_2 = 4 con x_1, x_2, e_1, s_2 >= 0. Como (0,0) da e_1 = -6 < 0, se introduce una variable artificial a_1 >= 0 en la Fase I para encontrar una base factible inicial."
+    },
+    {
+      "id": "O4-CON-01",
+      "moduleCode": "O4",
+      "tipo": "conceptual",
+      "rolPrep": "deteccion_errores",
+      "objetivo": "Detectar el error de redondear el óptimo continuo en PLE y de omitir activación Big-M.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 6,
+      "enunciado": "Para modelar 'si se abre la planta y in {0,1}, se pueden producir hasta 50 unidades x >= 0', un estudiante escribe x <= 50 y agrega x >= y. ¿Qué error cometió?",
+      "pistas": [
+        "Prueba y = 0 (planta cerrada) y x = 30 en ambas desigualdades.",
+        "¿Cuál debe ser el enlace entre x e y cuando y = 0?"
+      ],
+      "opciones": [
+        {
+          "id": "a",
+          "texto": "Debe revisar la ecuación de activación: x <= 50 y x >= y permite producir x = 30 aunque la planta esté cerrada (y = 0). Debe escribir x <= 50 y.",
+          "esCorrecta": true,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Correcto: la restricción acoplada correcta es x <= 50y (cuando y=0 fuerza x=0; cuando y=1 permite x<=50)."
+        },
+        {
+          "id": "b",
+          "texto": "Debe revisar el supuesto cambiando y a variable continua.",
+          "esCorrecta": false,
+          "revisarTipo": "supuesto",
+          "diagnostico": "Revisa la ecuación de activación: y debe seguir siendo binaria {0,1} para decisiones de apertura."
+        },
+        {
+          "id": "c",
+          "texto": "El modelo es correcto si se agrega y <= 1.",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Revisa el paso de validación con y=0: y <= 1 no impide que x > 0 cuando y = 0."
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "Con x <= 50y: si y = 0, entonces x <= 0 -> x = 0 (planta cerrada no produce). Si y = 1, entonces x <= 50 (planta abierta con capacidad 50)."
+    },
+    {
+      "id": "O4-CAL-01",
+      "moduleCode": "O4",
+      "tipo": "calculo",
+      "rolPrep": "practica_guiada",
+      "objetivo": "Verificar por qué redondear el óptimo continuo falla frente al óptimo entero.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 10,
+      "enunciado": "En max Z = 4x_1 + 3x_2 sujeto a 2x_1 + 3x_2 <= 9, 3x_1 + x_2 <= 8, x_1, x_2 in Z_+, el óptimo continuo es (2.14, 1.57) con Z = 13.29. Compara redondear hacia abajo a (2, 1), redondear a (2, 2) y el óptimo entero.",
+      "pistas": [
+        "Evalúa (2, 2) en 2x_1 + 3x_2 <= 9.",
+        "Evalúa los puntos enteros factibles (2, 1) y (1, 2)."
+      ],
+      "opciones": [
+        {
+          "id": "a",
+          "texto": "(2, 2) es infactible (10 > 9); (2, 1) da Z = 11 y (1, 2) da Z = 10, por lo que Z*_entero = 11 en (2, 1).",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Correcto: redondear al entero más cercano (2, 2) viola la primera restricción; el óptimo entero factible es (2, 1) con Z=11."
+        },
+        {
+          "id": "b",
+          "texto": "(2, 2) es el óptimo entero con Z* = 14.",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Revisa la ecuación 2x_1 + 3x_2 <= 9: en (2, 2) da 4 + 6 = 10 > 9 (infactible)."
+        },
+        {
+          "id": "c",
+          "texto": "(3, 0) es infactible y el óptimo entero es (0, 3) con Z = 9.",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Revisa el paso de verificación en (3, 0): 2(3)+0=6<=9 y 3(3)+0=9>8 (infactible), pero (2, 1) sí es factible y da Z=11 > 9."
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "(2,2): 2(2)+3(2)=10>9 (infactible). (2,1): 2(2)+3(1)=7<=9 y 3(2)+1=7<=8 -> Z=11. (1,2): 2+6=8<=9 y 3+2=5<=8 -> Z=10. (0,3): 9<=9, 3<=8 -> Z=9. Óptimo entero: (2, 1), Z* = 11."
+    },
+    {
+      "id": "O4-FOR-01",
+      "moduleCode": "O4",
+      "tipo": "formulacion",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Formular restricciones lógicas de selección, exclusión e implicación con binarias.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 12,
+      "enunciado": "Sean y_1, y_2, y_3 in {0,1} decisiones de compra de 3 equipos. Modela: (1) comprar a lo más 2 equipos, (2) los equipos 1 y 2 son mutuamente excluyentes, y (3) comprar el equipo 3 implica comprar el equipo 1.",
+      "pistas": [
+        "Exclusión mutua entre 1 y 2: y_1 + y_2 <= 1.",
+        "Implicación 'si 3 entonces 1': cuando y_3 = 1 debe forzarse y_1 = 1."
+      ],
+      "opciones": [
+        {
+          "id": "a",
+          "texto": "y_1 + y_2 + y_3 <= 2,   y_1 + y_2 <= 1,   y_3 <= y_1",
+          "esCorrecta": true,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Correcto: las tres desigualdades capturan exactamente cardinalidad, exclusión e implicación."
+        },
+        {
+          "id": "b",
+          "texto": "y_1 + y_2 + y_3 <= 2,   y_1 + y_2 = 1,   y_1 <= y_3",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Revisa dos ecuaciones: y_1 + y_2 = 1 obligaría a elegir uno (exclusión es <= 1) y y_1 <= y_3 invierte la implicación."
+        },
+        {
+          "id": "c",
+          "texto": "y_1 + y_2 + y_3 >= 2,   y_1 + y_2 <= 1,   y_3 + y_1 <= 1",
+          "esCorrecta": false,
+          "revisarTipo": "supuesto",
+          "diagnostico": "Revisa el supuesto de 'a lo más 2' (<= 2) y el de implicación (y_3 + y_1 <= 1 prohíbe tener ambos)."
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "(1) A lo más 2: y_1 + y_2 + y_3 <= 2. (2) Exclusión mutua: y_1 + y_2 <= 1. (3) Implicación y_3 -> y_1: y_3 <= y_1 (si y_3=1 entonces y_1=1; si y_3=0 entonces y_1 puede ser 0 o 1)."
+    },
+    {
+      "id": "O5-CON-01",
+      "moduleCode": "O5",
+      "tipo": "conceptual",
+      "rolPrep": "deteccion_errores",
+      "objetivo": "Detectar un error de poda por cota en Branch & Bound de maximización.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 6,
+      "enunciado": "En un problema de maximización entera, la incumbente actual es Z_inc = 39. Un nodo abierto N4 tiene relajación lineal factible con x = (4.5, 2) y cota Z_RL = 41.5. Un estudiante poda N4 diciendo '41.5 no es entero'. ¿Por qué está equivocado?",
+      "pistas": [
+        "En maximización, la relajación lineal entrega una cota superior del mejor entero en ese subárbol.",
+        "Compara 41.5 contra Z_inc = 39."
+      ],
+      "opciones": [
+        {
+          "id": "a",
+          "texto": "Debe revisar el paso de poda por cota: como Z_RL = 41.5 > Z_inc = 39, aún podría existir una solución entera en N4 (ej. Z=40 o 41) mejor que la incumbente; debe ramificar x_1 <= 4 y x_1 >= 5.",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Correcto: una cota fraccionaria mayor que Z_inc no se poda; se ramifica sobre la variable fraccionaria."
+        },
+        {
+          "id": "b",
+          "texto": "Debe revisar el supuesto redondeando Z_RL = 41.5 a 42 como nueva incumbente.",
+          "esCorrecta": false,
+          "revisarTipo": "supuesto",
+          "diagnostico": "Revisa el supuesto de incumbente: Z_inc solo se actualiza con soluciones ENTERAS factibles."
+        },
+        {
+          "id": "c",
+          "texto": "Tiene razón en podar porque todo nodo fraccionario se descarta.",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Revisa los 3 motivos de poda: fraccionario con cota mejor que Z_inc NO es motivo de poda."
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "Solo se poda un nodo en maximización cuando (1) es infactible, (2) su relajación ya es entera, o (3) Z_RL <= Z_inc (o floor(Z_RL) <= Z_inc si c es entero). Como 41.5 > 39, N4 debe ramificarse."
+    },
+    {
+      "id": "O5-CAL-01",
+      "moduleCode": "O5",
+      "tipo": "calculo",
+      "rolPrep": "practica_guiada",
+      "objetivo": "Determinar la cota de ramificación y justificar la poda final en un árbol.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 10,
+      "enunciado": "En un árbol de minimización entera, la incumbente es Z_inc = 24. Los únicos dos nodos restantes en la cola tienen cotas relajadas Z(N5) = 25.2 y Z(N6) = 24.0. ¿Qué ocurre?",
+      "pistas": [
+        "En minimización, la relajación lineal entrega una cota inferior del subárbol.",
+        "¿Puede algún descendiente entero de N5 o N6 obtener un costo estrictamente menor que 24?"
+      ],
+      "opciones": [
+        {
+          "id": "a",
+          "texto": "Ambos nodos se podan por cota (25.2 >= 24 y 24.0 >= 24) y se certifica Z* = 24 como óptimo global.",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Correcto: ninguna rama restante puede bajar de 24, por lo que la incumbente Z* = 24 es óptima."
+        },
+        {
+          "id": "b",
+          "texto": "Debe ramificarse N6 porque 24.0 es igual a 24.",
+          "esCorrecta": false,
+          "revisarTipo": "supuesto",
+          "diagnostico": "Revisa el criterio de poda en minimización: si buscas un único óptimo, cota >= Z_inc ya no puede mejorar estrictamente Z_inc = 24."
+        },
+        {
+          "id": "c",
+          "texto": "Debe ramificarse N5 porque 25.2 > 24.",
+          "esCorrecta": false,
+          "revisarTipo": "supuesto",
+          "diagnostico": "Revisa el sentido de la cota en minimización: la cota inferior 25.2 garantiza que todo entero en N5 costará >= 25.2 > 24."
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "En minimización, Z_RL es cota inferior. Para N5, todo entero tiene Z >= 25.2 > 24. Para N6, todo entero tiene Z >= 24.0 = Z_inc. Ningún nodo activo puede mejorar Z_inc = 24; el algoritmo termina con optimalidad certificada."
+    },
+    {
+      "id": "O5-FOR-01",
+      "moduleCode": "O5",
+      "tipo": "formulacion",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Especificar las restricciones de ramificación sobre una variable fraccionaria.",
+      "dificultad": "Básica",
+      "tiempoEstimadoMin": 8,
+      "enunciado": "En el nodo N2, la relajación lineal entrega x = (2, 3.6) para x_1, x_2 in Z_+. ¿Qué dos subproblemas disyuntos se crean al ramificar y por qué no omiten ninguna solución entera?",
+      "pistas": [
+        "Usa piso floor(3.6) = 3 y techo ceil(3.6) = 4.",
+        "No hay ningún entero estrictamente entre 3 y 4."
+      ],
+      "opciones": [
+        {
+          "id": "a",
+          "texto": "Rama A agrega x_2 <= 3 y Rama B agrega x_2 >= 4; como no existe entero en (3, 4), la partición es exacta.",
+          "esCorrecta": true,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Correcto: todo entero x_2 in Z_+ cumple x_2 <= 3 o x_2 >= 4."
+        },
+        {
+          "id": "b",
+          "texto": "Rama A fija x_2 = 3 y Rama B fija x_2 = 4.",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Revisa la ecuación de ramificación: fijar x_2 = 3 excluiría soluciones enteras con x_2 = 0, 1 o 2."
+        },
+        {
+          "id": "c",
+          "texto": "Rama A agrega x_2 <= 3.6 y Rama B agrega x_2 >= 3.6.",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Revisa el paso de ramificación: usar 3.6 no elimina el punto fraccionario actual."
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "Al ramificar sobre x_2 = 3.6, las cotas enteras son x_2 <= 3 y x_2 >= 4. Estas dos desigualdades son disjuntas y cubren el 100% de los valores enteros posibles de x_2."
+    },
+    {
+      "id": "O6-CON-01",
+      "moduleCode": "O6",
+      "tipo": "conceptual",
+      "rolPrep": "deteccion_errores",
+      "objetivo": "Identificar qué valores elimina la propagación ante una restricción AllDifferent.",
+      "dificultad": "Básica",
+      "tiempoEstimadoMin": 5,
+      "enunciado": "Tres salas s_1, s_2, s_3 deben ser distintas (AllDifferent). Sus dominios son D(s_1)={2}, D(s_2)={1, 2} y D(s_3)={1, 2, 3}. Un estudiante fija s_3 = 1 sin propagar y luego dice que s_2 tiene el valor 1 disponible. ¿Qué falló?",
+      "pistas": [
+        "Propaga primero el singleton s_1 = 2 sobre s_2 y s_3.",
+        "Observa qué queda en D(s_2) tras fijar s_1 = 2."
+      ],
+      "opciones": [
+        {
+          "id": "a",
+          "texto": "Debe revisar el paso de propagación: al fijar s_1=2, se elimina 2 de D(s_2)->{1} y de D(s_3)->{1,3}; luego D(s_2)={1} fuerza s_2=1 y elimina 1 de D(s_3), dejando solo s_3=3.",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Correcto: la propagación en cascada determina s_2=1 y s_3=3 sin necesidad de retroceso."
+        },
+        {
+          "id": "b",
+          "texto": "Debe revisar la ecuación eliminando AllDifferent porque s_2 y s_3 comparten {1,2}.",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Revisa el paso de propagación: compartir valores iniciales en el dominio es normal; la propagación los filtra."
+        },
+        {
+          "id": "c",
+          "texto": "El problema es infactible porque D(s_1) solo tiene un elemento.",
+          "esCorrecta": false,
+          "revisarTipo": "supuesto",
+          "diagnostico": "Revisa el supuesto de factibilidad: (s_1, s_2, s_3) = (2, 1, 3) es completamente factible."
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "1) s_1=2 elimina 2 de D(s_2) y D(s_3): D(s_2)={1}, D(s_3)={1,3}. 2) Al quedar D(s_2)={1} (singleton), se propaga s_2=1 y se elimina 1 de D(s_3), quedando D(s_3)={3}."
+    },
+    {
+      "id": "O6-CAL-01",
+      "moduleCode": "O6",
+      "tipo": "calculo",
+      "rolPrep": "practica_guiada",
+      "objetivo": "Encontrar todas las soluciones factibles y optimizar un criterio de tiempo total.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 10,
+      "enunciado": "Dos tareas A (duración 2h) y B (duración 3h) comienzan en t_A, t_B in {0, 1, 2, 3}. B debe iniciar después de que termine A (t_B >= t_A + 2), y B no puede empezar en t_B = 2. ¿Cuál es el makespan mínimo (t_B + 3)?",
+      "pistas": [
+        "Prueba t_A = 0: la precedencia da t_B >= 2, pero t_B != 2.",
+        "Evalúa el menor t_B factible."
+      ],
+      "opciones": [
+        {
+          "id": "a",
+          "texto": "Makespan mínimo = 6h con t_A = 0, t_B = 3",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Correcto: con t_A=0, t_B=2 está prohibido, así que el menor t_B factible es 3, dando fin = 3 + 3 = 6h."
+        },
+        {
+          "id": "b",
+          "texto": "Makespan mínimo = 5h con t_A = 0, t_B = 2",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Revisa la restricción de incompatibilidad: t_B = 2 fue excluido explícitamente del dominio."
+        },
+        {
+          "id": "c",
+          "texto": "Makespan mínimo = 7h con t_A = 1, t_B = 4",
+          "esCorrecta": false,
+          "revisarTipo": "supuesto",
+          "diagnostico": "Revisa el dominio de t_B: 4 no pertenece a {0, 1, 2, 3}."
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "Dominios iniciales: {0,1,2,3}. Como t_B != 2, D(t_B)={0,1,3}. Por precedencia t_B >= t_A + 2 >= 2, se eliminan 0 y 1 de D(t_B), quedando D(t_B)={3}. Con t_A in {0,1} y t_B = 3 se cumple t_B >= t_A + 2. Makespan = 3 + 3 = 6h."
+    },
+    {
+      "id": "O6-FOR-01",
+      "moduleCode": "O6",
+      "tipo": "formulacion",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Formular no solapamiento y precedencia en un horario con restricciones.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 12,
+      "enunciado": "En un laboratorio con 1 impresora 3D, los trabajos J_1 (2h) y J_2 (3h) inician en s_1, s_2 in {0,1,2,3,4}. Ninguno puede solaparse en la impresora y además J_1 != J_2 en el uso simultáneo. ¿Cómo se expresa el no solapamiento en CP?",
+      "pistas": [
+        "O bien J_1 termina antes de que empiece J_2, o J_2 termina antes de que empiece J_1.",
+        "Usa una disyunción lógica."
+      ],
+      "opciones": [
+        {
+          "id": "a",
+          "texto": "(s_1 + 2 <= s_2)  OR  (s_2 + 3 <= s_1)",
+          "esCorrecta": true,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Correcto: la disyunción de precedencias mutuas garantiza cero traslape temporal."
+        },
+        {
+          "id": "b",
+          "texto": "(s_1 + 2 <= s_2)  AND  (s_2 + 3 <= s_1)",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Revisa el operador lógico: exigir AND vuelve infactible el modelo porque ningún trabajo puede estar antes y después a la vez."
+        },
+        {
+          "id": "c",
+          "texto": "s_1 != s_2",
+          "esCorrecta": false,
+          "revisarTipo": "supuesto",
+          "diagnostico": "Revisa el supuesto de duración: s_1=0 y s_2=1 cumplen s_1!=s_2, pero se solapan entre t=1 y t=2."
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "La restricción global NoOverlap({(s_1, 2), (s_2, 3)}) equivale a la disyunción (s_1 + 2 <= s_2) OR (s_2 + 3 <= s_1)."
+    },
+    {
+      "id": "O7-CON-01",
+      "moduleCode": "O7",
+      "tipo": "conceptual",
+      "rolPrep": "deteccion_errores",
+      "objetivo": "Justificar igualdades vs. desigualdades en modelos de transporte desbalanceados.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 6,
+      "enunciado": "Las plantas tienen oferta total de 120 unidades y los clientes demanda total de 95 unidades. Un estudiante escribe sum_j x_ij = S_i para toda planta i y sum_i x_ij = D_j para todo cliente j. ¿Por qué el solver reporta infactibilidad?",
+      "pistas": [
+        "Suma todas las igualdades de oferta y compáralas con la suma de las demandas.",
+        "120 != 95."
+      ],
+      "opciones": [
+        {
+          "id": "a",
+          "texto": "Debe revisar las ecuaciones de oferta: como sum S_i = 120 > sum D_j = 95, obligar a enviar toda la oferta (= S_i) contradice recibir exactamente 95. La oferta debe ser <= S_i.",
+          "esCorrecta": true,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Correcto: con exceso de oferta, cada planta envía a lo más su capacidad (<= S_i) y la demanda se cubre (= D_j o >= D_j)."
+        },
+        {
+          "id": "b",
+          "texto": "Debe revisar el paso de agregar una ruta prohibida entre las plantas.",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Revisa las ecuaciones de oferta: prohibir rutas reduce aún más la capacidad de envío y no resuelve la contradicción 120 = 95."
+        },
+        {
+          "id": "c",
+          "texto": "Debe revisar el supuesto permitiendo x_ij < 0.",
+          "esCorrecta": false,
+          "revisarTipo": "supuesto",
+          "diagnostico": "Revisa el supuesto físico: los envíos x_ij siempre son >= 0."
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "Si sum_i sum_j x_ij = sum S_i = 120 y a la vez sum_j sum_i x_ij = sum D_j = 95, el sistema lineal no tiene solución. Con oferta excedente, se modela sum_j x_ij <= S_i y sum_i x_ij = D_j (o se agrega un destino ficticio de holgura con costo 0)."
+    },
+    {
+      "id": "O7-CAL-01",
+      "moduleCode": "O7",
+      "tipo": "calculo",
+      "rolPrep": "practica_guiada",
+      "objetivo": "Calcular el costo total de una asignación de transporte con ruta prohibida.",
+      "dificultad": "Básica",
+      "tiempoEstimadoMin": 8,
+      "enunciado": "Ofertas: P1=40, P2=30. Demandas: C1=35, C2=35. Costos: c_{11}=4, c_{12}=7, c_{21}=5, c_{22}=3, con ruta P1->C2 prohibida. ¿Cuál es el envío factible único y su costo total?",
+      "pistas": [
+        "Como P1->C2 está prohibida, x_{12} = 0.",
+        "Todo lo de C2 debe venir de P2."
+      ],
+      "opciones": [
+        {
+          "id": "a",
+          "texto": "x_{11}=35, x_{12}=0, x_{21}=0, x_{22}=35? Espera: P2 solo tiene 30! Luego el problema es INFACTIBLE.",
+          "esCorrecta": true,
+          "revisarTipo": "supuesto",
+          "diagnostico": "Correcto: C2 necesita 35 unidades y solo P2 puede abastecerlo, pero S_2 = 30 < 35 (infactible)."
+        },
+        {
+          "id": "b",
+          "texto": "x_{11}=35, x_{22}=35 con costo $245.",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Revisa la ecuación de oferta de P2: P2 solo dispone de 30 unidades, no puede enviar 35."
+        },
+        {
+          "id": "c",
+          "texto": "x_{11}=35, x_{12}=5, x_{22}=30 con costo $265.",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Revisa la restricción de ruta prohibida: x_{12} debe ser 0."
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "Al prohibir P1->C2 (x_{12}=0), la demanda de C2 (35) depende íntegramente de P2, cuya oferta es 30. Como x_{22} <= 30 < 35, la instancia es infactible."
+    },
+    {
+      "id": "O7-FOR-01",
+      "moduleCode": "O7",
+      "tipo": "formulacion",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Formular transporte con capacidad máxima por arco y ruta prohibida.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 10,
+      "enunciado": "En una red de 2 bodegas (S_1=50, S_2=40) y 2 tiendas (D_1=45, D_2=45), el camión entre B1 y T1 tiene capacidad máxima de 30 unidades y la ruta B2->T1 está cerrada. Escribe las cotas de x_{11} y x_{21}.",
+      "pistas": [
+        "Capacidad de arco impone cota superior u_{11}.",
+        "Ruta cerrada fija la variable en 0."
+      ],
+      "opciones": [
+        {
+          "id": "a",
+          "texto": "0 <= x_{11} <= 30 y x_{21} = 0",
+          "esCorrecta": true,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Correcto: 0 <= x_{11} <= 30 y x_{21} = 0 (y nota que además vuelve infactible cubrir D_1 = 45 solo con B1)."
+        },
+        {
+          "id": "b",
+          "texto": "x_{11} >= 30 y x_{21} <= 40",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Revisa ambas ecuaciones: capacidad máxima es <= 30 y ruta cerrada es = 0."
+        },
+        {
+          "id": "c",
+          "texto": "x_{11} = 30 y x_{21} = 15",
+          "esCorrecta": false,
+          "revisarTipo": "supuesto",
+          "diagnostico": "Revisa el supuesto de ruta cerrada: B2->T1 no puede transportar 15."
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "Cotas de arco: 0 <= x_{11} <= 30, x_{21} = 0, x_{12} >= 0, x_{22} >= 0. Al comprobar factibilidad de T1: x_{11} + x_{21} <= 30 < 45, lo que evidencia que se necesita ampliar la capacidad de B1->T1 o habilitar B2->T1."
+    },
+    {
+      "id": "O8-CON-01",
+      "moduleCode": "O8",
+      "tipo": "conceptual",
+      "rolPrep": "deteccion_errores",
+      "objetivo": "Detectar un error en la ecuación de conservación de flujo en un nodo de transbordo.",
+      "dificultad": "Básica",
+      "tiempoEstimadoMin": 5,
+      "enunciado": "Un router intermedio R recibe flujos x_{A,R} y x_{B,R} y envía flujos x_{R,C} y x_{R,D}. No genera ni consume tráfico. Un estudiante escribe x_{A,R} + x_{B,R} + x_{R,C} + x_{R,D} = 0. ¿Qué debe corregir?",
+      "pistas": [
+        "Las variables de flujo son no negativas.",
+        "El flujo que entra debe ser igual al que sale."
+      ],
+      "opciones": [
+        {
+          "id": "a",
+          "texto": "Debe revisar la ecuación de balance: al sumar entradas y salidas con signo +, fuerza todos los flujos a 0. Debe escribir (x_{A,R} + x_{B,R}) - (x_{R,C} + x_{R,D}) = 0.",
+          "esCorrecta": true,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Correcto: flujo entrante - flujo saliente = 0."
+        },
+        {
+          "id": "b",
+          "texto": "Debe revisar el supuesto declarando los arcos como no dirigidos.",
+          "esCorrecta": false,
+          "revisarTipo": "supuesto",
+          "diagnostico": "Revisa la ecuación de signos: en redes dirigidas la convención es +entradas -salidas = 0."
+        },
+        {
+          "id": "c",
+          "texto": "Debe cambiar = 0 por <= 100.",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Revisa el principio de conservación de flujo: un router puro no puede retener ni crear paquetes."
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "Con variables x_{ij} >= 0, la suma de términos positivos igualada a cero obliga a x = 0 en todos los arcos. La conservación de flujo en un nodo intermedio puro es: sum entra - sum sale = 0."
+    },
+    {
+      "id": "O8-CAL-01",
+      "moduleCode": "O8",
+      "tipo": "calculo",
+      "rolPrep": "practica_guiada",
+      "objetivo": "Decidir si conviene usar un hub de transbordo frente al enlace directo.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 9,
+      "enunciado": "Se deben enviar 60 Gbps desde O1 hacia D1. El enlace directo O1->D1 cuesta $9/Gbps pero tiene capacidad máxima de 25 Gbps. La ruta por el hub H1 tiene costos O1->H1 = $4/Gbps y H1->D1 = $3/Gbps con capacidad de 80 Gbps. ¿Cómo se envía el tráfico al mínimo costo?",
+      "pistas": [
+        "Compara el costo total por Gbps de O1->H1->D1 ($4 + $3) con el directo ($9).",
+        "Verifica la capacidad del camino más barato."
+      ],
+      "opciones": [
+        {
+          "id": "a",
+          "texto": "Enviar los 60 Gbps completos por el hub H1 (costo $7/Gbps, total $420), sin usar el enlace directo.",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Correcto: el camino por H1 cuesta $7/Gbps < $9/Gbps y tiene capacidad suficiente (80 >= 60)."
+        },
+        {
+          "id": "b",
+          "texto": "Enviar 25 Gbps por el enlace directo y 35 Gbps por H1 (total $470).",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Revisa el paso de comparación de costos: el enlace directo es más caro ($9 vs $7), así que no conviene saturarlo."
+        },
+        {
+          "id": "c",
+          "texto": "Enviar 60 Gbps por el enlace directo (total $540).",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Revisa la restricción de capacidad del enlace directo (máx 25 Gbps) y su mayor costo."
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "Costo vía H1 = 4 + 3 = $7/Gbps <= $9/Gbps (directo). Como la capacidad de O1->H1->D1 es 80 Gbps >= 60 Gbps, conviene enrutar el 100% por H1 con costo mínimo = 60 * 7 = $420."
+    },
+    {
+      "id": "O8-FOR-01",
+      "moduleCode": "O8",
+      "tipo": "formulacion",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Formular el balance completo nodo por nodo en una red con oferta, transbordo y demanda.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 12,
+      "enunciado": "En una red telemática, O1 genera 50 Mbps, H1 es nodo intermedio con demanda local propia de 10 Mbps (recibe de O1 y envía a D1 y D2), y D1, D2 demandan 20 Mbps cada uno. ¿Qué ecuación de balance corresponde a H1?",
+      "pistas": [
+        "H1 consume 10 Mbps localmente: lo que entra a H1 debe cubrir esos 10 Mbps más lo que sale hacia D1 y D2.",
+        "Verifica que la oferta total (50) coincida con las demandas totales (10 + 20 + 20 = 50)."
+      ],
+      "opciones": [
+        {
+          "id": "a",
+          "texto": "x_{O1,H1} - (x_{H1,D1} + x_{H1,D2}) = 10",
+          "esCorrecta": true,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Correcto: entran 50 Mbps, H1 consume 10 Mbps y salen 40 Mbps hacia D1 y D2."
+        },
+        {
+          "id": "b",
+          "texto": "x_{O1,H1} - (x_{H1,D1} + x_{H1,D2}) = 0",
+          "esCorrecta": false,
+          "revisarTipo": "supuesto",
+          "diagnostico": "Revisa el supuesto de nodo intermedio puro: H1 tiene demanda local propia de 10 Mbps."
+        },
+        {
+          "id": "c",
+          "texto": "x_{O1,H1} + x_{H1,D1} + x_{H1,D2} = 10",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Revisa los signos del balance: las salidas de H1 deben restarse de las entradas."
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "Balance en H1 (flujo neto entrante = demanda del nodo): x_{O1,H1} - x_{H1,D1} - x_{H1,D2} = 10. Balance global: 50 (O1) = 10 (H1) + 20 (D1) + 20 (D2)."
+    },
+    {
+      "id": "O9-CON-01",
+      "moduleCode": "O9",
+      "tipo": "conceptual",
+      "rolPrep": "deteccion_errores",
+      "objetivo": "Contrastar la heurística miope por fila frente al óptimo global en asignación.",
+      "dificultad": "Básica",
+      "tiempoEstimadoMin": 6,
+      "enunciado": "Matriz de costos 2x2: Técnico A -> (T1: $10, T2: $18); Técnico B -> (T1: $12, T2: $30). Un estudiante asigna a A su tarea más barata (T1, $10) y deja a B con T2 ($30), obteniendo $40. ¿Qué debe revisar?",
+      "pistas": [
+        "Evalúa la asignación cruzada: A->T2 y B->T1.",
+        "La heurística miope por fila ignora el costo de oportunidad del otro técnico."
+      ],
+      "opciones": [
+        {
+          "id": "a",
+          "texto": "Debe revisar el paso de optimización global: asignar A->T2 ($18) y B->T1 ($12) cuesta $30, ahorrando $10 frente a la elección miope.",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Correcto: el mínimo por fila no garantiza el óptimo global en asignación 1 a 1."
+        },
+        {
+          "id": "b",
+          "texto": "Debe revisar la ecuación permitiendo asignar T1 a ambos técnicos.",
+          "esCorrecta": false,
+          "revisarTipo": "supuesto",
+          "diagnostico": "Revisa el supuesto de asignación 1 a 1: cada tarea requiere exactamente un técnico."
+        },
+        {
+          "id": "c",
+          "texto": "$40 es óptimo porque $10 es el menor número de la matriz.",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Revisa el paso de evaluar la segunda permutación factible ($18 + $12 = $30 < $40)."
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "Permutación 1 (miope para A): A->T1 ($10) + B->T2 ($30) = $40. Permutación 2 (óptimo global): A->T2 ($18) + B->T1 ($12) = $30."
+    },
+    {
+      "id": "O9-CAL-01",
+      "moduleCode": "O9",
+      "tipo": "calculo",
+      "rolPrep": "practica_guiada",
+      "objetivo": "Resolver una asignación 3x3 con una tarea incompatible.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 10,
+      "enunciado": "Tres técnicos (A, B, C) para 3 tareas (1, 2, 3). Costos: A=(8, 12, 15), B=(7, X, 11) [B no puede hacer tarea 2], C=(14, 10, 9). ¿Cuál es la asignación de costo mínimo?",
+      "pistas": [
+        "Como B no puede hacer la tarea 2, x_{B2} = 0.",
+        "Evalúa las 4 permutaciones válidas sin usar B->2."
+      ],
+      "opciones": [
+        {
+          "id": "a",
+          "texto": "A->1 ($8), B->3 ($11), C->2 ($10) = $29 (o A->2 $12, B->1 $7, C->3 $9 = $28 -> ¡$28 es menor!)",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Correcto: A->2 ($12) + B->1 ($7) + C->3 ($9) = $28 es el mínimo global."
+        },
+        {
+          "id": "b",
+          "texto": "A->1 ($8), B->3 ($11), C->2 ($10) con costo $29.",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Revisa el paso de comparar todas las permutaciones válidas: A->2, B->1, C->3 cuesta $28 < $29."
+        },
+        {
+          "id": "c",
+          "texto": "A->1 ($8), B->2 (X), C->3 ($9) = $17.",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Revisa la restricción de incompatibilidad: B->2 está prohibida (x_{B2} = 0)."
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "Permutaciones sin B->2: (A1,B3,C2)=8+11+10=29; (A2,B1,C3)=12+7+9=28; (A3,B1,C2)=15+7+10=32; (A2,B3,C1)=12+11+14=37. Óptimo global: A->2, B->1, C->3 con Z* = $28."
+    },
+    {
+      "id": "O9-FOR-01",
+      "moduleCode": "O9",
+      "tipo": "formulacion",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Formular un problema de asignación rectangular (4 técnicos, 3 tareas).",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 12,
+      "enunciado": "Hay 4 técnicos (i=1..4) y 3 tareas obligatorias (j=1..3), cada técnico puede tomar a lo más una tarea y cada tarea debe asignarse a exactamente un técnico. ¿Cómo cambian las restricciones?",
+      "pistas": [
+        "Un técnico quedará libre.",
+        "Las tareas siguen siendo obligatorias (= 1)."
+      ],
+      "opciones": [
+        {
+          "id": "a",
+          "texto": "Para cada técnico i: sum_{j=1}^3 x_{ij} <= 1; para cada tarea j: sum_{i=1}^4 x_{ij} = 1; x_{ij} in {0,1}.",
+          "esCorrecta": true,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Correcto: <= 1 para técnicos (1 quedará sin tarea) y = 1 para tareas (todas deben cubrirse)."
+        },
+        {
+          "id": "b",
+          "texto": "sum_j x_{ij} = 1 y sum_i x_{ij} = 1 para todos.",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Revisa la ecuación de los técnicos: 4 técnicos = 1 sumarían 4 asignaciones, contradiciendo 3 tareas = 1."
+        },
+        {
+          "id": "c",
+          "texto": "sum_j x_{ij} = 1 y sum_i x_{ij} <= 1.",
+          "esCorrecta": false,
+          "revisarTipo": "supuesto",
+          "diagnostico": "Revisa el supuesto rectangular: hay más técnicos que tareas, por eso los técnicos llevan <= 1."
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "Variables x_{ij} in {0,1}. Restricciones de capacidad por técnico: sum_{j=1}^3 x_{ij} <= 1 (i=1..4). Restricciones de cobertura por tarea: sum_{i=1}^4 x_{ij} = 1 (j=1..3)."
+    },
+    {
+      "id": "O10-CON-01",
+      "moduleCode": "O10",
+      "tipo": "conceptual",
+      "rolPrep": "deteccion_errores",
+      "objetivo": "Explicar por qué las restricciones de grado no bastan en el TSP.",
+      "dificultad": "Básica",
+      "tiempoEstimadoMin": 6,
+      "enunciado": "En un TSP de 5 ciudades, el modelo solo incluye sum_j x_{ij} = 1 y sum_i x_{ij} = 1 (con x_{ii} = 0). El solver entrega x_{12}=x_{21}=1 y x_{34}=x_{45}=x_{53}=1. ¿Por qué esta solución cumple el modelo pero no es un recorrido TSP válido?",
+      "pistas": [
+        "Dibuja los arcos activos en {1, 2} y en {3, 4, 5}.",
+        "¿Cuántos ciclos disjuntos hay?"
+      ],
+      "opciones": [
+        {
+          "id": "a",
+          "texto": "Debe revisar la falta de ecuaciones de eliminación de subciclos: cada nodo tiene grado de entrada 1 y salida 1, pero forma dos ciclos desconectados ({1,2} y {3,4,5}).",
+          "esCorrecta": true,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Correcto: sin restricciones DFJ o MTZ, los subciclos satisfacen las restricciones de grado."
+        },
+        {
+          "id": "b",
+          "texto": "Debe revisar el paso cambiando x_{ij} a variables continuas.",
+          "esCorrecta": false,
+          "revisarTipo": "supuesto",
+          "diagnostico": "Revisa el supuesto de conectividad: el problema ocurre incluso con variables binarias exactas."
+        },
+        {
+          "id": "c",
+          "texto": "El solver ignoró x_{ii} = 0.",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Revisa el paso de inspección de arcos: ningún arco es un lazo propio (i->i); el fallo es la presencia de dos subciclos."
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "Las restricciones de grado solo garantizan una permutación (unión de ciclos disjuntos). Para forzar un único ciclo hamiltoniano se requiere eliminar subciclos como S={1,2} agregando x_{12} + x_{21} <= 1."
+    },
+    {
+      "id": "O10-CAL-01",
+      "moduleCode": "O10",
+      "tipo": "calculo",
+      "rolPrep": "practica_guiada",
+      "objetivo": "Distinguir entre un recorrido válido (cota superior) y la demostración de optimalidad.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 10,
+      "enunciado": "En un TSP de 4 nodos, el recorrido 1->2->3->4->1 tiene costo 14. La relajación de asignación (sin eliminación de subciclos) entrega costo 11 con dos subciclos (1<->2 de costo 5 y 3<->4 de costo 6), y otro recorrido 1->3->2->4->1 tiene costo 11? No, cuesta 12. Si no hay ningún recorrido con costo 11, ¿qué demuestra la relajación de 11 frente al recorrido de 12?",
+      "pistas": [
+        "La relajación sin subciclos es una cota inferior del TSP.",
+        "Un recorrido válido da una cota superior."
+      ],
+      "opciones": [
+        {
+          "id": "a",
+          "texto": "El recorrido de 12 es válido (cota superior = 12), mientras 11 es cota inferior; para certificar que 12 es óptimo hay que agregar el corte del subciclo {1,2} y comprobar que la relajación sube a >= 12.",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Correcto: encontrar una ruta válida solo da cota superior; demostrar optimalidad exige cerrar la brecha con la cota inferior o enumerar."
+        },
+        {
+          "id": "b",
+          "texto": "11 es el óptimo válido del TSP porque es el menor costo.",
+          "esCorrecta": false,
+          "revisarTipo": "supuesto",
+          "diagnostico": "Revisa el supuesto de factibilidad: 11 corresponde a dos subciclos desconectados, no a una ruta válida."
+        },
+        {
+          "id": "c",
+          "texto": "14 ya es óptimo sin necesidad de revisar 12.",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Revisa el paso de comparación de cotas: 14 > 12, por lo tanto 14 es subóptimo."
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "1) Un tour válido (costo 12) entrega una cota superior. 2) La relajación de asignación (costo 11) entrega una cota inferior. 3) Al agregar x_{12}+x_{21} <= 1 y re-resolver, si el nuevo mínimo relajado es >= 12, queda demostrada la optimalidad de 12."
+    },
+    {
+      "id": "O10-FOR-01",
+      "moduleCode": "O10",
+      "tipo": "formulacion",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Escribir la restricción DFJ de eliminación de subciclos para un subconjunto S.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 10,
+      "enunciado": "En un TSP de 6 nodos, la solución relajada contiene el subciclo 2 -> 4 -> 5 -> 2. Escribe la desigualdad de eliminación de subciclos (DFJ) sobre S = {2, 4, 5}.",
+      "pistas": [
+        "Un subconjunto S de tamaño |S| = 3 puede tener a lo más |S| - 1 arcos internos.",
+        "Suma todas las variables de arco cuyos extremos pertenecen a S."
+      ],
+      "opciones": [
+        {
+          "id": "a",
+          "texto": "sum_{i in S} sum_{j in S, j != i} x_{ij} <= 2 (es decir, <= |S| - 1)",
+          "esCorrecta": true,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Correcto: con |S|=3, permitir a lo más 2 arcos internos rompe el ciclo de 3 nodos y obliga a salir de S."
+        },
+        {
+          "id": "b",
+          "texto": "sum_{i in S} sum_{j in S, j != i} x_{ij} >= 3",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Revisa la ecuación DFJ: >= 3 forzaría el subciclo en lugar de eliminarlo."
+        },
+        {
+          "id": "c",
+          "texto": "x_{24} + x_{45} + x_{52} <= 3",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Revisa el lado derecho |S| - 1: <= 3 sigue permitiendo que los 3 arcos del subciclo estén activos."
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "La desigualdad DFJ para S = {2, 4, 5} es sum_{i,j in S, i != j} x_{ij} <= |S| - 1 = 2. Esto impide cualquier ciclo cerrado contenido únicamente en {2, 4, 5}."
+    },
+    {
+      "id": "O11-CON-01",
+      "moduleCode": "O11",
+      "tipo": "conceptual",
+      "rolPrep": "deteccion_errores",
+      "objetivo": "Interpretar correctamente los estados del solver (infactible vs. no acotado vs. sin certificar).",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 6,
+      "enunciado": "Un solver MILP se detiene por límite de tiempo de 60s y retorna status='feasible_no_opt' (factible sin optimalidad certificada) con x=(1,0,1) y Z=140. Un estudiante reporta 'Z*=140 es el óptimo global garantizado'. ¿Qué debe revisar?",
+      "pistas": [
+        "El solver detuvo Branch & Bound por tiempo antes de cerrar el gap.",
+        "La incumbente 140 es válida, pero ¿qué falta para llamarla óptima?"
+      ],
+      "opciones": [
+        {
+          "id": "a",
+          "texto": "Debe revisar el supuesto sobre el estado del solver: Z=140 es una solución factible (incumbente), pero no está certificada como óptima porque aún quedan nodos abiertos o gap > 0.",
+          "esCorrecta": true,
+          "revisarTipo": "supuesto",
+          "diagnostico": "Correcto: nunca confundas 'factible sin optimalidad certificada' con 'óptimo certificado'."
+        },
+        {
+          "id": "b",
+          "texto": "Debe revisar la ecuación asumiendo que el modelo es infactible.",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Revisa el estado reportado: sí existe una solución factible (1,0,1); no es infactible."
+        },
+        {
+          "id": "c",
+          "texto": "Debe reiniciar con scipy.optimize.linprog eliminando las variables enteras y usar eso como óptimo.",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Revisa el paso metodológico: la relajación continua entrega una cota, no una solución MILP válida."
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "El estado 'factible sin optimalidad certificada' significa que el solver halló al menos una solución entera que cumple todas las restricciones (cota primal = 140), pero expiró el presupuesto antes de demostrar que no existe otra mejor."
+    },
+    {
+      "id": "O11-CAL-01",
+      "moduleCode": "O11",
+      "tipo": "calculo",
+      "rolPrep": "practica_guiada",
+      "objetivo": "Verificar independientemente la solución devuelta por un solver contra el modelo original.",
+      "dificultad": "Básica",
+      "tiempoEstimadoMin": 8,
+      "enunciado": "Un script reporta x = (2, 3) para max Z = 10x_1 + 15x_2 sujeto a x_1 + x_2 <= 5 y 4x_1 + 2x_2 <= 13. Al hacer la verificación independiente a mano, ¿qué resultado obtienes?",
+      "pistas": [
+        "Evalúa x=(2,3) en la primera restricción.",
+        "Evalúa x=(2,3) en la segunda restricción: 4(2) + 2(3)."
+      ],
+      "opciones": [
+        {
+          "id": "a",
+          "texto": "La solución es INFACTIBLE en la segunda restricción: 4(2) + 2(3) = 14 > 13 (violación = 1); hubo un error de carga de datos o signo en el script.",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Correcto: la verificación independiente detecta la violación de 4x_1 + 2x_2 <= 13 que el script mal planteado ocultó."
+        },
+        {
+          "id": "b",
+          "texto": "La solución es óptima con Z* = 65.",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Revisa la segunda ecuación: 4(2) + 2(3) = 14 supera el límite 13."
+        },
+        {
+          "id": "c",
+          "texto": "Falta verificar x_1, x_2 >= 0 porque son negativos.",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Revisa el paso de lectura: 2 y 3 son positivos; la falla está en la segunda restricción."
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "Chequeo independiente: (1) 2 + 3 = 5 <= 5 (cumple, holgura 0). (2) 4(2) + 2(3) = 14 > 13 (viola por 1 unidad). Por tanto la salida del script no es válida para el problema real y debe revisarse el código de ensamblaje de la matriz A."
+    },
+    {
+      "id": "O11-FOR-01",
+      "moduleCode": "O11",
+      "tipo": "formulacion",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Convertir una restricción >= al formato matricial A_ub x <= b_ub de scipy.optimize.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 10,
+      "enunciado": "Para pasar 2x_1 + 5x_2 >= 20 y max Z = 3x_1 + 4x_2 a scipy.optimize.linprog (que minimiza c^T x sujeto a A_ub x <= b_ub), ¿qué vectores c, fila de A_ub y b_ub debes ingresar?",
+      "pistas": [
+        "Maximizar Z equivale a minimizar -Z.",
+        "Multiplicar >= por -1 invierte la desigualdad a <=."
+      ],
+      "opciones": [
+        {
+          "id": "a",
+          "texto": "c = [-3, -4],  A_ub = [[-2, -5]],  b_ub = [-20]",
+          "esCorrecta": true,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Correcto: min(-3x_1 - 4x_2) y -2x_1 - 5x_2 <= -20 preservan exactamente el problema original."
+        },
+        {
+          "id": "b",
+          "texto": "c = [3, 4],  A_ub = [[2, 5]],  b_ub = [20]",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Revisa ambas transformaciones: linprog minimiza y exige <=; olvidaste multiplicar por -1."
+        },
+        {
+          "id": "c",
+          "texto": "c = [-3, -4],  A_ub = [[2, 5]],  b_ub = [-20]",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Revisa el paso de multiplicar toda la desigualdad por -1: también deben cambiar de signo los coeficientes [2, 5] a [-2, -5]."
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "1) Objetivo: max(3x_1+4x_2) <-> min(-3x_1-4x_2) -> c = [-3, -4]. 2) Restricción: 2x_1+5x_2 >= 20 <-> -2x_1-5x_2 <= -20 -> A_ub = [[-2, -5]], b_ub = [-20]."
+    },
+    {
+      "id": "O12-CON-01",
+      "moduleCode": "O12",
+      "tipo": "conceptual",
+      "rolPrep": "deteccion_errores",
+      "objetivo": "Filtrar información irrelevante y explicitar supuestos antes de modelar.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 6,
+      "enunciado": "Un cliente indica: 'La bodega se pintó hace 2 años por $500, opera 8h/día y cada envío cuesta $12/unidad con capacidad de 40 unidades'. Un analista incluye los $500 como costo fijo en la función objetivo diaria. ¿Qué debe revisar?",
+      "pistas": [
+        "¿Cambian los $500 según la decisión de envío de hoy?",
+        "Distingue costos hundidos/irrelevantes de costos marginales o activables."
+      ],
+      "opciones": [
+        {
+          "id": "a",
+          "texto": "Debe revisar el supuesto de relevancia económica: los $500 son un costo hundido del pasado y no afectan la decisión óptima actual; deben omitirse del objetivo.",
+          "esCorrecta": true,
+          "revisarTipo": "supuesto",
+          "diagnostico": "Correcto: en revisión técnica se descartan costos hundidos e información irrelevante para no distorsionar el análisis."
+        },
+        {
+          "id": "b",
+          "texto": "Debe dividir $500 entre 40 unidades y sumarlo al costo unitario.",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Revisa el supuesto de costo hundido: prorratear un gasto pasado inventa un costo marginal inexistente."
+        },
+        {
+          "id": "c",
+          "texto": "Debe agregar una variable binaria y=1 para pagar los $500 solo si hay envíos.",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Revisa el enunciado: la pintura ocurrió hace 2 años, no es un costo de apertura evitable hoy."
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "Los $500 de pintura de hace 2 años son un costo hundido (constante independiente de las variables de decisión). Incluirlo en Z no cambia x* pero confunde el presupuesto operativo real; en una defensa técnica debe excluirse y explicitarse."
+    },
+    {
+      "id": "O12-CAL-01",
+      "moduleCode": "O12",
+      "tipo": "calculo",
+      "rolPrep": "practica_guiada",
+      "objetivo": "Evaluar el impacto de variar demanda y capacidad sobre el óptimo y las holguras.",
+      "dificultad": "Avanzada",
+      "tiempoEstimadoMin": 12,
+      "enunciado": "En el caso de 2 nodos eléctricos (Nodo 1: $20/kW, cap=30 kW; Nodo 2: $35/kW, cap=30 kW) bajo Política A (PL sin redundancia), la demanda sube de D=30 kW a D=40 kW. ¿Cuánto aumenta el costo mínimo y cuál restricción pasa a tener holgura cero?",
+      "pistas": [
+        "Con D=30 kW se usa 100% del Nodo 1 ($20*30 = $600).",
+        "Los 10 kW adicionales deben ir al Nodo 2 ($35/kW)."
+      ],
+      "opciones": [
+        {
+          "id": "a",
+          "texto": "El costo sube en $350 (de $600 a $950) y la capacidad del Nodo 1 queda activa con holgura cero.",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Correcto: al saturar el Nodo 1 en 30 kW, cada kW extra cuesta $35 en el Nodo 2."
+        },
+        {
+          "id": "b",
+          "texto": "El costo sube en $200 (de $600 a $800) usando 40 kW en el Nodo 1.",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Revisa la restricción de capacidad del Nodo 1: su límite es 30 kW, no puede entregar 40 kW."
+        },
+        {
+          "id": "c",
+          "texto": "El problema se vuelve infactible para D=40 kW.",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Revisa la capacidad conjunta: 30 + 30 = 60 kW >= 40 kW, es perfectamente factible."
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "Para D=30: x_1=30, x_2=0 -> Z=$600 (holgura Nodo 1 = 0, holgura Nodo 2 = 30). Para D=40: x_1=30, x_2=10 -> Z=600+350=$950. El aumento de $350 refleja el costo marginal de $35/kW del Nodo 2 una vez saturado el Nodo 1."
+    },
+    {
+      "id": "O12-FOR-01",
+      "moduleCode": "O12",
+      "tipo": "formulacion",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Elegir el método adecuado y defender los límites de la conclusión ante dos políticas.",
+      "dificultad": "Avanzada",
+      "tiempoEstimadoMin": 15,
+      "enunciado": "Una clínica debe decidir entre Política A (minimizar costo eléctrico continuo en 2 generadores) y Política B (exigir redundancia N+1 encendiendo ambos generadores con costo fijo de arranque). ¿Cómo justificas el cambio de método en la revisión técnica?",
+      "pistas": [
+        "Política A solo tiene flujos continuos x_i >= 0 y costos lineales.",
+        "Política B introduce decisiones de encendido y_i in {0,1} y costos fijos."
+      ],
+      "opciones": [
+        {
+          "id": "a",
+          "texto": "Política A se modela como PL (Simplex / linprog) por ser continua y lineal; Política B exige MILP (Branch & Bound / milp) por las binarias de encendido y costos fijos, sacrificando costo por resiliencia.",
+          "esCorrecta": true,
+          "revisarTipo": "supuesto",
+          "diagnostico": "Correcto: justificas dominio de variables (continuas vs. binarias), método y compromiso costo-resiliencia."
+        },
+        {
+          "id": "b",
+          "texto": "Ambas se resuelven con Simplex continuo redondeando los costos fijos al final.",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Revisa la elección del método: el costo fijo de encendido es discontinuo en 0 y requiere variables binarias en MILP."
+        },
+        {
+          "id": "c",
+          "texto": "Política B siempre es peor porque tiene mayor Z* y debe descartarse.",
+          "esCorrecta": false,
+          "revisarTipo": "supuesto",
+          "diagnostico": "Revisa los límites de la conclusión: un Z* mayor refleja el precio de la redundancia N+1, no un error del modelo."
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "Defensa en 4 pilares: (1) Dominio: x_i >= 0 continuos en A; x_i >= 0 e y_i in {0,1} en B. (2) Restricciones: demanda y x_i <= C_i y_i en B. (3) Método: PL (Simplex) para A, MILP (Branch & Bound) para B. (4) Límites: A minimiza gasto bajo operación normal; B cuantifica la prima por tolerar falla de 1 generador."
+    }
+  ]
+}

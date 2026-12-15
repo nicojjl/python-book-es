@@ -26,6 +26,12 @@
       for (const lesson of mod.lessons || []) {
         items.push(lesson);
       }
+      items.push({
+        id: `${mod.id}-prep`,
+        title: `${mod.code} · Preparación y banco`,
+        moduleId: mod.id,
+        isPrep: true,
+      });
     }
     return items;
   }
@@ -87,6 +93,13 @@
           </summary>
           <ul class="opt-syllabus-list">
             ${lessonItems}
+            <li class="opt-syllabus-item opt-syllabus-prep">
+              <a href="#${mod.id}-prep" class="opt-syllabus-link">
+                <span class="opt-syllabus-code">${mod.code} · Prep</span>
+                <span class="opt-syllabus-title">Preparación y banco de ejercicios</span>
+                <span class="opt-syllabus-status" aria-hidden="true">→</span>
+              </a>
+            </li>
           </ul>
         </details>
       `;
@@ -288,7 +301,19 @@
       pageTitle = "Optimización · Bienvenida y temario";
       setPrevNext(null, classChain[1] || null);
       renderWelcome(catalog);
-    } else if (lessonIdx > 0) {
+    } else if (/^opt-(o\d+)-prep$/.test(routeId) && PyBook.optPrepModule) {
+      const modId = routeId.replace(/-prep$/, "");
+      const mod = (catalog?.modules || []).find((m) => m.id === modId);
+      if (mod) {
+        pageTitle = `${mod.code} · Preparación y banco`;
+        expandedNodes.add(mod.id);
+        setPrevNext(classChain[lessonIdx - 1] || null, classChain[lessonIdx + 1] || null);
+        await PyBook.optPrepModule.render(catalog, mod);
+        if (token !== ctx.activeRenderToken) return true;
+      } else {
+        pageTitle = "Módulo no encontrado";
+      }
+    } else if (lessonIdx > 0 && !classChain[lessonIdx].isPrep) {
       const lesson = classChain[lessonIdx];
       pageTitle = lesson.title;
       expandedNodes.add(lesson.moduleId);
@@ -371,7 +396,7 @@
     PyBook.nav.renderSidebar();
     PyBook.progress.updateProgressUI();
     if (els.markCompleteBtn) {
-      els.markCompleteBtn.hidden = routeId === welcomeId || (lessonIdx <= 0 && controlIdx < 0 && projectIdx < 0);
+      els.markCompleteBtn.hidden = routeId === welcomeId || /^opt-o\d+-prep$/.test(routeId) || (lessonIdx <= 0 && controlIdx < 0 && projectIdx < 0);
     }
 
     const wasInitial = ctx.isInitialPageLoad;
@@ -459,6 +484,12 @@
           </div>
           <ul id="nav-children-${mod.id}" class="nav-list nav-children">
             ${diagRow}${lessonsHtml}
+            <li>
+              <div class="nav-row ${`${mod.id}-prep` === ctx.currentChapterId ? "active" : ""}" data-chapter-row="${mod.id}-prep">
+                <span class="nav-caret-spacer" aria-hidden="true"></span>
+                <a href="#${mod.id}-prep" class="nav-label" data-id="${mod.id}-prep"${raw(`${mod.id}-prep` === ctx.currentChapterId ? ' aria-current="page"' : "")}>${mod.code} · Preparación</a>
+              </div>
+            </li>
           </ul>
         </li>
       `);
