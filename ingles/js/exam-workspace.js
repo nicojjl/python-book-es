@@ -5,7 +5,8 @@
   const theme = document.querySelector("#exam-theme");
   const app = document.querySelector("#exam-app");
   if (app && theme) mount(app, { theme });
-})(function mountExamWorkspace(app, { theme, iconBase = "../../assets/sidebar-icons.svg" } = {}) {
+})(function mountExamWorkspace(app, { theme, iconBase = "../../assets/sidebar-icons.svg", assetBase = "../" } = {}) {
+  const resolveAsset = (src) => (!src || assetBase === "../") ? src : src.replace(/^\.\.\//, assetBase);
   const bank = window.ReadBookExamBank;
   const currentRevision = 2;
   const revisedShortRevision = 3;
@@ -1204,7 +1205,7 @@
         };
         if (audioEntry && typeof Audio === "function") {
           if (activeAudioEl) { try { activeAudioEl.pause(); } catch {} }
-          const el = new Audio(audioEntry.src);
+          const el = new Audio(resolveAsset(audioEntry.src));
           el.playbackRate = levelRate;
           activeAudioEl = el;
           let fellBack = false;

@@ -405,3 +405,105 @@ test("WCAG 2.2 AA: foco, teclado, temporizador silencioso, radiogroup/fieldset, 
   await page.emulateMedia({ forcedColors: "active", reducedMotion: "reduce" });
   await expect(page.locator(".exam-card").first()).toBeVisible();
 });
+
+test("El menú del libro carga dependencias completas, simulacro A2, audio, errores, preparación y telemetría", async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("pybook_theme", "coal");
+    localStorage.setItem("readbook_exam_practice_v1", JSON.stringify({
+      "A1-B-Reading": { status: "active", deadline: 0, index: 1, plays: 0, answers: [0] },
+    }));
+  });
+
+  const audioRequests = [];
+  await page.route("**/ingles/audio/exams/*.mp3", async (route) => {
+    audioRequests.push(new URL(route.request().url()).pathname);
+    await route.fulfill({ status: 200, contentType: "audio/mpeg", body: Buffer.alloc(16) });
+  });
+
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "coal");
+
+  // Entrar por el menú lateral del libro: Inglés -> Certámenes por destreza -> Elegir destreza o simulacro
+  await page.locator('[data-node-id="course-ingles"] .nav-course-btn').click();
+  await page.locator('[data-node-id="ingles-track-examenes"] .nav-module-btn').click();
+  await page.locator('a[data-id="ingles-certamenes"]').click();
+
+  const exam = page.locator("#chapter-article #exam-app");
+  await expect(exam.locator(".exam-mode-card")).toHaveCount(6);
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "coal");
+
+  // Conservar intento guardado y mostrar evaluación de preparación (ReadinessGate)
+  await exam.getByRole("button", { name: /^Reading\b/ }).click();
+  const picker = exam.locator(".exam-picker");
+  await expect(picker.getByRole("button", { name: "Continuar Versión B" })).toBeVisible();
+  await expect(picker).toContainText("Semáforo:");
+
+  // Simulacro completo A2 visible y funcional (en Listening para verificar audio del manifiesto)
+  await exam.getByRole("button", { name: /^Listening\b/ }).click();
+  await picker.getByLabel("Nivel").selectOption("A2");
+  await expect(picker.getByRole("button", { name: "Iniciar Simulacro Completo" })).toBeVisible();
+  await picker.getByRole("button", { name: "Iniciar Simulacro Completo" }).click();
+  await expect(exam.getByRole("heading", { name: /A2 · Simulacro Completo/ })).toBeVisible();
+  await exam.getByRole("button", { name: "Empezar certamen" }).click();
+  await expect(exam.locator(".exam-voice-status")).toContainText("Audio real pregenerado");
+  await exam.evaluate(() => {
+    window.__playedAudioSrc = [];
+    const OrigAudio = window.Audio;
+    window.Audio = function (src) {
+      window.__playedAudioSrc.push(src);
+      const a = new OrigAudio(src);
+      a.play = () => Promise.resolve();
+      return a;
+    };
+  });
+  await exam.getByRole("button", { name: /Escuchar audio/ }).click();
+  const playedSrc = await exam.evaluate(() => window.__playedAudioSrc);
+  expect(playedSrc[0]).toMatch(/^ingles\/audio\/exams\//);
+
+  // Activar telemetría y comprobar banco de errores + telemetría al entregar un Reading A1 con error
+  await exam.getByRole("button", { name: "Volver al catálogo" }).click();
+  await exam.getByRole("button", { name: /^Reading\b/ }).click();
+  await picker.getByLabel("Nivel").selectOption("A1");
+  await picker.getByRole("button", { name: "Iniciar Versión A" }).click();
+  await exam.getByRole("button", { name: "Empezar certamen" }).click();
+  await page.evaluate(() => {
+    window.ReadBookErrorBank?.clearErrors?.();
+    window.ReadBookPilot?.clearPilotData?.();
+    window.ReadBookPilot?.setOptIn?.(true);
+  });
+
+  const radios = exam.getByRole("radio");
+  const firstCorrect = await page.evaluate(() => window.ReadBookExamBank.A1[0].grammar[2]);
+  const wrongIdx = firstCorrect === 0 ? 1 : 0;
+  await radios.nth(wrongIdx).check();
+  await exam.getByRole("button", { name: "Siguiente" }).click();
+  // Responder el resto para poder entregar
+  while (true) {
+    const radioCount = await exam.getByRole("radio").count();
+    if (radioCount > 0) {
+      const checked = await exam.locator('input[type="radio"]:checked').count();
+      if (checked === 0) await exam.getByRole("radio").first().check();
+    } else {
+      const box = exam.getByRole("textbox").first();
+      if (await box.count()) await box.fill("park");
+    }
+    const nextBtn = exam.getByRole("button", { name: "Siguiente" });
+    if (await nextBtn.isEnabled()) await nextBtn.click();
+    else break;
+  }
+  await exam.getByRole("button", { name: "Entregar" }).click();
+  await expect(exam.getByRole("heading", { name: /Resultado · A1 · Versión A/ })).toBeVisible();
+
+  const diagnostics = await page.evaluate(() => ({
+    errors: window.ReadBookErrorBank?.getErrors?.() || [],
+    pilot: window.ReadBookPilot?.loadState?.()?.records || [],
+    optedIn: window.ReadBookPilot?.isOptedIn?.() || false,
+    theme: document.documentElement.dataset.theme,
+    saved: JSON.parse(localStorage.getItem("readbook_exam_practice_v1") || "{}"),
+  }));
+  expect(diagnostics.errors.length).toBeGreaterThanOrEqual(1);
+  expect(diagnostics.optedIn).toBe(true);
+  expect(diagnostics.pilot.length).toBeGreaterThanOrEqual(3);
+  expect(diagnostics.theme).toBe("coal");
+  expect(diagnostics.saved["A1-B-Reading"]?.status).toBe("active");
+});

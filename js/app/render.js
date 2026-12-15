@@ -547,7 +547,8 @@
       try {
         await Promise.all([loadInglesStyles("ingles/css/exam-workspace.css"), ...[
           "storage", "tts-voices", "speech-recognition", "exam-bank", "exam-reading-part5", "exam-extended-reading",
-          "exam-listening", "exam-rubrics", "exam-archive", "learning-report",
+          "exam-a2-full", "exam-listening", "audio-manifest", "exam-rubrics", "learning-report",
+          "error-bank", "readiness-gate", "pilot-telemetry", "exam-archive",
         ].map(name => loadInglesScript("ingles/js/" + name + ".js"))]);
         await loadInglesScript("ingles/js/exam-workspace.js");
         if (signal.aborted) return;
@@ -565,7 +566,7 @@
           if (report.open) window.ReadBookReport?.render(reportBody, { storage: window.ReadBook.storage });
         }, { signal });
         els.article.replaceChildren(app, report);
-        const stop = window.ReadBookExamWorkspace.mount(app, { iconBase: "assets/sidebar-icons.svg" });
+        const stop = window.ReadBookExamWorkspace.mount(app, { iconBase: "assets/sidebar-icons.svg", assetBase: "ingles/" });
         signal.addEventListener("abort", stop, { once: true });
       } catch {
         if (!signal.aborted) {
