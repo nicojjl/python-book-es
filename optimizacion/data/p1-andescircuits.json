@@ -1,0 +1,13 @@
+{
+  "empresa": "AndesCircuits S.A.",
+  "capacidadRegularHorasPorSemana": 180,
+  "capacidadExtraHorasPorSemana": 45,
+  "inventarioInicial": {
+    "T1": 10,
+    "T2": 5
+  },
+  "stockSeguridadFinal": {
+    "T1": 8,
+    "T2": 5
+  }
+}

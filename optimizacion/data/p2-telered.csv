@@ -1,0 +1,11 @@
+origen,destino,costo_usd_unidad,capacidad_max,estado
+O1,H1,4,80,activo
+O1,H2,7,60,activo
+O2,H1,6,50,activo
+O2,H2,3,90,activo
+H1,D1,3,65,activo
+H1,D2,5,55,activo
+H2,D2,4,70,activo
+H2,D3,6,85,activo
+O1,D1,11,20,activo
+O2,D3,999,0,prohibido

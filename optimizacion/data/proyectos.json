@@ -1,0 +1,252 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-15",
+  "projects": [
+    {
+      "code": "P1",
+      "id": "opt-p1",
+      "week": 7,
+      "title": "P1 · Plan de producción e inventario multiperíodo (PL)",
+      "empresa": "AndesCircuits S.A. (Valparaíso)",
+      "cargo": "Analista Junior de Planificación de Operaciones",
+      "tipoModelo": "Programación Lineal (PL) multiperíodo",
+      "encargo": "La gerencia de operaciones de AndesCircuits S.A. necesita un plan maestro de producción para las próximas 4 semanas en dos líneas de tarjetas electrónicas (T1 y T2). Debes decidir cuántas unidades fabricar en horario regular, cuántas en horas extra y cuánto inventario mantener al cierre de cada semana para cubrir la demanda sin quiebres de stock, respetando las 180 h semanales regulares, el tope de 45 h extra y el stock de seguridad al final de la semana 4, al mínimo costo total.",
+      "datosDescargables": [
+        {
+          "label": "Datos semanales de demanda y costos (CSV)",
+          "path": "optimizacion/data/p1-andescircuits.csv"
+        },
+        {
+          "label": "Parámetros de capacidad e inventario (JSON)",
+          "path": "optimizacion/data/p1-andescircuits.json"
+        }
+      ],
+      "entregables": [
+        "Documento breve con formulación matemática indexada (conjuntos, parámetros, variables, objetivo y restricciones).",
+        "Script reproducible en Python (scipy.optimize.linprog con method='highs') que lea el CSV/JSON.",
+        "Tabla de plan óptimo semanal (producción regular, extra, inventario y holguras de máquina).",
+        "Memo ejecutivo de 1 página explicando en qué semanas conviene adelantar producción."
+      ],
+      "rubrica": [
+        {
+          "criterio": "Formulación multiperíodo y balance I_t = I_{t-1} + p_t + e_t - d_t",
+          "ponderacion": "30%",
+          "completo": "Todas las ecuaciones, unidades y cotas exactas.",
+          "parcial": "Balance correcto pero omite stock inicial o final (15%)."
+        },
+        {
+          "criterio": "Implementación reproducible en Python (linprog)",
+          "ponderacion": "30%",
+          "completo": "Lee archivos externos, resuelve con HiGHS y reporta status=0.",
+          "parcial": "Datos hardcodeados sin lectura de CSV/JSON (15%)."
+        },
+        {
+          "criterio": "Validación independiente de factibilidad y holguras",
+          "ponderacion": "20%",
+          "completo": "Verifica cada restricción y cuadra costo total a mano.",
+          "parcial": "Solo imprime Z* sin chequear restricciones (10%)."
+        },
+        {
+          "criterio": "Interpretación gerencial de cuello de botella",
+          "ponderacion": "20%",
+          "completo": "Explica anticipación de stock y uso de horas extra en semana 3.",
+          "parcial": "Descripción superficial de resultados (10%)."
+        }
+      ],
+      "guia": {
+        "formulacion": "Define conjuntos I={T1,T2}, T={1,2,3,4}. Variables continuas p_{it}, e_{it}, I_{it} >= 0. Objetivo: min sum_{i,t} (c^{reg}_i p_{it} + c^{ext}_i e_{it} + h_i I_{it}). Balance: I_{it} = I_{i,t-1} + p_{it} + e_{it} - d_{it}. Capacidad regular: sum_i a_i p_{it} <= 180; extra: sum_i a_i e_{it} <= 45.",
+        "implementacion": "Carga p1-andescircuits.csv con csv.DictReader y p1-andescircuits.json con json.load. Indexa 24 variables (8 p, 8 e, 8 I) y construye A_eq (8 balances) y A_ub (8 capacidades + cotas de stock final).",
+        "validacion": "Comprueba res.status == 0, verifica sum_i a_i p_{it} <= 180 para t=1..4 y confirma I_{T1,4} >= 8, I_{T2,4} >= 5.",
+        "interpretacion": "En semana 3 la demanda sube a 70 T1 + 50 T2 (215 h requeridas > 180 h regulares), por lo que el modelo adelanta producción en semanas 1 y 2 (costo inventario $2.5-$3 < recargo hora extra $8) antes de usar sobretiempo."
+      },
+      "escenarioNuevo": {
+        "titulo": "Escenario de adaptación: mantención programada en semana 3",
+        "enunciado": "En la semana 3 se detiene una línea de soldadura: la capacidad regular baja de 180 h a 135 h (-25%) y el costo de hora extra en semana 3 sube 20%. ¿Qué debes cambiar en tu modelo y qué ocurre si la capacidad conjunta (135 + 45 = 180 h) no alcanza?",
+        "opciones": [
+          {
+            "id": "a",
+            "texto": "Actualizar b_ub de capacidad regular en t=3 a 135 h y c^{ext} en t=3; como en t=1 y t=2 hay holgura regular, el modelo adelanta más inventario desde t=1,2 y sigue siendo factible.",
+            "esCorrecta": true,
+            "feedback": "Correcto: solo cambian el parámetro de capacidad regular de t=3 y el costo extra de t=3; el inventario multiperíodo absorbe el déficit adelantando producción."
+          },
+          {
+            "id": "b",
+            "texto": "Eliminar la restricción de balance I_{i,3} en la semana 3.",
+            "esCorrecta": false,
+            "feedback": "Incorrecto: eliminar el balance rompería la conservación física de inventario."
+          },
+          {
+            "id": "c",
+            "texto": "El problema se vuelve automáticamente infactible sin necesidad de re-resolver.",
+            "esCorrecta": false,
+            "feedback": "Incorrecto: el stock acumulado en semanas 1 y 2 compensa la caída de capacidad en semana 3."
+          }
+        ]
+      }
+    },
+    {
+      "code": "P2",
+      "id": "opt-p2",
+      "week": 11,
+      "title": "P2 · Distribución de recursos en red de transporte y transbordo",
+      "empresa": "TeleRed Austral Ltda. (Zona Centro-Sur)",
+      "cargo": "Ingeniero/a de Redes y Distribución",
+      "tipoModelo": "Flujo en redes / Transbordo (PL)",
+      "encargo": "TeleRed Austral Ltda. debe despachar 170 unidades de equipamiento energético desde 2 centros de acopio (O1=90, O2=80) hacia 3 nodos críticos (D1=55, D2=60, D3=55), utilizando 2 hubs de consolidación (H1, H2) y un enlace directo limitado O1->D1. El arco O2->D3 está prohibido y cada enlace tiene capacidad máxima. Tu misión es minimizar el costo total de transporte garantizando conservación de flujo en cada nodo.",
+      "datosDescargables": [
+        {
+          "label": "Arcos, costos y capacidades de red (CSV)",
+          "path": "optimizacion/data/p2-telered.csv"
+        },
+        {
+          "label": "Ofertas, demandas y hubs (JSON)",
+          "path": "optimizacion/data/p2-telered.json"
+        }
+      ],
+      "entregables": [
+        "Diagrama de red dirigido indicando ofertas, demandas, capacidades y arcos prohibidos.",
+        "Script Python que cargue los arcos activos desde CSV y resuelva con linprog.",
+        "Tabla de verificación nodo por nodo (flujo entrante, saliente y balance = b_k).",
+        "Recomendación operativa sobre saturación de enlaces y rol de H1 y H2."
+      ],
+      "rubrica": [
+        {
+          "criterio": "Modelamiento de conservación de flujo y exclusión de arcos",
+          "ponderacion": "30%",
+          "completo": "Balances exactos en O, H y D; x_{O2,D3}=0 y cotas u_{ij}.",
+          "parcial": "Omite capacidad de algún arco o usa <= en hubs (15%)."
+        },
+        {
+          "criterio": "Implementación indexada en Python desde CSV/JSON",
+          "ponderacion": "30%",
+          "completo": "Construye matriz de incidencia nodo-arco dinámicamente.",
+          "parcial": "Arma ecuaciones manualmente con riesgo de error de índice (15%)."
+        },
+        {
+          "criterio": "Verificación de balance nodo por nodo",
+          "ponderacion": "20%",
+          "completo": "Demuestra entrante - saliente = 0 en H1 y H2 y cobertura exacta en D.",
+          "parcial": "Solo reporta costo total sin tabla de flujos (10%)."
+        },
+        {
+          "criterio": "Análisis de uso de hubs vs. enlace directo",
+          "ponderacion": "20%",
+          "completo": "Explica por qué O1->H1->D1 ($7) desplaza al directo O1->D1 ($11).",
+          "parcial": "Menciona flujos sin comparar costos de ruta (10%)."
+        }
+      ],
+      "guia": {
+        "formulacion": "Balance por nodo k: sum_{(i,k) in A} x_{ik} - sum_{(k,j) in A} x_{kj} = -S_k (orígenes), = 0 (hubs H1,H2), = D_k (destinos). Cotas: 0 <= x_{ij} <= u_{ij} para arcos activos.",
+        "implementacion": "Filtra arcos con estado == 'activo' del CSV. Crea la matriz de incidencia A_eq donde cada arco (u,v) aporta -1 en fila u y +1 en fila v.",
+        "validacion": "Verifica sum S_k = 170 = sum D_k, comprueba x_{ij} <= u_{ij} y calcula manualmente el balance en H1 y H2 (= 0).",
+        "interpretacion": "Aunque existe el arco directo O1->D1 ($11), consolidar vía O1->H1->D1 cuesta $4+$3 = $7/unidad, por lo que el óptimo evita el enlace directo caro mientras H1->D1 tenga capacidad."
+      },
+      "escenarioNuevo": {
+        "titulo": "Escenario de adaptación: corte en H1->D1 y aumento de demanda en D3",
+        "enunciado": "Un corte vial cierra el tramo H1->D1 (u_{H1,D1} = 0) y la demanda de D3 sube en 15 unidades (de 55 a 70) manteniéndose la oferta total en 170. ¿Cómo adaptas el modelo y qué detectará el solver?",
+        "opciones": [
+          {
+            "id": "a",
+            "texto": "Fijar u_{H1,D1}=0 y D3=70: ahora sum D_j = 185 > sum S_i = 170, por lo que el solver reportará INFACTIBLE salvo que se amplíe oferta o baje demanda.",
+            "esCorrecta": true,
+            "feedback": "Correcto: además de activar el enlace directo O1->D1 (máx 20 < 55), la demanda total 185 supera la oferta 170, generando infactibilidad global."
+          },
+          {
+            "id": "b",
+            "texto": "El enlace directo O1->D1 (cap 20) cubre por sí solo los 55 de D1.",
+            "esCorrecta": false,
+            "feedback": "Incorrecto: 20 < 55 y además la oferta total 170 < 185 es insuficiente."
+          },
+          {
+            "id": "c",
+            "texto": "Se mantiene factible cambiando el balance de H1 a <= 0.",
+            "esCorrecta": false,
+            "feedback": "Incorrecto: un hub no puede crear unidades inexistentes."
+          }
+        ]
+      }
+    },
+    {
+      "code": "P3",
+      "id": "opt-p3",
+      "week": 17,
+      "title": "P3 · Planificación de servicios técnicos (MILP, asignación y rutas)",
+      "empresa": "ServiTec Ingeniería SpA",
+      "cargo": "Jefe/a de Despacho y Optimización Operativa",
+      "tipoModelo": "Programación Entera Mixta (MILP): activación, asignación y TSP",
+      "encargo": "ServiTec Ingeniería SpA debe atender 3 órdenes técnicas (J1, J2, J3) activando un subconjunto de 3 cuadrillas (K1, K2, K3) con costo fijo de turno y asignando 1-a-1 respetando certificación de alta tensión (K2 no puede atender J1 ni J3 de alta tensión). Además, la cuadrilla líder debe recorrer un circuito cerrado desde la base (nodo 0) visitando las órdenes de inspección minimizando kilómetros sin subciclos.",
+      "datosDescargables": [
+        {
+          "label": "Costos fijos, asignación y compatibilidad (CSV)",
+          "path": "optimizacion/data/p3-servitec.csv"
+        },
+        {
+          "label": "Matriz de distancias para ruta cerrada (JSON)",
+          "path": "optimizacion/data/p3-servitec.json"
+        }
+      ],
+      "entregables": [
+        "Formulación MILP completa (binarias de turno y_k, asignación x_{kj} y arcos de ruta z_{ij} con DFJ/MTZ).",
+        "Script en Python (scipy.optimize.milp) que resuelva el problema combinado.",
+        "Verificación independiente de habilidades, activación x_{kj} <= y_k y ausencia de subciclos.",
+        "Defensa técnica estructurada en los 4 pilares (dominio, restricciones, método y límites)."
+      ],
+      "rubrica": [
+        {
+          "criterio": "Formulación de binarias, compatibilidad y eliminación de subciclos",
+          "ponderacion": "35%",
+          "completo": "Incluye x_{kj}<=y_k, incompatibilidades y cortes DFJ/MTZ.",
+          "parcial": "Omite DFJ/MTZ dejando posibles subciclos (15%)."
+        },
+        {
+          "criterio": "Implementación en Python con scipy.optimize.milp",
+          "ponderacion": "25%",
+          "completo": "Declara integrality=1 y resuelve con estado óptimo certificado.",
+          "parcial": "Usa linprog continuo en vez de milp (10%)."
+        },
+        {
+          "criterio": "Validación de compatibilidad y recorrido hamiltoniano",
+          "ponderacion": "20%",
+          "completo": "Comprueba 0 asignaciones prohibidas y un único ciclo cerrado.",
+          "parcial": "Verifica costo pero no conectividad del tour (10%)."
+        },
+        {
+          "criterio": "Defensa técnica en 4 pilares",
+          "ponderacion": "20%",
+          "completo": "Justifica dominio, restricciones, método MILP y límites operativos.",
+          "parcial": "Justificación incompleta sin mencionar límites (10%)."
+        }
+      ],
+      "guia": {
+        "formulacion": "Variables binarias y_k, x_{kj}, z_{ij} in {0,1}. Asignación: sum_k x_{kj}=1, sum_j x_{kj}<=y_k, x_{kj}=0 si compatible==0. Ruta: grado=1 en cada nodo y cortes DFJ sum_{i,j in S} z_{ij} <= |S|-1.",
+        "implementacion": "Usa scipy.optimize.milp con integrality=1 y Bounds(0, 1). Lee matrizDistanciasKm del JSON para la componente de ruta.",
+        "validacion": "Confirma status==0, revisa que K2 solo reciba J2 (baja tensión) y traza el ciclo desde nodo 0 hasta volver a 0 verificando que visita los 4 nodos en 1 solo ciclo.",
+        "interpretacion": "Activar K2 cuesta $95 fijos (más barato que K1 $120), pero su falta de certificación en alta tensión obliga a coordinar K1/K3 para J1 y J3."
+      },
+      "escenarioNuevo": {
+        "titulo": "Escenario de adaptación: inhabilitación de cuadrilla y urgencia",
+        "enunciado": "La cuadrilla K3 entra en licencia médica (y_3 = 0) y se exige que las órdenes J1 y J3 (ambas de alta tensión) queden cubiertas. ¿Qué ocurre al adaptar tu modelo con y_3 = 0?",
+        "opciones": [
+          {
+            "id": "a",
+            "texto": "Al fijar y_3 = 0, solo K1 está certificada para alta tensión, pero K1 solo puede tomar a lo más 1 orden (sum_j x_{1,j} <= 1); el solver detecta INFACTIBILIDAD para cubrir simultáneamente J1 y J3.",
+            "esCorrecta": true,
+            "feedback": "Correcto: 2 órdenes de alta tensión requieren al menos 2 cuadrillas certificadas; sin K3 (y con K2 inhabilitada para alta tensión) el problema se vuelve infactible."
+          },
+          {
+            "id": "b",
+            "texto": "K2 asume J3 automáticamente sin cambiar compatibilidad.",
+            "esCorrecta": false,
+            "feedback": "Incorrecto: violaría la restricción de seguridad/certificación (compatible=0)."
+          },
+          {
+            "id": "c",
+            "texto": "K1 cubre J1 y J3 en el mismo turno manteniendo sum_j x_{1,j} <= 1.",
+            "esCorrecta": false,
+            "feedback": "Incorrecto: sum_j x_{1,j} <= 1 prohíbe asignar 2 órdenes simultáneas a K1."
+          }
+        ]
+      }
+    }
+  ]
+}

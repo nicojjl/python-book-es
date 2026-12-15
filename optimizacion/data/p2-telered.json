@@ -1,0 +1,16 @@
+{
+  "empresa": "TeleRed Austral Ltda.",
+  "ofertas": {
+    "O1": 90,
+    "O2": 80
+  },
+  "demandas": {
+    "D1": 55,
+    "D2": 60,
+    "D3": 55
+  },
+  "hubs": [
+    "H1",
+    "H2"
+  ]
+}

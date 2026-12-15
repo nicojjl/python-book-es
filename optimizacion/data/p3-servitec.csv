@@ -1,0 +1,10 @@
+cuadrilla,orden,costo_fijo_turno,costo_asignacion,compatible,requiere_alta_tension
+K1,J1,120,35,1,1
+K1,J2,120,40,1,0
+K1,J3,120,55,1,1
+K2,J1,95,999,0,1
+K2,J2,95,28,1,0
+K2,J3,95,42,1,0
+K3,J1,110,38,1,1
+K3,J2,110,32,1,0
+K3,J3,110,36,1,1

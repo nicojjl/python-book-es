@@ -1317,36 +1317,65 @@
       "id": "opt-p1",
       "code": "P1",
       "groupId": "opt-proyectos",
-      "title": "P1 · undefined",
+      "title": "P1 · AndesCircuits S.A. (Producción e inventario multiperíodo PL)",
       "shortTitle": "P1 · Semana 7",
       "week": 7,
-      "units": [],
+      "units": [
+        "O1",
+        "O2",
+        "O3"
+      ],
       "officialIds": [],
-      "deliverables": [],
+      "deliverables": [
+        "Modelo PL indexado",
+        "Script Python (scipy.optimize.linprog)",
+        "Tabla semanal verificada",
+        "Memo ejecutivo"
+      ],
       "type": "proyecto"
     },
     {
       "id": "opt-p2",
       "code": "P2",
       "groupId": "opt-proyectos",
-      "title": "P2 · undefined",
+      "title": "P2 · TeleRed Austral Ltda. (Distribución en red de transbordo)",
       "shortTitle": "P2 · Semana 11",
       "week": 11,
-      "units": [],
+      "units": [
+        "O7",
+        "O8"
+      ],
       "officialIds": [],
-      "deliverables": [],
+      "deliverables": [
+        "Grafo dirigido y balances",
+        "Modelo de flujo en Python",
+        "Chequeo nodo por nodo",
+        "Informe de rutas y hubs"
+      ],
       "type": "proyecto"
     },
     {
       "id": "opt-p3",
       "code": "P3",
       "groupId": "opt-proyectos",
-      "title": "P3 · undefined",
+      "title": "P3 · ServiTec Ingeniería SpA (Servicios técnicos MILP, asignación y rutas)",
       "shortTitle": "P3 · Semana 17",
       "week": 17,
-      "units": [],
+      "units": [
+        "O4",
+        "O5",
+        "O9",
+        "O10",
+        "O11",
+        "O12"
+      ],
       "officialIds": [],
-      "deliverables": [],
+      "deliverables": [
+        "Modelo MILP con binarias y DFJ",
+        "Script Python (scipy.optimize.milp)",
+        "Verificación sin subciclos",
+        "Defensa técnica en 4 pilares"
+      ],
       "type": "proyecto"
     }
   ]

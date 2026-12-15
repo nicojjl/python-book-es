@@ -271,6 +271,10 @@
       );
       return;
     }
+    if (PyBook.optProyectos) {
+      await PyBook.optProyectos.render(catalog, item);
+      return;
+    }
     PyBook.setSafeHtml(els.article, PyBook.optTemplates.renderProject(catalog, item));
   }
 
@@ -341,7 +345,8 @@
         projects[projectIdx - 1] || controls[controls.length - 1] || { id: welcomeId, title: "Bienvenida y temario" },
         projects[projectIdx + 1] || null
       );
-      renderAssessment(catalog, proj);
+      await renderAssessment(catalog, proj);
+      if (token !== ctx.activeRenderToken) return true;
     } else if (/^opt-prep-(c\d+|p\d+)$/.test(routeId)) {
       const code = routeId.replace("opt-prep-", "").toUpperCase();
       const target = controls.find((c) => c.code === code) || projects.find((p) => p.code === code);
