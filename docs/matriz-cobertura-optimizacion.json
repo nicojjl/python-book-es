@@ -7,7 +7,10 @@
     "sctCredits": 5,
     "totalHours": 129.36,
     "weeks": 17,
-    "prerequisites": ["INF129 (Introducción a la Programación)", "MAT061 (Álgebra Lineal)"],
+    "prerequisites": [
+      "INF129 (Introducción a la Programación)",
+      "MAT061 (Álgebra Lineal)"
+    ],
     "evaluationFormula": {
       "controlsCount": 7,
       "controlsWeight": 0.5,
@@ -52,20 +55,278 @@
     }
   ],
   "officialContents": [
-    { "id": "INF-O-01", "rda": "RdA1", "title": "Modelamiento: problemas de satisfacción de restricciones (CSP) y optimización con satisfacción de restricciones (COP)", "units": ["O1"], "classes": ["O1-2"], "practices": ["P-O1-2"], "evaluations": ["C1"] },
-    { "id": "INF-O-02", "rda": "RdA1", "title": "Conceptos de parámetros, variables, restricciones y función objetivo", "units": ["O1"], "classes": ["O1-1"], "practices": ["P-O1-1"], "evaluations": ["C1", "P1"] },
-    { "id": "INF-O-03", "rda": "RdA1", "title": "Conceptos de solución, solución factible, solución óptima local y solución óptima global", "units": ["O1"], "classes": ["O1-3"], "practices": ["P-O1-3"], "evaluations": ["C1"] },
-    { "id": "INF-O-04", "rda": "RdA1", "title": "Ejemplos de modelos (operaciones, distribución, planificación, multiperíodo)", "units": ["O2"], "classes": ["O2-1", "O2-2", "O2-3"], "practices": ["P-O2-1", "P-O2-2", "P-O2-3"], "evaluations": ["C1", "P1"] },
-    { "id": "INF-O-05", "rda": "RdA2", "title": "Técnicas completas de resolución en PL: método gráfico", "units": ["O3"], "classes": ["O3-1", "O3-2"], "practices": ["P-O3-1", "P-O3-2"], "evaluations": ["C2", "P1"] },
-    { "id": "INF-O-06", "rda": "RdA2", "title": "Técnicas completas de resolución en PL: método simplex", "units": ["O4"], "classes": ["O4-1", "O4-2", "O4-3"], "practices": ["P-O4-1", "P-O4-2", "P-O4-3"], "evaluations": ["C2", "C3", "P1"] },
-    { "id": "INF-O-07", "rda": "RdA2", "title": "Programación lineal entera: método gráfico", "units": ["O6"], "classes": ["O6-1", "O6-2"], "practices": ["P-O6-1", "P-O6-2"], "evaluations": ["C4", "P2"] },
-    { "id": "INF-O-08", "rda": "RdA2", "title": "Programación lineal entera: técnica de ramificación y acotamiento (Branch & Bound)", "units": ["O7"], "classes": ["O7-1", "O7-2"], "practices": ["P-O7-1", "P-O7-2"], "evaluations": ["C4", "P2"] },
-    { "id": "INF-O-09", "rda": "RdA2", "title": "Técnicas de programación con restricciones (CP)", "units": ["O8"], "classes": ["O8-1", "O8-2"], "practices": ["P-O8-1", "P-O8-2"], "evaluations": ["C5", "P2"] },
-    { "id": "INF-O-10", "rda": "RdA3", "title": "Problemas especiales de PL y PLE: problema de transporte", "units": ["O9"], "classes": ["O9-1", "O9-2"], "practices": ["P-O9-1"], "evaluations": ["C6", "P3"] },
-    { "id": "INF-O-11", "rda": "RdA3", "title": "Problemas especiales de PL y PLE: problema de transbordo", "units": ["O9"], "classes": ["O9-2"], "practices": ["P-O9-2"], "evaluations": ["C6", "P3"] },
-    { "id": "INF-O-12", "rda": "RdA3", "title": "El problema de asignación", "units": ["O10"], "classes": ["O10-1"], "practices": ["P-O10-1"], "evaluations": ["C6", "P3"] },
-    { "id": "INF-O-13", "rda": "RdA3", "title": "El problema del vendedor viajero (TSP)", "units": ["O10"], "classes": ["O10-2"], "practices": ["P-O10-2"], "evaluations": ["C7", "P3"] },
-    { "id": "INF-O-14", "rda": "RdA3", "title": "Modelos y algoritmos específicos e implementación computacional para la toma de decisiones", "units": ["O11"], "classes": ["O11-1", "O11-2"], "practices": ["P-O11-1", "P-O11-2"], "evaluations": ["C7", "P1", "P2", "P3"] }
+    {
+      "id": "INF-O-01",
+      "rda": "RdA1",
+      "title": "Modelamiento: problemas de satisfacción de restricciones (CSP) y optimización con satisfacción de restricciones (COP)",
+      "units": [
+        "O1"
+      ],
+      "classes": [
+        "O1-2"
+      ],
+      "practices": [
+        "P-O1-2"
+      ],
+      "evaluations": [
+        "C1"
+      ]
+    },
+    {
+      "id": "INF-O-02",
+      "rda": "RdA1",
+      "title": "Conceptos de parámetros, variables, restricciones y función objetivo",
+      "units": [
+        "O1"
+      ],
+      "classes": [
+        "O1-1"
+      ],
+      "practices": [
+        "P-O1-1"
+      ],
+      "evaluations": [
+        "C1",
+        "P1"
+      ]
+    },
+    {
+      "id": "INF-O-03",
+      "rda": "RdA1",
+      "title": "Conceptos de solución, solución factible, solución óptima local y solución óptima global",
+      "units": [
+        "O1"
+      ],
+      "classes": [
+        "O1-3"
+      ],
+      "practices": [
+        "P-O1-3"
+      ],
+      "evaluations": [
+        "C1"
+      ]
+    },
+    {
+      "id": "INF-O-04",
+      "rda": "RdA1",
+      "title": "Ejemplos de modelos (operaciones, distribución, planificación, multiperíodo)",
+      "units": [
+        "O2"
+      ],
+      "classes": [
+        "O2-1",
+        "O2-2",
+        "O2-3"
+      ],
+      "practices": [
+        "P-O2-1",
+        "P-O2-2",
+        "P-O2-3"
+      ],
+      "evaluations": [
+        "C1",
+        "P1"
+      ]
+    },
+    {
+      "id": "INF-O-05",
+      "rda": "RdA2",
+      "title": "Técnicas completas de resolución en PL: método gráfico",
+      "units": [
+        "O3"
+      ],
+      "classes": [
+        "O3-1",
+        "O3-2"
+      ],
+      "practices": [
+        "P-O3-1",
+        "P-O3-2"
+      ],
+      "evaluations": [
+        "C2",
+        "P1"
+      ]
+    },
+    {
+      "id": "INF-O-06",
+      "rda": "RdA2",
+      "title": "Técnicas completas de resolución en PL: método simplex",
+      "units": [
+        "O4"
+      ],
+      "classes": [
+        "O4-1",
+        "O4-2",
+        "O4-3"
+      ],
+      "practices": [
+        "P-O4-1",
+        "P-O4-2",
+        "P-O4-3"
+      ],
+      "evaluations": [
+        "C2",
+        "C3",
+        "P1"
+      ]
+    },
+    {
+      "id": "INF-O-07",
+      "rda": "RdA2",
+      "title": "Programación lineal entera: método gráfico",
+      "units": [
+        "O6"
+      ],
+      "classes": [
+        "O6-1",
+        "O6-2"
+      ],
+      "practices": [
+        "P-O6-1",
+        "P-O6-2"
+      ],
+      "evaluations": [
+        "C4",
+        "P2"
+      ]
+    },
+    {
+      "id": "INF-O-08",
+      "rda": "RdA2",
+      "title": "Programación lineal entera: técnica de ramificación y acotamiento (Branch & Bound)",
+      "units": [
+        "O7"
+      ],
+      "classes": [
+        "O7-1",
+        "O7-2"
+      ],
+      "practices": [
+        "P-O7-1",
+        "P-O7-2"
+      ],
+      "evaluations": [
+        "C4",
+        "P2"
+      ]
+    },
+    {
+      "id": "INF-O-09",
+      "rda": "RdA2",
+      "title": "Técnicas de programación con restricciones (CP)",
+      "units": [
+        "O8"
+      ],
+      "classes": [
+        "O8-1",
+        "O8-2"
+      ],
+      "practices": [
+        "P-O8-1",
+        "P-O8-2"
+      ],
+      "evaluations": [
+        "C5",
+        "P2"
+      ]
+    },
+    {
+      "id": "INF-O-10",
+      "rda": "RdA3",
+      "title": "Problemas especiales de PL y PLE: problema de transporte",
+      "units": [
+        "O9"
+      ],
+      "classes": [
+        "O9-1",
+        "O9-2"
+      ],
+      "practices": [
+        "P-O9-1"
+      ],
+      "evaluations": [
+        "C6",
+        "P3"
+      ]
+    },
+    {
+      "id": "INF-O-11",
+      "rda": "RdA3",
+      "title": "Problemas especiales de PL y PLE: problema de transbordo",
+      "units": [
+        "O9"
+      ],
+      "classes": [
+        "O9-2"
+      ],
+      "practices": [
+        "P-O9-2"
+      ],
+      "evaluations": [
+        "C6",
+        "P3"
+      ]
+    },
+    {
+      "id": "INF-O-12",
+      "rda": "RdA3",
+      "title": "El problema de asignación",
+      "units": [
+        "O10"
+      ],
+      "classes": [
+        "O10-1"
+      ],
+      "practices": [
+        "P-O10-1"
+      ],
+      "evaluations": [
+        "C6",
+        "P3"
+      ]
+    },
+    {
+      "id": "INF-O-13",
+      "rda": "RdA3",
+      "title": "El problema del vendedor viajero (TSP)",
+      "units": [
+        "O10"
+      ],
+      "classes": [
+        "O10-2"
+      ],
+      "practices": [
+        "P-O10-2"
+      ],
+      "evaluations": [
+        "C7",
+        "P3"
+      ]
+    },
+    {
+      "id": "INF-O-14",
+      "rda": "RdA3",
+      "title": "Modelos y algoritmos específicos e implementación computacional para la toma de decisiones",
+      "units": [
+        "O11"
+      ],
+      "classes": [
+        "O11-1",
+        "O11-2"
+      ],
+      "practices": [
+        "P-O11-1",
+        "P-O11-2"
+      ],
+      "evaluations": [
+        "C7",
+        "P1",
+        "P2",
+        "P3"
+      ]
+    }
   ],
   "units": [
     {
@@ -79,7 +340,9 @@
           "title": "Sistemas lineales, matrices y pivoteo gaussiano",
           "officialIds": [],
           "objetivoVerificable": "Resolver un sistema de 3 ecuaciones lineales mediante operaciones elementales de fila identificando variables básicas y libres.",
-          "prerrequisitos": ["MAT061: matrices y sistemas lineales"],
+          "prerrequisitos": [
+            "MAT061: matrices y sistemas lineales"
+          ],
           "ejercicioComprobacion": "ej-opt-o0-1",
           "practica": "P-O0-1 (Ayudantía 1: pivoteo en Python)",
           "evaluacion": "Diagnóstico O0 (formativo)"
@@ -89,7 +352,10 @@
           "title": "Semiplanos, convexidad básica y grafos en Python",
           "officialIds": [],
           "objetivoVerificable": "Evaluar factibilidad de un punto frente a un conjunto de desigualdades lineales y representar una red dirigida como diccionario de adyacencia.",
-          "prerrequisitos": ["INF129: colecciones y funciones", "O0-1"],
+          "prerrequisitos": [
+            "INF129: colecciones y funciones",
+            "O0-1"
+          ],
           "ejercicioComprobacion": "ej-opt-o0-2",
           "practica": "P-O0-2 (Taller Python: verificador de restricciones)",
           "evaluacion": "Diagnóstico O0 (formativo)"
@@ -104,10 +370,15 @@
       "classes": [
         {
           "id": "O1-1",
-          "title": "Anatomía del modelo: parámetros, variables, restricciones y función objetivo",
-          "officialIds": ["INF-O-02"],
+          "title": "Del encargo al modelo",
+          "officialIds": [
+            "INF-O-02"
+          ],
           "objetivoVerificable": "Distinguir parámetros de entrada, variables de decisión, restricciones y función objetivo en un enunciado de ruteo o manufactura.",
-          "prerrequisitos": ["O0-1", "O0-2"],
+          "prerrequisitos": [
+            "O0-1",
+            "O0-2"
+          ],
           "ejercicioComprobacion": "ej-opt-o1-1",
           "practica": "P-O1-1 (Descomposición de enunciados de ingeniería)",
           "evaluacion": "C1, P1"
@@ -115,9 +386,13 @@
         {
           "id": "O1-2",
           "title": "Problemas CSP vs. problemas COP",
-          "officialIds": ["INF-O-01"],
+          "officialIds": [
+            "INF-O-01"
+          ],
           "objetivoVerificable": "Clasificar y formular un problema de asignación de frecuencias o turnos como CSP y extenderlo a COP agregando una métrica objetivo.",
-          "prerrequisitos": ["O1-1"],
+          "prerrequisitos": [
+            "O1-1"
+          ],
           "ejercicioComprobacion": "ej-opt-o1-2",
           "practica": "P-O1-2 (De CSP a COP en telecomunicaciones)",
           "evaluacion": "C1"
@@ -125,9 +400,13 @@
         {
           "id": "O1-3",
           "title": "Factibilidad, óptimo local y óptimo global",
-          "officialIds": ["INF-O-03"],
+          "officialIds": [
+            "INF-O-03"
+          ],
           "objetivoVerificable": "Identificar soluciones infactibles, factibles subóptimas, óptimos locales y globales sobre un dominio dado.",
-          "prerrequisitos": ["O1-1"],
+          "prerrequisitos": [
+            "O1-1"
+          ],
           "ejercicioComprobacion": "ej-opt-o1-3",
           "practica": "P-O1-3 (Exploración de paisaje objetivo)",
           "evaluacion": "C1"
@@ -143,9 +422,14 @@
         {
           "id": "O2-1",
           "title": "Modelos de mezcla, capacidad y planificación de actividades",
-          "officialIds": ["INF-O-04"],
+          "officialIds": [
+            "INF-O-04"
+          ],
           "objetivoVerificable": "Formular un modelo lineal completo de planificación de servidores o mezcla de producción respetando cotas de capacidad.",
-          "prerrequisitos": ["O1-1", "O1-3"],
+          "prerrequisitos": [
+            "O1-1",
+            "O1-3"
+          ],
           "ejercicioComprobacion": "ej-opt-o2-1",
           "practica": "P-O2-1 (Modelamiento de capacidad en centro de datos)",
           "evaluacion": "C1, P1"
@@ -153,9 +437,13 @@
         {
           "id": "O2-2",
           "title": "Modelos de distribución y sistemas multiperíodo",
-          "officialIds": ["INF-O-04"],
+          "officialIds": [
+            "INF-O-04"
+          ],
           "objetivoVerificable": "Escribir ecuaciones de conservación de inventario entre períodos t y t+1 con costos de producción, almacenamiento y demanda.",
-          "prerrequisitos": ["O2-1"],
+          "prerrequisitos": [
+            "O2-1"
+          ],
           "ejercicioComprobacion": "ej-opt-o2-2",
           "practica": "P-O2-2 (Planificación energética/logística a 4 períodos)",
           "evaluacion": "C1, P1"
@@ -163,9 +451,14 @@
         {
           "id": "O2-3",
           "title": "Consistencia dimensional y suficiencia de datos",
-          "officialIds": ["INF-O-04", "INF-O-14"],
+          "officialIds": [
+            "INF-O-04",
+            "INF-O-14"
+          ],
           "objetivoVerificable": "Detectar inconsistencias de unidades o datos faltantes que invalidan o dejan subdeterminado un modelo antes de resolverlo.",
-          "prerrequisitos": ["O2-2"],
+          "prerrequisitos": [
+            "O2-2"
+          ],
           "ejercicioComprobacion": "ej-opt-o2-3",
           "practica": "P-O2-3 (Auditoría de modelos con datos incompletos)",
           "evaluacion": "C1, P1"
@@ -181,9 +474,14 @@
         {
           "id": "O3-1",
           "title": "Región factible poliedral y rectas de nivel",
-          "officialIds": ["INF-O-05"],
+          "officialIds": [
+            "INF-O-05"
+          ],
           "objetivoVerificable": "Trazar la región factible de un PL en 2 variables, calcular sus vértices y determinar el óptimo mediante rectas de isoutilidad.",
-          "prerrequisitos": ["O0-2", "O2-1"],
+          "prerrequisitos": [
+            "O0-2",
+            "O2-1"
+          ],
           "ejercicioComprobacion": "ej-opt-o3-1",
           "practica": "P-O3-1 (Gráfico interactivo de semiplanos)",
           "evaluacion": "C2, P1"
@@ -191,9 +489,13 @@
         {
           "id": "O3-2",
           "title": "Casos especiales en PL: múltiples óptimos, infactibilidad y no acotación",
-          "officialIds": ["INF-O-05"],
+          "officialIds": [
+            "INF-O-05"
+          ],
           "objetivoVerificable": "Diagnosticar geométricamente si un modelo PL es infactible, no acotado o posee infinitas soluciones óptimas en una arista.",
-          "prerrequisitos": ["O3-1"],
+          "prerrequisitos": [
+            "O3-1"
+          ],
           "ejercicioComprobacion": "ej-opt-o3-2",
           "practica": "P-O3-2 (Diagnóstico de anomalías en 2D)",
           "evaluacion": "C2"
@@ -204,14 +506,22 @@
       "id": "O4",
       "title": "Programación Lineal: Método Simplex",
       "category": "oficial",
-      "weeks": [5, 6],
+      "weeks": [
+        5,
+        6
+      ],
       "classes": [
         {
           "id": "O4-1",
           "title": "Forma estándar, holguras y soluciones básicas factibles",
-          "officialIds": ["INF-O-06"],
+          "officialIds": [
+            "INF-O-06"
+          ],
           "objetivoVerificable": "Convertir un modelo PL general a forma estándar y enumerar las variables básicas y no básicas de una base inicial.",
-          "prerrequisitos": ["O0-1", "O3-1"],
+          "prerrequisitos": [
+            "O0-1",
+            "O3-1"
+          ],
           "ejercicioComprobacion": "ej-opt-o4-1",
           "practica": "P-O4-1 (Estandarización de modelos)",
           "evaluacion": "C2, P1"
@@ -219,9 +529,13 @@
         {
           "id": "O4-2",
           "title": "Simplex tabular: costos reducidos, razón mínima y pivoteo",
-          "officialIds": ["INF-O-06"],
+          "officialIds": [
+            "INF-O-06"
+          ],
           "objetivoVerificable": "Ejecutar iteraciones completas de tabla Simplex seleccionando variable entrante, prueba de razón mínima y actualizando la base hasta optimalidad.",
-          "prerrequisitos": ["O4-1"],
+          "prerrequisitos": [
+            "O4-1"
+          ],
           "ejercicioComprobacion": "ej-opt-o4-2",
           "practica": "P-O4-2 (Traza paso a paso de tabla Simplex)",
           "evaluacion": "C2, C3, P1"
@@ -229,9 +543,13 @@
         {
           "id": "O4-3",
           "title": "Variables artificiales (Dos Fases) y degeneración",
-          "officialIds": ["INF-O-06"],
+          "officialIds": [
+            "INF-O-06"
+          ],
           "objetivoVerificable": "Resolver un PL con restricciones >= o = mediante el método de Dos Fases y detectar infactibilidad o degeneración.",
-          "prerrequisitos": ["O4-2"],
+          "prerrequisitos": [
+            "O4-2"
+          ],
           "ejercicioComprobacion": "ej-opt-o4-3",
           "practica": "P-O4-3 (Dos Fases en Python/tabla)",
           "evaluacion": "C3, P1"
@@ -249,7 +567,9 @@
           "title": "Problema dual y precios sombra",
           "officialIds": [],
           "objetivoVerificable": "Construir el dual de un PL primal e interpretar económicamente el precio sombra de una restricción activa.",
-          "prerrequisitos": ["O4-2"],
+          "prerrequisitos": [
+            "O4-2"
+          ],
           "ejercicioComprobacion": "ej-opt-o5-1",
           "practica": "P-O5-1 (Valoración marginal de ancho de banda)",
           "evaluacion": "C3 (bono / extensión), P1"
@@ -259,7 +579,9 @@
           "title": "Sensibilidad en coeficientes objetivo y recursos",
           "officialIds": [],
           "objetivoVerificable": "Calcular intervalos de variación de un lado derecho o costo objetivo sin perder la base óptima actual.",
-          "prerrequisitos": ["O5-1"],
+          "prerrequisitos": [
+            "O5-1"
+          ],
           "ejercicioComprobacion": "ej-opt-o5-2",
           "practica": "P-O5-2 (Informe de sensibilidad)",
           "evaluacion": "P1"
@@ -275,9 +597,14 @@
         {
           "id": "O6-1",
           "title": "Variables enteras, binarias y restricciones lógicas",
-          "officialIds": ["INF-O-07"],
+          "officialIds": [
+            "INF-O-07"
+          ],
           "objetivoVerificable": "Modelar decisiones sí/no, costos fijos (Big-M) y exclusión mutua usando variables binarias.",
-          "prerrequisitos": ["O2-1", "O4-1"],
+          "prerrequisitos": [
+            "O2-1",
+            "O4-1"
+          ],
           "ejercicioComprobacion": "ej-opt-o6-1",
           "practica": "P-O6-1 (Selección de antenas con costo fijo)",
           "evaluacion": "C4, P2"
@@ -285,9 +612,14 @@
         {
           "id": "O6-2",
           "title": "Método gráfico en PLE y trampa del redondeo",
-          "officialIds": ["INF-O-07"],
+          "officialIds": [
+            "INF-O-07"
+          ],
           "objetivoVerificable": "Resolver un PLE de 2 variables sobre la retícula entera y demostrar mediante contraejemplo cuándo el redondeo de la relajación lineal falla.",
-          "prerrequisitos": ["O3-1", "O6-1"],
+          "prerrequisitos": [
+            "O3-1",
+            "O6-1"
+          ],
           "ejercicioComprobacion": "ej-opt-o6-2",
           "practica": "P-O6-2 (Retícula entera vs. poliedro relajado)",
           "evaluacion": "C4, P2"
@@ -298,14 +630,22 @@
       "id": "O7",
       "title": "Programación Lineal Entera: Ramificación y Acotamiento (Branch & Bound)",
       "category": "oficial",
-      "weeks": [9, 10],
+      "weeks": [
+        9,
+        10
+      ],
       "classes": [
         {
           "id": "O7-1",
           "title": "Árbol de ramificación, relajación y reglas de poda",
-          "officialIds": ["INF-O-08"],
+          "officialIds": [
+            "INF-O-08"
+          ],
           "objetivoVerificable": "Construir el árbol completo de Branch & Bound para un PLE pequeño justificando cada poda por cota, infactibilidad o integralidad.",
-          "prerrequisitos": ["O4-2", "O6-2"],
+          "prerrequisitos": [
+            "O4-2",
+            "O6-2"
+          ],
           "ejercicioComprobacion": "ej-opt-o7-1",
           "practica": "P-O7-1 (Trazador de árbol B&B)",
           "evaluacion": "C4, P2"
@@ -313,9 +653,13 @@
         {
           "id": "O7-2",
           "title": "Estrategias de búsqueda y brecha de optimalidad (MIP Gap)",
-          "officialIds": ["INF-O-08"],
+          "officialIds": [
+            "INF-O-08"
+          ],
           "objetivoVerificable": "Calcular el gap relativo entre cota dual y mejor solución incumbente y comparar búsqueda por mejor cota vs. profundidad.",
-          "prerrequisitos": ["O7-1"],
+          "prerrequisitos": [
+            "O7-1"
+          ],
           "ejercicioComprobacion": "ej-opt-o7-2",
           "practica": "P-O7-2 (Análisis de gap en instancias medianas)",
           "evaluacion": "C4, P2"
@@ -331,9 +675,13 @@
         {
           "id": "O8-1",
           "title": "Dominios finitos, restricciones globales y propagación",
-          "officialIds": ["INF-O-09"],
+          "officialIds": [
+            "INF-O-09"
+          ],
           "objetivoVerificable": "Reducir iterativamente los dominios de un problema de horarios o asignación de canales mediante propagación de restricciones binarias y all-different.",
-          "prerrequisitos": ["O1-2"],
+          "prerrequisitos": [
+            "O1-2"
+          ],
           "ejercicioComprobacion": "ej-opt-o8-1",
           "practica": "P-O8-1 (Propagador de horarios en Python)",
           "evaluacion": "C5, P2"
@@ -341,9 +689,13 @@
         {
           "id": "O8-2",
           "title": "Consistencia de arco (AC-3) y backtracking con MRV",
-          "officialIds": ["INF-O-09"],
+          "officialIds": [
+            "INF-O-09"
+          ],
           "objetivoVerificable": "Aplicar AC-3 sobre un grafo de restricciones y ejecutar backtracking con heurística MRV (mínimos valores restantes).",
-          "prerrequisitos": ["O8-1"],
+          "prerrequisitos": [
+            "O8-1"
+          ],
           "ejercicioComprobacion": "ej-opt-o8-2",
           "practica": "P-O8-2 (Implementación de AC-3 + búsqueda)",
           "evaluacion": "C5, P2"
@@ -354,14 +706,22 @@
       "id": "O9",
       "title": "Problemas Especiales: Transporte y Transbordo",
       "category": "oficial",
-      "weeks": [12, 13],
+      "weeks": [
+        12,
+        13
+      ],
       "classes": [
         {
           "id": "O9-1",
           "title": "Problema de transporte y soluciones iniciales (Vogel)",
-          "officialIds": ["INF-O-10"],
+          "officialIds": [
+            "INF-O-10"
+          ],
           "objetivoVerificable": "Formular un modelo de transporte balanceado (o con nodo ficticio) y obtener una solución básica inicial con el método de aproximación de Vogel.",
-          "prerrequisitos": ["O2-2", "O4-1"],
+          "prerrequisitos": [
+            "O2-2",
+            "O4-1"
+          ],
           "ejercicioComprobacion": "ej-opt-o9-1",
           "practica": "P-O9-1 (Tabla de transporte logística)",
           "evaluacion": "C6, P3"
@@ -369,9 +729,14 @@
         {
           "id": "O9-2",
           "title": "Optimalidad en transporte (MODI) y modelo de transbordo",
-          "officialIds": ["INF-O-10", "INF-O-11"],
+          "officialIds": [
+            "INF-O-10",
+            "INF-O-11"
+          ],
           "objetivoVerificable": "Verificar optimalidad mediante multiplicadores u-v (MODI) y formular un problema de transbordo con nodos intermedios capacitados.",
-          "prerrequisitos": ["O9-1"],
+          "prerrequisitos": [
+            "O9-1"
+          ],
           "ejercicioComprobacion": "ej-opt-o9-2",
           "practica": "P-O9-2 (Red logística con centros de transbordo)",
           "evaluacion": "C6, P3"
@@ -387,9 +752,13 @@
         {
           "id": "O10-1",
           "title": "Problema de asignación y algoritmo Húngaro",
-          "officialIds": ["INF-O-12"],
+          "officialIds": [
+            "INF-O-12"
+          ],
           "objetivoVerificable": "Resolver una matriz de costos de asignación N×N mediante reducción por filas/columnas y cobertura mínima de ceros (Húngaro).",
-          "prerrequisitos": ["O9-1"],
+          "prerrequisitos": [
+            "O9-1"
+          ],
           "ejercicioComprobacion": "ej-opt-o10-1",
           "practica": "P-O10-1 (Asignación de tareas a microservicios)",
           "evaluacion": "C6, P3"
@@ -397,9 +766,14 @@
         {
           "id": "O10-2",
           "title": "Problema del Vendedor Viajero (TSP) y eliminación de subtours",
-          "officialIds": ["INF-O-13"],
+          "officialIds": [
+            "INF-O-13"
+          ],
           "objetivoVerificable": "Formular el TSP simétrico/asimétrico como PLE con restricciones de eliminación de subtours (MTZ) y detectar subtours en una relajación.",
-          "prerrequisitos": ["O7-1", "O10-1"],
+          "prerrequisitos": [
+            "O7-1",
+            "O10-1"
+          ],
           "ejercicioComprobacion": "ej-opt-o10-2",
           "practica": "P-O10-2 (Ruteo de reparto urbano sin subtours)",
           "evaluacion": "C7, P3"
@@ -415,9 +789,14 @@
         {
           "id": "O11-1",
           "title": "Implementación de PL y PLE en Python (linprog / milp)",
-          "officialIds": ["INF-O-14"],
+          "officialIds": [
+            "INF-O-14"
+          ],
           "objetivoVerificable": "Codificar un modelo de transporte/asignación/PLE en Python, resolverlo con scipy.optimize y verificar factibilidad y estado de convergencia.",
-          "prerrequisitos": ["O9-2", "O10-2"],
+          "prerrequisitos": [
+            "O9-2",
+            "O10-2"
+          ],
           "ejercicioComprobacion": "ej-opt-o11-1",
           "practica": "P-O11-1 (Solver Python en navegador)",
           "evaluacion": "C7, P3"
@@ -425,9 +804,13 @@
         {
           "id": "O11-2",
           "title": "Algoritmos específicos de redes y análisis para toma de decisiones",
-          "officialIds": ["INF-O-14"],
+          "officialIds": [
+            "INF-O-14"
+          ],
           "objetivoVerificable": "Aplicar ruta más corta / flujo máximo o heurística constructiva de TSP e interpretar calidad y suficiencia de los datos del reporte.",
-          "prerrequisitos": ["O11-1"],
+          "prerrequisitos": [
+            "O11-1"
+          ],
           "ejercicioComprobacion": "ej-opt-o11-2",
           "practica": "P-O11-2 (Comparativa exacta vs. heurística)",
           "evaluacion": "C7, P3"
@@ -438,14 +821,20 @@
       "id": "O12",
       "title": "Extensiones: Optimización No Lineal y Metaheurísticas",
       "category": "extension",
-      "weeks": [16, 17],
+      "weeks": [
+        16,
+        17
+      ],
       "classes": [
         {
           "id": "O12-1",
           "title": "Optimización no lineal y descenso de gradiente",
           "officialIds": [],
           "objetivoVerificable": "Ejecutar 3 pasos de descenso de gradiente sobre una función cuadrática convexa y contrastar con óptimos locales no convexos.",
-          "prerrequisitos": ["O1-3", "O11-1"],
+          "prerrequisitos": [
+            "O1-3",
+            "O11-1"
+          ],
           "ejercicioComprobacion": "ej-opt-o12-1",
           "practica": "P-O12-1 (Explorador de descenso de gradiente)",
           "evaluacion": "Formativa / extensión"
@@ -455,7 +844,10 @@
           "title": "Búsqueda local 2-opt y recocido simulado para TSP",
           "officialIds": [],
           "objetivoVerificable": "Mejorar un tour TSP mediante intercambios 2-opt y medir la brecha frente a la cota entera obtenida en O10-2.",
-          "prerrequisitos": ["O10-2", "O11-2"],
+          "prerrequisitos": [
+            "O10-2",
+            "O11-2"
+          ],
           "ejercicioComprobacion": "ej-opt-o12-2",
           "practica": "P-O12-2 (2-opt en instancias de 20+ nodos)",
           "evaluacion": "P3 (sección comparativa)"
@@ -464,38 +856,227 @@
     }
   ],
   "weeklyRoute": [
-    { "week": 1, "units": ["O0"], "focus": "Nivelación INF129 + MAT061 (pivoteo, semiplanos, grafos en Python)", "evaluations": ["Diagnóstico O0"] },
-    { "week": 2, "units": ["O1"], "focus": "Modelamiento: parámetros, variables, restricciones, objetivo, CSP/COP, óptimo local/global", "evaluations": [] },
-    { "week": 3, "units": ["O2"], "focus": "Modelos de operaciones, distribución, sistemas multiperíodo y calidad de datos", "evaluations": ["C1 (Fin O1–O2)"] },
-    { "week": 4, "units": ["O3"], "focus": "PL Método Gráfico y casos especiales (infactible, no acotado, múltiples óptimos)", "evaluations": [] },
-    { "week": 5, "units": ["O4"], "focus": "PL Forma estándar y Simplex tabular", "evaluations": ["C2 (O3 + O4-1/O4-2)"] },
-    { "week": 6, "units": ["O4"], "focus": "Simplex Dos Fases y degeneración", "evaluations": [] },
-    { "week": 7, "units": ["O5"], "focus": "Extensión: Dualidad, precios sombra y sensibilidad", "evaluations": ["C3 (O4-3 + O5)", "Entrega P1 (Modelamiento y PL)"] },
-    { "week": 8, "units": ["O6"], "focus": "PLE: Variables binarias, lógica Big-M, método gráfico y relajación", "evaluations": [] },
-    { "week": 9, "units": ["O7"], "focus": "PLE: Ramificación y acotamiento (Branch & Bound)", "evaluations": [] },
-    { "week": 10, "units": ["O7"], "focus": "Estrategias B&B y brecha de optimalidad", "evaluations": ["C4 (O6–O7)"] },
-    { "week": 11, "units": ["O8"], "focus": "Programación con Restricciones (CP): propagación, AC-3, backtracking MRV", "evaluations": ["C5 (O8)", "Entrega P2 (PLE y CP)"] },
-    { "week": 12, "units": ["O9"], "focus": "Problema de Transporte: balance, Vogel", "evaluations": [] },
-    { "week": 13, "units": ["O9"], "focus": "MODI y Problema de Transbordo", "evaluations": ["C6 (O9 + O10-1)"] },
-    { "week": 14, "units": ["O10"], "focus": "Asignación (Húngaro) y Vendedor Viajero (TSP con MTZ)", "evaluations": [] },
-    { "week": 15, "units": ["O11"], "focus": "Implementación computacional en Python (scipy.optimize) y algoritmos de redes", "evaluations": ["C7 (O10-2 + O11)"] },
-    { "week": 16, "units": ["O12"], "focus": "Extensión: No lineal (gradiente) y 2-opt para TSP", "evaluations": [] },
-    { "week": 17, "units": ["O12"], "focus": "Cierre integrador, defensa de proyecto y recuperación", "evaluations": ["Entrega P3 (Redes, TSP y Solver Python)"] }
+    {
+      "week": 1,
+      "units": [
+        "O0"
+      ],
+      "focus": "Nivelación INF129 + MAT061 (pivoteo, semiplanos, grafos en Python)",
+      "evaluations": [
+        "Diagnóstico O0"
+      ]
+    },
+    {
+      "week": 2,
+      "units": [
+        "O1"
+      ],
+      "focus": "Modelamiento: parámetros, variables, restricciones, objetivo, CSP/COP, óptimo local/global",
+      "evaluations": []
+    },
+    {
+      "week": 3,
+      "units": [
+        "O2"
+      ],
+      "focus": "Modelos de operaciones, distribución, sistemas multiperíodo y calidad de datos",
+      "evaluations": [
+        "C1 (Fin O1–O2)"
+      ]
+    },
+    {
+      "week": 4,
+      "units": [
+        "O3"
+      ],
+      "focus": "PL Método Gráfico y casos especiales (infactible, no acotado, múltiples óptimos)",
+      "evaluations": []
+    },
+    {
+      "week": 5,
+      "units": [
+        "O4"
+      ],
+      "focus": "PL Forma estándar y Simplex tabular",
+      "evaluations": [
+        "C2 (O3 + O4-1/O4-2)"
+      ]
+    },
+    {
+      "week": 6,
+      "units": [
+        "O4"
+      ],
+      "focus": "Simplex Dos Fases y degeneración",
+      "evaluations": []
+    },
+    {
+      "week": 7,
+      "units": [
+        "O5"
+      ],
+      "focus": "Extensión: Dualidad, precios sombra y sensibilidad",
+      "evaluations": [
+        "C3 (O4-3 + O5)",
+        "Entrega P1 (Modelamiento y PL)"
+      ]
+    },
+    {
+      "week": 8,
+      "units": [
+        "O6"
+      ],
+      "focus": "PLE: Variables binarias, lógica Big-M, método gráfico y relajación",
+      "evaluations": []
+    },
+    {
+      "week": 9,
+      "units": [
+        "O7"
+      ],
+      "focus": "PLE: Ramificación y acotamiento (Branch & Bound)",
+      "evaluations": []
+    },
+    {
+      "week": 10,
+      "units": [
+        "O7"
+      ],
+      "focus": "Estrategias B&B y brecha de optimalidad",
+      "evaluations": [
+        "C4 (O6–O7)"
+      ]
+    },
+    {
+      "week": 11,
+      "units": [
+        "O8"
+      ],
+      "focus": "Programación con Restricciones (CP): propagación, AC-3, backtracking MRV",
+      "evaluations": [
+        "C5 (O8)",
+        "Entrega P2 (PLE y CP)"
+      ]
+    },
+    {
+      "week": 12,
+      "units": [
+        "O9"
+      ],
+      "focus": "Problema de Transporte: balance, Vogel",
+      "evaluations": []
+    },
+    {
+      "week": 13,
+      "units": [
+        "O9"
+      ],
+      "focus": "MODI y Problema de Transbordo",
+      "evaluations": [
+        "C6 (O9 + O10-1)"
+      ]
+    },
+    {
+      "week": 14,
+      "units": [
+        "O10"
+      ],
+      "focus": "Asignación (Húngaro) y Vendedor Viajero (TSP con MTZ)",
+      "evaluations": []
+    },
+    {
+      "week": 15,
+      "units": [
+        "O11"
+      ],
+      "focus": "Implementación computacional en Python (scipy.optimize) y algoritmos de redes",
+      "evaluations": [
+        "C7 (O10-2 + O11)"
+      ]
+    },
+    {
+      "week": 16,
+      "units": [
+        "O12"
+      ],
+      "focus": "Extensión: No lineal (gradiente) y 2-opt para TSP",
+      "evaluations": []
+    },
+    {
+      "week": 17,
+      "units": [
+        "O12"
+      ],
+      "focus": "Cierre integrador, defensa de proyecto y recuperación",
+      "evaluations": [
+        "Entrega P3 (Redes, TSP y Solver Python)"
+      ]
+    }
   ],
   "assessments": {
     "controls": [
-      { "id": "C1", "week": 3, "weight": "7.14%", "scope": "O1–O2 (Modelamiento, CSP/COP, multiperíodo)" },
-      { "id": "C2", "week": 5, "weight": "7.14%", "scope": "O3 + O4-1/O4-2 (Gráfico PL y Simplex básico)" },
-      { "id": "C3", "week": 7, "weight": "7.14%", "scope": "O4-3 + O5 (Dos Fases y precios sombra)" },
-      { "id": "C4", "week": 10, "weight": "7.14%", "scope": "O6–O7 (PLE gráfico y Branch & Bound)" },
-      { "id": "C5", "week": 11, "weight": "7.14%", "scope": "O8 (Programación con Restricciones / AC-3)" },
-      { "id": "C6", "week": 13, "weight": "7.14%", "scope": "O9 + O10-1 (Transporte, Transbordo y Asignación)" },
-      { "id": "C7", "week": 15, "weight": "7.14%", "scope": "O10-2 + O11 (TSP y Solver computacional)" }
+      {
+        "id": "C1",
+        "week": 3,
+        "weight": "7.14%",
+        "scope": "O1–O2 (Modelamiento, CSP/COP, multiperíodo)"
+      },
+      {
+        "id": "C2",
+        "week": 5,
+        "weight": "7.14%",
+        "scope": "O3 + O4-1/O4-2 (Gráfico PL y Simplex básico)"
+      },
+      {
+        "id": "C3",
+        "week": 7,
+        "weight": "7.14%",
+        "scope": "O4-3 + O5 (Dos Fases y precios sombra)"
+      },
+      {
+        "id": "C4",
+        "week": 10,
+        "weight": "7.14%",
+        "scope": "O6–O7 (PLE gráfico y Branch & Bound)"
+      },
+      {
+        "id": "C5",
+        "week": 11,
+        "weight": "7.14%",
+        "scope": "O8 (Programación con Restricciones / AC-3)"
+      },
+      {
+        "id": "C6",
+        "week": 13,
+        "weight": "7.14%",
+        "scope": "O9 + O10-1 (Transporte, Transbordo y Asignación)"
+      },
+      {
+        "id": "C7",
+        "week": 15,
+        "weight": "7.14%",
+        "scope": "O10-2 + O11 (TSP y Solver computacional)"
+      }
     ],
     "projects": [
-      { "id": "P1", "week": 7, "weight": "16.67%", "scope": "Modelamiento operativo multiperíodo, PL gráfico/Simplex e informe de sensibilidad" },
-      { "id": "P2", "week": 11, "weight": "16.67%", "scope": "Planificación entera (PLE + Branch & Bound) y calendarización con CP" },
-      { "id": "P3", "week": 17, "weight": "16.67%", "scope": "Red de transporte/transbordo, asignación, ruteo TSP e implementación Python reproducible" }
+      {
+        "id": "P1",
+        "week": 7,
+        "weight": "16.67%",
+        "scope": "Modelamiento operativo multiperíodo, PL gráfico/Simplex e informe de sensibilidad"
+      },
+      {
+        "id": "P2",
+        "week": 11,
+        "weight": "16.67%",
+        "scope": "Planificación entera (PLE + Branch & Bound) y calendarización con CP"
+      },
+      {
+        "id": "P3",
+        "week": 17,
+        "weight": "16.67%",
+        "scope": "Red de transporte/transbordo, asignación, ruteo TSP e implementación Python reproducible"
+      }
     ]
   }
 }

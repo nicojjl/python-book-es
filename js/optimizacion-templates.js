@@ -278,6 +278,15 @@
           title: `Visualización · ${lesson.code}`,
           summary: `Espacio visual para explorar ${lesson.rawTitle}.`,
         };
+        if (viz.interactiveMountId) {
+          return html`
+            <section class="opt-meta-card opt-block opt-block-visualizacion" data-opt-section="visualizacion">
+              <h2>${viz.title || "Visualización interactiva"}</h2>
+              ${viz.summary ? html`<p>${viz.summary}</p>` : ""}
+              <div id="${viz.interactiveMountId}" class="opt-interactive-mount"></div>
+            </section>
+          `;
+        }
         return html`
           <section class="opt-block opt-block-visualizacion ${layoutMode === "grafico" ? "opt-focus-primary" : ""}" data-opt-section="visualizacion">
             ${viz.tableau ? renderSimplexTableau(html, viz.tableau) : renderGraphStage(html, raw, viz)}
@@ -293,11 +302,20 @@
           <section class="opt-meta-card opt-block opt-block-practica" data-opt-section="practicaGuiada">
             <h2>Práctica guiada</h2>
             <p>${g.prompt}</p>
+            ${g.interactiveMountId ? html`<div id="${g.interactiveMountId}" class="opt-interactive-mount"></div>` : ""}
             ${g.hint ? html`<details class="opt-hint-details"><summary>Ver pista</summary><p>${g.hint}</p></details>` : ""}
           </section>
         `;
       },
       ejerciciosAutonomos: () => {
+        if (spec.ejerciciosMountId) {
+          return html`
+            <section class="opt-meta-card opt-block opt-block-autonomos" data-opt-section="ejerciciosAutonomos">
+              <h2>Ejercicios autónomos</h2>
+              <div id="${spec.ejerciciosMountId}" class="opt-interactive-mount"></div>
+            </section>
+          `;
+        }
         const items = Array.isArray(spec.ejerciciosAutonomos) && spec.ejerciciosAutonomos.length
           ? spec.ejerciciosAutonomos
           : [{ id: lesson.ejercicioComprobacion, prompt: lesson.objetivoVerificable }];
@@ -322,8 +340,10 @@
             ];
         return html`
           <section class="callout opt-block opt-block-resumen" data-opt-section="resumen">
-            <div class="callout-title">Resumen de la clase</div>
+            <div class="callout-title">Resumen y cierre</div>
             <ul>${points.map((pt) => html`<li>${pt}</li>`)}</ul>
+            ${spec.cierre ? html`<p class="opt-cierre-note">${spec.cierre}</p>` : ""}
+            ${spec.nextLesson ? html`<p><a href="#${spec.nextLesson.id}" class="code-btn opt-primary-btn">${spec.nextLesson.label}</a></p>` : ""}
           </section>
         `;
       },
@@ -335,8 +355,6 @@
         return typeof blocks[key] === "function";
       })
       .map((key) => blocks[key]());
-
-    const prereqs = (lesson.prerrequisitos || []).map((p) => html`<li>${p}</li>`);
 
     return html`
       <article class="opt-lesson-shell opt-layout-${layoutMode}">
@@ -356,7 +374,6 @@
         <div class="opt-sections-flow">
           ${renderedSections}
         </div>
-        ${prereqs.length ? html`<aside class="opt-meta-card opt-prereq-box"><h2>Dependencias de ruta</h2><ul>${prereqs}</ul></aside>` : ""}
       </article>
     `;
   }

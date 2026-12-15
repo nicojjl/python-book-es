@@ -2497,3 +2497,107 @@ main:has(.welcome-page) > :is(.chapter-actions, .chapter-pager) { display: none;
     font-size: 0.84rem;
   }
 }
+
+/* === Animación y ejercicios de Optimización O1-1 === */
+.opt-anim-box,
+.opt-ex-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.opt-anim-tabs,
+.opt-anim-controls,
+.opt-guided-actions,
+.opt-ex3-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.opt-anim-tab.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff !important;
+}
+
+.opt-anim-stage {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.opt-anim-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.85rem;
+}
+
+.opt-anim-arrow {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-align: center;
+}
+
+.opt-ex-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.opt-ex-card h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.opt-ex-options,
+.opt-ex2-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.opt-ex-options label,
+.opt-ex2-grid label,
+.opt-ex3-inputs label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.opt-feedback {
+  margin: 0.25rem 0 0;
+  font-weight: 600;
+  min-height: 1.2em;
+}
+
+.opt-feedback[data-state="ok"] {
+  color: var(--viz-add);
+}
+
+.opt-feedback[data-state="err"] {
+  color: var(--accent);
+}
+
+.opt-cierre-note {
+  margin-top: 0.65rem;
+  font-weight: 500;
+}
+
+@media (max-width: 640px) {
+  .opt-anim-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .opt-anim-arrow {
+    transform: rotate(90deg);
+  }
+}

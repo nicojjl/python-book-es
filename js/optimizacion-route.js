@@ -237,8 +237,9 @@
 
   function renderLesson(catalog, lesson) {
     const { els } = PyBook._ctx;
-    const spec = defaultSpecForLesson(lesson);
+    const spec = (PyBook.optLessonSpecs && PyBook.optLessonSpecs[lesson.id]) || defaultSpecForLesson(lesson);
     PyBook.setSafeHtml(els.article, PyBook.optTemplates.renderLesson(catalog, lesson, spec));
+    if (typeof spec.mount === "function") spec.mount(els.article);
   }
 
   function renderAssessment(catalog, item) {

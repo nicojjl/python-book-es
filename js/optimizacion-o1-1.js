@@ -1,0 +1,376 @@
+(function () {
+  "use strict";
+
+  const PyBook = (window.PyBook = window.PyBook || {});
+  PyBook.optLessonSpecs = PyBook.optLessonSpecs || {};
+
+  const ANIM_STEPS = [
+    {
+      id: "datos",
+      label: "1. Parámetros y unidades",
+      phrase: "«100 kWh eléctricos/sem (4 kWh/h GPU, 2 kWh/h FPGA); 90 min de calibración (2 min/h GPU, 3 min/h FPGA); mínimo 5 h FPGA; rendimiento 50 pts/h GPU y 40 pts/h FPGA.»",
+      math: "c = (50, 40) [pts/h] · b = (100 [kWh], 90 [min], 5 [h])",
+      check: "Cada dato fijo tiene magnitud y unidad explícita antes de escribir ecuaciones.",
+    },
+    {
+      id: "variables",
+      label: "2. Variables y dominio",
+      phrase: "«¿Cuántas horas semanales asignar a nodos GPU y cuántas a nodos FPGA?»",
+      math: "x1 >= 0 [h GPU/sem],   x2 >= 0 [h FPGA/sem]   (dominio continuo no negativo)",
+      check: "Las variables representan decisiones bajo nuestro control; horas negativas carecen de sentido físico.",
+    },
+    {
+      id: "restricciones",
+      label: "3. Restricciones y desigualdades",
+      phrase: "«Sin superar 100 kWh ni 90 min de calibración, asegurando al menos 5 h de FPGA.»",
+      math: "4 x1 + 2 x2 <= 100  [kWh]\n2 x1 + 3 x2 <= 90   [min]\nx2 >= 5             [h]",
+      check: "Topes ('sin superar') usan <=; cuotas mínimas ('al menos') usan >=. [kWh/h]·[h] = [kWh].",
+    },
+    {
+      id: "objetivo",
+      label: "4. Función objetivo",
+      phrase: "«Maximizar el puntaje total de procesamiento semanal del clúster.»",
+      math: "max Z = 50 x1 + 40 x2  [puntos/sem]",
+      check: "Ambos términos suman [pts/h]·[h] = [pts]. El modelo completo queda cerrado y verificable.",
+    },
+  ];
+
+  function mountO11Animation(root) {
+    if (!root) return;
+    const { html } = PyBook._ctx;
+    let idx = 0;
+    let timer = null;
+
+    const stopTimer = () => {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    };
+
+    const render = () => {
+      const step = ANIM_STEPS[idx];
+      const playing = Boolean(timer);
+      PyBook.setSafeHtml(
+        root,
+        html`
+          <div class="opt-anim-box" role="region" aria-label="Animación paso a paso del enunciado al modelo">
+            <div class="opt-anim-tabs" role="tablist" aria-label="Etapas de modelamiento">
+              ${ANIM_STEPS.map(
+                (s, i) => html`
+                  <button type="button" role="tab" class="code-btn opt-anim-tab ${i === idx ? "is-active" : ""}" aria-selected="${i === idx ? "true" : "false"}" data-step-idx="${i}">
+                    ${s.label}
+                  </button>
+                `
+              )}
+            </div>
+            <div class="opt-anim-stage">
+              <div class="opt-anim-card opt-anim-source">
+                <div class="opt-formula-caption">Fragmento del encargo</div>
+                <p>${step.phrase}</p>
+              </div>
+              <div class="opt-anim-arrow" aria-hidden="true">→</div>
+              <div class="opt-anim-card opt-anim-target">
+                <div class="opt-formula-caption">Traducción matemática</div>
+                <pre class="opt-formula-block"><code>${step.math}</code></pre>
+              </div>
+            </div>
+            <p class="opt-panel-note"><strong>Chequeo dimensional y de sentido:</strong> ${step.check}</p>
+            <div class="opt-anim-controls">
+              <button type="button" class="code-btn" data-anim-prev ${idx === 0 ? "disabled" : ""}>← Anterior</button>
+              <button type="button" class="code-btn opt-primary-btn" data-anim-toggle>${playing ? "Pausar" : "Reproducir"}</button>
+              <button type="button" class="code-btn" data-anim-next ${idx === ANIM_STEPS.length - 1 ? "disabled" : ""}>Siguiente →</button>
+            </div>
+          </div>
+        `
+      );
+
+      root.querySelectorAll("[data-step-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          stopTimer();
+          idx = Number(btn.dataset.stepIdx);
+          render();
+        });
+      });
+      root.querySelector("[data-anim-prev]")?.addEventListener("click", () => {
+        stopTimer();
+        if (idx > 0) {
+          idx -= 1;
+          render();
+        }
+      });
+      root.querySelector("[data-anim-next]")?.addEventListener("click", () => {
+        stopTimer();
+        if (idx < ANIM_STEPS.length - 1) {
+          idx += 1;
+          render();
+        }
+      });
+      root.querySelector("[data-anim-toggle]")?.addEventListener("click", () => {
+        if (timer) {
+          stopTimer();
+          render();
+          return;
+        }
+        const prefersReduced = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const intervalMs = prefersReduced ? 3200 : 2200;
+        timer = setInterval(() => {
+          idx = (idx + 1) % ANIM_STEPS.length;
+          render();
+        }, intervalMs);
+        render();
+      });
+    };
+
+    render();
+    const signal = PyBook._ctx?.activeRenderController?.signal;
+    if (signal) signal.addEventListener("abort", stopTimer, { once: true });
+  }
+
+  function mountO11Guided(root) {
+    if (!root) return;
+    const { html } = PyBook._ctx;
+    PyBook.setSafeHtml(
+      root,
+      html`
+        <div class="opt-guided-check">
+          <p><strong>Comprueba antes de seguir:</strong> Si un técnico solo dispone de <code>2 h</code> semanales y cada hora GPU exige <code>20 min</code> de revisión, ¿qué lado derecho corresponde si multiplicas por <code>20</code> en el lado izquierdo?</p>
+          <div class="opt-guided-actions">
+            <button type="button" class="code-btn" data-g-ans="units">20 x1 <= 2</button>
+            <button type="button" class="code-btn" data-g-ans="ok">20 x1 <= 120</button>
+            <button type="button" class="code-btn" data-g-ans="ineq">20 x1 >= 120</button>
+          </div>
+          <p class="opt-feedback" aria-live="polite"></p>
+        </div>
+      `
+    );
+    const fb = root.querySelector(".opt-feedback");
+    root.querySelectorAll("[data-g-ans]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const k = btn.dataset.gAns;
+        if (k === "ok") {
+          fb.textContent = "Correcto: 20 [min/h] · x1 [h] = 20·x1 [min], consistente con 2 h = 120 [min] y tope <=.";
+          fb.dataset.state = "ok";
+        } else if (k === "units") {
+          fb.textContent = "Error de unidades: el lado izquierdo queda en minutos (20·x1) y el derecho en horas (2). Convierte 2 h a 120 min o usa (1/3)·x1 <= 2.";
+          fb.dataset.state = "err";
+        } else {
+          fb.textContent = "Error de desigualdad: 'solo dispone de 2 h' impone un límite máximo (<=), no un mínimo (>=).";
+          fb.dataset.state = "err";
+        }
+      });
+    });
+  }
+
+  function mountO11Exercises(root) {
+    if (!root) return;
+    const { html } = PyBook._ctx;
+    PyBook.setSafeHtml(
+      root,
+      html`
+        <div class="opt-ex-stack">
+          <section class="opt-ex-card" data-ex="1">
+            <h3>Ejercicio 1 (Nivel inicial) · Unidades, dominio y sentido</h3>
+            <p>Un respaldo automático tarda <strong>15 minutos por cada hora de GPU</strong> (<code>x1</code>) y hay a lo más <strong>6 horas semanales</strong> de ventana de respaldo. ¿Qué formulación es correcta?</p>
+            <div class="opt-ex-options">
+              <label><input type="radio" name="o11-ex1" value="units" /> <code>15 x1 &lt;= 6</code>, con <code>x1 &gt;= 0</code></label>
+              <label><input type="radio" name="o11-ex1" value="ineq" /> <code>0,25 x1 &gt;= 6</code>, con <code>x1 &gt;= 0</code></label>
+              <label><input type="radio" name="o11-ex1" value="domain" /> <code>0,25 x1 &lt;= 6</code>, con <code>x1 libre en R</code></label>
+              <label><input type="radio" name="o11-ex1" value="ok" /> <code>0,25 x1 &lt;= 6</code>, con <code>x1 &gt;= 0</code></label>
+            </div>
+            <button type="button" class="code-btn" data-check-ex1>Verificar Ejercicio 1</button>
+            <p class="opt-feedback" data-fb-ex1 aria-live="polite"></p>
+          </section>
+
+          <section class="opt-ex-card" data-ex="2">
+            <h3>Ejercicio 2 (Nivel intermedio) · Traducción con datos heterogéneos</h3>
+            <p>Se exige que el clúster ejecute <strong>al menos 12 horas combinadas</strong> entre GPU (<code>x1</code>) y FPGA (<code>x2</code>), y que las horas de GPU no superen el doble de las horas de FPGA. Selecciona el operador y la cota de cada regla:</p>
+            <div class="opt-ex2-grid">
+              <label>Cuota combinada: <code>x1 + x2</code>
+                <select data-ex2-op1 aria-label="Operador cuota combinada">
+                  <option value="">-- elegir --</option>
+                  <option value="<=">&lt;=</option>
+                  <option value=">=">&gt;=</option>
+                </select>
+                <input type="number" data-ex2-rhs1 value="12" aria-label="Cota cuota combinada" /> horas
+              </label>
+              <label>Balance GPU/FPGA: <code>x1 - 2 x2</code>
+                <select data-ex2-op2 aria-label="Operador balance GPU y FPGA">
+                  <option value="">-- elegir --</option>
+                  <option value="<=">&lt;=</option>
+                  <option value=">=">&gt;=</option>
+                </select>
+                <code>0</code>
+              </label>
+              <label>Dominio de ambas variables:
+                <select data-ex2-dom aria-label="Dominio de variables">
+                  <option value="">-- elegir --</option>
+                  <option value="nonneg">x1 &gt;= 0, x2 &gt;= 0</option>
+                  <option value="neg">x1, x2 reales sin restricción</option>
+                </select>
+              </label>
+            </div>
+            <button type="button" class="code-btn" data-check-ex2>Verificar Ejercicio 2</button>
+            <p class="opt-feedback" data-fb-ex2 aria-live="polite"></p>
+          </section>
+
+          <section class="opt-ex-card" data-ex="3">
+            <h3>Ejercicio 3 (Nivel avanzado) · Auditoría de un plan propuesto</h3>
+            <p>Para el modelo principal (<code>4x1 + 2x2 &lt;= 100</code> kWh, <code>2x1 + 3x2 &lt;= 90</code> min, <code>x2 &gt;= 5</code> h, <code>x1, x2 &gt;= 0</code>, <code>Z = 50x1 + 40x2</code>), ingresa un plan factible <code>(x1, x2)</code> que alcance el óptimo <code>Z* = 1550</code>:</p>
+            <div class="opt-ex3-inputs">
+              <label><code>x1</code> (h GPU): <input type="number" step="0.5" data-ex3-x1 value="15" /></label>
+              <label><code>x2</code> (h FPGA): <input type="number" step="0.5" data-ex3-x2 value="20" /></label>
+            </div>
+            <button type="button" class="code-btn" data-check-ex3>Evaluar plan</button>
+            <p class="opt-feedback" data-fb-ex3 aria-live="polite"></p>
+          </section>
+        </div>
+      `
+    );
+
+    const fb1 = root.querySelector("[data-fb-ex1]");
+    root.querySelector("[data-check-ex1]")?.addEventListener("click", () => {
+      const val = root.querySelector('input[name="o11-ex1"]:checked')?.value;
+      if (!val) {
+        fb1.textContent = "Selecciona una alternativa antes de verificar.";
+        fb1.dataset.state = "err";
+      } else if (val === "ok") {
+        fb1.textContent = "Correcto: 15 min = 0,25 h mantiene ambos lados en horas (<= 6 h) y x1 >= 0 respeta el dominio físico.";
+        fb1.dataset.state = "ok";
+      } else if (val === "units") {
+        fb1.textContent = "Error de unidades: 15 x1 está en minutos y 6 está en horas. Convierte 15 min a 0,25 h o 6 h a 360 min.";
+        fb1.dataset.state = "err";
+      } else if (val === "ineq") {
+        fb1.textContent = "Error de desigualdad: 'a lo más 6 horas' es un límite superior (<=), no >=.";
+        fb1.dataset.state = "err";
+      } else {
+        fb1.textContent = "Error de dominio: x1 mide horas de cómputo semanales, por lo que no puede tomar valores negativos (x1 >= 0).";
+        fb1.dataset.state = "err";
+      }
+    });
+
+    const fb2 = root.querySelector("[data-fb-ex2]");
+    root.querySelector("[data-check-ex2]")?.addEventListener("click", () => {
+      const op1 = root.querySelector("[data-ex2-op1]")?.value;
+      const rhs1 = Number(root.querySelector("[data-ex2-rhs1]")?.value);
+      const op2 = root.querySelector("[data-ex2-op2]")?.value;
+      const dom = root.querySelector("[data-ex2-dom]")?.value;
+      if (!op1 || !op2 || !dom) {
+        fb2.textContent = "Completa las tres selecciones para validar el modelo.";
+        fb2.dataset.state = "err";
+        return;
+      }
+      if (dom !== "nonneg") {
+        fb2.textContent = "Error de dominio: las horas de GPU y FPGA deben ser no negativas (x1 >= 0, x2 >= 0).";
+        fb2.dataset.state = "err";
+        return;
+      }
+      if (rhs1 === 720) {
+        fb2.textContent = "Error de unidades: ingresaste 720 minutos en una restricción escrita en horas (x1 + x2). Usa 12 horas.";
+        fb2.dataset.state = "err";
+        return;
+      }
+      if (op1 !== ">=" || op2 !== "<=" || rhs1 !== 12) {
+        fb2.textContent = "Error de desigualdad o cota: 'al menos 12 h' requiere x1 + x2 >= 12 y 'no superen el doble' requiere x1 <= 2 x2 (es decir, x1 - 2 x2 <= 0).";
+        fb2.dataset.state = "err";
+        return;
+      }
+      fb2.textContent = "Correcto: ambas desigualdades, las unidades en horas y el dominio no negativo son consistentes.";
+      fb2.dataset.state = "ok";
+    });
+
+    const fb3 = root.querySelector("[data-fb-ex3]");
+    root.querySelector("[data-check-ex3]")?.addEventListener("click", () => {
+      const x1 = Number(root.querySelector("[data-ex3-x1]")?.value);
+      const x2 = Number(root.querySelector("[data-ex3-x2]")?.value);
+      if (!Number.isFinite(x1) || !Number.isFinite(x2)) {
+        fb3.textContent = "Ingresa valores numéricos válidos para x1 y x2.";
+        fb3.dataset.state = "err";
+        return;
+      }
+      if (x1 < 0 || x2 < 0) {
+        fb3.textContent = "Error de dominio: x1 y x2 deben cumplir x1 >= 0 y x2 >= 0.";
+        fb3.dataset.state = "err";
+        return;
+      }
+      const kwh = 4 * x1 + 2 * x2;
+      const cal = 2 * x1 + 3 * x2;
+      if (kwh > 100 + 1e-9) {
+        fb3.textContent = `Error de desigualdad (energía): 4(${x1}) + 2(${x2}) = ${kwh} kWh supera el tope de 100 kWh.`;
+        fb3.dataset.state = "err";
+        return;
+      }
+      if (cal > 90 + 1e-9) {
+        fb3.textContent = `Error de desigualdad (calibración): 2(${x1}) + 3(${x2}) = ${cal} min supera los 90 min disponibles.`;
+        fb3.dataset.state = "err";
+        return;
+      }
+      if (x2 < 5 - 1e-9) {
+        fb3.textContent = `Error de desigualdad (cuota FPGA): x2 = ${x2} h incumple el mínimo exigido de 5 h.`;
+        fb3.dataset.state = "err";
+        return;
+      }
+      const z = 50 * x1 + 40 * x2;
+      if (Math.abs(z - 1550) < 1e-6) {
+        fb3.textContent = `Óptimo verificado: (${x1}, ${x2}) cumple energía (${kwh}/100 kWh), calibración (${cal}/90 min), cuota FPGA (${x2} >= 5 h) y logra Z* = ${z}.`;
+        fb3.dataset.state = "ok";
+      } else {
+        fb3.textContent = `Plan factible con Z = ${z} puntos, pero subóptimo respecto a Z* = 1550 (alcanzado en x1 = 15, x2 = 20).`;
+        fb3.dataset.state = "err";
+      }
+    });
+  }
+
+  PyBook.optLessonSpecs["opt-o1-1"] = {
+    layoutMode: "modelamiento",
+    preguntaInicial: {
+      prompt: "¿Cuántas horas semanales conviene asignar a nodos GPU (x1) y a nodos FPGA (x2) en un clúster de laboratorio para maximizar el puntaje de cómputo sin exceder la energía ni el tiempo de calibración?",
+      context: "Dispones de 100 kWh semanales (GPU consume 4 kWh/h y FPGA 2 kWh/h), 90 minutos de calibración técnica (GPU exige 2 min/h y FPGA 3 min/h) y un contrato de telemetría que obliga a operar al menos 5 horas de FPGA. Cada hora GPU aporta 50 puntos y cada hora FPGA aporta 40 puntos.",
+    },
+    notacion: {
+      summary: "Separamos primero los parámetros fijos, luego las variables continuas no negativas, después las restricciones con unidades homogéneas y finalmente la función objetivo.",
+      formula: "max Z = 50 x1 + 40 x2\ns.a.  4 x1 + 2 x2 <= 100   [kWh]\n      2 x1 + 3 x2 <= 90    [min]\n      x2 >= 5              [h]\n      x1 >= 0,  x2 >= 0    [h]",
+      caption: "Modelo lineal completo — Clúster GPU/FPGA",
+      translationRows: [
+        { enunciado: "Horas semanales en GPU y FPGA", ecuacion: "x1 >= 0, x2 >= 0", rol: "Variables de decisión y dominio" },
+        { enunciado: "Tope eléctrico de 100 kWh/sem", ecuacion: "4 x1 + 2 x2 <= 100", rol: "Restricción energética [kWh]" },
+        { enunciado: "Tope de calibración de 90 min/sem", ecuacion: "2 x1 + 3 x2 <= 90", rol: "Restricción de calibración [min]" },
+        { enunciado: "Contrato mínimo de telemetría", ecuacion: "x2 >= 5", rol: "Restricción de cuota mínima [h]" },
+        { enunciado: "Puntaje semanal ponderado", ecuacion: "max Z = 50 x1 + 40 x2", rol: "Función objetivo [puntos]" },
+      ],
+    },
+    ejemploResuelto: {
+      statement: "Al intersectar las dos restricciones de capacidad activa (4x1 + 2x2 = 100 y 2x1 + 3x2 = 90) y evaluar los vértices factibles obtenemos el plan óptimo:",
+      steps: [
+        "Simplificando 4x1 + 2x2 = 100 resulta x2 = 50 - 2x1. Al sustituir en 2x1 + 3(50 - 2x1) = 90 se obtiene 150 - 4x1 = 90, luego x1 = 15 h y x2 = 20 h.",
+        "Chequeo de unidades en (15, 20): energía = (4 kWh/h)(15 h) + (2 kWh/h)(20 h) = 100 kWh <= 100 kWh; calibración = (2 min/h)(15 h) + (3 min/h)(20 h) = 90 min <= 90 min; cuota = 20 h >= 5 h.",
+        "Comparación de vértices: Z(0, 5) = 200; Z(0, 30) = 1200; Z(22.5, 5) = 1325; Z(15, 20) = 50(15) + 40(20) = 1550.",
+      ],
+      conclusion: "El plan óptimo asigna 15 h a GPU y 20 h a FPGA, logrando Z* = 1550 puntos.",
+    },
+    visualizacion: {
+      title: "Animación: del enunciado al modelo",
+      summary: "Recorre paso a paso cómo cada frase del encargo se traduce en parámetros, dominio, desigualdades y objetivo.",
+      interactiveMountId: "opt-o1-1-anim",
+    },
+    intuicion: "Un modelo falla antes de resolverse cuando mezcla parámetros con variables, omite el dominio físico (x >= 0) o suma magnitudes con unidades incompatibles (horas con minutos). Verificar las dimensiones de cada fila garantiza que el solver resuelva el problema real y no un artefacto algebraico.",
+    practicaGuiada: {
+      prompt: "Antes de pasar a los ejercicios autónomos, valida cómo evitar el error más común al convertir minutos y horas:",
+      interactiveMountId: "opt-o1-1-prac",
+      hint: "Multiplica la unidad de la variable [h] por la unidad del coeficiente [min/h]: el resultado [min] debe coincidir con la unidad del lado derecho.",
+    },
+    ejerciciosMountId: "opt-o1-1-ejercicios",
+    resumen: [
+      "Todo modelo parte identificando parámetros fijos (datos) y variables de decisión con su dominio físico.",
+      "Cada restricción exige consistencia dimensional entre lado izquierdo y derecho, además del sentido correcto (<= para topes, >= para mínimos).",
+      "Comprobar una solución candidata contra todas las restricciones y unidades previene errores silenciosos.",
+    ],
+    cierre: "Cierre: ya cuentas con un protocolo verificable para pasar de un encargo verbal a un modelo matemático consistente. En la siguiente clase distinguirás cuándo basta encontrar una solución factible (CSP) y cuándo optimizar un objetivo (COP).",
+    nextLesson: { id: "opt-o1-2", label: "Continuar con O1-2: CSP vs. COP →" },
+    mount(article) {
+      mountO11Animation(article.querySelector("#opt-o1-1-anim"));
+      mountO11Guided(article.querySelector("#opt-o1-1-prac"));
+      mountO11Exercises(article.querySelector("#opt-o1-1-ejercicios"));
+    },
+  };
+})();
