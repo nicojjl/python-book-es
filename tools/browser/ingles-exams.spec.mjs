@@ -556,3 +556,29 @@ test("Certámenes: si el archivo empieza a sonar y falla después, el respaldo p
   expect(await page.evaluate(() => window.__examSynthCalls)).toBe(1);
   await expect(playBtn).toContainText("1 disponible");
 });
+
+test("Abre los temarios desde un certamen y permite reintentar un fallo de red", async ({ page }) => {
+  await page.addInitScript(() => {
+    const fetch = window.fetch.bind(window);
+    window.failListeningManifest = true;
+    window.fetch = (url, options) => {
+      if (window.failListeningManifest && url === "ingles/data/listening.json") {
+        return Promise.resolve(new Response(null, { status: 503 }));
+      }
+      return fetch(url, options);
+    };
+  });
+  await page.goto("/#ingles-certamenes");
+  await expect(page.getByRole("heading", { name: /Certámenes de Inglés/ })).toBeVisible();
+  const track = (name) => page.locator(`[data-node-id="ingles-track-${name}"]`);
+  const toggle = (name) => track(name).locator(":scope > .nav-row > .nav-toggle-caret");
+  for (const name of ["texto", "listening", "speaking"]) await toggle(name).click();
+  for (const name of ["texto", "speaking"]) {
+    await expect(track(name).getByRole("button", { name: /^Nivel A1/ }).first()).toBeVisible();
+  }
+  await expect(track("listening").getByText("No se pudo cargar el temario", { exact: false })).toBeVisible();
+  await page.evaluate(() => { window.failListeningManifest = false; });
+  await toggle("listening").click();
+  await toggle("listening").click();
+  await expect(track("listening").getByRole("button", { name: /^Nivel A1/ }).first()).toBeVisible();
+});
