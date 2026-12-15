@@ -1184,12 +1184,12 @@
         playbackLabel();
       }
 
-      function speakWithSynth(onFail) {
+      function speakWithSynth(onFail, shouldConsume = true) {
         const handle = item.turns && window.ReadBookVoices?.speakTurns
           ? window.ReadBookVoices.speakTurns(item.turns, { rate: levelRate, onError: onFail })
           : window.ReadBookVoices?.speakText(item.audio, { accent: "en-GB", rate: levelRate, onError: onFail });
         if (handle) {
-          consumePlay();
+          if (shouldConsume) consumePlay();
           return true;
         }
         return false;
@@ -1209,18 +1209,24 @@
           el.playbackRate = levelRate;
           activeAudioEl = el;
           let fellBack = false;
+          let playConsumed = false;
+          const consumeOnce = () => {
+            if (playConsumed) return;
+            playConsumed = true;
+            consumePlay();
+          };
           const fallbackToSynth = () => {
             if (fellBack) return;
             fellBack = true;
             activeAudioEl = null;
-            if (!speakWithSynth(onFail)) onFail();
+            if (!speakWithSynth(onFail, !playConsumed)) onFail();
           };
           el.addEventListener("error", fallbackToSynth, { once: true });
           const p = el.play();
           if (p && typeof p.then === "function") {
-            p.then(() => { consumePlay(); }).catch(fallbackToSynth);
+            p.then(() => { consumeOnce(); }).catch(fallbackToSynth);
           } else {
-            consumePlay();
+            consumeOnce();
           }
           return;
         }

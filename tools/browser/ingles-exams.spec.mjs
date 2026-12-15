@@ -507,3 +507,52 @@ test("El menú del libro carga dependencias completas, simulacro A2, audio, erro
   expect(diagnostics.theme).toBe("coal");
   expect(diagnostics.saved["A1-B-Reading"]?.status).toBe("active");
 });
+
+test("Certámenes: si el archivo empieza a sonar y falla después, el respaldo por síntesis no descuenta otra escucha", async ({ page }) => {
+  await page.clock.install();
+  await page.addInitScript(() => {
+    window.__examSynthCalls = 0;
+    Object.defineProperty(window, "speechSynthesis", {
+      value: {
+        getVoices: () => [{ name: "GB", lang: "en-GB", localService: true, default: true }],
+        speak() { window.__examSynthCalls += 1; },
+        cancel() {},
+      },
+    });
+    window.SpeechSynthesisUtterance = class {
+      constructor(text) { this.text = text; }
+    };
+    window.Audio = class {
+      constructor(src) {
+        this.src = src;
+        this.playbackRate = 1;
+        this._listeners = {};
+      }
+      addEventListener(ev, fn) { (this._listeners[ev] = this._listeners[ev] || []).push(fn); }
+      play() {
+        setTimeout(() => {
+          (this._listeners.error || []).forEach(fn => fn());
+        }, 500);
+        return Promise.resolve();
+      }
+      pause() {}
+    };
+  });
+
+  await page.goto("/ingles/examenes/index.html");
+  await page.getByRole("button", { name: /^Listening\b/ }).click();
+  const picker = page.locator(".exam-picker");
+  await picker.getByLabel("Nivel").selectOption("A2");
+  await picker.getByRole("button", { name: "Iniciar Simulacro Completo" }).click();
+  await page.getByRole("button", { name: "Empezar certamen" }).click();
+
+  const playBtn = page.locator("button[data-exam-play]");
+  await expect(playBtn).toContainText("2 disponibles");
+  await playBtn.click();
+  await expect(playBtn).toContainText("1 disponible");
+
+  // Avanzar el reloj controlado para disparar el error tras haber empezado a sonar
+  await page.clock.runFor(600);
+  expect(await page.evaluate(() => window.__examSynthCalls)).toBe(1);
+  await expect(playBtn).toContainText("1 disponible");
+});

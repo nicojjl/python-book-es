@@ -559,67 +559,101 @@ console.log("=== TESTS ANKI-LISTENING (FASE 6) ===");
   }, 3000);
   db.close();
 
-  const app = await ankiUI.mount({ document: doc, window: fakeWin, indexedDB: fakeIDB, dbName: "test_listening_a1_c2" });
-  app.startStudy(deckId);
-  await new Promise((r) => setTimeout(r, 0));
+  let fakeNow = 3000;
+  let nextTimerId = 1;
+  const intervals = new Map();
+  const origSetInterval = globalThis.setInterval;
+  const origClearInterval = globalThis.clearInterval;
+  globalThis.setInterval = (fn, ms) => {
+    const id = nextTimerId++;
+    const step = Math.max(1, Number(ms) || 200);
+    intervals.set(id, { fn, step, nextAt: fakeNow + step });
+    return id;
+  };
+  globalThis.clearInterval = (id) => {
+    intervals.delete(id);
+  };
+  const advanceClock = (ms) => {
+    const target = fakeNow + ms;
+    while (true) {
+      let next = null;
+      for (const item of intervals.values()) {
+        if (item.nextAt <= target && (!next || item.nextAt < next.nextAt)) next = item;
+      }
+      if (!next) break;
+      fakeNow = next.nextAt;
+      next.nextAt += next.step;
+      next.fn();
+    }
+    fakeNow = target;
+  };
 
-  // Simulador SIN onboundary en frase corta A1 a 1x (~450ms)
-  app.playListeningAudio(true);
-  const uA1_noBoundary = spoken.at(-1);
-  assert.equal(uA1_noBoundary.rate, 1);
-  uA1_noBoundary.onstart();
-  await new Promise((r) => setTimeout(r, 450));
-  const pA1_mid = Number(rootEl.querySelector(".anki-dictation-meter").value);
-  assert.ok(pA1_mid > 10 && pA1_mid < 100, "Sin onboundary, barra A1 debe avanzar sin llegar a 100%");
-  uA1_noBoundary.onend({ elapsedTime: 1.0 });
-  assert.equal(Number(rootEl.querySelector(".anki-dictation-meter").value), 100);
+  try {
+    const app = await ankiUI.mount({ document: doc, window: fakeWin, indexedDB: fakeIDB, dbName: "test_listening_a1_c2", nowFn: () => fakeNow });
+    app.startStudy(deckId);
+    await new Promise((r) => setTimeout(r, 0));
 
-  // Simulador SIN onboundary en frase corta A1 a 0.75x
-  app.toggleSlowRate();
-  app.playListeningAudio(true);
-  const uA1_slow = spoken.at(-1);
-  assert.equal(uA1_slow.rate, 0.75);
-  uA1_slow.onstart();
-  await new Promise((r) => setTimeout(r, 450));
-  const pA1_slow = Number(rootEl.querySelector(".anki-dictation-meter").value);
-  assert.ok(pA1_slow > 5 && pA1_slow < 100);
-  uA1_slow.onend({ elapsedTime: 1.4 });
-  assert.equal(Number(rootEl.querySelector(".anki-dictation-meter").value), 100);
+    // Simulador SIN onboundary en frase corta A1 a 1x (~450ms)
+    app.playListeningAudio(true);
+    const uA1_noBoundary = spoken.at(-1);
+    assert.equal(uA1_noBoundary.rate, 1);
+    uA1_noBoundary.onstart();
+    advanceClock(450);
+    const pA1_mid = Number(rootEl.querySelector(".anki-dictation-meter").value);
+    assert.ok(pA1_mid > 10 && pA1_mid < 100, "Sin onboundary, barra A1 debe avanzar sin llegar a 100%");
+    uA1_noBoundary.onend({ elapsedTime: 1.0 });
+    assert.equal(Number(rootEl.querySelector(".anki-dictation-meter").value), 100);
 
-  // Pasar a frase larga C2
-  app.submitListeningAnswer("I am ready.");
-  await app.submitRating(3);
+    // Simulador SIN onboundary en frase corta A1 a 0.75x
+    app.toggleSlowRate();
+    app.playListeningAudio(true);
+    const uA1_slow = spoken.at(-1);
+    assert.equal(uA1_slow.rate, 0.75);
+    uA1_slow.onstart();
+    advanceClock(450);
+    const pA1_slow = Number(rootEl.querySelector(".anki-dictation-meter").value);
+    assert.ok(pA1_slow > 5 && pA1_slow < 100);
+    uA1_slow.onend({ elapsedTime: 1.4 });
+    assert.equal(Number(rootEl.querySelector(".anki-dictation-meter").value), 100);
 
-  // Frase larga C2 a 0.75x SIN onboundary (no debe quedar clavada al final ni llegar a 100% antes de onend)
-  app.playListeningAudio(true);
-  const uC2_slow = spoken.at(-1);
-  assert.equal(uC2_slow.rate, 0.75);
-  uC2_slow.onstart();
-  await new Promise((r) => setTimeout(r, 450));
-  const pC2_slow = Number(rootEl.querySelector(".anki-dictation-meter").value);
-  assert.ok(pC2_slow > 0 && pC2_slow < 25, "C2 larga a 0.75x avanza proporcionalmente y no salta demasiado");
-  await new Promise((r) => setTimeout(r, 650));
-  uC2_slow.onend({ elapsedTime: 16 });
-  assert.equal(Number(rootEl.querySelector(".anki-dictation-meter").value), 100);
-  assert.equal(rootEl.querySelector(".anki-dictation-time").textContent, "0:01");
+    // Pasar a frase larga C2
+    app.submitListeningAnswer("I am ready.");
+    await app.submitRating(3);
 
-  // Frase larga C2 a 1x CON voz nativa (con eventos onboundary)
-  app.toggleSlowRate(); // vuelve a 1x
-  app.playListeningAudio(true);
-  const uC2_native = spoken.at(-1);
-  assert.equal(uC2_native.rate, 1);
-  uC2_native.onstart();
-  uC2_native.onboundary({ charIndex: 40, elapsedTime: 3.1 });
-  const pNative1 = Number(rootEl.querySelector(".anki-dictation-meter").value);
-  uC2_native.onboundary({ charIndex: 120, elapsedTime: 9.2 });
-  const pNative2 = Number(rootEl.querySelector(".anki-dictation-meter").value);
-  assert.ok(pNative2 > pNative1 && pNative2 < 100);
-  assert.equal(rootEl.querySelector(".anki-dictation-time").textContent, "0:09");
-  uC2_native.onend({ elapsedTime: 12.4 });
-  assert.equal(Number(rootEl.querySelector(".anki-dictation-meter").value), 100);
-  assert.equal(rootEl.querySelector(".anki-dictation-time").textContent, "0:12");
+    // Frase larga C2 a 0.75x SIN onboundary (no debe quedar clavada al final ni llegar a 100% antes de onend)
+    app.playListeningAudio(true);
+    const uC2_slow = spoken.at(-1);
+    assert.equal(uC2_slow.rate, 0.75);
+    uC2_slow.onstart();
+    advanceClock(450);
+    const pC2_slow = Number(rootEl.querySelector(".anki-dictation-meter").value);
+    assert.ok(pC2_slow > 0 && pC2_slow < 25, "C2 larga a 0.75x avanza proporcionalmente y no salta demasiado");
+    advanceClock(650);
+    uC2_slow.onend({ elapsedTime: 16 });
+    assert.equal(Number(rootEl.querySelector(".anki-dictation-meter").value), 100);
+    assert.equal(rootEl.querySelector(".anki-dictation-time").textContent, "0:01");
 
-  app.destroy();
+    // Frase larga C2 a 1x CON voz nativa (con eventos onboundary)
+    app.toggleSlowRate(); // vuelve a 1x
+    app.playListeningAudio(true);
+    const uC2_native = spoken.at(-1);
+    assert.equal(uC2_native.rate, 1);
+    uC2_native.onstart();
+    uC2_native.onboundary({ charIndex: 40, elapsedTime: 3.1 });
+    const pNative1 = Number(rootEl.querySelector(".anki-dictation-meter").value);
+    uC2_native.onboundary({ charIndex: 120, elapsedTime: 9.2 });
+    const pNative2 = Number(rootEl.querySelector(".anki-dictation-meter").value);
+    assert.ok(pNative2 > pNative1 && pNative2 < 100);
+    assert.equal(rootEl.querySelector(".anki-dictation-time").textContent, "0:09");
+    uC2_native.onend({ elapsedTime: 12.4 });
+    assert.equal(Number(rootEl.querySelector(".anki-dictation-meter").value), 100);
+    assert.equal(rootEl.querySelector(".anki-dictation-time").textContent, "0:12");
+
+    app.destroy();
+  } finally {
+    globalThis.setInterval = origSetInterval;
+    globalThis.clearInterval = origClearInterval;
+  }
   console.log("  ✅ Frase corta A1 y larga C2 a 1x y 0.75x (con onboundary y sin onboundary)");
 }
 

@@ -82,3 +82,105 @@ test("Anki comparte documento, tema y progreso con LibroInteractivo", async ({ p
   await expect(app).toHaveCount(0);
 });
 
+
+test("Dictado Anki con reloj controlado: corto/largo, 1x/0.75x, con/sin onboundary, cambio de tarjeta y salida", async ({ page }) => {
+  await page.clock.install();
+  await page.addInitScript(() => {
+    window.__ankiSynth = { calls: [], cancels: 0, current: null };
+    Object.defineProperty(window, "speechSynthesis", {
+      value: {
+        getVoices: () => [{ name: "US", lang: "en-US", localService: true, default: true }],
+        speak(utterance) {
+          window.__ankiSynth.current = utterance;
+          window.__ankiSynth.calls.push({ text: utterance.text, rate: utterance.rate });
+        },
+        cancel() {
+          window.__ankiSynth.cancels += 1;
+          window.__ankiSynth.current = null;
+        },
+      },
+    });
+    window.SpeechSynthesisUtterance = class {
+      constructor(text) { this.text = text; }
+    };
+  });
+
+  await page.goto("/ingles/anki/index.html");
+
+  for (const [deckId, useBoundary, slow] of [
+    ["deck:a1-listening-40", true, false],
+    ["deck:a1-listening-40", false, true],
+    ["deck:c2-listening-40", true, true],
+    ["deck:c2-listening-40", false, false],
+  ]) {
+    await page.locator(`[data-study-deck="${deckId}"]`).click();
+    const slowBtn = page.getByRole("button", { name: /Velocidad lenta/ });
+    const isSlow = (await slowBtn.getAttribute("aria-pressed")) === "true";
+    if (isSlow !== slow) await slowBtn.click();
+
+    await page.getByRole("button", { name: "Reproducir", exact: true }).click();
+    await page.evaluate(() => window.__ankiSynth.current?.onstart?.());
+
+    const player = page.locator(".anki-dictation-player");
+    const meter = page.locator(".anki-dictation-meter");
+    const time = page.locator(".anki-dictation-time");
+
+    await expect(player).toHaveAttribute("data-playing", "true");
+    await expect(time).toHaveText("0:00");
+    expect(await meter.evaluate(el => el.value)).toBe(0);
+
+    if (useBoundary) {
+      await page.clock.runFor(600);
+      await page.evaluate(() => {
+        const u = window.__ankiSynth.current;
+        u?.onboundary?.({ charIndex: Math.floor(u.text.length * 0.4), elapsedTime: 0.6 });
+      });
+      const mid1 = await meter.evaluate(el => el.value);
+      expect(mid1).toBeGreaterThan(0);
+      expect(mid1).toBeLessThan(100);
+
+      await page.clock.runFor(600);
+      await page.evaluate(() => {
+        const u = window.__ankiSynth.current;
+        u?.onboundary?.({ charIndex: Math.floor(u.text.length * 0.8), elapsedTime: 1.2 });
+      });
+      const mid2 = await meter.evaluate(el => el.value);
+      expect(mid2).toBeGreaterThan(mid1);
+      await expect(time).toHaveText("0:01");
+    } else {
+      await page.clock.runFor(600);
+      const mid1 = await meter.evaluate(el => el.value);
+      expect(mid1).toBeGreaterThan(0);
+      expect(mid1).toBeLessThan(100);
+      await page.clock.runFor(600);
+      const mid2 = await meter.evaluate(el => el.value);
+      expect(mid2).toBeGreaterThan(mid1);
+      await expect(time).toHaveText("0:01");
+    }
+
+    await page.evaluate(() => window.__ankiSynth.current?.onend?.({ elapsedTime: 1.5 }));
+    await expect(player).toHaveAttribute("data-playing", "false");
+    expect(await meter.evaluate(el => el.value)).toBe(100);
+
+    await page.getByRole("button", { name: /Volver a Mazos/ }).click();
+  }
+
+  // Verificar detención al cambiar de tarjeta y al salir mientras suena
+  await page.locator('[data-study-deck="deck:a1-listening-40"]').click();
+  await page.getByRole("button", { name: "Reproducir", exact: true }).click();
+  await page.evaluate(() => window.__ankiSynth.current?.onstart?.());
+  await page.clock.runFor(400);
+  const cancelsBeforeCardChange = await page.evaluate(() => window.__ankiSynth.cancels);
+  await page.getByRole("button", { name: "Comprobar", exact: true }).click();
+  await page.locator('button[data-rate="3"]').click();
+  await expect(page.locator(".anki-dictation-player")).toHaveAttribute("data-playing", "false");
+  expect(await page.evaluate(() => window.__ankiSynth.cancels)).toBeGreaterThan(cancelsBeforeCardChange);
+
+  // Salir a Mazos mientras suena
+  await page.getByRole("button", { name: "Reproducir", exact: true }).click();
+  await page.evaluate(() => window.__ankiSynth.current?.onstart?.());
+  await page.clock.runFor(400);
+  const cancelsBeforeExit = await page.evaluate(() => window.__ankiSynth.cancels);
+  await page.getByRole("button", { name: /Volver a Mazos/ }).click();
+  expect(await page.evaluate(() => window.__ankiSynth.cancels)).toBeGreaterThan(cancelsBeforeExit);
+});

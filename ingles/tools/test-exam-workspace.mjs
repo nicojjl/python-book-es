@@ -1217,3 +1217,49 @@ console.log("✅ test-exam-workspace OK (todas las pruebas pasaron).");
 
   console.log("  ✅ Simulacro completo A2 Key (59 ítems según exam-specs.json)");
 }
+
+// 17. Audio pregenerado que empieza a sonar y falla después no descuenta una segunda escucha
+{
+  const createdAudio = [];
+  let synthFallbackCalls = 0;
+  const origAudio = globalThis.Audio;
+  globalThis.Audio = class FakeAudio {
+    constructor(src) {
+      this.src = src;
+      this.playbackRate = 1;
+      this.listeners = {};
+      createdAudio.push(this);
+    }
+    addEventListener(ev, fn) { (this.listeners[ev] = this.listeners[ev] || []).push(fn); }
+    play() { return Promise.resolve(); }
+    pause() {}
+    emit(ev) { (this.listeners[ev] || []).forEach(fn => fn()); }
+  };
+  try {
+    const ctxFail = mountWorkspace();
+    ctxFail.sandbox.Audio = globalThis.Audio;
+    ctxFail.sandbox.ReadBookAudioManifest = {
+      tracks: { "a2f-l1-1": { id: "a2f-l1-1", src: "../audio/exams/a2f-l1-1.mp3", accents: ["en-GB"], durationSec: 8.5 } },
+    };
+    ctxFail.sandbox.ReadBookVoices.speakTurns = () => { synthFallbackCalls++; return {}; };
+    ctxFail.sandbox.ReadBookVoices.speakText = () => { synthFallbackCalls++; return {}; };
+    ctxFail.selectModeAndLevel("Listening", "A2");
+    ctxFail.clickButton("Iniciar Simulacro Completo");
+    ctxFail.clickButton("Empezar certamen");
+    ctxFail.clickButton("Escuchar audio · 2 disponibles");
+    await Promise.resolve();
+    await Promise.resolve();
+    assert.equal(createdAudio.length, 1, "Debe intentar reproducir el audio del manifiesto");
+    const playBtnAfterStart = ctxFail.appEl.querySelectorAll("button").find(b => b.dataset.examPlay !== undefined);
+    assert.ok(playBtnAfterStart.textContent.includes("1 disponible"), "El inicio del audio debe descontar 1 escucha");
+
+    // Simular fallo después de empezar a sonar
+    createdAudio[0].emit("error");
+    assert.equal(synthFallbackCalls, 1, "Debe activar el respaldo por síntesis de voz");
+    assert.ok(playBtnAfterStart.textContent.includes("1 disponible"), "El respaldo por síntesis NO debe descontar una segunda escucha por el mismo clic");
+    console.log("  ✅ Audio que empieza a sonar y falla después no descuenta una segunda escucha");
+  } finally {
+    if (origAudio === undefined) delete globalThis.Audio;
+    else globalThis.Audio = origAudio;
+  }
+}

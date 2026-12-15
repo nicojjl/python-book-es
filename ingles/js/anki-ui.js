@@ -585,7 +585,8 @@
       const time = rootEl.querySelector?.(".anki-dictation-time");
       const player = rootEl.querySelector?.(".anki-dictation-player");
       if (meter) meter.value = playback.percent;
-      if (time) time.textContent = listeningTime(playback.seconds);
+      const nextTime = listeningTime(playback.seconds);
+      if (time && time.textContent !== nextTime) time.textContent = nextTime;
       if (player) player.dataset.playing = String(playback.active);
     }
 
@@ -627,7 +628,7 @@
         };
         const resolveSpeechSeconds = (eventElapsed) => {
           const raw = Number(eventElapsed);
-          const realSeconds = startedAtMs ? Math.max(0, (Date.now() - startedAtMs) / 1000) : 0;
+          const realSeconds = startedAtMs ? Math.max(0, (nowFn() - startedAtMs) / 1000) : 0;
           const maxPlausible = Math.max(8, Math.ceil((charLen / 4) / rate));
           if (Number.isFinite(raw) && raw >= 0 && raw <= maxPlausible && (realSeconds < 0.25 || Math.abs(raw - realSeconds) <= 2)) {
             return raw;
@@ -636,7 +637,7 @@
         };
         utterance.onstart = () => {
           if (listeningUtterance !== utterance) return;
-          startedAtMs = Date.now();
+          startedAtMs = nowFn();
           hasBoundary = false;
           lastPercent = 0;
           clearListeningTimer();
@@ -645,7 +646,7 @@
               clearListeningTimer();
               return;
             }
-            const elapsedSec = Math.max(0, (Date.now() - startedAtMs) / 1000);
+            const elapsedSec = Math.max(0, (nowFn() - startedAtMs) / 1000);
             if (!hasBoundary) {
               lastPercent = Math.max(lastPercent, estimatePercent(elapsedSec));
             }
@@ -655,7 +656,7 @@
         };
         utterance.onboundary = (event) => {
           if (listeningUtterance !== utterance) return;
-          if (!startedAtMs) startedAtMs = Date.now();
+          if (!startedAtMs) startedAtMs = nowFn();
           hasBoundary = true;
           const boundaryPercent = Math.min(98, (event?.charIndex || 0) / charLen * 100);
           lastPercent = Math.max(lastPercent, boundaryPercent);
