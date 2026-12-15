@@ -1204,78 +1204,112 @@
       "id": "opt-c1",
       "code": "C1",
       "groupId": "opt-controles",
-      "title": "C1 · undefined",
+      "title": "C1 · Formulación y factibilidad",
       "shortTitle": "C1 · Semana 3",
       "week": 3,
-      "units": [],
+      "units": [
+        "O1"
+      ],
       "officialIds": [],
-      "type": "control"
+      "type": "control",
+      "focus": "Formulación matemática, conjuntos, variables y verificación de factibilidad."
     },
     {
       "id": "opt-c2",
       "code": "C2",
       "groupId": "opt-controles",
-      "title": "C2 · undefined",
+      "title": "C2 · Método gráfico",
       "shortTitle": "C2 · Semana 5",
       "week": 5,
-      "units": [],
+      "units": [
+        "O2",
+        "O1"
+      ],
       "officialIds": [],
-      "type": "control"
+      "type": "control",
+      "focus": "Método gráfico en R^2, vértices, casos especiales y formulación acumulada."
     },
     {
       "id": "opt-c3",
       "code": "C3",
       "groupId": "opt-controles",
-      "title": "C3 · undefined",
+      "title": "C3 · Método Simplex",
       "shortTitle": "C3 · Semana 7",
       "week": 7,
-      "units": [],
+      "units": [
+        "O3",
+        "O2"
+      ],
       "officialIds": [],
-      "type": "control"
+      "type": "control",
+      "focus": "Forma estándar, pivoteo Simplex, optimalidad y lectura geométrica acumulada."
     },
     {
       "id": "opt-c4",
       "code": "C4",
       "groupId": "opt-controles",
-      "title": "C4 · undefined",
+      "title": "C4 · Programación entera y ramificación",
       "shortTitle": "C4 · Semana 10",
       "week": 10,
-      "units": [],
+      "units": [
+        "O4",
+        "O5",
+        "O3"
+      ],
       "officialIds": [],
-      "type": "control"
+      "type": "control",
+      "focus": "Variables enteras/binarias, activación Big-M y Branch & Bound acumulado."
     },
     {
       "id": "opt-c5",
       "code": "C5",
       "groupId": "opt-controles",
-      "title": "C5 · undefined",
+      "title": "C5 · Programación con restricciones y transporte",
       "shortTitle": "C5 · Semana 11",
       "week": 11,
-      "units": [],
+      "units": [
+        "O6",
+        "O7",
+        "O4",
+        "O5"
+      ],
       "officialIds": [],
-      "type": "control"
+      "type": "control",
+      "focus": "Propagación CP, modelo de transporte y poda/enteros acumulados."
     },
     {
       "id": "opt-c6",
       "code": "C6",
       "groupId": "opt-controles",
-      "title": "C6 · undefined",
+      "title": "C6 · Transbordo y asignación",
       "shortTitle": "C6 · Semana 13",
       "week": 13,
-      "units": [],
+      "units": [
+        "O8",
+        "O9",
+        "O7"
+      ],
       "officialIds": [],
-      "type": "control"
+      "type": "control",
+      "focus": "Conservación de flujo en redes de transbordo, asignación 1 a 1 y transporte acumulado."
     },
     {
       "id": "opt-c7",
       "code": "C7",
       "groupId": "opt-controles",
-      "title": "C7 · undefined",
+      "title": "C7 · Vendedor viajero e integración",
       "shortTitle": "C7 · Semana 15",
       "week": 15,
-      "units": [],
+      "units": [
+        "O10",
+        "O12",
+        "O8",
+        "O9",
+        "O11"
+      ],
       "officialIds": [],
-      "type": "control"
+      "type": "control",
+      "focus": "TSP, eliminación de subciclos, sensibilidad y defensa técnica acumulada."
     }
   ],
   "projects": [

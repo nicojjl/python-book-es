@@ -256,9 +256,13 @@
     if (typeof spec.mount === "function") spec.mount(els.article);
   }
 
-  function renderAssessment(catalog, item) {
+  async function renderAssessment(catalog, item) {
     const { els } = PyBook._ctx;
     if (item.type === "control") {
+      if (PyBook.optControles) {
+        await PyBook.optControles.render(catalog, item);
+        return;
+      }
       PyBook.setSafeHtml(
         els.article,
         PyBook.optTemplates.renderControl(catalog, item, {
@@ -327,7 +331,8 @@
         controls[controlIdx - 1] || { id: welcomeId, title: "Bienvenida y temario" },
         controls[controlIdx + 1] || projects[0] || null
       );
-      renderAssessment(catalog, ctrl);
+      await renderAssessment(catalog, ctrl);
+      if (token !== ctx.activeRenderToken) return true;
     } else if (projectIdx >= 0) {
       const proj = projects[projectIdx];
       pageTitle = proj.title;
@@ -362,7 +367,10 @@
       pageTitle = `Resultado · ${code}`;
       expandedNodes.add(target?.type === "proyecto" ? "opt-proyectos" : "opt-controles");
       setPrevNext(target || { id: welcomeId, title: "Bienvenida y temario" }, null);
-      PyBook.setSafeHtml(
+      if (target?.type === "control" && PyBook.optControles) {
+        PyBook.optControles.renderResult(catalog, target);
+      } else {
+        PyBook.setSafeHtml(
         els.article,
         PyBook.optTemplates.renderResult(catalog, {
           title: `Informe de desempeño · ${code}`,
@@ -375,6 +383,7 @@
           nextSteps: [`Completar las unidades ${(target?.units || []).join(", ")} y rendir ${code}.`],
         })
       );
+      }
     } else {
       pageTitle = "Ruta no encontrada";
       setPrevNext({ id: welcomeId, title: "Bienvenida y temario" }, null);

@@ -4518,6 +4518,16 @@ main:has(.welcome-page) > :is(.chapter-actions, .chapter-pager) { display: none;
   margin: 0.25rem 0 0;
 }
 
+.opt-ctrl-rubric {
+  border-top: 1px dashed var(--border);
+  padding-top: 0.5rem;
+  font-size: 0.9rem;
+}
+.opt-ctrl-rubric summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
 /* ==========================================================================
    Widgets interactivos del Módulo 2 (Listas)
    ========================================================================== */

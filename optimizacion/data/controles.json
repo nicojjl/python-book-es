@@ -1,0 +1,2968 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-15",
+  "controls": [
+    {
+      "code": "C1",
+      "id": "opt-c1",
+      "week": 3,
+      "title": "C1 · Formulación y factibilidad",
+      "cumulativeFrom": [],
+      "versions": {
+        "A": [
+          {
+            "id": "C1-A-1",
+            "tipoPregunta": "formular",
+            "habilidad": "Formulación lineal indexada",
+            "dificultad": "Básica",
+            "puntaje": 30,
+            "moduloOrigen": "O1",
+            "habilidadPrevia": false,
+            "enunciado": "Una planta fabrica 2 tipos de placas electrónicas (x_1, x_2 >= 0) con ganancia $15 y $22. Cada placa 1 usa 2h de montaje y 1h de prueba; cada placa 2 usa 3h de montaje y 2h de prueba. Se dispone de 60h de montaje y 35h de prueba. ¿Qué modelo formula correctamente el problema?",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "max Z = 15x_1 + 22x_2  s.a.  2x_1 + 3x_2 <= 60,  x_1 + 2x_2 <= 35,  x_1, x_2 >= 0",
+                "credito": 1.0,
+                "feedback": "Correcto (30/30): objetivo, coeficientes tecnológicos y cotas <= están exactos."
+              },
+              {
+                "id": "b",
+                "texto": "max Z = 15x_1 + 22x_2  s.a.  2x_1 + x_2 <= 60,  3x_1 + 2x_2 <= 35,  x_1, x_2 >= 0",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (15/30): la función objetivo es correcta, pero transpuse los coeficientes de la matriz tecnológica A (mezclaste filas por columnas)."
+              },
+              {
+                "id": "c",
+                "texto": "min Z = 15x_1 + 22x_2  s.a.  2x_1 + 3x_2 >= 60,  x_1 + 2x_2 >= 35",
+                "credito": 0.0,
+                "feedback": "0/30: se maximiza ganancia y los recursos disponibles imponen <=, no >=."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 30,
+                "criterio": "Declara objetivo max Z, ambas restricciones de recurso <= y x >= 0."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 15,
+                "criterio": "Objetivo correcto pero transpone coeficientes o omite no negatividad."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "max Z = 15x_1 + 22x_2 sujeto a 2x_1 + 3x_2 <= 60 (montaje), x_1 + 2x_2 <= 35 (prueba), x_1, x_2 >= 0."
+          },
+          {
+            "id": "C1-A-2",
+            "tipoPregunta": "calcular",
+            "habilidad": "Verificación de factibilidad y holgura",
+            "dificultad": "Básica",
+            "puntaje": 25,
+            "moduloOrigen": "O1",
+            "habilidadPrevia": false,
+            "enunciado": "Para el modelo anterior (2x_1 + 3x_2 <= 60, x_1 + 2x_2 <= 35), evalúa el plan (x_1, x_2) = (18, 8) y calcula sus holguras.",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "Factible: montaje = 60 (holgura 0h), prueba = 34 (holgura 1h), Z = $446.",
+                "credito": 1.0,
+                "feedback": "Correcto (25/25): 2(18)+3(8)=60<=60 y 18+2(8)=34<=35; Z=270+176=446."
+              },
+              {
+                "id": "b",
+                "texto": "Factible con holgura 0 en ambas restricciones y Z = $446.",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (12/25): verificaste factibilidad y Z, pero en prueba queda 35 - 34 = 1h de holgura."
+              },
+              {
+                "id": "c",
+                "texto": "Infactible porque 18 + 8 = 26 supera 25.",
+                "credito": 0.0,
+                "feedback": "0/25: no existe restricción x_1 + x_2 <= 25 en el modelo."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 25,
+                "criterio": "Evalúa ambas desigualdades, calcula holguras exactas y Z."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 12,
+                "criterio": "Determina factibilidad correcta pero falla una holgura o Z."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "Montaje: 2(18)+3(8) = 60 <= 60 (s_1 = 0). Prueba: 18+2(8) = 34 <= 35 (s_2 = 1). Z = 15(18)+22(8) = $446."
+          },
+          {
+            "id": "C1-A-3",
+            "tipoPregunta": "interpretar",
+            "habilidad": "Consistencia dimensional y balance",
+            "dificultad": "Intermedia",
+            "puntaje": 25,
+            "moduloOrigen": "O1",
+            "habilidadPrevia": false,
+            "enunciado": "En un plan de inventario semanal: I_t = I_{t-1} + p_t - d_t. Si I_0 = 20, p_1 = 30 y d_1 = 35, ¿qué significa I_1 = 15 y qué pasaría si d_1 fuera 55 con I_1 >= 0?",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "I_1 = 15 son unidades en bodega al cierre de semana 1; con d_1 = 55 resultaría I_1 = -5 < 0, volviendo el plan infactible sin quiebre de stock.",
+                "credito": 1.0,
+                "feedback": "Correcto (25/25): interpretas el stock físico y detectas infactibilidad por I_1 >= 0."
+              },
+              {
+                "id": "b",
+                "texto": "I_1 = 15 es la producción neta; con d_1 = 55 el stock queda en 0.",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (12/25): reconoces que hay falta de stock, pero I_1 es inventario final, no producción, y 20+30-55 = -5 < 0."
+              },
+              {
+                "id": "c",
+                "texto": "I_1 = 15 es el costo de bodegaje y d_1 = 55 es factible.",
+                "credito": 0.0,
+                "feedback": "0/25: I_1 está en unidades físicas y -5 viola I_1 >= 0."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 25,
+                "criterio": "Interpreta unidades físicas de I_1 e identifica infactibilidad ante demanda excedente."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 12,
+                "criterio": "Interpreta I_1 pero no cuantifica la violación de I_1 >= 0."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "I_1 = 20 + 30 - 35 = 15 unidades al final de semana 1. Si d_1 = 55, 20 + 30 - 55 = -5 < 0, infactible bajo I_1 >= 0."
+          },
+          {
+            "id": "C1-A-4",
+            "tipoPregunta": "justificar",
+            "habilidad": "Distinción CSP vs. COP",
+            "dificultad": "Intermedia",
+            "puntaje": 20,
+            "moduloOrigen": "O1",
+            "habilidadPrevia": false,
+            "enunciado": "Un equipo formula un horario de servidores verificando solo capacidad y demanda sin función objetivo. Justifica si el modelo es CSP o COP y qué riesgo tiene para la gerencia.",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "Es un CSP: garantiza factibilidad pero se detiene en cualquier asignación válida sin minimizar costo eléctrico ni latencia.",
+                "credito": 1.0,
+                "feedback": "Correcto (20/20): distingue CSP de COP y explica el riesgo económico/operativo."
+              },
+              {
+                "id": "b",
+                "texto": "Es un CSP, y entrega automáticamente el menor costo posible.",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (10/20): clasificas bien como CSP, pero un CSP no optimiza costo."
+              },
+              {
+                "id": "c",
+                "texto": "Es un COP porque tiene restricciones de desigualdad.",
+                "credito": 0.0,
+                "feedback": "0/20: sin función objetivo no es un COP."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 20,
+                "criterio": "Clasifica como CSP y justifica la ausencia de criterio de optimización."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 10,
+                "criterio": "Clasifica correctamente pero no justifica el impacto práctico."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "Sin función objetivo es un CSP (Satisfaction Problem). Cumple restricciones pero puede elegir una solución factible muy costosa."
+          }
+        ],
+        "B": [
+          {
+            "id": "C1-B-1",
+            "tipoPregunta": "formular",
+            "habilidad": "Formulación lineal indexada",
+            "dificultad": "Básica",
+            "puntaje": 30,
+            "moduloOrigen": "O1",
+            "habilidadPrevia": false,
+            "enunciado": "Una panadería hornea 2 lotes (x_1, x_2 >= 0) con utilidad $18 y $25. El lote 1 usa 3 kg de harina y 1h de horno; el lote 2 usa 2 kg de harina y 2h de horno. Hay 72 kg de harina y 40h de horno. ¿Cuál es el modelo correcto?",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "max Z = 18x_1 + 25x_2  s.a.  3x_1 + 2x_2 <= 72,  x_1 + 2x_2 <= 40,  x_1, x_2 >= 0",
+                "credito": 1.0,
+                "feedback": "Correcto (30/30): modelo lineal completo y consistente."
+              },
+              {
+                "id": "b",
+                "texto": "max Z = 18x_1 + 25x_2  s.a.  3x_1 + x_2 <= 72,  2x_1 + 2x_2 <= 40,  x_1, x_2 >= 0",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (15/30): objetivo correcto, pero invertiste filas y columnas en las restricciones."
+              },
+              {
+                "id": "c",
+                "texto": "min Z = 18x_1 + 25x_2  s.a.  3x_1 + 2x_2 >= 72",
+                "credito": 0.0,
+                "feedback": "0/30: objetivo y sentido de desigualdad invertidos."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 30,
+                "criterio": "Declara objetivo max Z, restricciones <= y no negatividad."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 15,
+                "criterio": "Objetivo correcto con error de transposición o signos."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "max Z = 18x_1 + 25x_2 sujeto a 3x_1 + 2x_2 <= 72, x_1 + 2x_2 <= 40, x_1, x_2 >= 0."
+          },
+          {
+            "id": "C1-B-2",
+            "tipoPregunta": "calcular",
+            "habilidad": "Verificación de factibilidad y holgura",
+            "dificultad": "Básica",
+            "puntaje": 25,
+            "moduloOrigen": "O1",
+            "habilidadPrevia": false,
+            "enunciado": "Para el modelo anterior (3x_1 + 2x_2 <= 72, x_1 + 2x_2 <= 40), evalúa el plan (x_1, x_2) = (16, 12) y calcula sus holguras.",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "Factible: harina = 72 (holgura 0 kg), horno = 40 (holgura 0h), Z = $588.",
+                "credito": 1.0,
+                "feedback": "Correcto (25/25): ambas restricciones quedan activas y Z = 288 + 300 = $588."
+              },
+              {
+                "id": "b",
+                "texto": "Factible con holgura 2 en horno y Z = $588.",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (12/25): Z es $588 y es factible, pero 16 + 2(12) = 40 -> holgura 0h."
+              },
+              {
+                "id": "c",
+                "texto": "Infactible en harina.",
+                "credito": 0.0,
+                "feedback": "0/25: 3(16) + 2(12) = 48 + 24 = 72 <= 72."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 25,
+                "criterio": "Evalúa ambas desigualdades, calcula holguras exactas y Z."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 12,
+                "criterio": "Determina factibilidad correcta pero falla una holgura o Z."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "Harina: 3(16)+2(12)=72 (s_1=0). Horno: 16+2(12)=40 (s_2=0). Z = 18(16)+25(12) = $588."
+          },
+          {
+            "id": "C1-B-3",
+            "tipoPregunta": "interpretar",
+            "habilidad": "Consistencia dimensional y balance",
+            "dificultad": "Intermedia",
+            "puntaje": 25,
+            "moduloOrigen": "O1",
+            "habilidadPrevia": false,
+            "enunciado": "En un balance mensual I_t = I_{t-1} + p_t - d_t con I_0 = 15, p_1 = 25 y d_1 = 30, ¿qué representa I_1 = 10 y qué sucede si d_1 = 45 manteniendo I_1 >= 0?",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "I_1 = 10 es el inventario físico al cierre del mes 1; si d_1 = 45 daría I_1 = -5 < 0, haciendo el plan infactible.",
+                "credito": 1.0,
+                "feedback": "Correcto (25/25): interpreta correctamente el inventario final y la infactibilidad."
+              },
+              {
+                "id": "b",
+                "texto": "I_1 = 10 es el déficit y con d_1 = 45 queda en 0.",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (12/25): notas que d_1=45 excede la disponibilidad, pero I_1=10 es excedente positivo, no déficit."
+              },
+              {
+                "id": "c",
+                "texto": "I_1 = 10 es el costo mensual.",
+                "credito": 0.0,
+                "feedback": "0/25: I_1 mide unidades físicas en bodega."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 25,
+                "criterio": "Interpreta I_1 e identifica la violación de I_1 >= 0."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 12,
+                "criterio": "Identifica el exceso de demanda sin cuantificar -5 < 0."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "I_1 = 15 + 25 - 30 = 10 unidades. Con d_1 = 45 resulta 15 + 25 - 45 = -5 < 0, violando I_1 >= 0."
+          },
+          {
+            "id": "C1-B-4",
+            "tipoPregunta": "justificar",
+            "habilidad": "Distinción CSP vs. COP",
+            "dificultad": "Intermedia",
+            "puntaje": 20,
+            "moduloOrigen": "O1",
+            "habilidadPrevia": false,
+            "enunciado": "Un analista modela el despacho de camiones imponiendo que toda tienda reciba su demanda sin superar la flota, pero omite el costo de combustible. Justifica qué tipo de problema es y su limitación.",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "Es un CSP: encuentra una ruta factible cualquiera, sin distinguir entre rutas baratas y rutas excesivamente caras.",
+                "credito": 1.0,
+                "feedback": "Correcto (20/20): diferencia CSP de COP y explica la consecuencia operativa."
+              },
+              {
+                "id": "b",
+                "texto": "Es un CSP, pero siempre elige la ruta más corta.",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (10/20): es CSP, pero sin función objetivo no prioriza distancia ni costo."
+              },
+              {
+                "id": "c",
+                "texto": "Es un COP sin restricciones.",
+                "credito": 0.0,
+                "feedback": "0/20: tiene restricciones y carece de función objetivo."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 20,
+                "criterio": "Clasifica como CSP y justifica la ausencia de optimización."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 10,
+                "criterio": "Clasifica bien pero omite la limitación práctica."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "Al no haber función objetivo es un CSP: verifica factibilidad, no optimalidad económica."
+          }
+        ]
+      }
+    },
+    {
+      "code": "C2",
+      "id": "opt-c2",
+      "week": 5,
+      "title": "C2 · Método gráfico",
+      "cumulativeFrom": [
+        "O1"
+      ],
+      "versions": {
+        "A": [
+          {
+            "id": "C2-A-1",
+            "tipoPregunta": "formular",
+            "habilidad": "Formulación lineal (habilidad previa O1)",
+            "dificultad": "Básica",
+            "puntaje": 25,
+            "moduloOrigen": "O1",
+            "habilidadPrevia": true,
+            "enunciado": "[Acumulada O1] Un taller arma routers (x_1) y switches (x_2) con ganancias $40 y $30. Cada router requiere 2h de placa y 1h de firmware; cada switch 1h de placa y 2h de firmware. Hay 10h de placa y 8h de firmware. Formula el PL.",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "max Z = 40x_1 + 30x_2  s.a.  2x_1 + x_2 <= 10,  x_1 + 2x_2 <= 8,  x_1, x_2 >= 0",
+                "credito": 1.0,
+                "feedback": "Correcto (25/25): formulación exacta lista para graficar."
+              },
+              {
+                "id": "b",
+                "texto": "max Z = 40x_1 + 30x_2  s.a.  2x_1 + x_2 <= 10,  x_1 + 2x_2 <= 8",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (12/25): ecuaciones correctas, pero omitiste la no negatividad x_1, x_2 >= 0."
+              },
+              {
+                "id": "c",
+                "texto": "min Z = 40x_1 + 30x_2  s.a.  2x_1 + x_2 >= 10",
+                "credito": 0.0,
+                "feedback": "0/25: objetivo y restricciones invertidos."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 25,
+                "criterio": "Objetivo, restricciones y x >= 0 completos."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 12,
+                "criterio": "Falta no negatividad o un coeficiente menor."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "max Z = 40x_1 + 30x_2 s.a. 2x_1 + x_2 <= 10, x_1 + 2x_2 <= 8, x_1, x_2 >= 0."
+          },
+          {
+            "id": "C2-A-2",
+            "tipoPregunta": "calcular",
+            "habilidad": "Evaluación de vértices y óptimo gráfico",
+            "dificultad": "Intermedia",
+            "puntaje": 30,
+            "moduloOrigen": "O2",
+            "habilidadPrevia": false,
+            "enunciado": "Resuelve gráficamente el PL anterior (max Z = 40x_1 + 30x_2, 2x_1 + x_2 <= 10, x_1 + 2x_2 <= 8, x >= 0) hallando el vértice óptimo y Z*.",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "Vértices (0,0)->0, (5,0)->200, (0,4)->120, (4,2)->220. Óptimo: (4, 2) con Z* = $220.",
+                "credito": 1.0,
+                "feedback": "Correcto (30/30): intersección exacta en (4, 2) y Z* = 220."
+              },
+              {
+                "id": "b",
+                "texto": "Óptimo en (5, 0) con Z* = $200.",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (15/30): evaluaste un vértice factible pero omitiste la intersección interior (4, 2) que da $220."
+              },
+              {
+                "id": "c",
+                "texto": "Óptimo en (2, 4) con Z* = $200.",
+                "credito": 0.0,
+                "feedback": "0/30: (2, 4) viola x_1 + 2x_2 <= 8 (2+8=10>8)."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 30,
+                "criterio": "Identifica todos los vértices, resuelve intersección (4,2) y Z*=220."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 15,
+                "criterio": "Resuelve vértices de ejes pero falla la intersección."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "De 2x_1+x_2=10 y x_1+2x_2=8 se obtiene (4, 2). Z(4,2) = 160+60 = 220 > Z(5,0)=200 > Z(0,4)=120."
+          },
+          {
+            "id": "C2-A-3",
+            "tipoPregunta": "interpretar",
+            "habilidad": "Lectura de rectas de nivel y óptimos múltiples",
+            "dificultad": "Intermedia",
+            "puntaje": 25,
+            "moduloOrigen": "O2",
+            "habilidadPrevia": false,
+            "enunciado": "Si la ganancia del router cambia a $60 y la del switch se mantiene en $30 (Z = 60x_1 + 30x_2), ¿qué ocurre gráficamente entre (4, 2) y (5, 0)?",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "La recta de nivel 60x_1 + 30x_2 = k es paralela a 2x_1 + x_2 = 10, generando infinitos óptimos sobre el segmento de (4,2) a (5,0) con Z* = $300.",
+                "credito": 1.0,
+                "feedback": "Correcto (25/25): detectas paralelismo y segmento óptimo completo."
+              },
+              {
+                "id": "b",
+                "texto": "Ambos vértices dan Z = 300, pero solo (5, 0) es óptimo.",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (12/25): calculaste Z = 300 en ambos, pero toda combinación convexa entre ellos también es óptima."
+              },
+              {
+                "id": "c",
+                "texto": "El problema se vuelve infactible.",
+                "credito": 0.0,
+                "feedback": "0/25: cambiar c no altera la región factible."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 25,
+                "criterio": "Identifica paralelismo y segmento de óptimos múltiples con Z*=300."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 12,
+                "criterio": "Calcula Z=300 pero no reconoce infinitas soluciones."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "60x_1+30x_2 = 30(2x_1+x_2), paralela a 2x_1+x_2=10. Todo el segmento entre (4,2) y (5,0) alcanza Z* = 300."
+          },
+          {
+            "id": "C2-A-4",
+            "tipoPregunta": "justificar",
+            "habilidad": "Región no acotada con óptimo finito",
+            "dificultad": "Avanzada",
+            "puntaje": 20,
+            "moduloOrigen": "O2",
+            "habilidadPrevia": false,
+            "enunciado": "En min Z = 4x_1 + 5x_2 sujeto a x_1 + x_2 >= 6, x_1, x_2 >= 0, la región factible es no acotada. Justifica si Z* es finito o no acotado.",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "Z* es finito (= 24 en (6, 0)): al minimizar con coeficientes positivos, crecer indefinidamente en x_1 o x_2 empeora Z.",
+                "credito": 1.0,
+                "feedback": "Correcto (20/20): distingues región no acotada de objetivo no acotado y hallas Z*=24."
+              },
+              {
+                "id": "b",
+                "texto": "Z* es finito pero no se puede calcular sin cota superior.",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (10/20): aciertas que es finito, pero sí se calcula evaluando los vértices (6,0)->24 y (0,6)->30."
+              },
+              {
+                "id": "c",
+                "texto": "El problema es no acotado porque la región es abierta.",
+                "credito": 0.0,
+                "feedback": "0/20: región no acotada no implica óptimo no acotado."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 20,
+                "criterio": "Justifica dirección de mejora vs. región y entrega Z*=24."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 10,
+                "criterio": "Acierta que es finito sin evaluar vértices."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "Vértices: (6,0) con Z=24 y (0,6) con Z=30. Como c=(4,5)>0 y x>=0, el mínimo global finito es Z*=24 en (6,0)."
+          }
+        ],
+        "B": [
+          {
+            "id": "C2-B-1",
+            "tipoPregunta": "formular",
+            "habilidad": "Formulación lineal (habilidad previa O1)",
+            "dificultad": "Básica",
+            "puntaje": 25,
+            "moduloOrigen": "O1",
+            "habilidadPrevia": true,
+            "enunciado": "[Acumulada O1] Una planta produce sensores A (x_1) y B (x_2) con utilidad $50 y $40. Sensor A usa 2h de calibración y 1h de empaque; sensor B usa 1h de calibración y 2h de empaque. Se dispone de 12h de calibración y 9h de empaque. Formula el PL.",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "max Z = 50x_1 + 40x_2  s.a.  2x_1 + x_2 <= 12,  x_1 + 2x_2 <= 9,  x_1, x_2 >= 0",
+                "credito": 1.0,
+                "feedback": "Correcto (25/25): formulación lineal exacta."
+              },
+              {
+                "id": "b",
+                "texto": "max Z = 50x_1 + 40x_2  s.a.  2x_1 + x_2 <= 12,  x_1 + 2x_2 <= 9",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (12/25): faltó declarar x_1, x_2 >= 0."
+              },
+              {
+                "id": "c",
+                "texto": "min Z = 50x_1 + 40x_2  s.a.  2x_1 + x_2 >= 12",
+                "credito": 0.0,
+                "feedback": "0/25: objetivo y restricciones incorrectos."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 25,
+                "criterio": "Objetivo, restricciones y x >= 0 completos."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 12,
+                "criterio": "Falta no negatividad o un coeficiente menor."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "max Z = 50x_1 + 40x_2 s.a. 2x_1 + x_2 <= 12, x_1 + 2x_2 <= 9, x_1, x_2 >= 0."
+          },
+          {
+            "id": "C2-B-2",
+            "tipoPregunta": "calcular",
+            "habilidad": "Evaluación de vértices y óptimo gráfico",
+            "dificultad": "Intermedia",
+            "puntaje": 30,
+            "moduloOrigen": "O2",
+            "habilidadPrevia": false,
+            "enunciado": "Resuelve gráficamente el PL anterior (max Z = 50x_1 + 40x_2, 2x_1 + x_2 <= 12, x_1 + 2x_2 <= 9, x >= 0) hallando el vértice óptimo y Z*.",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "Vértices (0,0)->0, (6,0)->300, (0,4.5)->180, (5,2)->330. Óptimo: (5, 2) con Z* = $330.",
+                "credito": 1.0,
+                "feedback": "Correcto (30/30): intersección en (5, 2) y Z* = 250 + 80 = 330."
+              },
+              {
+                "id": "b",
+                "texto": "Óptimo en (6, 0) con Z* = $300.",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (15/30): faltó evaluar la intersección (5, 2) que da $330."
+              },
+              {
+                "id": "c",
+                "texto": "Óptimo en (4, 4) con Z* = $360.",
+                "credito": 0.0,
+                "feedback": "0/30: (4, 4) viola x_1 + 2x_2 <= 9 (12 > 9)."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 30,
+                "criterio": "Identifica vértices, intersección (5,2) y Z*=330."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 15,
+                "criterio": "Evalúa ejes pero omite vértice interior."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "2x_1+x_2=12 y x_1+2x_2=9 -> (5, 2). Z(5,2) = 250+80 = 330 > 300 > 180."
+          },
+          {
+            "id": "C2-B-3",
+            "tipoPregunta": "interpretar",
+            "habilidad": "Lectura de rectas de nivel y óptimos múltiples",
+            "dificultad": "Intermedia",
+            "puntaje": 25,
+            "moduloOrigen": "O2",
+            "habilidadPrevia": false,
+            "enunciado": "Si la utilidad del sensor A pasa a $80 y la de B sigue en $40 (Z = 80x_1 + 40x_2), ¿qué ocurre entre (5, 2) y (6, 0)?",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "La recta de nivel 80x_1 + 40x_2 = k es paralela a 2x_1 + x_2 = 12, produciendo infinitos óptimos en el segmento de (5,2) a (6,0) con Z* = $480.",
+                "credito": 1.0,
+                "feedback": "Correcto (25/25): paralelismo exacto y segmento completo con Z*=480."
+              },
+              {
+                "id": "b",
+                "texto": "Solo (6, 0) y (5, 2) son óptimos con Z = 480, ningún punto intermedio.",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (12/25): Z=480 es correcto, pero por convexidad todo el segmento es óptimo."
+              },
+              {
+                "id": "c",
+                "texto": "Z* diverge a infinito.",
+                "credito": 0.0,
+                "feedback": "0/25: la región es acotada."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 25,
+                "criterio": "Identifica paralelismo y segmento de óptimos múltiples con Z*=480."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 12,
+                "criterio": "Calcula Z=480 sin reconocer el segmento completo."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "80x_1+40x_2 = 40(2x_1+x_2), paralela a la restricción 2x_1+x_2=12. Z* = 480 en todo el segmento."
+          },
+          {
+            "id": "C2-B-4",
+            "tipoPregunta": "justificar",
+            "habilidad": "Región no acotada con óptimo finito",
+            "dificultad": "Avanzada",
+            "puntaje": 20,
+            "moduloOrigen": "O2",
+            "habilidadPrevia": false,
+            "enunciado": "En min Z = 3x_1 + 6x_2 sujeto a x_1 + x_2 >= 5, x_1, x_2 >= 0, la región es no acotada. Justifica si existe mínimo finito.",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "Sí, Z* = 15 en (5, 0): los coeficientes positivos hacen que alejarse aumente Z, acotando por abajo en los vértices.",
+                "credito": 1.0,
+                "feedback": "Correcto (20/20): justifica y encuentra (5, 0) con Z*=15."
+              },
+              {
+                "id": "b",
+                "texto": "Sí es finito, pero ocurre en (0, 5).",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (10/20): Z(0,5)=30 > Z(5,0)=15; aciertas que es finito pero elegiste el vértice más caro."
+              },
+              {
+                "id": "c",
+                "texto": "No existe mínimo porque la región es infinita.",
+                "credito": 0.0,
+                "feedback": "0/20: una región no acotada puede tener mínimo finito."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 20,
+                "criterio": "Justifica dirección de mejora vs. región y entrega Z*=15."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 10,
+                "criterio": "Acierta que es finito con error en el vértice mínimo."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "Vértices: (5,0)->15 y (0,5)->30. Mínimo global finito Z* = 15 en (5,0)."
+          }
+        ]
+      }
+    },
+    {
+      "code": "C3",
+      "id": "opt-c3",
+      "week": 7,
+      "title": "C3 · Método Simplex",
+      "cumulativeFrom": [
+        "O2"
+      ],
+      "versions": {
+        "A": [
+          {
+            "id": "C3-A-1",
+            "tipoPregunta": "formular",
+            "habilidad": "Forma estándar con holguras",
+            "dificultad": "Básica",
+            "puntaje": 25,
+            "moduloOrigen": "O3",
+            "habilidadPrevia": false,
+            "enunciado": "Convierte a forma estándar: max Z = 4x_1 + 3x_2 sujeto a 2x_1 + x_2 <= 10, x_1 + x_2 <= 7, x_1, x_2 >= 0.",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "2x_1 + x_2 + s_1 = 10,  x_1 + x_2 + s_2 = 7,  x_1, x_2, s_1, s_2 >= 0",
+                "credito": 1.0,
+                "feedback": "Correcto (25/25): holguras no negativas correctamente incorporadas."
+              },
+              {
+                "id": "b",
+                "texto": "2x_1 + x_2 + s_1 = 10,  x_1 + x_2 - s_2 = 7",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (12/25): s_1 está bien, pero <= 7 suma +s_2, no -s_2."
+              },
+              {
+                "id": "c",
+                "texto": "2x_1 + x_2 = 10,  x_1 + x_2 = 7",
+                "credito": 0.0,
+                "feedback": "0/25: omitiste las variables de holgura."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 25,
+                "criterio": "Agrega +s_1, +s_2 >= 0 en ambas desigualdades."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 12,
+                "criterio": "Error de signo en una holgura u omite s_i >= 0."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "2x_1 + x_2 + s_1 = 10, x_1 + x_2 + s_2 = 7 con todas las variables >= 0."
+          },
+          {
+            "id": "C3-A-2",
+            "tipoPregunta": "calcular",
+            "habilidad": "Criterios de entrada, salida y pivoteo",
+            "dificultad": "Intermedia",
+            "puntaje": 30,
+            "moduloOrigen": "O3",
+            "habilidadPrevia": false,
+            "enunciado": "En el modelo anterior, en la tabla inicial (base s_1=10, s_2=7, fila Z: -4x_1 -3x_2 = 0), ¿qué variable entra, cuál sale y cuál es la nueva solución básica?",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "Entra x_1 (-4 más negativo), sale s_1 (razón 10/2=5 < 7/1=7); nueva base: x_1=5, s_2=2, Z=20.",
+                "credito": 1.0,
+                "feedback": "Correcto (30/30): entrada, razón mínima y pivoteo exactos."
+              },
+              {
+                "id": "b",
+                "texto": "Entra x_1, sale s_2 (razón 7/1=7); nueva base: x_1=7, Z=28.",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (15/30): elegiste bien x_1, pero 7 > 5 viola la primera restricción (14 > 10)."
+              },
+              {
+                "id": "c",
+                "texto": "Entra x_2 y sale s_1.",
+                "credito": 0.0,
+                "feedback": "0/30: -4 mejora más rápido que -3 por unidad."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 30,
+                "criterio": "Identifica columna pivote, razón mínima y actualiza base/Z."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 15,
+                "criterio": "Elige variable entrante correcta pero falla razón mínima."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "Entra x_1. Razones: s_1 -> 10/2 = 5, s_2 -> 7/1 = 7. Sale s_1. Al pivotar: x_1=5, s_2=7-5=2, Z=20."
+          },
+          {
+            "id": "C3-A-3",
+            "tipoPregunta": "interpretar",
+            "habilidad": "Lectura geométrica del vértice Simplex (habilidad previa O2)",
+            "dificultad": "Intermedia",
+            "puntaje": 25,
+            "moduloOrigen": "O2",
+            "habilidadPrevia": true,
+            "enunciado": "[Acumulada O2] Tras el pivoteo anterior (x_1=5, x_2=0, s_1=0, s_2=2), ¿a qué vértice de R^2 corresponde y qué significa s_2 = 2?",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "Corresponde al vértice (5, 0) sobre el eje x_1; s_2 = 2 indica que la segunda restricción aún tiene 2 unidades de holgura (no está activa).",
+                "credito": 1.0,
+                "feedback": "Correcto (25/25): conectas la tabla Simplex con el vértice geométrico y su holgura."
+              },
+              {
+                "id": "b",
+                "texto": "Corresponde al vértice (5, 2) donde ambas restricciones están activas.",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (12/25): confundiste x_2 (no básica = 0) con s_2 = 2."
+              },
+              {
+                "id": "c",
+                "texto": "Es un punto interior fuera de los vértices.",
+                "credito": 0.0,
+                "feedback": "0/25: toda solución básica factible del Simplex es un vértice."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 25,
+                "criterio": "Asocia (x_1,x_2)=(5,0) con vértice e interpreta holgura s_2=2."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 12,
+                "criterio": "Identifica el vértice pero interpreta mal s_2."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "(x_1, x_2) = (5, 0) es el vértice donde s_1=0 (restricción 1 activa) y s_2=2 (sobran 2 unidades de la segunda)."
+          },
+          {
+            "id": "C3-A-4",
+            "tipoPregunta": "justificar",
+            "habilidad": "Criterio de parada y necesidad de Fase I",
+            "dificultad": "Avanzada",
+            "puntaje": 20,
+            "moduloOrigen": "O3",
+            "habilidadPrevia": false,
+            "enunciado": "¿Cuándo se detiene el Simplex declarando optimalidad y por qué una restricción x_1 + x_2 >= 4 impide iniciar en el origen?",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "Se detiene cuando ningún costo reducido mejora Z (>= 0 en max); el origen da e_1 = -4 < 0, requiriendo Fase I para hallar una base factible inicial.",
+                "credito": 1.0,
+                "feedback": "Correcto (20/20): condición de optimalidad y justificación de Fase I exactas."
+              },
+              {
+                "id": "b",
+                "texto": "Se detiene cuando Z >= 0; el origen falla porque no tiene holgura.",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (10/20): entiendes que el origen es infactible, pero la parada depende de los costos reducidos en la fila Z, no del signo de Z."
+              },
+              {
+                "id": "c",
+                "texto": "Nunca se detiene si hay exceso e_1.",
+                "credito": 0.0,
+                "feedback": "0/20: Fase I resuelve la inicialización y luego Fase II converge."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 20,
+                "criterio": "Explica costos reducidos de parada y violación e_1 < 0 en (0,0)."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 10,
+                "criterio": "Explica solo uno de los dos criterios."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "Optimalidad en max: todos los coeficientes de las no básicas en la fila Z son >= 0. En (0,0), 0+0-e_1=4 -> e_1=-4 < 0 (infactible), exigiendo Fase I."
+          }
+        ],
+        "B": [
+          {
+            "id": "C3-B-1",
+            "tipoPregunta": "formular",
+            "habilidad": "Forma estándar con holguras",
+            "dificultad": "Básica",
+            "puntaje": 25,
+            "moduloOrigen": "O3",
+            "habilidadPrevia": false,
+            "enunciado": "Convierte a forma estándar: max Z = 5x_1 + 2x_2 sujeto a 3x_1 + x_2 <= 12, x_1 + x_2 <= 6, x_1, x_2 >= 0.",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "3x_1 + x_2 + s_1 = 12,  x_1 + x_2 + s_2 = 6,  x_1, x_2, s_1, s_2 >= 0",
+                "credito": 1.0,
+                "feedback": "Correcto (25/25): forma estándar exacta."
+              },
+              {
+                "id": "b",
+                "texto": "3x_1 + x_2 + s_1 = 12,  x_1 + x_2 - s_2 = 6",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (12/25): signo incorrecto en s_2."
+              },
+              {
+                "id": "c",
+                "texto": "3x_1 + x_2 = 12,  x_1 + x_2 = 6",
+                "credito": 0.0,
+                "feedback": "0/25: faltan variables de holgura."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 25,
+                "criterio": "Agrega +s_1, +s_2 >= 0 en ambas desigualdades."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 12,
+                "criterio": "Error de signo o falta no negatividad."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "3x_1 + x_2 + s_1 = 12, x_1 + x_2 + s_2 = 6 con x_1, x_2, s_1, s_2 >= 0."
+          },
+          {
+            "id": "C3-B-2",
+            "tipoPregunta": "calcular",
+            "habilidad": "Criterios de entrada, salida y pivoteo",
+            "dificultad": "Intermedia",
+            "puntaje": 30,
+            "moduloOrigen": "O3",
+            "habilidadPrevia": false,
+            "enunciado": "Desde la base inicial (s_1=12, s_2=6, fila Z: -5x_1 -2x_2 = 0), determina variable entrante, saliente y la nueva solución básica.",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "Entra x_1 (-5 más negativo), sale s_1 (razón 12/3=4 < 6/1=6); nueva base: x_1=4, s_2=2, Z=20.",
+                "credito": 1.0,
+                "feedback": "Correcto (30/30): pivoteo y valores exactos."
+              },
+              {
+                "id": "b",
+                "texto": "Entra x_1, sale s_2 (razón 6/1=6); nueva base: x_1=6, Z=30.",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (15/30): x_1=6 viola 3(6)<=12."
+              },
+              {
+                "id": "c",
+                "texto": "Entra x_2 y sale s_2.",
+                "credito": 0.0,
+                "feedback": "0/30: -5 tiene mayor mejora por unidad."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 30,
+                "criterio": "Identifica columna pivote, razón mínima y actualiza base/Z."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 15,
+                "criterio": "Elige variable entrante correcta pero falla razón mínima."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "Entra x_1. Razones: 12/3=4 y 6/1=6 -> sale s_1. Nueva base: x_1=4, s_2=6-4=2, Z=5(4)=20."
+          },
+          {
+            "id": "C3-B-3",
+            "tipoPregunta": "interpretar",
+            "habilidad": "Lectura geométrica del vértice Simplex (habilidad previa O2)",
+            "dificultad": "Intermedia",
+            "puntaje": 25,
+            "moduloOrigen": "O2",
+            "habilidadPrevia": true,
+            "enunciado": "[Acumulada O2] Después del pivoteo anterior (x_1=4, x_2=0, s_1=0, s_2=2), ¿qué vértice de R^2 representa y qué indica s_2 = 2?",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "Es el vértice (4, 0); s_2 = 2 muestra que quedan 2 unidades disponibles en la segunda restricción.",
+                "credito": 1.0,
+                "feedback": "Correcto (25/25): enlace exacto entre álgebra Simplex y geometría O2."
+              },
+              {
+                "id": "b",
+                "texto": "Es el vértice (4, 2) con ambas restricciones saturadas.",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (12/25): x_2 vale 0, no 2."
+              },
+              {
+                "id": "c",
+                "texto": "Indica solución infactible.",
+                "credito": 0.0,
+                "feedback": "0/25: s_2 = 2 >= 0 es factible."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 25,
+                "criterio": "Asocia (4,0) con vértice e interpreta holgura s_2=2."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 12,
+                "criterio": "Identifica el vértice pero interpreta mal s_2."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "El vértice es (x_1,x_2)=(4,0), sobre la frontera 3x_1+x_2=12 (s_1=0), con holgura s_2=2 en x_1+x_2<=6."
+          },
+          {
+            "id": "C3-B-4",
+            "tipoPregunta": "justificar",
+            "habilidad": "Criterio de parada y necesidad de Fase I",
+            "dificultad": "Avanzada",
+            "puntaje": 20,
+            "moduloOrigen": "O3",
+            "habilidadPrevia": false,
+            "enunciado": "Justifica cuándo termina el Simplex con óptimo certificado y por qué una igualdad 2x_1 + x_2 = 8 requiere inicialización artificial.",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "Termina cuando todos los costos reducidos son no mejorables (>= 0 en max); en (0,0) no se cumple 0 = 8, exigiendo variables artificiales (Fase I).",
+                "credito": 1.0,
+                "feedback": "Correcto (20/20): condición de optimalidad y justificación de Fase I claras."
+              },
+              {
+                "id": "b",
+                "texto": "Termina cuando todas las holguras son 0; la igualdad falla porque no tiene holgura.",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (10/20): la igualdad no tiene base identidad natural, pero el criterio de parada son los costos reducidos, no holguras nulas."
+              },
+              {
+                "id": "c",
+                "texto": "Termina en la segunda iteración siempre.",
+                "credito": 0.0,
+                "feedback": "0/20: el número de iteraciones depende del poliedro."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 20,
+                "criterio": "Explica costos reducidos de parada e infactibilidad del origen en =8."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 10,
+                "criterio": "Explica solo uno de los dos criterios."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "Optimalidad: ningún costo reducido permite mejorar Z. Una igualdad 2x_1+x_2=8 viola (0,0) y exige variable artificial en Fase I."
+          }
+        ]
+      }
+    },
+    {
+      "code": "C4",
+      "id": "opt-c4",
+      "week": 10,
+      "title": "C4 · Programación entera y ramificación",
+      "cumulativeFrom": [
+        "O3"
+      ],
+      "versions": {
+        "A": [
+          {
+            "id": "C4-A-1",
+            "tipoPregunta": "formular",
+            "habilidad": "Activación Big-M e implicación binaria",
+            "dificultad": "Intermedia",
+            "puntaje": 25,
+            "moduloOrigen": "O4",
+            "habilidadPrevia": false,
+            "enunciado": "Una bodega i in {1,2} tiene costo fijo F_i si se abre (y_i in {0,1}) y capacidad M_i para almacenar x_i >= 0. Además, si abre bodega 2 debe abrir bodega 1. Formula activación e implicación.",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "x_i <= M_i y_i  (i=1,2)   y   y_2 <= y_1",
+                "credito": 1.0,
+                "feedback": "Correcto (25/25): acoplamiento capacidad-binaria e implicación exactos."
+              },
+              {
+                "id": "b",
+                "texto": "x_i <= M_i y_i  (i=1,2)   y   y_1 <= y_2",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (12/25): activación correcta, pero y_1 <= y_2 invierte la implicación."
+              },
+              {
+                "id": "c",
+                "texto": "x_i <= M_i  y  y_1 + y_2 <= 1",
+                "credito": 0.0,
+                "feedback": "0/25: desacopla x_i de y_i y modela exclusión en vez de implicación."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 25,
+                "criterio": "Escribe x_i <= M_i y_i y y_2 <= y_1."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 12,
+                "criterio": "Acierta activación pero invierte implicación."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "Activación: x_i <= M_i y_i. Implicación (y_2=1 -> y_1=1): y_2 <= y_1."
+          },
+          {
+            "id": "C4-A-2",
+            "tipoPregunta": "calcular",
+            "habilidad": "Fallo del redondeo vs. óptimo entero",
+            "dificultad": "Intermedia",
+            "puntaje": 25,
+            "moduloOrigen": "O4",
+            "habilidadPrevia": false,
+            "enunciado": "En max Z = 5x_1 + 4x_2 s.a. 2x_1 + 3x_2 <= 9, x_1, x_2 in Z_+, el óptimo continuo es (4.5, 0) con Z=22.5? No, con x_1 <= 3 el óptimo continuo es (3, 1) no; con 3x_1 + 2x_2 <= 10 y 2x_1 + 3x_2 <= 9, el óptimo continuo es (2.4, 1.4) con Z=17.6. Evalúa (2,2), (3,0) y (2,1).",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "(2,2) viola 2(2)+3(2)=10>9; (3,0) es factible con Z=15; (2,1) da Z=14 -> óptimo entero (3,0) con Z*=15.",
+                "credito": 1.0,
+                "feedback": "Correcto (25/25): verifica factibilidad de candidatos enteros y halla Z*=15."
+              },
+              {
+                "id": "b",
+                "texto": "(2,2) es factible y da Z=18.",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (12/25): evaluaste Z=18, pero olvidaste verificar 2x_1 + 3x_2 <= 9."
+              },
+              {
+                "id": "c",
+                "texto": "Z* = 17.6 redondeado a 18 siempre es válido.",
+                "credito": 0.0,
+                "feedback": "0/25: el redondeo no garantiza factibilidad."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 25,
+                "criterio": "Verifica restricciones en los puntos enteros y selecciona Z*=15."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 12,
+                "criterio": "Calcula Z sin verificar factibilidad en todas las restricciones."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "(2,2): 2(2)+3(2)=10>9 (infactible). (3,0): 9<=10 y 6<=9 -> Z=15. (2,1): 8<=10 y 7<=9 -> Z=14. Z*=15."
+          },
+          {
+            "id": "C4-A-3",
+            "tipoPregunta": "interpretar",
+            "habilidad": "Árbol Branch & Bound y cota de relajación (habilidad previa O3)",
+            "dificultad": "Avanzada",
+            "puntaje": 30,
+            "moduloOrigen": "O5",
+            "habilidadPrevia": true,
+            "enunciado": "[Acumulada O3->O5] En Branch & Bound de maximización (resuelto por Simplex en cada nodo), Z_inc = 39 en (3,3). El nodo N4 da relajación x = (4.5, 1) con Z_RL = 41.2, y sus hijos dan N5: infactible, N6: entero (5,0) con Z=40. ¿Qué ocurre con Z_inc y la poda?",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "N4 no se poda porque 41.2 > 39; al explorar sus hijos, N5 se poda por infactibilidad y N6 actualiza Z_inc = 40 (nuevo óptimo).",
+                "credito": 1.0,
+                "feedback": "Correcto (30/30): aplica correctamente ramificación, poda por infactibilidad y actualización de incumbente."
+              },
+              {
+                "id": "b",
+                "texto": "N4 se poda de inmediato porque 4.5 es fraccionario, quedando Z*=39.",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (15/30): recuerdas Z_inc=39, pero un nodo fraccionario con cota > Z_inc se ramifica, no se poda."
+              },
+              {
+                "id": "c",
+                "texto": "N5 actualiza Z_inc a infinito.",
+                "credito": 0.0,
+                "feedback": "0/30: un nodo infactible se poda y no produce incumbente."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 30,
+                "criterio": "Justifica ramificar N4, podar N5 y actualizar Z_inc=40 en N6."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 15,
+                "criterio": "Reconoce poda de N5 pero falla en N4 o Z_inc."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "Como 41.2 > 39, N4 se ramifica (x_1<=4 y x_1>=5). N5 es infactible (poda). N6 es entero con Z=40 > 39, actualizando Z_inc=40."
+          },
+          {
+            "id": "C4-A-4",
+            "tipoPregunta": "justificar",
+            "habilidad": "Cierre de árbol sin mejorar incumbente",
+            "dificultad": "Avanzada",
+            "puntaje": 20,
+            "moduloOrigen": "O5",
+            "habilidadPrevia": false,
+            "enunciado": "En minimización entera con Z_inc = 18, solo queda el nodo activo N7 cuya relajación lineal entrega cota Z_RL = 18.4. Justifica por qué puede cerrarse el algoritmo con Z* = 18.",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "En minimización Z_RL = 18.4 es cota inferior de todo entero en N7; ningún descendiente podrá costar menos de 18.4, así que nunca mejorará Z_inc = 18 (poda por cota).",
+                "credito": 1.0,
+                "feedback": "Correcto (20/20): justificación rigurosa de cota inferior en minimización."
+              },
+              {
+                "id": "b",
+                "texto": "Se poda porque 18.4 no es entero.",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (10/20): aciertas la poda, pero el motivo es 18.4 >= Z_inc (cota), no que sea fraccionario."
+              },
+              {
+                "id": "c",
+                "texto": "Debe ramificarse N7 hasta hallar un entero.",
+                "credito": 0.0,
+                "feedback": "0/20: ramificar N7 jamás bajará de 18.4."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 20,
+                "criterio": "Explica que Z_RL es cota inferior >= Z_inc en minimización."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 10,
+                "criterio": "Concluye poda sin mencionar cota inferior."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "La relajación lineal en minimización acota por debajo cualquier solución entera del subárbol: 18.4 >= 18 cierra la rama por cota."
+          }
+        ],
+        "B": [
+          {
+            "id": "C4-B-1",
+            "tipoPregunta": "formular",
+            "habilidad": "Activación Big-M e implicación binaria",
+            "dificultad": "Intermedia",
+            "puntaje": 25,
+            "moduloOrigen": "O4",
+            "habilidadPrevia": false,
+            "enunciado": "Un servidor j in {1,2} tiene capacidad K_j si se enciende (y_j in {0,1}) para procesar x_j >= 0 peticiones. Por respaldo, encender servidor 1 obliga a encender servidor 2. Formula activación e implicación.",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "x_j <= K_j y_j  (j=1,2)   y   y_1 <= y_2",
+                "credito": 1.0,
+                "feedback": "Correcto (25/25): activación e implicación y_1 -> y_2 exactas."
+              },
+              {
+                "id": "b",
+                "texto": "x_j <= K_j y_j  (j=1,2)   y   y_2 <= y_1",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (12/25): activación bien, implicación invertida."
+              },
+              {
+                "id": "c",
+                "texto": "x_j <= K_j  y  y_1 + y_2 = 1",
+                "credito": 0.0,
+                "feedback": "0/25: falta acoplamiento y modela exclusión."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 25,
+                "criterio": "Escribe x_j <= K_j y_j y y_1 <= y_2."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 12,
+                "criterio": "Acierta activación pero invierte implicación."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "x_j <= K_j y_j y y_1 <= y_2."
+          },
+          {
+            "id": "C4-B-2",
+            "tipoPregunta": "calcular",
+            "habilidad": "Fallo del redondeo vs. óptimo entero",
+            "dificultad": "Intermedia",
+            "puntaje": 25,
+            "moduloOrigen": "O4",
+            "habilidadPrevia": false,
+            "enunciado": "En max Z = 6x_1 + 5x_2 s.a. 2x_1 + 2x_2 <= 7, 3x_1 + x_2 <= 8, x_1, x_2 in Z_+, el óptimo continuo es (2.25, 1.25) con Z=19.75. Evalúa (2,2), (2,1) y (1,2).",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "(2,2) viola 2(2)+2(2)=8>7; (2,1) da Z=17 y (1,2) da Z=16 -> óptimo entero (2,1) con Z*=17.",
+                "credito": 1.0,
+                "feedback": "Correcto (25/25): descarta (2,2) por infactibilidad y halla Z*=17."
+              },
+              {
+                "id": "b",
+                "texto": "(2,2) es factible con Z=22.",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (12/25): Z=22 bien evaluado, pero 2(2)+2(2)=8 > 7."
+              },
+              {
+                "id": "c",
+                "texto": "El óptimo es 20 redondeando 19.75.",
+                "credito": 0.0,
+                "feedback": "0/25: 19.75 es cota superior continua, inalcanzable en enteros."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 25,
+                "criterio": "Verifica restricciones en puntos enteros y halla Z*=17."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 12,
+                "criterio": "Calcula Z sin verificar factibilidad."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "(2,2): 8>7 (infactible). (2,1): 6<=7, 7<=8 -> Z=17. (1,2): 6<=7, 5<=8 -> Z=16. Z*=17."
+          },
+          {
+            "id": "C4-B-3",
+            "tipoPregunta": "interpretar",
+            "habilidad": "Árbol Branch & Bound y cota de relajación (habilidad previa O3)",
+            "dificultad": "Avanzada",
+            "puntaje": 30,
+            "moduloOrigen": "O5",
+            "habilidadPrevia": true,
+            "enunciado": "[Acumulada O3->O5] En maximización con Z_inc = 28, el nodo N3 (Simplex relajado) da x=(3.5, 2) con Z_RL = 31. Al ramificar, N4 es entero con Z=30 y N5 tiene Z_RL = 27.5. ¿Qué ocurre?",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "N4 actualiza Z_inc = 30 (poda por integralidad) y N5 se poda por cota (27.5 <= 30).",
+                "credito": 1.0,
+                "feedback": "Correcto (30/30): actualización de incumbente y poda por cota exactas."
+              },
+              {
+                "id": "b",
+                "texto": "N4 actualiza Z_inc = 30 y N5 se sigue ramificando.",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (15/30): actualizaste Z_inc=30, pero N5 con cota 27.5 <= 30 se poda por cota."
+              },
+              {
+                "id": "c",
+                "texto": "N3 se poda sin ramificar.",
+                "credito": 0.0,
+                "feedback": "0/30: 31 > 28 exige ramificar."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 30,
+                "criterio": "Actualiza Z_inc=30 en N4 y poda N5 por cota 27.5<=30."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 15,
+                "criterio": "Actualiza Z_inc pero no poda N5."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "N3 (31>28) ramifica. N4 entero actualiza Z_inc=30. N5 tiene cota 27.5 <= 30 y se poda por cota."
+          },
+          {
+            "id": "C4-B-4",
+            "tipoPregunta": "justificar",
+            "habilidad": "Cierre de árbol sin mejorar incumbente",
+            "dificultad": "Avanzada",
+            "puntaje": 20,
+            "moduloOrigen": "O5",
+            "habilidadPrevia": false,
+            "enunciado": "En maximización entera, Z_inc = 50 y el único nodo pendiente N8 tiene cota relajada Z_RL = 49.8. Justifica la terminación del algoritmo.",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "En maximización Z_RL = 49.8 es cota superior; ningún entero en N8 superará 49.8 < 50, por lo que N8 se poda por cota y Z* = 50.",
+                "credito": 1.0,
+                "feedback": "Correcto (20/20): argumento exacto de cota superior."
+              },
+              {
+                "id": "b",
+                "texto": "Se poda porque 49.8 es decimal.",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (10/20): la razón es que 49.8 <= Z_inc, no ser decimal."
+              },
+              {
+                "id": "c",
+                "texto": "Hay que ramificar N8 hasta llegar a 50.",
+                "credito": 0.0,
+                "feedback": "0/20: las cotas solo empeoran o se mantienen al ramificar."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 20,
+                "criterio": "Explica que Z_RL es cota superior <= Z_inc en maximización."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 10,
+                "criterio": "Concluye poda sin mencionar cota superior."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "Cota superior 49.8 < Z_inc = 50 -> imposible mejorar 50; poda por cota y termina."
+          }
+        ]
+      }
+    },
+    {
+      "code": "C5",
+      "id": "opt-c5",
+      "week": 11,
+      "title": "C5 · Programación con restricciones y transporte",
+      "cumulativeFrom": [
+        "O4",
+        "O5"
+      ],
+      "versions": {
+        "A": [
+          {
+            "id": "C5-A-1",
+            "tipoPregunta": "calcular",
+            "habilidad": "Propagación CP sobre dominios discretos",
+            "dificultad": "Intermedia",
+            "puntaje": 25,
+            "moduloOrigen": "O6",
+            "habilidadPrevia": false,
+            "enunciado": "Tres tareas tienen dominios iniciales D(t_1)={1,2,3}, D(t_2)={1,2,3}, D(t_3)={1,2,3}. Se impone AllDifferent(t_1,t_2,t_3), t_1 = 2 y t_3 >= t_1 + 1? No, t_3 > t_2 y t_2 != 3. ¿Qué valores quedan tras propagar?",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "t_1=2 elimina 2 de t_2,t_3 -> D(t_2)={1,3}; con t_2!=3 queda t_2=1; y t_3>t_2 elimina 1 dejando t_3=3.",
+                "credito": 1.0,
+                "feedback": "Correcto (25/25): propagación en cascada sin retroceso -> (2, 1, 3)."
+              },
+              {
+                "id": "b",
+                "texto": "D(t_2)={1,3} y D(t_3)={1,3} sin poder reducir más.",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (12/25): propagaste AllDifferent tras t_1=2, pero faltó aplicar t_2 != 3 y luego t_3 > t_2."
+              },
+              {
+                "id": "c",
+                "texto": "Es infactible.",
+                "credito": 0.0,
+                "feedback": "0/25: (2, 1, 3) satisface todas las restricciones."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 25,
+                "criterio": "Propaga singleton, exclusión y desigualdad llegando a (2,1,3)."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 12,
+                "criterio": "Propaga parcialmente AllDifferent sin completar cascada."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "t_1=2 -> D(t_2)={1,3}, D(t_3)={1,3}. t_2!=3 -> t_2=1. AllDifferent/t_3>t_2 -> t_3=3."
+          },
+          {
+            "id": "C5-A-2",
+            "tipoPregunta": "formular",
+            "habilidad": "Transporte desbalanceado con ruta prohibida",
+            "dificultad": "Intermedia",
+            "puntaje": 25,
+            "moduloOrigen": "O7",
+            "habilidadPrevia": false,
+            "enunciado": "Plantas P1 (S_1=60), P2 (S_2=50) abastecen clientes C1 (D_1=45), C2 (D_2=45). La ruta P1->C2 está prohibida y el arco P2->C1 tiene capacidad máxima 20. Formula las restricciones de oferta, demanda y arco.",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "Oferta <= S_i (110 > 90), Demanda = D_j, x_{12} = 0 y 0 <= x_{21} <= 20.",
+                "credito": 1.0,
+                "feedback": "Correcto (25/25): <= para oferta excedente, = para demanda, 0 en ruta prohibida y cota 20."
+              },
+              {
+                "id": "b",
+                "texto": "Oferta = S_i, Demanda = D_j, x_{12} = 0, x_{21} <= 20.",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (12/25): arco prohibido y capacidad bien, pero Oferta = 110 != Demanda = 90 vuelve infactible el modelo."
+              },
+              {
+                "id": "c",
+                "texto": "Oferta <= S_i, Demanda <= D_j, x_{12} >= 0.",
+                "credito": 0.0,
+                "feedback": "0/25: Demanda <= permitiría enviar 0 y no prohíbe x_{12}."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 25,
+                "criterio": "Usa <= en oferta excedente, = en demanda, x_{12}=0 y x_{21}<=20."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 12,
+                "criterio": "Acierta cotas de arco pero deja oferta con =."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "x_{11}+x_{12}<=60, x_{21}+x_{22}<=50; x_{11}+x_{21}=45, x_{12}+x_{22}=45; x_{12}=0, 0<=x_{21}<=20."
+          },
+          {
+            "id": "C5-A-3",
+            "tipoPregunta": "interpretar",
+            "habilidad": "Costo óptimo de transporte y holgura",
+            "dificultad": "Intermedia",
+            "puntaje": 25,
+            "moduloOrigen": "O7",
+            "habilidadPrevia": false,
+            "enunciado": "En el problema anterior con costos c_{11}=3, c_{21}=4, c_{22}=5, el óptimo envía x_{11}=45, x_{21}=0, x_{22}=45. ¿Cuál es el costo total y cuánta oferta queda sin usar en cada planta?",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "Costo = 45(3)+45(5) = $360; sobran 15 unidades en P1 (60-45) y 5 unidades en P2 (50-45).",
+                "credito": 1.0,
+                "feedback": "Correcto (25/25): costo y holguras de oferta exactos."
+              },
+              {
+                "id": "b",
+                "texto": "Costo = $360 sin sobrantes.",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (12/25): costo $360 correcto, pero 110 - 90 = 20 unidades quedan en plantas."
+              },
+              {
+                "id": "c",
+                "texto": "Costo = $405.",
+                "credito": 0.0,
+                "feedback": "0/25: revisa c_{11}=3 y c_{22}=5."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 25,
+                "criterio": "Calcula $360 e identifica holguras 15 en P1 y 5 en P2."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 12,
+                "criterio": "Calcula $360 sin interpretar holguras."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "Z* = 45(3) + 45(5) = 135 + 225 = $360. Holguras: P1 = 60-45 = 15, P2 = 50-45 = 5."
+          },
+          {
+            "id": "C5-A-4",
+            "tipoPregunta": "justificar",
+            "habilidad": "Cotas y variables enteras en decisiones logísticas (habilidad previa O4/O5)",
+            "dificultad": "Avanzada",
+            "puntaje": 25,
+            "moduloOrigen": "O4",
+            "habilidadPrevia": true,
+            "enunciado": "[Acumulada O4/O5] Si usar la ruta P2->C2 exige contratar un camión dedicado (y_{22} in {0,1} con costo fijo $100 y x_{22} <= 50 y_{22}), justifica por qué cambia de PL a MILP y cómo se acota en Branch & Bound.",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "Pasa a MILP por la binaria y_{22} y costo fijo discontinuo; la relajación lineal (0 <= y_{22} <= 1) da una cota inferior de costo para podar en Branch & Bound.",
+                "credito": 1.0,
+                "feedback": "Correcto (25/25): conectas activación binaria (O4) con cota inferior de minimización (O5)."
+              },
+              {
+                "id": "b",
+                "texto": "Sigue siendo PL porque x_{22} es continuo.",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (12/25): x_{22} es continuo, pero basta una variable binaria y_{22} para convertirlo en MILP."
+              },
+              {
+                "id": "c",
+                "texto": "La relajación lineal entrega cota superior en minimización.",
+                "credito": 0.0,
+                "feedback": "0/25: en minimización la relajación entrega cota inferior."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 25,
+                "criterio": "Justifica paso a MILP por y_{22} y rol de cota inferior en minimización."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 12,
+                "criterio": "Reconoce MILP pero invierte el sentido de la cota."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "La binaria y_{22} convierte el transporte en MILP (carga fija). Su relajación lineal aporta la cota inferior usada para podar ramas en B&B."
+          }
+        ],
+        "B": [
+          {
+            "id": "C5-B-1",
+            "tipoPregunta": "calcular",
+            "habilidad": "Propagación CP sobre dominios discretos",
+            "dificultad": "Intermedia",
+            "puntaje": 25,
+            "moduloOrigen": "O6",
+            "habilidadPrevia": false,
+            "enunciado": "Tres turnos s_1, s_2, s_3 tienen dominios {1,2,3} con AllDifferent(s_1,s_2,s_3). Se fija s_2 = 1, s_1 != 3 y s_3 > s_1. ¿Qué asignación única resulta tras propagar?",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "s_2=1 deja {2,3} para s_1 y s_3; s_1!=3 fija s_1=2; luego AllDifferent/s_3>s_1 deja s_3=3.",
+                "credito": 1.0,
+                "feedback": "Correcto (25/25): (s_1, s_2, s_3) = (2, 1, 3)."
+              },
+              {
+                "id": "b",
+                "texto": "D(s_1)={2,3} y D(s_3)={2,3} sin reducción.",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (12/25): faltó aplicar s_1 != 3."
+              },
+              {
+                "id": "c",
+                "texto": "No tiene solución.",
+                "credito": 0.0,
+                "feedback": "0/25: (2, 1, 3) es factible."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 25,
+                "criterio": "Propaga singleton, exclusión y desigualdad llegando a (2,1,3)."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 12,
+                "criterio": "Propaga parcialmente sin aplicar s_1!=3."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "s_2=1 -> {2,3}; s_1!=3 -> s_1=2; s_3=3."
+          },
+          {
+            "id": "C5-B-2",
+            "tipoPregunta": "formular",
+            "habilidad": "Transporte desbalanceado con ruta prohibida",
+            "dificultad": "Intermedia",
+            "puntaje": 25,
+            "moduloOrigen": "O7",
+            "habilidadPrevia": false,
+            "enunciado": "Bodegas B1 (S_1=70), B2 (S_2=40) abastecen tiendas T1 (D_1=50), T2 (D_2=40). La ruta B2->T1 está prohibida y el arco B1->T2 tiene capacidad máxima 25. Formula las restricciones.",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "Oferta <= S_i (110 > 90), Demanda = D_j, x_{21} = 0 y 0 <= x_{12} <= 25.",
+                "credito": 1.0,
+                "feedback": "Correcto (25/25): modelo desbalanceado con ruta cerrada y capacidad exactos."
+              },
+              {
+                "id": "b",
+                "texto": "Oferta = S_i, Demanda = D_j, x_{21} = 0, x_{12} <= 25.",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (12/25): ofertas con = son infactibles (110 != 90)."
+              },
+              {
+                "id": "c",
+                "texto": "Demanda <= D_j y x_{21} >= 0.",
+                "credito": 0.0,
+                "feedback": "0/25: viola cobertura y prohibición."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 25,
+                "criterio": "Usa <= en oferta excedente, = en demanda, x_{21}=0 y x_{12}<=25."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 12,
+                "criterio": "Acierta cotas pero deja oferta con =."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "x_{11}+x_{12}<=70, x_{21}+x_{22}<=40; x_{11}+x_{21}=50, x_{12}+x_{22}=40; x_{21}=0, 0<=x_{12}<=25."
+          },
+          {
+            "id": "C5-B-3",
+            "tipoPregunta": "interpretar",
+            "habilidad": "Costo óptimo de transporte y holgura",
+            "dificultad": "Intermedia",
+            "puntaje": 25,
+            "moduloOrigen": "O7",
+            "habilidadPrevia": false,
+            "enunciado": "Con c_{11}=4, c_{12}=6, c_{22}=3, el envío óptimo es x_{11}=50, x_{12}=0, x_{22}=40. Calcula el costo total y la oferta sobrante.",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "Costo = 50(4)+40(3) = $320; sobran 20 unidades en B1 (70-50) y 0 en B2.",
+                "credito": 1.0,
+                "feedback": "Correcto (25/25): costo y holguras exactos."
+              },
+              {
+                "id": "b",
+                "texto": "Costo = $320 sin sobrantes.",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (12/25): faltó reportar la holgura de 20 en B1."
+              },
+              {
+                "id": "c",
+                "texto": "Costo = $440.",
+                "credito": 0.0,
+                "feedback": "0/25: verifica 50(4)+40(3)."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 25,
+                "criterio": "Calcula $320 e identifica holgura 20 en B1 y 0 en B2."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 12,
+                "criterio": "Calcula $320 sin holguras."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "Z* = 50(4)+40(3) = $320. Sobrante B1 = 70-50 = 20, B2 = 40-40 = 0."
+          },
+          {
+            "id": "C5-B-4",
+            "tipoPregunta": "justificar",
+            "habilidad": "Cotas y variables enteras en decisiones logísticas (habilidad previa O4/O5)",
+            "dificultad": "Avanzada",
+            "puntaje": 25,
+            "moduloOrigen": "O4",
+            "habilidadPrevia": true,
+            "enunciado": "[Acumulada O4/O5] Si habilitar B1->T1 cuesta $150 fijos mediante y_{11} in {0,1} y x_{11} <= 70 y_{11}, justifica el cambio de modelo y cómo opera la relajación en Branch & Bound.",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "Pasa de PL a MILP por la binaria y_{11}; la relajación 0 <= y_{11} <= 1 entrega una cota inferior de costo para podar ramas en B&B.",
+                "credito": 1.0,
+                "feedback": "Correcto (25/25): justificación precisa de MILP y cota inferior."
+              },
+              {
+                "id": "b",
+                "texto": "Sigue siendo PL si x_{11} es real.",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (12/25): y_{11} binaria obliga a MILP."
+              },
+              {
+                "id": "c",
+                "texto": "La relajación entrega cota superior en minimización.",
+                "credito": 0.0,
+                "feedback": "0/25: en minimización es cota inferior."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 25,
+                "criterio": "Justifica MILP por y_{11} y cota inferior en minimización."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 12,
+                "criterio": "Reconoce MILP pero invierte sentido de cota."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "La binaria y_{11} exige MILP; su relajación continua entrega cota inferior para podar en B&B."
+          }
+        ]
+      }
+    },
+    {
+      "code": "C6",
+      "id": "opt-c6",
+      "week": 13,
+      "title": "C6 · Transbordo y asignación",
+      "cumulativeFrom": [
+        "O7"
+      ],
+      "versions": {
+        "A": [
+          {
+            "id": "C6-A-1",
+            "tipoPregunta": "formular",
+            "habilidad": "Conservación de flujo en transbordo",
+            "dificultad": "Básica",
+            "puntaje": 25,
+            "moduloOrigen": "O8",
+            "habilidadPrevia": false,
+            "enunciado": "Un nodo intermedio H recibe flujo de O1 y O2 (x_{O1,H}, x_{O2,H}) y despacha hacia D1 y D2 (x_{H,D1}, x_{H,D2}) sin oferta ni demanda propia. Escribe su ecuación de balance.",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "(x_{O1,H} + x_{O2,H}) - (x_{H,D1} + x_{H,D2}) = 0",
+                "credito": 1.0,
+                "feedback": "Correcto (25/25): flujo entrante menos saliente igual a 0."
+              },
+              {
+                "id": "b",
+                "texto": "(x_{O1,H} + x_{O2,H}) - (x_{H,D1} + x_{H,D2}) <= 0",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (12/25): <= 0 permitiría crear flujo de la nada en H; debe ser igualdad = 0."
+              },
+              {
+                "id": "c",
+                "texto": "x_{O1,H} + x_{O2,H} + x_{H,D1} + x_{H,D2} = 0",
+                "credito": 0.0,
+                "feedback": "0/25: sumar todo con + fuerza cero flujo."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 25,
+                "criterio": "Igualdad entrante - saliente = 0."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 12,
+                "criterio": "Usa desigualdad en vez de igualdad."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "x_{O1,H} + x_{O2,H} - x_{H,D1} - x_{H,D2} = 0."
+          },
+          {
+            "id": "C6-A-2",
+            "tipoPregunta": "calcular",
+            "habilidad": "Óptimo global vs. heurística miope en asignación",
+            "dificultad": "Intermedia",
+            "puntaje": 30,
+            "moduloOrigen": "O9",
+            "habilidadPrevia": false,
+            "enunciado": "Matriz de tiempos 3x3: Téc1=(6, 10, 14), Téc2=(8, 15, 11), Téc3=(12, 9, 13). Compara elegir el mínimo por fila (miope para Téc1->A, Téc2->B?, Téc3->B conflicto) vs. asignación óptima 1 a 1.",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "Miope conflictúa en B o da 6+11+9 = 26? Verifica: (1->A:6, 2->C:11, 3->B:9) = 26, y (1->B:10, 2->A:8, 3->C:13) = 31; óptimo = 26.",
+                "credito": 1.0,
+                "feedback": "Correcto (30/30): detecta el conflicto de la heurística miope y encuentra el óptimo global 26."
+              },
+              {
+                "id": "b",
+                "texto": "Miope asigna 1->A (6), 2->A (8), 3->B (9) = 23.",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (15/30): elegiste los mínimos por fila pero asignaste A dos veces (viola 1 a 1)."
+              },
+              {
+                "id": "c",
+                "texto": "Óptimo = 31.",
+                "credito": 0.0,
+                "feedback": "0/30: existe una permutación de costo 26."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 30,
+                "criterio": "Detecta conflicto miope y halla asignación óptima global = 26."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 15,
+                "criterio": "Identifica mínimos por fila sin resolver conflicto 1 a 1."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "Permutaciones válidas: (A,C,B)=6+11+9=26 (óptimo), (B,A,C)=10+8+13=31, (A,B,C)=6+15+13=34."
+          },
+          {
+            "id": "C6-A-3",
+            "tipoPregunta": "interpretar",
+            "habilidad": "Conveniencia del hub en transbordo",
+            "dificultad": "Intermedia",
+            "puntaje": 25,
+            "moduloOrigen": "O8",
+            "habilidadPrevia": false,
+            "enunciado": "Enviar 50 TB directo O->D cuesta $12/TB (cap 30 TB). Vía hub H cuesta $5 + $4 = $9/TB (cap 60 TB). ¿Por qué conviene el hub H y cuál es el ahorro frente a usar el enlace directo al máximo?",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "Vía H cuesta $9/TB < $12/TB y cubre los 50 TB ($450); usar 30 TB directo + 20 TB por H costaría $540, ahorrando $90.",
+                "credito": 1.0,
+                "feedback": "Correcto (25/25): compara costos por ruta y cuantifica el ahorro de $90."
+              },
+              {
+                "id": "b",
+                "texto": "Conviene usar ambos enlaces para repartir carga, total $540.",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (12/25): calculaste $540, pero H tiene capacidad 60 >= 50 y es más barato."
+              },
+              {
+                "id": "c",
+                "texto": "Es infactible enviar 50 TB.",
+                "credito": 0.0,
+                "feedback": "0/25: H soporta hasta 60 TB."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 25,
+                "criterio": "Justifica costo $9<$12, capacidad 60>=50 y ahorro $90."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 12,
+                "criterio": "Elige H pero no cuantifica el ahorro."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "50 TB por H: 50*9 = $450. Con 30 directo + 20 por H: 30(12)+20(9) = $540. Ahorro: $90."
+          },
+          {
+            "id": "C6-A-4",
+            "tipoPregunta": "justificar",
+            "habilidad": "Asignación como caso especial de transporte (habilidad previa O7)",
+            "dificultad": "Avanzada",
+            "puntaje": 20,
+            "moduloOrigen": "O7",
+            "habilidadPrevia": true,
+            "enunciado": "[Acumulada O7] Justifica en qué se convierte un modelo de transporte cuando hay m=n=4, S_i=1, D_j=1 y se agregan variables binarias x_{ij} in {0,1} (o qué pasa si m=5 técnicos y n=3 tareas).",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "Con S_i=D_j=1 se convierte en asignación 1 a 1; si m=5 > n=3 (rectangular), las filas de técnicos pasan a <= 1 mientras las tareas siguen = 1.",
+                "credito": 1.0,
+                "feedback": "Correcto (20/20): conecta transporte (O7) con asignación cuadrada y rectangular (O9)."
+              },
+              {
+                "id": "b",
+                "texto": "Siempre mantiene igualdad = 1 en técnicos y tareas aunque m=5 y n=3.",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (10/20): aciertas la relación con S_i=D_j=1, pero con m=5 > n=3 las igualdades serían infactibles."
+              },
+              {
+                "id": "c",
+                "texto": "No tienen relación matemática.",
+                "credito": 0.0,
+                "feedback": "0/20: asignación es caso particular de transporte."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 20,
+                "criterio": "Explica S_i=D_j=1 y ajuste <= 1 en asignación rectangular."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 10,
+                "criterio": "Explica el caso cuadrado pero falla el rectangular."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "Asignación = transporte con oferta 1 y demanda 1. Si hay más técnicos que tareas (5>3), los técnicos usan <= 1."
+          }
+        ],
+        "B": [
+          {
+            "id": "C6-B-1",
+            "tipoPregunta": "formular",
+            "habilidad": "Conservación de flujo en transbordo",
+            "dificultad": "Básica",
+            "puntaje": 25,
+            "moduloOrigen": "O8",
+            "habilidadPrevia": false,
+            "enunciado": "Un router R recibe tráfico de N1 y N2 (x_{N1,R}, x_{N2,R}) y lo reenvía a S1 y S2 (x_{R,S1}, x_{R,S2}) sin tráfico local. Escribe la ecuación de conservación.",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "(x_{N1,R} + x_{N2,R}) - (x_{R,S1} + x_{R,S2}) = 0",
+                "credito": 1.0,
+                "feedback": "Correcto (25/25): balance exacto en R."
+              },
+              {
+                "id": "b",
+                "texto": "(x_{N1,R} + x_{N2,R}) - (x_{R,S1} + x_{R,S2}) >= 0",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (12/25): un router puro no retiene tráfico; debe ser = 0."
+              },
+              {
+                "id": "c",
+                "texto": "x_{N1,R} + x_{R,S1} = 0",
+                "credito": 0.0,
+                "feedback": "0/25: mezcla flujos sin conservar."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 25,
+                "criterio": "Igualdad entrante - saliente = 0."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 12,
+                "criterio": "Usa desigualdad en vez de igualdad."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "x_{N1,R} + x_{N2,R} - x_{R,S1} - x_{R,S2} = 0."
+          },
+          {
+            "id": "C6-B-2",
+            "tipoPregunta": "calcular",
+            "habilidad": "Óptimo global vs. heurística miope en asignación",
+            "dificultad": "Intermedia",
+            "puntaje": 30,
+            "moduloOrigen": "O9",
+            "habilidadPrevia": false,
+            "enunciado": "Matriz de costos 3x3: P1=(5, 9, 12), P2=(7, 14, 10), P3=(11, 8, 12). Halla el mínimo global de asignación 1 a 1.",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "P1->A ($5), P2->C ($10), P3->B ($8) = $23 (frente a P1->B, P2->A, P3->C = $28).",
+                "credito": 1.0,
+                "feedback": "Correcto (30/30): óptimo global $23."
+              },
+              {
+                "id": "b",
+                "texto": "P1->A ($5), P2->A ($7), P3->B ($8) = $20.",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (15/30): asignaste A dos veces violando 1 a 1."
+              },
+              {
+                "id": "c",
+                "texto": "Óptimo = $28.",
+                "credito": 0.0,
+                "feedback": "0/30: existe permutación de $23."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 30,
+                "criterio": "Evita colisión miope y halla óptimo global = $23."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 15,
+                "criterio": "Elige mínimos por fila con colisión."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "Permutación óptima: P1->A (5) + P2->C (10) + P3->B (8) = $23."
+          },
+          {
+            "id": "C6-B-3",
+            "tipoPregunta": "interpretar",
+            "habilidad": "Conveniencia del hub en transbordo",
+            "dificultad": "Intermedia",
+            "puntaje": 25,
+            "moduloOrigen": "O8",
+            "habilidadPrevia": false,
+            "enunciado": "Enviar 40 Gbps directo cuesta $14/Gbps (cap 20). Por el hub H cuesta $6 + $5 = $11/Gbps (cap 50). ¿Por qué usar H y cuánto ahorra frente a saturar el directo?",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "Por H cuesta $11 < $14 y alcanza los 40 Gbps ($440); usar 20 directo + 20 por H costaría $500, ahorrando $60.",
+                "credito": 1.0,
+                "feedback": "Correcto (25/25): compara costos y calcula ahorro $60."
+              },
+              {
+                "id": "b",
+                "texto": "Conviene 20 directo + 20 por H ($500).",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (12/25): el directo es más caro, no conviene usarlo."
+              },
+              {
+                "id": "c",
+                "texto": "Es infactible.",
+                "credito": 0.0,
+                "feedback": "0/25: H tiene capacidad 50 >= 40."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 25,
+                "criterio": "Justifica $11<$14, cap 50>=40 y ahorro $60."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 12,
+                "criterio": "Elige H pero no calcula ahorro."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "40*11 = $440 vs. 20(14)+20(11) = $500. Ahorro: $60."
+          },
+          {
+            "id": "C6-B-4",
+            "tipoPregunta": "justificar",
+            "habilidad": "Asignación como caso especial de transporte (habilidad previa O7)",
+            "dificultad": "Avanzada",
+            "puntaje": 20,
+            "moduloOrigen": "O7",
+            "habilidadPrevia": true,
+            "enunciado": "[Acumulada O7] Justifica cómo se relaciona la asignación 1 a 1 con el modelo de transporte (O7) y qué restricción cambia si 3 personas postulan a 4 tareas opcionales (máximo 1 tarea por persona).",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "Es transporte con S_i=D_j=1; con 3 personas y 4 tareas opcionales, personas = 1 (o <=1) y tareas <= 1 (1 tarea queda libre).",
+                "credito": 1.0,
+                "feedback": "Correcto (20/20): relación exacta y ajuste rectangular correcto."
+              },
+              {
+                "id": "b",
+                "texto": "Todas las restricciones siguen siendo = 1.",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (10/20): con 3 personas y 4 tareas, tareas = 1 sería infactible."
+              },
+              {
+                "id": "c",
+                "texto": "No es un problema de red.",
+                "credito": 0.0,
+                "feedback": "0/20: es una red bipartita."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 20,
+                "criterio": "Explica S_i=D_j=1 y ajuste <= 1 en tareas sobrantes."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 10,
+                "criterio": "Explica el caso cuadrado pero falla el rectangular."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "Es transporte bipartito con ofertas y demandas unitarias. Con más tareas que personas, las tareas llevan <= 1."
+          }
+        ]
+      }
+    },
+    {
+      "code": "C7",
+      "id": "opt-c7",
+      "week": 15,
+      "title": "C7 · Vendedor viajero e integración",
+      "cumulativeFrom": [
+        "O8",
+        "O9",
+        "O11"
+      ],
+      "versions": {
+        "A": [
+          {
+            "id": "C7-A-1",
+            "tipoPregunta": "formular",
+            "habilidad": "Eliminación de subciclos DFJ en TSP",
+            "dificultad": "Intermedia",
+            "puntaje": 25,
+            "moduloOrigen": "O10",
+            "habilidadPrevia": false,
+            "enunciado": "En un TSP de 5 nodos, la solución con solo restricciones de grado produce los subciclos (1->2->1) y (3->4->5->3). Escribe la restricción DFJ para eliminar el subciclo S={1,2}.",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "x_{12} + x_{21} <= 1  (es decir, sum_{i,j in S, i!=j} x_{ij} <= |S| - 1)",
+                "credito": 1.0,
+                "feedback": "Correcto (25/25): corta el subciclo de tamaño 2 imponiendo <= 1 arco interno."
+              },
+              {
+                "id": "b",
+                "texto": "x_{12} + x_{21} <= 2",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (12/25): <= |S| sigue permitiendo ambos arcos del subciclo; debe ser <= |S| - 1 = 1."
+              },
+              {
+                "id": "c",
+                "texto": "x_{12} = 0 y x_{21} = 0",
+                "credito": 0.0,
+                "feedback": "0/25: prohibir ambos arcos podría eliminar el óptimo global si 1->2 forma parte del tour."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 25,
+                "criterio": "Formula x_{12} + x_{21} <= 1."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 12,
+                "criterio": "Usa <= 2 o prohíbe un arco individual."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "DFJ para S={1,2}: x_{12} + x_{21} <= |S|-1 = 1."
+          },
+          {
+            "id": "C7-A-2",
+            "tipoPregunta": "calcular",
+            "habilidad": "Sensibilidad a demanda/capacidad y verificación (habilidad previa O11)",
+            "dificultad": "Avanzada",
+            "puntaje": 25,
+            "moduloOrigen": "O12",
+            "habilidadPrevia": true,
+            "enunciado": "[Acumulada O11/O12] Dos generadores: G1 ($20/kW, cap=30), G2 ($35/kW, cap=30). Si la demanda sube de D=25 a D=40 kW, calcula el nuevo óptimo PL, el costo adicional y verifica factibilidad.",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "Para D=25: Z=$500 (G1=25). Para D=40: G1=30, G2=10 -> Z*=$950 (+$450). Ambos <= 30 y 30+10=40 (verificado).",
+                "credito": 1.0,
+                "feedback": "Correcto (25/25): cálculo exacto, delta de costo y verificación independiente."
+              },
+              {
+                "id": "b",
+                "texto": "Para D=40: G1=40 -> Z*=$800.",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (12/25): calculaste bien $20/kW, pero G1 satura en 30 kW (violaste capacidad)."
+              },
+              {
+                "id": "c",
+                "texto": "Infactible para D=40.",
+                "credito": 0.0,
+                "feedback": "0/25: capacidad conjunta = 60 kW >= 40."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 25,
+                "criterio": "Calcula Z*=950, delta=$450 y verifica capacidades."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 12,
+                "criterio": "Calcula sin respetar cap=30 de G1."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "D=25: 25*20 = $500. D=40: 30*20 + 10*35 = 600 + 350 = $950 (+$450). Verificación: 30<=30, 10<=30, suma=40."
+          },
+          {
+            "id": "C7-A-3",
+            "tipoPregunta": "interpretar",
+            "habilidad": "Ruta válida vs. demostración de optimalidad en TSP",
+            "dificultad": "Intermedia",
+            "puntaje": 25,
+            "moduloOrigen": "O10",
+            "habilidadPrevia": false,
+            "enunciado": "Tienes un tour TSP válido de costo 48 y la relajación de asignación (sin subciclos) tiene costo 44. ¿Qué puedes concluir sobre el óptimo verdadero Z*?",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "44 <= Z* <= 48: 48 es cota superior (factible) y 44 es cota inferior; aún no se demuestra optimalidad de 48 sin cerrar la brecha.",
+                "credito": 1.0,
+                "feedback": "Correcto (25/25): distingues factibilidad (cota superior) de certificación de optimalidad."
+              },
+              {
+                "id": "b",
+                "texto": "44 es el óptimo verdadero del TSP.",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (12/25): 44 viene de la relajación (puede tener subciclos), solo es cota inferior."
+              },
+              {
+                "id": "c",
+                "texto": "48 está demostrado como óptimo global.",
+                "credito": 0.0,
+                "feedback": "0/25: existe una brecha de 4 entre 44 y 48."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 25,
+                "criterio": "Establece 44 <= Z* <= 48 y necesidad de cerrar brecha."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 12,
+                "criterio": "Identifica 48 como válido sin mencionar cota inferior."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "Cota inferior = 44 (relajación), cota superior = 48 (tour válido). Se requieren cortes DFJ o ramificación para cerrar el gap."
+          },
+          {
+            "id": "C7-A-4",
+            "tipoPregunta": "justificar",
+            "habilidad": "Defensa técnica en 4 pilares",
+            "dificultad": "Avanzada",
+            "puntaje": 25,
+            "moduloOrigen": "O12",
+            "habilidadPrevia": false,
+            "enunciado": "En una revisión técnica presentas un modelo MILP de logística con redundancia y costos fijos, omitiendo un gasto pasado de hace 3 años. Justifica los 4 pilares de tu defensa.",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "1) Dominio: continuos para flujo y binarias para encendido; 2) Restricciones: demanda, capacidad y exclusión de costo hundido; 3) Método: MILP (B&B); 4) Límites: validez bajo demanda determinista y supuestos de capacidad.",
+                "credito": 1.0,
+                "feedback": "Correcto (25/25): defensa completa en los 4 pilares técnicos."
+              },
+              {
+                "id": "b",
+                "texto": "Solo basta mostrar el Z* que entregó scipy.optimize.milp.",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (12/25): el solver no reemplaza justificar dominio, restricciones ni límites."
+              },
+              {
+                "id": "c",
+                "texto": "El gasto pasado debe sumarse a Z* para ser conservador.",
+                "credito": 0.0,
+                "feedback": "0/25: los costos hundidos no se incluyen en optimización."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 25,
+                "criterio": "Cubre los 4 pilares (dominio, restricciones, método, límites)."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 12,
+                "criterio": "Cubre solo 2 pilares."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "Defensa completa: (1) dominio, (2) restricciones + filtro de irrelevantes, (3) método MILP, (4) límites y supuestos."
+          }
+        ],
+        "B": [
+          {
+            "id": "C7-B-1",
+            "tipoPregunta": "formular",
+            "habilidad": "Eliminación de subciclos DFJ en TSP",
+            "dificultad": "Intermedia",
+            "puntaje": 25,
+            "moduloOrigen": "O10",
+            "habilidadPrevia": false,
+            "enunciado": "En un TSP de 6 nodos, la relajación de grado entrega los subciclos (2->3->4->2) y (1->5->6->1). Escribe la restricción DFJ para eliminar S={2,3,4}.",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "sum_{i,j in {2,3,4}, i!=j} x_{ij} <= 2  (|S| - 1 = 2)",
+                "credito": 1.0,
+                "feedback": "Correcto (25/25): con |S|=3, cota <= 2 rompe el subciclo."
+              },
+              {
+                "id": "b",
+                "texto": "sum_{i,j in {2,3,4}, i!=j} x_{ij} <= 3",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (12/25): <= 3 permite los 3 arcos del subciclo; debe ser <= 2."
+              },
+              {
+                "id": "c",
+                "texto": "x_{23} = 0",
+                "credito": 0.0,
+                "feedback": "0/25: prohibir un arco suelto puede descartar el tour óptimo."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 25,
+                "criterio": "Formula sum x_{ij} <= 2 sobre S={2,3,4}."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 12,
+                "criterio": "Usa <= 3 o prohíbe un arco individual."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "DFJ para |S|=3: sum_{i,j in S, i!=j} x_{ij} <= 2."
+          },
+          {
+            "id": "C7-B-2",
+            "tipoPregunta": "calcular",
+            "habilidad": "Sensibilidad a demanda/capacidad y verificación (habilidad previa O11)",
+            "dificultad": "Avanzada",
+            "puntaje": 25,
+            "moduloOrigen": "O12",
+            "habilidadPrevia": true,
+            "enunciado": "[Acumulada O11/O12] Enlaces: L1 ($15/Gbps, cap=40), L2 ($30/Gbps, cap=40). Si la demanda sube de D=35 a D=55 Gbps, calcula el nuevo óptimo PL, el incremento y verifica factibilidad.",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "D=35: L1=35, Z=$525. D=55: L1=40, L2=15 -> Z*=$1050 (+$525). 40<=40, 15<=40, suma=55 (verificado).",
+                "credito": 1.0,
+                "feedback": "Correcto (25/25): cálculo exacto, delta $525 y verificación."
+              },
+              {
+                "id": "b",
+                "texto": "D=55: L1=55 -> Z*=$825.",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (12/25): violaste la capacidad de 40 Gbps de L1."
+              },
+              {
+                "id": "c",
+                "texto": "Infactible para D=55.",
+                "credito": 0.0,
+                "feedback": "0/25: 40+40 = 80 >= 55."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 25,
+                "criterio": "Calcula Z*=1050, delta=$525 y verifica capacidades."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 12,
+                "criterio": "Calcula sin respetar cap=40."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "D=35: 35*15=$525. D=55: 40*15 + 15*30 = 600 + 450 = $1050 (+$525)."
+          },
+          {
+            "id": "C7-B-3",
+            "tipoPregunta": "interpretar",
+            "habilidad": "Ruta válida vs. demostración de optimalidad en TSP",
+            "dificultad": "Intermedia",
+            "puntaje": 25,
+            "moduloOrigen": "O10",
+            "habilidadPrevia": false,
+            "enunciado": "Tienes un recorrido válido de costo 62 y la relajación de asignación (con 2 subciclos) da costo 57. ¿Qué concluyes sobre Z*?",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "57 <= Z* <= 62: 62 es cota superior válida y 57 es cota inferior; falta cerrar el gap para certificar optimalidad.",
+                "credito": 1.0,
+                "feedback": "Correcto (25/25): interpretación precisa de cotas en TSP."
+              },
+              {
+                "id": "b",
+                "texto": "57 es óptimo porque no hay nada menor.",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (12/25): 57 tiene subciclos, no es tour válido."
+              },
+              {
+                "id": "c",
+                "texto": "62 está demostrado como óptimo.",
+                "credito": 0.0,
+                "feedback": "0/25: hay brecha de 5 unidades."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 25,
+                "criterio": "Establece 57 <= Z* <= 62 y necesidad de cerrar brecha."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 12,
+                "criterio": "Solo identifica cota superior."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "57 (cota inferior relajada) <= Z* <= 62 (tour válido)."
+          },
+          {
+            "id": "C7-B-4",
+            "tipoPregunta": "justificar",
+            "habilidad": "Defensa técnica en 4 pilares",
+            "dificultad": "Avanzada",
+            "puntaje": 25,
+            "moduloOrigen": "O12",
+            "habilidadPrevia": false,
+            "enunciado": "Defiende ante gerencia la elección de CP vs. MILP en un problema de horarios sin costos fijos lineales, explicando los 4 pilares técnicos.",
+            "opciones": [
+              {
+                "id": "a",
+                "texto": "1) Dominio: variables discretas de inicio; 2) Restricciones: NoOverlap y precedencias; 3) Método: CP por propagación combinatoria; 4) Límites: validez sujeta a duraciones fijas y sin incertidumbre.",
+                "credito": 1.0,
+                "feedback": "Correcto (25/25): defensa sólida en los 4 pilares."
+              },
+              {
+                "id": "b",
+                "texto": "Se usa CP simplemente porque es más rápido siempre.",
+                "credito": 0.5,
+                "feedback": "Crédito parcial (12/25): falta justificar dominio, restricciones globales y límites."
+              },
+              {
+                "id": "c",
+                "texto": "Simplex resuelve NoOverlap directamente sin disyunciones.",
+                "credito": 0.0,
+                "feedback": "0/25: NoOverlap es disyuntivo/combinatorio."
+              }
+            ],
+            "rubrica": [
+              {
+                "nivel": "Logro completo",
+                "porcentaje": 100,
+                "puntos": 25,
+                "criterio": "Cubre los 4 pilares (dominio, restricciones, método, límites)."
+              },
+              {
+                "nivel": "Crédito parcial",
+                "porcentaje": 50,
+                "puntos": 12,
+                "criterio": "Cubre solo 2 pilares."
+              },
+              {
+                "nivel": "Sin evidencia / error grave",
+                "porcentaje": 0,
+                "puntos": 0,
+                "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
+              }
+            ],
+            "solucion": "Defensa: (1) dominio discreto, (2) NoOverlap/precedencias, (3) CP con propagación, (4) límites de determinismo."
+          }
+        ]
+      }
+    }
+  ]
+}
