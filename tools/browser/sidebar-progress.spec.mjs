@@ -6,12 +6,18 @@ test("reiniciar exige tres acciones independientes y se puede cancelar", async (
   await page.addInitScript(() => {
     localStorage.setItem("pybook_progress", JSON.stringify(["portada"]));
     localStorage.setItem("pybook_exercise_drafts", JSON.stringify({ ejercicio: "print(42)" }));
+    localStorage.setItem("readbook_completed_v1", JSON.stringify(["a1-u1-l1"]));
+    localStorage.setItem("readbook_listening_completed_v1", JSON.stringify(["a1-u1-l1"]));
+    localStorage.setItem("readbook_speaking_completed_v1", JSON.stringify(["a1-u1-l1"]));
+    localStorage.setItem("readbook_theme_v1", JSON.stringify("paper"));
   });
   await page.goto("/index.html");
   const reset = page.locator("#reset-progress-btn");
   const status = page.locator("#reset-progress-status");
   const progress = page.locator("#progress-summary");
   await expect(progress).toHaveText("Python: 1 / 165 (1%)");
+  const english = page.locator("#ingles-progress-summary");
+  await expect(english).toHaveText(/^Inglés: [1-9]/);
   await reset.dblclick();
   await expect(reset).toHaveAttribute("data-confirming", "1");
   await expect(reset).toHaveCSS("background-color", "rgb(130, 31, 37)");
@@ -28,6 +34,12 @@ test("reiniciar exige tres acciones independientes y se puede cancelar", async (
   await reset.press("Enter");
   await expect(progress).toHaveText("Python: 0 / 165 (0%)");
   await expect(reset).toHaveAccessibleName("Reiniciar progreso");
+  await expect(english).toHaveText(/^Inglés: 0\//);
+  const englishData = await page.evaluate(() => Object.fromEntries(
+    ["completed", "listening_completed", "speaking_completed", "theme"]
+      .map((key) => [key, JSON.parse(localStorage.getItem(`readbook_${key}_v1`))])
+  ));
+  expect(englishData).toEqual({ completed: null, listening_completed: null, speaking_completed: null, theme: "paper" });
   expect(await page.evaluate(() => localStorage.getItem("pybook_exercise_drafts"))).toBeNull();
 });
 

@@ -540,7 +540,7 @@
       }
     });
 
-    resetButton.addEventListener("click", (event) => {
+    resetButton.addEventListener("click", async (event) => {
       if (event.detail > 1) return;
       resetStep += 1;
       if (resetStep < 3) {
@@ -548,13 +548,23 @@
         resetLabel.textContent = resetStep === 1 ? "¿Seguro?" : "Sí, reiniciar";
         resetButton.setAttribute("aria-label", resetStep === 1 ? "Confirmar reinicio" : "Sí, borrar progreso");
         resetStatus.textContent = resetStep === 1
-          ? "¿Estás seguro? Se borrará el progreso de Python y sus borradores."
+          ? "¿Estás seguro? Se borrará el progreso de Python e Inglés y los borradores de Python."
           : "¿Seguro de nuevo? Pulsa una vez más para borrar el progreso.";
         clearTimeout(resetTimeout);
         resetTimeout = setTimeout(cancelReset, 15000);
         return;
       }
       cancelReset();
+      resetButton.disabled = true;
+      try {
+        await PyBook._loadInglesScript("ingles/js/storage.js");
+        window.ReadBook.storage.clearGroups("progress");
+      } catch {
+        resetStatus.textContent = "No se pudo reiniciar el progreso. Inténtalo de nuevo.";
+        return;
+      } finally {
+        resetButton.disabled = false;
+      }
       PyBook.storage.clearGroups(["progress", "drafts", "hints", "vfs"]);
       if (PyBook.storage.KEYS && PyBook.storage.KEYS.BACKUP_META) {
         PyBook.storage.remove(PyBook.storage.KEYS.BACKUP_META.key);
