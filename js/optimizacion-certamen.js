@@ -39,14 +39,22 @@
     const decisionMax = Math.round(prob.puntaje * 0.7);
     const whyMax = prob.puntaje - decisionMax;
     const decisionPts = op ? Math.round(decisionMax * Number(op.credito || 0)) : 0;
-    const whyText = String(draft.why || "").trim();
-    const whyPts = whyText.length >= 20 ? whyMax : whyText.length >= 5 ? Math.round(whyMax * 0.5) : 0;
+    let whyPts = 0;
+    let whyReason = "";
+    if (PyBook.optValidator) {
+      const ev = PyBook.optValidator.evaluateOpenJustification(prob, draft.why);
+      whyPts = Math.min(whyMax, ev.points);
+      whyReason = ev.reason;
+    } else {
+      const whyText = String(draft.why || "").trim();
+      whyPts = whyText.length >= 20 ? whyMax : 0;
+    }
     return {
       earned: decisionPts + whyPts,
       max: prob.puntaje,
       decisionPts,
       whyPts,
-      feedback: op ? op.feedback : "No seleccionaste una decisión.",
+      feedback: `${op ? op.feedback : "No seleccionaste una decisión."}${whyReason ? " " + whyReason : ""}`,
     };
   }
 
