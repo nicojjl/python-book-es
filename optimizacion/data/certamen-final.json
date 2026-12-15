@@ -1,0 +1,363 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-15",
+  "id": "opt-certamen-final",
+  "title": "Certamen final integrador (Simulacro 90 min)",
+  "isPractice": true,
+  "practiceNotice": "Práctica integradora del curso (simulacro no calificatorio para la nota oficial INF30625).",
+  "duracionMin": 90,
+  "timeBreakdown": [
+    {
+      "apartado": "Problema 1 · Formulación e interpretación",
+      "minutos": 30,
+      "puntaje": 35
+    },
+    {
+      "apartado": "Problema 2 · Resolución y justificación del método",
+      "minutos": 30,
+      "puntaje": 35
+    },
+    {
+      "apartado": "Problema 3 · Transferencia a escenario modificado",
+      "minutos": 30,
+      "puntaje": 30
+    }
+  ],
+  "versions": {
+    "A": {
+      "label": "Forma A",
+      "problemas": [
+        {
+          "id": "CF-A-1",
+          "rol": "formulacion_interpretacion",
+          "titulo": "Problema 1 · Formulación con interpretación (Red eléctrica de respaldo)",
+          "tiempoMin": 30,
+          "dificultad": "Intermedia",
+          "puntaje": 35,
+          "enunciado": "Una clínica opera 2 generadores (G1, G2). Encender G1 cuesta $150 fijos y genera hasta 40 kW a $18/kW; encender G2 cuesta $90 fijos y genera hasta 30 kW a $25/kW. La demanda mínima es 50 kW y, por norma técnica, si se enciende G2 debe estar encendido G1. Decide la formulación correcta y explica por qué el costo fijo exige variables binarias.",
+          "opciones": [
+            {
+              "id": "a",
+              "texto": "Variables x_1, x_2 >= 0, y_1, y_2 in {0,1}; min Z = 150y_1 + 90y_2 + 18x_1 + 25x_2; x_1 <= 40y_1, x_2 <= 30y_2, x_1 + x_2 >= 50, y_2 <= y_1.",
+              "credito": 1.0,
+              "feedback": "Decisión exacta: acoplamiento capacidad-binaria, demanda e implicación y_2 -> y_1."
+            },
+            {
+              "id": "b",
+              "texto": "Variables x_1, x_2 >= 0, y_1, y_2 in {0,1}; x_1 <= 40y_1, x_2 <= 30y_2, x_1 + x_2 >= 50, y_1 <= y_2.",
+              "credito": 0.6,
+              "feedback": "Crédito parcial: activación bien planteada, pero y_1 <= y_2 invierte la implicación requerida."
+            },
+            {
+              "id": "c",
+              "texto": "Solo variables continuas x_1, x_2 >= 0 sin y_1, y_2, sumando $240 constantes al objetivo.",
+              "credito": 0.0,
+              "feedback": "Incorrecto: los costos fijos dependen del encendido (discontinuidad en 0)."
+            }
+          ],
+          "palabrasClaveJustificacion": [
+            "binaria",
+            "fijo",
+            "encendido",
+            "implicacion",
+            "y_2 <= y_1"
+          ],
+          "rubricaApartados": [
+            {
+              "nombre": "Variables binarias y acoplamiento x_i <= C_i y_i",
+              "puntos": 15,
+              "criterio": "Define y_i in {0,1} y acota generación por capacidad activa."
+            },
+            {
+              "nombre": "Implicación lógica y demanda",
+              "puntos": 10,
+              "criterio": "Escribe y_2 <= y_1 y x_1 + x_2 >= 50."
+            },
+            {
+              "nombre": "Justificación escrita del porqué",
+              "puntos": 10,
+              "criterio": "Explica que el costo fijo es discontinuo en 0 e interpreta el encendido."
+            }
+          ],
+          "solucionDesarrollada": "Conjuntos: {1,2}. Variables: x_1, x_2 >= 0 (kW), y_1, y_2 in {0,1}. Objetivo: min 150y_1 + 90y_2 + 18x_1 + 25x_2. Restricciones: x_1 <= 40y_1, x_2 <= 30y_2, x_1 + x_2 >= 50, y_2 <= y_1. Sin binarias no es posible apagar G2 sin pagar $90."
+        },
+        {
+          "id": "CF-A-2",
+          "rol": "resolucion_justificacion",
+          "titulo": "Problema 2 · Resolución y justificación del método",
+          "tiempoMin": 30,
+          "dificultad": "Avanzada",
+          "puntaje": 35,
+          "enunciado": "Para el modelo MILP del Problema 1 (demanda 50 kW, G1 cap 40 kW a $18 + $150 fijo, G2 cap 30 kW a $25 + $90 fijo, y_2 <= y_1): calcula la decisión óptima de despacho y justifica qué método garantiza optimalidad frente a la relajación lineal.",
+          "opciones": [
+            {
+              "id": "a",
+              "texto": "Encender ambos (y_1=y_2=1) con x_1=40 kW, x_2=10 kW, Z* = 150 + 90 + 720 + 250 = $1.210; requiere Branch & Bound (MILP) porque la relajación lineal subestima costos fijos al permitir y_2 = 10/30 = 0.33.",
+              "credito": 1.0,
+              "feedback": "Decisión y justificación exactas: Z*=$1.210 y explicación precisa de la cota relajada."
+            },
+            {
+              "id": "b",
+              "texto": "x_1=40, x_2=10 con Z* = $1.210 resuelto directamente con Simplex continuo.",
+              "credito": 0.5,
+              "feedback": "Crédito parcial: el despacho y Z* son correctos, pero Simplex continuo relajaría y_2 = 0.33 (cota $1.150 < $1.210)."
+            },
+            {
+              "id": "c",
+              "texto": "Encender solo G1 con x_1=50 kW, Z* = $1.050.",
+              "credito": 0.0,
+              "feedback": "Incorrecto: G1 tiene capacidad máxima de 40 kW (< 50 kW)."
+            }
+          ],
+          "palabrasClaveJustificacion": [
+            "branch",
+            "bound",
+            "milp",
+            "relajacion",
+            "cota",
+            "fraccionario"
+          ],
+          "rubricaApartados": [
+            {
+              "nombre": "Cálculo exacto de x_1*, x_2* y Z*",
+              "puntos": 15,
+              "criterio": "Determina x_1=40, x_2=10 y Z*=$1.210."
+            },
+            {
+              "nombre": "Elección e idoneidad del método (MILP / B&B)",
+              "puntos": 10,
+              "criterio": "Justifica B&B frente a PL puro."
+            },
+            {
+              "nombre": "Explicación de brecha en relajación lineal",
+              "puntos": 10,
+              "criterio": "Muestra que la relajación permite y_2 fraccionario y subestima el costo fijo."
+            }
+          ],
+          "solucionDesarrollada": "Como G1 máx es 40 kW < 50 kW, es obligatorio encender G2 (y_2=1) y por y_2<=y_1 también G1 (y_1=1). Al ser G1 más barato por kW ($18 < $25), se satura x_1=40 y se cubre el resto con x_2=10: Z* = 150+90+40(18)+10(25) = $1.210. La relajación lineal pondría y_2=10/30=0.333 ($30 en vez de $90), exigiendo Branch & Bound."
+        },
+        {
+          "id": "CF-A-3",
+          "rol": "transferencia_escenario",
+          "titulo": "Problema 3 · Transferencia a escenario modificado",
+          "tiempoMin": 30,
+          "dificultad": "Avanzada",
+          "puntaje": 30,
+          "enunciado": "Escenario modificado: la clínica exige además una batería de respaldo (b in {0,1}, costo fijo $200, capacidad 20 kW a $10/kW) que reemplaza la obligación de usar G2 si la demanda sube a 60 kW, o bien permite cubrir 60 kW sin G2. ¿Qué decisión minimiza el costo en D=60 kW y qué restricción del modelo original debes modificar?",
+          "opciones": [
+            {
+              "id": "a",
+              "texto": "Agregar b in {0,1}, x_b <= 20b y actualizar demanda a x_1+x_2+x_b >= 60. Conviene G1 (40 kW) + Batería (20 kW): Z = 150 + 200 + 720 + 200 = $1.270, frente a G1+G2 ($1.460), ahorrando $190.",
+              "credito": 1.0,
+              "feedback": "Transferencia completa: adaptas balance de demanda, evalúas ambas políticas y cuantificas ahorro de $190."
+            },
+            {
+              "id": "b",
+              "texto": "Usar G1 (40 kW) + G2 (20 kW) por $1.460 porque la batería tiene mayor costo fijo ($200 > $90).",
+              "credito": 0.5,
+              "feedback": "Crédito parcial: calculaste $1.460 bien, pero el bajo costo variable de la batería ($10 vs $25) compensa el fijo desde 7 kW."
+            },
+            {
+              "id": "c",
+              "texto": "El modelo es infactible para 60 kW.",
+              "credito": 0.0,
+              "feedback": "Incorrecto: 40 + 20 = 60 kW y 40 + 30 = 70 kW son factibles."
+            }
+          ],
+          "palabrasClaveJustificacion": [
+            "demanda",
+            "ahorro",
+            "bateria",
+            "politica",
+            "costo"
+          ],
+          "rubricaApartados": [
+            {
+              "nombre": "Adaptación de restricciones y variables",
+              "puntos": 12,
+              "criterio": "Incorpora b, x_b <= 20b y actualiza x_1+x_2+x_b >= 60."
+            },
+            {
+              "nombre": "Comparación cuantitativa de alternativas",
+              "puntos": 10,
+              "criterio": "Compara G1+Batería ($1.270) vs G1+G2 ($1.460)."
+            },
+            {
+              "nombre": "Justificación de la decisión final",
+              "puntos": 8,
+              "criterio": "Explica el intercambio entre costo fijo y costo marginal."
+            }
+          ],
+          "solucionDesarrollada": "Opción 1 (G1+G2): 150+90+40(18)+20(25) = $1.460. Opción 2 (G1+Batería): 150+200+40(18)+20(10) = $1.270 (ahorro $190, y_2=0 cumple y_2<=y_1). Se debe agregar b, x_b<=20b y ampliar la suma de demanda."
+        }
+      ]
+    },
+    "B": {
+      "label": "Forma B",
+      "problemas": [
+        {
+          "id": "CF-B-1",
+          "rol": "formulacion_interpretacion",
+          "titulo": "Problema 1 · Formulación con interpretación (Centro de cómputo)",
+          "tiempoMin": 30,
+          "dificultad": "Intermedia",
+          "puntaje": 35,
+          "enunciado": "Un datacenter dispone de 2 clústeres (C1, C2). Activar C1 cuesta $180 fijos y procesa hasta 50 TB a $14/TB; activar C2 cuesta $100 fijos y procesa hasta 40 TB a $22/TB. Debe procesar al menos 65 TB y, por política de replicación, activar C2 exige activar C1. Decide la formulación y explica por qué necesitas binarias.",
+          "opciones": [
+            {
+              "id": "a",
+              "texto": "x_1, x_2 >= 0, y_1, y_2 in {0,1}; min Z = 180y_1 + 100y_2 + 14x_1 + 22x_2; x_1 <= 50y_1, x_2 <= 40y_2, x_1 + x_2 >= 65, y_2 <= y_1.",
+              "credito": 1.0,
+              "feedback": "Decisión exacta: formulación MILP completa."
+            },
+            {
+              "id": "b",
+              "texto": "x_1, x_2 >= 0, y_1, y_2 in {0,1}; x_1 <= 50y_1, x_2 <= 40y_2, x_1 + x_2 >= 65, y_1 <= y_2.",
+              "credito": 0.6,
+              "feedback": "Crédito parcial: activación correcta, pero y_1 <= y_2 invierte la replicación."
+            },
+            {
+              "id": "c",
+              "texto": "Solo variables continuas x_1, x_2 >= 0 sin y_1, y_2.",
+              "credito": 0.0,
+              "feedback": "Incorrecto: el costo fijo de activación requiere binarias."
+            }
+          ],
+          "palabrasClaveJustificacion": [
+            "binaria",
+            "fijo",
+            "activacion",
+            "replicacion",
+            "y_2 <= y_1"
+          ],
+          "rubricaApartados": [
+            {
+              "nombre": "Variables binarias y acoplamiento x_i <= K_i y_i",
+              "puntos": 15,
+              "criterio": "Define y_i in {0,1} y cotas de capacidad."
+            },
+            {
+              "nombre": "Implicación lógica y demanda",
+              "puntos": 10,
+              "criterio": "Escribe y_2 <= y_1 y x_1 + x_2 >= 65."
+            },
+            {
+              "nombre": "Justificación escrita del porqué",
+              "puntos": 10,
+              "criterio": "Explica discontinuidad del costo fijo."
+            }
+          ],
+          "solucionDesarrollada": "min 180y_1 + 100y_2 + 14x_1 + 22x_2 sujeto a x_1 <= 50y_1, x_2 <= 40y_2, x_1 + x_2 >= 65, y_2 <= y_1, x >= 0, y in {0,1}."
+        },
+        {
+          "id": "CF-B-2",
+          "rol": "resolucion_justificacion",
+          "titulo": "Problema 2 · Resolución y justificación del método",
+          "tiempoMin": 30,
+          "dificultad": "Avanzada",
+          "puntaje": 35,
+          "enunciado": "Para el modelo del Problema 1 (demanda 65 TB, C1 cap 50 a $14+$180 fijo, C2 cap 40 a $22+$100 fijo): calcula la decisión óptima y justifica por qué la relajación lineal no basta para certificar el óptimo.",
+          "opciones": [
+            {
+              "id": "a",
+              "texto": "Activar ambos (y_1=y_2=1) con x_1=50 TB, x_2=15 TB, Z* = 180+100+700+330 = $1.310; requiere Branch & Bound porque la relajación lineal usaría y_2 = 15/40 = 0.375.",
+              "credito": 1.0,
+              "feedback": "Decisión y justificación exactas: Z*=$1.310 y brecha relajada explicada."
+            },
+            {
+              "id": "b",
+              "texto": "x_1=50, x_2=15 con Z* = $1.310 usando solo Simplex continuo.",
+              "credito": 0.5,
+              "feedback": "Crédito parcial: el despacho es correcto, pero Simplex continuo relaja y_2 a 0.375."
+            },
+            {
+              "id": "c",
+              "texto": "Usar solo C1 con x_1=65 TB.",
+              "credito": 0.0,
+              "feedback": "Incorrecto: C1 tiene máximo 50 TB."
+            }
+          ],
+          "palabrasClaveJustificacion": [
+            "branch",
+            "bound",
+            "milp",
+            "relajacion",
+            "cota"
+          ],
+          "rubricaApartados": [
+            {
+              "nombre": "Cálculo exacto de x_1*, x_2* y Z*",
+              "puntos": 15,
+              "criterio": "Determina x_1=50, x_2=15 y Z*=$1.310."
+            },
+            {
+              "nombre": "Elección del método MILP / B&B",
+              "puntos": 10,
+              "criterio": "Justifica B&B frente a PL."
+            },
+            {
+              "nombre": "Explicación de brecha relajada",
+              "puntos": 10,
+              "criterio": "Señala y_2 = 0.375 en relajación lineal."
+            }
+          ],
+          "solucionDesarrollada": "C1 se satura en 50 TB ($14<$22) y C2 cubre 15 TB: Z* = 180+100+50(14)+15(22) = $1.310. En relajación lineal y_2=15/40=0.375, subestimando el costo fijo a $37.50."
+        },
+        {
+          "id": "CF-B-3",
+          "rol": "transferencia_escenario",
+          "titulo": "Problema 3 · Transferencia a escenario modificado",
+          "tiempoMin": 30,
+          "dificultad": "Avanzada",
+          "puntaje": 30,
+          "enunciado": "Escenario modificado: se habilita un clúster nube C3 (c in {0,1}, fijo $220, cap 25 TB a $8/TB) y la demanda sube a 75 TB. ¿Qué combinación conviene elegir para 75 TB y cómo adaptas el modelo?",
+          "opciones": [
+            {
+              "id": "a",
+              "texto": "Agregar c in {0,1}, x_3 <= 25c y demanda >= 75. Conviene C1 (50 TB) + C3 (25 TB): Z = 180+220+700+200 = $1.300 frente a C1+C2 ($1.530), ahorrando $230.",
+              "credito": 1.0,
+              "feedback": "Transferencia exacta: adaptación del modelo y ahorro de $230 verificado."
+            },
+            {
+              "id": "b",
+              "texto": "Usar C1 (50 TB) + C2 (25 TB) por $1.530 porque el fijo de C2 es menor.",
+              "credito": 0.5,
+              "feedback": "Crédito parcial: cálculo $1.530 correcto, pero $8/TB de C3 ahorra $350 en variable frente a $120 de fijo extra."
+            },
+            {
+              "id": "c",
+              "texto": "Es infactible llegar a 75 TB.",
+              "credito": 0.0,
+              "feedback": "Incorrecto: 50 + 25 = 75 TB."
+            }
+          ],
+          "palabrasClaveJustificacion": [
+            "demanda",
+            "ahorro",
+            "nube",
+            "politica",
+            "costo"
+          ],
+          "rubricaApartados": [
+            {
+              "nombre": "Adaptación de restricciones y variables",
+              "puntos": 12,
+              "criterio": "Agrega c, x_3 <= 25c y actualiza demanda >= 75."
+            },
+            {
+              "nombre": "Comparación cuantitativa de alternativas",
+              "puntos": 10,
+              "criterio": "Compara C1+C3 ($1.300) vs C1+C2 ($1.530)."
+            },
+            {
+              "nombre": "Justificación de la decisión final",
+              "puntos": 8,
+              "criterio": "Explica el ahorro neto de $230."
+            }
+          ],
+          "solucionDesarrollada": "C1+C2 para 75 TB: 180+100+50(14)+25(22) = $1.530. C1+C3 para 75 TB: 180+220+50(14)+25(8) = $1.300 (ahorro $230)."
+        }
+      ]
+    }
+  }
+}

@@ -148,6 +148,7 @@
             </div>
             <div class="opt-hero-actions">
               <a href="#opt-o0-diagnostico" class="code-btn opt-primary-btn">Diagnóstico de entrada (sin nota)</a>
+              <a href="#opt-certamen-final" class="code-btn">Simulacro final 90 min (práctica)</a>
               <a href="#${allLessons[0]?.id || "opt-o0-1"}" class="code-btn">Comenzar con ${allLessons[0]?.code || "O0-1"} →</a>
               <button type="button" class="code-btn" id="opt-expand-all-btn">Expandir temario</button>
               <button type="button" class="code-btn" id="opt-collapse-all-btn">Colapsar temario</button>
@@ -300,7 +301,13 @@
     expandedNodes.add("course-optimizacion");
 
     let pageTitle = "Optimización (INF30625)";
-    if (routeId === "opt-o0-diagnostico" && PyBook.optO0Diagnostic) {
+    if (routeId === "opt-certamen-final" && PyBook.optCertamenFinal) {
+      pageTitle = "Certamen final integrador (Simulacro 90 min)";
+      expandedNodes.add("opt-proyectos");
+      setPrevNext(projects[projects.length - 1] || { id: welcomeId, title: "Bienvenida y temario" }, null);
+      await PyBook.optCertamenFinal.render(catalog);
+      if (token !== ctx.activeRenderToken) return true;
+    } else if (routeId === "opt-o0-diagnostico" && PyBook.optO0Diagnostic) {
       pageTitle = "O0 · Diagnóstico de entrada (sin nota)";
       expandedNodes.add("opt-o0");
       setPrevNext({ id: welcomeId, title: "Bienvenida y temario" }, classChain[1] || null);
@@ -542,6 +549,15 @@
 
     parts.push(renderEvalGroup("opt-controles", "Controles (C1–C7)", catalog.controls));
     parts.push(renderEvalGroup("opt-proyectos", "Proyectos (P1–P3)", catalog.projects));
+    const isCf = "opt-certamen-final" === ctx.currentChapterId;
+    parts.push(html`
+      <li>
+        <div class="nav-row ${isCf ? "active" : ""}" data-chapter-row="opt-certamen-final">
+          <span class="nav-caret-spacer" aria-hidden="true"></span>
+          <a href="#opt-certamen-final" class="nav-label" data-id="opt-certamen-final"${raw(isCf ? ' aria-current="page"' : "")}>Simulacro final 90 min (práctica)</a>
+        </div>
+      </li>
+    `);
     return html`${parts}`;
   }
 
