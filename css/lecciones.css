@@ -2668,3 +2668,27 @@ main:has(.welcome-page) > :is(.chapter-actions, .chapter-pager) { display: none;
     grid-template-columns: 1fr;
   }
 }
+
+/* Optimización O3 · Tabla Simplex interactiva */
+.opt-simplex-table th,
+.opt-simplex-table td {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.opt-pivot-cross {
+  background: var(--accent-soft);
+}
+.opt-pivot-cell {
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 700;
+}
+.opt-z-row td {
+  border-top: 2px solid var(--border);
+  font-weight: 600;
+}
+.opt-sx-badge {
+  font-size: 0.85rem;
+  color: var(--fg-muted);
+  font-weight: 600;
+}

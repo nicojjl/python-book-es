@@ -1,0 +1,406 @@
+(function () {
+  "use strict";
+
+  const PyBook = (window.PyBook = window.PyBook || {});
+  PyBook.optLessonSpecs = PyBook.optLessonSpecs || {};
+
+  const O31_TABLEAUS = [
+    {
+      stepTitle: "Iteración 0 · Base inicial {s1, s2} ↔ Vértice (0, 0)",
+      vertex: "(x1, x2) = (0, 0), s1 = 16, s2 = 14, Z = 0",
+      decision: "x1 tiene el costo reducido más negativo (-60). Entra x1; razones: 16/2 = 8 y 14/1 = 14 -> sale s1 (pivote = 2).",
+      headers: ["Base", "x1", "x2", "s1", "s2", "LD", "Razón"],
+      pivotRow: 0,
+      pivotCol: 1,
+      rows: [
+        ["s1", "2", "1", "1", "0", "16", "16/2 = 8 (sale)"],
+        ["s2", "1", "2", "0", "1", "14", "14/1 = 14"],
+        ["Z", "-60", "-50", "0", "0", "0", "—"],
+      ],
+    },
+    {
+      stepTitle: "Iteración 1 · Base {x1, s2} ↔ Vértice (8, 0)",
+      vertex: "(x1, x2) = (8, 0), s1 = 0, s2 = 6, Z = 480",
+      decision: "x2 aún tiene coeficiente negativo (-20) en fila Z. Entra x2; razones: 8/0.5 = 16 y 6/1.5 = 4 -> sale s2 (pivote = 1.5).",
+      headers: ["Base", "x1", "x2", "s1", "s2", "LD", "Razón"],
+      pivotRow: 1,
+      pivotCol: 2,
+      rows: [
+        ["x1", "1", "0.5", "0.5", "0", "8", "8/0.5 = 16"],
+        ["s2", "0", "1.5", "-0.5", "1", "6", "6/1.5 = 4 (sale)"],
+        ["Z", "0", "-20", "30", "0", "480", "—"],
+      ],
+    },
+    {
+      stepTitle: "Iteración 2 (Tabla final) · Base {x1, x2} ↔ Vértice óptimo (6, 4)",
+      vertex: "(x1, x2) = (6, 4), s1 = 0, s2 = 0, Z* = 560",
+      decision: "Todos los coeficientes de la fila Z son >= 0 (0, 0, 70/3, 40/3). Criterio de parada alcanzado: óptimo único.",
+      headers: ["Base", "x1", "x2", "s1", "s2", "LD", "Razón"],
+      pivotRow: -1,
+      pivotCol: -1,
+      rows: [
+        ["x1", "1", "0", "2/3", "-1/3", "6", "—"],
+        ["x2", "0", "1", "-1/3", "2/3", "4", "—"],
+        ["Z", "0", "0", "70/3", "40/3", "560", "Óptimo"],
+      ],
+    },
+  ];
+
+  function mountSimplexTableauExplorer(root) {
+    if (!root) return;
+    const { html, raw } = PyBook._ctx;
+    let idx = 0;
+
+    function draw() {
+      const t = O31_TABLEAUS[idx];
+      const rowsHtml = t.rows.map((r, rIdx) => {
+        const cells = r.map((cell, cIdx) => {
+          const isPivot = rIdx === t.pivotRow && cIdx === t.pivotCol;
+          const isPivotRow = rIdx === t.pivotRow;
+          const isPivotCol = cIdx === t.pivotCol;
+          const cls = isPivot
+            ? "opt-pivot-cell"
+            : isPivotRow || isPivotCol
+              ? "opt-pivot-cross"
+              : "";
+          return html`<td class="${cls}">${cell}</td>`;
+        });
+        return html`<tr class="${rIdx === t.rows.length - 1 ? "opt-z-row" : ""}">${cells}</tr>`;
+      });
+
+      PyBook.setSafeHtml(
+        root,
+        html`
+          <div class="opt-simplex-explorer">
+            <div class="opt-guided-actions">
+              <button type="button" class="code-btn" data-sx-prev ${raw(idx === 0 ? "disabled" : "")}>← Pivote anterior</button>
+              <button type="button" class="code-btn opt-primary-btn" data-sx-next ${raw(idx === O31_TABLEAUS.length - 1 ? "disabled" : "")}>Siguiente pivote →</button>
+              <span class="opt-sx-badge">Paso ${idx + 1} / ${O31_TABLEAUS.length}</span>
+            </div>
+            <p class="opt-sx-title"><strong>${t.stepTitle}</strong></p>
+            <p class="opt-sx-vertex">Vértice asociado en O2: <code>${t.vertex}</code></p>
+            <div class="opt-table-wrap">
+              <table class="opt-table opt-simplex-table">
+                <thead>
+                  <tr>${t.headers.map((h) => html`<th scope="col">${h}</th>`)}</tr>
+                </thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+            </div>
+            <p class="opt-lp-status" aria-live="polite">${t.decision}</p>
+          </div>
+        `
+      );
+      root.querySelector("[data-sx-prev]")?.addEventListener("click", () => {
+        if (idx > 0) {
+          idx -= 1;
+          draw();
+        }
+      });
+      root.querySelector("[data-sx-next]")?.addEventListener("click", () => {
+        if (idx < O31_TABLEAUS.length - 1) {
+          idx += 1;
+          draw();
+        }
+      });
+    }
+    draw();
+  }
+
+  const O31_ANIMATION = {
+    id: "opt-o3-1-anim",
+    title: "Vínculo entre cada pivote Simplex y los vértices de O2",
+    eyebrow: "Animación paso a paso",
+    kind: "compare",
+    steps: [
+      {
+        say: "De la forma canónica de O2 pasamos a forma estándar sumando holguras s1, s2 >= 0.",
+        items: [
+          { label: "Decisión matemática", detail: "Convertir 2x1+x2<=16 y x1+2x2<=14 en igualdades con s1, s2 >= 0.", active: true },
+          { label: "Estado del algoritmo", detail: "Base inicial {s1, s2} => x1 = 0, x2 = 0, s1 = 16, s2 = 14, Z = 0." },
+          { label: "Por qué cambia el estado", detail: "Esta SBF inicial coincide exactamente con el vértice (0, 0) de O2." },
+        ],
+        textAlternative: "Paso 1: Al sumar variables de holgura s1 y s2, el origen (0, 0) queda representado por la base inicial {s1, s2} con Z = 0.",
+      },
+      {
+        say: "Primer pivote: entra x1 y la razón mínima expulsa a s1.",
+        items: [
+          { label: "Decisión matemática", detail: "Elegir x1 (coeficiente -60) y calcular min(16/2, 14/1) = 8.", active: true },
+          { label: "Estado del algoritmo", detail: "Base {x1, s2} => (x1, x2) = (8, 0), s2 = 6, Z = 480." },
+          { label: "Por qué cambia el estado", detail: "Al llevar s1 a 0, el punto avanza por el eje x1 hasta chocar con R1 en el vértice (8, 0)." },
+        ],
+        textAlternative: "Paso 2: El primer pivote mueve la solución desde (0, 0) hasta el vértice adyacente (8, 0) donde R1 se vuelve activa (s1 = 0) y Z sube a 480.",
+      },
+      {
+        say: "Segundo pivote: entra x2 y la razón mínima expulsa a s2.",
+        items: [
+          { label: "Decisión matemática", detail: "Elegir x2 (coeficiente -20) y calcular min(8/0.5, 6/1.5) = 4.", active: true },
+          { label: "Estado del algoritmo", detail: "Base {x1, x2} => (x1, x2) = (6, 4), s1 = 0, s2 = 0, Z* = 560." },
+          { label: "Por qué cambia el estado", detail: "Al hacer s2 = 0, recorremos la arista de R1 hasta la intersección con R2 en (6, 4)." },
+        ],
+        textAlternative: "Paso 3: El segundo pivote camina por la arista 2x1 + x2 = 16 desde (8, 0) hasta el vértice óptimo (6, 4) con Z* = 560.",
+      },
+    ],
+  };
+
+  function mountO31Guided(root) {
+    if (!root) return;
+    const { html } = PyBook._ctx;
+    PyBook.setSafeHtml(
+      root,
+      html`
+        <div class="opt-guided-check">
+          <p><strong>Comprueba antes de seguir:</strong> En la Iteración 0, la columna de <code>x1</code> tiene coeficientes <code>2</code> (fila <code>s1 = 16</code>) y <code>1</code> (fila <code>s2 = 14</code>). ¿Qué variable sale de la base y por qué?</p>
+          <div class="opt-guided-actions">
+            <button type="button" class="code-btn" data-g-ans="ok">Sale s1 porque 16/2 = 8 &lt; 14/1 = 14</button>
+            <button type="button" class="code-btn" data-g-ans="max">Sale s2 porque 14/1 = 14 es mayor</button>
+            <button type="button" class="code-btn" data-g-ans="neg">No sale ninguna</button>
+          </div>
+          <p class="opt-feedback" aria-live="polite"></p>
+        </div>
+      `
+    );
+    const fb = root.querySelector(".opt-feedback");
+    root.querySelectorAll("[data-g-ans]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const k = btn.dataset.gAns;
+        if (k === "ok") {
+          fb.textContent = "Correcto: la razón mínima (8) evita que otra variable básica se vuelva negativa al aumentar x1.";
+          fb.dataset.state = "ok";
+        } else {
+          fb.textContent = "Error: si dejáramos crecer x1 hasta 14, entonces s1 = 16 - 2(14) = -12 < 0 (infactible). Siempre manda la razón mínima positiva.";
+          fb.dataset.state = "err";
+        }
+      });
+    });
+  }
+
+  function mountO31Exercises(root) {
+    if (!root) return;
+    const { html } = PyBook._ctx;
+    PyBook.setSafeHtml(
+      root,
+      html`
+        <div class="opt-ex-stack">
+          <section class="opt-ex-card" data-ex="1">
+            <h3>Ejercicio 1 · Forma estándar con holguras y excesos</h3>
+            <p>¿Cómo se convierte la restricción <code>3x1 + x2 &gt;= 12</code> a forma estándar con variables no negativas?</p>
+            <div class="opt-ex-options">
+              <label><input type="radio" name="o31-ex1" value="slack" /> 3x1 + x2 + s1 = 12, con s1 &gt;= 0</label>
+              <label><input type="radio" name="o31-ex1" value="ok" /> 3x1 + x2 - e1 = 12, con e1 &gt;= 0 (variable de exceso)</label>
+              <label><input type="radio" name="o31-ex1" value="none" /> 3x1 + x2 = 12</label>
+            </div>
+            <button type="button" class="code-btn" data-check-ex1>Verificar Ejercicio 1</button>
+            <p class="opt-feedback" data-fb-ex1 aria-live="polite"></p>
+          </section>
+
+          <section class="opt-ex-card" data-ex="2">
+            <h3>Ejercicio 2 · Interpretación de la tabla final</h3>
+            <p>En la tabla final de O2, la fila <code>Z</code> muestra <code>Z + (70/3) s1 + (40/3) s2 = 560</code>. ¿Qué significan <code>70/3</code> y <code>40/3</code>?</p>
+            <div class="opt-ex-options">
+              <label><input type="radio" name="o31-ex2" value="ok" /> Los precios sombra (valor marginal por unidad adicional de recurso R1 y R2)</label>
+              <label><input type="radio" name="o31-ex2" value="bad" /> Las holguras restantes de s1 y s2</label>
+            </div>
+            <button type="button" class="code-btn" data-check-ex2>Verificar Ejercicio 2</button>
+            <p class="opt-feedback" data-fb-ex2 aria-live="polite"></p>
+          </section>
+        </div>
+      `
+    );
+
+    const fb1 = root.querySelector("[data-fb-ex1]");
+    root.querySelector("[data-check-ex1]")?.addEventListener("click", () => {
+      const val = root.querySelector('input[name="o31-ex1"]:checked')?.value;
+      fb1.textContent = val === "ok"
+        ? "Correcto: como el lado izquierdo es mayor o igual a 12, se resta un exceso e1 >= 0 para alcanzar la igualdad."
+        : "Revisa el signo: sumar s1 >= 0 impondría 3x1 + x2 <= 12, invirtiendo la desigualdad.";
+      fb1.dataset.state = val === "ok" ? "ok" : "err";
+    });
+
+    const fb2 = root.querySelector("[data-fb-ex2]");
+    root.querySelector("[data-check-ex2]")?.addEventListener("click", () => {
+      const val = root.querySelector('input[name="o31-ex2"]:checked')?.value;
+      fb2.textContent = val === "ok"
+        ? "Correcto: los coeficientes de s1 y s2 en la fila Z final indican cuánto crece Z* por cada unidad extra de cada restricción."
+        : "En el óptimo s1 = 0 y s2 = 0 (ambas no básicas); 70/3 y 40/3 son sus precios sombra en la fila Z.";
+      fb2.dataset.state = val === "ok" ? "ok" : "err";
+    });
+  }
+
+  PyBook.optLessonSpecs["opt-o3-1"] = {
+    layoutMode: "simplex",
+    preguntaInicial: {
+      prompt: "¿Cómo traduce el método Simplex cada vértice y arista de O2 en operaciones algebraicas sobre una tabla?",
+      context: "Tomamos el mismo problema de centro de datos de O2 (max Z = 60x1 + 50x2 sujeto a 2x1 + x2 <= 16, x1 + 2x2 <= 14, x1, x2 >= 0) y seguimos su recorrido desde (0, 0) hasta (6, 4).",
+    },
+    ejemploResuelto: {
+      statement: "Convertimos a forma estándar (2x1 + x2 + s1 = 16, x1 + 2x2 + s2 = 14) y ejecutamos 2 pivotes:",
+      steps: [
+        "Base {s1, s2} en (0, 0): entra x1 (-60), sale s1 (razón min(16/2, 14/1) = 8) -> vértice (8, 0), Z = 480.",
+        "Base {x1, s2} en (8, 0): entra x2 (-20), sale s2 (razón min(8/0.5, 6/1.5) = 4) -> vértice (6, 4), Z* = 560.",
+      ],
+      conclusion: "Cada pivote intercambia 1 variable básica por 1 no básica, moviendo la SBF de un vértice a otro adyacente hasta la tabla final.",
+    },
+    visualizacion: {
+      title: "Tabla Simplex interactiva (vinculada a los vértices de O2)",
+      summary: "Avanza y retrocede entre las 3 tablas observando la columna entrante, la razón mínima, el pivote y el vértice correspondiente.",
+      interactiveMountId: "opt-o3-1-tableau",
+    },
+    notacion: {
+      summary: "Reglas de forma estándar, SBF y pivoteo:",
+      formula: "Forma estándar: Ax = b, x >= 0 (<= suma holgura +s_i; >= resta exceso -e_i)\nSBF: m variables básicas >= 0, (n - m) no básicas = 0\nEntrante (max): min c_j_bar < 0\nSaliente: argmin_{a_ik > 0} (b_i / a_ik)",
+      caption: "Elementos del paso Simplex",
+    },
+    intuicion: "En lugar de enumerar todos los vértices como en O2, el Simplex empieza en un vértice factible conocido (el origen cuando todas las restricciones son <= con b >= 0) y en cada pivote camina por una arista que mejora Z sin abandonar la región factible.",
+    practicaGuiada: {
+      prompt: "Comprueba por qué la prueba de razón mínima elige el menor cociente positivo:",
+      interactiveMountId: "opt-o3-1-prac",
+      hint: "Si eliges una razón mayor, la otra fila queda con lado derecho negativo.",
+    },
+    ejerciciosMountId: "opt-o3-1-ejercicios",
+    resumen: [
+      "Las restricciones <= suman holgura (+s); las >= restan exceso (-e).",
+      "Cada pivote conserva factibilidad (razón mínima) y mejora Z (variable entrante con costo reducido negativo en fila Z).",
+      "La tabla final entrega la SBF óptima y los precios sombra en las columnas de holgura.",
+    ],
+    cierre: "Ya dominas la mecánica del Simplex en el ejemplo de O2. En O3-2 resolveremos problemas nuevos de 3 variables, revisaremos criterios de parada y veremos cuándo hace falta inicialización.",
+    nextLesson: { id: "opt-o3-2", label: "Continuar con O3-2: Criterios de parada e inicialización →" },
+    mount(article) {
+      mountSimplexTableauExplorer(article.querySelector("#opt-o3-1-tableau"));
+      mountO31Guided(article.querySelector("#opt-o3-1-prac"));
+      mountO31Exercises(article.querySelector("#opt-o3-1-ejercicios"));
+    },
+  };
+
+  const O32_ANIMATION = {
+    id: "opt-o3-2-anim",
+    title: "Simplex en 3 variables y criterios de parada",
+    eyebrow: "Animación paso a paso",
+    kind: "compare",
+    steps: [
+      {
+        say: "Problema nuevo de 3 variables (enlaces de fibra x1, x2, x3): partimos en base {s1, s2}.",
+        items: [
+          { label: "Decisión matemática", detail: "max Z = 30x1 + 40x2 + 20x3 sujeto a x1+2x2+x3<=12, 2x1+x2+x3<=10.", active: true },
+          { label: "Estado de la tabla", detail: "Fila Z: (-30, -40, -20, 0, 0 | 0). Entra x2, sale s1 (12/2 = 6 < 10/1)." },
+          { label: "Por qué cambia el estado", detail: "x2 aporta la mayor tasa de mejora por unidad (40)." },
+        ],
+        textAlternative: "Paso 1: En el nuevo modelo de 3 variables, la tabla inicial elige x2 como entrante (-40) y s1 como saliente (razón 6).",
+      },
+      {
+        say: "Segundo pivote: entra x1 (-10) y sale s2 (razón 4 / 1.5 = 8/3).",
+        items: [
+          { label: "Decisión matemática", detail: "Pivotear en fila 2 columna x1 (1.5) para eliminar -10 de fila Z.", active: true },
+          { label: "Estado de la tabla", detail: "x1 = 8/3, x2 = 14/3, x3 = 0, Z* = 800/3 (~266.67)." },
+          { label: "Por qué cambia el estado", detail: "Fila Z final: (0, 0, 10/3, 50/3, 20/3 | 800/3), todos >= 0 -> parada por optimalidad." },
+        ],
+        textAlternative: "Paso 2: Tras pivotear en x1, todos los costos reducidos en la fila Z quedan >= 0 (10/3, 50/3, 20/3), alcanzando el óptimo único Z* = 800/3.",
+      },
+      {
+        say: "Criterios de parada y necesidad de inicialización cuando el origen es infactible.",
+        items: [
+          { label: "Decisión matemática", detail: "Detenerse por optimalidad (fila Z >= 0), múltiples óptimos (no básica con 0) o no acotación (columna <= 0).", active: true },
+          { label: "Estado de la tabla", detail: "Si hay restricciones >= o = con b > 0, el origen x=0 viola la factibilidad." },
+          { label: "Por qué cambia el estado", detail: "En esos casos no hay identidad factible inmediata y se requiere un procedimiento de inicialización." },
+        ],
+        textAlternative: "Paso 3: Además de parar por óptimo o no acotación, si el modelo incluye restricciones >= o =, el origen ya no es una SBF y se necesita inicialización previa.",
+      },
+    ],
+  };
+
+  function mountO32Exercises(root) {
+    if (!root) return;
+    const { html } = PyBook._ctx;
+    PyBook.setSafeHtml(
+      root,
+      html`
+        <div class="opt-ex-stack">
+          <section class="opt-ex-card" data-ex="1">
+            <h3>Ejercicio 1 · Diagnóstico de criterio de parada</h3>
+            <p>En una tabla Simplex (maximización), la variable <code>x3</code> tiene coeficiente <code>-5</code> en la fila <code>Z</code>, pero toda su columna en las restricciones es <code>&lt;= 0</code> (<code>-2</code> y <code>0</code>). ¿Qué concluyes?</p>
+            <div class="opt-ex-options">
+              <label><input type="radio" name="o32-ex1" value="opt" /> Se alcanzó el óptimo</label>
+              <label><input type="radio" name="o32-ex1" value="ok" /> El problema es no acotado (no hay pivote positivo para razón mínima)</label>
+              <label><input type="radio" name="o32-ex1" value="mult" /> Hay múltiples óptimos</label>
+            </div>
+            <button type="button" class="code-btn" data-check-ex1>Verificar Ejercicio 1</button>
+            <p class="opt-feedback" data-fb-ex1 aria-live="polite"></p>
+          </section>
+
+          <section class="opt-ex-card" data-ex="2">
+            <h3>Ejercicio 2 · ¿Cuándo falta inicialización?</h3>
+            <p>¿Cuál de estos modelos NO puede arrancar directamente con el origen <code>x = 0</code> como SBF inicial?</p>
+            <div class="opt-ex-options">
+              <label><input type="radio" name="o32-ex2" value="a" /> max Z = 5x1 + 4x2 sujeto a x1 + x2 &lt;= 10, 2x1 + x2 &lt;= 16, x &gt;= 0</label>
+              <label><input type="radio" name="o32-ex2" value="ok" /> min Z = 5x1 + 4x2 sujeto a x1 + x2 &gt;= 8, 2x1 + x2 &lt;= 16, x &gt;= 0</label>
+            </div>
+            <button type="button" class="code-btn" data-check-ex2>Verificar Ejercicio 2</button>
+            <p class="opt-feedback" data-fb-ex2 aria-live="polite"></p>
+          </section>
+        </div>
+      `
+    );
+
+    const fb1 = root.querySelector("[data-fb-ex1]");
+    root.querySelector("[data-check-ex1]")?.addEventListener("click", () => {
+      const val = root.querySelector('input[name="o32-ex1"]:checked')?.value;
+      fb1.textContent = val === "ok"
+        ? "Correcto: x3 puede crecer indefinidamente mejorando Z sin volver negativa ninguna variable básica."
+        : "Si no existen entradas positivas a_ik > 0 en la columna entrante, no hay tope para x3: el objetivo es no acotado.";
+      fb1.dataset.state = val === "ok" ? "ok" : "err";
+    });
+
+    const fb2 = root.querySelector("[data-fb-ex2]");
+    root.querySelector("[data-check-ex2]")?.addEventListener("click", () => {
+      const val = root.querySelector('input[name="o32-ex2"]:checked')?.value;
+      fb2.textContent = val === "ok"
+        ? "Correcto: x1 + x2 >= 8 deja e1 = -8 < 0 en x = 0, por lo que el origen es infactible y requiere inicialización."
+        : "En el primer modelo todas las restricciones son <= con lado derecho positivo, así que el origen sí es SBF.";
+      fb2.dataset.state = val === "ok" ? "ok" : "err";
+    });
+  }
+
+  PyBook.optLessonSpecs["opt-o3-2"] = {
+    layoutMode: "simplex",
+    preguntaInicial: {
+      prompt: "¿Cómo escala el Simplex a 3 o más variables, cuándo se detiene exactamente y qué pasa si el origen no es factible?",
+      context: "Resolvemos un problema nuevo de ruteo de fibra (3 variables: x1, x2, x3) y analizamos criterios de parada, inicialización y la extensión de Fase I.",
+    },
+    ejemploResuelto: {
+      statement: "Problema nuevo: max Z = 30x1 + 40x2 + 20x3 sujeto a x1 + 2x2 + x3 <= 12, 2x1 + x2 + x3 <= 10, x >= 0:",
+      steps: [
+        "Tabla inicial {s1, s2}: entra x2 (-40), sale s1 (razón 6) -> x2 = 6, s2 = 4, Z = 240.",
+        "Segundo pivote: entra x1 (-10), sale s2 (razón 4/1.5 = 8/3) -> x1 = 8/3, x2 = 14/3, x3 = 0, Z* = 800/3.",
+        "Tabla final: fila Z tiene (0, 0, 10/3, 50/3, 20/3 | 800/3); todos los coeficientes >= 0 y las no básicas tienen > 0 (óptimo único).",
+      ],
+      conclusion: "El óptimo único es (8/3, 14/3, 0) con Z* = 800/3.",
+    },
+    visualizacion: {
+      title: "Animación: Simplex en 3 variables y criterios de parada",
+      summary: "Recorre la resolución del problema nuevo y los tres criterios de parada.",
+      interactiveMountId: "opt-o3-2-anim",
+    },
+    notacion: {
+      summary: "Criterios de parada e inicialización (incluyendo extensión de Fase I):",
+      formula: "1) Óptimo: todos c_j_bar >= 0\n2) Múltiples óptimos: óptimo + alguna no básica con c_j_bar = 0\n3) No acotado: existe c_k_bar < 0 con toda la columna a_ik <= 0\n4) Extensión (Fase I): si hay >= o = con b > 0, minimizar W = sum a_i hasta W* = 0",
+      caption: "Criterios de parada y extensión de Fase I",
+    },
+    intuicion: "Cuando todas las restricciones son <= con b >= 0, las holguras forman gratis una base factible inicial. Si aparecen restricciones >= o =, el origen viola la factibilidad. Para resolverlo se usa un procedimiento de inicialización (como la extensión del Método de Dos Fases / Fase I, donde se minimiza la suma de variables artificiales W = sum a_i para hallar una SBF válida).",
+    practicaGuiada: {
+      prompt: "Nota de extensión del curso: el Método de Fase I (Dos Fases) se incluye aquí como extensión conceptual para inicializar modelos con restricciones >= o =.",
+      hint: "Si W* > 0 al terminar la Fase I, el problema original es infactible.",
+    },
+    ejerciciosMountId: "opt-o3-2-ejercicios",
+    resumen: [
+      "En problemas nuevos de 3+ variables, el algoritmo Simplex usa exactamente las mismas reglas de entrada, razón mínima y pivote.",
+      "Los criterios de parada distinguen óptimo único, múltiples óptimos y objetivo no acotado.",
+      "Las restricciones >= o = con b > 0 requieren un procedimiento de inicialización (extensión: Fase I).",
+    ],
+    cierre: "Completaste O3 · Método simplex. En O4 estudiarás dualidad, sensibilidad y cómo interpretar económicamente cada restricción.",
+    nextLesson: { id: "opt-o4-1", label: "Continuar con O4-1 →" },
+    mount(article) {
+      PyBook.optTemplates.mountOptStepper(article.querySelector("#opt-o3-2-anim"), O32_ANIMATION);
+      mountO32Exercises(article.querySelector("#opt-o3-2-ejercicios"));
+    },
+  };
+})();
