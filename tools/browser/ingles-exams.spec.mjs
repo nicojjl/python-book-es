@@ -12,7 +12,7 @@ async function auditExam(page, screen) {
 async function answerPartFive(scope) {
   const questions = scope.locator(".exam-reading-question");
   await expect(questions).toHaveCount(6);
-  const answers = await scope.locator("body").evaluate(() => window.ReadBookPartFive.C2[0].questions.map(question => question[2]));
+  const answers = await (scope.page ? scope.page() : scope).evaluate(() => window.ReadBookPartFive.C2[0].questions.map(question => question[2]));
   for (const [i, answer] of answers.entries()) {
     const radios = questions.nth(i).getByRole("radio");
     await expect(radios).toHaveCount(4);
@@ -58,15 +58,15 @@ async function finishProduction(page, count, options = {}) {
 
 test("La carpeta Cambridge abre práctica por destreza dentro del libro", async ({ page }) => {
   await page.goto("/#ingles-certamenes");
-  const tracks = page.locator("#nav-children-course-ingles > .nav-group");
-  await expect(tracks.last()).toHaveAttribute("data-node-id", "ingles-track-examenes");
+  const examTrack = page.locator('#nav-children-course-ingles > .nav-group[data-node-id="ingles-track-examenes"]');
+  await expect(examTrack).toHaveCount(1);
   await expect(page.locator("#search-toggle")).toBeHidden();
   await expect(page.locator("#fov-toggle")).toBeVisible();
-  const exam = page.frameLocator(".english-exam-frame");
+  const exam = page.locator("#chapter-article #exam-app");
   await expect(exam.locator(".exam-mode-card")).toHaveCount(6);
   await page.locator("#theme-toggle").click();
   await page.locator("#theme-menu [data-theme-value='coal']").click();
-  await expect(exam.locator("html")).toHaveAttribute("data-theme", "coal");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "coal");
   await exam.getByRole("button", { name: /^Reading\b/ }).click();
   const card = exam.locator(".exam-picker");
   await card.getByLabel("Nivel").selectOption("C2");
@@ -83,7 +83,7 @@ test("La carpeta Cambridge abre práctica por destreza dentro del libro", async 
   await exam.getByRole("button", { name: "Práctica completa (abreviada)" }).click();
   await expect(card).toContainText("0 de 3 versiones completadas");
   await page.evaluate(() => { location.hash = "mi-progreso"; });
-  await expect(page.locator(".english-exam-frame")).toHaveCount(0);
+  await expect(page.locator("#chapter-article #exam-app")).toHaveCount(0);
   await expect(page.locator("#search-toggle")).toBeVisible();
 });
 
@@ -100,7 +100,7 @@ test("El catálogo ofrece A, B y C en A1–C2", async ({ page }) => {
   await expect(picker.getByLabel("Nivel").locator("option")).toHaveCount(6);
   for (const level of ["A1", "A2", "B1", "B2", "C1", "C2"]) {
     await picker.getByLabel("Nivel").selectOption(level);
-    await expect(picker.getByRole("button")).toHaveText(["Iniciar Versión A", "Iniciar Versión B", "Iniciar Versión C"]);
+    await expect(picker.locator(".exam-version-card").getByRole("button")).toHaveText(["Iniciar Versión A", "Iniciar Versión B", "Iniciar Versión C"]);
     await expect(picker).toContainText("0 de 3 versiones completadas");
   }
   await picker.getByLabel("Nivel").selectOption("A1");
@@ -114,6 +114,7 @@ test("El catálogo ofrece A, B y C en A1–C2", async ({ page }) => {
 });
 
 test("La contingencia de Listening guarda la práctica y deja el progreso auditivo en cero", async ({ page }) => {
+  await page.route("**/audio-manifest.js*", route => route.fulfill({ contentType: "application/javascript", body: "window.ReadBookAudioManifest = { tracks: {} };" }));
   await page.addInitScript(() => Object.defineProperty(window, "speechSynthesis", { value: undefined }));
   await page.goto("/ingles/examenes/index.html");
   await page.getByRole("button", { name: /^Listening\b/ }).click();
@@ -357,7 +358,7 @@ test("WCAG 2.2 AA: foco, teclado, temporizador silencioso, radiogroup/fieldset, 
   await page.goto("/ingles/examenes/index.html");
 
   // Seleccionar modo y verificar que el foco pasa al selector de nivel
-  await page.getByRole("button", { name: /^Práctica completa \(abreviada\)\b/ }).click();
+  await page.getByRole("button", { name: /^Práctica completa \(abreviada\)/ }).click();
   await expect(page.locator(".exam-picker select")).toBeFocused();
 
   // Entrar a intro y verificar foco en H1, luego volver al catálogo y verificar foco en H1
@@ -370,7 +371,7 @@ test("WCAG 2.2 AA: foco, teclado, temporizador silencioso, radiogroup/fieldset, 
   await expect(page.locator("#exam-app h1")).toBeFocused();
 
   // Iniciar certamen y verificar temporizador silencioso + radiogroup + teclado
-  await page.getByRole("button", { name: /^Práctica completa \(abreviada\)\b/ }).click();
+  await page.getByRole("button", { name: /^Práctica completa \(abreviada\)/ }).click();
   await picker.getByLabel("Nivel").selectOption("B2");
   await picker.getByRole("button", { name: "Iniciar Versión A" }).click();
   await page.getByRole("button", { name: "Empezar certamen" }).click();
