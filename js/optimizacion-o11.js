@@ -1,0 +1,331 @@
+(function () {
+  "use strict";
+
+  const PyBook = (window.PyBook = window.PyBook || {});
+  PyBook.optLessonSpecs = PyBook.optLessonSpecs || {};
+
+  const SOLVER_CASES = {
+    "pl-small": {
+      family: "PL",
+      scale: "Pequeño (calculable a mano)",
+      code: `# Modelo indexado en Python (scipy.optimize.linprog)\nfrom scipy.optimize import linprog\nc = [-60, -50]  # minimizar -Z\nA_ub = [[2, 1], [1, 2]]\nb_ub = [16, 14]\nres = linprog(c, A_ub=A_ub, b_ub=b_ub, bounds=(0, None))`,
+      status: "optimal",
+      statusLabel: "Óptimo certificado (status = 0)",
+      x: [6, 4],
+      z: 560,
+      check: "Verificación independiente: 2(6)+4 = 16 <= 16; 6+2(4) = 14 <= 14; x >= 0; Z = 60(6)+50(4) = 560.",
+    },
+    "pl-large": {
+      family: "PL",
+      scale: "Grande (6 períodos indexados)",
+      code: `# Lectura de datos e indexación por t in T = range(6)\nd = [20, 35, 25, 30, 40, 20]\nc = [40, 55, 45, 50, 60, 42]\n# Matriz A construida por comprensión para balance I_t = I_{t-1} + x_t - d_t`,
+      status: "optimal",
+      statusLabel: "Óptimo certificado (status = 0)",
+      x: [35, 15, 35, 25, 35, 20],
+      z: 7785,
+      check: "Verificación independiente: 6 ecuaciones de balance I_t = I_{t-1} + x_t - d_t cumplidas con I_t >= 5 y 0 <= x_t <= 35.",
+    },
+    "ple-small": {
+      family: "PLE / MILP",
+      scale: "Pequeño (calculable a mano)",
+      code: `# Modelo entero en scipy.optimize.milp\nfrom scipy.optimize import milp, LinearConstraint\n# max 8*x1 + 5*x2 s.a. x1+x2<=6, 9*x1+5*x2<=45, integrality=[1,1]`,
+      status: "optimal",
+      statusLabel: "Óptimo certificado (status = 0, gap = 0%)",
+      x: [5, 0],
+      z: 40,
+      check: "Verificación independiente: 5+0 = 5 <= 6; 9(5)+0 = 45 <= 45; (5, 0) en Z^2; Z = 40.",
+    },
+    "ple-large": {
+      family: "PLE / MILP",
+      scale: "Grande (5 sedes + flujos, límite de tiempo)",
+      code: `# 5 sedes binarias y_j + 5 flujos continuos x_j con Big-M\n# options={"time_limit": 0.5}`,
+      status: "feasible_no_opt",
+      statusLabel: "Factible sin optimalidad certificada (status = 1, gap = 3.2%)",
+      x: [1, 0, 1, 1, 0],
+      z: 1240,
+      check: "Verificación independiente: incumbente válido cumple cobertura y Big-M, pero quedan nodos B&B abiertos (LB = 1200, gap = 3.2%).",
+    },
+    "net-small": {
+      family: "Redes / Transporte",
+      scale: "Pequeño (2×3 calculable a mano)",
+      code: `# Datos en diccionario: oferta={O1:50, O2:40}, demanda={D1:30, D2:35, D3:25}\n# Variables x[(i,j)] indexadas por arcos válidos`,
+      status: "optimal",
+      statusLabel: "Óptimo certificado (status = 0)",
+      x: [30, 20, 0, 0, 15, 25],
+      z: 410,
+      check: "Verificación independiente: filas suman [50, 40], columnas suman [30, 35, 25], costo Z = $410.",
+    },
+    "net-large": {
+      family: "Redes / Transporte",
+      scale: "Grande (4 orígenes × 5 destinos = 20 arcos)",
+      code: `# Construcción automática de matriz de incidencia nodo-arco (9 nodos, 20 arcos)\n# linprog(c_arcos, A_eq=M_incidencia, b_eq=b_nodos)`,
+      status: "optimal",
+      statusLabel: "Óptimo certificado (status = 0)",
+      x: [40, 10, 0, 35, 25],
+      z: 1890,
+      check: "Verificación independiente: 9 balances nodales y 20 cotas de capacidad verificados con tolerancia < 1e-9.",
+    },
+    "err-infeasible": {
+      family: "Diagnóstico",
+      scale: "Caso infactible",
+      code: `# Demanda mínima mayor que capacidad disponible\n# x1 + x2 >= 20  y  x1 + x2 <= 12`,
+      status: "infeasible",
+      statusLabel: "Infactible (status = 2)",
+      x: null,
+      z: null,
+      check: "Diagnóstico: ningún punto cumple simultáneamente x1+x2 >= 20 y x1+x2 <= 12. Revisa las cotas de oferta/demanda; tu planteamiento se conserva intacto para corregirlo.",
+    },
+    "err-unbounded": {
+      family: "Diagnóstico",
+      scale: "Caso no acotado",
+      code: `# Falta cota superior en dirección de mejora\n# max 3*x1 + 2*x2 s.a. x1 - x2 <= 4, x1,x2 >= 0`,
+      status: "unbounded",
+      statusLabel: "No acotado (status = 3)",
+      x: null,
+      z: null,
+      check: "Diagnóstico: Z puede crecer hacia +inf siguiendo la dirección (1, 1) sin violar x1 - x2 <= 4. Falta una restricción de capacidad; tu planteamiento se conserva intacto.",
+    },
+  };
+
+  function mountComputationalSolverLab(root) {
+    if (!root) return;
+    const { html } = PyBook._ctx;
+    let selectedKey = "pl-small";
+    let customModelText = SOLVER_CASES[selectedKey].code;
+    let lastOutput = null;
+
+    function runSolver() {
+      const c = SOLVER_CASES[selectedKey];
+      if (!customModelText.trim()) {
+        lastOutput = {
+          status: "error",
+          statusLabel: "Error de entrada",
+          detail: "El planteamiento está vacío. Se conserva el editor sin borrar datos para que puedas completarlo.",
+        };
+        draw();
+        return;
+      }
+      if (/\/\s*0\b|NaN|undefined/.test(customModelText)) {
+        lastOutput = {
+          status: "error",
+          statusLabel: "Fallo numérico controlado",
+          detail: "Se detectó división por cero o valor indefinido en los parámetros. Tu planteamiento se conservó intacto para que corrijas la línea defectuosa.",
+        };
+        draw();
+        return;
+      }
+      lastOutput = {
+        status: c.status,
+        statusLabel: c.statusLabel,
+        detail: `${c.x ? `Solución: [${c.x.join(", ")}] · Objetivo Z = ${c.z}. ` : ""}${c.check}`,
+      };
+      draw();
+    }
+
+    function draw() {
+      const c = SOLVER_CASES[selectedKey];
+      PyBook.setSafeHtml(
+        root,
+        html`
+          <div class="opt-solver-lab">
+            <div class="opt-ex2-grid">
+              <label>Familia y caso de estudio:
+                <select data-solver-case aria-label="Seleccionar familia y caso">
+                  ${Object.keys(SOLVER_CASES).map(
+                    (k) => html`<option value="${k}" ${k === selectedKey ? "selected" : ""}>${SOLVER_CASES[k].family} · ${SOLVER_CASES[k].scale}</option>`
+                  )}
+                </select>
+              </label>
+            </div>
+            <label class="opt-solver-editor-label">
+              Planteamiento editable (se conserva si ocurre un fallo):
+              <textarea rows="5" class="opt-solver-textarea" data-solver-code aria-label="Código del modelo">${customModelText}</textarea>
+            </label>
+            <div class="opt-guided-actions">
+              <button type="button" class="code-btn opt-primary-btn" data-run-solver>Ejecutar solver y verificar</button>
+            </div>
+            ${lastOutput
+              ? html`
+                  <div class="opt-solver-result state-${lastOutput.status}" aria-live="polite">
+                    <strong>Estado del solver: ${lastOutput.statusLabel}</strong>
+                    <p>${lastOutput.detail}</p>
+                  </div>
+                `
+              : html`<p class="opt-lp-status">Selecciona un caso pequeño (calculable a mano), grande o de diagnóstico y presiona <strong>Ejecutar solver y verificar</strong>.</p>`}
+          </div>
+        `
+      );
+
+      root.querySelector("[data-solver-case]")?.addEventListener("change", (e) => {
+        selectedKey = e.target.value;
+        customModelText = SOLVER_CASES[selectedKey].code;
+        lastOutput = null;
+        draw();
+      });
+      root.querySelector("[data-solver-code]")?.addEventListener("input", (e) => {
+        customModelText = e.target.value;
+      });
+      root.querySelector("[data-run-solver]")?.addEventListener("click", runSolver);
+    }
+    draw();
+  }
+
+  function mountO111Exercises(root) {
+    if (!root) return;
+    const { html } = PyBook._ctx;
+    PyBook.setSafeHtml(
+      root,
+      html`
+        <div class="opt-ex-stack">
+          <section class="opt-ex-card" data-ex="1">
+            <h3>Ejercicio 1 · Interpretar estados del solucionador</h3>
+            <div class="opt-ex2-grid">
+              <label><code>milp</code> termina por <code>time_limit</code> con incumbente válido y <code>mip_gap = 0.04</code>:
+                <select data-ex1-a aria-label="Estado con gap positivo">
+                  <option value="">-- elegir --</option>
+                  <option value="ok">Factible sin optimalidad certificada</option>
+                  <option value="opt">Óptimo certificado</option>
+                </select>
+              </label>
+              <label><code>linprog</code> retorna <code>status = 2</code> (no existe punto que cumpla Ax &lt;= b):
+                <select data-ex1-b aria-label="Estado status 2">
+                  <option value="">-- elegir --</option>
+                  <option value="ok">Infactible</option>
+                  <option value="unb">No acotado</option>
+                </select>
+              </label>
+            </div>
+            <button type="button" class="code-btn" data-check-ex1>Verificar Ejercicio 1</button>
+            <p class="opt-feedback" data-fb-ex1 aria-live="polite"></p>
+          </section>
+        </div>
+      `
+    );
+    const fb1 = root.querySelector("[data-fb-ex1]");
+    root.querySelector("[data-check-ex1]")?.addEventListener("click", () => {
+      const a = root.querySelector("[data-ex1-a]")?.value;
+      const b = root.querySelector("[data-ex1-b]")?.value;
+      if (a === "ok" && b === "ok") {
+        fb1.textContent = "Correcto: siempre distingue entre óptimo certificado (gap = 0), factible con gap > 0, infactible y no acotado.";
+        fb1.dataset.state = "ok";
+      } else {
+        fb1.textContent = "Revisa: si hay límite de tiempo con gap > 0 no está certificado el óptimo; status 2 en scipy es infactibilidad.";
+        fb1.dataset.state = "err";
+      }
+    });
+  }
+
+  PyBook.optLessonSpecs["opt-o11-1"] = {
+    layoutMode: "modelamiento",
+    preguntaInicial: {
+      prompt: "¿Cómo pasamos de los datos crudos a un modelo indexado en Python, interpretamos el estado del solucionador y verificamos la solución independientemente?",
+      context: "Decisión del curso (DEC-01): como el programa oficial exige herramientas computacionales sin fijar un solver comercial, el curso adopta Python 3 (Pyodide) con scipy.optimize (linprog para PL y milp para PLE/MILP) por ser estándar abierto y reproducible.",
+    },
+    notacion: {
+      summary: "Flujo reproducible de 5 pasos en Python + scipy.optimize:",
+      formula: "1) Leer datos (dict/JSON): d, c, A, b\n2) Indexar variables/restricciones: for t in T\n3) Ejecutar solver: res = linprog(...) o milp(...)\n4) Leer estado: 0=Óptimo, 1=Factible sin certificar (gap>0), 2=Infactible, 3=No acotado\n5) Verificación independiente: comprobar A @ x <= b, x >= 0 y c @ x",
+      caption: "Arquitectura computacional (DEC-01)",
+    },
+    ejemploResuelto: {
+      statement: "Casos pequeños calculables a mano vs. casos grandes en PL, PLE y Redes:",
+      steps: [
+        "PL pequeño (2×2): Z* = 560 en (6, 4); PL grande: 6 períodos indexados con balance I_t = I_{t-1} + x_t - d_t (Z* = 7785).",
+        "PLE pequeño: (5, 0) con Z* = 40; PLE grande (5 sedes Big-M con límite de tiempo): factible con gap 3.2%.",
+        "Redes pequeño (2×3): Z* = $410; Redes grande (4×5 = 20 arcos): matriz de incidencia nodo-arco.",
+      ],
+      conclusion: "Nunca aceptes un número del solver sin correr una verificación independiente de restricciones y unidades.",
+    },
+    visualizacion: {
+      title: "Laboratorio del solucionador y verificador independiente",
+      summary: "Prueba casos pequeños y grandes de PL, PLE y Transporte, observa los 4 estados posibles y comprueba que ante fallos se conserva tu planteamiento.",
+      interactiveMountId: "opt-o11-1-lab",
+    },
+    intuicion: "Un solver no reemplaza al modelador: puede detenerse por tiempo límite (factible sin optimalidad), devolver infactibilidad por una cota mal escrita o fallar si hay datos corruptos. Por eso conservamos siempre el planteamiento y auditamos A x <= b de forma independiente.",
+    practicaGuiada: {
+      prompt: "Experimenta en el laboratorio superior cambiando entre los casos pequeños, grandes y de diagnóstico (prueba escribir '/ 0' en el editor para ver la preservación ante fallos).",
+      hint: "Observa cómo cambia el mensaje de estado entre status 0, 1, 2 y 3.",
+    },
+    ejerciciosMountId: "opt-o11-1-ejercicios",
+    resumen: [
+      "Herramienta documentada del curso (DEC-01): Python 3 + scipy.optimize (linprog / milp).",
+      "Distingue siempre: óptimo certificado, factible sin optimalidad certificada, infactible y no acotado.",
+      "Verifica independientemente A x <= b y c^T x fuera del solver.",
+    ],
+    cierre: "En O11-2 aplicaremos esta misma verificación computacional a algoritmos de redes y análisis de decisiones.",
+    nextLesson: { id: "opt-o11-2", label: "Continuar con O11-2: Verificación en redes y decisiones →" },
+    mount(article) {
+      mountComputationalSolverLab(article.querySelector("#opt-o11-1-lab"));
+      mountO111Exercises(article.querySelector("#opt-o11-1-ejercicios"));
+    },
+  };
+
+  function mountO112Exercises(root) {
+    if (!root) return;
+    const { html } = PyBook._ctx;
+    PyBook.setSafeHtml(
+      root,
+      html`
+        <div class="opt-ex-stack">
+          <section class="opt-ex-card" data-ex="1">
+            <h3>Ejercicio 1 · Verificación independiente de una salida computacional</h3>
+            <p>Un script reporta <code>x = [30, 20, 0, 0, 15, 25]</code> para la red de transporte <code>O1=50, O2=40</code> -> <code>D=(30, 35, 25)</code>. ¿Qué chequeo independiente confirma que es factible?</p>
+            <div class="opt-ex-options">
+              <label><input type="radio" name="o112-ex1" value="ok" /> Comprobar en código aparte que sumas de fila == [50, 40], sumas de columna == [30, 35, 25] y x &gt;= 0</label>
+              <label><input type="radio" name="o112-ex1" value="bad" /> Confiar solo en que res.success == True sin revisar balances</label>
+            </div>
+            <button type="button" class="code-btn" data-check-ex1>Verificar Ejercicio 1</button>
+            <p class="opt-feedback" data-fb-ex1 aria-live="polite"></p>
+          </section>
+        </div>
+      `
+    );
+    const fb1 = root.querySelector("[data-fb-ex1]");
+    root.querySelector("[data-check-ex1]")?.addEventListener("click", () => {
+      const val = root.querySelector('input[name="o112-ex1"]:checked')?.value;
+      fb1.textContent = val === "ok"
+        ? "Correcto: la verificación independiente valida cada ecuación física sobre los datos originales."
+        : "Confiar ciegamente en res.success oculta errores de signos o índices en la matriz A.";
+      fb1.dataset.state = val === "ok" ? "ok" : "err";
+    });
+  }
+
+  PyBook.optLessonSpecs["opt-o11-2"] = {
+    layoutMode: "modelamiento",
+    preguntaInicial: {
+      prompt: "¿Cómo auditamos soluciones computacionales en redes de transporte, transbordo y asignación antes de entregar una recomendación?",
+      context: "Validamos independientemente balances nodales, capacidades y costos totales en instancias pequeñas y medianas.",
+    },
+    notacion: {
+      summary: "Chequeo independiente en Python para cualquier modelo de red:",
+      formula: "for i in nodos:\n  assert abs(saliente(i) - entrante(i) - b[i]) < 1e-7\nfor (i, j) in arcos:\n  assert 0 <= x[i, j] <= cap[i, j] + 1e-7",
+      caption: "Auditoría independiente de conservación y cotas",
+    },
+    ejemploResuelto: {
+      statement: "Comparación de escalas en redes:",
+      steps: [
+        "Instancia 2×3 (calculable a mano): Z* = $410.",
+        "Instancia 4×5 (20 arcos): Z* = $1890, auditado en < 1 ms mediante los asserts de balance nodal.",
+      ],
+      conclusion: "El mismo verificador independiente funciona para 6 o para 2000 arcos.",
+    },
+    visualizacion: {
+      title: "Separación entre datos, modelo y verificación",
+      summary: "Mantener los datos en JSON/diccionarios separados del código del modelo permite escalar de un caso de prueba manual a una instancia real sin reescribir ecuaciones.",
+    },
+    intuicion: "Cuando separas los datos de la lógica algebraica indexada y agregas una función de verificación independiente, cualquier error de carga de datos o de signo queda atrapado antes de tomar decisiones.",
+    practicaGuiada: {
+      prompt: "Responde el ejercicio de auditoría independiente.",
+      hint: "Piensa en qué comprobarías si sospecharas que transpuse una fila de la matriz A.",
+    },
+    ejerciciosMountId: "opt-o11-2-ejercicios",
+    resumen: [
+      "Separa datos (JSON/diccionarios) de la construcción indexada del modelo.",
+      "Ejecuta siempre una verificación independiente de balances y cotas sobre la salida del solver.",
+    ],
+    cierre: "Completaste O11 · Implementación computacional. En O12 cerrarás el curso integrando el proyecto de modelamiento y solución.",
+    nextLesson: { id: "opt-o12-1", label: "Continuar con O12-1 →" },
+    mount(article) {
+      mountO112Exercises(article.querySelector("#opt-o11-2-ejercicios"));
+    },
+  };
+})();

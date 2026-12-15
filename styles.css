@@ -4399,6 +4399,47 @@ main:has(.welcome-page) > :is(.chapter-actions, .chapter-pager) { display: none;
   }
 }
 
+/* Optimización O11 · Laboratorio computacional */
+.opt-solver-lab {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.opt-solver-editor-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.opt-solver-textarea {
+  width: 100%;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.86rem;
+  padding: 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--fg);
+}
+.opt-solver-result {
+  padding: 0.75rem;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: var(--accent-soft);
+}
+.opt-solver-result.state-optimal {
+  border-color: #059669;
+}
+.opt-solver-result.state-feasible_no_opt {
+  border-color: #d97706;
+}
+.opt-solver-result.state-infeasible,
+.opt-solver-result.state-unbounded,
+.opt-solver-result.state-error {
+  border-color: #dc2626;
+}
+
 /* ==========================================================================
    Widgets interactivos del Módulo 2 (Listas)
    ========================================================================== */
