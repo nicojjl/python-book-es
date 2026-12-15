@@ -2692,3 +2692,46 @@ main:has(.welcome-page) > :is(.chapter-actions, .chapter-pager) { display: none;
   color: var(--fg-muted);
   font-weight: 600;
 }
+
+/* Optimización O5 · Árbol Branch & Bound */
+.opt-bnb-incumbent {
+  margin: 0.5rem 0 0.75rem;
+  font-size: 0.95rem;
+}
+.opt-bnb-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-bottom: 0.75rem;
+}
+.opt-bnb-level {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+}
+.opt-bnb-node {
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  background: var(--bg);
+  min-width: 170px;
+  font-size: 0.88rem;
+}
+.opt-bnb-node.is-active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+.opt-bnb-node.state-opt {
+  border-color: #059669;
+  background: rgba(5, 150, 105, 0.1);
+}
+.opt-bnb-node.state-inf {
+  border-color: #dc2626;
+  background: rgba(220, 38, 38, 0.08);
+}
+.opt-bnb-node.state-int,
+.opt-bnb-node.state-bound {
+  border-color: #d97706;
+  background: rgba(217, 119, 6, 0.08);
+}
