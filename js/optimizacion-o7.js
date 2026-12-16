@@ -331,8 +331,8 @@
       conclusion: "Verificar capacidades de corte hacia cada destino detecta infactibilidad antes de resolver.",
     },
     visualizacion: {
-      title: "Extensión del curso: algoritmos especializados de transporte",
-      summary: "Métodos tabulares clásicos como Esquina Noroeste, Costo Mínimo, Aproximación de Vogel y Stepping-Stone / MODI se incluyen únicamente como extensión del curso para tablas sin capacidades complejas; la formulación general de PL/flujo cubre también arcos capacitados y rutas prohibidas.",
+      title: "Modelo de flujo con capacidades y rutas cerradas",
+      summary: "El modelo de flujo y sus balances permiten trabajar con arcos capacitados y rutas prohibidas.",
     },
     intuicion: "Poner igualdades ciegas en un modelo desbalanceado genera infactibilidad artificial. Siempre lee el encargo: si la oferta es capacidad de planta, usa <=; si es stock perecible que debe vaciarse, usa = (o nodo ficticio de descarte). Si la demanda es déficit tolerable, usa <= con penalización o demanda ficticia.",
     practicaGuiada: {
@@ -343,7 +343,7 @@
     resumen: [
       { title: "Sentido de las restricciones", text: "Justifica =, <= o >= según si el encargo habla de capacidad máxima, obligación exacta o mínimo requerido." },
       { title: "Capacidades y rutas prohibidas", text: "Las rutas prohibidas (x_{ij} = 0) y capacidades (x_{ij} <= u_{ij}) pueden volver infactible una red incluso con exceso de oferta." },
-      { title: "Métodos especializados", text: "Los algoritmos tabulares clásicos (Vogel, Stepping-Stone) quedan identificados como extensión." },
+      { title: "Métodos especializados", text: "La misma formulación como flujo admite capacidades y rutas cerradas." },
     ],
     cierre: "Completaste O7 · Transporte. En O8 generalizarás este modelo a flujo en redes con nodos de transbordo, flujo máximo y camino más corto.",
     nextLesson: { id: "opt-o8-1", label: "Continuar con O8-1 →" },

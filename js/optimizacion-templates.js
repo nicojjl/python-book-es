@@ -438,6 +438,14 @@
             <p>${sequence.explanation.prompt}</p>
             <details><summary>Comparar con la explicación experta</summary><p>${sequence.explanation.answer}</p></details>
           </section>` : ""}
+        ${key === "ejerciciosAutonomos" && lesson.extension ? html`
+          <section class="opt-meta-card opt-block" data-opt-section="extension">
+            <h2>${lesson.extension.title}</h2>
+            <p>${lesson.extension.example}</p>
+            <p>${lesson.extension.rule}</p>
+            <h3>Práctica de aplicación</h3><p>${lesson.extension.practice}</p>
+            <details><summary>Ver solución</summary><p>${lesson.extension.answer}</p></details>
+          </section>` : ""}
         ${key === "ejerciciosAutonomos" && sequence ? html`
           <section class="opt-meta-card opt-block" data-opt-section="problemaTransferencia">
             <h2>Problema nuevo sin pistas</h2>

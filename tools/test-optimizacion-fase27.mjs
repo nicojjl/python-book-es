@@ -41,3 +41,12 @@ for (const project of read("proyectos").projects) {
   if (/\bmilp\b/.test(requirements)) assert.ok(project.requiredSkills.includes("scipy-milp"), project.code);
 }
 console.log("Precedencia validada para controles, proyectos y simulacro, incluidos C6/O9 y C7/O12.");
+
+for (const code of ["O3-2", "O5-2", "O9-2"]) {
+  const lesson = lessons.get(code);
+  const extension = lesson.extension;
+  assert.ok(extension.example && extension.practice && extension.answer, code);
+  const control = catalog.controls.find((record) => record.code === extension.control);
+  assert.ok(control.extensionChecks.some((check) => check.id === extension.check.id && check.lesson === code), code);
+  assert.ok(lesson.weeks[0] < control.week || control.afterLessons?.includes(code), code);
+}

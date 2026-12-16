@@ -229,6 +229,15 @@
               )}
             </section>
 
+            ${ctrl.extensionChecks?.length ? html`
+              <section class="opt-lesson-section" aria-label="Pregunta de ampliación">
+                <h2>Pregunta de ampliación</h2>
+                ${ctrl.extensionChecks.map((check) => html`
+                  <p>${check.prompt}</p>
+                  <details><summary>Ver pauta de la pregunta sin puntaje</summary><p>${check.answer}</p></details>
+                `)}
+              </section>
+            ` : ""}
             <div class="opt-guided-actions">
               <button type="button" class="code-btn opt-primary-btn" id="opt-ctrl-grade-btn">Calificar control (crédito parcial)</button>
               <button type="button" class="code-btn" id="opt-ctrl-restart-btn">Nuevo intento</button>

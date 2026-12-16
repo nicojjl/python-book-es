@@ -97,7 +97,8 @@ assert.match(netRoot.innerHTML, /Z = \$410/, "O7-1 debe mostrar costo total Z = 
 const html72 = ctx.PyBook.optTemplates.renderLesson(catalog, o72, spec72);
 assert.match(html72, /desbalanceado/i, "O7-2 debe cubrir modelo desbalanceado");
 assert.match(html72, /rutas prohibidas/i, "O7-2 debe cubrir rutas prohibidas");
-assert.match(html72, /Extensión.*Esquina Noroeste|Vogel/i, "O7-2 debe marcar algoritmos tabulares como extensión");
+assert.match(html72, /Modelo de flujo con capacidades y rutas cerradas/i);
+assert.doesNotMatch(html72, /Esquina Noroeste|Vogel/i, "O7-2 debe mostrar los métodos incluidos en el curso");
 
 console.log("  ✅ O7-1 (diagrama de red sincronizado con tabla de envíos y costo total) verificado");
 console.log("  ✅ O7-2 (desbalance, rutas prohibidas, capacidades, justificación = vs <=/>= y extensión) verificado");

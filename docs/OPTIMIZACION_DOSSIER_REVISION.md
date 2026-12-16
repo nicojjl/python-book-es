@@ -1847,6 +1847,16 @@ Escenario modificado: se habilita un clúster nube C3 (c in {0,1}, fijo $220, ca
 - 10 pts · Compara C1+C3 ($1.300) vs C1+C2 ($1.530).
 - 8 pts · Explica el ahorro neto de $230.
 
+## Decisiones de contenido
+
+- **DEC-01 · Herramienta computacional en navegador**. Se usa Python y SciPy como referencia. El visor integrado presenta resultados ilustrativos.
+- **DEC-02 · Número exacto de controles y proyectos**. Se fijan 7 controles (C1–C7) y 3 proyectos (P1–P3) distribuidos en las 17 semanas.
+- **DEC-03 · Alcance de Programación con Restricciones (CP)**. Se estudian dominios finitos, propagación de dominios, restricciones globales y retroceso. MRV y el algoritmo completo AC-3 quedan fuera del recorrido.
+- **DEC-04 · Algoritmos específicos en RdA3**. En transporte y transbordo se formulan modelos de flujo, en asignación se comparan soluciones uno a uno y en TSP se enseñan cortes de subciclo. Los algoritmos tabulares Vogel, MODI y esquina noroeste, y el problema independiente de ruta más corta quedan fuera del recorrido.
+- **DEC-05 · Separación de repaso previo y extensiones**. O0 repasa prerrequisitos y O12 integra contenidos mediante sensibilidad y defensa técnica.
+- **DEC-06 · Precedencia de herramientas y evaluaciones**. Se adelanta una mini práctica de linprog de 25 minutos a O2-3 (semana 3), integrándola al método gráfico para descargar la semana 7 de P1. El MILP se practica en O11-1 (semana 15), antes de P3. En semanas compartidas, las evaluaciones van después de las clases indicadas.
+- **DEC-07 · Técnicas específicas incluidas y excluidas**. Se incluyen degeneración, ciclaje y regla de Bland en O3-2; selección de nodo en O5-2; e integralidad por unimodularidad total en O9-2. Son apoyos de los métodos oficiales. Dualidad y precio sombra quedan fuera; se conservan comparaciones de escenarios por reoptimización en O12 sin declararlas análisis dual. Programa INF30625, sección 5, recuperado del historial del repositorio (993bc1f, 118073501 (1).pdf).
+
 ## Alcance del mapa curricular
 
 14 de 14 contenidos oficiales tienen clase, práctica y evaluación asociadas en el catálogo. La trazabilidad no mide por sí sola el dominio ni la profundidad del contenido.

@@ -54,6 +54,7 @@ const modules = (curriculum.units || []).map((unit) => {
         objetivoVerificable: `${cls.alignment.condition}, ${cls.alignment.action}. Para comprobarlo, ${cls.alignment.criterion}.`,
         alignment: cls.alignment,
         ...(cls.sequence ? { sequence: cls.sequence } : {}),
+        ...(cls.extension ? { extension: cls.extension } : {}),
         prerrequisitos: cls.prerrequisitos || [],
         ejercicioComprobacion: cls.ejercicioComprobacion,
         practica: `${practice.id} · ${practice.objetivo}`,
@@ -77,6 +78,8 @@ const controls = [...controlBank.values()].map((ctrl) => ({
   officialIds: ctrl.officialIds || [],
   focus: ctrl.title.split(" · ").slice(1).join(" · "),
   afterLessons: ctrl.afterLessons || [],
+  extensionChecks: modules.flatMap((module) => module.lessons.filter((lesson) => lesson.extension?.control === ctrl.code)
+    .map((lesson) => ({ ...lesson.extension.check, lesson: lesson.code }))),
   type: "control",
 }));
 

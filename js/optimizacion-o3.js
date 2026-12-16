@@ -426,7 +426,7 @@
       { title: "Casos especiales", text: "Los criterios de parada distinguen óptimo único, múltiples óptimos y objetivo no acotado." },
       { title: "Inicialización", text: "Las restricciones >= o = con b > 0 requieren un procedimiento de inicialización (extensión: Fase I)." },
     ],
-    cierre: "Completaste O3 · Método simplex. En O4 estudiarás dualidad, sensibilidad y cómo interpretar económicamente cada restricción.",
+    cierre: "Completaste O3 · Método simplex. En O4 modelarás cantidades indivisibles y aprenderás cuándo el redondeo rompe las restricciones.",
     nextLesson: { id: "opt-o4-1", label: "Continuar con O4-1 →" },
     mount(article) {
       PyBook.optTemplates.mountOptStepper(article.querySelector("#opt-o3-2-anim"), O32_ANIMATION);

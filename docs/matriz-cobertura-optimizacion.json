@@ -39,13 +39,13 @@
       "id": "DEC-03",
       "topic": "Alcance de Programación con Restricciones (CP)",
       "programGap": "Menciona 'técnicas de programación con restricciones' sin detallar algoritmos.",
-      "decision": "Se cubren dominios finitos, propagación por consistencia de arco (AC-3), restricciones globales (all-different) y backtracking con MRV."
+      "decision": "Se estudian dominios finitos, propagación de dominios, restricciones globales y retroceso. MRV y el algoritmo completo AC-3 quedan fuera del recorrido."
     },
     {
       "id": "DEC-04",
       "topic": "Algoritmos específicos en RdA3",
       "programGap": "Menciona 'modelos y algoritmos específicos' de forma abierta.",
-      "decision": "Se seleccionan Algoritmo Húngaro (asignación), MODI/Vogel (transporte), formulaciones MTZ/DFJ (TSP), ruta más corta y flujo máximo en redes."
+      "decision": "En transporte y transbordo se formulan modelos de flujo, en asignación se comparan soluciones uno a uno y en TSP se enseñan cortes de subciclo. Los algoritmos tabulares Vogel, MODI y esquina noroeste, y el problema independiente de ruta más corta quedan fuera del recorrido."
     },
     {
       "id": "DEC-05",
@@ -58,6 +58,13 @@
       "topic": "Precedencia de herramientas y evaluaciones",
       "programGap": "El programa exige herramientas computacionales, pero deja abierto cuándo introducir el solver.",
       "decision": "Se adelanta una mini práctica de linprog de 25 minutos a O2-3 (semana 3), integrándola al método gráfico para descargar la semana 7 de P1. El MILP se practica en O11-1 (semana 15), antes de P3. En semanas compartidas, las evaluaciones van después de las clases indicadas."
+    },
+    {
+      "id": "DEC-07",
+      "topic": "Técnicas específicas incluidas y excluidas",
+      "programGap": "El programa INF30625, sección 5, exige las familias de métodos y problemas sin enumerar Vogel, esquina noroeste, MRV, ruta más corta, regla de Bland, unimodularidad total, estrategias de selección, dualidad ni precio sombra.",
+      "decision": "Se incluyen degeneración, ciclaje y regla de Bland en O3-2; selección de nodo en O5-2; e integralidad por unimodularidad total en O9-2. Son apoyos de los métodos oficiales. Dualidad y precio sombra quedan fuera; se conservan comparaciones de escenarios por reoptimización en O12 sin declararlas análisis dual.",
+      "source": "Programa INF30625, sección 5, recuperado del historial del repositorio (993bc1f, 118073501 (1).pdf)."
     }
   ],
   "officialContents": [

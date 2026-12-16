@@ -199,6 +199,10 @@ ${Object.values(final.versions).map((version) => [
   ].join("\n\n")),
 ].join("\n\n")).join("\n\n")}
 
+## Decisiones de contenido
+
+${catalog.courseDecisions.map((entry) => `- **${entry.id} · ${entry.topic}**. ${entry.decision}${entry.source ? " " + entry.source : ""}`).join("\n")}
+
 ## Alcance del mapa curricular
 
 ${officialContents.filter((content) => content.classes.length && content.practices.length && content.evaluations.length).length} de ${officialContents.length} contenidos oficiales tienen clase, práctica y evaluación asociadas en el catálogo. La trazabilidad no mide por sí sola el dominio ni la profundidad del contenido.
