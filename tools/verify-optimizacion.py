@@ -4,6 +4,7 @@ import itertools
 import json
 import math
 import re
+import subprocess
 from pathlib import Path
 
 import numpy as np
@@ -325,6 +326,21 @@ def verify_minilabs():
     return verified
 
 
+def verify_variants():
+    script = Path(__file__).with_name("test-optimizacion-fase32.mjs")
+    fixtures = json.loads(subprocess.check_output(["node", str(script), "--fixtures"], encoding="utf-8"))
+    for case in fixtures:
+        actual = METHODS[case["method"]](**case["check"])
+        value = actual
+        for field in case.get("resultPath", ["z"]):
+            value = value[field]
+        if "remaining" in case:
+            value = case["remaining"] - len(value)
+        if not equal(value, case["answer"]):
+            raise ValueError(f"{case['skill']}: {case['prompt']} · calculado {value}, publicado {case['answer']}")
+    return len(fixtures)
+
+
 def main():
     items = load("ejercicios-bank")["exercises"]
     items += [q for ctrl in load("controles")["controls"] for group in ctrl["versions"].values() for q in group]
@@ -348,6 +364,7 @@ def main():
                     sequences += 1
                 except (KeyError, TypeError, ValueError) as error:
                     errors.append(f"{lesson['code']}/{stage}: {error}")
+    print(f"Variantes paramétricas: {verify_variants()} respuestas comprobadas.")
     print(f"Mini-labs: {verify_minilabs()} casos visibles y adicionales verificados.")
     print(f"Secuencias didácticas: {sequences} ejemplos verificados.")
     print(f"Verificación de Optimización: {automated}/{len(items)} automatizados · {manual} revisión manual.")

@@ -372,9 +372,15 @@ test("El control de desarrollo combina formulación, tolerancia y alternativas",
   await written.getByRole("textbox", { name: "Formulación escrita" }).fill("Maximizar utilidad, con recursos y cantidades no negativas.");
   await written.getByText("Comparar mi formulación con la pauta").click();
   await written.getByRole("checkbox").first().check();
-  await numeric.getByRole("textbox", { name: "Respuesta numérica" }).fill("446,0000001");
+  const numericCase = await page.evaluate(() => {
+    const seed = JSON.parse(localStorage.getItem("pybook_opt_option_attempts_v1"))["control:C1:A:desarrollo"];
+    return window.PyBook.optVariants.generators.slack(seed);
+  });
+  await numeric.getByRole("textbox", { name: "Respuesta numérica" }).fill(String(numericCase.answer) + ",0000001");
   await page.locator("#opt-ctrl-grade-btn").click();
   await expect(written.locator("[data-ctrl-q-fb]")).toContainText("10/30 pts");
   await expect(numeric.locator("[data-ctrl-q-fb]")).toContainText("25/25 pts");
   await expect(page.locator("#opt-ctrl-summary")).toContainText("35/100");
+  await page.getByRole("button", { name: "Nuevo intento" }).click();
+  await expect(numeric.locator(".opt-prep-statement")).not.toHaveText(numericCase.prompt);
 });

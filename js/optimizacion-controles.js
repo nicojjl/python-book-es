@@ -114,7 +114,9 @@
       const saved = loadSavedResults()[ctrl.code];
       const seed = PyBook.optOptions.attemptSeed(`control:${ctrl.code}:${activeVersion}:${mode}`, restart);
       const developmentType = (q) => mode === "desarrollo" ? q.desarrollo?.tipo || "seleccion" : "seleccion";
-      const questions = ctrlSpec.versions[activeVersion] || [];
+      const questions = (ctrlSpec.versions[activeVersion] || []).map((question) =>
+        mode === "desarrollo" && PyBook.optVariants ? PyBook.optVariants.apply(ctrl.code, question, seed) : question);
+      const branchVariant = mode === "desarrollo" && ctrl.code === "C4" && PyBook.optVariants?.generators.branch(seed);
       const optionsByQuestion = PyBook.optOptions.ordered(questions, seed, (op) => op.credito === 1);
       const unitLinks = (ctrl.units || []).map((unitCode) => {
         const mod = (catalog.modules || []).find((m) => m.code === unitCode);
@@ -280,6 +282,12 @@
               )}
             </section>
 
+            ${branchVariant ? html`
+              <section class="opt-lesson-section" aria-label="Variante de poda por cota">
+                <h2>Práctica de poda por cota</h2>
+                <p>${branchVariant.prompt}</p>
+                <details><summary>Ver solución de la variante</summary><p>${branchVariant.solution}</p></details>
+              </section>` : ""}
             ${ctrl.extensionChecks?.length ? html`
               <section class="opt-lesson-section" aria-label="Pregunta de ampliación">
                 <h2>Pregunta de ampliación</h2>
@@ -332,7 +340,8 @@
           const type = developmentType(q);
           const development = type === "seleccion" ? null : gradeDevelopment(card, q);
           answers.push(development
-            ? { questionId: q.id, type, response: development.raw, criteria: development.applied }
+            ? { questionId: q.id, type, response: development.raw, criteria: development.applied,
+                statement: q.enunciado, solution: q.solucion }
             : { questionId: q.id, selectedId: op?.id ?? null, optionOrder: options.map((o) => o.id) });
           const earned = development?.earned ?? (op ? Math.round(q.puntaje * Number(op.credito || 0)) : 0);
           const feedback = development?.feedback ?? (op ? op.feedback : "Sin respuesta seleccionada (0 pts).");

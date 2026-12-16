@@ -7,7 +7,7 @@
     const storageKey = storage.KEYS.OPT_OPTION_ATTEMPTS.key;
     const attempts = storage.get(storageKey, {}) || {};
     if (!restart && Number.isInteger(attempts[key])) return attempts[key];
-    const seed = newSeed();
+    const seed = restart && Number.isInteger(attempts[key]) ? (attempts[key] + 0x9e3779b9) >>> 0 : newSeed();
     storage.set(storageKey, { ...attempts, [key]: seed });
     return seed;
   }
