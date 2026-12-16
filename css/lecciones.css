@@ -2942,3 +2942,127 @@ main:has(.welcome-page) > :is(.chapter-actions, .chapter-pager) { display: none;
   cursor: pointer;
   font-weight: 600;
 }
+
+/* Presentación matemática y ejercicios de Optimización. */
+body[data-course="optimizacion"] math {
+  color: var(--text);
+  font-size: 1.08em;
+}
+
+body[data-course="optimizacion"] math[display="block"] {
+  overflow-x: auto;
+  padding-block: 0.4em;
+}
+
+.opt-block-pregunta {
+  margin-block: 1rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--border);
+  border-inline-start: 0.4rem solid var(--accent);
+  border-radius: 1rem;
+  background: var(--code-card-bg);
+  box-shadow: 0 2px 5px #0001;
+}
+
+.opt-question-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.opt-question-heading h2 {
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.opt-question-heading > span,
+.opt-exercise-kicker {
+  color: var(--accent);
+  font: 650 0.82em/1.3 system-ui, sans-serif;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+}
+
+.opt-question-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 1.35em;
+  height: 1.35em;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+
+.opt-question-prompt {
+  margin-block: 0.7em;
+  font-size: clamp(1.2rem, 2.1vw, 1.65rem);
+  line-height: 1.55;
+}
+
+.opt-question-context,
+.opt-exercise-hint {
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 0.55rem;
+  background: var(--bg);
+}
+
+.opt-block-autonomos .opt-ex-card {
+  padding: clamp(0.9rem, 2vw, 1.4rem);
+  border-radius: 0.85rem;
+  box-shadow: 0 2px 5px #0001;
+}
+
+.opt-block-autonomos .opt-ex3-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.opt-block-autonomos .opt-ex3-inputs input {
+  max-width: 100%;
+  padding: 0.65em;
+  border-radius: 0.55rem;
+}
+
+.opt-formula-block,
+.opt-system {
+  overflow-x: auto;
+  padding-block: 0.6rem;
+}
+
+.opt-math-code {
+  color: inherit;
+  background: transparent;
+  padding: 0;
+}
+
+.opt-stepper .stepper-code,
+.opt-stepper .stepper-code li,
+.opt-stepper pre {
+  font-family: inherit;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+
+.opt-stepper .stepper-panel {
+  min-width: 0;
+  padding: 0.9rem;
+  border-radius: 0.75rem;
+}
+
+.opt-stepper .stepper-panel pre {
+  margin: 0;
+  font-size: 1em;
+  line-height: 1.55;
+}
+
+.opt-stepper .stepper-shared-value {
+  border: 0;
+  border-inline-start: 3px solid var(--accent);
+  border-radius: 0.45rem;
+  padding: 0.5rem 0.65rem;
+}

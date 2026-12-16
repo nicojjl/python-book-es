@@ -411,6 +411,7 @@
       );
     }
 
+    PyBook.optMath?.mount(els.article);
     els.topbarTitle.textContent = pageTitle;
     document.title = `${pageTitle} — LibroInteractivo`;
     PyBook.nav.closeMobileSidebar();

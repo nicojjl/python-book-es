@@ -211,7 +211,7 @@
         say: "Partimos con dos ecuaciones de balance de tráfico en el enlace troncal.",
         items: [
           { label: "Decisión matemática", detail: "Escribir el sistema 2x1 + x2 = 10 y x1 + 2x2 = 8 en forma matricial.", active: true },
-          { label: "Estado del sistema", detail: "E1: 2x1 + x2 = 10 | E2: x1 + 2x2 = 8 (dos rectas no paralelas)" },
+          { label: "Estado del sistema", detail: "⟦E1: 2x1 + x2 = 10\nE2: x1 + 2x2 = 8⟧" },
           { label: "Por qué cambia el estado", detail: "Las pendientes (-2 y -0,5) son distintas, por lo que existe un único punto de corte." },
         ],
         textAlternative: "Paso 1: Las rectas 2x1 + x2 = 10 (pendiente -2) y x1 + 2x2 = 8 (pendiente -1/2) tienen pendientes distintas y se cruzan en un único punto.",
@@ -220,7 +220,7 @@
         say: "Eliminamos x1 de la segunda fila usando pivoteo gaussiano.",
         items: [
           { label: "Decisión matemática", detail: "Aplicar E2 <- E2 - 0,5 · E1 para anular el coeficiente de x1.", active: true },
-          { label: "Estado del sistema", detail: "E1: 2x1 + x2 = 10 | E2': 1,5 x2 = 3" },
+          { label: "Estado del sistema", detail: "⟦E1: 2x1 + x2 = 10\nE2: 1,5x2 = 3⟧" },
           { label: "Por qué cambia el estado", detail: "Al eliminar x1 de la segunda ecuación obtenemos una recta horizontal equivalente x2 = 2 sin alterar la intersección." },
         ],
         textAlternative: "Paso 2: Al restar 0,5 veces E1 de E2, la segunda ecuación se reduce a 1,5 x2 = 3, es decir, x2 = 2.",
@@ -281,7 +281,7 @@
     intuicion: "Cada ecuación lineal en dos variables representa una recta. Resolver un sistema 2×2 equivale geométricamente a encontrar el punto donde dos rectas se cruzan, y el pivoteo gaussiano automatiza esa búsqueda para sistemas de cualquier tamaño.",
     notacion: {
       summary: "Repaso corto de Sistemas lineales y Matrices: un sistema de m ecuaciones y n incógnitas se compacta como A x = b, donde A es m×n, x es n×1 y b es m×1.",
-      formula: "A = [[2, 1], [1, 2]]  (2x2),   x = [x1, x2]^T  (2x1),   b = [10, 8]^T  (2x1)\nA x = b  <=>  2x1 + x2 = 10,   x1 + 2x2 = 8",
+      formula: "A = [[2, 1], [1, 2]], x = [[x1], [x2]], b = [[10], [8]]\nAx = b",
       caption: "Forma matricial del balance de tráfico",
     },
     ejemploResuelto: {
@@ -319,11 +319,15 @@
         host,
         html`
           <div class="opt-ex-card">
-            <p><strong>Ejercicio de salida (O0-1):</strong> Al aplicar pivoteo sobre <code>E1: x1 + 3x2 = 11</code> y <code>E2: 2x1 + x2 = 7</code>, ¿qué valor toma <code>x2</code> tras eliminar <code>x1</code>?</p>
+            <p class="opt-exercise-kicker">Ejercicio de salida · O0-1</p>
+            <p>Al aplicar pivoteo sobre el sistema:</p>
+            <div data-opt-math="block" class="opt-system">E1: x1 + 3x2 = 11${"\n"}E2: 2x1 + x2 = 7</div>
+            <p><strong>¿Qué valor toma <span data-opt-math>x2</span> tras eliminar <span data-opt-math>x1</span>?</strong></p>
             <div class="opt-ex3-inputs">
-              <label><code>x2 =</code> <input type="number" id="o01-x2-input" /></label>
-              <button type="button" class="code-btn" id="o01-check-btn">Comprobar pivoteo</button>
+              <label><span data-opt-math>x2 =</span> <input type="number" id="o01-x2-input" placeholder="Escribe el valor numérico…" /></label>
+              <button type="button" class="code-btn opt-primary-btn" id="o01-check-btn">✓ Comprobar pivoteo</button>
             </div>
+            <p class="opt-exercise-hint">Compara los coeficientes de <span data-opt-math>x1</span> antes de eliminarlo.</p>
             <p class="opt-feedback" id="o01-fb" aria-live="polite"></p>
           </div>
         `
@@ -345,7 +349,7 @@
   PyBook.optLessonSpecs["opt-o0-2"] = {
     layoutMode: "estandar",
     preguntaInicial: {
-      prompt: "En la misma red de campus, ¿cómo verificamos geométricamente y en Python si un vector de tráfico x = (x1, x2) respeta un límite de capacidad 2x1 + x2 <= 10 y calculamos su costo acumulado sum_i c_i x_i?",
+      prompt: "En la misma red de campus, ¿cómo verificamos geométricamente y en Python si un vector de tráfico x = (x1, x2) respeta un límite de capacidad 2x1 + x2 <= 10 y calculamos su costo acumulado ⟦∑_i c_i x_i⟧?",
       context: "Repaso corto de Inecuaciones, Rectas, Sumatorias y Lectura de código elemental.",
     },
     intuicion: "Una ecuación divide el plano con una recta; una inecuación elige uno de los dos lados (un semiplano). En Python, verificar un modelo significa evaluar una suma ponderada y comprobar que todas las desigualdades devuelvan True.",

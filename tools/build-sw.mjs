@@ -57,6 +57,11 @@ export function computeSwPayload({ extraHashSalt = "" } = {}) {
     else shellSet.add(ref);
   }
 
+  const mathAssets = fs.readdirSync(path.join(ROOT, "js"))
+    .filter((file) => /^optimizacion-.*\.js$/.test(file))
+    .sort()
+    .map((file) => `js/${file}`);
+
   const assetHashes = manifest.assetHashes || {};
   for (const id of manifest.certamenModules || []) {
     const file = `data/certamenes/${id}.js`;
@@ -74,6 +79,7 @@ export function computeSwPayload({ extraHashSalt = "" } = {}) {
     .createHash("sha256")
     .update(JSON.stringify({ shellList, englishList, dataList, extraHashSalt }))
     .update(indexHtml)
+    .update(JSON.stringify(mathAssets.map((asset) => fs.readFileSync(path.join(ROOT, asset), "utf8"))))
     .update(fs.readFileSync(path.join(ROOT, "assets/sidebar-icons.svg")))
     .update(JSON.stringify((manifest.certamenModules || []).map(id =>
       fs.readFileSync(path.join(ROOT, "data/certamenes", `${id}.js`), "utf8"))))

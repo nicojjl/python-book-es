@@ -89,7 +89,7 @@
     return html`
       <div class="opt-formula-wrap" role="region" aria-label="${caption || "Expresión matemática"}">
         ${caption ? html`<div class="opt-formula-caption">${caption}</div>` : ""}
-        <div class="opt-formula-block"><code>${formula}</code></div>
+        <div class="opt-formula-block" data-opt-math="block">${formula}</div>
       </div>
     `;
   }
@@ -111,7 +111,7 @@
               (r) => html`
                 <tr>
                   <td>${r.enunciado}</td>
-                  <td><code class="opt-formula-inline">${r.ecuacion}</code></td>
+                  <td><span class="opt-formula-inline" data-opt-math>${r.ecuacion}</span></td>
                   <td>${r.rol || "Restricción"}</td>
                 </tr>
               `
@@ -233,9 +233,13 @@
         };
         return html`
           <section class="callout opt-block opt-block-pregunta" data-opt-section="preguntaInicial">
-            <div class="callout-title">Pregunta inicial</div>
-            <p><strong>${q.prompt}</strong></p>
-            ${q.context ? html`<p>${q.context}</p>` : ""}
+            <header class="opt-question-heading">
+              <span class="opt-question-icon" aria-hidden="true">?</span>
+              <h2>Pregunta inicial</h2>
+              <span>Introducción · Motivación</span>
+            </header>
+            <p class="opt-question-prompt">${q.prompt}</p>
+            ${q.context ? html`<p class="opt-question-context">${q.context}</p>` : ""}
             ${q.translationRows ? renderTranslationTable(html, q.translationRows) : ""}
           </section>
         `;

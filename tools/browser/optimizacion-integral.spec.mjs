@@ -162,3 +162,22 @@ test("Móvil, zoom, 4 temas, respaldo, reinicio y caché de Service Worker en Op
 
   expect(errors).toEqual([]);
 });
+
+test("Optimización muestra matrices, sistemas y fórmulas dinámicas con MathML", async ({ page }) => {
+  await page.goto("/#opt-o0-1");
+  await expect(page.locator(".opt-question-heading")).toContainText("Pregunta inicial");
+  await expect(page.locator(".opt-formula-block math mtable").first()).toBeVisible();
+  await expect(page.locator(".opt-system math mtr")).toHaveCount(2);
+  const animation = page.locator("#opt-o0-1-anim");
+  await expect(animation.locator(".stepper-panel math mtr")).toHaveCount(2);
+  await animation.getByRole("button", { name: /Siguiente/ }).click();
+  await expect(animation.locator(".stepper-panel math mtr")).toHaveCount(2);
+  await page.locator("#o01-x2-input").fill("3");
+  await page.getByRole("button", { name: /Comprobar pivoteo/ }).click();
+  await expect(page.locator("#o01-fb")).toContainText("Correcto");
+
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto("/#opt-o0-2");
+  await expect(page.locator(".opt-question-prompt math").first()).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+});
