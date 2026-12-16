@@ -16,6 +16,8 @@ for (const entry of [english.diagnostic, ...englishLessons]) {
     validIds.add(entry.id);
   }
 }
+const optimization = JSON.parse(fs.readFileSync(path.join(ROOT, "optimizacion/data/catalog.json"), "utf8"));
+validIds.add(optimization.welcomeId);
 const broken = [];
 
 for (const ch of chapters) {

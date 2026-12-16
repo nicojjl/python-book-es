@@ -122,7 +122,7 @@ for (const ch of pages) {
     <noscript>
       <p><strong>Nota:</strong> Puedes leer esta página sin JavaScript. Actívalo para usar las actividades interactivas.</p>
     </noscript>
-    ${ch.id === "portada" ? ch.html.replaceAll('href="#m0-leccion-1"', 'href="m0-leccion-1.html"').replaceAll('href="#ingles-diagnostico"', 'href="../ingles/index.html"') : ch.html}
+    ${ch.id === "portada" ? ch.html.replaceAll('href="#m0-leccion-1"', 'href="m0-leccion-1.html"').replaceAll('href="#ingles-diagnostico"', 'href="../ingles/index.html"').replaceAll('href="#optimizacion-bienvenida"', 'href="../index.html#optimizacion-bienvenida"') : ch.html}
   </main>
 </body>
 </html>
