@@ -249,7 +249,7 @@
                           ${isReviewed && graded
                             ? html`
                                 <div class="opt-prep-feedback ${graded.earned >= Math.round(p.puntaje * 0.7) ? "is-ok" : "is-warn"}">
-                                  <p><strong>Puntaje: ${graded.earned}/${graded.max} pts</strong> (Decisión: ${graded.decisionPts} + Justificación: ${graded.whyPts}) — ${graded.feedback}</p>
+                                  <p><strong>Puntaje: ${graded.earned}/${graded.max} pts</strong> (Decisión: ${graded.decisionPts} + Estimación por palabras clave: ${graded.whyPts}) — ${graded.feedback}</p>
                                 </div>
                                 <div class="opt-prep-solution" data-cf-sol>
                                   <p><strong>Solución desarrollada:</strong> ${p.solucionDesarrollada}</p>

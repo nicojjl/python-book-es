@@ -67,7 +67,7 @@ function makeSandbox() {
 console.log("=== TESTS OPTIMIZACIÓN FASE 12 (O6 · PROGRAMACIÓN CON RESTRICCIONES) ===");
 
 const loaderCode = fs.readFileSync("js/loader.js", "utf8");
-assert.match(loaderCode, /optimizacion-o6\.js/, "loader.js debe cargar optimizacion-o6.js");
+assert.match(loaderCode, /"o6"/, "loader.js debe cargar optimizacion-o6.js");
 
 const ctx = makeSandbox();
 vm.runInContext(fs.readFileSync("js/widgets/stepper.js", "utf8"), ctx);

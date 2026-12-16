@@ -22,7 +22,7 @@
       status: "optimal",
       statusLabel: "Óptimo certificado (status = 0)",
       x: [35, 15, 35, 25, 35, 20],
-      z: 7785,
+      z: 7990,
       check: "Verificación independiente: 6 ecuaciones de balance I_t = I_{t-1} + x_t - d_t cumplidas con I_t >= 5 y 0 <= x_t <= 35.",
     },
     "ple-small": {
@@ -91,33 +91,14 @@
     if (!root) return;
     const { html } = PyBook._ctx;
     let selectedKey = "pl-small";
-    let customModelText = SOLVER_CASES[selectedKey].code;
     let lastOutput = null;
 
-    function runSolver() {
-      const c = SOLVER_CASES[selectedKey];
-      if (!customModelText.trim()) {
-        lastOutput = {
-          status: "error",
-          statusLabel: "Error de entrada",
-          detail: "El planteamiento está vacío. Se conserva el editor sin borrar datos para que puedas completarlo.",
-        };
-        draw();
-        return;
-      }
-      if (/\/\s*0\b|NaN|undefined/.test(customModelText)) {
-        lastOutput = {
-          status: "error",
-          statusLabel: "Fallo numérico controlado",
-          detail: "Se detectó división por cero o valor indefinido en los parámetros. Tu planteamiento se conservó intacto para que corrijas la línea defectuosa.",
-        };
-        draw();
-        return;
-      }
+    function showExample() {
+      const example = SOLVER_CASES[selectedKey];
       lastOutput = {
-        status: c.status,
-        statusLabel: c.statusLabel,
-        detail: `${c.x ? `Solución: [${c.x.join(", ")}] · Objetivo Z = ${c.z}. ` : ""}${c.check}`,
+        status: example.status,
+        statusLabel: example.statusLabel,
+        detail: `${example.x ? `Solución: [${example.x.join(", ")}] · Objetivo Z = ${example.z}. ` : ""}${example.check}`,
       };
       draw();
     }
@@ -138,34 +119,30 @@
               </label>
             </div>
             <label class="opt-solver-editor-label">
-              Planteamiento editable (se conserva si ocurre un fallo):
-              <textarea rows="5" class="opt-solver-textarea" data-solver-code aria-label="Código del modelo">${customModelText}</textarea>
+              Modelo ilustrativo para ejecutar en Python con SciPy
+              <textarea readonly rows="5" class="opt-solver-textarea" data-solver-code aria-label="Código del modelo">${c.code}</textarea>
             </label>
             <div class="opt-guided-actions">
-              <button type="button" class="code-btn opt-primary-btn" data-run-solver>Ejecutar solver y verificar</button>
+              <button type="button" class="code-btn opt-primary-btn" data-run-solver>Mostrar resultado ilustrativo</button>
             </div>
             ${lastOutput
               ? html`
                   <div class="opt-solver-result state-${lastOutput.status}" aria-live="polite">
-                    <strong>Estado del solver: ${lastOutput.statusLabel}</strong>
+                    <strong>Estado del caso ilustrativo: ${lastOutput.statusLabel}</strong>
                     <p>${lastOutput.detail}</p>
                   </div>
                 `
-              : html`<p class="opt-lp-status">Selecciona un caso pequeño (calculable a mano), grande o de diagnóstico y presiona <strong>Ejecutar solver y verificar</strong>.</p>`}
+              : html`<p class="opt-lp-status">Selecciona un caso pequeño (calculable a mano), grande o de diagnóstico y presiona <strong>Mostrar resultado ilustrativo</strong>.</p>`}
           </div>
         `
       );
 
       root.querySelector("[data-solver-case]")?.addEventListener("change", (e) => {
         selectedKey = e.target.value;
-        customModelText = SOLVER_CASES[selectedKey].code;
         lastOutput = null;
         draw();
       });
-      root.querySelector("[data-solver-code]")?.addEventListener("input", (e) => {
-        customModelText = e.target.value;
-      });
-      root.querySelector("[data-run-solver]")?.addEventListener("click", runSolver);
+      root.querySelector("[data-run-solver]")?.addEventListener("click", showExample);
     }
     draw();
   }
@@ -229,7 +206,7 @@
     ejemploResuelto: {
       statement: "Casos pequeños calculables a mano vs. casos grandes en PL, PLE y Redes:",
       steps: [
-        "PL pequeño (2×2): Z* = 560 en (6, 4); PL grande: 6 períodos indexados con balance I_t = I_{t-1} + x_t - d_t (Z* = 7785).",
+        "PL pequeño (2×2): Z* = 560 en (6, 4); PL grande: 6 períodos indexados con balance I_t = I_{t-1} + x_t - d_t (Z* = 7990).",
         "PLE pequeño: (5, 0) con Z* = 40; PLE grande (5 sedes Big-M con límite de tiempo): factible con gap 3.2%.",
         "Redes pequeño (2×3): Z* = $410; Redes grande (4×5 = 20 arcos): matriz de incidencia nodo-arco.",
       ],

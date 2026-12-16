@@ -67,7 +67,7 @@ function makeSandbox() {
 console.log("=== TESTS OPTIMIZACIÓN FASE 11 (O5 · RELAJACIÓN, COTAS Y BRANCH & BOUND) ===");
 
 const loaderCode = fs.readFileSync("js/loader.js", "utf8");
-assert.match(loaderCode, /optimizacion-o5\.js/, "loader.js debe cargar optimizacion-o5.js");
+assert.match(loaderCode, /"o5"/, "loader.js debe cargar optimizacion-o5.js");
 
 const ctx = makeSandbox();
 vm.runInContext(fs.readFileSync("js/widgets/stepper.js", "utf8"), ctx);

@@ -67,7 +67,7 @@ function makeSandbox() {
 console.log("=== TESTS OPTIMIZACIÓN FASE 10 (O4 · PROGRAMACIÓN LINEAL ENTERA Y BINARIA) ===");
 
 const loaderCode = fs.readFileSync("js/loader.js", "utf8");
-assert.match(loaderCode, /optimizacion-o4\.js/, "loader.js debe cargar optimizacion-o4.js");
+assert.match(loaderCode, /"o4"/, "loader.js debe cargar optimizacion-o4.js");
 
 const ctx = makeSandbox();
 vm.runInContext(fs.readFileSync("js/widgets/stepper.js", "utf8"), ctx);

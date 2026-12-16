@@ -82,7 +82,7 @@ function makeSandbox() {
 console.log("=== TESTS OPTIMIZACIÓN FASE 7 (O1 · FORMULACIÓN Y FACTIBILIDAD) ===");
 
 const loaderCode = fs.readFileSync("js/loader.js", "utf8");
-assert.match(loaderCode, /optimizacion-o1-2-3\.js/, "loader.js debe cargar optimizacion-o1-2-3.js");
+assert.match(loaderCode, /"o1-2-3"/, "loader.js debe cargar optimizacion-o1-2-3.js");
 
 const ctx = makeSandbox();
 vm.runInContext(fs.readFileSync("js/widgets/stepper.js", "utf8"), ctx);

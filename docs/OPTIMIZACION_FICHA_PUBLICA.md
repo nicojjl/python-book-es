@@ -10,21 +10,21 @@ Para estudiar, intenta cada ejercicio antes de abrir la guía. Después explica 
 
 ## Temario y recorrido semanal (O0–O12)
 
-| Módulo | Semanas | Clases y preparación | Capacidad al finalizar el módulo |
-| :--- | :--- | :--- | :--- |
-| **O0 · Nivelación: Álgebra Lineal y Estructuras en Python** | S1 | `O0-1`, `O0-2`, `O0-Prep` | Graficar semiplanos lineales, identificar conjuntos convexos y calcular gradientes locales. |
-| **O1 · Fundamentos de Modelamiento Matemático** | S2 | `O1-1`, `O1-2`, `O1-3`, `O1-Prep` | Traducir enunciados de ingeniería a conjuntos, parámetros, variables, objetivo y restricciones (CSP vs. COP y balances multiperíodo). |
-| **O2 · Modelos Clásicos de Operaciones y Sistemas Multiperíodo** | S3 | `O2-1`, `O2-2`, `O2-3`, `O2-Prep` | Resolver PL en 2 variables por método gráfico, evaluar vértices e identificar óptimos múltiples, infactibilidad y regiones no acotadas. |
-| **O3 · Programación Lineal: Método Gráfico** | S4 | `O3-1`, `O3-2`, `O3-Prep` | Llevar modelos a forma estándar, ejecutar pivoteo Simplex, leer holguras y justificar criterios de parada e inicialización (Fase I). |
-| **O4 · Programación Lineal: Método Simplex** | S5–S6 | `O4-1`, `O4-2`, `O4-3`, `O4-Prep` | Modelar decisiones discretas con variables enteras y binarias (selección, exclusión, implicación, activación Big-M) y evitar errores de redondeo. |
-| **O5 · Dualidad y Análisis de Sensibilidad en PL** | S7 | `O5-1`, `O5-2`, `O5-Prep` | Construir árboles de Branch & Bound, actualizar incumbentes y justificar los tres motivos de poda. |
-| **O6 · Programación Lineal Entera: Modelado y Método Gráfico** | S8 | `O6-1`, `O6-2`, `O6-Prep` | Modelar variables discretas con restricciones globales (AllDifferent, NoOverlap), propagar dominios y resolver con backtracking. |
-| **O7 · Programación Lineal Entera: Ramificación y Acotamiento (Branch & Bound)** | S9–S10 | `O7-1`, `O7-2`, `O7-Prep` | Formular problemas de transporte balanceados y desbalanceados con rutas prohibidas y capacidades de arco. |
-| **O8 · Programación con Restricciones (Constraint Programming)** | S11 | `O8-1`, `O8-2`, `O8-Prep` | Modelar redes de transbordo con conservación de flujo nodo por nodo y evaluar conveniencia de hubs intermedios. |
-| **O9 · Problemas Especiales: Transporte y Transbordo** | S12–S13 | `O9-1`, `O9-2`, `O9-Prep` | Formular asignación 1 a 1 (cuadrada y rectangular) con incompatibilidades y contrastar heurísticas miopes frente al óptimo global. |
-| **O10 · Asignación y Problema del Vendedor Viajero (TSP)** | S14 | `O10-1`, `O10-2`, `O10-Prep` | Formular el Vendedor Viajero (TSP), detectar subciclos bajo restricciones de grado y aplicar eliminación de subciclos (DFJ/MTZ). |
-| **O11 · Implementación Computacional y Algoritmos Específicos** | S15 | `O11-1`, `O11-2`, `O11-Prep` | Implementar modelos indexados en Python (`scipy.optimize`), interpretar los 4 estados del solver y verificar soluciones independientemente. |
-| **O12 · Extensiones: Optimización No Lineal y Metaheurísticas** | S16–S17 | `O12-1`, `O12-2`, `O12-Prep` | Filtrar información irrelevante, comparar políticas alternativas (PL vs. MILP), analizar sensibilidad y defender modelos en 4 pilares. |
+| Módulo | Qué practicar |
+| --- | --- |
+| **O0 · Nivelación: Álgebra Lineal y Estructuras en Python** | Sistemas lineales, matrices y pivoteo gaussiano, Semiplanos, convexidad básica y grafos en Python |
+| **O1 · Fundamentos de Modelamiento Matemático** | Del encargo al modelo, Problemas CSP vs. problemas COP, Factibilidad, óptimo local y óptimo global |
+| **O2 · Programación lineal y método gráfico** | Construir la región factible y hallar el óptimo, Distinguir los cuatro regímenes geométricos, Comparar dos objetivos sobre una región no acotada |
+| **O3 · Método simplex** | Relacionar pivotes simplex con vértices, Resolver un modelo de tres variables e interpretar la parada |
+| **O4 · Programación lineal entera y binaria** | Graficar puntos enteros y evaluar el redondeo, Formular decisiones binarias y reglas lógicas, Verificar restricciones de selección y turnos |
+| **O5 · Ramificación y acotamiento** | Construir un árbol y justificar las podas, Certificar la optimalidad con cotas e incumbente |
+| **O6 · Programación con restricciones** | Propagar dominios y aplicar retroceso, Pasar de satisfacción a optimización con restricciones |
+| **O7 · Transporte** | Formular y verificar una tabla de envíos, Analizar desbalance, capacidades y métodos de transporte |
+| **O8 · Transbordo** | Verificar la conservación de flujo por nodo, Modelar transbordo en una red telemática |
+| **O9 · Asignación** | Modelar la asignación uno a uno, Comparar la asignación óptima con una heurística |
+| **O10 · Vendedor viajero** | Detectar y eliminar subciclos, Distinguir factibilidad de optimalidad de una ruta |
+| **O11 · Implementación computacional** | Interpretar casos ilustrativos de un solucionador, Verificar independientemente una solución de redes |
+| **O12 · Integración y defensa técnica** | Comparar políticas y analizar cambios en los datos, Justificar el modelo y sus límites en una revisión |
 
 ## Calendario de evaluaciones y práctica
 

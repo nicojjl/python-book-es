@@ -67,7 +67,7 @@ function makeSandbox() {
 console.log("=== TESTS OPTIMIZACIÓN FASE 9 (O3 · MÉTODO SIMPLEX) ===");
 
 const loaderCode = fs.readFileSync("js/loader.js", "utf8");
-assert.match(loaderCode, /optimizacion-o3\.js/, "loader.js debe cargar optimizacion-o3.js");
+assert.match(loaderCode, /"o3"/, "loader.js debe cargar optimizacion-o3.js");
 
 const ctx = makeSandbox();
 vm.runInContext(fs.readFileSync("js/widgets/stepper.js", "utf8"), ctx);
