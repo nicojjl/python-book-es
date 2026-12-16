@@ -65,7 +65,50 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "max Z = 15x_1 + 22x_2 sujeto a 2x_1 + 3x_2 <= 60 (montaje), x_1 + 2x_2 <= 35 (prueba), x_1, x_2 >= 0."
+            "solucion": "max Z = 15x_1 + 22x_2 sujeto a 2x_1 + 3x_2 <= 60 (montaje), x_1 + 2x_2 <= 35 (prueba), x_1, x_2 >= 0.",
+            "verificacion": {
+              "casos": [
+                {
+                  "metodo": "pl",
+                  "parametros": {
+                    "c": [
+                      15,
+                      22
+                    ],
+                    "a": [
+                      [
+                        2,
+                        3
+                      ],
+                      [
+                        1,
+                        2
+                      ]
+                    ],
+                    "b": [
+                      60,
+                      35
+                    ],
+                    "sense": "max"
+                  },
+                  "resultado": {
+                    "estado": "optimo"
+                  }
+                }
+              ],
+              "evidencia": {
+                "opcion": [
+                  "15x_1+22x_2",
+                  "2x_1+3x_2<=60",
+                  "x_1+2x_2<=35"
+                ],
+                "solucion": [
+                  "15x_1+22x_2",
+                  "2x_1+3x_2<=60",
+                  "x_1+2x_2<=35"
+                ]
+              }
+            }
           },
           {
             "id": "C1-A-2",
@@ -122,7 +165,56 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "Montaje: 2(18)+3(8) = 60 <= 60 (s_1 = 0). Prueba: 18+2(8) = 34 <= 35 (s_2 = 1). Z = 15(18)+22(8) = $446."
+            "solucion": "Montaje: 2(18)+3(8) = 60 <= 60 (s_1 = 0). Prueba: 18+2(8) = 34 <= 35 (s_2 = 1). Z = 15(18)+22(8) = $446.",
+            "verificacion": {
+              "casos": [
+                {
+                  "metodo": "comprobar_plan",
+                  "parametros": {
+                    "c": [
+                      15,
+                      22
+                    ],
+                    "a": [
+                      [
+                        2,
+                        3
+                      ],
+                      [
+                        1,
+                        2
+                      ]
+                    ],
+                    "b": [
+                      60,
+                      35
+                    ],
+                    "x": [
+                      18,
+                      8
+                    ]
+                  },
+                  "resultado": {
+                    "factible": true,
+                    "holguras": [
+                      0,
+                      1
+                    ],
+                    "z": 446
+                  }
+                }
+              ],
+              "evidencia": {
+                "opcion": [
+                  "$446",
+                  "1 h"
+                ],
+                "solucion": [
+                  "$446",
+                  "s_2 = 1"
+                ]
+              }
+            }
           },
           {
             "id": "C1-A-3",
@@ -179,7 +271,57 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "I_1 = 20 + 30 - 35 = 15 unidades al final de semana 1. Si d_1 = 55, 20 + 30 - 55 = -5 < 0, infactible bajo I_1 >= 0."
+            "solucion": "I_1 = 20 + 30 - 35 = 15 unidades al final de semana 1. Si d_1 = 55, 20 + 30 - 55 = -5 < 0, infactible bajo I_1 >= 0.",
+            "verificacion": {
+              "casos": [
+                {
+                  "metodo": "inventario",
+                  "parametros": {
+                    "initial": 20,
+                    "production": [
+                      30
+                    ],
+                    "demand": [
+                      35
+                    ],
+                    "unit_cost": 0,
+                    "holding": 0
+                  },
+                  "resultado": {
+                    "stock": [
+                      15
+                    ]
+                  }
+                },
+                {
+                  "metodo": "inventario",
+                  "parametros": {
+                    "initial": 20,
+                    "production": [
+                      30
+                    ],
+                    "demand": [
+                      55
+                    ]
+                  },
+                  "resultado": {
+                    "stock": [
+                      -5
+                    ]
+                  }
+                }
+              ],
+              "evidencia": {
+                "opcion": [
+                  "15 unidades",
+                  "faltan 5"
+                ],
+                "solucion": [
+                  "15 unidades",
+                  "-5"
+                ]
+              }
+            }
           },
           {
             "id": "C1-A-4",
@@ -236,7 +378,10 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "Sin función objetivo es un CSP (Satisfaction Problem). Cumple restricciones pero puede elegir una solución factible muy costosa."
+            "solucion": "Sin función objetivo es un CSP (Satisfaction Problem). Cumple restricciones pero puede elegir una solución factible muy costosa.",
+            "verificacion": {
+              "revisionManual": "Clasificación CSP/COP sin parámetros de un modelo."
+            }
           }
         ],
         "B": [
@@ -295,7 +440,50 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "max Z = 18x_1 + 25x_2 sujeto a 3x_1 + 2x_2 <= 72, x_1 + 2x_2 <= 40, x_1, x_2 >= 0."
+            "solucion": "max Z = 18x_1 + 25x_2 sujeto a 3x_1 + 2x_2 <= 72, x_1 + 2x_2 <= 40, x_1, x_2 >= 0.",
+            "verificacion": {
+              "casos": [
+                {
+                  "metodo": "pl",
+                  "parametros": {
+                    "c": [
+                      18,
+                      25
+                    ],
+                    "a": [
+                      [
+                        3,
+                        2
+                      ],
+                      [
+                        1,
+                        2
+                      ]
+                    ],
+                    "b": [
+                      72,
+                      40
+                    ],
+                    "sense": "max"
+                  },
+                  "resultado": {
+                    "estado": "optimo"
+                  }
+                }
+              ],
+              "evidencia": {
+                "opcion": [
+                  "18x_1+25x_2",
+                  "3x_1+2x_2<=72",
+                  "x_1+2x_2<=40"
+                ],
+                "solucion": [
+                  "18x_1+25x_2",
+                  "3x_1+2x_2<=72",
+                  "x_1+2x_2<=40"
+                ]
+              }
+            }
           },
           {
             "id": "C1-B-2",
@@ -352,7 +540,56 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "Harina: 3(16)+2(12)=72 (s_1=0). Horno: 16+2(12)=40 (s_2=0). Z = 18(16)+25(12) = $588."
+            "solucion": "Harina: 3(16)+2(12)=72 (s_1=0). Horno: 16+2(12)=40 (s_2=0). Z = 18(16)+25(12) = $588.",
+            "verificacion": {
+              "casos": [
+                {
+                  "metodo": "comprobar_plan",
+                  "parametros": {
+                    "c": [
+                      18,
+                      25
+                    ],
+                    "a": [
+                      [
+                        3,
+                        2
+                      ],
+                      [
+                        1,
+                        2
+                      ]
+                    ],
+                    "b": [
+                      72,
+                      40
+                    ],
+                    "x": [
+                      16,
+                      12
+                    ]
+                  },
+                  "resultado": {
+                    "factible": true,
+                    "holguras": [
+                      0,
+                      0
+                    ],
+                    "z": 588
+                  }
+                }
+              ],
+              "evidencia": {
+                "opcion": [
+                  "$588",
+                  "0 h"
+                ],
+                "solucion": [
+                  "$588",
+                  "s_2 = 0"
+                ]
+              }
+            }
           },
           {
             "id": "C1-B-3",
@@ -409,7 +646,57 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "I_1 = 15 + 25 - 30 = 10 unidades. Con d_1 = 45 resulta 15 + 25 - 45 = -5 < 0, violando I_1 >= 0."
+            "solucion": "I_1 = 15 + 25 - 30 = 10 unidades. Con d_1 = 45 resulta 15 + 25 - 45 = -5 < 0, violando I_1 >= 0.",
+            "verificacion": {
+              "casos": [
+                {
+                  "metodo": "inventario",
+                  "parametros": {
+                    "initial": 15,
+                    "production": [
+                      25
+                    ],
+                    "demand": [
+                      30
+                    ],
+                    "unit_cost": 0,
+                    "holding": 0
+                  },
+                  "resultado": {
+                    "stock": [
+                      10
+                    ]
+                  }
+                },
+                {
+                  "metodo": "inventario",
+                  "parametros": {
+                    "initial": 15,
+                    "production": [
+                      25
+                    ],
+                    "demand": [
+                      45
+                    ]
+                  },
+                  "resultado": {
+                    "stock": [
+                      -5
+                    ]
+                  }
+                }
+              ],
+              "evidencia": {
+                "opcion": [
+                  "10 unidades",
+                  "faltan 5"
+                ],
+                "solucion": [
+                  "10 unidades",
+                  "-5"
+                ]
+              }
+            }
           },
           {
             "id": "C1-B-4",
@@ -466,7 +753,10 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "Al no haber función objetivo es un CSP: verifica factibilidad, no optimalidad económica."
+            "solucion": "Al no haber función objetivo es un CSP: verifica factibilidad, no optimalidad económica.",
+            "verificacion": {
+              "revisionManual": "Clasificación CSP/COP sin parámetros de un modelo."
+            }
           }
         ]
       }
@@ -536,7 +826,54 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "max Z = 40x_1 + 30x_2 s.a. 2x_1 + x_2 <= 10, x_1 + 2x_2 <= 8, x_1, x_2 >= 0."
+            "solucion": "max Z = 40x_1 + 30x_2 s.a. 2x_1 + x_2 <= 10, x_1 + 2x_2 <= 8, x_1, x_2 >= 0.",
+            "verificacion": {
+              "casos": [
+                {
+                  "metodo": "pl",
+                  "parametros": {
+                    "c": [
+                      40,
+                      30
+                    ],
+                    "a": [
+                      [
+                        2,
+                        1
+                      ],
+                      [
+                        1,
+                        2
+                      ]
+                    ],
+                    "b": [
+                      10,
+                      8
+                    ],
+                    "sense": "max",
+                    "integer": []
+                  },
+                  "resultado": {
+                    "estado": "optimo",
+                    "x": [
+                      4,
+                      2
+                    ],
+                    "z": 220
+                  }
+                }
+              ],
+              "evidencia": {
+                "opcion": [
+                  "2x_1+x_2<=10",
+                  "x_1+2x_2<=8"
+                ],
+                "solucion": [
+                  "2x_1+x_2<=10",
+                  "x_1+2x_2<=8"
+                ]
+              }
+            }
           },
           {
             "id": "C2-A-2",
@@ -593,7 +930,54 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "De 2x_1+x_2=10 y x_1+2x_2=8 se obtiene (4, 2). Z(4,2) = 160+60 = 220 > Z(5,0)=200 > Z(0,4)=120."
+            "solucion": "De 2x_1+x_2=10 y x_1+2x_2=8 se obtiene (4, 2). Z(4,2) = 160+60 = 220 > Z(5,0)=200 > Z(0,4)=120.",
+            "verificacion": {
+              "casos": [
+                {
+                  "metodo": "pl",
+                  "parametros": {
+                    "c": [
+                      40,
+                      30
+                    ],
+                    "a": [
+                      [
+                        2,
+                        1
+                      ],
+                      [
+                        1,
+                        2
+                      ]
+                    ],
+                    "b": [
+                      10,
+                      8
+                    ],
+                    "sense": "max",
+                    "integer": []
+                  },
+                  "resultado": {
+                    "estado": "optimo",
+                    "x": [
+                      4,
+                      2
+                    ],
+                    "z": 220
+                  }
+                }
+              ],
+              "evidencia": {
+                "opcion": [
+                  "(4, 2)",
+                  "$220"
+                ],
+                "solucion": [
+                  "(4, 2)",
+                  "220"
+                ]
+              }
+            }
           },
           {
             "id": "C2-A-3",
@@ -650,7 +1034,59 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "60x_1+30x_2 = 30(2x_1+x_2), paralela a 2x_1+x_2=10. Todo el segmento entre (4,2) y (5,0) alcanza Z* = 300."
+            "solucion": "60x_1+30x_2 = 30(2x_1+x_2), paralela a 2x_1+x_2=10. Todo el segmento entre (4,2) y (5,0) alcanza Z* = 300.",
+            "verificacion": {
+              "casos": [
+                {
+                  "metodo": "segmento_optimo",
+                  "parametros": {
+                    "a": [
+                      [
+                        2,
+                        1
+                      ],
+                      [
+                        1,
+                        2
+                      ]
+                    ],
+                    "b": [
+                      10,
+                      8
+                    ],
+                    "c": [
+                      60,
+                      30
+                    ],
+                    "endpoints": [
+                      [
+                        4,
+                        2
+                      ],
+                      [
+                        5,
+                        0
+                      ]
+                    ]
+                  },
+                  "resultado": {
+                    "z": 300,
+                    "extremos": [
+                      300,
+                      300
+                    ]
+                  }
+                }
+              ],
+              "evidencia": {
+                "opcion": [
+                  "$300"
+                ],
+                "solucion": [
+                  "300"
+                ]
+              }
+            }
           },
           {
             "id": "C2-A-4",
@@ -707,7 +1143,48 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "Vértices: (6,0) con Z=24 y (0,6) con Z=30. Como c=(4,5)>0 y x>=0, el mínimo global finito es Z*=24 en (6,0)."
+            "solucion": "Vértices: (6,0) con Z=24 y (0,6) con Z=30. Como c=(4,5)>0 y x>=0, el mínimo global finito es Z*=24 en (6,0).",
+            "verificacion": {
+              "casos": [
+                {
+                  "metodo": "pl",
+                  "parametros": {
+                    "c": [
+                      4,
+                      5
+                    ],
+                    "a": [
+                      [
+                        -1,
+                        -1
+                      ]
+                    ],
+                    "b": [
+                      -6
+                    ],
+                    "sense": "min",
+                    "integer": []
+                  },
+                  "resultado": {
+                    "estado": "optimo",
+                    "x": [
+                      6,
+                      0
+                    ],
+                    "z": 24
+                  }
+                }
+              ],
+              "evidencia": {
+                "opcion": [
+                  "24 en (6, 0)"
+                ],
+                "solucion": [
+                  "Z*=24",
+                  "(6,0)"
+                ]
+              }
+            }
           }
         ],
         "B": [
@@ -766,7 +1243,54 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "max Z = 50x_1 + 40x_2 s.a. 2x_1 + x_2 <= 12, x_1 + 2x_2 <= 9, x_1, x_2 >= 0."
+            "solucion": "max Z = 50x_1 + 40x_2 s.a. 2x_1 + x_2 <= 12, x_1 + 2x_2 <= 9, x_1, x_2 >= 0.",
+            "verificacion": {
+              "casos": [
+                {
+                  "metodo": "pl",
+                  "parametros": {
+                    "c": [
+                      50,
+                      40
+                    ],
+                    "a": [
+                      [
+                        2,
+                        1
+                      ],
+                      [
+                        1,
+                        2
+                      ]
+                    ],
+                    "b": [
+                      12,
+                      9
+                    ],
+                    "sense": "max",
+                    "integer": []
+                  },
+                  "resultado": {
+                    "estado": "optimo",
+                    "x": [
+                      5,
+                      2
+                    ],
+                    "z": 330
+                  }
+                }
+              ],
+              "evidencia": {
+                "opcion": [
+                  "2x_1+x_2<=12",
+                  "x_1+2x_2<=9"
+                ],
+                "solucion": [
+                  "2x_1+x_2<=12",
+                  "x_1+2x_2<=9"
+                ]
+              }
+            }
           },
           {
             "id": "C2-B-2",
@@ -823,7 +1347,54 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "2x_1+x_2=12 y x_1+2x_2=9 -> (5, 2). Z(5,2) = 250+80 = 330 > 300 > 180."
+            "solucion": "2x_1+x_2=12 y x_1+2x_2=9 -> (5, 2). Z(5,2) = 250+80 = 330 > 300 > 180.",
+            "verificacion": {
+              "casos": [
+                {
+                  "metodo": "pl",
+                  "parametros": {
+                    "c": [
+                      50,
+                      40
+                    ],
+                    "a": [
+                      [
+                        2,
+                        1
+                      ],
+                      [
+                        1,
+                        2
+                      ]
+                    ],
+                    "b": [
+                      12,
+                      9
+                    ],
+                    "sense": "max",
+                    "integer": []
+                  },
+                  "resultado": {
+                    "estado": "optimo",
+                    "x": [
+                      5,
+                      2
+                    ],
+                    "z": 330
+                  }
+                }
+              ],
+              "evidencia": {
+                "opcion": [
+                  "(5, 2)",
+                  "$330"
+                ],
+                "solucion": [
+                  "(5, 2)",
+                  "330"
+                ]
+              }
+            }
           },
           {
             "id": "C2-B-3",
@@ -880,7 +1451,59 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "80x_1+40x_2 = 40(2x_1+x_2), paralela a la restricción 2x_1+x_2=12. Z* = 480 en todo el segmento."
+            "solucion": "80x_1+40x_2 = 40(2x_1+x_2), paralela a la restricción 2x_1+x_2=12. Z* = 480 en todo el segmento.",
+            "verificacion": {
+              "casos": [
+                {
+                  "metodo": "segmento_optimo",
+                  "parametros": {
+                    "a": [
+                      [
+                        2,
+                        1
+                      ],
+                      [
+                        1,
+                        2
+                      ]
+                    ],
+                    "b": [
+                      12,
+                      9
+                    ],
+                    "c": [
+                      80,
+                      40
+                    ],
+                    "endpoints": [
+                      [
+                        5,
+                        2
+                      ],
+                      [
+                        6,
+                        0
+                      ]
+                    ]
+                  },
+                  "resultado": {
+                    "z": 480,
+                    "extremos": [
+                      480,
+                      480
+                    ]
+                  }
+                }
+              ],
+              "evidencia": {
+                "opcion": [
+                  "$480"
+                ],
+                "solucion": [
+                  "480"
+                ]
+              }
+            }
           },
           {
             "id": "C2-B-4",
@@ -937,7 +1560,48 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "Vértices: (5,0)->15 y (0,5)->30. Mínimo global finito Z* = 15 en (5,0)."
+            "solucion": "Vértices: (5,0)->15 y (0,5)->30. Mínimo global finito Z* = 15 en (5,0).",
+            "verificacion": {
+              "casos": [
+                {
+                  "metodo": "pl",
+                  "parametros": {
+                    "c": [
+                      3,
+                      6
+                    ],
+                    "a": [
+                      [
+                        -1,
+                        -1
+                      ]
+                    ],
+                    "b": [
+                      -5
+                    ],
+                    "sense": "min",
+                    "integer": []
+                  },
+                  "resultado": {
+                    "estado": "optimo",
+                    "x": [
+                      5,
+                      0
+                    ],
+                    "z": 15
+                  }
+                }
+              ],
+              "evidencia": {
+                "opcion": [
+                  "15 en (5, 0)"
+                ],
+                "solucion": [
+                  "Z* = 15",
+                  "(5,0)"
+                ]
+              }
+            }
           }
         ]
       }
@@ -1007,7 +1671,60 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "2x_1 + x_2 + s_1 = 10, x_1 + x_2 + s_2 = 7 con todas las variables >= 0."
+            "solucion": "2x_1 + x_2 + s_1 = 10, x_1 + x_2 + s_2 = 7 con todas las variables >= 0.",
+            "verificacion": {
+              "casos": [
+                {
+                  "metodo": "forma_estandar",
+                  "parametros": {
+                    "a": [
+                      [
+                        2,
+                        1
+                      ],
+                      [
+                        1,
+                        1
+                      ]
+                    ],
+                    "b": [
+                      10,
+                      7
+                    ]
+                  },
+                  "resultado": {
+                    "a_eq": [
+                      [
+                        2,
+                        1,
+                        1,
+                        0
+                      ],
+                      [
+                        1,
+                        1,
+                        0,
+                        1
+                      ]
+                    ],
+                    "rhs": [
+                      10,
+                      7
+                    ]
+                  }
+                }
+              ],
+              "evidencia": {
+                "opcion": [
+                  "2x_1+x_2+s_1=10",
+                  "x_1+x_2+s_2=7"
+                ],
+                "solucion": [
+                  "2x_1+x_2+s_1=10",
+                  "x_1+x_2+s_2=7"
+                ]
+              }
+            }
           },
           {
             "id": "C3-A-2",
@@ -1064,7 +1781,59 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "Entra x_1. Razones: s_1 -> 10/2 = 5, s_2 -> 7/1 = 7. Sale s_1. Al pivotar: x_1=5, s_2=7-5=2, Z=20."
+            "solucion": "Entra x_1. Razones: s_1 -> 10/2 = 5, s_2 -> 7/1 = 7. Sale s_1. Al pivotar: x_1=5, s_2=7-5=2, Z=20.",
+            "verificacion": {
+              "casos": [
+                {
+                  "metodo": "pivote",
+                  "parametros": {
+                    "a": [
+                      [
+                        2,
+                        1
+                      ],
+                      [
+                        1,
+                        1
+                      ]
+                    ],
+                    "b": [
+                      10,
+                      7
+                    ],
+                    "c": [
+                      4,
+                      3
+                    ]
+                  },
+                  "resultado": {
+                    "entra": 1,
+                    "sale": 1,
+                    "x": [
+                      5,
+                      0
+                    ],
+                    "holguras": [
+                      0,
+                      2
+                    ],
+                    "z": 20
+                  }
+                }
+              ],
+              "evidencia": {
+                "opcion": [
+                  "x_1=5",
+                  "s_2=2",
+                  "Z=20"
+                ],
+                "solucion": [
+                  "x_1=5",
+                  "s_2=",
+                  "Z="
+                ]
+              }
+            }
           },
           {
             "id": "C3-A-3",
@@ -1121,7 +1890,51 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "(x_1, x_2) = (5, 0) es el vértice donde s_1=0 (restricción 1 activa) y s_2=2 (sobran 2 unidades de la segunda)."
+            "solucion": "(x_1, x_2) = (5, 0) es el vértice donde s_1=0 (restricción 1 activa) y s_2=2 (sobran 2 unidades de la segunda).",
+            "verificacion": {
+              "casos": [
+                {
+                  "metodo": "comprobar_plan",
+                  "parametros": {
+                    "a": [
+                      [
+                        2,
+                        1
+                      ],
+                      [
+                        1,
+                        1
+                      ]
+                    ],
+                    "b": [
+                      10,
+                      7
+                    ],
+                    "x": [
+                      5,
+                      0
+                    ]
+                  },
+                  "resultado": {
+                    "holguras": [
+                      0,
+                      2
+                    ],
+                    "factible": true
+                  }
+                }
+              ],
+              "evidencia": {
+                "opcion": [
+                  "(5, 0)",
+                  "dos unidades"
+                ],
+                "solucion": [
+                  "(5,0)",
+                  "s_2=2"
+                ]
+              }
+            }
           },
           {
             "id": "C3-A-4",
@@ -1178,7 +1991,43 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "Optimalidad en max: todos los coeficientes de las no básicas en la fila Z son >= 0. En (0,0), 0+0-e_1=4 -> e_1=-4 < 0 (infactible), exigiendo Fase I."
+            "solucion": "Optimalidad en max: todos los coeficientes de las no básicas en la fila Z son >= 0. En (0,0), 0+0-e_1=4 -> e_1=-4 < 0 (infactible), exigiendo Fase I.",
+            "verificacion": {
+              "casos": [
+                {
+                  "metodo": "comprobar_plan",
+                  "parametros": {
+                    "a": [
+                      [
+                        -1,
+                        -1
+                      ]
+                    ],
+                    "b": [
+                      -4
+                    ],
+                    "x": [
+                      0,
+                      0
+                    ]
+                  },
+                  "resultado": {
+                    "holguras": [
+                      -4
+                    ],
+                    "factible": false
+                  }
+                }
+              ],
+              "evidencia": {
+                "opcion": [
+                  "e_1=-4"
+                ],
+                "solucion": [
+                  "e_1=-4"
+                ]
+              }
+            }
           }
         ],
         "B": [
@@ -1237,7 +2086,60 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "3x_1 + x_2 + s_1 = 12, x_1 + x_2 + s_2 = 6 con x_1, x_2, s_1, s_2 >= 0."
+            "solucion": "3x_1 + x_2 + s_1 = 12, x_1 + x_2 + s_2 = 6 con x_1, x_2, s_1, s_2 >= 0.",
+            "verificacion": {
+              "casos": [
+                {
+                  "metodo": "forma_estandar",
+                  "parametros": {
+                    "a": [
+                      [
+                        3,
+                        1
+                      ],
+                      [
+                        1,
+                        1
+                      ]
+                    ],
+                    "b": [
+                      12,
+                      6
+                    ]
+                  },
+                  "resultado": {
+                    "a_eq": [
+                      [
+                        3,
+                        1,
+                        1,
+                        0
+                      ],
+                      [
+                        1,
+                        1,
+                        0,
+                        1
+                      ]
+                    ],
+                    "rhs": [
+                      12,
+                      6
+                    ]
+                  }
+                }
+              ],
+              "evidencia": {
+                "opcion": [
+                  "3x_1+x_2+s_1=12",
+                  "x_1+x_2+s_2=6"
+                ],
+                "solucion": [
+                  "3x_1+x_2+s_1=12",
+                  "x_1+x_2+s_2=6"
+                ]
+              }
+            }
           },
           {
             "id": "C3-B-2",
@@ -1294,7 +2196,59 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "Entra x_1. Razones: 12/3=4 y 6/1=6 -> sale s_1. Nueva base: x_1=4, s_2=6-4=2, Z=5(4)=20."
+            "solucion": "Entra x_1. Razones: 12/3=4 y 6/1=6 -> sale s_1. Nueva base: x_1=4, s_2=6-4=2, Z=5(4)=20.",
+            "verificacion": {
+              "casos": [
+                {
+                  "metodo": "pivote",
+                  "parametros": {
+                    "a": [
+                      [
+                        3,
+                        1
+                      ],
+                      [
+                        1,
+                        1
+                      ]
+                    ],
+                    "b": [
+                      12,
+                      6
+                    ],
+                    "c": [
+                      5,
+                      2
+                    ]
+                  },
+                  "resultado": {
+                    "entra": 1,
+                    "sale": 1,
+                    "x": [
+                      4,
+                      0
+                    ],
+                    "holguras": [
+                      0,
+                      2
+                    ],
+                    "z": 20
+                  }
+                }
+              ],
+              "evidencia": {
+                "opcion": [
+                  "x_1=4",
+                  "s_2=2",
+                  "Z=20"
+                ],
+                "solucion": [
+                  "x_1=4",
+                  "s_2=",
+                  "Z="
+                ]
+              }
+            }
           },
           {
             "id": "C3-B-3",
@@ -1351,7 +2305,51 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "El vértice es (x_1,x_2)=(4,0), sobre la frontera 3x_1+x_2=12 (s_1=0), con holgura s_2=2 en x_1+x_2<=6."
+            "solucion": "El vértice es (x_1,x_2)=(4,0), sobre la frontera 3x_1+x_2=12 (s_1=0), con holgura s_2=2 en x_1+x_2<=6.",
+            "verificacion": {
+              "casos": [
+                {
+                  "metodo": "comprobar_plan",
+                  "parametros": {
+                    "a": [
+                      [
+                        3,
+                        1
+                      ],
+                      [
+                        1,
+                        1
+                      ]
+                    ],
+                    "b": [
+                      12,
+                      6
+                    ],
+                    "x": [
+                      4,
+                      0
+                    ]
+                  },
+                  "resultado": {
+                    "holguras": [
+                      0,
+                      2
+                    ],
+                    "factible": true
+                  }
+                }
+              ],
+              "evidencia": {
+                "opcion": [
+                  "(4, 0)",
+                  "dos unidades"
+                ],
+                "solucion": [
+                  "(4,0)",
+                  "s_2=2"
+                ]
+              }
+            }
           },
           {
             "id": "C3-B-4",
@@ -1408,7 +2406,51 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "Optimalidad: ningún costo reducido permite mejorar Z. Una igualdad 2x_1+x_2=8 viola (0,0) y exige variable artificial en Fase I."
+            "solucion": "Optimalidad: ningún costo reducido permite mejorar Z. Una igualdad 2x_1+x_2=8 viola (0,0) y exige variable artificial en Fase I.",
+            "verificacion": {
+              "casos": [
+                {
+                  "metodo": "pl",
+                  "parametros": {
+                    "c": [
+                      0,
+                      0
+                    ],
+                    "eq": [
+                      [
+                        2,
+                        1
+                      ],
+                      [
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        1
+                      ]
+                    ],
+                    "rhs": [
+                      8,
+                      0,
+                      0
+                    ]
+                  },
+                  "resultado": {
+                    "estado": "infactible"
+                  }
+                }
+              ],
+              "evidencia": {
+                "opcion": [
+                  "0=8"
+                ],
+                "solucion": [
+                  "2x_1+x_2=8",
+                  "(0,0)"
+                ]
+              }
+            }
           }
         ]
       }
@@ -1478,7 +2520,10 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "Activación: x_i <= M_i y_i. Implicación (y_2=1 -> y_1=1): y_2 <= y_1."
+            "solucion": "Activación: x_i <= M_i y_i. Implicación (y_2=1 -> y_1=1): y_2 <= y_1.",
+            "verificacion": {
+              "revisionManual": "Activación e implicación con capacidades simbólicas M_i."
+            }
           },
           {
             "id": "C4-A-2",
@@ -1535,7 +2580,55 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "(2,2): 2(2)+3(2)=10>9 (infactible). (3,0): 9<=10 y 6<=9 -> Z=15. (2,1): 8<=10 y 7<=9 -> Z=14. Z*=15."
+            "solucion": "(2,2): 2(2)+3(2)=10>9 (infactible). (3,0): 9<=10 y 6<=9 -> Z=15. (2,1): 8<=10 y 7<=9 -> Z=14. Z*=15.",
+            "verificacion": {
+              "casos": [
+                {
+                  "metodo": "pl",
+                  "parametros": {
+                    "c": [
+                      5,
+                      4
+                    ],
+                    "a": [
+                      [
+                        2,
+                        3
+                      ],
+                      [
+                        3,
+                        2
+                      ]
+                    ],
+                    "b": [
+                      9,
+                      10
+                    ],
+                    "sense": "max",
+                    "integer": [
+                      1,
+                      1
+                    ]
+                  },
+                  "resultado": {
+                    "estado": "optimo",
+                    "x": [
+                      3,
+                      0
+                    ],
+                    "z": 15
+                  }
+                }
+              ],
+              "evidencia": {
+                "opcion": [
+                  "(3,0) da 15"
+                ],
+                "solucion": [
+                  "Z*=15"
+                ]
+              }
+            }
           },
           {
             "id": "C4-A-3",
@@ -1592,7 +2685,36 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "Como 41.2 > 39, N4 se ramifica (x_1<=4 y x_1>=5). N5 es infactible (poda). N6 es entero con Z=40 > 39, actualizando Z_inc=40."
+            "solucion": "Como 41.2 > 39, N4 se ramifica (x_1<=4 y x_1>=5). N5 es infactible (poda). N6 es entero con Z=40 > 39, actualizando Z_inc=40.",
+            "verificacion": {
+              "casos": [
+                {
+                  "metodo": "poda",
+                  "parametros": {
+                    "sense": "max",
+                    "incumbent": 39,
+                    "bounds": [
+                      41.2
+                    ],
+                    "integer_values": [
+                      40
+                    ]
+                  },
+                  "resultado": {
+                    "incumbente": 40,
+                    "podados": []
+                  }
+                }
+              ],
+              "evidencia": {
+                "opcion": [
+                  "39 a 40"
+                ],
+                "solucion": [
+                  "Z_inc=40"
+                ]
+              }
+            }
           },
           {
             "id": "C4-A-4",
@@ -1649,7 +2771,37 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "La relajación lineal en minimización acota por debajo cualquier solución entera del subárbol: 18.4 >= 18 cierra la rama por cota."
+            "solucion": "La relajación lineal en minimización acota por debajo cualquier solución entera del subárbol: 18.4 >= 18 cierra la rama por cota.",
+            "verificacion": {
+              "casos": [
+                {
+                  "metodo": "poda",
+                  "parametros": {
+                    "sense": "min",
+                    "incumbent": 18,
+                    "bounds": [
+                      18.4
+                    ],
+                    "integer_values": []
+                  },
+                  "resultado": {
+                    "incumbente": 18,
+                    "podados": [
+                      0
+                    ]
+                  }
+                }
+              ],
+              "evidencia": {
+                "opcion": [
+                  "18.4",
+                  "18"
+                ],
+                "solucion": [
+                  "18.4 >= 18"
+                ]
+              }
+            }
           }
         ],
         "B": [
@@ -1708,7 +2860,10 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "x_j <= K_j y_j y y_1 <= y_2."
+            "solucion": "x_j <= K_j y_j y y_1 <= y_2.",
+            "verificacion": {
+              "revisionManual": "Activación e implicación con capacidades simbólicas K_j."
+            }
           },
           {
             "id": "C4-B-2",
@@ -1765,7 +2920,55 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "(2,2): 8>7 (infactible). (2,1): 6<=7, 7<=8 -> Z=17. (1,2): 6<=7, 5<=8 -> Z=16. Z*=17."
+            "solucion": "(2,2): 8>7 (infactible). (2,1): 6<=7, 7<=8 -> Z=17. (1,2): 6<=7, 5<=8 -> Z=16. Z*=17.",
+            "verificacion": {
+              "casos": [
+                {
+                  "metodo": "pl",
+                  "parametros": {
+                    "c": [
+                      6,
+                      5
+                    ],
+                    "a": [
+                      [
+                        2,
+                        2
+                      ],
+                      [
+                        3,
+                        1
+                      ]
+                    ],
+                    "b": [
+                      7,
+                      8
+                    ],
+                    "sense": "max",
+                    "integer": [
+                      1,
+                      1
+                    ]
+                  },
+                  "resultado": {
+                    "estado": "optimo",
+                    "x": [
+                      2,
+                      1
+                    ],
+                    "z": 17
+                  }
+                }
+              ],
+              "evidencia": {
+                "opcion": [
+                  "(2,1) da 17"
+                ],
+                "solucion": [
+                  "Z*=17"
+                ]
+              }
+            }
           },
           {
             "id": "C4-B-3",
@@ -1822,7 +3025,39 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "N3 (31>28) ramifica. N4 entero actualiza Z_inc=30. N5 tiene cota 27.5 <= 30 y se poda por cota."
+            "solucion": "N3 (31>28) ramifica. N4 entero actualiza Z_inc=30. N5 tiene cota 27.5 <= 30 y se poda por cota.",
+            "verificacion": {
+              "casos": [
+                {
+                  "metodo": "poda",
+                  "parametros": {
+                    "sense": "max",
+                    "incumbent": 28,
+                    "bounds": [
+                      27.5
+                    ],
+                    "integer_values": [
+                      30
+                    ]
+                  },
+                  "resultado": {
+                    "incumbente": 30,
+                    "podados": [
+                      0
+                    ]
+                  }
+                }
+              ],
+              "evidencia": {
+                "opcion": [
+                  "30",
+                  "27.5"
+                ],
+                "solucion": [
+                  "27.5 <= 30"
+                ]
+              }
+            }
           },
           {
             "id": "C4-B-4",
@@ -1879,7 +3114,37 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "Cota superior 49.8 < Z_inc = 50 -> imposible mejorar 50; poda por cota y termina."
+            "solucion": "Cota superior 49.8 < Z_inc = 50 -> imposible mejorar 50; poda por cota y termina.",
+            "verificacion": {
+              "casos": [
+                {
+                  "metodo": "poda",
+                  "parametros": {
+                    "sense": "max",
+                    "incumbent": 50,
+                    "bounds": [
+                      49.8
+                    ],
+                    "integer_values": []
+                  },
+                  "resultado": {
+                    "incumbente": 50,
+                    "podados": [
+                      0
+                    ]
+                  }
+                }
+              ],
+              "evidencia": {
+                "opcion": [
+                  "49.8",
+                  "50"
+                ],
+                "solucion": [
+                  "49.8 < Z_inc = 50"
+                ]
+              }
+            }
           }
         ]
       }
@@ -1950,7 +3215,65 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "t_1=2 -> D(t_2)={1,3}, D(t_3)={1,3}. t_2!=3 -> t_2=1. AllDifferent/t_3>t_2 -> t_3=3."
+            "solucion": "t_1=2 -> D(t_2)={1,3}, D(t_3)={1,3}. t_2!=3 -> t_2=1. AllDifferent/t_3>t_2 -> t_3=3.",
+            "verificacion": {
+              "casos": [
+                {
+                  "metodo": "horarios",
+                  "parametros": {
+                    "domains": [
+                      [
+                        2
+                      ],
+                      [
+                        1,
+                        2,
+                        3
+                      ],
+                      [
+                        1,
+                        2,
+                        3
+                      ]
+                    ],
+                    "different": true,
+                    "precedences": [
+                      [
+                        1,
+                        2,
+                        1
+                      ]
+                    ],
+                    "excluded": [
+                      [
+                        1,
+                        3
+                      ]
+                    ]
+                  },
+                  "resultado": {
+                    "admisibles": [
+                      [
+                        2,
+                        1,
+                        3
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "evidencia": {
+                "opcion": [
+                  "t_1=2",
+                  "queda 1",
+                  "queda en 3"
+                ],
+                "solucion": [
+                  "t_2=1",
+                  "t_3=3"
+                ]
+              }
+            }
           },
           {
             "id": "C5-A-2",
@@ -2007,7 +3330,58 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "x_{11}+x_{12}<=60, x_{21}+x_{22}<=50; x_{11}+x_{21}=45, x_{12}+x_{22}=45; x_{12}=0, 0<=x_{21}<=20."
+            "solucion": "x_{11}+x_{12}<=60, x_{21}+x_{22}<=50; x_{11}+x_{21}=45, x_{12}+x_{22}=45; x_{12}=0, 0<=x_{21}<=20.",
+            "verificacion": {
+              "casos": [
+                {
+                  "metodo": "transporte",
+                  "parametros": {
+                    "supply": [
+                      60,
+                      50
+                    ],
+                    "demand": [
+                      45,
+                      45
+                    ],
+                    "costs": [
+                      [
+                        3,
+                        0
+                      ],
+                      [
+                        4,
+                        5
+                      ]
+                    ],
+                    "caps": [
+                      [
+                        null,
+                        0
+                      ],
+                      [
+                        20,
+                        null
+                      ]
+                    ]
+                  },
+                  "resultado": {
+                    "estado": "optimo",
+                    "z": 360
+                  }
+                }
+              ],
+              "evidencia": {
+                "opcion": [
+                  "x_{12}=0",
+                  "0<=x_{21}<=20"
+                ],
+                "solucion": [
+                  "x_{12}=0",
+                  "0<=x_{21}<=20"
+                ]
+              }
+            }
           },
           {
             "id": "C5-A-3",
@@ -2064,7 +3438,59 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "Z* = 45(3) + 45(5) = 135 + 225 = $360. Holguras: P1 = 60-45 = 15, P2 = 50-45 = 5."
+            "solucion": "Z* = 45(3) + 45(5) = 135 + 225 = $360. Holguras: P1 = 60-45 = 15, P2 = 50-45 = 5.",
+            "verificacion": {
+              "casos": [
+                {
+                  "metodo": "transporte",
+                  "parametros": {
+                    "supply": [
+                      60,
+                      50
+                    ],
+                    "demand": [
+                      45,
+                      45
+                    ],
+                    "costs": [
+                      [
+                        3,
+                        0
+                      ],
+                      [
+                        4,
+                        5
+                      ]
+                    ],
+                    "caps": [
+                      [
+                        null,
+                        0
+                      ],
+                      [
+                        20,
+                        null
+                      ]
+                    ]
+                  },
+                  "resultado": {
+                    "z": 360,
+                    "sobrante": [
+                      15,
+                      5
+                    ]
+                  }
+                }
+              ],
+              "evidencia": {
+                "opcion": [
+                  "$360"
+                ],
+                "solucion": [
+                  "$360"
+                ]
+              }
+            }
           },
           {
             "id": "C5-A-4",
@@ -2121,7 +3547,10 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "La binaria y_{22} convierte el transporte en MILP (carga fija). Su relajación lineal aporta la cota inferior usada para podar ramas en B&B."
+            "solucion": "La binaria y_{22} convierte el transporte en MILP (carga fija). Su relajación lineal aporta la cota inferior usada para podar ramas en B&B.",
+            "verificacion": {
+              "revisionManual": "Justificación del método ante una carga fija; no se solicita un valor óptimo."
+            }
           }
         ],
         "B": [
@@ -2180,7 +3609,65 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "s_2=1 -> {2,3}; s_1!=3 -> s_1=2; s_3=3."
+            "solucion": "s_2=1 -> {2,3}; s_1!=3 -> s_1=2; s_3=3.",
+            "verificacion": {
+              "casos": [
+                {
+                  "metodo": "horarios",
+                  "parametros": {
+                    "domains": [
+                      [
+                        1,
+                        2,
+                        3
+                      ],
+                      [
+                        1
+                      ],
+                      [
+                        1,
+                        2,
+                        3
+                      ]
+                    ],
+                    "different": true,
+                    "precedences": [
+                      [
+                        0,
+                        2,
+                        1
+                      ]
+                    ],
+                    "excluded": [
+                      [
+                        0,
+                        3
+                      ]
+                    ]
+                  },
+                  "resultado": {
+                    "admisibles": [
+                      [
+                        2,
+                        1,
+                        3
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "evidencia": {
+                "opcion": [
+                  "s_2=1",
+                  "queda 2",
+                  "queda en 3"
+                ],
+                "solucion": [
+                  "s_1=2",
+                  "s_3=3"
+                ]
+              }
+            }
           },
           {
             "id": "C5-B-2",
@@ -2237,7 +3724,58 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "x_{11}+x_{12}<=70, x_{21}+x_{22}<=40; x_{11}+x_{21}=50, x_{12}+x_{22}=40; x_{21}=0, 0<=x_{12}<=25."
+            "solucion": "x_{11}+x_{12}<=70, x_{21}+x_{22}<=40; x_{11}+x_{21}=50, x_{12}+x_{22}=40; x_{21}=0, 0<=x_{12}<=25.",
+            "verificacion": {
+              "casos": [
+                {
+                  "metodo": "transporte",
+                  "parametros": {
+                    "supply": [
+                      70,
+                      40
+                    ],
+                    "demand": [
+                      50,
+                      40
+                    ],
+                    "costs": [
+                      [
+                        4,
+                        6
+                      ],
+                      [
+                        0,
+                        3
+                      ]
+                    ],
+                    "caps": [
+                      [
+                        null,
+                        25
+                      ],
+                      [
+                        0,
+                        null
+                      ]
+                    ]
+                  },
+                  "resultado": {
+                    "estado": "optimo",
+                    "z": 320
+                  }
+                }
+              ],
+              "evidencia": {
+                "opcion": [
+                  "x_{21}=0",
+                  "0<=x_{12}<=25"
+                ],
+                "solucion": [
+                  "x_{21}=0",
+                  "0<=x_{12}<=25"
+                ]
+              }
+            }
           },
           {
             "id": "C5-B-3",
@@ -2294,7 +3832,59 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "Z* = 50(4)+40(3) = $320. Sobrante B1 = 70-50 = 20, B2 = 40-40 = 0."
+            "solucion": "Z* = 50(4)+40(3) = $320. Sobrante B1 = 70-50 = 20, B2 = 40-40 = 0.",
+            "verificacion": {
+              "casos": [
+                {
+                  "metodo": "transporte",
+                  "parametros": {
+                    "supply": [
+                      70,
+                      40
+                    ],
+                    "demand": [
+                      50,
+                      40
+                    ],
+                    "costs": [
+                      [
+                        4,
+                        6
+                      ],
+                      [
+                        0,
+                        3
+                      ]
+                    ],
+                    "caps": [
+                      [
+                        null,
+                        25
+                      ],
+                      [
+                        0,
+                        null
+                      ]
+                    ]
+                  },
+                  "resultado": {
+                    "z": 320,
+                    "sobrante": [
+                      20,
+                      0
+                    ]
+                  }
+                }
+              ],
+              "evidencia": {
+                "opcion": [
+                  "$320"
+                ],
+                "solucion": [
+                  "$320"
+                ]
+              }
+            }
           },
           {
             "id": "C5-B-4",
@@ -2351,7 +3941,10 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "La binaria y_{11} exige MILP; su relajación continua entrega cota inferior para podar en B&B."
+            "solucion": "La binaria y_{11} exige MILP; su relajación continua entrega cota inferior para podar en B&B.",
+            "verificacion": {
+              "revisionManual": "Justificación del método ante una carga fija; no se solicita un valor óptimo."
+            }
           }
         ]
       }
@@ -2421,7 +4014,10 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "x_{O1,H} + x_{O2,H} - x_{H,D1} - x_{H,D2} = 0."
+            "solucion": "x_{O1,H} + x_{O2,H} - x_{H,D1} - x_{H,D2} = 0.",
+            "verificacion": {
+              "revisionManual": "Ecuación simbólica de conservación sin flujos ni capacidades."
+            }
           },
           {
             "id": "C6-A-2",
@@ -2478,7 +4074,54 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "Permutaciones válidas: (A,C,B)=6+11+9=26 (óptimo), (B,A,C)=10+8+13=31, (A,B,C)=6+15+13=34."
+            "solucion": "Permutaciones válidas: (A,C,B)=6+11+9=26 (óptimo), (B,A,C)=10+8+13=31, (A,B,C)=6+15+13=34.",
+            "verificacion": {
+              "casos": [
+                {
+                  "metodo": "asignacion",
+                  "parametros": {
+                    "costs": [
+                      [
+                        6,
+                        10,
+                        14
+                      ],
+                      [
+                        8,
+                        15,
+                        11
+                      ],
+                      [
+                        12,
+                        9,
+                        13
+                      ]
+                    ]
+                  },
+                  "resultado": {
+                    "asignacion": [
+                      1,
+                      3,
+                      2
+                    ],
+                    "z": 26,
+                    "optimos": 1
+                  }
+                }
+              ],
+              "evidencia": {
+                "opcion": [
+                  "1→A",
+                  "2→C",
+                  "3→B",
+                  "26"
+                ],
+                "solucion": [
+                  "(A,C,B)",
+                  "26"
+                ]
+              }
+            }
           },
           {
             "id": "C6-A-3",
@@ -2535,7 +4178,83 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "50 TB por H: 50*9 = $450. Con 30 directo + 20 por H: 30(12)+20(9) = $540. Ahorro: $90."
+            "solucion": "50 TB por H: 50*9 = $450. Con 30 directo + 20 por H: 30(12)+20(9) = $540. Ahorro: $90.",
+            "verificacion": {
+              "casos": [
+                {
+                  "metodo": "pl",
+                  "parametros": {
+                    "c": [
+                      12,
+                      9
+                    ],
+                    "a": [
+                      [
+                        1,
+                        0
+                      ]
+                    ],
+                    "b": [
+                      30
+                    ],
+                    "eq": [
+                      [
+                        1,
+                        1
+                      ]
+                    ],
+                    "rhs": [
+                      50
+                    ]
+                  },
+                  "resultado": {
+                    "z": 450,
+                    "x": [
+                      0,
+                      50
+                    ]
+                  }
+                },
+                {
+                  "metodo": "comprobar_plan",
+                  "parametros": {
+                    "a": [
+                      [
+                        1,
+                        0
+                      ]
+                    ],
+                    "b": [
+                      30
+                    ],
+                    "c": [
+                      12,
+                      9
+                    ],
+                    "x": [
+                      30,
+                      20
+                    ]
+                  },
+                  "resultado": {
+                    "z": 540,
+                    "factible": true
+                  }
+                }
+              ],
+              "evidencia": {
+                "opcion": [
+                  "$450",
+                  "$540",
+                  "$90"
+                ],
+                "solucion": [
+                  "$450",
+                  "$540",
+                  "$90"
+                ]
+              }
+            }
           },
           {
             "id": "C6-A-4",
@@ -2592,7 +4311,10 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "Asignación = transporte con oferta 1 y demanda 1. Si hay más técnicos que tareas (5>3), los técnicos usan <= 1."
+            "solucion": "Asignación = transporte con oferta 1 y demanda 1. Si hay más técnicos que tareas (5>3), los técnicos usan <= 1.",
+            "verificacion": {
+              "revisionManual": "Relación estructural transporte-asignación, sin matriz de costos o compatibilidad."
+            }
           }
         ],
         "B": [
@@ -2651,7 +4373,10 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "x_{N1,R} + x_{N2,R} - x_{R,S1} - x_{R,S2} = 0."
+            "solucion": "x_{N1,R} + x_{N2,R} - x_{R,S1} - x_{R,S2} = 0.",
+            "verificacion": {
+              "revisionManual": "Ecuación simbólica de conservación sin flujos ni capacidades."
+            }
           },
           {
             "id": "C6-B-2",
@@ -2708,7 +4433,56 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "Permutación óptima: P1->A (5) + P2->C (10) + P3->B (8) = $23."
+            "solucion": "Permutación óptima: P1->A (5) + P2->C (10) + P3->B (8) = $23.",
+            "verificacion": {
+              "casos": [
+                {
+                  "metodo": "asignacion",
+                  "parametros": {
+                    "costs": [
+                      [
+                        5,
+                        9,
+                        12
+                      ],
+                      [
+                        7,
+                        14,
+                        10
+                      ],
+                      [
+                        11,
+                        8,
+                        12
+                      ]
+                    ]
+                  },
+                  "resultado": {
+                    "asignacion": [
+                      1,
+                      3,
+                      2
+                    ],
+                    "z": 23,
+                    "optimos": 1
+                  }
+                }
+              ],
+              "evidencia": {
+                "opcion": [
+                  "P1→A",
+                  "P2→C",
+                  "P3→B",
+                  "$23"
+                ],
+                "solucion": [
+                  "P1->A",
+                  "P2->C",
+                  "P3->B",
+                  "$23"
+                ]
+              }
+            }
           },
           {
             "id": "C6-B-3",
@@ -2765,7 +4539,83 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "40*11 = $440 vs. 20(14)+20(11) = $500. Ahorro: $60."
+            "solucion": "40*11 = $440 vs. 20(14)+20(11) = $500. Ahorro: $60.",
+            "verificacion": {
+              "casos": [
+                {
+                  "metodo": "pl",
+                  "parametros": {
+                    "c": [
+                      14,
+                      11
+                    ],
+                    "a": [
+                      [
+                        1,
+                        0
+                      ]
+                    ],
+                    "b": [
+                      20
+                    ],
+                    "eq": [
+                      [
+                        1,
+                        1
+                      ]
+                    ],
+                    "rhs": [
+                      40
+                    ]
+                  },
+                  "resultado": {
+                    "z": 440,
+                    "x": [
+                      0,
+                      40
+                    ]
+                  }
+                },
+                {
+                  "metodo": "comprobar_plan",
+                  "parametros": {
+                    "a": [
+                      [
+                        1,
+                        0
+                      ]
+                    ],
+                    "b": [
+                      20
+                    ],
+                    "c": [
+                      14,
+                      11
+                    ],
+                    "x": [
+                      20,
+                      20
+                    ]
+                  },
+                  "resultado": {
+                    "z": 500,
+                    "factible": true
+                  }
+                }
+              ],
+              "evidencia": {
+                "opcion": [
+                  "$440",
+                  "$500",
+                  "$60"
+                ],
+                "solucion": [
+                  "$440",
+                  "$500",
+                  "$60"
+                ]
+              }
+            }
           },
           {
             "id": "C6-B-4",
@@ -2822,7 +4672,10 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "Es transporte bipartito con ofertas y demandas unitarias. Con más tareas que personas, las tareas llevan <= 1."
+            "solucion": "Es transporte bipartito con ofertas y demandas unitarias. Con más tareas que personas, las tareas llevan <= 1.",
+            "verificacion": {
+              "revisionManual": "Relación estructural transporte-asignación, sin matriz de costos o compatibilidad."
+            }
           }
         ]
       }
@@ -2894,7 +4747,30 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "DFJ para S={1,2}: x_{12} + x_{21} <= |S|-1 = 1."
+            "solucion": "DFJ para S={1,2}: x_{12} + x_{21} <= |S|-1 = 1.",
+            "verificacion": {
+              "casos": [
+                {
+                  "metodo": "dfj",
+                  "parametros": {
+                    "size": 2
+                  },
+                  "resultado": {
+                    "limite": 1
+                  }
+                }
+              ],
+              "evidencia": {
+                "opcion": [
+                  "<= 1"
+                ],
+                "solucion": [
+                  "<= ",
+                  "S",
+                  "-1 = 1"
+                ]
+              }
+            }
           },
           {
             "id": "C7-A-2",
@@ -2951,7 +4827,49 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "D=25: 25*20 = $500. D=40: 30*20 + 10*35 = 600 + 350 = $950 (+$450). Verificación: 30<=30, 10<=30, suma=40."
+            "solucion": "D=25: 25*20 = $500. D=40: 30*20 + 10*35 = 600 + 350 = $950 (+$450). Verificación: 30<=30, 10<=30, suma=40.",
+            "verificacion": {
+              "casos": [
+                {
+                  "metodo": "comparar_despacho",
+                  "parametros": {
+                    "before": [
+                      [
+                        30,
+                        30
+                      ],
+                      25
+                    ],
+                    "after": 40,
+                    "capacity": [
+                      30,
+                      30
+                    ],
+                    "variable": [
+                      20,
+                      35
+                    ]
+                  },
+                  "resultado": {
+                    "antes": 500,
+                    "despues": 950,
+                    "diferencia": 450
+                  }
+                }
+              ],
+              "evidencia": {
+                "opcion": [
+                  "G1=30",
+                  "G2=10",
+                  "$950",
+                  "$450"
+                ],
+                "solucion": [
+                  "$950",
+                  "$450"
+                ]
+              }
+            }
           },
           {
             "id": "C7-A-3",
@@ -3008,7 +4926,31 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "Cota inferior = 44 (relajación), cota superior = 48 (tour válido). Se requieren cortes DFJ o ramificación para cerrar el gap."
+            "solucion": "Cota inferior = 44 (relajación), cota superior = 48 (tour válido). Se requieren cortes DFJ o ramificación para cerrar el gap.",
+            "verificacion": {
+              "casos": [
+                {
+                  "metodo": "cotas",
+                  "parametros": {
+                    "lower": 44,
+                    "upper": 48
+                  },
+                  "resultado": {
+                    "brecha": 4,
+                    "optimo_certificado": false
+                  }
+                }
+              ],
+              "evidencia": {
+                "opcion": [
+                  "44<=Z*<=48"
+                ],
+                "solucion": [
+                  "44",
+                  "48"
+                ]
+              }
+            }
           },
           {
             "id": "C7-A-4",
@@ -3065,7 +5007,10 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "Usa variables continuas para el flujo y binarias para el arranque. Impón demanda, capacidad y redundancia. Resuelve el MILP y excluye el gasto hundido del objetivo. Declara que las demandas y capacidades se toman como conocidas."
+            "solucion": "Usa variables continuas para el flujo y binarias para el arranque. Impón demanda, capacidad y redundancia. Resuelve el MILP y excluye el gasto hundido del objetivo. Declara que las demandas y capacidades se toman como conocidas.",
+            "verificacion": {
+              "revisionManual": "Argumentación técnica de un caso sin instancia cuantitativa."
+            }
           }
         ],
         "B": [
@@ -3124,7 +5069,28 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "DFJ para |S|=3: sum_{i,j in S, i!=j} x_{ij} <= 2."
+            "solucion": "DFJ para |S|=3: sum_{i,j in S, i!=j} x_{ij} <= 2.",
+            "verificacion": {
+              "casos": [
+                {
+                  "metodo": "dfj",
+                  "parametros": {
+                    "size": 3
+                  },
+                  "resultado": {
+                    "limite": 2
+                  }
+                }
+              ],
+              "evidencia": {
+                "opcion": [
+                  "<=2"
+                ],
+                "solucion": [
+                  "<= 2"
+                ]
+              }
+            }
           },
           {
             "id": "C7-B-2",
@@ -3181,7 +5147,49 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "D=35: 35*15=$525. D=55: 40*15 + 15*30 = 600 + 450 = $1050 (+$525)."
+            "solucion": "D=35: 35*15=$525. D=55: 40*15 + 15*30 = 600 + 450 = $1050 (+$525).",
+            "verificacion": {
+              "casos": [
+                {
+                  "metodo": "comparar_despacho",
+                  "parametros": {
+                    "before": [
+                      [
+                        40,
+                        40
+                      ],
+                      35
+                    ],
+                    "after": 55,
+                    "capacity": [
+                      40,
+                      40
+                    ],
+                    "variable": [
+                      15,
+                      30
+                    ]
+                  },
+                  "resultado": {
+                    "antes": 525,
+                    "despues": 1050,
+                    "diferencia": 525
+                  }
+                }
+              ],
+              "evidencia": {
+                "opcion": [
+                  "L1=40",
+                  "L2=15",
+                  "$1050",
+                  "$525"
+                ],
+                "solucion": [
+                  "$1050",
+                  "$525"
+                ]
+              }
+            }
           },
           {
             "id": "C7-B-3",
@@ -3238,7 +5246,31 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "57 (cota inferior relajada) <= Z* <= 62 (tour válido)."
+            "solucion": "57 (cota inferior relajada) <= Z* <= 62 (tour válido).",
+            "verificacion": {
+              "casos": [
+                {
+                  "metodo": "cotas",
+                  "parametros": {
+                    "lower": 57,
+                    "upper": 62
+                  },
+                  "resultado": {
+                    "brecha": 5,
+                    "optimo_certificado": false
+                  }
+                }
+              ],
+              "evidencia": {
+                "opcion": [
+                  "57<=Z*<=62"
+                ],
+                "solucion": [
+                  "57",
+                  "62"
+                ]
+              }
+            }
           },
           {
             "id": "C7-B-4",
@@ -3295,7 +5327,10 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "Defensa: (1) dominio discreto, (2) NoOverlap/precedencias, (3) CP con propagación, (4) límites de determinismo."
+            "solucion": "Defensa: (1) dominio discreto, (2) NoOverlap/precedencias, (3) CP con propagación, (4) límites de determinismo.",
+            "verificacion": {
+              "revisionManual": "Elección de método y supuestos sin duraciones ni precedencias concretas."
+            }
           }
         ]
       }

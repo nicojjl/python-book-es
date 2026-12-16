@@ -37,6 +37,11 @@ jobs:
       - name: Ejecutar suite completa (npm test)
         run: npm test
 
+      - name: Resolver y verificar los modelos de Optimización
+        run: |
+          python -m pip install scipy==1.15.3
+          python -X utf8 tools/verify-optimizacion.py
+
       - name: Medir la detección de mutantes del juez
         run: npm run test:mutation
 

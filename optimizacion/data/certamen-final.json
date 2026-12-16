@@ -79,7 +79,56 @@
               "criterio": "Explica que el costo fijo es discontinuo en 0 e interpreta el encendido."
             }
           ],
-          "solucionDesarrollada": "Conjuntos: {1,2}. Variables: x_1, x_2 >= 0 (kW), y_1, y_2 in {0,1}. Objetivo: min 150y_1 + 90y_2 + 18x_1 + 25x_2. Restricciones: x_1 <= 40y_1, x_2 <= 30y_2, x_1 + x_2 >= 50, y_2 <= y_1. Sin binarias no es posible apagar G2 sin pagar $90."
+          "solucionDesarrollada": "Conjuntos: {1,2}. Variables: x_1, x_2 >= 0 (kW), y_1, y_2 in {0,1}. Objetivo: min 150y_1 + 90y_2 + 18x_1 + 25x_2. Restricciones: x_1 <= 40y_1, x_2 <= 30y_2, x_1 + x_2 >= 50, y_2 <= y_1. Sin binarias no es posible apagar G2 sin pagar $90.",
+          "verificacion": {
+            "casos": [
+              {
+                "metodo": "despacho",
+                "parametros": {
+                  "capacity": [
+                    40,
+                    30
+                  ],
+                  "variable": [
+                    18,
+                    25
+                  ],
+                  "fixed": [
+                    150,
+                    90
+                  ],
+                  "demand": 50,
+                  "requires": [
+                    [
+                      1,
+                      0
+                    ]
+                  ]
+                },
+                "resultado": {
+                  "x": [
+                    40,
+                    10,
+                    1,
+                    1
+                  ],
+                  "z": 1210
+                }
+              }
+            ],
+            "evidencia": {
+              "opcion": [
+                "x_1 <= 40y_1",
+                "x_2 <= 30y_2",
+                "y_2 <= y_1"
+              ],
+              "solucion": [
+                "x_1 <= 40y_1",
+                "x_2 <= 30y_2",
+                "y_2 <= y_1"
+              ]
+            }
+          }
         },
         {
           "id": "CF-A-2",
@@ -134,7 +183,86 @@
               "criterio": "Muestra que la relajación permite y_2 fraccionario y subestima el costo fijo."
             }
           ],
-          "solucionDesarrollada": "Como G1 máx es 40 kW < 50 kW, es obligatorio encender G2 (y_2=1) y por y_2<=y_1 también G1 (y_1=1). Al ser G1 más barato por kW ($18 < $25), se satura x_1=40 y se cubre el resto con x_2=10: Z* = 150+90+40(18)+10(25) = $1.210. La relajación lineal pondría y_2=10/30=0.333 ($30 en vez de $90), exigiendo Branch & Bound."
+          "solucionDesarrollada": "Como G1 máx es 40 kW < 50 kW, es obligatorio encender G2 (y_2=1) y por y_2<=y_1 también G1 (y_1=1). Al ser G1 más barato por kW ($18 < $25), se satura x_1=40 y se cubre el resto con x_2=10: Z* = 150+90+40(18)+10(25) = $1.210. La relajación lineal pondría y_2=10/30=0.333 ($30 en vez de $90), exigiendo Branch & Bound.",
+          "verificacion": {
+            "casos": [
+              {
+                "metodo": "despacho",
+                "parametros": {
+                  "capacity": [
+                    40,
+                    30
+                  ],
+                  "variable": [
+                    18,
+                    25
+                  ],
+                  "fixed": [
+                    150,
+                    90
+                  ],
+                  "demand": 50,
+                  "requires": [
+                    [
+                      1,
+                      0
+                    ]
+                  ]
+                },
+                "resultado": {
+                  "x": [
+                    40,
+                    10,
+                    1,
+                    1
+                  ],
+                  "z": 1210
+                }
+              },
+              {
+                "metodo": "despacho",
+                "parametros": {
+                  "capacity": [
+                    40,
+                    30
+                  ],
+                  "variable": [
+                    18,
+                    25
+                  ],
+                  "fixed": [
+                    150,
+                    90
+                  ],
+                  "demand": 50,
+                  "requires": [
+                    [
+                      1,
+                      0
+                    ]
+                  ],
+                  "relax": true
+                },
+                "resultado": {
+                  "x": [
+                    40,
+                    10,
+                    1,
+                    0.3333333333333333
+                  ],
+                  "z": 1150.0
+                }
+              }
+            ],
+            "evidencia": {
+              "opcion": [
+                "$1.210"
+              ],
+              "solucion": [
+                "$1.210"
+              ]
+            }
+          }
         },
         {
           "id": "CF-A-3",
@@ -188,7 +316,60 @@
               "criterio": "Explica el intercambio entre costo fijo y costo marginal."
             }
           ],
-          "solucionDesarrollada": "Opción 1 (G1+G2): 150+90+40(18)+20(25) = $1.460. Opción 2 (G1+Batería): 150+200+40(18)+20(10) = $1.270 (ahorro $190, y_2=0 cumple y_2<=y_1). Se debe agregar b, x_b<=20b y ampliar la suma de demanda."
+          "solucionDesarrollada": "Opción 1 (G1+G2): 150+90+40(18)+20(25) = $1.460. Opción 2 (G1+Batería): 150+200+40(18)+20(10) = $1.270 (ahorro $190, y_2=0 cumple y_2<=y_1). Se debe agregar b, x_b<=20b y ampliar la suma de demanda.",
+          "verificacion": {
+            "casos": [
+              {
+                "metodo": "comparar_despacho",
+                "parametros": {
+                  "before": [
+                    [
+                      40,
+                      30
+                    ],
+                    60
+                  ],
+                  "after": 60,
+                  "capacity": [
+                    40,
+                    30,
+                    20
+                  ],
+                  "variable": [
+                    18,
+                    25,
+                    10
+                  ],
+                  "fixed": [
+                    150,
+                    90,
+                    200
+                  ],
+                  "requires": [
+                    [
+                      1,
+                      0
+                    ]
+                  ]
+                },
+                "resultado": {
+                  "antes": 1460,
+                  "despues": 1270,
+                  "diferencia": -190
+                }
+              }
+            ],
+            "evidencia": {
+              "opcion": [
+                "$1.270",
+                "$1.460"
+              ],
+              "solucion": [
+                "$1.270",
+                "$1.460"
+              ]
+            }
+          }
         }
       ]
     },
@@ -247,7 +428,56 @@
               "criterio": "Explica discontinuidad del costo fijo."
             }
           ],
-          "solucionDesarrollada": "min 180y_1 + 100y_2 + 14x_1 + 22x_2 sujeto a x_1 <= 50y_1, x_2 <= 40y_2, x_1 + x_2 >= 65, y_2 <= y_1, x >= 0, y in {0,1}."
+          "solucionDesarrollada": "min 180y_1 + 100y_2 + 14x_1 + 22x_2 sujeto a x_1 <= 50y_1, x_2 <= 40y_2, x_1 + x_2 >= 65, y_2 <= y_1, x >= 0, y in {0,1}.",
+          "verificacion": {
+            "casos": [
+              {
+                "metodo": "despacho",
+                "parametros": {
+                  "capacity": [
+                    50,
+                    40
+                  ],
+                  "variable": [
+                    14,
+                    22
+                  ],
+                  "fixed": [
+                    180,
+                    100
+                  ],
+                  "demand": 65,
+                  "requires": [
+                    [
+                      1,
+                      0
+                    ]
+                  ]
+                },
+                "resultado": {
+                  "x": [
+                    50,
+                    15,
+                    1,
+                    1
+                  ],
+                  "z": 1310
+                }
+              }
+            ],
+            "evidencia": {
+              "opcion": [
+                "x_1 <= 50y_1",
+                "x_2 <= 40y_2",
+                "y_2 <= y_1"
+              ],
+              "solucion": [
+                "x_1 <= 50y_1",
+                "x_2 <= 40y_2",
+                "y_2 <= y_1"
+              ]
+            }
+          }
         },
         {
           "id": "CF-B-2",
@@ -301,7 +531,86 @@
               "criterio": "Señala y_2 = 0.375 en relajación lineal."
             }
           ],
-          "solucionDesarrollada": "C1 se satura en 50 TB ($14<$22) y C2 cubre 15 TB: Z* = 180+100+50(14)+15(22) = $1.310. En relajación lineal y_2=15/40=0.375, subestimando el costo fijo a $37.50."
+          "solucionDesarrollada": "C1 se satura en 50 TB ($14<$22) y C2 cubre 15 TB: Z* = 180+100+50(14)+15(22) = $1.310. En relajación lineal y_2=15/40=0.375, subestimando el costo fijo a $37.50.",
+          "verificacion": {
+            "casos": [
+              {
+                "metodo": "despacho",
+                "parametros": {
+                  "capacity": [
+                    50,
+                    40
+                  ],
+                  "variable": [
+                    14,
+                    22
+                  ],
+                  "fixed": [
+                    180,
+                    100
+                  ],
+                  "demand": 65,
+                  "requires": [
+                    [
+                      1,
+                      0
+                    ]
+                  ]
+                },
+                "resultado": {
+                  "x": [
+                    50,
+                    15,
+                    1,
+                    1
+                  ],
+                  "z": 1310
+                }
+              },
+              {
+                "metodo": "despacho",
+                "parametros": {
+                  "capacity": [
+                    50,
+                    40
+                  ],
+                  "variable": [
+                    14,
+                    22
+                  ],
+                  "fixed": [
+                    180,
+                    100
+                  ],
+                  "demand": 65,
+                  "requires": [
+                    [
+                      1,
+                      0
+                    ]
+                  ],
+                  "relax": true
+                },
+                "resultado": {
+                  "x": [
+                    50,
+                    15,
+                    1,
+                    0.375
+                  ],
+                  "z": 1247.5
+                }
+              }
+            ],
+            "evidencia": {
+              "opcion": [
+                "$1.310"
+              ],
+              "solucion": [
+                "$1.310"
+              ]
+            }
+          }
         },
         {
           "id": "CF-B-3",
@@ -355,7 +664,60 @@
               "criterio": "Explica el ahorro neto de $230."
             }
           ],
-          "solucionDesarrollada": "C1+C2 para 75 TB: 180+100+50(14)+25(22) = $1.530. C1+C3 para 75 TB: 180+220+50(14)+25(8) = $1.300 (ahorro $230)."
+          "solucionDesarrollada": "C1+C2 para 75 TB: 180+100+50(14)+25(22) = $1.530. C1+C3 para 75 TB: 180+220+50(14)+25(8) = $1.300 (ahorro $230).",
+          "verificacion": {
+            "casos": [
+              {
+                "metodo": "comparar_despacho",
+                "parametros": {
+                  "before": [
+                    [
+                      50,
+                      40
+                    ],
+                    75
+                  ],
+                  "after": 75,
+                  "capacity": [
+                    50,
+                    40,
+                    25
+                  ],
+                  "variable": [
+                    14,
+                    22,
+                    8
+                  ],
+                  "fixed": [
+                    180,
+                    100,
+                    220
+                  ],
+                  "requires": [
+                    [
+                      1,
+                      0
+                    ]
+                  ]
+                },
+                "resultado": {
+                  "antes": 1530,
+                  "despues": 1300,
+                  "diferencia": -230
+                }
+              }
+            ],
+            "evidencia": {
+              "opcion": [
+                "$1.300",
+                "$1.530"
+              ],
+              "solucion": [
+                "$1.300",
+                "$1.530"
+              ]
+            }
+          }
         }
       ]
     }

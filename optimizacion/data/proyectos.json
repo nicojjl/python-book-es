@@ -49,7 +49,7 @@
         {
           "criterio": "Interpretación gerencial de cuello de botella",
           "ponderacion": "20%",
-          "completo": "Explica anticipación de stock y uso de horas extra en semana 3.",
+          "completo": "Explica cómo se anticipa stock para cubrir la semana 3 sin horas extra.",
           "parcial": "Descripción superficial de resultados (10%)."
         }
       ],
@@ -57,7 +57,7 @@
         "formulacion": "Define conjuntos I={T1,T2}, T={1,2,3,4}. Variables continuas p_{it}, e_{it}, I_{it} >= 0. Objetivo: min sum_{i,t} (c^{reg}_i p_{it} + c^{ext}_i e_{it} + h_i I_{it}). Balance: I_{it} = I_{i,t-1} + p_{it} + e_{it} - d_{it}. Capacidad regular: sum_i a_i p_{it} <= 180; extra: sum_i a_i e_{it} <= 45.",
         "implementacion": "Carga p1-andescircuits.csv con csv.DictReader y p1-andescircuits.json con json.load. Indexa 24 variables (8 p, 8 e, 8 I) y construye A_eq (8 balances) y A_ub (8 capacidades + cotas de stock final).",
         "validacion": "Comprueba res.status == 0, verifica sum_i a_i p_{it} <= 180 para t=1..4 y confirma I_{T1,4} >= 8, I_{T2,4} >= 5.",
-        "interpretacion": "En semana 3 la demanda sube a 70 T1 + 50 T2 (215 h requeridas > 180 h regulares), por lo que el modelo adelanta producción en semanas 1 y 2 (costo inventario $2.5-$3 < recargo hora extra $8) antes de usar sobretiempo."
+        "interpretacion": "En la semana 3 se requieren 215 horas para fabricar toda la demanda del período. La solución base anticipa producción y obtiene un costo de $7.492,50 sin horas extra. Con 135 horas regulares en semana 3 y recargo extra del 20 %, sigue siendo factible por $7.627,50, también sin horas extra."
       },
       "escenarioNuevo": {
         "titulo": "Escenario de adaptación: mantención programada en semana 3",
@@ -82,6 +82,49 @@
             "feedback": "Incorrecto: el stock acumulado en semanas 1 y 2 compensa la caída de capacidad en semana 3."
           }
         ]
+      },
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "proyecto_p1",
+            "parametros": {},
+            "resultado": {
+              "z": 7492.5,
+              "extra": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "metodo": "proyecto_p1",
+            "parametros": {
+              "capacity_week3": 135,
+              "extra_multiplier": 1.2
+            },
+            "resultado": {
+              "z": 7627.5,
+              "extra": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "135 h",
+            "adelanta"
+          ],
+          "solucion": [
+            "7.492,50",
+            "sin horas extra"
+          ]
+        }
       }
     },
     {
@@ -139,7 +182,7 @@
         "formulacion": "Balance por nodo k: sum_{(i,k) in A} x_{ik} - sum_{(k,j) in A} x_{kj} = -S_k (orígenes), = 0 (hubs H1,H2), = D_k (destinos). Cotas: 0 <= x_{ij} <= u_{ij} para arcos activos.",
         "implementacion": "Filtra arcos con estado == 'activo' del CSV. Crea la matriz de incidencia A_eq donde cada arco (u,v) aporta -1 en fila u y +1 en fila v.",
         "validacion": "Verifica sum S_k = 170 = sum D_k, comprueba x_{ij} <= u_{ij} y calcula manualmente el balance en H1 y H2 (= 0).",
-        "interpretacion": "Aunque existe el arco directo O1->D1 ($11), consolidar vía O1->H1->D1 cuesta $4+$3 = $7/unidad, por lo que el óptimo evita el enlace directo caro mientras H1->D1 tenga capacidad."
+        "interpretacion": "El plan óptimo cuesta $1.390 y mantiene el balance por nodo. O1→H1→D1 cuesta $7 por unidad y puede cubrir las 55 unidades de D1 sin usar el arco directo. Si se corta H1→D1 y D3 sube a 70, la instancia resulta infactible."
       },
       "escenarioNuevo": {
         "titulo": "Escenario de adaptación: corte en H1->D1 y aumento de demanda en D3",
@@ -164,6 +207,41 @@
             "feedback": "Incorrecto: un hub no puede crear unidades inexistentes."
           }
         ]
+      },
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "proyecto_p2",
+            "parametros": {},
+            "resultado": {
+              "z": 1390
+            }
+          },
+          {
+            "metodo": "proyecto_p2",
+            "parametros": {
+              "cut": [
+                "H1",
+                "D1"
+              ],
+              "demand_d3": 70
+            },
+            "resultado": {
+              "estado": "infactible"
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "185",
+            "170",
+            "INFACTIBLE"
+          ],
+          "solucion": [
+            "1.390",
+            "balance"
+          ]
+        }
       }
     },
     {
@@ -221,7 +299,7 @@
         "formulacion": "Variables binarias y_k, x_{kj}, z_{ij} in {0,1}. Asignación: sum_k x_{kj}=1, sum_j x_{kj}<=y_k, x_{kj}=0 si compatible==0. Ruta: grado=1 en cada nodo y cortes DFJ sum_{i,j in S} z_{ij} <= |S|-1.",
         "implementacion": "Usa scipy.optimize.milp con integrality=1 y Bounds(0, 1). Lee matrizDistanciasKm del JSON para la componente de ruta.",
         "validacion": "Confirma status==0, revisa que K2 solo reciba J2 (baja tensión) y traza el ciclo desde nodo 0 hasta volver a 0 verificando que visita los 4 nodos en 1 solo ciclo.",
-        "interpretacion": "Activar K2 cuesta $95 fijos (más barato que K1 $120), pero su falta de certificación en alta tensión obliga a coordinar K1/K3 para J1 y J3."
+        "interpretacion": "La asignación única compatible es K1→J1, K2→J2 y K3→J3, con costo total de $424. Independientemente, una ruta de mínimo recorrido mide 42 km. Reporta dólares y kilómetros por separado, sin sumar magnitudes de unidades distintas."
       },
       "escenarioNuevo": {
         "titulo": "Escenario de adaptación: inhabilitación de cuadrilla y urgencia",
@@ -246,6 +324,42 @@
             "feedback": "Incorrecto: sum_j x_{1,j} <= 1 prohíbe asignar 2 órdenes simultáneas a K1."
           }
         ]
+      },
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "proyecto_p3",
+            "parametros": {},
+            "resultado": {
+              "z": 424,
+              "asignacion": [
+                1,
+                2,
+                3
+              ],
+              "distancia": 42
+            }
+          },
+          {
+            "metodo": "proyecto_p3",
+            "parametros": {
+              "inactive": "K3"
+            },
+            "resultado": {
+              "estado": "infactible"
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "y_3 = 0",
+            "INFACTIBILIDAD"
+          ],
+          "solucion": [
+            "424",
+            "42 km"
+          ]
+        }
       }
     }
   ]

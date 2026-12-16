@@ -154,7 +154,43 @@
         }
       ],
       "respuesta": "a",
-      "solucionDesarrollada": "Al evaluar (0, 0) en 2x_1 + x_2 <= 6 se obtiene 0 <= 6 (verdadero). En cambio, (4, 2) entrega 2(4) + 2 = 10 > 6 (falso). Por tanto, la región factible es el semiplano que contiene al origen, debajo de la recta."
+      "solucionDesarrollada": "Al evaluar (0, 0) en 2x_1 + x_2 <= 6 se obtiene 0 <= 6 (verdadero). En cambio, (4, 2) entrega 2(4) + 2 = 10 > 6 (falso). Por tanto, la región factible es el semiplano que contiene al origen, debajo de la recta.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "comprobar_plan",
+            "parametros": {
+              "a": [
+                [
+                  2,
+                  1
+                ]
+              ],
+              "b": [
+                6
+              ],
+              "x": [
+                4,
+                2
+              ]
+            },
+            "resultado": {
+              "factible": false,
+              "holguras": [
+                -4
+              ]
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "10 > 6"
+          ],
+          "solucion": [
+            "10 > 6"
+          ]
+        }
+      }
     },
     {
       "id": "O0-CAL-01",
@@ -200,7 +236,51 @@
         }
       ],
       "respuesta": "b",
-      "solucionDesarrollada": "Sumando x_1 + x_2 = 5 y 2x_1 - x_2 = 4 se obtiene 3x_1 = 9 -> x_1 = 3. Luego x_2 = 5 - 3 = 2. Evaluando: f(3, 2) = 10(3) + 6(2) = 42."
+      "solucionDesarrollada": "Sumando x_1 + x_2 = 5 y 2x_1 - x_2 = 4 se obtiene 3x_1 = 9 -> x_1 = 3. Luego x_2 = 5 - 3 = 2. Evaluando: f(3, 2) = 10(3) + 6(2) = 42.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "sistema",
+            "parametros": {
+              "a": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  -1
+                ]
+              ],
+              "b": [
+                5,
+                4
+              ],
+              "c": [
+                10,
+                6
+              ]
+            },
+            "resultado": {
+              "x": [
+                3,
+                2
+              ],
+              "z": 42
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "(3, 2)",
+            "42"
+          ],
+          "solucion": [
+            "f(3, 2)",
+            "42"
+          ]
+        }
+      }
     },
     {
       "id": "O0-FOR-01",
@@ -246,7 +326,52 @@
         }
       ],
       "respuesta": "c",
-      "solucionDesarrollada": "1) Capacidad: x_1 + x_2 <= 120. 2) Política de calidad: x_2 >= (1/3)x_1, equivalente a x_1 - 3x_2 <= 0. 3) No negatividad: x_1, x_2 >= 0."
+      "solucionDesarrollada": "1) Capacidad: x_1 + x_2 <= 120. 2) Política de calidad: x_2 >= (1/3)x_1, equivalente a x_1 - 3x_2 <= 0. 3) No negatividad: x_1, x_2 >= 0.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "pl",
+            "parametros": {
+              "c": [
+                1,
+                0
+              ],
+              "a": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  -3
+                ]
+              ],
+              "b": [
+                120,
+                0
+              ],
+              "sense": "max"
+            },
+            "resultado": {
+              "x": [
+                90,
+                30
+              ],
+              "z": 90
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "x_1 <= 3x_2",
+            "120"
+          ],
+          "solucion": [
+            "x_1 - 3x_2 <= 0",
+            "120"
+          ]
+        }
+      }
     },
     {
       "id": "O1-CON-01",
@@ -292,7 +417,10 @@
         }
       ],
       "respuesta": "d",
-      "solucionDesarrollada": "Todo balance de flujo/inventario cumple entrada - salida: I_t = I_{t-1} + p_t - d_t. Además, p_t, d_t e I_t deben medirse en la misma unidad (por ejemplo, convertir pallets a cajas antes de sumar)."
+      "solucionDesarrollada": "Todo balance de flujo/inventario cumple entrada - salida: I_t = I_{t-1} + p_t - d_t. Además, p_t, d_t e I_t deben medirse en la misma unidad (por ejemplo, convertir pallets a cajas antes de sumar).",
+      "verificacion": {
+        "revisionManual": "Corrige unidades simbólicas; el problema no da un factor de conversión."
+      }
     },
     {
       "id": "O1-CAL-01",
@@ -338,7 +466,46 @@
         }
       ],
       "respuesta": "b",
-      "solucionDesarrollada": "I_1 = 10 + 30 - 25 = 15. I_2 = 15 + 15 - 20 = 10. Costo de producción = 4(30 + 15) = 180. Costo de inventario = 1(15 + 10) = 25. Total = $205."
+      "solucionDesarrollada": "I_1 = 10 + 30 - 25 = 15. I_2 = 15 + 15 - 20 = 10. Costo de producción = 4(30 + 15) = 180. Costo de inventario = 1(15 + 10) = 25. Total = $205.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "inventario",
+            "parametros": {
+              "initial": 10,
+              "production": [
+                30,
+                15
+              ],
+              "demand": [
+                25,
+                20
+              ],
+              "unit_cost": 4,
+              "holding": 1
+            },
+            "resultado": {
+              "stock": [
+                15,
+                10
+              ],
+              "z": 205
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "I_1 = 15",
+            "I_2 = 10",
+            "$205"
+          ],
+          "solucion": [
+            "I_1 = 10 + 30 - 25 = 15",
+            "15 + 15 - 20 = 10",
+            "$205"
+          ]
+        }
+      }
     },
     {
       "id": "O1-FOR-01",
@@ -384,7 +551,10 @@
         }
       ],
       "respuesta": "c",
-      "solucionDesarrollada": "Conjunto: S. Parámetros: C_i, c_i, D. Variables: x_i >= 0. Restricciones: 0 <= x_i <= C_i (para todo i in S) y sum_{i in S} x_i >= D. Solo hasta aquí es un CSP; al agregar min Z = sum_{i in S} c_i x_i pasa a ser un COP."
+      "solucionDesarrollada": "Conjunto: S. Parámetros: C_i, c_i, D. Variables: x_i >= 0. Restricciones: 0 <= x_i <= C_i (para todo i in S) y sum_{i in S} x_i >= D. Solo hasta aquí es un CSP; al agregar min Z = sum_{i in S} c_i x_i pasa a ser un COP.",
+      "verificacion": {
+        "revisionManual": "Clasifica CSP frente a COP en un modelo simbólico, sin coeficientes concretos."
+      }
     },
     {
       "id": "O2-CON-01",
@@ -430,7 +600,48 @@
         }
       ],
       "respuesta": "d",
-      "solucionDesarrollada": "La región x_1 + x_2 >= 4 en el primer cuadrante es no acotada, pero al minimizar Z = 3x_1 + 2x_2, las curvas de nivel decrecen hacia el origen. Los vértices son (4, 0) con Z=12 y (0, 4) con Z=8. El mínimo global finito es (0, 4) con Z* = 8."
+      "solucionDesarrollada": "La región x_1 + x_2 >= 4 en el primer cuadrante es no acotada, pero al minimizar Z = 3x_1 + 2x_2, las curvas de nivel decrecen hacia el origen. Los vértices son (4, 0) con Z=12 y (0, 4) con Z=8. El mínimo global finito es (0, 4) con Z* = 8.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "pl",
+            "parametros": {
+              "c": [
+                3,
+                2
+              ],
+              "a": [
+                [
+                  -1,
+                  -1
+                ]
+              ],
+              "b": [
+                -4
+              ],
+              "sense": "min",
+              "integer": []
+            },
+            "resultado": {
+              "estado": "optimo",
+              "x": [
+                0,
+                4
+              ],
+              "z": 8
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "8 en (0, 4)"
+          ],
+          "solucion": [
+            "(0, 4)",
+            "Z* = 8"
+          ]
+        }
+      }
     },
     {
       "id": "O2-CAL-01",
@@ -476,7 +687,54 @@
         }
       ],
       "respuesta": "a",
-      "solucionDesarrollada": "Vértices factibles: (0,0)->0, (5,0)->25, (0,4)->16. Intersección: de x_2 = 10 - 2x_1 en x_1 + 2(10 - 2x_1) = 8 -> -3x_1 = -12 -> x_1 = 4, x_2 = 2. Z(4,2) = 20 + 8 = 28 (óptimo)."
+      "solucionDesarrollada": "Vértices factibles: (0,0)->0, (5,0)->25, (0,4)->16. Intersección: de x_2 = 10 - 2x_1 en x_1 + 2(10 - 2x_1) = 8 -> -3x_1 = -12 -> x_1 = 4, x_2 = 2. Z(4,2) = 20 + 8 = 28 (óptimo).",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "pl",
+            "parametros": {
+              "c": [
+                5,
+                4
+              ],
+              "a": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "b": [
+                10,
+                8
+              ],
+              "sense": "max",
+              "integer": []
+            },
+            "resultado": {
+              "estado": "optimo",
+              "x": [
+                4,
+                2
+              ],
+              "z": 28
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "(4, 2)",
+            "28"
+          ],
+          "solucion": [
+            "Z(4,2)",
+            "28"
+          ]
+        }
+      }
     },
     {
       "id": "O2-FOR-01",
@@ -522,7 +780,61 @@
         }
       ],
       "respuesta": "c",
-      "solucionDesarrollada": "La arista entre (4,2) y (5,0) yace sobre 2x_1 + x_2 = 10. Para que existan óptimos múltiples sobre esa arista, grad Z = (c_1, c_2) debe ser múltiplo positivo de (2, 1), como (6, 3)."
+      "solucionDesarrollada": "La arista entre (4,2) y (5,0) yace sobre 2x_1 + x_2 = 10. Para que existan óptimos múltiples sobre esa arista, grad Z = (c_1, c_2) debe ser múltiplo positivo de (2, 1), como (6, 3).",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "segmento_optimo",
+            "parametros": {
+              "a": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "b": [
+                10,
+                8
+              ],
+              "c": [
+                6,
+                3
+              ],
+              "endpoints": [
+                [
+                  4,
+                  2
+                ],
+                [
+                  5,
+                  0
+                ]
+              ]
+            },
+            "resultado": {
+              "z": 30,
+              "extremos": [
+                30,
+                30
+              ]
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "(6, 3)"
+          ],
+          "solucion": [
+            "(6, 3)",
+            "(4,2)",
+            "(5,0)"
+          ]
+        }
+      }
     },
     {
       "id": "O3-CON-01",
@@ -568,7 +880,53 @@
         }
       ],
       "respuesta": "d",
-      "solucionDesarrollada": "De s_1 - 2x_1 = 8 se tiene s_1 = 8 + 2x_1 >= 0 para todo x_1 >= 0. De s_2 + 3x_1 = 9 se tiene x_1 <= 9/3 = 3. Por tanto sale s_2 y pivotea en a_{21} = 3."
+      "solucionDesarrollada": "De s_1 - 2x_1 = 8 se tiene s_1 = 8 + 2x_1 >= 0 para todo x_1 >= 0. De s_2 + 3x_1 = 9 se tiene x_1 <= 9/3 = 3. Por tanto sale s_2 y pivotea en a_{21} = 3.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "pivote",
+            "parametros": {
+              "a": [
+                [
+                  -2
+                ],
+                [
+                  3
+                ]
+              ],
+              "b": [
+                8,
+                9
+              ],
+              "c": [
+                1
+              ]
+            },
+            "resultado": {
+              "entra": 1,
+              "sale": 2,
+              "x": [
+                3
+              ],
+              "holguras": [
+                14,
+                0
+              ],
+              "z": 3
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "s_2",
+            "9/3 = 3"
+          ],
+          "solucion": [
+            "sale s_2",
+            "9/3 = 3"
+          ]
+        }
+      }
     },
     {
       "id": "O3-CAL-01",
@@ -614,7 +972,59 @@
         }
       ],
       "respuesta": "a",
-      "solucionDesarrollada": "Fila 1 normalizada: x_1 + 0.5x_2 + 0.5s_1 = 4 -> x_1 = 4. Fila 2 - Fila 1': 1.5x_2 - 0.5s_1 + s_2 = 4 -> s_2 = 4. Fila Z + 3*Fila 1': Z - 0.5x_2 + 1.5s_1 = 12 -> Z = 12 (aún puede entrar x_2)."
+      "solucionDesarrollada": "Fila 1 normalizada: x_1 + 0.5x_2 + 0.5s_1 = 4 -> x_1 = 4. Fila 2 - Fila 1': 1.5x_2 - 0.5s_1 + s_2 = 4 -> s_2 = 4. Fila Z + 3*Fila 1': Z - 0.5x_2 + 1.5s_1 = 12 -> Z = 12 (aún puede entrar x_2).",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "pivote",
+            "parametros": {
+              "a": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "b": [
+                8,
+                8
+              ],
+              "c": [
+                3,
+                2
+              ]
+            },
+            "resultado": {
+              "entra": 1,
+              "sale": 1,
+              "x": [
+                4,
+                0
+              ],
+              "holguras": [
+                0,
+                4
+              ],
+              "z": 12
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "x_1 = 4",
+            "s_2 = 4",
+            "Z = 12"
+          ],
+          "solucion": [
+            "x_1 = 4",
+            "s_2 = 4",
+            "Z = 12"
+          ]
+        }
+      }
     },
     {
       "id": "O3-FOR-01",
@@ -660,7 +1070,51 @@
         }
       ],
       "respuesta": "b",
-      "solucionDesarrollada": "Forma estándar: x_1 + x_2 - e_1 = 6, x_1 + s_2 = 4 con x_1, x_2, e_1, s_2 >= 0. Como (0,0) da e_1 = -6 < 0, se introduce una variable artificial a_1 >= 0 en la Fase I para encontrar una base factible inicial."
+      "solucionDesarrollada": "Forma estándar: x_1 + x_2 - e_1 = 6, x_1 + s_2 = 4 con x_1, x_2, e_1, s_2 >= 0. Como (0,0) da e_1 = -6 < 0, se introduce una variable artificial a_1 >= 0 en la Fase I para encontrar una base factible inicial.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "comprobar_plan",
+            "parametros": {
+              "a": [
+                [
+                  -1,
+                  -1
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              "b": [
+                -6,
+                4
+              ],
+              "x": [
+                0,
+                0
+              ]
+            },
+            "resultado": {
+              "factible": false,
+              "holguras": [
+                -6,
+                4
+              ]
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "e_1=-6",
+            "x_1+s_2=4"
+          ],
+          "solucion": [
+            "e_1 = -6",
+            "x_1 + s_2 = 4"
+          ]
+        }
+      }
     },
     {
       "id": "O4-CON-01",
@@ -706,7 +1160,43 @@
         }
       ],
       "respuesta": "d",
-      "solucionDesarrollada": "Con x <= 50y: si y = 0, entonces x <= 0 -> x = 0 (planta cerrada no produce). Si y = 1, entonces x <= 50 (planta abierta con capacidad 50)."
+      "solucionDesarrollada": "Con x <= 50y: si y = 0, entonces x <= 0 -> x = 0 (planta cerrada no produce). Si y = 1, entonces x <= 50 (planta abierta con capacidad 50).",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "comprobar_plan",
+            "parametros": {
+              "a": [
+                [
+                  1,
+                  -50
+                ]
+              ],
+              "b": [
+                0
+              ],
+              "x": [
+                30,
+                0
+              ]
+            },
+            "resultado": {
+              "factible": false,
+              "holguras": [
+                -30
+              ]
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "x <= 50y"
+          ],
+          "solucion": [
+            "x <= 50y"
+          ]
+        }
+      }
     },
     {
       "id": "O4-CAL-01",
@@ -752,7 +1242,57 @@
         }
       ],
       "respuesta": "a",
-      "solucionDesarrollada": "(2,2): 2(2)+3(2)=10>9 (infactible). (2,1): 2(2)+3(1)=7<=9 y 3(2)+1=7<=8 -> Z=11. (1,2): 2+6=8<=9 y 3+2=5<=8 -> Z=10. (0,3): 9<=9, 3<=8 -> Z=9. Óptimo entero: (2, 1), Z* = 11."
+      "solucionDesarrollada": "(2,2): 2(2)+3(2)=10>9 (infactible). (2,1): 2(2)+3(1)=7<=9 y 3(2)+1=7<=8 -> Z=11. (1,2): 2+6=8<=9 y 3+2=5<=8 -> Z=10. (0,3): 9<=9, 3<=8 -> Z=9. Óptimo entero: (2, 1), Z* = 11.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "pl",
+            "parametros": {
+              "c": [
+                4,
+                3
+              ],
+              "a": [
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  1
+                ]
+              ],
+              "b": [
+                9,
+                8
+              ],
+              "sense": "max",
+              "integer": [
+                1,
+                1
+              ]
+            },
+            "resultado": {
+              "estado": "optimo",
+              "x": [
+                2,
+                1
+              ],
+              "z": 11
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "(2, 1)",
+            "11"
+          ],
+          "solucion": [
+            "(2, 1)",
+            "11"
+          ]
+        }
+      }
     },
     {
       "id": "O4-FOR-01",
@@ -798,7 +1338,81 @@
         }
       ],
       "respuesta": "b",
-      "solucionDesarrollada": "(1) A lo más 2: y_1 + y_2 + y_3 <= 2. (2) Exclusión mutua: y_1 + y_2 <= 1. (3) Implicación y_3 -> y_1: y_3 <= y_1 (si y_3=1 entonces y_1=1; si y_3=0 entonces y_1 puede ser 0 o 1)."
+      "solucionDesarrollada": "(1) A lo más 2: y_1 + y_2 + y_3 <= 2. (2) Exclusión mutua: y_1 + y_2 <= 1. (3) Implicación y_3 -> y_1: y_3 <= y_1 (si y_3=1 entonces y_1=1; si y_3=0 entonces y_1 puede ser 0 o 1).",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "pl",
+            "parametros": {
+              "c": [
+                0,
+                0,
+                1
+              ],
+              "a": [
+                [
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  0
+                ],
+                [
+                  -1,
+                  0,
+                  1
+                ]
+              ],
+              "b": [
+                2,
+                1,
+                0
+              ],
+              "sense": "max",
+              "bounds": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  1
+                ]
+              ],
+              "integer": [
+                1,
+                1,
+                1
+              ]
+            },
+            "resultado": {
+              "x": [
+                1,
+                0,
+                1
+              ],
+              "z": 1
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "y_3 <= y_1",
+            "y_1+y_2 <= 1"
+          ],
+          "solucion": [
+            "y_3 <= y_1",
+            "y_1 + y_2 <= 1"
+          ]
+        }
+      }
     },
     {
       "id": "O5-CON-01",
@@ -844,7 +1458,34 @@
         }
       ],
       "respuesta": "c",
-      "solucionDesarrollada": "Solo se poda un nodo en maximización cuando (1) es infactible, (2) su relajación ya es entera, o (3) Z_RL <= Z_inc (o floor(Z_RL) <= Z_inc si c es entero). Como 41.5 > 39, N4 debe ramificarse."
+      "solucionDesarrollada": "Solo se poda un nodo en maximización cuando (1) es infactible, (2) su relajación ya es entera, o (3) Z_RL <= Z_inc (o floor(Z_RL) <= Z_inc si c es entero). Como 41.5 > 39, N4 debe ramificarse.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "poda",
+            "parametros": {
+              "sense": "max",
+              "incumbent": 39,
+              "bounds": [
+                41.5
+              ],
+              "integer_values": []
+            },
+            "resultado": {
+              "incumbente": 39,
+              "podados": []
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "41.5 > 39"
+          ],
+          "solucion": [
+            "41.5 > 39"
+          ]
+        }
+      }
     },
     {
       "id": "O5-CAL-01",
@@ -890,7 +1531,38 @@
         }
       ],
       "respuesta": "a",
-      "solucionDesarrollada": "En minimización, Z_RL es cota inferior. Para N5, todo entero tiene Z >= 25.2 > 24. Para N6, todo entero tiene Z >= 24.0 = Z_inc. Ningún nodo activo puede mejorar Z_inc = 24; el algoritmo termina con optimalidad certificada."
+      "solucionDesarrollada": "En minimización, Z_RL es cota inferior. Para N5, todo entero tiene Z >= 25.2 > 24. Para N6, todo entero tiene Z >= 24.0 = Z_inc. Ningún nodo activo puede mejorar Z_inc = 24; el algoritmo termina con optimalidad certificada.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "poda",
+            "parametros": {
+              "sense": "min",
+              "incumbent": 24,
+              "bounds": [
+                25.2,
+                24
+              ],
+              "integer_values": []
+            },
+            "resultado": {
+              "incumbente": 24,
+              "podados": [
+                0,
+                1
+              ]
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Z* = 24"
+          ],
+          "solucion": [
+            "Z_inc = 24"
+          ]
+        }
+      }
     },
     {
       "id": "O5-FOR-01",
@@ -936,7 +1608,31 @@
         }
       ],
       "respuesta": "b",
-      "solucionDesarrollada": "Al ramificar sobre x_2 = 3.6, las cotas enteras son x_2 <= 3 y x_2 >= 4. Estas dos desigualdades son disjuntas y cubren el 100% de los valores enteros posibles de x_2."
+      "solucionDesarrollada": "Al ramificar sobre x_2 = 3.6, las cotas enteras son x_2 <= 3 y x_2 >= 4. Estas dos desigualdades son disjuntas y cubren el 100% de los valores enteros posibles de x_2.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "particion",
+            "parametros": {
+              "value": 3.6
+            },
+            "resultado": {
+              "inferior": 3,
+              "superior": 4
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "x_2 <= 3",
+            "x_2 >= 4"
+          ],
+          "solucion": [
+            "x_2 <= 3",
+            "x_2 >= 4"
+          ]
+        }
+      }
     },
     {
       "id": "O6-CON-01",
@@ -982,7 +1678,51 @@
         }
       ],
       "respuesta": "c",
-      "solucionDesarrollada": "1) s_1=2 elimina 2 de D(s_2) y D(s_3): D(s_2)={1}, D(s_3)={1,3}. 2) Al quedar D(s_2)={1} (singleton), se propaga s_2=1 y se elimina 1 de D(s_3), quedando D(s_3)={3}."
+      "solucionDesarrollada": "1) s_1=2 elimina 2 de D(s_2) y D(s_3): D(s_2)={1}, D(s_3)={1,3}. 2) Al quedar D(s_2)={1} (singleton), se propaga s_2=1 y se elimina 1 de D(s_3), por lo que s_3=3.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "horarios",
+            "parametros": {
+              "domains": [
+                [
+                  2
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "different": true
+            },
+            "resultado": {
+              "admisibles": [
+                [
+                  2,
+                  1,
+                  3
+                ]
+              ]
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "s_1=2",
+            "queda en 1",
+            "queda el 3"
+          ],
+          "solucion": [
+            "s_2=1",
+            "s_3=3"
+          ]
+        }
+      }
     },
     {
       "id": "O6-CAL-01",
@@ -1028,7 +1768,70 @@
         }
       ],
       "respuesta": "d",
-      "solucionDesarrollada": "Dominios iniciales: {0,1,2,3}. Como t_B != 2, D(t_B)={0,1,3}. Por precedencia t_B >= t_A + 2 >= 2, se eliminan 0 y 1 de D(t_B), quedando D(t_B)={3}. Con t_A in {0,1} y t_B = 3 se cumple t_B >= t_A + 2. Makespan = 3 + 3 = 6h."
+      "solucionDesarrollada": "Dominios iniciales: {0,1,2,3}. Como t_B != 2, D(t_B)={0,1,3}. Por precedencia t_B >= t_A + 2 >= 2, se eliminan 0 y 1 de D(t_B), quedando D(t_B)={3}. Con t_A in {0,1} y t_B = 3 se cumple t_B >= t_A + 2. Makespan = 3 + 3 = 6h.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "horarios",
+            "parametros": {
+              "domains": [
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "precedences": [
+                [
+                  0,
+                  1,
+                  2
+                ]
+              ],
+              "excluded": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "duration": [
+                2,
+                3
+              ]
+            },
+            "resultado": {
+              "admisibles": [
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  3
+                ]
+              ],
+              "z": 6
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "6 h",
+            "t_B=3"
+          ],
+          "solucion": [
+            "6h",
+            "t_B = 3"
+          ]
+        }
+      }
     },
     {
       "id": "O6-FOR-01",
@@ -1074,7 +1877,40 @@
         }
       ],
       "respuesta": "b",
-      "solucionDesarrollada": "La restricción global NoOverlap({(s_1, 2), (s_2, 3)}) equivale a la disyunción (s_1 + 2 <= s_2) OR (s_2 + 3 <= s_1)."
+      "solucionDesarrollada": "La restricción global NoOverlap({(s_1, 2), (s_2, 3)}) equivale a la disyunción (s_1 + 2 <= s_2) OR (s_2 + 3 <= s_1).",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "no_solape",
+            "parametros": {
+              "domain": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ],
+              "durations": [
+                2,
+                3
+              ]
+            },
+            "resultado": {
+              "pares": 9
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "s_1 + 2 <= s_2",
+            "s_2 + 3 <= s_1"
+          ],
+          "solucion": [
+            "s_1 + 2 <= s_2",
+            "s_2 + 3 <= s_1"
+          ]
+        }
+      }
     },
     {
       "id": "O7-CON-01",
@@ -1120,7 +1956,45 @@
         }
       ],
       "respuesta": "c",
-      "solucionDesarrollada": "Si sum_i sum_j x_ij = sum S_i = 120 y a la vez sum_j sum_i x_ij = sum D_j = 95, el sistema lineal no tiene solución. Con oferta excedente, se modela sum_j x_ij <= S_i y sum_i x_ij = D_j (o se agrega un destino ficticio de holgura con costo 0)."
+      "solucionDesarrollada": "Si sum_i sum_j x_ij = sum S_i = 120 y a la vez sum_j sum_i x_ij = sum D_j = 95, el sistema lineal no tiene solución. Con oferta excedente, se modela sum_j x_ij <= S_i y sum_i x_ij = D_j (o se agrega un destino ficticio de holgura con costo 0).",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "pl",
+            "parametros": {
+              "c": [
+                0
+              ],
+              "eq": [
+                [
+                  1
+                ],
+                [
+                  1
+                ]
+              ],
+              "rhs": [
+                120,
+                95
+              ]
+            },
+            "resultado": {
+              "estado": "infactible"
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "120",
+            "95"
+          ],
+          "solucion": [
+            "120",
+            "95",
+            "no tiene solución"
+          ]
+        }
+      }
     },
     {
       "id": "O7-CAL-01",
@@ -1166,7 +2040,58 @@
         }
       ],
       "respuesta": "d",
-      "solucionDesarrollada": "Al prohibir P1->C2 (x_{12}=0), la demanda de C2 (35) depende íntegramente de P2, cuya oferta es 30. Como x_{22} <= 30 < 35, la instancia es infactible."
+      "solucionDesarrollada": "Al prohibir P1->C2 (x_{12}=0), la demanda de C2 (35) depende íntegramente de P2, cuya oferta es 30. Como x_{22} <= 30 < 35, la instancia es infactible.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "transporte",
+            "parametros": {
+              "supply": [
+                40,
+                30
+              ],
+              "demand": [
+                35,
+                35
+              ],
+              "costs": [
+                [
+                  4,
+                  7
+                ],
+                [
+                  5,
+                  3
+                ]
+              ],
+              "caps": [
+                [
+                  null,
+                  0
+                ],
+                [
+                  null,
+                  null
+                ]
+              ]
+            },
+            "resultado": {
+              "estado": "infactible"
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "35",
+            "30"
+          ],
+          "solucion": [
+            "35",
+            "30",
+            "infactible"
+          ]
+        }
+      }
     },
     {
       "id": "O7-FOR-01",
@@ -1212,7 +2137,57 @@
         }
       ],
       "respuesta": "a",
-      "solucionDesarrollada": "Cotas de arco: 0 <= x_{11} <= 30, x_{21} = 0, x_{12} >= 0, x_{22} >= 0. Al comprobar factibilidad de T1: x_{11} + x_{21} <= 30 < 45, lo que evidencia que se necesita ampliar la capacidad de B1->T1 o habilitar B2->T1."
+      "solucionDesarrollada": "Cotas de arco: 0 <= x_{11} <= 30, x_{21} = 0, x_{12} >= 0, x_{22} >= 0. Al comprobar factibilidad de T1: x_{11} + x_{21} <= 30 < 45, lo que evidencia que se necesita ampliar la capacidad de B1->T1 o habilitar B2->T1.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "transporte",
+            "parametros": {
+              "supply": [
+                50,
+                40
+              ],
+              "demand": [
+                45,
+                45
+              ],
+              "costs": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "caps": [
+                [
+                  30,
+                  null
+                ],
+                [
+                  0,
+                  null
+                ]
+              ]
+            },
+            "resultado": {
+              "estado": "infactible"
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "x_{11} <= 30",
+            "x_{21} = 0"
+          ],
+          "solucion": [
+            "x_{11} <= 30",
+            "x_{21} = 0"
+          ]
+        }
+      }
     },
     {
       "id": "O8-CON-01",
@@ -1258,7 +2233,10 @@
         }
       ],
       "respuesta": "c",
-      "solucionDesarrollada": "Con variables x_{ij} >= 0, la suma de términos positivos igualada a cero obliga a x = 0 en todos los arcos. La conservación de flujo en un nodo intermedio puro es: sum entra - sum sale = 0."
+      "solucionDesarrollada": "Con variables x_{ij} >= 0, la suma de términos positivos igualada a cero obliga a x = 0 en todos los arcos. La conservación de flujo en un nodo intermedio puro es: sum entra - sum sale = 0.",
+      "verificacion": {
+        "revisionManual": "Interpreta la incidencia simbólica de una red sin datos de flujo."
+      }
     },
     {
       "id": "O8-CAL-01",
@@ -1304,7 +2282,58 @@
         }
       ],
       "respuesta": "d",
-      "solucionDesarrollada": "Costo vía H1 = 4 + 3 = $7/Gbps <= $9/Gbps (directo). Como la capacidad de O1->H1->D1 es 80 Gbps >= 60 Gbps, conviene enrutar el 100% por H1 con costo mínimo = 60 * 7 = $420."
+      "solucionDesarrollada": "Costo vía H1 = 4 + 3 = $7/Gbps <= $9/Gbps (directo). Como la capacidad de O1->H1->D1 es 80 Gbps >= 60 Gbps, conviene enrutar el 100% por H1 con costo mínimo = 60 * 7 = $420.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "pl",
+            "parametros": {
+              "c": [
+                9,
+                7
+              ],
+              "a": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  -1,
+                  -1
+                ]
+              ],
+              "b": [
+                25,
+                80,
+                -60
+              ],
+              "sense": "min",
+              "integer": []
+            },
+            "resultado": {
+              "estado": "optimo",
+              "x": [
+                0,
+                60
+              ],
+              "z": 420
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "60 por H1",
+            "$420"
+          ],
+          "solucion": [
+            "$420"
+          ]
+        }
+      }
     },
     {
       "id": "O8-FOR-01",
@@ -1350,7 +2379,65 @@
         }
       ],
       "respuesta": "a",
-      "solucionDesarrollada": "Balance en H1 (flujo neto entrante = demanda del nodo): x_{O1,H1} - x_{H1,D1} - x_{H1,D2} = 10. Balance global: 50 (O1) = 10 (H1) + 20 (D1) + 20 (D2)."
+      "solucionDesarrollada": "Balance en H1 (flujo neto entrante = demanda del nodo): x_{O1,H1} - x_{H1,D1} - x_{H1,D2} = 10. Balance global: 50 (O1) = 10 (H1) + 20 (D1) + 20 (D2).",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "pl",
+            "parametros": {
+              "c": [
+                0,
+                0,
+                0
+              ],
+              "eq": [
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  -1,
+                  -1
+                ]
+              ],
+              "rhs": [
+                50,
+                20,
+                20,
+                10
+              ]
+            },
+            "resultado": {
+              "x": [
+                50,
+                20,
+                20
+              ],
+              "estado": "optimo"
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "=10"
+          ],
+          "solucion": [
+            "= 10"
+          ]
+        }
+      }
     },
     {
       "id": "O9-CON-01",
@@ -1396,7 +2483,46 @@
         }
       ],
       "respuesta": "b",
-      "solucionDesarrollada": "Permutación 1 (miope para A): A->T1 ($10) + B->T2 ($30) = $40. Permutación 2 (óptimo global): A->T2 ($18) + B->T1 ($12) = $30."
+      "solucionDesarrollada": "Permutación 1 (miope para A): A->T1 ($10) + B->T2 ($30) = $40. Permutación 2 (óptimo global): A->T2 ($18) + B->T1 ($12) = $30.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "asignacion",
+            "parametros": {
+              "costs": [
+                [
+                  10,
+                  18
+                ],
+                [
+                  12,
+                  30
+                ]
+              ]
+            },
+            "resultado": {
+              "asignacion": [
+                2,
+                1
+              ],
+              "z": 30,
+              "optimos": 1
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "A→T2",
+            "B→T1",
+            "$30"
+          ],
+          "solucion": [
+            "A->T2",
+            "B->T1",
+            "$30"
+          ]
+        }
+      }
     },
     {
       "id": "O9-CAL-01",
@@ -1442,7 +2568,56 @@
         }
       ],
       "respuesta": "d",
-      "solucionDesarrollada": "Permutaciones sin B->2: (A1,B3,C2)=8+11+10=29; (A2,B1,C3)=12+7+9=28; (A3,B1,C2)=15+7+10=32; (A2,B3,C1)=12+11+14=37. Óptimo global: A->2, B->1, C->3 con Z* = $28."
+      "solucionDesarrollada": "Permutaciones sin B->2: (A1,B3,C2)=8+11+10=29; (A2,B1,C3)=12+7+9=28; (A3,B1,C2)=15+7+10=32; (A2,B3,C1)=12+11+14=37. Óptimo global: A->2, B->1, C->3 con Z* = $28.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "asignacion",
+            "parametros": {
+              "costs": [
+                [
+                  8,
+                  12,
+                  15
+                ],
+                [
+                  7,
+                  null,
+                  11
+                ],
+                [
+                  14,
+                  10,
+                  9
+                ]
+              ]
+            },
+            "resultado": {
+              "asignacion": [
+                2,
+                1,
+                3
+              ],
+              "z": 28,
+              "optimos": 1
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "A→2",
+            "B→1",
+            "C→3",
+            "$28"
+          ],
+          "solucion": [
+            "A->2",
+            "B->1",
+            "C->3",
+            "$28"
+          ]
+        }
+      }
     },
     {
       "id": "O9-FOR-01",
@@ -1488,7 +2663,10 @@
         }
       ],
       "respuesta": "a",
-      "solucionDesarrollada": "Variables x_{ij} in {0,1}. Restricciones de capacidad por técnico: sum_{j=1}^3 x_{ij} <= 1 (i=1..4). Restricciones de cobertura por tarea: sum_{i=1}^4 x_{ij} = 1 (j=1..3)."
+      "solucionDesarrollada": "Variables x_{ij} in {0,1}. Restricciones de capacidad por técnico: sum_{j=1}^3 x_{ij} <= 1 (i=1..4). Restricciones de cobertura por tarea: sum_{i=1}^4 x_{ij} = 1 (j=1..3).",
+      "verificacion": {
+        "revisionManual": "Formula cardinalidades en una asignación rectangular sin matriz de costos."
+      }
     },
     {
       "id": "O10-CON-01",
@@ -1534,7 +2712,10 @@
         }
       ],
       "respuesta": "b",
-      "solucionDesarrollada": "Las restricciones de grado solo garantizan una permutación (unión de ciclos disjuntos). Para forzar un único ciclo hamiltoniano se requiere eliminar subciclos como S={1,2} agregando x_{12} + x_{21} <= 1."
+      "solucionDesarrollada": "Las restricciones de grado solo garantizan una permutación (unión de ciclos disjuntos). Para forzar un único ciclo hamiltoniano se requiere eliminar subciclos como S={1,2} agregando x_{12} + x_{21} <= 1.",
+      "verificacion": {
+        "revisionManual": "Identifica componentes de un conjunto de arcos, sin matriz de costos."
+      }
     },
     {
       "id": "O10-CAL-01",
@@ -1580,7 +2761,32 @@
         }
       ],
       "respuesta": "c",
-      "solucionDesarrollada": "1) Un tour válido (costo 12) entrega una cota superior. 2) La relajación de asignación (costo 11) entrega una cota inferior. 3) Al agregar x_{12}+x_{21} <= 1 y re-resolver, si el nuevo mínimo relajado es >= 12, queda demostrada la optimalidad de 12."
+      "solucionDesarrollada": "1) Un tour válido (costo 12) entrega una cota superior. 2) La relajación de asignación (costo 11) entrega una cota inferior. 3) Al agregar x_{12}+x_{21} <= 1 y re-resolver, si el nuevo mínimo relajado es >= 12, queda demostrada la optimalidad de 12.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "cotas",
+            "parametros": {
+              "lower": 11,
+              "upper": 12
+            },
+            "resultado": {
+              "brecha": 1,
+              "optimo_certificado": false
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "11 es cota inferior",
+            "12 superior"
+          ],
+          "solucion": [
+            "costo 12",
+            "costo 11"
+          ]
+        }
+      }
     },
     {
       "id": "O10-FOR-01",
@@ -1626,7 +2832,30 @@
         }
       ],
       "respuesta": "a",
-      "solucionDesarrollada": "La desigualdad DFJ para S = {2, 4, 5} es sum_{i,j in S, i != j} x_{ij} <= |S| - 1 = 2. Esto impide cualquier ciclo cerrado contenido únicamente en {2, 4, 5}."
+      "solucionDesarrollada": "La desigualdad DFJ para S = {2, 4, 5} es sum_{i,j in S, i != j} x_{ij} <= |S| - 1 = 2. Esto impide cualquier ciclo cerrado contenido únicamente en {2, 4, 5}.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "dfj",
+            "parametros": {
+              "size": 3
+            },
+            "resultado": {
+              "limite": 2
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "<= 2"
+          ],
+          "solucion": [
+            "<= ",
+            "S",
+            " - 1 = 2"
+          ]
+        }
+      }
     },
     {
       "id": "O11-CON-01",
@@ -1672,7 +2901,10 @@
         }
       ],
       "respuesta": "b",
-      "solucionDesarrollada": "El estado 'factible sin optimalidad certificada' significa que el solver halló al menos una solución entera que cumple todas las restricciones (cota primal = 140), pero expiró el presupuesto antes de demostrar que no existe otra mejor."
+      "solucionDesarrollada": "El estado 'factible sin optimalidad certificada' significa que el solver halló al menos una solución entera que cumple todas las restricciones (cota primal = 140), pero expiró el presupuesto antes de demostrar que no existe otra mejor.",
+      "verificacion": {
+        "revisionManual": "Interpreta el estado de un solver y una incumbente, sin modelo ni cota conocidos."
+      }
     },
     {
       "id": "O11-CAL-01",
@@ -1718,7 +2950,54 @@
         }
       ],
       "respuesta": "c",
-      "solucionDesarrollada": "Chequeo independiente: (1) 2 + 3 = 5 <= 5 (cumple, holgura 0). (2) 4(2) + 2(3) = 14 > 13 (viola por 1 unidad). Por tanto la salida del script no es válida para el problema real y debe revisarse el código de ensamblaje de la matriz A."
+      "solucionDesarrollada": "Chequeo independiente: (1) 2 + 3 = 5 <= 5 (cumple, holgura 0). (2) 4(2) + 2(3) = 14 > 13 (viola por 1 unidad). Por tanto la salida del script no es válida para el problema real y debe revisarse el código de ensamblaje de la matriz A.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "comprobar_plan",
+            "parametros": {
+              "c": [
+                10,
+                15
+              ],
+              "a": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "b": [
+                5,
+                13
+              ],
+              "x": [
+                2,
+                3
+              ]
+            },
+            "resultado": {
+              "factible": false,
+              "holguras": [
+                0,
+                -1
+              ],
+              "z": 65
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "14 > 13"
+          ],
+          "solucion": [
+            "14 > 13"
+          ]
+        }
+      }
     },
     {
       "id": "O11-FOR-01",
@@ -1764,7 +3043,56 @@
         }
       ],
       "respuesta": "d",
-      "solucionDesarrollada": "1) Objetivo: max(3x_1+4x_2) <-> min(-3x_1-4x_2) -> c = [-3, -4]. 2) Restricción: 2x_1+5x_2 >= 20 <-> -2x_1-5x_2 <= -20 -> A_ub = [[-2, -5]], b_ub = [-20]."
+      "solucionDesarrollada": "1) Objetivo: max(3x_1+4x_2) <-> min(-3x_1-4x_2) -> c = [-3, -4]. 2) Restricción: 2x_1+5x_2 >= 20 <-> -2x_1-5x_2 <= -20 -> A_ub = [[-2, -5]], b_ub = [-20].",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "signos_linprog",
+            "parametros": {
+              "c": [
+                3,
+                4
+              ],
+              "a": [
+                [
+                  2,
+                  5
+                ]
+              ],
+              "b": [
+                20
+              ]
+            },
+            "resultado": {
+              "c": [
+                -3,
+                -4
+              ],
+              "a": [
+                [
+                  -2,
+                  -5
+                ]
+              ],
+              "b": [
+                -20
+              ]
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "[-3,-4]",
+            "[[-2,-5]]",
+            "[-20]"
+          ],
+          "solucion": [
+            "[-3,-4]",
+            "[[-2,-5]]",
+            "[-20]"
+          ]
+        }
+      }
     },
     {
       "id": "O12-CON-01",
@@ -1810,7 +3138,10 @@
         }
       ],
       "respuesta": "b",
-      "solucionDesarrollada": "Los $500 de pintura de hace 2 años son un costo hundido (constante independiente de las variables de decisión). Incluirlo en Z no cambia x* pero confunde el presupuesto operativo real; en una defensa técnica debe excluirse y explicitarse."
+      "solucionDesarrollada": "Los $500 de pintura de hace 2 años son un costo hundido (constante independiente de las variables de decisión). Incluirlo en Z no cambia x* pero confunde el presupuesto operativo real; en una defensa técnica debe excluirse y explicitarse.",
+      "verificacion": {
+        "revisionManual": "Clasifica un costo hundido sin comparar planes ni resolver un objetivo concreto."
+      }
     },
     {
       "id": "O12-CAL-01",
@@ -1856,7 +3187,48 @@
         }
       ],
       "respuesta": "c",
-      "solucionDesarrollada": "Para D=30: x_1=30, x_2=0 -> Z=$600 (holgura Nodo 1 = 0, holgura Nodo 2 = 30). Para D=40: x_1=30, x_2=10 -> Z=600+350=$950. El aumento de $350 refleja el costo marginal de $35/kW del Nodo 2 una vez saturado el Nodo 1."
+      "solucionDesarrollada": "Para D=30: x_1=30, x_2=0 -> Z=$600 (holgura Nodo 1 = 0, holgura Nodo 2 = 30). Para D=40: x_1=30, x_2=10 -> Z=600+350=$950. El aumento de $350 refleja el costo marginal de $35/kW del Nodo 2 una vez saturado el Nodo 1.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "comparar_despacho",
+            "parametros": {
+              "before": [
+                [
+                  30,
+                  30
+                ],
+                30
+              ],
+              "after": 40,
+              "capacity": [
+                30,
+                30
+              ],
+              "variable": [
+                20,
+                35
+              ]
+            },
+            "resultado": {
+              "antes": 600,
+              "despues": 950,
+              "diferencia": 350
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "$350",
+            "Nodo 1 se satura"
+          ],
+          "solucion": [
+            "$600",
+            "$950",
+            "$350"
+          ]
+        }
+      }
     },
     {
       "id": "O12-FOR-01",
@@ -1902,7 +3274,10 @@
         }
       ],
       "respuesta": "d",
-      "solucionDesarrollada": "Defensa en 4 pilares: (1) Dominio: x_i >= 0 continuos en A; x_i >= 0 e y_i in {0,1} en B. (2) Restricciones: demanda y x_i <= C_i y_i en B. (3) Método: PL (Simplex) para A, MILP (Branch & Bound) para B. (4) Límites: A minimiza gasto bajo operación normal; B cuantifica la prima por tolerar falla de 1 generador."
+      "solucionDesarrollada": "Defensa en 4 pilares: (1) Dominio: x_i >= 0 continuos en A; x_i >= 0 e y_i in {0,1} en B. (2) Restricciones: demanda y x_i <= C_i y_i en B. (3) Método: PL (Simplex) para A, MILP (Branch & Bound) para B. (4) Límites: A minimiza gasto bajo operación normal; B cuantifica la prima por tolerar falla de 1 generador.",
+      "verificacion": {
+        "revisionManual": "Compara dominios y requisitos de dos políticas sin una instancia numérica."
+      }
     }
   ]
 }
