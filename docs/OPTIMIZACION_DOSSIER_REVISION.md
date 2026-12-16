@@ -33,71 +33,71 @@ El banco y los controles mezclan sus alternativas por intento. El verificador nu
 
 ### O0 · Nivelación: Álgebra Lineal y Estructuras en Python
 
-- `#opt-o0-1` · Resolver un sistema de 3 ecuaciones lineales mediante operaciones elementales de fila identificando variables básicas y libres. Práctica `O0-CAL-01`. Evaluaciones del módulo Formativa.
-- `#opt-o0-2` · Evaluar factibilidad de un punto frente a un conjunto de desigualdades lineales y representar una red dirigida como diccionario de adyacencia. Práctica `O0-FOR-01`. Evaluaciones del módulo Formativa.
+- `#opt-o0-1` · Dado un sistema de dos ecuaciones lineales con solución única, obtén el punto de intersección mediante eliminación. Para comprobarlo, comprueba el par en ambas ecuaciones. Práctica `O0-CAL-01`. Evaluaciones del módulo Formativa.
+- `#opt-o0-2` · Dada una desigualdad lineal y un vector de tráfico, determina qué semiplano cumple la cota. Para comprobarlo, justifica el sentido de la desigualdad y verifica el vector por sustitución. Práctica `O0-FOR-01`. Evaluaciones del módulo Formativa.
 
 ### O1 · Fundamentos de Modelamiento Matemático
 
-- `#opt-o1-1` · Distinguir parámetros de entrada, variables de decisión, restricciones y función objetivo en un enunciado de ruteo o manufactura. Práctica `O1-CON-01`. Evaluaciones del módulo C1, C2.
-- `#opt-o1-2` · Clasificar y formular un problema de asignación de frecuencias o turnos como CSP y extenderlo a COP agregando una métrica objetivo. Práctica `O1-FOR-01`. Evaluaciones del módulo C1, C2.
-- `#opt-o1-3` · Identificar soluciones infactibles, factibles subóptimas, óptimos locales y globales sobre un dominio dado. Práctica `O1-CAL-01`. Evaluaciones del módulo C1, C2.
+- `#opt-o1-1` · Dado un encargo de producción con dos recursos, formula el objetivo y las restricciones de capacidad. Para comprobarlo, declara las unidades y asigna cada coeficiente al recurso y producto correctos. Práctica `O1-CON-01`. Evaluaciones del módulo C1, C2.
+- `#opt-o1-2` · Dado un problema de reparto con y sin costos eléctricos, clasifica ambos modelos como CSP o COP. Para comprobarlo, identifica las restricciones que se conservan y escribe el objetivo que los distingue. Práctica `O1-FOR-01`. Evaluaciones del módulo C1, C2.
+- `#opt-o1-3` · Dado un modelo lineal y un plan candidato, determina si el plan es factible antes de compararlo. Para comprobarlo, comprueba todas las cotas, calcula sus holguras y evita declarar optimalidad a partir de un solo plan. Práctica `O1-CAL-01`. Evaluaciones del módulo C1, C2.
 
 ### O2 · Programación lineal y método gráfico
 
-- `#opt-o2-1` · Construir la región factible y hallar el óptimo Práctica `O2-CAL-01`. Evaluaciones del módulo C2, C3.
-- `#opt-o2-2` · Distinguir los cuatro regímenes geométricos Práctica `O2-FOR-01`. Evaluaciones del módulo C2, C3.
-- `#opt-o2-3` · Comparar dos objetivos sobre una región no acotada Práctica `O2-CON-01`. Evaluaciones del módulo C2, C3.
+- `#opt-o2-1` · Dado un PL de dos variables y dos recursos, obtén los vértices factibles y el máximo. Para comprobarlo, comprueba los cuatro vértices y el valor objetivo en cada uno. Práctica `O2-CAL-01`. Evaluaciones del módulo C2, C3.
+- `#opt-o2-2` · Dada una región factible y un cambio en el objetivo, determina qué puntos maximizan la función sobre una arista. Para comprobarlo, justifica que ambos extremos y todas sus combinaciones tienen el mismo valor. Práctica `O2-FOR-01`. Evaluaciones del módulo C2, C3.
+- `#opt-o2-3` · Dada una región no acotada con una demanda mínima, determina si un objetivo de costo tiene mínimo finito. Para comprobarlo, exhibe un plan factible y una cota inferior que alcance ese plan. Práctica `O2-CON-01`. Evaluaciones del módulo C2, C3.
 
 ### O3 · Método simplex
 
-- `#opt-o3-1` · Relacionar pivotes simplex con vértices Práctica `O3-CAL-01`. Evaluaciones del módulo C3.
-- `#opt-o3-2` · Resolver un modelo de tres variables e interpretar la parada Práctica `O3-CON-01`. Evaluaciones del módulo C3.
+- `#opt-o3-1` · Dada una tabla inicial de Simplex con variables de holgura, ejecuta el primer pivote. Para comprobarlo, identifica entrada, salida, nueva base y valor objetivo. Práctica `O3-CAL-01`. Evaluaciones del módulo C3.
+- `#opt-o3-2` · Dada una tabla de maximización y una restricción de mínimo, justifica el criterio de parada y cuándo aplicar Fase I. Para comprobarlo, comprueba el signo de los costos reducidos y muestra por qué el origen falla. Práctica `O3-CON-01`. Evaluaciones del módulo C3.
 
 ### O4 · Programación lineal entera y binaria
 
-- `#opt-o4-1` · Graficar puntos enteros y evaluar el redondeo Práctica `O4-CAL-01`. Evaluaciones del módulo C4, C5.
-- `#opt-o4-2` · Formular decisiones binarias y reglas lógicas Práctica `O4-CON-01`. Evaluaciones del módulo C4, C5.
-- `#opt-o4-3` · Verificar restricciones de selección y turnos Práctica `O4-FOR-01`. Evaluaciones del módulo C4, C5.
+- `#opt-o4-1` · Dada una relajación continua con óptimo fraccionario, compara el redondeo con el mejor plan entero. Para comprobarlo, verifica todas las cotas del plan y calcula su aporte. Práctica `O4-CAL-01`. Evaluaciones del módulo C4, C5.
+- `#opt-o4-2` · Dado un encargo con apertura obligatoria y capacidad, modela las decisiones binarias y su vínculo con el flujo. Para comprobarlo, comprueba los casos de planta abierta y cerrada y el sentido de la implicación. Práctica `O4-CON-01`. Evaluaciones del módulo C4, C5.
+- `#opt-o4-3` · Dado un turno que requiere habilitar una instalación, formula la regla de activación y una condición lógica entre dos permisos. Para comprobarlo, rechaza un permiso incompatible al sustituir sus valores binarios. Práctica `O4-FOR-01`. Evaluaciones del módulo C4, C5.
 
 ### O5 · Ramificación y acotamiento
 
-- `#opt-o5-1` · Construir un árbol y justificar las podas Práctica `O5-FOR-01`. Evaluaciones del módulo C4.
-- `#opt-o5-2` · Certificar la optimalidad con cotas e incumbente Práctica `O5-CAL-01`. Evaluaciones del módulo C4.
+- `#opt-o5-1` · Dado un nodo fraccionario y sus dos hijos, construye la partición de la variable y decide qué ramas seguir. Para comprobarlo, cubre todos los valores enteros y justifica el descarte o la actualización de cada hijo. Práctica `O5-FOR-01`. Evaluaciones del módulo C4.
+- `#opt-o5-2` · Dada una incumbente y las cotas de las ramas vivas, certifica si la búsqueda puede terminar. Para comprobarlo, compara cada cota con la incumbente en el sentido correcto del objetivo. Práctica `O5-CAL-01`. Evaluaciones del módulo C4.
 
 ### O6 · Programación con restricciones
 
-- `#opt-o6-1` · Propagar dominios y aplicar retroceso Práctica `O6-CON-01`. Evaluaciones del módulo C5.
-- `#opt-o6-2` · Pasar de satisfacción a optimización con restricciones Práctica `O6-CAL-01`. Evaluaciones del módulo C5.
+- `#opt-o6-1` · Dados tres dominios finitos con restricciones de precedencia y exclusión, propaga dominios y determina la asignación factible. Para comprobarlo, muestra qué restricción elimina cada valor descartado. Práctica `O6-CON-01`. Evaluaciones del módulo C5.
+- `#opt-o6-2` · Dadas tareas con recursos que no se pueden compartir simultáneamente, justifica cómo modelar los horarios con CP. Para comprobarlo, distingue dominios, precedencias y no solapamiento, y explicita el supuesto de duraciones conocidas. Práctica `O6-CAL-01`. Evaluaciones del módulo C5.
 
 ### O7 · Transporte
 
-- `#opt-o7-1` · Formular y verificar una tabla de envíos Práctica `O7-CAL-01`. Evaluaciones del módulo C5, C6.
-- `#opt-o7-2` · Analizar desbalance, capacidades y métodos de transporte Práctica `O7-FOR-01`. Evaluaciones del módulo C5, C6.
+- `#opt-o7-1` · Dado un plan de transporte con ofertas, demandas y tarifas, verifica sus balances y calcula su costo. Para comprobarlo, reporta el costo total y los sobrantes por origen. Práctica `O7-CAL-01`. Evaluaciones del módulo C5, C6.
+- `#opt-o7-2` · Dada una tabla desbalanceada con una ruta prohibida y un tope de arco, escribe las restricciones de transporte. Para comprobarlo, separa oferta máxima de demanda exacta y respeta ambos límites de arco. Práctica `O7-FOR-01`. Evaluaciones del módulo C5, C6.
 
 ### O8 · Transbordo
 
-- `#opt-o8-1` · Verificar la conservación de flujo por nodo Práctica `O8-CON-01`. Evaluaciones del módulo C6.
-- `#opt-o8-2` · Modelar transbordo en una red telemática Práctica `O8-CAL-01`. Evaluaciones del módulo C6.
+- `#opt-o8-1` · Dado un router de dos entradas y dos salidas sin demanda local, escribe y comprueba su balance. Para comprobarlo, usa signos opuestos para entradas y salidas y un flujo neto igual a cero. Práctica `O8-CON-01`. Evaluaciones del módulo C6.
+- `#opt-o8-2` · Dado un enlace directo y una ruta por un hub con capacidades, compara dos encaminamientos factibles. Para comprobarlo, verifica cantidades, costos y el ahorro de la ruta elegida. Práctica `O8-CAL-01`. Evaluaciones del módulo C6.
 
 ### O9 · Asignación
 
-- `#opt-o9-1` · Modelar la asignación uno a uno Práctica `O9-FOR-01`. Evaluaciones del módulo C6.
-- `#opt-o9-2` · Comparar la asignación óptima con una heurística Práctica `O9-CAL-01`. Evaluaciones del módulo C6.
+- `#opt-o9-1` · Dados cinco técnicos y tres tareas obligatorias, formula una asignación rectangular uno a uno. Para comprobarlo, exige una persona por tarea y permite técnicos libres. Práctica `O9-FOR-01`. Evaluaciones del módulo C6.
+- `#opt-o9-2` · Dada una matriz de tiempos con mínimos en conflicto, encuentra la asignación global de menor costo. Para comprobarlo, cubre cada tarea una vez y explica por qué los mínimos por fila no son admisibles. Práctica `O9-CAL-01`. Evaluaciones del módulo C6.
 
 ### O10 · Vendedor viajero
 
-- `#opt-o10-1` · Detectar y eliminar subciclos Práctica `O10-CON-01`. Evaluaciones del módulo C7.
-- `#opt-o10-2` · Distinguir factibilidad de optimalidad de una ruta Práctica `O10-FOR-01`. Evaluaciones del módulo C7.
+- `#opt-o10-1` · Dada una solución de grado que forma dos ciclos, escribe un corte DFJ para uno de los subconjuntos. Para comprobarlo, evalúa el corte con la solución para demostrar que la elimina. Práctica `O10-CON-01`. Evaluaciones del módulo C7.
+- `#opt-o10-2` · Dados un tour factible y una relajación que contiene subciclos, acota el costo óptimo del TSP. Para comprobarlo, etiqueta cada cota y explica si la brecha permite certificar el tour. Práctica `O10-CAL-01`. Evaluaciones del módulo C7.
 
 ### O11 · Implementación computacional
 
-- `#opt-o11-1` · Interpretar casos ilustrativos de un solucionador Práctica `O11-FOR-01`. Evaluaciones del módulo Formativa.
-- `#opt-o11-2` · Verificar independientemente una solución de redes Práctica `O11-CAL-01`. Evaluaciones del módulo Formativa.
+- `#opt-o11-1` · Dados capacidades, costos y un cambio de demanda, reconstruye y verifica el óptimo computacional de un despacho. Para comprobarlo, comprueba demanda, capacidades y objetivo en los dos escenarios. Práctica `O11-FOR-01`. Evaluaciones del módulo Formativa.
+- `#opt-o11-2` · Dado un nuevo volumen de tráfico y un despacho propuesto, audita el plan con un cálculo independiente. Para comprobarlo, verifica los límites de ambos enlaces y cuantifica el incremento de costo. Práctica `O11-CAL-01`. Evaluaciones del módulo Formativa.
 
 ### O12 · Integración y defensa técnica
 
-- `#opt-o12-1` · Comparar políticas y analizar cambios en los datos Práctica `O12-CAL-01`. Evaluaciones del módulo C7.
-- `#opt-o12-2` · Justificar el modelo y sus límites en una revisión Práctica `O12-FOR-01`. Evaluaciones del módulo C7.
+- `#opt-o12-1` · Dado un despacho base y un aumento de demanda, compara el costo óptimo de ambos escenarios. Para comprobarlo, identifica la capacidad que se activa y cuantifica el aumento. Práctica `O12-CAL-01`. Evaluaciones del módulo C7.
+- `#opt-o12-2` · Dado un encargo logístico con activación y un gasto histórico, defiende la formulación y el método ante una revisión. Para comprobarlo, explicita dominios, restricciones, método y alcance de los supuestos. Práctica `O12-FOR-01`. Evaluaciones del módulo C7.
 
 ## Banco 2026.12.2
 

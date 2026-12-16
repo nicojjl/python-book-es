@@ -205,10 +205,26 @@ ${officialContents.filter((content) => content.classes.length && content.practic
 
 ${provenance}`;
 
+const alignment = `# Alineación de objetivos de Optimización
+
+${header}
+
+La actividad es la comprobación autónoma de la clase. La práctica es un ítem del banco. O0 usa el diagnóstico formativo.
+
+${[
+  row("Clase", "Objetivo verificable", "Actividad", "Práctica", "Pregunta de evaluación"),
+  row("---", "---", "---", "---", "---"),
+  ...modules.flatMap((module) => module.lessons.map((lesson) =>
+    row(inline("#" + lesson.id), lesson.objetivoVerificable, inline(lesson.ejercicioComprobacion),
+      inline(lesson.practiceId), inline(lesson.alignment.assessment)))),
+].join("\n")}
+`;
+
 const outputs = new Map([
   ["matriz-cobertura-optimizacion.json", JSON.stringify(matrix, null, 2) + "\n"],
   ["OPTIMIZACION_FICHA_PUBLICA.md", ficha],
   ["MATRIZ_COBERTURA_OPTIMIZACION.md", coverage],
+  ["OPTIMIZACION_ALINEACION_OBJETIVOS.md", alignment],
   ["OPTIMIZACION_DOSSIER_REVISION.md", dossier],
 ]);
 for (const [file, content] of outputs) {

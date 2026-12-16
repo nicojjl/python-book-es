@@ -191,11 +191,12 @@ test("Cada clase de Optimización incluye una introducción desarrollada y un ci
   await expect(notation.locator("code")).toHaveText("sum(c[i] * x[i] for i in range(n))");
   await expect(page.locator(".opt-block-practica code").first()).toContainText("all(");
 
-  for (const { id, title } of catalog.modules.flatMap(({ lessons }) => lessons)) {
+  for (const { id, title, ejercicioComprobacion } of catalog.modules.flatMap(({ lessons }) => lessons)) {
     await page.evaluate((id) => { location.hash = id; }, id);
     await expect(page.locator("#chapter-article h1")).toHaveText(title);
     const introduction = page.getByRole("region", { name: "Introducción" });
     await expect(introduction).toBeVisible();
+    await expect(page.locator(`[data-opt-activity="${ejercicioComprobacion}"]`)).toBeVisible();
     const paragraphs = await introduction.locator("p").allInnerTexts();
     expect(paragraphs.join(" ").trim().split(/\s+/).length, id).toBeGreaterThanOrEqual(600);
     const summary = page.locator(".opt-block-resumen");

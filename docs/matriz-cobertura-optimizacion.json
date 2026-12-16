@@ -314,7 +314,7 @@
       ],
       "practices": [
         "O10-CON-01 · Explicar por qué las restricciones de grado no bastan en el TSP.",
-        "O10-FOR-01 · Escribir la restricción DFJ de eliminación de subciclos para un subconjunto S."
+        "O10-CAL-01 · Distinguir entre un recorrido válido (cota superior) y la demostración de optimalidad."
       ],
       "evaluations": [
         "C7",
@@ -358,7 +358,7 @@
             1
           ],
           "teaches": [],
-          "objetivoVerificable": "Resolver un sistema de 3 ecuaciones lineales mediante operaciones elementales de fila identificando variables básicas y libres.",
+          "objetivoVerificable": "Dado un sistema de dos ecuaciones lineales con solución única, obtén el punto de intersección mediante eliminación. Para comprobarlo, comprueba el par en ambas ecuaciones.",
           "prerrequisitos": [
             "MAT061: matrices y sistemas lineales"
           ],
@@ -377,7 +377,7 @@
           "teaches": [
             "fundamentos-o0"
           ],
-          "objetivoVerificable": "Evaluar factibilidad de un punto frente a un conjunto de desigualdades lineales y representar una red dirigida como diccionario de adyacencia.",
+          "objetivoVerificable": "Dada una desigualdad lineal y un vector de tráfico, determina qué semiplano cumple la cota. Para comprobarlo, justifica el sentido de la desigualdad y verifica el vector por sustitución.",
           "prerrequisitos": [
             "INF129: colecciones y funciones",
             "O0-1"
@@ -407,7 +407,7 @@
             2
           ],
           "teaches": [],
-          "objetivoVerificable": "Distinguir parámetros de entrada, variables de decisión, restricciones y función objetivo en un enunciado de ruteo o manufactura.",
+          "objetivoVerificable": "Dado un encargo de producción con dos recursos, formula el objetivo y las restricciones de capacidad. Para comprobarlo, declara las unidades y asigna cada coeficiente al recurso y producto correctos.",
           "prerrequisitos": [
             "O0-1",
             "O0-2"
@@ -428,7 +428,7 @@
             2
           ],
           "teaches": [],
-          "objetivoVerificable": "Clasificar y formular un problema de asignación de frecuencias o turnos como CSP y extenderlo a COP agregando una métrica objetivo.",
+          "objetivoVerificable": "Dado un problema de reparto con y sin costos eléctricos, clasifica ambos modelos como CSP o COP. Para comprobarlo, identifica las restricciones que se conservan y escribe el objetivo que los distingue.",
           "prerrequisitos": [
             "O1-1"
           ],
@@ -449,7 +449,7 @@
           "teaches": [
             "fundamentos-o1"
           ],
-          "objetivoVerificable": "Identificar soluciones infactibles, factibles subóptimas, óptimos locales y globales sobre un dominio dado.",
+          "objetivoVerificable": "Dado un modelo lineal y un plan candidato, determina si el plan es factible antes de compararlo. Para comprobarlo, comprueba todas las cotas, calcula sus holguras y evita declarar optimalidad a partir de un solo plan.",
           "prerrequisitos": [
             "O1-1"
           ],
@@ -478,7 +478,7 @@
             3
           ],
           "teaches": [],
-          "objetivoVerificable": "Construir la región factible y hallar el óptimo",
+          "objetivoVerificable": "Dado un PL de dos variables y dos recursos, obtén los vértices factibles y el máximo. Para comprobarlo, comprueba los cuatro vértices y el valor objetivo en cada uno.",
           "prerrequisitos": [
             "O1-3"
           ],
@@ -497,7 +497,7 @@
             3
           ],
           "teaches": [],
-          "objetivoVerificable": "Distinguir los cuatro regímenes geométricos",
+          "objetivoVerificable": "Dada una región factible y un cambio en el objetivo, determina qué puntos maximizan la función sobre una arista. Para comprobarlo, justifica que ambos extremos y todas sus combinaciones tienen el mismo valor.",
           "prerrequisitos": [
             "O2-1"
           ],
@@ -519,7 +519,7 @@
             "linprog-highs",
             "fundamentos-o2"
           ],
-          "objetivoVerificable": "Comparar dos objetivos sobre una región no acotada",
+          "objetivoVerificable": "Dada una región no acotada con una demanda mínima, determina si un objetivo de costo tiene mínimo finito. Para comprobarlo, exhibe un plan factible y una cota inferior que alcance ese plan.",
           "prerrequisitos": [
             "O2-2"
           ],
@@ -548,7 +548,7 @@
             4
           ],
           "teaches": [],
-          "objetivoVerificable": "Relacionar pivotes simplex con vértices",
+          "objetivoVerificable": "Dada una tabla inicial de Simplex con variables de holgura, ejecuta el primer pivote. Para comprobarlo, identifica entrada, salida, nueva base y valor objetivo.",
           "prerrequisitos": [
             "O2-3"
           ],
@@ -569,7 +569,7 @@
           "teaches": [
             "fundamentos-o3"
           ],
-          "objetivoVerificable": "Resolver un modelo de tres variables e interpretar la parada",
+          "objetivoVerificable": "Dada una tabla de maximización y una restricción de mínimo, justifica el criterio de parada y cuándo aplicar Fase I. Para comprobarlo, comprueba el signo de los costos reducidos y muestra por qué el origen falla.",
           "prerrequisitos": [
             "O3-1"
           ],
@@ -599,7 +599,7 @@
             5
           ],
           "teaches": [],
-          "objetivoVerificable": "Graficar puntos enteros y evaluar el redondeo",
+          "objetivoVerificable": "Dada una relajación continua con óptimo fraccionario, compara el redondeo con el mejor plan entero. Para comprobarlo, verifica todas las cotas del plan y calcula su aporte.",
           "prerrequisitos": [
             "O3-2"
           ],
@@ -618,7 +618,7 @@
             5
           ],
           "teaches": [],
-          "objetivoVerificable": "Formular decisiones binarias y reglas lógicas",
+          "objetivoVerificable": "Dado un encargo con apertura obligatoria y capacidad, modela las decisiones binarias y su vínculo con el flujo. Para comprobarlo, comprueba los casos de planta abierta y cerrada y el sentido de la implicación.",
           "prerrequisitos": [
             "O4-1"
           ],
@@ -639,7 +639,7 @@
           "teaches": [
             "fundamentos-o4"
           ],
-          "objetivoVerificable": "Verificar restricciones de selección y turnos",
+          "objetivoVerificable": "Dado un turno que requiere habilitar una instalación, formula la regla de activación y una condición lógica entre dos permisos. Para comprobarlo, rechaza un permiso incompatible al sustituir sus valores binarios.",
           "prerrequisitos": [
             "O4-2"
           ],
@@ -668,7 +668,7 @@
             7
           ],
           "teaches": [],
-          "objetivoVerificable": "Construir un árbol y justificar las podas",
+          "objetivoVerificable": "Dado un nodo fraccionario y sus dos hijos, construye la partición de la variable y decide qué ramas seguir. Para comprobarlo, cubre todos los valores enteros y justifica el descarte o la actualización de cada hijo.",
           "prerrequisitos": [
             "O4-3"
           ],
@@ -689,7 +689,7 @@
           "teaches": [
             "fundamentos-o5"
           ],
-          "objetivoVerificable": "Certificar la optimalidad con cotas e incumbente",
+          "objetivoVerificable": "Dada una incumbente y las cotas de las ramas vivas, certifica si la búsqueda puede terminar. Para comprobarlo, compara cada cota con la incumbente en el sentido correcto del objetivo.",
           "prerrequisitos": [
             "O5-1"
           ],
@@ -718,7 +718,7 @@
             8
           ],
           "teaches": [],
-          "objetivoVerificable": "Propagar dominios y aplicar retroceso",
+          "objetivoVerificable": "Dados tres dominios finitos con restricciones de precedencia y exclusión, propaga dominios y determina la asignación factible. Para comprobarlo, muestra qué restricción elimina cada valor descartado.",
           "prerrequisitos": [
             "O5-2"
           ],
@@ -739,7 +739,7 @@
           "teaches": [
             "fundamentos-o6"
           ],
-          "objetivoVerificable": "Pasar de satisfacción a optimización con restricciones",
+          "objetivoVerificable": "Dadas tareas con recursos que no se pueden compartir simultáneamente, justifica cómo modelar los horarios con CP. Para comprobarlo, distingue dominios, precedencias y no solapamiento, y explicita el supuesto de duraciones conocidas.",
           "prerrequisitos": [
             "O6-1"
           ],
@@ -769,7 +769,7 @@
             9
           ],
           "teaches": [],
-          "objetivoVerificable": "Formular y verificar una tabla de envíos",
+          "objetivoVerificable": "Dado un plan de transporte con ofertas, demandas y tarifas, verifica sus balances y calcula su costo. Para comprobarlo, reporta el costo total y los sobrantes por origen.",
           "prerrequisitos": [
             "O6-2"
           ],
@@ -790,7 +790,7 @@
           "teaches": [
             "fundamentos-o7"
           ],
-          "objetivoVerificable": "Analizar desbalance, capacidades y métodos de transporte",
+          "objetivoVerificable": "Dada una tabla desbalanceada con una ruta prohibida y un tope de arco, escribe las restricciones de transporte. Para comprobarlo, separa oferta máxima de demanda exacta y respeta ambos límites de arco.",
           "prerrequisitos": [
             "O7-1"
           ],
@@ -819,7 +819,7 @@
             11
           ],
           "teaches": [],
-          "objetivoVerificable": "Verificar la conservación de flujo por nodo",
+          "objetivoVerificable": "Dado un router de dos entradas y dos salidas sin demanda local, escribe y comprueba su balance. Para comprobarlo, usa signos opuestos para entradas y salidas y un flujo neto igual a cero.",
           "prerrequisitos": [
             "O7-2"
           ],
@@ -840,7 +840,7 @@
           "teaches": [
             "fundamentos-o8"
           ],
-          "objetivoVerificable": "Modelar transbordo en una red telemática",
+          "objetivoVerificable": "Dado un enlace directo y una ruta por un hub con capacidades, compara dos encaminamientos factibles. Para comprobarlo, verifica cantidades, costos y el ahorro de la ruta elegida.",
           "prerrequisitos": [
             "O8-1"
           ],
@@ -870,7 +870,7 @@
             12
           ],
           "teaches": [],
-          "objetivoVerificable": "Modelar la asignación uno a uno",
+          "objetivoVerificable": "Dados cinco técnicos y tres tareas obligatorias, formula una asignación rectangular uno a uno. Para comprobarlo, exige una persona por tarea y permite técnicos libres.",
           "prerrequisitos": [
             "O8-2"
           ],
@@ -891,7 +891,7 @@
           "teaches": [
             "fundamentos-o9"
           ],
-          "objetivoVerificable": "Comparar la asignación óptima con una heurística",
+          "objetivoVerificable": "Dada una matriz de tiempos con mínimos en conflicto, encuentra la asignación global de menor costo. Para comprobarlo, cubre cada tarea una vez y explica por qué los mínimos por fila no son admisibles.",
           "prerrequisitos": [
             "O9-1"
           ],
@@ -920,7 +920,7 @@
             14
           ],
           "teaches": [],
-          "objetivoVerificable": "Detectar y eliminar subciclos",
+          "objetivoVerificable": "Dada una solución de grado que forma dos ciclos, escribe un corte DFJ para uno de los subconjuntos. Para comprobarlo, evalúa el corte con la solución para demostrar que la elimina.",
           "prerrequisitos": [
             "O9-2"
           ],
@@ -941,13 +941,13 @@
           "teaches": [
             "fundamentos-o10"
           ],
-          "objetivoVerificable": "Distinguir factibilidad de optimalidad de una ruta",
+          "objetivoVerificable": "Dados un tour factible y una relajación que contiene subciclos, acota el costo óptimo del TSP. Para comprobarlo, etiqueta cada cota y explica si la brecha permite certificar el tour.",
           "prerrequisitos": [
             "O10-1"
           ],
           "ejercicioComprobacion": "ej-opt-o10-2",
-          "practiceId": "O10-FOR-01",
-          "practica": "O10-FOR-01 · Escribir la restricción DFJ de eliminación de subciclos para un subconjunto S.",
+          "practiceId": "O10-CAL-01",
+          "practica": "O10-CAL-01 · Distinguir entre un recorrido válido (cota superior) y la demostración de optimalidad.",
           "evaluacion": "C7"
         }
       ]
@@ -972,7 +972,7 @@
           "teaches": [
             "scipy-milp"
           ],
-          "objetivoVerificable": "Interpretar casos ilustrativos de un solucionador",
+          "objetivoVerificable": "Dados capacidades, costos y un cambio de demanda, reconstruye y verifica el óptimo computacional de un despacho. Para comprobarlo, comprueba demanda, capacidades y objetivo en los dos escenarios.",
           "prerrequisitos": [
             "O10-2"
           ],
@@ -993,7 +993,7 @@
           "teaches": [
             "fundamentos-o11"
           ],
-          "objetivoVerificable": "Verificar independientemente una solución de redes",
+          "objetivoVerificable": "Dado un nuevo volumen de tráfico y un despacho propuesto, audita el plan con un cálculo independiente. Para comprobarlo, verifica los límites de ambos enlaces y cuantifica el incremento de costo.",
           "prerrequisitos": [
             "O11-1"
           ],
@@ -1021,7 +1021,7 @@
             16
           ],
           "teaches": [],
-          "objetivoVerificable": "Comparar políticas y analizar cambios en los datos",
+          "objetivoVerificable": "Dado un despacho base y un aumento de demanda, compara el costo óptimo de ambos escenarios. Para comprobarlo, identifica la capacidad que se activa y cuantifica el aumento.",
           "prerrequisitos": [
             "O11-2"
           ],
@@ -1040,7 +1040,7 @@
           "teaches": [
             "fundamentos-o12"
           ],
-          "objetivoVerificable": "Justificar el modelo y sus límites en una revisión",
+          "objetivoVerificable": "Dado un encargo logístico con activación y un gasto histórico, defiende la formulación y el método ante una revisión. Para comprobarlo, explicita dominios, restricciones, método y alcance de los supuestos.",
           "prerrequisitos": [
             "O12-1"
           ],

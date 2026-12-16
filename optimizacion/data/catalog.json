@@ -315,7 +315,7 @@
       ],
       "practices": [
         "O10-CON-01 · Explicar por qué las restricciones de grado no bastan en el TSP.",
-        "O10-FOR-01 · Escribir la restricción DFJ de eliminación de subciclos para un subconjunto S."
+        "O10-CAL-01 · Distinguir entre un recorrido válido (cota superior) y la demostración de optimalidad."
       ],
       "evaluations": [
         "C7",
@@ -368,7 +368,13 @@
           "shortTitle": "O0-1 · Sistemas lineales, matrices y pivoteo gaussiano",
           "rawTitle": "Sistemas lineales, matrices y pivoteo gaussiano",
           "officialIds": [],
-          "objetivoVerificable": "Resolver un sistema de 3 ecuaciones lineales mediante operaciones elementales de fila identificando variables básicas y libres.",
+          "objetivoVerificable": "Dado un sistema de dos ecuaciones lineales con solución única, obtén el punto de intersección mediante eliminación. Para comprobarlo, comprueba el par en ambas ecuaciones.",
+          "alignment": {
+            "condition": "Dado un sistema de dos ecuaciones lineales con solución única",
+            "action": "obtén el punto de intersección mediante eliminación",
+            "criterion": "comprueba el par en ambas ecuaciones",
+            "assessment": "diagnostico:sistemas"
+          },
           "prerrequisitos": [
             "MAT061: matrices y sistemas lineales"
           ],
@@ -396,7 +402,13 @@
           "shortTitle": "O0-2 · Semiplanos, convexidad básica y grafos en Python",
           "rawTitle": "Semiplanos, convexidad básica y grafos en Python",
           "officialIds": [],
-          "objetivoVerificable": "Evaluar factibilidad de un punto frente a un conjunto de desigualdades lineales y representar una red dirigida como diccionario de adyacencia.",
+          "objetivoVerificable": "Dada una desigualdad lineal y un vector de tráfico, determina qué semiplano cumple la cota. Para comprobarlo, justifica el sentido de la desigualdad y verifica el vector por sustitución.",
+          "alignment": {
+            "condition": "Dada una desigualdad lineal y un vector de tráfico",
+            "action": "determina qué semiplano cumple la cota",
+            "criterion": "justifica el sentido de la desigualdad y verifica el vector por sustitución",
+            "assessment": "diagnostico:inecuaciones"
+          },
           "prerrequisitos": [
             "INF129: colecciones y funciones",
             "O0-1"
@@ -437,7 +449,13 @@
           "officialIds": [
             "INF-O-02"
           ],
-          "objetivoVerificable": "Distinguir parámetros de entrada, variables de decisión, restricciones y función objetivo en un enunciado de ruteo o manufactura.",
+          "objetivoVerificable": "Dado un encargo de producción con dos recursos, formula el objetivo y las restricciones de capacidad. Para comprobarlo, declara las unidades y asigna cada coeficiente al recurso y producto correctos.",
+          "alignment": {
+            "condition": "Dado un encargo de producción con dos recursos",
+            "action": "formula el objetivo y las restricciones de capacidad",
+            "criterion": "declara las unidades y asigna cada coeficiente al recurso y producto correctos",
+            "assessment": "C1-A-1"
+          },
           "prerrequisitos": [
             "O0-1",
             "O0-2"
@@ -470,7 +488,13 @@
             "INF-O-01",
             "INF-O-04"
           ],
-          "objetivoVerificable": "Clasificar y formular un problema de asignación de frecuencias o turnos como CSP y extenderlo a COP agregando una métrica objetivo.",
+          "objetivoVerificable": "Dado un problema de reparto con y sin costos eléctricos, clasifica ambos modelos como CSP o COP. Para comprobarlo, identifica las restricciones que se conservan y escribe el objetivo que los distingue.",
+          "alignment": {
+            "condition": "Dado un problema de reparto con y sin costos eléctricos",
+            "action": "clasifica ambos modelos como CSP o COP",
+            "criterion": "identifica las restricciones que se conservan y escribe el objetivo que los distingue",
+            "assessment": "C1-A-4"
+          },
           "prerrequisitos": [
             "O1-1"
           ],
@@ -503,7 +527,13 @@
           "officialIds": [
             "INF-O-03"
           ],
-          "objetivoVerificable": "Identificar soluciones infactibles, factibles subóptimas, óptimos locales y globales sobre un dominio dado.",
+          "objetivoVerificable": "Dado un modelo lineal y un plan candidato, determina si el plan es factible antes de compararlo. Para comprobarlo, comprueba todas las cotas, calcula sus holguras y evita declarar optimalidad a partir de un solo plan.",
+          "alignment": {
+            "condition": "Dado un modelo lineal y un plan candidato",
+            "action": "determina si el plan es factible antes de compararlo",
+            "criterion": "comprueba todas las cotas, calcula sus holguras y evita declarar optimalidad a partir de un solo plan",
+            "assessment": "C1-A-2"
+          },
           "prerrequisitos": [
             "O1-1"
           ],
@@ -546,7 +576,13 @@
           "officialIds": [
             "INF-O-05"
           ],
-          "objetivoVerificable": "Construir la región factible y hallar el óptimo",
+          "objetivoVerificable": "Dado un PL de dos variables y dos recursos, obtén los vértices factibles y el máximo. Para comprobarlo, comprueba los cuatro vértices y el valor objetivo en cada uno.",
+          "alignment": {
+            "condition": "Dado un PL de dos variables y dos recursos",
+            "action": "obtén los vértices factibles y el máximo",
+            "criterion": "comprueba los cuatro vértices y el valor objetivo en cada uno",
+            "assessment": "C2-A-2"
+          },
           "prerrequisitos": [
             "O1-3"
           ],
@@ -577,7 +613,13 @@
           "officialIds": [
             "INF-O-05"
           ],
-          "objetivoVerificable": "Distinguir los cuatro regímenes geométricos",
+          "objetivoVerificable": "Dada una región factible y un cambio en el objetivo, determina qué puntos maximizan la función sobre una arista. Para comprobarlo, justifica que ambos extremos y todas sus combinaciones tienen el mismo valor.",
+          "alignment": {
+            "condition": "Dada una región factible y un cambio en el objetivo",
+            "action": "determina qué puntos maximizan la función sobre una arista",
+            "criterion": "justifica que ambos extremos y todas sus combinaciones tienen el mismo valor",
+            "assessment": "C2-A-3"
+          },
           "prerrequisitos": [
             "O2-1"
           ],
@@ -611,7 +653,13 @@
           "officialIds": [
             "INF-O-05"
           ],
-          "objetivoVerificable": "Comparar dos objetivos sobre una región no acotada",
+          "objetivoVerificable": "Dada una región no acotada con una demanda mínima, determina si un objetivo de costo tiene mínimo finito. Para comprobarlo, exhibe un plan factible y una cota inferior que alcance ese plan.",
+          "alignment": {
+            "condition": "Dada una región no acotada con una demanda mínima",
+            "action": "determina si un objetivo de costo tiene mínimo finito",
+            "criterion": "exhibe un plan factible y una cota inferior que alcance ese plan",
+            "assessment": "C2-A-4"
+          },
           "prerrequisitos": [
             "O2-2"
           ],
@@ -654,7 +702,13 @@
           "officialIds": [
             "INF-O-06"
           ],
-          "objetivoVerificable": "Relacionar pivotes simplex con vértices",
+          "objetivoVerificable": "Dada una tabla inicial de Simplex con variables de holgura, ejecuta el primer pivote. Para comprobarlo, identifica entrada, salida, nueva base y valor objetivo.",
+          "alignment": {
+            "condition": "Dada una tabla inicial de Simplex con variables de holgura",
+            "action": "ejecuta el primer pivote",
+            "criterion": "identifica entrada, salida, nueva base y valor objetivo",
+            "assessment": "C3-A-2"
+          },
           "prerrequisitos": [
             "O2-3"
           ],
@@ -686,7 +740,13 @@
           "officialIds": [
             "INF-O-06"
           ],
-          "objetivoVerificable": "Resolver un modelo de tres variables e interpretar la parada",
+          "objetivoVerificable": "Dada una tabla de maximización y una restricción de mínimo, justifica el criterio de parada y cuándo aplicar Fase I. Para comprobarlo, comprueba el signo de los costos reducidos y muestra por qué el origen falla.",
+          "alignment": {
+            "condition": "Dada una tabla de maximización y una restricción de mínimo",
+            "action": "justifica el criterio de parada y cuándo aplicar Fase I",
+            "criterion": "comprueba el signo de los costos reducidos y muestra por qué el origen falla",
+            "assessment": "C3-A-4"
+          },
           "prerrequisitos": [
             "O3-1"
           ],
@@ -729,7 +789,13 @@
           "officialIds": [
             "INF-O-07"
           ],
-          "objetivoVerificable": "Graficar puntos enteros y evaluar el redondeo",
+          "objetivoVerificable": "Dada una relajación continua con óptimo fraccionario, compara el redondeo con el mejor plan entero. Para comprobarlo, verifica todas las cotas del plan y calcula su aporte.",
+          "alignment": {
+            "condition": "Dada una relajación continua con óptimo fraccionario",
+            "action": "compara el redondeo con el mejor plan entero",
+            "criterion": "verifica todas las cotas del plan y calcula su aporte",
+            "assessment": "C4-A-2"
+          },
           "prerrequisitos": [
             "O3-2"
           ],
@@ -760,7 +826,13 @@
           "officialIds": [
             "INF-O-07"
           ],
-          "objetivoVerificable": "Formular decisiones binarias y reglas lógicas",
+          "objetivoVerificable": "Dado un encargo con apertura obligatoria y capacidad, modela las decisiones binarias y su vínculo con el flujo. Para comprobarlo, comprueba los casos de planta abierta y cerrada y el sentido de la implicación.",
+          "alignment": {
+            "condition": "Dado un encargo con apertura obligatoria y capacidad",
+            "action": "modela las decisiones binarias y su vínculo con el flujo",
+            "criterion": "comprueba los casos de planta abierta y cerrada y el sentido de la implicación",
+            "assessment": "C4-A-1"
+          },
           "prerrequisitos": [
             "O4-1"
           ],
@@ -793,7 +865,13 @@
           "officialIds": [
             "INF-O-07"
           ],
-          "objetivoVerificable": "Verificar restricciones de selección y turnos",
+          "objetivoVerificable": "Dado un turno que requiere habilitar una instalación, formula la regla de activación y una condición lógica entre dos permisos. Para comprobarlo, rechaza un permiso incompatible al sustituir sus valores binarios.",
+          "alignment": {
+            "condition": "Dado un turno que requiere habilitar una instalación",
+            "action": "formula la regla de activación y una condición lógica entre dos permisos",
+            "criterion": "rechaza un permiso incompatible al sustituir sus valores binarios",
+            "assessment": "C4-B-1"
+          },
           "prerrequisitos": [
             "O4-2"
           ],
@@ -836,7 +914,13 @@
           "officialIds": [
             "INF-O-08"
           ],
-          "objetivoVerificable": "Construir un árbol y justificar las podas",
+          "objetivoVerificable": "Dado un nodo fraccionario y sus dos hijos, construye la partición de la variable y decide qué ramas seguir. Para comprobarlo, cubre todos los valores enteros y justifica el descarte o la actualización de cada hijo.",
+          "alignment": {
+            "condition": "Dado un nodo fraccionario y sus dos hijos",
+            "action": "construye la partición de la variable y decide qué ramas seguir",
+            "criterion": "cubre todos los valores enteros y justifica el descarte o la actualización de cada hijo",
+            "assessment": "C4-A-3"
+          },
           "prerrequisitos": [
             "O4-3"
           ],
@@ -868,7 +952,13 @@
           "officialIds": [
             "INF-O-08"
           ],
-          "objetivoVerificable": "Certificar la optimalidad con cotas e incumbente",
+          "objetivoVerificable": "Dada una incumbente y las cotas de las ramas vivas, certifica si la búsqueda puede terminar. Para comprobarlo, compara cada cota con la incumbente en el sentido correcto del objetivo.",
+          "alignment": {
+            "condition": "Dada una incumbente y las cotas de las ramas vivas",
+            "action": "certifica si la búsqueda puede terminar",
+            "criterion": "compara cada cota con la incumbente en el sentido correcto del objetivo",
+            "assessment": "C4-B-4"
+          },
           "prerrequisitos": [
             "O5-1"
           ],
@@ -910,7 +1000,13 @@
           "officialIds": [
             "INF-O-09"
           ],
-          "objetivoVerificable": "Propagar dominios y aplicar retroceso",
+          "objetivoVerificable": "Dados tres dominios finitos con restricciones de precedencia y exclusión, propaga dominios y determina la asignación factible. Para comprobarlo, muestra qué restricción elimina cada valor descartado.",
+          "alignment": {
+            "condition": "Dados tres dominios finitos con restricciones de precedencia y exclusión",
+            "action": "propaga dominios y determina la asignación factible",
+            "criterion": "muestra qué restricción elimina cada valor descartado",
+            "assessment": "C5-A-1"
+          },
           "prerrequisitos": [
             "O5-2"
           ],
@@ -942,7 +1038,13 @@
           "officialIds": [
             "INF-O-09"
           ],
-          "objetivoVerificable": "Pasar de satisfacción a optimización con restricciones",
+          "objetivoVerificable": "Dadas tareas con recursos que no se pueden compartir simultáneamente, justifica cómo modelar los horarios con CP. Para comprobarlo, distingue dominios, precedencias y no solapamiento, y explicita el supuesto de duraciones conocidas.",
+          "alignment": {
+            "condition": "Dadas tareas con recursos que no se pueden compartir simultáneamente",
+            "action": "justifica cómo modelar los horarios con CP",
+            "criterion": "distingue dominios, precedencias y no solapamiento, y explicita el supuesto de duraciones conocidas",
+            "assessment": "C7-B-4"
+          },
           "prerrequisitos": [
             "O6-1"
           ],
@@ -985,7 +1087,13 @@
           "officialIds": [
             "INF-O-10"
           ],
-          "objetivoVerificable": "Formular y verificar una tabla de envíos",
+          "objetivoVerificable": "Dado un plan de transporte con ofertas, demandas y tarifas, verifica sus balances y calcula su costo. Para comprobarlo, reporta el costo total y los sobrantes por origen.",
+          "alignment": {
+            "condition": "Dado un plan de transporte con ofertas, demandas y tarifas",
+            "action": "verifica sus balances y calcula su costo",
+            "criterion": "reporta el costo total y los sobrantes por origen",
+            "assessment": "C5-A-3"
+          },
           "prerrequisitos": [
             "O6-2"
           ],
@@ -1018,7 +1126,13 @@
           "officialIds": [
             "INF-O-10"
           ],
-          "objetivoVerificable": "Analizar desbalance, capacidades y métodos de transporte",
+          "objetivoVerificable": "Dada una tabla desbalanceada con una ruta prohibida y un tope de arco, escribe las restricciones de transporte. Para comprobarlo, separa oferta máxima de demanda exacta y respeta ambos límites de arco.",
+          "alignment": {
+            "condition": "Dada una tabla desbalanceada con una ruta prohibida y un tope de arco",
+            "action": "escribe las restricciones de transporte",
+            "criterion": "separa oferta máxima de demanda exacta y respeta ambos límites de arco",
+            "assessment": "C5-B-2"
+          },
           "prerrequisitos": [
             "O7-1"
           ],
@@ -1061,7 +1175,13 @@
           "officialIds": [
             "INF-O-11"
           ],
-          "objetivoVerificable": "Verificar la conservación de flujo por nodo",
+          "objetivoVerificable": "Dado un router de dos entradas y dos salidas sin demanda local, escribe y comprueba su balance. Para comprobarlo, usa signos opuestos para entradas y salidas y un flujo neto igual a cero.",
+          "alignment": {
+            "condition": "Dado un router de dos entradas y dos salidas sin demanda local",
+            "action": "escribe y comprueba su balance",
+            "criterion": "usa signos opuestos para entradas y salidas y un flujo neto igual a cero",
+            "assessment": "C6-A-1"
+          },
           "prerrequisitos": [
             "O7-2"
           ],
@@ -1093,7 +1213,13 @@
           "officialIds": [
             "INF-O-11"
           ],
-          "objetivoVerificable": "Modelar transbordo en una red telemática",
+          "objetivoVerificable": "Dado un enlace directo y una ruta por un hub con capacidades, compara dos encaminamientos factibles. Para comprobarlo, verifica cantidades, costos y el ahorro de la ruta elegida.",
+          "alignment": {
+            "condition": "Dado un enlace directo y una ruta por un hub con capacidades",
+            "action": "compara dos encaminamientos factibles",
+            "criterion": "verifica cantidades, costos y el ahorro de la ruta elegida",
+            "assessment": "C6-B-3"
+          },
           "prerrequisitos": [
             "O8-1"
           ],
@@ -1136,7 +1262,13 @@
           "officialIds": [
             "INF-O-12"
           ],
-          "objetivoVerificable": "Modelar la asignación uno a uno",
+          "objetivoVerificable": "Dados cinco técnicos y tres tareas obligatorias, formula una asignación rectangular uno a uno. Para comprobarlo, exige una persona por tarea y permite técnicos libres.",
+          "alignment": {
+            "condition": "Dados cinco técnicos y tres tareas obligatorias",
+            "action": "formula una asignación rectangular uno a uno",
+            "criterion": "exige una persona por tarea y permite técnicos libres",
+            "assessment": "C6-A-4"
+          },
           "prerrequisitos": [
             "O8-2"
           ],
@@ -1168,7 +1300,13 @@
           "officialIds": [
             "INF-O-12"
           ],
-          "objetivoVerificable": "Comparar la asignación óptima con una heurística",
+          "objetivoVerificable": "Dada una matriz de tiempos con mínimos en conflicto, encuentra la asignación global de menor costo. Para comprobarlo, cubre cada tarea una vez y explica por qué los mínimos por fila no son admisibles.",
+          "alignment": {
+            "condition": "Dada una matriz de tiempos con mínimos en conflicto",
+            "action": "encuentra la asignación global de menor costo",
+            "criterion": "cubre cada tarea una vez y explica por qué los mínimos por fila no son admisibles",
+            "assessment": "C6-A-2"
+          },
           "prerrequisitos": [
             "O9-1"
           ],
@@ -1210,7 +1348,13 @@
           "officialIds": [
             "INF-O-13"
           ],
-          "objetivoVerificable": "Detectar y eliminar subciclos",
+          "objetivoVerificable": "Dada una solución de grado que forma dos ciclos, escribe un corte DFJ para uno de los subconjuntos. Para comprobarlo, evalúa el corte con la solución para demostrar que la elimina.",
+          "alignment": {
+            "condition": "Dada una solución de grado que forma dos ciclos",
+            "action": "escribe un corte DFJ para uno de los subconjuntos",
+            "criterion": "evalúa el corte con la solución para demostrar que la elimina",
+            "assessment": "C7-A-1"
+          },
           "prerrequisitos": [
             "O9-2"
           ],
@@ -1242,13 +1386,19 @@
           "officialIds": [
             "INF-O-13"
           ],
-          "objetivoVerificable": "Distinguir factibilidad de optimalidad de una ruta",
+          "objetivoVerificable": "Dados un tour factible y una relajación que contiene subciclos, acota el costo óptimo del TSP. Para comprobarlo, etiqueta cada cota y explica si la brecha permite certificar el tour.",
+          "alignment": {
+            "condition": "Dados un tour factible y una relajación que contiene subciclos",
+            "action": "acota el costo óptimo del TSP",
+            "criterion": "etiqueta cada cota y explica si la brecha permite certificar el tour",
+            "assessment": "C7-B-3"
+          },
           "prerrequisitos": [
             "O10-1"
           ],
           "ejercicioComprobacion": "ej-opt-o10-2",
-          "practica": "O10-FOR-01 · Escribir la restricción DFJ de eliminación de subciclos para un subconjunto S.",
-          "practiceId": "O10-FOR-01",
+          "practica": "O10-CAL-01 · Distinguir entre un recorrido válido (cota superior) y la demostración de optimalidad.",
+          "practiceId": "O10-CAL-01",
           "practiceRoute": "opt-o10-prep",
           "evaluacion": "C7",
           "assessmentIds": [
@@ -1286,7 +1436,13 @@
           "officialIds": [
             "INF-O-14"
           ],
-          "objetivoVerificable": "Interpretar casos ilustrativos de un solucionador",
+          "objetivoVerificable": "Dados capacidades, costos y un cambio de demanda, reconstruye y verifica el óptimo computacional de un despacho. Para comprobarlo, comprueba demanda, capacidades y objetivo en los dos escenarios.",
+          "alignment": {
+            "condition": "Dados capacidades, costos y un cambio de demanda",
+            "action": "reconstruye y verifica el óptimo computacional de un despacho",
+            "criterion": "comprueba demanda, capacidades y objetivo en los dos escenarios",
+            "assessment": "C7-A-2"
+          },
           "prerrequisitos": [
             "O10-2"
           ],
@@ -1316,7 +1472,13 @@
           "officialIds": [
             "INF-O-14"
           ],
-          "objetivoVerificable": "Verificar independientemente una solución de redes",
+          "objetivoVerificable": "Dado un nuevo volumen de tráfico y un despacho propuesto, audita el plan con un cálculo independiente. Para comprobarlo, verifica los límites de ambos enlaces y cuantifica el incremento de costo.",
+          "alignment": {
+            "condition": "Dado un nuevo volumen de tráfico y un despacho propuesto",
+            "action": "audita el plan con un cálculo independiente",
+            "criterion": "verifica los límites de ambos enlaces y cuantifica el incremento de costo",
+            "assessment": "C7-B-2"
+          },
           "prerrequisitos": [
             "O11-1"
           ],
@@ -1355,7 +1517,13 @@
           "shortTitle": "O12-1 · Comparar políticas y analizar cambios en los datos",
           "rawTitle": "Comparar políticas y analizar cambios en los datos",
           "officialIds": [],
-          "objetivoVerificable": "Comparar políticas y analizar cambios en los datos",
+          "objetivoVerificable": "Dado un despacho base y un aumento de demanda, compara el costo óptimo de ambos escenarios. Para comprobarlo, identifica la capacidad que se activa y cuantifica el aumento.",
+          "alignment": {
+            "condition": "Dado un despacho base y un aumento de demanda",
+            "action": "compara el costo óptimo de ambos escenarios",
+            "criterion": "identifica la capacidad que se activa y cuantifica el aumento",
+            "assessment": "C7-A-2"
+          },
           "prerrequisitos": [
             "O11-2"
           ],
@@ -1385,7 +1553,13 @@
           "shortTitle": "O12-2 · Justificar el modelo y sus límites en una revisión",
           "rawTitle": "Justificar el modelo y sus límites en una revisión",
           "officialIds": [],
-          "objetivoVerificable": "Justificar el modelo y sus límites en una revisión",
+          "objetivoVerificable": "Dado un encargo logístico con activación y un gasto histórico, defiende la formulación y el método ante una revisión. Para comprobarlo, explicita dominios, restricciones, método y alcance de los supuestos.",
+          "alignment": {
+            "condition": "Dado un encargo logístico con activación y un gasto histórico",
+            "action": "defiende la formulación y el método ante una revisión",
+            "criterion": "explicita dominios, restricciones, método y alcance de los supuestos",
+            "assessment": "C7-A-4"
+          },
           "prerrequisitos": [
             "O12-1"
           ],

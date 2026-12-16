@@ -368,7 +368,7 @@
       ejerciciosAutonomos: () => {
         if (spec.ejerciciosMountId) {
           return html`
-            <section class="opt-meta-card opt-block opt-block-autonomos" data-opt-section="ejerciciosAutonomos">
+            <section class="opt-meta-card opt-block opt-block-autonomos" data-opt-section="ejerciciosAutonomos" data-opt-activity="${lesson.ejercicioComprobacion}">
               <h2>Ejercicios autónomos</h2>
               <div id="${spec.ejerciciosMountId}" class="opt-interactive-mount"></div>
             </section>
@@ -378,7 +378,7 @@
           ? spec.ejerciciosAutonomos
           : [{ id: lesson.ejercicioComprobacion, prompt: lesson.objetivoVerificable }];
         return html`
-          <section class="opt-meta-card opt-block opt-block-autonomos" data-opt-section="ejerciciosAutonomos">
+          <section class="opt-meta-card opt-block opt-block-autonomos" data-opt-section="ejerciciosAutonomos" data-opt-activity="${lesson.ejercicioComprobacion}">
             <h2>Ejercicios autónomos</h2>
             <ul class="opt-exercise-list">
               ${items.map(
@@ -439,6 +439,7 @@
             ${officialTags}
           </div>
           <h1>${lesson.title}</h1>
+          ${lesson.alignment ? html`<p class="opt-lead"><strong>Objetivo</strong> ${lesson.objetivoVerificable}</p>` : ""}
           <p class="opt-prereq-inline">
             <strong>Prerrequisitos:</strong> ${(lesson.prerrequisitos || []).join(" · ") || "Ninguno"}
           </p>

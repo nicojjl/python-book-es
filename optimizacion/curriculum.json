@@ -143,19 +143,23 @@
           "id": "O0-1",
           "title": "Sistemas lineales, matrices y pivoteo gaussiano",
           "officialIds": [],
-          "objetivoVerificable": "Resolver un sistema de 3 ecuaciones lineales mediante operaciones elementales de fila identificando variables básicas y libres.",
           "prerrequisitos": [
             "MAT061: matrices y sistemas lineales"
           ],
           "ejercicioComprobacion": "ej-opt-o0-1",
           "practiceId": "O0-CAL-01",
-          "week": 1
+          "week": 1,
+          "alignment": {
+            "condition": "Dado un sistema de dos ecuaciones lineales con solución única",
+            "action": "obtén el punto de intersección mediante eliminación",
+            "criterion": "comprueba el par en ambas ecuaciones",
+            "assessment": "diagnostico:sistemas"
+          }
         },
         {
           "id": "O0-2",
           "title": "Semiplanos, convexidad básica y grafos en Python",
           "officialIds": [],
-          "objetivoVerificable": "Evaluar factibilidad de un punto frente a un conjunto de desigualdades lineales y representar una red dirigida como diccionario de adyacencia.",
           "prerrequisitos": [
             "INF129: colecciones y funciones",
             "O0-1"
@@ -165,7 +169,13 @@
           "week": 1,
           "teaches": [
             "fundamentos-o0"
-          ]
+          ],
+          "alignment": {
+            "condition": "Dada una desigualdad lineal y un vector de tráfico",
+            "action": "determina qué semiplano cumple la cota",
+            "criterion": "justifica el sentido de la desigualdad y verifica el vector por sustitución",
+            "assessment": "diagnostico:inecuaciones"
+          }
         }
       ]
     },
@@ -181,14 +191,19 @@
           "officialIds": [
             "INF-O-02"
           ],
-          "objetivoVerificable": "Distinguir parámetros de entrada, variables de decisión, restricciones y función objetivo en un enunciado de ruteo o manufactura.",
           "prerrequisitos": [
             "O0-1",
             "O0-2"
           ],
           "ejercicioComprobacion": "ej-opt-o1-1",
           "practiceId": "O1-CON-01",
-          "week": 2
+          "week": 2,
+          "alignment": {
+            "condition": "Dado un encargo de producción con dos recursos",
+            "action": "formula el objetivo y las restricciones de capacidad",
+            "criterion": "declara las unidades y asigna cada coeficiente al recurso y producto correctos",
+            "assessment": "C1-A-1"
+          }
         },
         {
           "id": "O1-2",
@@ -197,13 +212,18 @@
             "INF-O-01",
             "INF-O-04"
           ],
-          "objetivoVerificable": "Clasificar y formular un problema de asignación de frecuencias o turnos como CSP y extenderlo a COP agregando una métrica objetivo.",
           "prerrequisitos": [
             "O1-1"
           ],
           "ejercicioComprobacion": "ej-opt-o1-2",
           "practiceId": "O1-FOR-01",
-          "week": 2
+          "week": 2,
+          "alignment": {
+            "condition": "Dado un problema de reparto con y sin costos eléctricos",
+            "action": "clasifica ambos modelos como CSP o COP",
+            "criterion": "identifica las restricciones que se conservan y escribe el objetivo que los distingue",
+            "assessment": "C1-A-4"
+          }
         },
         {
           "id": "O1-3",
@@ -211,7 +231,6 @@
           "officialIds": [
             "INF-O-03"
           ],
-          "objetivoVerificable": "Identificar soluciones infactibles, factibles subóptimas, óptimos locales y globales sobre un dominio dado.",
           "prerrequisitos": [
             "O1-1"
           ],
@@ -220,7 +239,13 @@
           "week": 2,
           "teaches": [
             "fundamentos-o1"
-          ]
+          ],
+          "alignment": {
+            "condition": "Dado un modelo lineal y un plan candidato",
+            "action": "determina si el plan es factible antes de compararlo",
+            "criterion": "comprueba todas las cotas, calcula sus holguras y evita declarar optimalidad a partir de un solo plan",
+            "assessment": "C1-A-2"
+          }
         }
       ]
     },
@@ -236,13 +261,18 @@
           "officialIds": [
             "INF-O-05"
           ],
-          "objetivoVerificable": "Construir la región factible y hallar el óptimo",
           "prerrequisitos": [
             "O1-3"
           ],
           "ejercicioComprobacion": "ej-opt-o2-1",
           "practiceId": "O2-CAL-01",
-          "week": 3
+          "week": 3,
+          "alignment": {
+            "condition": "Dado un PL de dos variables y dos recursos",
+            "action": "obtén los vértices factibles y el máximo",
+            "criterion": "comprueba los cuatro vértices y el valor objetivo en cada uno",
+            "assessment": "C2-A-2"
+          }
         },
         {
           "id": "O2-2",
@@ -250,13 +280,18 @@
           "officialIds": [
             "INF-O-05"
           ],
-          "objetivoVerificable": "Distinguir los cuatro regímenes geométricos",
           "prerrequisitos": [
             "O2-1"
           ],
           "ejercicioComprobacion": "ej-opt-o2-2",
           "practiceId": "O2-FOR-01",
-          "week": 3
+          "week": 3,
+          "alignment": {
+            "condition": "Dada una región factible y un cambio en el objetivo",
+            "action": "determina qué puntos maximizan la función sobre una arista",
+            "criterion": "justifica que ambos extremos y todas sus combinaciones tienen el mismo valor",
+            "assessment": "C2-A-3"
+          }
         },
         {
           "id": "O2-3",
@@ -264,7 +299,6 @@
           "officialIds": [
             "INF-O-05"
           ],
-          "objetivoVerificable": "Comparar dos objetivos sobre una región no acotada",
           "prerrequisitos": [
             "O2-2"
           ],
@@ -274,7 +308,13 @@
           "teaches": [
             "linprog-highs",
             "fundamentos-o2"
-          ]
+          ],
+          "alignment": {
+            "condition": "Dada una región no acotada con una demanda mínima",
+            "action": "determina si un objetivo de costo tiene mínimo finito",
+            "criterion": "exhibe un plan factible y una cota inferior que alcance ese plan",
+            "assessment": "C2-A-4"
+          }
         }
       ]
     },
@@ -290,13 +330,18 @@
           "officialIds": [
             "INF-O-06"
           ],
-          "objetivoVerificable": "Relacionar pivotes simplex con vértices",
           "prerrequisitos": [
             "O2-3"
           ],
           "ejercicioComprobacion": "ej-opt-o3-1",
           "practiceId": "O3-CAL-01",
-          "week": 4
+          "week": 4,
+          "alignment": {
+            "condition": "Dada una tabla inicial de Simplex con variables de holgura",
+            "action": "ejecuta el primer pivote",
+            "criterion": "identifica entrada, salida, nueva base y valor objetivo",
+            "assessment": "C3-A-2"
+          }
         },
         {
           "id": "O3-2",
@@ -304,7 +349,6 @@
           "officialIds": [
             "INF-O-06"
           ],
-          "objetivoVerificable": "Resolver un modelo de tres variables e interpretar la parada",
           "prerrequisitos": [
             "O3-1"
           ],
@@ -313,7 +357,13 @@
           "week": 4,
           "teaches": [
             "fundamentos-o3"
-          ]
+          ],
+          "alignment": {
+            "condition": "Dada una tabla de maximización y una restricción de mínimo",
+            "action": "justifica el criterio de parada y cuándo aplicar Fase I",
+            "criterion": "comprueba el signo de los costos reducidos y muestra por qué el origen falla",
+            "assessment": "C3-A-4"
+          }
         }
       ]
     },
@@ -332,13 +382,18 @@
           "officialIds": [
             "INF-O-07"
           ],
-          "objetivoVerificable": "Graficar puntos enteros y evaluar el redondeo",
           "prerrequisitos": [
             "O3-2"
           ],
           "ejercicioComprobacion": "ej-opt-o4-1",
           "practiceId": "O4-CAL-01",
-          "week": 5
+          "week": 5,
+          "alignment": {
+            "condition": "Dada una relajación continua con óptimo fraccionario",
+            "action": "compara el redondeo con el mejor plan entero",
+            "criterion": "verifica todas las cotas del plan y calcula su aporte",
+            "assessment": "C4-A-2"
+          }
         },
         {
           "id": "O4-2",
@@ -346,13 +401,18 @@
           "officialIds": [
             "INF-O-07"
           ],
-          "objetivoVerificable": "Formular decisiones binarias y reglas lógicas",
           "prerrequisitos": [
             "O4-1"
           ],
           "ejercicioComprobacion": "ej-opt-o4-2",
           "practiceId": "O4-CON-01",
-          "week": 5
+          "week": 5,
+          "alignment": {
+            "condition": "Dado un encargo con apertura obligatoria y capacidad",
+            "action": "modela las decisiones binarias y su vínculo con el flujo",
+            "criterion": "comprueba los casos de planta abierta y cerrada y el sentido de la implicación",
+            "assessment": "C4-A-1"
+          }
         },
         {
           "id": "O4-3",
@@ -360,7 +420,6 @@
           "officialIds": [
             "INF-O-07"
           ],
-          "objetivoVerificable": "Verificar restricciones de selección y turnos",
           "prerrequisitos": [
             "O4-2"
           ],
@@ -369,7 +428,13 @@
           "week": 6,
           "teaches": [
             "fundamentos-o4"
-          ]
+          ],
+          "alignment": {
+            "condition": "Dado un turno que requiere habilitar una instalación",
+            "action": "formula la regla de activación y una condición lógica entre dos permisos",
+            "criterion": "rechaza un permiso incompatible al sustituir sus valores binarios",
+            "assessment": "C4-B-1"
+          }
         }
       ]
     },
@@ -385,13 +450,18 @@
           "officialIds": [
             "INF-O-08"
           ],
-          "objetivoVerificable": "Construir un árbol y justificar las podas",
           "prerrequisitos": [
             "O4-3"
           ],
           "ejercicioComprobacion": "ej-opt-o5-1",
           "practiceId": "O5-FOR-01",
-          "week": 7
+          "week": 7,
+          "alignment": {
+            "condition": "Dado un nodo fraccionario y sus dos hijos",
+            "action": "construye la partición de la variable y decide qué ramas seguir",
+            "criterion": "cubre todos los valores enteros y justifica el descarte o la actualización de cada hijo",
+            "assessment": "C4-A-3"
+          }
         },
         {
           "id": "O5-2",
@@ -399,7 +469,6 @@
           "officialIds": [
             "INF-O-08"
           ],
-          "objetivoVerificable": "Certificar la optimalidad con cotas e incumbente",
           "prerrequisitos": [
             "O5-1"
           ],
@@ -408,7 +477,13 @@
           "week": 7,
           "teaches": [
             "fundamentos-o5"
-          ]
+          ],
+          "alignment": {
+            "condition": "Dada una incumbente y las cotas de las ramas vivas",
+            "action": "certifica si la búsqueda puede terminar",
+            "criterion": "compara cada cota con la incumbente en el sentido correcto del objetivo",
+            "assessment": "C4-B-4"
+          }
         }
       ]
     },
@@ -424,13 +499,18 @@
           "officialIds": [
             "INF-O-09"
           ],
-          "objetivoVerificable": "Propagar dominios y aplicar retroceso",
           "prerrequisitos": [
             "O5-2"
           ],
           "ejercicioComprobacion": "ej-opt-o6-1",
           "practiceId": "O6-CON-01",
-          "week": 8
+          "week": 8,
+          "alignment": {
+            "condition": "Dados tres dominios finitos con restricciones de precedencia y exclusión",
+            "action": "propaga dominios y determina la asignación factible",
+            "criterion": "muestra qué restricción elimina cada valor descartado",
+            "assessment": "C5-A-1"
+          }
         },
         {
           "id": "O6-2",
@@ -438,7 +518,6 @@
           "officialIds": [
             "INF-O-09"
           ],
-          "objetivoVerificable": "Pasar de satisfacción a optimización con restricciones",
           "prerrequisitos": [
             "O6-1"
           ],
@@ -447,7 +526,13 @@
           "week": 8,
           "teaches": [
             "fundamentos-o6"
-          ]
+          ],
+          "alignment": {
+            "condition": "Dadas tareas con recursos que no se pueden compartir simultáneamente",
+            "action": "justifica cómo modelar los horarios con CP",
+            "criterion": "distingue dominios, precedencias y no solapamiento, y explicita el supuesto de duraciones conocidas",
+            "assessment": "C7-B-4"
+          }
         }
       ]
     },
@@ -466,13 +551,18 @@
           "officialIds": [
             "INF-O-10"
           ],
-          "objetivoVerificable": "Formular y verificar una tabla de envíos",
           "prerrequisitos": [
             "O6-2"
           ],
           "ejercicioComprobacion": "ej-opt-o7-1",
           "practiceId": "O7-CAL-01",
-          "week": 9
+          "week": 9,
+          "alignment": {
+            "condition": "Dado un plan de transporte con ofertas, demandas y tarifas",
+            "action": "verifica sus balances y calcula su costo",
+            "criterion": "reporta el costo total y los sobrantes por origen",
+            "assessment": "C5-A-3"
+          }
         },
         {
           "id": "O7-2",
@@ -480,7 +570,6 @@
           "officialIds": [
             "INF-O-10"
           ],
-          "objetivoVerificable": "Analizar desbalance, capacidades y métodos de transporte",
           "prerrequisitos": [
             "O7-1"
           ],
@@ -489,7 +578,13 @@
           "week": 10,
           "teaches": [
             "fundamentos-o7"
-          ]
+          ],
+          "alignment": {
+            "condition": "Dada una tabla desbalanceada con una ruta prohibida y un tope de arco",
+            "action": "escribe las restricciones de transporte",
+            "criterion": "separa oferta máxima de demanda exacta y respeta ambos límites de arco",
+            "assessment": "C5-B-2"
+          }
         }
       ]
     },
@@ -505,13 +600,18 @@
           "officialIds": [
             "INF-O-11"
           ],
-          "objetivoVerificable": "Verificar la conservación de flujo por nodo",
           "prerrequisitos": [
             "O7-2"
           ],
           "ejercicioComprobacion": "ej-opt-o8-1",
           "practiceId": "O8-CON-01",
-          "week": 11
+          "week": 11,
+          "alignment": {
+            "condition": "Dado un router de dos entradas y dos salidas sin demanda local",
+            "action": "escribe y comprueba su balance",
+            "criterion": "usa signos opuestos para entradas y salidas y un flujo neto igual a cero",
+            "assessment": "C6-A-1"
+          }
         },
         {
           "id": "O8-2",
@@ -519,7 +619,6 @@
           "officialIds": [
             "INF-O-11"
           ],
-          "objetivoVerificable": "Modelar transbordo en una red telemática",
           "prerrequisitos": [
             "O8-1"
           ],
@@ -528,7 +627,13 @@
           "week": 11,
           "teaches": [
             "fundamentos-o8"
-          ]
+          ],
+          "alignment": {
+            "condition": "Dado un enlace directo y una ruta por un hub con capacidades",
+            "action": "compara dos encaminamientos factibles",
+            "criterion": "verifica cantidades, costos y el ahorro de la ruta elegida",
+            "assessment": "C6-B-3"
+          }
         }
       ]
     },
@@ -547,13 +652,18 @@
           "officialIds": [
             "INF-O-12"
           ],
-          "objetivoVerificable": "Modelar la asignación uno a uno",
           "prerrequisitos": [
             "O8-2"
           ],
           "ejercicioComprobacion": "ej-opt-o9-1",
           "practiceId": "O9-FOR-01",
-          "week": 12
+          "week": 12,
+          "alignment": {
+            "condition": "Dados cinco técnicos y tres tareas obligatorias",
+            "action": "formula una asignación rectangular uno a uno",
+            "criterion": "exige una persona por tarea y permite técnicos libres",
+            "assessment": "C6-A-4"
+          }
         },
         {
           "id": "O9-2",
@@ -561,7 +671,6 @@
           "officialIds": [
             "INF-O-12"
           ],
-          "objetivoVerificable": "Comparar la asignación óptima con una heurística",
           "prerrequisitos": [
             "O9-1"
           ],
@@ -570,7 +679,13 @@
           "week": 13,
           "teaches": [
             "fundamentos-o9"
-          ]
+          ],
+          "alignment": {
+            "condition": "Dada una matriz de tiempos con mínimos en conflicto",
+            "action": "encuentra la asignación global de menor costo",
+            "criterion": "cubre cada tarea una vez y explica por qué los mínimos por fila no son admisibles",
+            "assessment": "C6-A-2"
+          }
         }
       ]
     },
@@ -586,13 +701,18 @@
           "officialIds": [
             "INF-O-13"
           ],
-          "objetivoVerificable": "Detectar y eliminar subciclos",
           "prerrequisitos": [
             "O9-2"
           ],
           "ejercicioComprobacion": "ej-opt-o10-1",
           "practiceId": "O10-CON-01",
-          "week": 14
+          "week": 14,
+          "alignment": {
+            "condition": "Dada una solución de grado que forma dos ciclos",
+            "action": "escribe un corte DFJ para uno de los subconjuntos",
+            "criterion": "evalúa el corte con la solución para demostrar que la elimina",
+            "assessment": "C7-A-1"
+          }
         },
         {
           "id": "O10-2",
@@ -600,16 +720,21 @@
           "officialIds": [
             "INF-O-13"
           ],
-          "objetivoVerificable": "Distinguir factibilidad de optimalidad de una ruta",
           "prerrequisitos": [
             "O10-1"
           ],
           "ejercicioComprobacion": "ej-opt-o10-2",
-          "practiceId": "O10-FOR-01",
+          "practiceId": "O10-CAL-01",
           "week": 14,
           "teaches": [
             "fundamentos-o10"
-          ]
+          ],
+          "alignment": {
+            "condition": "Dados un tour factible y una relajación que contiene subciclos",
+            "action": "acota el costo óptimo del TSP",
+            "criterion": "etiqueta cada cota y explica si la brecha permite certificar el tour",
+            "assessment": "C7-B-3"
+          }
         }
       ]
     },
@@ -625,7 +750,6 @@
           "officialIds": [
             "INF-O-14"
           ],
-          "objetivoVerificable": "Interpretar casos ilustrativos de un solucionador",
           "prerrequisitos": [
             "O10-2"
           ],
@@ -634,7 +758,13 @@
           "week": 15,
           "teaches": [
             "scipy-milp"
-          ]
+          ],
+          "alignment": {
+            "condition": "Dados capacidades, costos y un cambio de demanda",
+            "action": "reconstruye y verifica el óptimo computacional de un despacho",
+            "criterion": "comprueba demanda, capacidades y objetivo en los dos escenarios",
+            "assessment": "C7-A-2"
+          }
         },
         {
           "id": "O11-2",
@@ -642,7 +772,6 @@
           "officialIds": [
             "INF-O-14"
           ],
-          "objetivoVerificable": "Verificar independientemente una solución de redes",
           "prerrequisitos": [
             "O11-1"
           ],
@@ -651,7 +780,13 @@
           "week": 15,
           "teaches": [
             "fundamentos-o11"
-          ]
+          ],
+          "alignment": {
+            "condition": "Dado un nuevo volumen de tráfico y un despacho propuesto",
+            "action": "audita el plan con un cálculo independiente",
+            "criterion": "verifica los límites de ambos enlaces y cuantifica el incremento de costo",
+            "assessment": "C7-B-2"
+          }
         }
       ]
     },
@@ -668,19 +803,23 @@
           "id": "O12-1",
           "title": "Comparar políticas y analizar cambios en los datos",
           "officialIds": [],
-          "objetivoVerificable": "Comparar políticas y analizar cambios en los datos",
           "prerrequisitos": [
             "O11-2"
           ],
           "ejercicioComprobacion": "ej-opt-o12-1",
           "practiceId": "O12-CAL-01",
-          "week": 16
+          "week": 16,
+          "alignment": {
+            "condition": "Dado un despacho base y un aumento de demanda",
+            "action": "compara el costo óptimo de ambos escenarios",
+            "criterion": "identifica la capacidad que se activa y cuantifica el aumento",
+            "assessment": "C7-A-2"
+          }
         },
         {
           "id": "O12-2",
           "title": "Justificar el modelo y sus límites en una revisión",
           "officialIds": [],
-          "objetivoVerificable": "Justificar el modelo y sus límites en una revisión",
           "prerrequisitos": [
             "O12-1"
           ],
@@ -689,7 +828,13 @@
           "week": 17,
           "teaches": [
             "fundamentos-o12"
-          ]
+          ],
+          "alignment": {
+            "condition": "Dado un encargo logístico con activación y un gasto histórico",
+            "action": "defiende la formulación y el método ante una revisión",
+            "criterion": "explicita dominios, restricciones, método y alcance de los supuestos",
+            "assessment": "C7-A-4"
+          }
         }
       ]
     }
