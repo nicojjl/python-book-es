@@ -721,5 +721,14 @@
         }
       ]
     }
-  }
+  },
+  "week": 17,
+  "afterLessons": [
+    "O12-2"
+  ],
+  "requiredSkills": [
+    "fundamentos-o4",
+    "fundamentos-o11",
+    "fundamentos-o12"
+  ]
 }

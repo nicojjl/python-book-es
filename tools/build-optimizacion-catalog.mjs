@@ -45,7 +45,8 @@ const modules = (curriculum.units || []).map((unit) => {
         moduleCode: unit.id,
         moduleTitle: `${unit.id} · ${unit.title}`,
         category: unit.category,
-        weeks,
+        weeks: [cls.week],
+        teaches: cls.teaches || [],
         title: `${cls.id} · ${cls.title}`,
         shortTitle: `${cls.id} · ${cls.title}`,
         rawTitle: cls.title,
@@ -73,6 +74,7 @@ const controls = [...controlBank.values()].map((ctrl) => ({
   units: controlUnits(ctrl),
   officialIds: ctrl.officialIds || [],
   focus: ctrl.title.split(" · ").slice(1).join(" · "),
+  afterLessons: ctrl.afterLessons || [],
   type: "control",
 }));
 
@@ -86,6 +88,8 @@ const projects = [...projectBank.values()].map((project) => ({
   units: project.units,
   officialIds: project.officialIds || [],
   deliverables: project.entregables,
+  requiredSkills: project.requiredSkills || [],
+  afterLessons: project.afterLessons || [],
   type: "proyecto",
 }));
 

@@ -52,6 +52,12 @@
       "topic": "Separación de repaso previo y extensiones",
       "programGap": "Los requisitos de entrada (INF129, MAT061) y temas complementarios (dualidad/sensibilidad, no lineal, metaheurísticas) no tienen horas explícitas en los 3 RdA.",
       "decision": "O0 repasa prerrequisitos y O12 integra contenidos mediante sensibilidad y defensa técnica."
+    },
+    {
+      "id": "DEC-06",
+      "topic": "Precedencia de herramientas y evaluaciones",
+      "programGap": "El programa exige herramientas computacionales, pero deja abierto cuándo introducir el solver.",
+      "decision": "Se adelanta una mini práctica de linprog de 25 minutos a O2-3 (semana 3), integrándola al método gráfico para descargar la semana 7 de P1. El MILP se practica en O11-1 (semana 15), antes de P3. En semanas compartidas, las evaluaciones van después de las clases indicadas."
     }
   ],
   "officialContents": [
@@ -142,7 +148,8 @@
             "MAT061: matrices y sistemas lineales"
           ],
           "ejercicioComprobacion": "ej-opt-o0-1",
-          "practiceId": "O0-CAL-01"
+          "practiceId": "O0-CAL-01",
+          "week": 1
         },
         {
           "id": "O0-2",
@@ -154,7 +161,11 @@
             "O0-1"
           ],
           "ejercicioComprobacion": "ej-opt-o0-2",
-          "practiceId": "O0-FOR-01"
+          "practiceId": "O0-FOR-01",
+          "week": 1,
+          "teaches": [
+            "fundamentos-o0"
+          ]
         }
       ]
     },
@@ -176,7 +187,8 @@
             "O0-2"
           ],
           "ejercicioComprobacion": "ej-opt-o1-1",
-          "practiceId": "O1-CON-01"
+          "practiceId": "O1-CON-01",
+          "week": 2
         },
         {
           "id": "O1-2",
@@ -190,7 +202,8 @@
             "O1-1"
           ],
           "ejercicioComprobacion": "ej-opt-o1-2",
-          "practiceId": "O1-FOR-01"
+          "practiceId": "O1-FOR-01",
+          "week": 2
         },
         {
           "id": "O1-3",
@@ -203,7 +216,11 @@
             "O1-1"
           ],
           "ejercicioComprobacion": "ej-opt-o1-3",
-          "practiceId": "O1-CAL-01"
+          "practiceId": "O1-CAL-01",
+          "week": 2,
+          "teaches": [
+            "fundamentos-o1"
+          ]
         }
       ]
     },
@@ -224,7 +241,8 @@
             "O1-3"
           ],
           "ejercicioComprobacion": "ej-opt-o2-1",
-          "practiceId": "O2-CAL-01"
+          "practiceId": "O2-CAL-01",
+          "week": 3
         },
         {
           "id": "O2-2",
@@ -237,7 +255,8 @@
             "O2-1"
           ],
           "ejercicioComprobacion": "ej-opt-o2-2",
-          "practiceId": "O2-FOR-01"
+          "practiceId": "O2-FOR-01",
+          "week": 3
         },
         {
           "id": "O2-3",
@@ -250,7 +269,12 @@
             "O2-2"
           ],
           "ejercicioComprobacion": "ej-opt-o2-3",
-          "practiceId": "O2-CON-01"
+          "practiceId": "O2-CON-01",
+          "week": 3,
+          "teaches": [
+            "linprog-highs",
+            "fundamentos-o2"
+          ]
         }
       ]
     },
@@ -271,7 +295,8 @@
             "O2-3"
           ],
           "ejercicioComprobacion": "ej-opt-o3-1",
-          "practiceId": "O3-CAL-01"
+          "practiceId": "O3-CAL-01",
+          "week": 4
         },
         {
           "id": "O3-2",
@@ -284,7 +309,11 @@
             "O3-1"
           ],
           "ejercicioComprobacion": "ej-opt-o3-2",
-          "practiceId": "O3-CON-01"
+          "practiceId": "O3-CON-01",
+          "week": 4,
+          "teaches": [
+            "fundamentos-o3"
+          ]
         }
       ]
     },
@@ -308,7 +337,8 @@
             "O3-2"
           ],
           "ejercicioComprobacion": "ej-opt-o4-1",
-          "practiceId": "O4-CAL-01"
+          "practiceId": "O4-CAL-01",
+          "week": 5
         },
         {
           "id": "O4-2",
@@ -321,7 +351,8 @@
             "O4-1"
           ],
           "ejercicioComprobacion": "ej-opt-o4-2",
-          "practiceId": "O4-CON-01"
+          "practiceId": "O4-CON-01",
+          "week": 5
         },
         {
           "id": "O4-3",
@@ -334,7 +365,11 @@
             "O4-2"
           ],
           "ejercicioComprobacion": "ej-opt-o4-3",
-          "practiceId": "O4-FOR-01"
+          "practiceId": "O4-FOR-01",
+          "week": 6,
+          "teaches": [
+            "fundamentos-o4"
+          ]
         }
       ]
     },
@@ -355,7 +390,8 @@
             "O4-3"
           ],
           "ejercicioComprobacion": "ej-opt-o5-1",
-          "practiceId": "O5-FOR-01"
+          "practiceId": "O5-FOR-01",
+          "week": 7
         },
         {
           "id": "O5-2",
@@ -368,7 +404,11 @@
             "O5-1"
           ],
           "ejercicioComprobacion": "ej-opt-o5-2",
-          "practiceId": "O5-CAL-01"
+          "practiceId": "O5-CAL-01",
+          "week": 7,
+          "teaches": [
+            "fundamentos-o5"
+          ]
         }
       ]
     },
@@ -389,7 +429,8 @@
             "O5-2"
           ],
           "ejercicioComprobacion": "ej-opt-o6-1",
-          "practiceId": "O6-CON-01"
+          "practiceId": "O6-CON-01",
+          "week": 8
         },
         {
           "id": "O6-2",
@@ -402,7 +443,11 @@
             "O6-1"
           ],
           "ejercicioComprobacion": "ej-opt-o6-2",
-          "practiceId": "O6-CAL-01"
+          "practiceId": "O6-CAL-01",
+          "week": 8,
+          "teaches": [
+            "fundamentos-o6"
+          ]
         }
       ]
     },
@@ -426,7 +471,8 @@
             "O6-2"
           ],
           "ejercicioComprobacion": "ej-opt-o7-1",
-          "practiceId": "O7-CAL-01"
+          "practiceId": "O7-CAL-01",
+          "week": 9
         },
         {
           "id": "O7-2",
@@ -439,7 +485,11 @@
             "O7-1"
           ],
           "ejercicioComprobacion": "ej-opt-o7-2",
-          "practiceId": "O7-FOR-01"
+          "practiceId": "O7-FOR-01",
+          "week": 10,
+          "teaches": [
+            "fundamentos-o7"
+          ]
         }
       ]
     },
@@ -460,7 +510,8 @@
             "O7-2"
           ],
           "ejercicioComprobacion": "ej-opt-o8-1",
-          "practiceId": "O8-CON-01"
+          "practiceId": "O8-CON-01",
+          "week": 11
         },
         {
           "id": "O8-2",
@@ -473,7 +524,11 @@
             "O8-1"
           ],
           "ejercicioComprobacion": "ej-opt-o8-2",
-          "practiceId": "O8-CAL-01"
+          "practiceId": "O8-CAL-01",
+          "week": 11,
+          "teaches": [
+            "fundamentos-o8"
+          ]
         }
       ]
     },
@@ -497,7 +552,8 @@
             "O8-2"
           ],
           "ejercicioComprobacion": "ej-opt-o9-1",
-          "practiceId": "O9-FOR-01"
+          "practiceId": "O9-FOR-01",
+          "week": 12
         },
         {
           "id": "O9-2",
@@ -510,7 +566,11 @@
             "O9-1"
           ],
           "ejercicioComprobacion": "ej-opt-o9-2",
-          "practiceId": "O9-CAL-01"
+          "practiceId": "O9-CAL-01",
+          "week": 13,
+          "teaches": [
+            "fundamentos-o9"
+          ]
         }
       ]
     },
@@ -531,7 +591,8 @@
             "O9-2"
           ],
           "ejercicioComprobacion": "ej-opt-o10-1",
-          "practiceId": "O10-CON-01"
+          "practiceId": "O10-CON-01",
+          "week": 14
         },
         {
           "id": "O10-2",
@@ -544,7 +605,11 @@
             "O10-1"
           ],
           "ejercicioComprobacion": "ej-opt-o10-2",
-          "practiceId": "O10-FOR-01"
+          "practiceId": "O10-FOR-01",
+          "week": 14,
+          "teaches": [
+            "fundamentos-o10"
+          ]
         }
       ]
     },
@@ -565,7 +630,11 @@
             "O10-2"
           ],
           "ejercicioComprobacion": "ej-opt-o11-1",
-          "practiceId": "O11-FOR-01"
+          "practiceId": "O11-FOR-01",
+          "week": 15,
+          "teaches": [
+            "scipy-milp"
+          ]
         },
         {
           "id": "O11-2",
@@ -578,7 +647,11 @@
             "O11-1"
           ],
           "ejercicioComprobacion": "ej-opt-o11-2",
-          "practiceId": "O11-CAL-01"
+          "practiceId": "O11-CAL-01",
+          "week": 15,
+          "teaches": [
+            "fundamentos-o11"
+          ]
         }
       ]
     },
@@ -600,7 +673,8 @@
             "O11-2"
           ],
           "ejercicioComprobacion": "ej-opt-o12-1",
-          "practiceId": "O12-CAL-01"
+          "practiceId": "O12-CAL-01",
+          "week": 16
         },
         {
           "id": "O12-2",
@@ -611,7 +685,11 @@
             "O12-1"
           ],
           "ejercicioComprobacion": "ej-opt-o12-2",
-          "practiceId": "O12-FOR-01"
+          "practiceId": "O12-FOR-01",
+          "week": 17,
+          "teaches": [
+            "fundamentos-o12"
+          ]
         }
       ]
     }

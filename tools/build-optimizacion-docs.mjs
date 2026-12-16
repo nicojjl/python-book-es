@@ -24,7 +24,8 @@ const calendar = Array.from({ length: course.weeks }, (_, index) => {
     week,
     units: units.map((module) => module.code),
     focus: units.map((module) => module.rawTitle).join(" · "),
-    evaluations: [...(week === 1 ? ["Diagnóstico O0"] : []), ...assessments.map((entry) => entry.title)],
+    evaluations: [...(week === 1 ? ["Diagnóstico O0"] : []), ...assessments.map((entry) =>
+      entry.title + ((entry.afterLessons || []).length ? ` (después de ${entry.afterLessons.join(", ")})` : ""))],
   };
 });
 const formula = course.evaluationFormula;
@@ -36,7 +37,7 @@ const matrix = {
   units: modules.map((module) => ({
     id: module.code, title: module.rawTitle, category: module.category, weeks: module.weeks,
     classes: module.lessons.map((lesson) => ({
-      id: lesson.code, title: lesson.rawTitle, officialIds: lesson.officialIds,
+      id: lesson.code, title: lesson.rawTitle, officialIds: lesson.officialIds, weeks: lesson.weeks, teaches: lesson.teaches,
       objetivoVerificable: lesson.objetivoVerificable, prerrequisitos: lesson.prerrequisitos,
       ejercicioComprobacion: lesson.ejercicioComprobacion, practiceId: lesson.practiceId,
       practica: lesson.practica, evaluacion: lesson.evaluacion,
@@ -85,6 +86,8 @@ ${header}
 ${moduleTable}
 
 ## Calendario de evaluaciones y práctica
+
+${catalog.courseDecisions.find((decision) => decision.id === "DEC-06").decision}
 
 - **Controles acumulativos** · ${listAssessments(catalog.controls)}
 - **Proyectos** · ${listAssessments(catalog.projects)}

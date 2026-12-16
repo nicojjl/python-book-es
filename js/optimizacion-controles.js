@@ -127,6 +127,10 @@
               <p class="opt-lead">
                 Regla INF30625: promedio de controles Con ≥ 50. Incluye rúbrica con crédito parcial y versiones equivalentes (Forma A y Forma B) verificadas por cantidad, habilidad y dificultad.
               </p>
+              ${ctrl.afterLessons?.length ? html`<p class="opt-prep-meta-note">
+                Rinde este control después de ${ctrl.afterLessons.map((code) =>
+                  html`<a href="#opt-${code.toLowerCase()}">${code}</a>`)}.
+              </p>` : ""}
             </header>
 
             <section class="opt-meta-grid">

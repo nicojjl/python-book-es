@@ -37,7 +37,7 @@
         {
           "criterio": "Implementación reproducible en Python (linprog)",
           "ponderacion": "30%",
-          "completo": "Lee archivos externos, resuelve con HiGHS y reporta status=0.",
+          "completo": "Reutiliza el patrón de O2-3, lee CSV y JSON, resuelve con HiGHS y reporta status=0.",
           "parcial": "Datos hardcodeados sin lectura de CSV/JSON (15%)."
         },
         {
@@ -55,7 +55,7 @@
       ],
       "guia": {
         "formulacion": "Define conjuntos I={T1,T2}, T={1,2,3,4}. Variables continuas p_{it}, e_{it}, I_{it} >= 0. Objetivo: min sum_{i,t} (c^{reg}_i p_{it} + c^{ext}_i e_{it} + h_i I_{it}). Balance: I_{it} = I_{i,t-1} + p_{it} + e_{it} - d_{it}. Capacidad regular: sum_i a_i p_{it} <= 180; extra: sum_i a_i e_{it} <= 45.",
-        "implementacion": "Carga p1-andescircuits.csv con csv.DictReader y p1-andescircuits.json con json.load. Indexa 24 variables (8 p, 8 e, 8 I) y construye A_eq (8 balances) y A_ub (8 capacidades + cotas de stock final).",
+        "implementacion": "Completa la mini práctica de linprog de O2-3. Carga p1-andescircuits.csv con csv.DictReader y p1-andescircuits.json con json.load. Indexa 24 variables (8 p, 8 e, 8 I) y construye A_eq (8 balances) y A_ub (8 capacidades + cotas de stock final).",
         "validacion": "Comprueba res.status == 0, verifica sum_i a_i p_{it} <= 180 para t=1..4 y confirma I_{T1,4} >= 8, I_{T2,4} >= 5.",
         "interpretacion": "En la semana 3 se requieren 215 horas para fabricar toda la demanda del período. La solución base anticipa producción y obtiene un costo de $7.492,50 sin horas extra. Con 135 horas regulares en semana 3 y recargo extra del 20 %, sigue siendo factible por $7.627,50, también sin horas extra."
       },
@@ -129,6 +129,9 @@
       "units": [
         "O1",
         "O2"
+      ],
+      "requiredSkills": [
+        "linprog-highs"
       ]
     },
     {
@@ -250,6 +253,12 @@
       "units": [
         "O7",
         "O8"
+      ],
+      "requiredSkills": [
+        "linprog-highs"
+      ],
+      "afterLessons": [
+        "O8-2"
       ]
     },
     {
@@ -287,7 +296,7 @@
         {
           "criterio": "Implementación en Python con scipy.optimize.milp",
           "ponderacion": "25%",
-          "completo": "Declara integrality=1 y resuelve con estado óptimo certificado.",
+          "completo": "Reutiliza el patrón de O11-1, declara las variables binarias y reporta un estado óptimo certificado.",
           "parcial": "Usa linprog continuo en vez de milp (10%)."
         },
         {
@@ -305,7 +314,7 @@
       ],
       "guia": {
         "formulacion": "Variables binarias y_k, x_{kj}, z_{ij} in {0,1}. Asignación: sum_k x_{kj}=1, sum_j x_{kj}<=y_k, x_{kj}=0 si compatible==0. Ruta: grado=1 en cada nodo y cortes DFJ sum_{i,j in S} z_{ij} <= |S|-1.",
-        "implementacion": "Usa scipy.optimize.milp con integrality=1 y Bounds(0, 1). Lee matrizDistanciasKm del JSON para la componente de ruta.",
+        "implementacion": "Completa la mini práctica de scipy.optimize.milp de O11-1. Usa milp con integrality=1 y Bounds(0, 1). Lee matrizDistanciasKm del JSON para la componente de ruta.",
         "validacion": "Confirma status==0, revisa que K2 solo reciba J2 (baja tensión) y traza el ciclo desde nodo 0 hasta volver a 0 verificando que visita los 4 nodos en 1 solo ciclo.",
         "interpretacion": "La asignación única compatible es K1→J1, K2→J2 y K3→J3, con costo total de $424. Independientemente, una ruta de mínimo recorrido mide 42 km. Reporta dólares y kilómetros por separado, sin sumar magnitudes de unidades distintas."
       },
@@ -375,6 +384,12 @@
         "O10",
         "O11",
         "O12"
+      ],
+      "requiredSkills": [
+        "scipy-milp"
+      ],
+      "afterLessons": [
+        "O12-2"
       ]
     }
   ]

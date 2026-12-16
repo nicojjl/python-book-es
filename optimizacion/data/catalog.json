@@ -53,6 +53,12 @@
       "topic": "Separación de repaso previo y extensiones",
       "programGap": "Los requisitos de entrada (INF129, MAT061) y temas complementarios (dualidad/sensibilidad, no lineal, metaheurísticas) no tienen horas explícitas en los 3 RdA.",
       "decision": "O0 repasa prerrequisitos y O12 integra contenidos mediante sensibilidad y defensa técnica."
+    },
+    {
+      "id": "DEC-06",
+      "topic": "Precedencia de herramientas y evaluaciones",
+      "programGap": "El programa exige herramientas computacionales, pero deja abierto cuándo introducir el solver.",
+      "decision": "Se adelanta una mini práctica de linprog de 25 minutos a O2-3 (semana 3), integrándola al método gráfico para descargar la semana 7 de P1. El MILP se practica en O11-1 (semana 15), antes de P3. En semanas compartidas, las evaluaciones van después de las clases indicadas."
     }
   ],
   "officialContents": [
@@ -357,6 +363,7 @@
           "weeks": [
             1
           ],
+          "teaches": [],
           "title": "O0-1 · Sistemas lineales, matrices y pivoteo gaussiano",
           "shortTitle": "O0-1 · Sistemas lineales, matrices y pivoteo gaussiano",
           "rawTitle": "Sistemas lineales, matrices y pivoteo gaussiano",
@@ -381,6 +388,9 @@
           "category": "repaso_previo",
           "weeks": [
             1
+          ],
+          "teaches": [
+            "fundamentos-o0"
           ],
           "title": "O0-2 · Semiplanos, convexidad básica y grafos en Python",
           "shortTitle": "O0-2 · Semiplanos, convexidad básica y grafos en Python",
@@ -420,6 +430,7 @@
           "weeks": [
             2
           ],
+          "teaches": [],
           "title": "O1-1 · Del encargo al modelo",
           "shortTitle": "O1-1 · Del encargo al modelo",
           "rawTitle": "Del encargo al modelo",
@@ -451,6 +462,7 @@
           "weeks": [
             2
           ],
+          "teaches": [],
           "title": "O1-2 · Problemas CSP vs. problemas COP",
           "shortTitle": "O1-2 · Problemas CSP vs. problemas COP",
           "rawTitle": "Problemas CSP vs. problemas COP",
@@ -481,6 +493,9 @@
           "category": "oficial",
           "weeks": [
             2
+          ],
+          "teaches": [
+            "fundamentos-o1"
           ],
           "title": "O1-3 · Factibilidad, óptimo local y óptimo global",
           "shortTitle": "O1-3 · Factibilidad, óptimo local y óptimo global",
@@ -524,6 +539,7 @@
           "weeks": [
             3
           ],
+          "teaches": [],
           "title": "O2-1 · Construir la región factible y hallar el óptimo",
           "shortTitle": "O2-1 · Construir la región factible y hallar el óptimo",
           "rawTitle": "Construir la región factible y hallar el óptimo",
@@ -554,6 +570,7 @@
           "weeks": [
             3
           ],
+          "teaches": [],
           "title": "O2-2 · Distinguir los cuatro regímenes geométricos",
           "shortTitle": "O2-2 · Distinguir los cuatro regímenes geométricos",
           "rawTitle": "Distinguir los cuatro regímenes geométricos",
@@ -583,6 +600,10 @@
           "category": "oficial",
           "weeks": [
             3
+          ],
+          "teaches": [
+            "linprog-highs",
+            "fundamentos-o2"
           ],
           "title": "O2-3 · Comparar dos objetivos sobre una región no acotada",
           "shortTitle": "O2-3 · Comparar dos objetivos sobre una región no acotada",
@@ -626,6 +647,7 @@
           "weeks": [
             4
           ],
+          "teaches": [],
           "title": "O3-1 · Relacionar pivotes simplex con vértices",
           "shortTitle": "O3-1 · Relacionar pivotes simplex con vértices",
           "rawTitle": "Relacionar pivotes simplex con vértices",
@@ -654,6 +676,9 @@
           "category": "oficial",
           "weeks": [
             4
+          ],
+          "teaches": [
+            "fundamentos-o3"
           ],
           "title": "O3-2 · Resolver un modelo de tres variables e interpretar la parada",
           "shortTitle": "O3-2 · Resolver un modelo de tres variables e interpretar la parada",
@@ -695,9 +720,9 @@
           "moduleTitle": "O4 · Programación lineal entera y binaria",
           "category": "oficial",
           "weeks": [
-            5,
-            6
+            5
           ],
+          "teaches": [],
           "title": "O4-1 · Graficar puntos enteros y evaluar el redondeo",
           "shortTitle": "O4-1 · Graficar puntos enteros y evaluar el redondeo",
           "rawTitle": "Graficar puntos enteros y evaluar el redondeo",
@@ -726,9 +751,9 @@
           "moduleTitle": "O4 · Programación lineal entera y binaria",
           "category": "oficial",
           "weeks": [
-            5,
-            6
+            5
           ],
+          "teaches": [],
           "title": "O4-2 · Formular decisiones binarias y reglas lógicas",
           "shortTitle": "O4-2 · Formular decisiones binarias y reglas lógicas",
           "rawTitle": "Formular decisiones binarias y reglas lógicas",
@@ -757,8 +782,10 @@
           "moduleTitle": "O4 · Programación lineal entera y binaria",
           "category": "oficial",
           "weeks": [
-            5,
             6
+          ],
+          "teaches": [
+            "fundamentos-o4"
           ],
           "title": "O4-3 · Verificar restricciones de selección y turnos",
           "shortTitle": "O4-3 · Verificar restricciones de selección y turnos",
@@ -802,6 +829,7 @@
           "weeks": [
             7
           ],
+          "teaches": [],
           "title": "O5-1 · Construir un árbol y justificar las podas",
           "shortTitle": "O5-1 · Construir un árbol y justificar las podas",
           "rawTitle": "Construir un árbol y justificar las podas",
@@ -830,6 +858,9 @@
           "category": "oficial",
           "weeks": [
             7
+          ],
+          "teaches": [
+            "fundamentos-o5"
           ],
           "title": "O5-2 · Certificar la optimalidad con cotas e incumbente",
           "shortTitle": "O5-2 · Certificar la optimalidad con cotas e incumbente",
@@ -872,6 +903,7 @@
           "weeks": [
             8
           ],
+          "teaches": [],
           "title": "O6-1 · Propagar dominios y aplicar retroceso",
           "shortTitle": "O6-1 · Propagar dominios y aplicar retroceso",
           "rawTitle": "Propagar dominios y aplicar retroceso",
@@ -900,6 +932,9 @@
           "category": "oficial",
           "weeks": [
             8
+          ],
+          "teaches": [
+            "fundamentos-o6"
           ],
           "title": "O6-2 · Pasar de satisfacción a optimización con restricciones",
           "shortTitle": "O6-2 · Pasar de satisfacción a optimización con restricciones",
@@ -941,9 +976,9 @@
           "moduleTitle": "O7 · Transporte",
           "category": "oficial",
           "weeks": [
-            9,
-            10
+            9
           ],
+          "teaches": [],
           "title": "O7-1 · Formular y verificar una tabla de envíos",
           "shortTitle": "O7-1 · Formular y verificar una tabla de envíos",
           "rawTitle": "Formular y verificar una tabla de envíos",
@@ -972,8 +1007,10 @@
           "moduleTitle": "O7 · Transporte",
           "category": "oficial",
           "weeks": [
-            9,
             10
+          ],
+          "teaches": [
+            "fundamentos-o7"
           ],
           "title": "O7-2 · Analizar desbalance, capacidades y métodos de transporte",
           "shortTitle": "O7-2 · Analizar desbalance, capacidades y métodos de transporte",
@@ -1017,6 +1054,7 @@
           "weeks": [
             11
           ],
+          "teaches": [],
           "title": "O8-1 · Verificar la conservación de flujo por nodo",
           "shortTitle": "O8-1 · Verificar la conservación de flujo por nodo",
           "rawTitle": "Verificar la conservación de flujo por nodo",
@@ -1045,6 +1083,9 @@
           "category": "oficial",
           "weeks": [
             11
+          ],
+          "teaches": [
+            "fundamentos-o8"
           ],
           "title": "O8-2 · Modelar transbordo en una red telemática",
           "shortTitle": "O8-2 · Modelar transbordo en una red telemática",
@@ -1086,9 +1127,9 @@
           "moduleTitle": "O9 · Asignación",
           "category": "oficial",
           "weeks": [
-            12,
-            13
+            12
           ],
+          "teaches": [],
           "title": "O9-1 · Modelar la asignación uno a uno",
           "shortTitle": "O9-1 · Modelar la asignación uno a uno",
           "rawTitle": "Modelar la asignación uno a uno",
@@ -1116,8 +1157,10 @@
           "moduleTitle": "O9 · Asignación",
           "category": "oficial",
           "weeks": [
-            12,
             13
+          ],
+          "teaches": [
+            "fundamentos-o9"
           ],
           "title": "O9-2 · Comparar la asignación óptima con una heurística",
           "shortTitle": "O9-2 · Comparar la asignación óptima con una heurística",
@@ -1160,6 +1203,7 @@
           "weeks": [
             14
           ],
+          "teaches": [],
           "title": "O10-1 · Detectar y eliminar subciclos",
           "shortTitle": "O10-1 · Detectar y eliminar subciclos",
           "rawTitle": "Detectar y eliminar subciclos",
@@ -1188,6 +1232,9 @@
           "category": "oficial",
           "weeks": [
             14
+          ],
+          "teaches": [
+            "fundamentos-o10"
           ],
           "title": "O10-2 · Distinguir factibilidad de optimalidad de una ruta",
           "shortTitle": "O10-2 · Distinguir factibilidad de optimalidad de una ruta",
@@ -1230,6 +1277,9 @@
           "weeks": [
             15
           ],
+          "teaches": [
+            "scipy-milp"
+          ],
           "title": "O11-1 · Interpretar casos ilustrativos de un solucionador",
           "shortTitle": "O11-1 · Interpretar casos ilustrativos de un solucionador",
           "rawTitle": "Interpretar casos ilustrativos de un solucionador",
@@ -1256,6 +1306,9 @@
           "category": "oficial",
           "weeks": [
             15
+          ],
+          "teaches": [
+            "fundamentos-o11"
           ],
           "title": "O11-2 · Verificar independientemente una solución de redes",
           "shortTitle": "O11-2 · Verificar independientemente una solución de redes",
@@ -1295,9 +1348,9 @@
           "moduleTitle": "O12 · Integración y defensa técnica",
           "category": "extension",
           "weeks": [
-            16,
-            17
+            16
           ],
+          "teaches": [],
           "title": "O12-1 · Comparar políticas y analizar cambios en los datos",
           "shortTitle": "O12-1 · Comparar políticas y analizar cambios en los datos",
           "rawTitle": "Comparar políticas y analizar cambios en los datos",
@@ -1323,8 +1376,10 @@
           "moduleTitle": "O12 · Integración y defensa técnica",
           "category": "extension",
           "weeks": [
-            16,
             17
+          ],
+          "teaches": [
+            "fundamentos-o12"
           ],
           "title": "O12-2 · Justificar el modelo y sus límites en una revisión",
           "shortTitle": "O12-2 · Justificar el modelo y sus límites en una revisión",
@@ -1359,6 +1414,7 @@
       ],
       "officialIds": [],
       "focus": "Formulación y factibilidad",
+      "afterLessons": [],
       "type": "control"
     },
     {
@@ -1374,6 +1430,7 @@
       ],
       "officialIds": [],
       "focus": "Método gráfico",
+      "afterLessons": [],
       "type": "control"
     },
     {
@@ -1389,6 +1446,7 @@
       ],
       "officialIds": [],
       "focus": "Método Simplex",
+      "afterLessons": [],
       "type": "control"
     },
     {
@@ -1404,6 +1462,7 @@
       ],
       "officialIds": [],
       "focus": "Programación entera y ramificación",
+      "afterLessons": [],
       "type": "control"
     },
     {
@@ -1420,6 +1479,7 @@
       ],
       "officialIds": [],
       "focus": "Programación con restricciones y transporte",
+      "afterLessons": [],
       "type": "control"
     },
     {
@@ -1436,6 +1496,9 @@
       ],
       "officialIds": [],
       "focus": "Transbordo y asignación",
+      "afterLessons": [
+        "O9-2"
+      ],
       "type": "control"
     },
     {
@@ -1451,6 +1514,9 @@
       ],
       "officialIds": [],
       "focus": "Vendedor viajero e integración",
+      "afterLessons": [
+        "O12-2"
+      ],
       "type": "control"
     }
   ],
@@ -1473,6 +1539,10 @@
         "Tabla de plan óptimo semanal (producción regular, extra, inventario y holguras de máquina).",
         "Memo ejecutivo de 1 página explicando en qué semanas conviene adelantar producción."
       ],
+      "requiredSkills": [
+        "linprog-highs"
+      ],
+      "afterLessons": [],
       "type": "proyecto"
     },
     {
@@ -1492,6 +1562,12 @@
         "Script Python que cargue los arcos activos desde CSV y resuelva con linprog.",
         "Tabla de verificación nodo por nodo (flujo entrante, saliente y balance = b_k).",
         "Recomendación operativa sobre saturación de enlaces y rol de H1 y H2."
+      ],
+      "requiredSkills": [
+        "linprog-highs"
+      ],
+      "afterLessons": [
+        "O8-2"
       ],
       "type": "proyecto"
     },
@@ -1515,6 +1591,12 @@
         "Script en Python (scipy.optimize.milp) que resuelva el problema combinado.",
         "Verificación independiente de habilidades, activación x_{kj} <= y_k y ausencia de subciclos.",
         "Defensa técnica estructurada en los 4 pilares (dominio, restricciones, método y límites)."
+      ],
+      "requiredSkills": [
+        "scipy-milp"
+      ],
+      "afterLessons": [
+        "O12-2"
       ],
       "type": "proyecto"
     }

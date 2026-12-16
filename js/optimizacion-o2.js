@@ -818,6 +818,26 @@
       ],
       conclusion: "La región es no acotada, pero el óptimo es finito: (3, 3) con Z* = 240.",
     },
+    computationalPrimer: {
+      title: "Mini práctica de 25 minutos · Resolver PL con SciPy",
+      steps: [
+        "Dedica 5 minutos a plantear min Z = 3x_1 + 2x_2 sujeto a x_1 + x_2 >= 4 y x >= 0. Predice el óptimo comparando (4, 0) y (0, 4).",
+        "Dedica 10 minutos a traducir el objetivo a c y a multiplicar la única fila >= por -1 para llevarla a A_ub x <= b_ub. Usa un Python con SciPy instalado.",
+        "Dedica 10 minutos a comprobar x y su costo mediante las expresiones originales. Cambia la demanda de 4 a 5 y comprueba el nuevo costo 10. En P1 usarás la misma estructura y añadirás las igualdades de inventario con A_eq y b_eq.",
+      ],
+      code: `from scipy.optimize import linprog
+
+result = linprog(
+    [3, 2], A_ub=[[-1, -1]], b_ub=[-4],
+    bounds=[(0, None), (0, None)], method="highs",
+)
+if not result.success:
+    raise RuntimeError(result.message)
+x1, x2 = result.x
+assert x1 + x2 >= 4 - 1e-8
+assert abs(3 * x1 + 2 * x2 - result.fun) < 1e-8
+print(result.x, result.fun)  # [0. 4.] 8.0`,
+    },
     practicaGuiada: {
       prompt: "Comprueba en el gráfico qué pasa si cambias min por max sobre el mismo poliedro abierto.",
       hint: "Observa hacia dónde apunta el vector gradiente (30, 50) al maximizar vs. al minimizar.",

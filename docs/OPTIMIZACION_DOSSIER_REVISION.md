@@ -1660,14 +1660,14 @@ La gerencia de operaciones de AndesCircuits S.A. necesita un plan maestro de pro
 **Pauta**
 
 - Define conjuntos I={T1,T2}, T={1,2,3,4}. Variables continuas p_{it}, e_{it}, I_{it} >= 0. Objetivo: min sum_{i,t} (c^{reg}_i p_{it} + c^{ext}_i e_{it} + h_i I_{it}). Balance: I_{it} = I_{i,t-1} + p_{it} + e_{it} - d_{it}. Capacidad regular: sum_i a_i p_{it} <= 180; extra: sum_i a_i e_{it} <= 45.
-- Carga p1-andescircuits.csv con csv.DictReader y p1-andescircuits.json con json.load. Indexa 24 variables (8 p, 8 e, 8 I) y construye A_eq (8 balances) y A_ub (8 capacidades + cotas de stock final).
+- Completa la mini práctica de linprog de O2-3. Carga p1-andescircuits.csv con csv.DictReader y p1-andescircuits.json con json.load. Indexa 24 variables (8 p, 8 e, 8 I) y construye A_eq (8 balances) y A_ub (8 capacidades + cotas de stock final).
 - Comprueba res.status == 0, verifica sum_i a_i p_{it} <= 180 para t=1..4 y confirma I_{T1,4} >= 8, I_{T2,4} >= 5.
 - En la semana 3 se requieren 215 horas para fabricar toda la demanda del período. La solución base anticipa producción y obtiene un costo de $7.492,50 sin horas extra. Con 135 horas regulares en semana 3 y recargo extra del 20 %, sigue siendo factible por $7.627,50, también sin horas extra.
 
 **Rúbrica**
 
 - Formulación multiperíodo y balance I_t = I_{t-1} + p_t + e_t - d_t · 30%. Todas las ecuaciones, unidades y cotas exactas. Balance correcto pero omite stock inicial o final (15%).
-- Implementación reproducible en Python (linprog) · 30%. Lee archivos externos, resuelve con HiGHS y reporta status=0. Datos hardcodeados sin lectura de CSV/JSON (15%).
+- Implementación reproducible en Python (linprog) · 30%. Reutiliza el patrón de O2-3, lee CSV y JSON, resuelve con HiGHS y reporta status=0. Datos hardcodeados sin lectura de CSV/JSON (15%).
 - Validación independiente de factibilidad y holguras · 20%. Verifica cada restricción y cuadra costo total a mano. Solo imprime Z* sin chequear restricciones (10%).
 - Interpretación gerencial de cuello de botella · 20%. Explica cómo se anticipa stock para cubrir la semana 3 sin horas extra. Descripción superficial de resultados (10%).
 
@@ -1726,14 +1726,14 @@ ServiTec Ingeniería SpA debe atender 3 órdenes técnicas (J1, J2, J3) activand
 **Pauta**
 
 - Variables binarias y_k, x_{kj}, z_{ij} in {0,1}. Asignación: sum_k x_{kj}=1, sum_j x_{kj}<=y_k, x_{kj}=0 si compatible==0. Ruta: grado=1 en cada nodo y cortes DFJ sum_{i,j in S} z_{ij} <= |S|-1.
-- Usa scipy.optimize.milp con integrality=1 y Bounds(0, 1). Lee matrizDistanciasKm del JSON para la componente de ruta.
+- Completa la mini práctica de scipy.optimize.milp de O11-1. Usa milp con integrality=1 y Bounds(0, 1). Lee matrizDistanciasKm del JSON para la componente de ruta.
 - Confirma status==0, revisa que K2 solo reciba J2 (baja tensión) y traza el ciclo desde nodo 0 hasta volver a 0 verificando que visita los 4 nodos en 1 solo ciclo.
 - La asignación única compatible es K1→J1, K2→J2 y K3→J3, con costo total de $424. Independientemente, una ruta de mínimo recorrido mide 42 km. Reporta dólares y kilómetros por separado, sin sumar magnitudes de unidades distintas.
 
 **Rúbrica**
 
 - Formulación de binarias, compatibilidad y eliminación de subciclos · 35%. Incluye x_{kj}<=y_k, incompatibilidades y cortes DFJ/MTZ. Omite DFJ/MTZ dejando posibles subciclos (15%).
-- Implementación en Python con scipy.optimize.milp · 25%. Declara integrality=1 y resuelve con estado óptimo certificado. Usa linprog continuo en vez de milp (10%).
+- Implementación en Python con scipy.optimize.milp · 25%. Reutiliza el patrón de O11-1, declara las variables binarias y reporta un estado óptimo certificado. Usa linprog continuo en vez de milp (10%).
 - Validación de compatibilidad y recorrido hamiltoniano · 20%. Comprueba 0 asignaciones prohibidas y un único ciclo cerrado. Verifica costo pero no conectividad del tour (10%).
 - Defensa técnica en 4 pilares · 20%. Justifica dominio, restricciones, método MILP y límites operativos. Justificación incompleta sin mencionar límites (10%).
 

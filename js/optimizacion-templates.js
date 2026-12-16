@@ -421,7 +421,13 @@
         if (spec.hiddenSections && spec.hiddenSections.includes(key)) return false;
         return typeof blocks[key] === "function";
       })
-      .map((key) => blocks[key]());
+      .map((key) => html`${blocks[key]()}
+        ${key === "ejemploResuelto" && spec.computationalPrimer ? html`
+          <section class="opt-meta-card opt-block" aria-label="${spec.computationalPrimer.title}">
+            <h2>${spec.computationalPrimer.title}</h2>
+            <ol>${spec.computationalPrimer.steps.map((step) => html`<li>${step}</li>`)}</ol>
+            <pre><code class="language-python">${spec.computationalPrimer.code}</code></pre>
+          </section>` : ""}`);
 
     return html`
       <article class="opt-lesson-shell opt-layout-${layoutMode}">

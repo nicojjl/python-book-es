@@ -232,6 +232,29 @@
       interactiveMountId: "opt-o11-1-lab",
     },
     intuicion: "Un solver no reemplaza al modelador: puede detenerse por tiempo límite (factible sin optimalidad), devolver infactibilidad por una cota mal escrita o fallar si hay datos corruptos. Por eso conservamos siempre el planteamiento y auditamos A x <= b de forma independiente.",
+    computationalPrimer: {
+      title: "Mini práctica de 25 minutos · Resolver un MILP",
+      steps: [
+        "Dedica 5 minutos a comparar abrir una sede con abrir las dos. La demanda es 7 y cada sede admite 5. Las dos deben abrirse. Los costos fijos son 4 y 3, y los costos unitarios son 2 y 5.",
+        "Dedica 10 minutos a construir el vector ordenado (x_1, x_2, y_1, y_2) y a declarar binarias las aperturas. Una binaria usa integralidad 1 y cotas de 0 a 1.",
+        "Dedica 10 minutos a verificar que se atienden 5 y 2 unidades, que ambas sedes abren y que el costo es 27. Repite con demanda 11 y explica la infactibilidad antes de resolver. En P3 usa este mismo patrón para las binarias de asignación y recorrido.",
+      ],
+      code: `from scipy.optimize import Bounds, LinearConstraint, milp
+
+capacity_and_demand = LinearConstraint(
+    [[1, 0, -5, 0], [0, 1, 0, -5], [1, 1, 0, 0]],
+    [-float("inf"), -float("inf"), 7],
+    [0, 0, float("inf")],
+)
+result = milp(
+    [2, 5, 4, 3], integrality=[0, 0, 1, 1],
+    bounds=Bounds([0, 0, 0, 0], [5, 5, 1, 1]),
+    constraints=capacity_and_demand,
+)
+if not result.success:
+    raise RuntimeError(result.message)
+print(result.x, result.fun)  # [5. 2. 1. 1.] 27.0`,
+    },
     practicaGuiada: {
       prompt: "Experimenta en el laboratorio superior cambiando entre los casos pequeños, grandes y de diagnóstico (prueba escribir '/ 0' en el editor para ver la preservación ante fallos).",
       hint: "Observa cómo cambia el mensaje de estado entre status 0, 1, 2 y 3.",
