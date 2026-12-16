@@ -1656,6 +1656,7 @@ La gerencia de operaciones de AndesCircuits S.A. necesita un plan maestro de pro
 - Script reproducible en Python (scipy.optimize.linprog con method='highs') que lea el CSV/JSON.
 - Tabla de plan óptimo semanal (producción regular, extra, inventario y holguras de máquina).
 - Memo ejecutivo de 1 página explicando en qué semanas conviene adelantar producción.
+- Compara las tres escalas con la misma implementación y documenta la decisión ante el dato que requiere validación.
 
 **Pauta**
 
@@ -1666,10 +1667,11 @@ La gerencia de operaciones de AndesCircuits S.A. necesita un plan maestro de pro
 
 **Rúbrica**
 
-- Formulación multiperíodo y balance I_t = I_{t-1} + p_t + e_t - d_t · 30%. Todas las ecuaciones, unidades y cotas exactas. Balance correcto pero omite stock inicial o final (15%).
-- Implementación reproducible en Python (linprog) · 30%. Reutiliza el patrón de O2-3, lee CSV y JSON, resuelve con HiGHS y reporta status=0. Datos hardcodeados sin lectura de CSV/JSON (15%).
-- Validación independiente de factibilidad y holguras · 20%. Verifica cada restricción y cuadra costo total a mano. Solo imprime Z* sin chequear restricciones (10%).
-- Interpretación gerencial de cuello de botella · 20%. Explica cómo se anticipa stock para cubrir la semana 3 sin horas extra. Descripción superficial de resultados (10%).
+- Formulación e índices · 25%. Avanzado: Declara producción regular y extra, stock y balances de cada período con capacidades en horas. Logrado: Completa variables y balances; omite una cota terminal o mezcla una unidad que puede corregirse. En proceso: Nombra variables pero no conecta períodos mediante el inventario. Sin evidencia: No presenta evidencia que permita verificar este criterio.
+- Código reproducible · 25%. Avanzado: Lee los datos, construye el modelo paramétrico y conserva el estado de HiGHS para las tres escalas. Logrado: El código reproduce pequeña y mediana; en grande falta generalizar un índice o documentar el tiempo. En proceso: Solo reproduce la instancia pequeña con parámetros incrustados. Sin evidencia: No presenta evidencia que permita verificar este criterio.
+- Verificación independiente · 20%. Avanzado: Reconstruye todos los saldos, horas y costos, e informa el máximo residuo fuera del solver. Logrado: Comprueba balances y costo, pero omite alguna familia de límites de capacidad. En proceso: Reporta el costo del solver con uno o ningún cálculo independiente. Sin evidencia: No presenta evidencia que permita verificar este criterio.
+- Interpretación gerencial · 15%. Avanzado: Explica en qué semanas anticipa stock y cómo cambian costo y utilización al reducir capacidad. Logrado: Identifica las semanas críticas y apoya una recomendación con una cifra. En proceso: Describe el plan sin justificar cuáles decisiones cambiarían. Sin evidencia: No presenta evidencia que permita verificar este criterio.
+- Límites y calidad de datos · 15%. Avanzado: Detecta la demanda faltante, deja registro de la decisión y evalúa el efecto de estimarla o confirmarla. Logrado: Detecta el faltante y justifica el criterio usado; falta comparar escenarios. En proceso: Modifica el dato sin dejar evidencia de por qué. Sin evidencia: No presenta evidencia que permita verificar este criterio.
 
 **Escenario de transferencia**
 
@@ -1689,6 +1691,7 @@ TeleRed Austral Ltda. debe despachar 170 unidades de equipamiento energético de
 - Script Python que cargue los arcos activos desde CSV y resuelva con linprog.
 - Tabla de verificación nodo por nodo (flujo entrante, saliente y balance = b_k).
 - Recomendación operativa sobre saturación de enlaces y rol de H1 y H2.
+- Compara las tres escalas con la misma implementación y documenta la decisión ante el dato que requiere validación.
 
 **Pauta**
 
@@ -1699,10 +1702,11 @@ TeleRed Austral Ltda. debe despachar 170 unidades de equipamiento energético de
 
 **Rúbrica**
 
-- Modelamiento de conservación de flujo y exclusión de arcos · 30%. Balances exactos en O, H y D; x_{O2,D3}=0 y cotas u_{ij}. Omite capacidad de algún arco o usa <= en hubs (15%).
-- Implementación indexada en Python desde CSV/JSON · 30%. Construye matriz de incidencia nodo-arco dinámicamente. Arma ecuaciones manualmente con riesgo de error de índice (15%).
-- Verificación de balance nodo por nodo · 20%. Demuestra entrante - saliente = 0 en H1 y H2 y cobertura exacta en D. Solo reporta costo total sin tabla de flujos (10%).
-- Análisis de uso de hubs vs. enlace directo · 20%. Explica por qué O1->H1->D1 ($7) desplaza al directo O1->D1 ($11). Menciona flujos sin comparar costos de ruta (10%).
+- Formulación e índices · 25%. Avanzado: Separa oferta, tránsito y demanda mediante incidencia; aplica capacidades y elimina rutas cerradas. Logrado: Modelo de flujo correcto con un detalle pendiente en un arco o nodo. En proceso: Dibuja las rutas pero no escribe la conservación por nodo. Sin evidencia: No presenta evidencia que permita verificar este criterio.
+- Código reproducible · 25%. Avanzado: Carga los arcos y resuelve las tres escalas sin ajustar el código a un número fijo de nodos. Logrado: Resuelve las dos primeras; la grande requiere un ajuste localizado de indexación. En proceso: Usa una matriz fija de la instancia pequeña. Sin evidencia: No presenta evidencia que permita verificar este criterio.
+- Verificación independiente · 20%. Avanzado: Recalcula balances de todos los nodos, capacidades por arco y costo, y explica el motivo de infactibilidad cuando hay corte. Logrado: Verifica balances y costo; no aclara qué restricción explica el caso infactible. En proceso: Solo presenta una suma global o el estado devuelto por el solver. Sin evidencia: No presenta evidencia que permita verificar este criterio.
+- Interpretación gerencial · 15%. Avanzado: Justifica una política de encaminamiento con comparaciones cuantitativas de capacidad y costo. Logrado: Identifica un cuello de botella y calcula el costo de una alternativa. En proceso: Describe arcos usados sin conectar el análisis con la operación. Sin evidencia: No presenta evidencia que permita verificar este criterio.
+- Límites y calidad de datos · 15%. Avanzado: Aísla la capacidad negativa y compara una hipótesis documentada con el cierre preventivo del arco. Logrado: Detecta y trata el dato incompatible con un criterio explicado. En proceso: Sustituye por cero u otro valor sin explicar el impacto. Sin evidencia: No presenta evidencia que permita verificar este criterio.
 
 **Escenario de transferencia**
 
@@ -1722,6 +1726,7 @@ ServiTec Ingeniería SpA debe atender 3 órdenes técnicas (J1, J2, J3) activand
 - Script en Python (scipy.optimize.milp) que resuelva el problema combinado.
 - Verificación independiente de habilidades, activación x_{kj} <= y_k y ausencia de subciclos.
 - Defensa técnica estructurada en los 4 pilares (dominio, restricciones, método y límites).
+- Compara las tres escalas con la misma implementación y documenta la decisión ante el dato que requiere validación.
 
 **Pauta**
 
@@ -1732,10 +1737,11 @@ ServiTec Ingeniería SpA debe atender 3 órdenes técnicas (J1, J2, J3) activand
 
 **Rúbrica**
 
-- Formulación de binarias, compatibilidad y eliminación de subciclos · 35%. Incluye x_{kj}<=y_k, incompatibilidades y cortes DFJ/MTZ. Omite DFJ/MTZ dejando posibles subciclos (15%).
-- Implementación en Python con scipy.optimize.milp · 25%. Reutiliza el patrón de O11-1, declara las variables binarias y reporta un estado óptimo certificado. Usa linprog continuo en vez de milp (10%).
-- Validación de compatibilidad y recorrido hamiltoniano · 20%. Comprueba 0 asignaciones prohibidas y un único ciclo cerrado. Verifica costo pero no conectividad del tour (10%).
-- Defensa técnica en 4 pilares · 20%. Justifica dominio, restricciones, método MILP y límites operativos. Justificación incompleta sin mencionar límites (10%).
+- Formulación e índices · 25%. Avanzado: Escribe activación y cobertura exclusiva, compatibilidades, grados y eliminación de subciclos. Distingue dólares y kilómetros. Logrado: La asignación es correcta; falta una restricción bien localizada de recorrido o activación. En proceso: Mezcla unidades o permite ciclos separados y tareas repetidas. Sin evidencia: No presenta evidencia que permita verificar este criterio.
+- Código reproducible · 25%. Avanzado: Resuelve las tres escalas con tamaños derivados de los archivos y reporta estados separados de asignación y ruta. Logrado: Reproduce pequeña y mediana; la grande exige un ajuste localizado. En proceso: Solo reproduce el caso pequeño con decisiones escritas a mano. Sin evidencia: No presenta evidencia que permita verificar este criterio.
+- Verificación independiente · 20%. Avanzado: Comprueba cobertura, compatibilidad y activación; reconstruye el ciclo desde la base y recalcula ambos objetivos. Logrado: Comprueba cobertura y ciclo, pero omite una comprobación de costo o activación. En proceso: Lista arcos o tareas del solver sin verificar conectividad o compatibilidad. Sin evidencia: No presenta evidencia que permita verificar este criterio.
+- Interpretación gerencial · 15%. Avanzado: Defiende los criterios de despacho y ruta con costo, kilómetros y efecto de perder una cuadrilla. Logrado: Explica el impacto de la cuadrilla y presenta costo o distancia, con una justificación parcial. En proceso: Entrega una cifra agregada sin separar sus unidades. Sin evidencia: No presenta evidencia que permita verificar este criterio.
+- Límites y calidad de datos · 15%. Avanzado: Identifica la distancia faltante, documenta cómo confirmarla y evalúa el impacto de excluir el tramo. Logrado: Detecta la distancia faltante y justifica su tratamiento; falta una sensibilidad. En proceso: Interpreta una distancia ausente como cero sin justificación. Sin evidencia: No presenta evidencia que permita verificar este criterio.
 
 **Escenario de transferencia**
 

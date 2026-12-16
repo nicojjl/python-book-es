@@ -21,6 +21,12 @@ for (const p of proyectos.projects) {
   }
   assert.ok(Array.isArray(p.entregables) && p.entregables.length >= 3, `Faltan entregables en ${p.code}`);
   assert.ok(Array.isArray(p.rubrica) && p.rubrica.length >= 3, `Falta rúbrica en ${p.code}`);
+  assert.equal(p.rubrica.length, 5, p.code);
+  assert.equal(p.rubrica.reduce((total, row) => total + parseInt(row.ponderacion, 10), 0), 100, p.code);
+  for (const { niveles } of p.rubrica) {
+    assert.deepEqual(Object.keys(niveles), ["avanzado", "logrado", "enProceso", "sinEvidencia"], p.code);
+    assert.ok(Object.values(niveles).every((desc) => desc.length > 20), p.code);
+  }
   assert.ok(p.guia?.formulacion && p.guia?.implementacion && p.guia?.validacion && p.guia?.interpretacion, `Guía incompleta en ${p.code}`);
   assert.ok(p.escenarioNuevo?.enunciado && Array.isArray(p.escenarioNuevo?.opciones) && p.escenarioNuevo.opciones.length >= 3, `Falta escenario nuevo en ${p.code}`);
 }

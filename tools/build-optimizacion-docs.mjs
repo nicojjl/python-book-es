@@ -182,7 +182,7 @@ ${projects.map((project) => [
   items(Object.values(project.guia)),
   "**Rúbrica**",
   items(project.rubrica.map((criterion) =>
-    `${criterion.criterio} · ${criterion.ponderacion}. ${criterion.completo} ${criterion.parcial}`)),
+    `${criterion.criterio} · ${criterion.ponderacion}. Avanzado: ${criterion.niveles.avanzado} Logrado: ${criterion.niveles.logrado} En proceso: ${criterion.niveles.enProceso} Sin evidencia: ${criterion.niveles.sinEvidencia}`)),
   "**Escenario de transferencia**",
   project.escenarioNuevo.enunciado,
   items(project.escenarioNuevo.opciones.map((option) => `${option.texto} ${option.feedback}`)),

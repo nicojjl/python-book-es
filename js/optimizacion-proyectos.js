@@ -90,8 +90,10 @@
                   <tr>
                     <th scope="col">Criterio</th>
                     <th scope="col">Peso</th>
-                    <th scope="col">Logro completo</th>
-                    <th scope="col">Crédito parcial</th>
+                    <th scope="col">Avanzado</th>
+                    <th scope="col">Logrado</th>
+                    <th scope="col">En proceso</th>
+                    <th scope="col">Sin evidencia</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -100,8 +102,10 @@
                       <tr>
                         <th scope="row">${r.criterio}</th>
                         <td><code>${r.ponderacion}</code></td>
-                        <td>${r.completo}</td>
-                        <td>${r.parcial}</td>
+                        <td>${r.niveles.avanzado}</td>
+                        <td>${r.niveles.logrado}</td>
+                        <td>${r.niveles.enProceso}</td>
+                        <td>${r.niveles.sinEvidencia}</td>
                       </tr>
                     `
                   )}

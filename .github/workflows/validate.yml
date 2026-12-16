@@ -41,6 +41,7 @@ jobs:
         run: |
           python -m pip install scipy==1.15.3
           python -X utf8 tools/verify-optimizacion.py
+          python -X utf8 tools/generate-optimizacion-instancias.py --check
 
       - name: Medir la detección de mutantes del juez
         run: npm run test:mutation

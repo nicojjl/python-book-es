@@ -19,38 +19,69 @@
         {
           "label": "Parámetros de capacidad e inventario (JSON)",
           "path": "optimizacion/data/p1-andescircuits.json"
+        },
+        {
+          "label": "Instancias con semilla · pequeña, mediana, grande y dato sucio",
+          "path": "optimizacion/data/p1-instancias.json"
         }
       ],
       "entregables": [
         "Documento breve con formulación matemática indexada (conjuntos, parámetros, variables, objetivo y restricciones).",
         "Script reproducible en Python (scipy.optimize.linprog con method='highs') que lea el CSV/JSON.",
         "Tabla de plan óptimo semanal (producción regular, extra, inventario y holguras de máquina).",
-        "Memo ejecutivo de 1 página explicando en qué semanas conviene adelantar producción."
+        "Memo ejecutivo de 1 página explicando en qué semanas conviene adelantar producción.",
+        "Compara las tres escalas con la misma implementación y documenta la decisión ante el dato que requiere validación."
       ],
       "rubrica": [
         {
-          "criterio": "Formulación multiperíodo y balance I_t = I_{t-1} + p_t + e_t - d_t",
-          "ponderacion": "30%",
-          "completo": "Todas las ecuaciones, unidades y cotas exactas.",
-          "parcial": "Balance correcto pero omite stock inicial o final (15%)."
+          "criterio": "Formulación e índices",
+          "ponderacion": "25%",
+          "niveles": {
+            "avanzado": "Declara producción regular y extra, stock y balances de cada período con capacidades en horas.",
+            "logrado": "Completa variables y balances; omite una cota terminal o mezcla una unidad que puede corregirse.",
+            "enProceso": "Nombra variables pero no conecta períodos mediante el inventario.",
+            "sinEvidencia": "No presenta evidencia que permita verificar este criterio."
+          }
         },
         {
-          "criterio": "Implementación reproducible en Python (linprog)",
-          "ponderacion": "30%",
-          "completo": "Reutiliza el patrón de O2-3, lee CSV y JSON, resuelve con HiGHS y reporta status=0.",
-          "parcial": "Datos hardcodeados sin lectura de CSV/JSON (15%)."
+          "criterio": "Código reproducible",
+          "ponderacion": "25%",
+          "niveles": {
+            "avanzado": "Lee los datos, construye el modelo paramétrico y conserva el estado de HiGHS para las tres escalas.",
+            "logrado": "El código reproduce pequeña y mediana; en grande falta generalizar un índice o documentar el tiempo.",
+            "enProceso": "Solo reproduce la instancia pequeña con parámetros incrustados.",
+            "sinEvidencia": "No presenta evidencia que permita verificar este criterio."
+          }
         },
         {
-          "criterio": "Validación independiente de factibilidad y holguras",
+          "criterio": "Verificación independiente",
           "ponderacion": "20%",
-          "completo": "Verifica cada restricción y cuadra costo total a mano.",
-          "parcial": "Solo imprime Z* sin chequear restricciones (10%)."
+          "niveles": {
+            "avanzado": "Reconstruye todos los saldos, horas y costos, e informa el máximo residuo fuera del solver.",
+            "logrado": "Comprueba balances y costo, pero omite alguna familia de límites de capacidad.",
+            "enProceso": "Reporta el costo del solver con uno o ningún cálculo independiente.",
+            "sinEvidencia": "No presenta evidencia que permita verificar este criterio."
+          }
         },
         {
-          "criterio": "Interpretación gerencial de cuello de botella",
-          "ponderacion": "20%",
-          "completo": "Explica cómo se anticipa stock para cubrir la semana 3 sin horas extra.",
-          "parcial": "Descripción superficial de resultados (10%)."
+          "criterio": "Interpretación gerencial",
+          "ponderacion": "15%",
+          "niveles": {
+            "avanzado": "Explica en qué semanas anticipa stock y cómo cambian costo y utilización al reducir capacidad.",
+            "logrado": "Identifica las semanas críticas y apoya una recomendación con una cifra.",
+            "enProceso": "Describe el plan sin justificar cuáles decisiones cambiarían.",
+            "sinEvidencia": "No presenta evidencia que permita verificar este criterio."
+          }
+        },
+        {
+          "criterio": "Límites y calidad de datos",
+          "ponderacion": "15%",
+          "niveles": {
+            "avanzado": "Detecta la demanda faltante, deja registro de la decisión y evalúa el efecto de estimarla o confirmarla.",
+            "logrado": "Detecta el faltante y justifica el criterio usado; falta comparar escenarios.",
+            "enProceso": "Modifica el dato sin dejar evidencia de por qué.",
+            "sinEvidencia": "No presenta evidencia que permita verificar este criterio."
+          }
         }
       ],
       "guia": {
@@ -151,38 +182,69 @@
         {
           "label": "Ofertas, demandas y hubs (JSON)",
           "path": "optimizacion/data/p2-telered.json"
+        },
+        {
+          "label": "Instancias con semilla · pequeña, mediana, grande y dato sucio",
+          "path": "optimizacion/data/p2-instancias.json"
         }
       ],
       "entregables": [
         "Diagrama de red dirigido indicando ofertas, demandas, capacidades y arcos prohibidos.",
         "Script Python que cargue los arcos activos desde CSV y resuelva con linprog.",
         "Tabla de verificación nodo por nodo (flujo entrante, saliente y balance = b_k).",
-        "Recomendación operativa sobre saturación de enlaces y rol de H1 y H2."
+        "Recomendación operativa sobre saturación de enlaces y rol de H1 y H2.",
+        "Compara las tres escalas con la misma implementación y documenta la decisión ante el dato que requiere validación."
       ],
       "rubrica": [
         {
-          "criterio": "Modelamiento de conservación de flujo y exclusión de arcos",
-          "ponderacion": "30%",
-          "completo": "Balances exactos en O, H y D; x_{O2,D3}=0 y cotas u_{ij}.",
-          "parcial": "Omite capacidad de algún arco o usa <= en hubs (15%)."
+          "criterio": "Formulación e índices",
+          "ponderacion": "25%",
+          "niveles": {
+            "avanzado": "Separa oferta, tránsito y demanda mediante incidencia; aplica capacidades y elimina rutas cerradas.",
+            "logrado": "Modelo de flujo correcto con un detalle pendiente en un arco o nodo.",
+            "enProceso": "Dibuja las rutas pero no escribe la conservación por nodo.",
+            "sinEvidencia": "No presenta evidencia que permita verificar este criterio."
+          }
         },
         {
-          "criterio": "Implementación indexada en Python desde CSV/JSON",
-          "ponderacion": "30%",
-          "completo": "Construye matriz de incidencia nodo-arco dinámicamente.",
-          "parcial": "Arma ecuaciones manualmente con riesgo de error de índice (15%)."
+          "criterio": "Código reproducible",
+          "ponderacion": "25%",
+          "niveles": {
+            "avanzado": "Carga los arcos y resuelve las tres escalas sin ajustar el código a un número fijo de nodos.",
+            "logrado": "Resuelve las dos primeras; la grande requiere un ajuste localizado de indexación.",
+            "enProceso": "Usa una matriz fija de la instancia pequeña.",
+            "sinEvidencia": "No presenta evidencia que permita verificar este criterio."
+          }
         },
         {
-          "criterio": "Verificación de balance nodo por nodo",
+          "criterio": "Verificación independiente",
           "ponderacion": "20%",
-          "completo": "Demuestra entrante - saliente = 0 en H1 y H2 y cobertura exacta en D.",
-          "parcial": "Solo reporta costo total sin tabla de flujos (10%)."
+          "niveles": {
+            "avanzado": "Recalcula balances de todos los nodos, capacidades por arco y costo, y explica el motivo de infactibilidad cuando hay corte.",
+            "logrado": "Verifica balances y costo; no aclara qué restricción explica el caso infactible.",
+            "enProceso": "Solo presenta una suma global o el estado devuelto por el solver.",
+            "sinEvidencia": "No presenta evidencia que permita verificar este criterio."
+          }
         },
         {
-          "criterio": "Análisis de uso de hubs vs. enlace directo",
-          "ponderacion": "20%",
-          "completo": "Explica por qué O1->H1->D1 ($7) desplaza al directo O1->D1 ($11).",
-          "parcial": "Menciona flujos sin comparar costos de ruta (10%)."
+          "criterio": "Interpretación gerencial",
+          "ponderacion": "15%",
+          "niveles": {
+            "avanzado": "Justifica una política de encaminamiento con comparaciones cuantitativas de capacidad y costo.",
+            "logrado": "Identifica un cuello de botella y calcula el costo de una alternativa.",
+            "enProceso": "Describe arcos usados sin conectar el análisis con la operación.",
+            "sinEvidencia": "No presenta evidencia que permita verificar este criterio."
+          }
+        },
+        {
+          "criterio": "Límites y calidad de datos",
+          "ponderacion": "15%",
+          "niveles": {
+            "avanzado": "Aísla la capacidad negativa y compara una hipótesis documentada con el cierre preventivo del arco.",
+            "logrado": "Detecta y trata el dato incompatible con un criterio explicado.",
+            "enProceso": "Sustituye por cero u otro valor sin explicar el impacto.",
+            "sinEvidencia": "No presenta evidencia que permita verificar este criterio."
+          }
         }
       ],
       "guia": {
@@ -278,38 +340,69 @@
         {
           "label": "Matriz de distancias para ruta cerrada (JSON)",
           "path": "optimizacion/data/p3-servitec.json"
+        },
+        {
+          "label": "Instancias con semilla · pequeña, mediana, grande y dato sucio",
+          "path": "optimizacion/data/p3-instancias.json"
         }
       ],
       "entregables": [
         "Formulación MILP completa (binarias de turno y_k, asignación x_{kj} y arcos de ruta z_{ij} con DFJ/MTZ).",
         "Script en Python (scipy.optimize.milp) que resuelva el problema combinado.",
         "Verificación independiente de habilidades, activación x_{kj} <= y_k y ausencia de subciclos.",
-        "Defensa técnica estructurada en los 4 pilares (dominio, restricciones, método y límites)."
+        "Defensa técnica estructurada en los 4 pilares (dominio, restricciones, método y límites).",
+        "Compara las tres escalas con la misma implementación y documenta la decisión ante el dato que requiere validación."
       ],
       "rubrica": [
         {
-          "criterio": "Formulación de binarias, compatibilidad y eliminación de subciclos",
-          "ponderacion": "35%",
-          "completo": "Incluye x_{kj}<=y_k, incompatibilidades y cortes DFJ/MTZ.",
-          "parcial": "Omite DFJ/MTZ dejando posibles subciclos (15%)."
-        },
-        {
-          "criterio": "Implementación en Python con scipy.optimize.milp",
+          "criterio": "Formulación e índices",
           "ponderacion": "25%",
-          "completo": "Reutiliza el patrón de O11-1, declara las variables binarias y reporta un estado óptimo certificado.",
-          "parcial": "Usa linprog continuo en vez de milp (10%)."
+          "niveles": {
+            "avanzado": "Escribe activación y cobertura exclusiva, compatibilidades, grados y eliminación de subciclos. Distingue dólares y kilómetros.",
+            "logrado": "La asignación es correcta; falta una restricción bien localizada de recorrido o activación.",
+            "enProceso": "Mezcla unidades o permite ciclos separados y tareas repetidas.",
+            "sinEvidencia": "No presenta evidencia que permita verificar este criterio."
+          }
         },
         {
-          "criterio": "Validación de compatibilidad y recorrido hamiltoniano",
-          "ponderacion": "20%",
-          "completo": "Comprueba 0 asignaciones prohibidas y un único ciclo cerrado.",
-          "parcial": "Verifica costo pero no conectividad del tour (10%)."
+          "criterio": "Código reproducible",
+          "ponderacion": "25%",
+          "niveles": {
+            "avanzado": "Resuelve las tres escalas con tamaños derivados de los archivos y reporta estados separados de asignación y ruta.",
+            "logrado": "Reproduce pequeña y mediana; la grande exige un ajuste localizado.",
+            "enProceso": "Solo reproduce el caso pequeño con decisiones escritas a mano.",
+            "sinEvidencia": "No presenta evidencia que permita verificar este criterio."
+          }
         },
         {
-          "criterio": "Defensa técnica en 4 pilares",
+          "criterio": "Verificación independiente",
           "ponderacion": "20%",
-          "completo": "Justifica dominio, restricciones, método MILP y límites operativos.",
-          "parcial": "Justificación incompleta sin mencionar límites (10%)."
+          "niveles": {
+            "avanzado": "Comprueba cobertura, compatibilidad y activación; reconstruye el ciclo desde la base y recalcula ambos objetivos.",
+            "logrado": "Comprueba cobertura y ciclo, pero omite una comprobación de costo o activación.",
+            "enProceso": "Lista arcos o tareas del solver sin verificar conectividad o compatibilidad.",
+            "sinEvidencia": "No presenta evidencia que permita verificar este criterio."
+          }
+        },
+        {
+          "criterio": "Interpretación gerencial",
+          "ponderacion": "15%",
+          "niveles": {
+            "avanzado": "Defiende los criterios de despacho y ruta con costo, kilómetros y efecto de perder una cuadrilla.",
+            "logrado": "Explica el impacto de la cuadrilla y presenta costo o distancia, con una justificación parcial.",
+            "enProceso": "Entrega una cifra agregada sin separar sus unidades.",
+            "sinEvidencia": "No presenta evidencia que permita verificar este criterio."
+          }
+        },
+        {
+          "criterio": "Límites y calidad de datos",
+          "ponderacion": "15%",
+          "niveles": {
+            "avanzado": "Identifica la distancia faltante, documenta cómo confirmarla y evalúa el impacto de excluir el tramo.",
+            "logrado": "Detecta la distancia faltante y justifica su tratamiento; falta una sensibilidad.",
+            "enProceso": "Interpreta una distancia ausente como cero sin justificación.",
+            "sinEvidencia": "No presenta evidencia que permita verificar este criterio."
+          }
         }
       ],
       "guia": {

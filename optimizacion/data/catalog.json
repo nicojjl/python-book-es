@@ -4409,7 +4409,8 @@
         "Documento breve con formulación matemática indexada (conjuntos, parámetros, variables, objetivo y restricciones).",
         "Script reproducible en Python (scipy.optimize.linprog con method='highs') que lea el CSV/JSON.",
         "Tabla de plan óptimo semanal (producción regular, extra, inventario y holguras de máquina).",
-        "Memo ejecutivo de 1 página explicando en qué semanas conviene adelantar producción."
+        "Memo ejecutivo de 1 página explicando en qué semanas conviene adelantar producción.",
+        "Compara las tres escalas con la misma implementación y documenta la decisión ante el dato que requiere validación."
       ],
       "requiredSkills": [
         "linprog-highs"
@@ -4433,7 +4434,8 @@
         "Diagrama de red dirigido indicando ofertas, demandas, capacidades y arcos prohibidos.",
         "Script Python que cargue los arcos activos desde CSV y resuelva con linprog.",
         "Tabla de verificación nodo por nodo (flujo entrante, saliente y balance = b_k).",
-        "Recomendación operativa sobre saturación de enlaces y rol de H1 y H2."
+        "Recomendación operativa sobre saturación de enlaces y rol de H1 y H2.",
+        "Compara las tres escalas con la misma implementación y documenta la decisión ante el dato que requiere validación."
       ],
       "requiredSkills": [
         "linprog-highs"
@@ -4462,7 +4464,8 @@
         "Formulación MILP completa (binarias de turno y_k, asignación x_{kj} y arcos de ruta z_{ij} con DFJ/MTZ).",
         "Script en Python (scipy.optimize.milp) que resuelva el problema combinado.",
         "Verificación independiente de habilidades, activación x_{kj} <= y_k y ausencia de subciclos.",
-        "Defensa técnica estructurada en los 4 pilares (dominio, restricciones, método y límites)."
+        "Defensa técnica estructurada en los 4 pilares (dominio, restricciones, método y límites).",
+        "Compara las tres escalas con la misma implementación y documenta la decisión ante el dato que requiere validación."
       ],
       "requiredSkills": [
         "scipy-milp"
