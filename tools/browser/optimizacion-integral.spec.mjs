@@ -56,6 +56,7 @@ test("Recorrido integral de Optimización: URL directa, clase, teclado, práctic
   // 4. Resolver y calificar un control (#opt-c1) y consultar resultados (#opt-resultado-c1)
   await page.goto("/index.html#opt-c1", { waitUntil: "domcontentloaded" });
   await expect(page.locator("[data-opt-control='C1']")).toBeVisible();
+  await page.getByRole("button", { name: "Práctica de alternativas" }).click();
   const questions = page.locator("[data-ctrl-q]");
   await expect(questions.first()).toBeVisible();
   for (const question of await questions.all()) {
@@ -271,15 +272,17 @@ test("Optimización conserva el orden por intento y califica por ID de opción",
   const questions = data.controls.find((ctrl) => ctrl.code === "C1").versions.A;
   await page.goto("/#opt-c1");
 
+  await page.getByRole("button", { name: "Práctica de alternativas" }).click();
   const firstQuestion = page.locator('[data-ctrl-q="C1-A-1"]');
   const choices = firstQuestion.locator('.opt-prep-option input');
   await expect(choices).toHaveCount(4);
   await expect(firstQuestion.locator(".opt-prep-option strong")).toHaveText(["A)", "B)", "C)", "D)"]);
   const order = await choices.evaluateAll((inputs) => inputs.map((input) => input.value));
-  const getSeed = () => page.evaluate(() => JSON.parse(localStorage.getItem("pybook_opt_option_attempts_v1"))["control:C1:A"]);
+  const getSeed = () => page.evaluate(() => JSON.parse(localStorage.getItem("pybook_opt_option_attempts_v1"))["control:C1:A:alternativas"]);
   const seed = await getSeed();
 
   await page.reload();
+  await page.getByRole("button", { name: "Práctica de alternativas" }).click();
   await expect(choices).toHaveCount(4);
   expect(await choices.evaluateAll((inputs) => inputs.map((input) => input.value))).toEqual(order);
   expect(await getSeed()).toBe(seed);
@@ -360,4 +363,18 @@ test("El repaso previo al control guarda Leitner por habilidad", async ({ page }
   expect(Object.values(saved.leitner.boxes)).toMatchObject([{ box: 1, misses: 1 }]);
   await review.getByRole("button", { name: "Continuar el repaso" }).click();
   await expect(review.getByRole("textbox", { name: "Respuesta numérica" })).toBeFocused();
+});
+
+test("El control de desarrollo combina formulación, tolerancia y alternativas", async ({ page }) => {
+  await page.goto("/#opt-c1");
+  const written = page.locator('[data-ctrl-q="C1-A-1"]');
+  const numeric = page.locator('[data-ctrl-q="C1-A-2"]');
+  await written.getByRole("textbox", { name: "Formulación escrita" }).fill("Maximizar utilidad, con recursos y cantidades no negativas.");
+  await written.getByText("Comparar mi formulación con la pauta").click();
+  await written.getByRole("checkbox").first().check();
+  await numeric.getByRole("textbox", { name: "Respuesta numérica" }).fill("446,0000001");
+  await page.locator("#opt-ctrl-grade-btn").click();
+  await expect(written.locator("[data-ctrl-q-fb]")).toContainText("10/30 pts");
+  await expect(numeric.locator("[data-ctrl-q-fb]")).toContainText("25/25 pts");
+  await expect(page.locator("#opt-ctrl-summary")).toContainText("35/100");
 });

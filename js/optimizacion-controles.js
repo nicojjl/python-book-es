@@ -76,6 +76,24 @@
     return map[tipo] || tipo;
   }
 
+  function gradeDevelopment(card, question) {
+    const spec = question.desarrollo;
+    const raw = card.querySelector("[data-ctrl-open]")?.value.trim() || "";
+    if (spec.tipo === "numerica") {
+      const text = raw.replace(",", ".");
+      const valid = /^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(text);
+      const correct = valid && Math.abs(Number(text) - spec.respuesta) <= spec.tolerancia;
+      return { raw, earned: correct ? question.puntaje : 0, feedback: correct
+        ? "Resultado dentro de la tolerancia."
+        : `Resultado esperado ${spec.respuesta} · tolerancia ${spec.tolerancia}.` };
+    }
+    const applied = raw ? [...card.querySelectorAll("[data-ctrl-self]:checked")].map((criterion) => criterion.value) : [];
+    return {
+      raw, applied, earned: Math.round(question.puntaje * applied.length / spec.criterios.length),
+      feedback: raw ? `Autoevaluación · ${applied.length}/${spec.criterios.length} criterios marcados.` : "Sin formulación escrita.",
+    };
+  }
+
   async function renderControlPage(catalog, ctrl) {
     const { els, html } = PyBook._ctx;
     const data = await ensureControls();
@@ -90,10 +108,12 @@
     }
 
     let activeVersion = "A";
+    let mode = "desarrollo";
     const eq = checkVersionEquivalence(ctrlSpec);
     function draw(restart = false) {
       const saved = loadSavedResults()[ctrl.code];
-      const seed = PyBook.optOptions.attemptSeed(`control:${ctrl.code}:${activeVersion}`, restart);
+      const seed = PyBook.optOptions.attemptSeed(`control:${ctrl.code}:${activeVersion}:${mode}`, restart);
+      const developmentType = (q) => mode === "desarrollo" ? q.desarrollo?.tipo || "seleccion" : "seleccion";
       const questions = ctrlSpec.versions[activeVersion] || [];
       const optionsByQuestion = PyBook.optOptions.ordered(questions, seed, (op) => op.credito === 1);
       const unitLinks = (ctrl.units || []).map((unitCode) => {
@@ -144,6 +164,10 @@
                   <button type="button" class="code-btn ${activeVersion === "A" ? "opt-primary-btn" : ""}" data-ctrl-ver="A">Forma A</button>
                   <button type="button" class="code-btn ${activeVersion === "B" ? "opt-primary-btn" : ""}" data-ctrl-ver="B">Forma B</button>
                 </div>
+                <div class="opt-guided-actions" role="group" aria-label="Modalidad del control">
+                  <button type="button" class="code-btn" data-ctrl-mode="desarrollo" aria-pressed="${String(mode === "desarrollo")}">Control de desarrollo</button>
+                  <button type="button" class="code-btn" data-ctrl-mode="alternativas" aria-pressed="${String(mode === "alternativas")}">Práctica de alternativas</button>
+                </div>
                 <p class="opt-prep-meta-note">
                   Equivalencia A/B: <strong>${eq.ok ? "Verificada" : "Revisar"}</strong> (${eq.count} preguntas · 100 pts · mismas habilidades y dificultad).
                 </p>
@@ -186,6 +210,17 @@
               </div>
             </details>
 
+            ${ctrlSpec.tablaEspecificaciones?.length ? html`
+              <details class="opt-module-card">
+                <summary>Tabla de especificaciones</summary>
+                <div class="opt-table-wrap"><table class="opt-table">
+                  <thead><tr><th>Objetivo</th><th>Nivel</th><th>Tipo</th><th>Puntos</th></tr></thead>
+                  <tbody>${ctrlSpec.tablaEspecificaciones.filter((entry) => entry.forma === activeVersion).map((entry) => html`
+                    <tr><td>${entry.objetivo}</td><td>${entry.nivelCognitivo}</td><td>${entry.tipo}</td><td>${entry.puntaje}</td></tr>
+                  `)}</tbody>
+                </table></div>
+              </details>` : ""}
+
             <section class="opt-lesson-section" aria-label="Preguntas del control">
               ${questions.map(
                 (q, idx) => html`
@@ -201,7 +236,23 @@
                       <h3>${q.id}</h3>
                     </header>
                     <p class="opt-prep-statement">${q.enunciado}</p>
-                    <fieldset class="opt-prep-fieldset">
+                    ${developmentType(q) === "numerica" ? html`
+                      <label>${q.desarrollo.consigna}<input data-ctrl-open inputmode="decimal" aria-label="Respuesta numérica"></label>
+                    ` : developmentType(q) === "formulacion" ? html`
+                      <label>Escribe el modelo y justifica las condiciones pedidas.
+                        <textarea class="opt-solver-textarea" data-ctrl-open rows="6" aria-label="Formulación escrita"></textarea>
+                      </label>
+                      <details>
+                        <summary>Comparar mi formulación con la pauta</summary>
+                        <p>${q.solucion}</p>
+                        <fieldset>
+                          <legend>Marca los criterios que cumple tu propia respuesta</legend>
+                          ${q.desarrollo.criterios.map((criterion, index) => html`
+                            <label class="opt-prep-option"><input type="checkbox" data-ctrl-self value="${index}"> ${criterion}</label>
+                          `)}
+                        </fieldset>
+                      </details>
+                    ` : html`<fieldset class="opt-prep-fieldset">
                       <legend class="sr-only">Alternativas para ${q.id}</legend>
                       ${optionsByQuestion.get(q.id).map(
                         (op, position) => html`
@@ -211,7 +262,7 @@
                           </label>
                         `
                       )}
-                    </fieldset>
+                    </fieldset>`}
                     <details class="opt-ctrl-rubric">
                       <summary>Rúbrica con crédito parcial (${q.puntaje} pts)</summary>
                       <ul>
@@ -256,6 +307,13 @@
         });
       });
 
+      els.article.querySelectorAll("[data-ctrl-mode]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          mode = btn.dataset.ctrlMode;
+          draw();
+        });
+      });
+
       els.article.querySelector("#opt-ctrl-restart-btn")?.addEventListener("click", () => draw(true));
 
       const gradeBtn = els.article.querySelector("#opt-ctrl-grade-btn");
@@ -271,20 +329,25 @@
           const options = optionsByQuestion.get(q.id);
           const position = options.findIndex((o) => o.id === selected?.value);
           const op = options[position];
-          answers.push({ questionId: q.id, selectedId: op?.id ?? null, optionOrder: options.map((o) => o.id) });
-          const earned = op ? Math.round(q.puntaje * Number(op.credito || 0)) : 0;
+          const type = developmentType(q);
+          const development = type === "seleccion" ? null : gradeDevelopment(card, q);
+          answers.push(development
+            ? { questionId: q.id, type, response: development.raw, criteria: development.applied }
+            : { questionId: q.id, selectedId: op?.id ?? null, optionOrder: options.map((o) => o.id) });
+          const earned = development?.earned ?? (op ? Math.round(q.puntaje * Number(op.credito || 0)) : 0);
+          const feedback = development?.feedback ?? (op ? op.feedback : "Sin respuesta seleccionada (0 pts).");
           total += earned;
           criteria.push({
             name: `${q.id} (${tipoBadge(q.tipoPregunta)} · ${q.habilidad})`,
             earned,
             max: q.puntaje,
-            feedback: op ? `Alternativa ${String.fromCharCode(65 + position)}. ${op.feedback}` : "Sin respuesta seleccionada (0 pts).",
+            feedback: op ? `Alternativa ${String.fromCharCode(65 + position)}. ${feedback}` : feedback,
           });
           if (fb) {
             fb.className = `opt-prep-feedback ${earned === q.puntaje ? "is-ok" : earned > 0 ? "is-warn" : "is-error"}`;
             PyBook.setSafeHtml(
               fb,
-              html`<p><strong>${earned}/${q.puntaje} pts</strong> — ${op ? op.feedback : "No seleccionaste alternativa."}</p>
+              html`<p><strong>${earned}/${q.puntaje} pts</strong> — ${feedback}</p>
                 ${PyBook.optTemplates.renderRemediation(catalog, op)}`
             );
             fb.hidden = false;
@@ -298,6 +361,7 @@
         const resultObj = {
           code: ctrl.code,
           version: activeVersion,
+          mode,
           seed,
           answers,
           score: total,
@@ -315,7 +379,7 @@
           summary.className = `opt-prep-feedback ${total >= 50 ? "is-ok" : "is-warn"}`;
           PyBook.setSafeHtml(
             summary,
-            html`<p><strong>Puntaje total (${ctrl.code} · Forma ${activeVersion}): ${total}/100</strong> (${total >= 50 ? "Aprobado ≥ 50" : "Bajo el mínimo de 50"}). Puedes revisar el <a href="#opt-resultado-${ctrl.code.toLowerCase()}">informe detallado</a> o practicar la versión equivalente.</p>`
+            html`<p><strong>Puntaje total (${ctrl.code} · Forma ${activeVersion}${mode === "desarrollo" ? " · incluye autoevaluación" : ""}): ${total}/100</strong> (${total >= 50 ? "Aprobado ≥ 50" : "Bajo el mínimo de 50"}). Puedes revisar el <a href="#opt-resultado-${ctrl.code.toLowerCase()}">informe detallado</a> o practicar la versión equivalente.</p>`
           );
           summary.hidden = false;
         }
@@ -331,7 +395,7 @@
     const saved = loadSavedResults()[ctrl.code];
     const spec = saved
       ? {
-          title: `Informe de desempeño · ${ctrl.code} (Forma ${saved.version})`,
+          title: `Informe de desempeño · ${ctrl.code} (Forma ${saved.version}${saved.mode === "desarrollo" ? " · incluye autoevaluación" : ""})`,
           score: saved.score,
           minPass: saved.minPass || 50,
           criteria: saved.criteria || [],

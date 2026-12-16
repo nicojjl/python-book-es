@@ -296,6 +296,13 @@ def verify(item):
         return False
     for case in spec["casos"]:
         verify_case(case)
+    development = item.get("desarrollo", {})
+    if development.get("tipo") == "numerica":
+        result = spec["casos"][0]["resultado"]
+        for part in development["resultadoVerificado"].split("."):
+            result = result[int(part)] if isinstance(result, list) else result[part]
+        if not math.isclose(result, development["respuesta"], abs_tol=development["tolerancia"]):
+            raise ValueError("la respuesta numérica del control no coincide con el resultado verificado")
     for field, body in texts(item).items():
         fragments = spec["evidencia"][field]
         if not fragments or any(normalized(token) not in normalized(body) for token in fragments):

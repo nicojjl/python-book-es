@@ -24,7 +24,7 @@ const draftMarkers = [
 
 const fields = [
   "enunciado", "opciones", "feedback", "diagnostico", "solucion", "solucionDesarrollada",
-  "pistas", "rubrica", "rubricaApartados",
+  "pistas", "rubrica", "rubricaApartados", "desarrollo",
 ];
 
 function lint(value, path) {

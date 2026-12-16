@@ -111,6 +111,14 @@
                   "x_1+2x_2<=35"
                 ]
               }
+            },
+            "desarrollo": {
+              "tipo": "formulacion",
+              "criterios": [
+                "Declaro las dos cantidades de producción y su dominio no negativo.",
+                "Maximizo la utilidad con los dos coeficientes unitarios que indica el enunciado.",
+                "Escribo una cota superior por recurso con sus consumos y capacidades."
+              ]
             }
           },
           {
@@ -220,6 +228,13 @@
                   "s_2 = 1"
                 ]
               }
+            },
+            "desarrollo": {
+              "tipo": "numerica",
+              "consigna": "Ingresa el valor de la función objetivo para ese plan, en dólares.",
+              "respuesta": 446,
+              "tolerancia": 1e-06,
+              "resultadoVerificado": "z"
             }
           },
           {
@@ -330,6 +345,9 @@
                   "-5"
                 ]
               }
+            },
+            "desarrollo": {
+              "tipo": "seleccion"
             }
           },
           {
@@ -393,6 +411,9 @@
             "solucion": "Sin función objetivo es un CSP (Satisfaction Problem). Cumple restricciones pero puede elegir una solución factible muy costosa.",
             "verificacion": {
               "revisionManual": "Clasificación CSP/COP sin parámetros de un modelo."
+            },
+            "desarrollo": {
+              "tipo": "seleccion"
             }
           }
         ],
@@ -498,6 +519,14 @@
                   "x_1+2x_2<=40"
                 ]
               }
+            },
+            "desarrollo": {
+              "tipo": "formulacion",
+              "criterios": [
+                "Declaro las dos cantidades de producción y su dominio no negativo.",
+                "Maximizo la utilidad con los dos coeficientes unitarios que indica el enunciado.",
+                "Escribo una cota superior por recurso con sus consumos y capacidades."
+              ]
             }
           },
           {
@@ -607,6 +636,13 @@
                   "s_2 = 0"
                 ]
               }
+            },
+            "desarrollo": {
+              "tipo": "numerica",
+              "consigna": "Ingresa el valor de la función objetivo para ese plan, en dólares.",
+              "respuesta": 588,
+              "tolerancia": 1e-06,
+              "resultadoVerificado": "z"
             }
           },
           {
@@ -717,6 +753,9 @@
                   "-5"
                 ]
               }
+            },
+            "desarrollo": {
+              "tipo": "seleccion"
             }
           },
           {
@@ -780,10 +819,79 @@
             "solucion": "Al no haber función objetivo es un CSP: verifica factibilidad, no optimalidad económica.",
             "verificacion": {
               "revisionManual": "Clasificación CSP/COP sin parámetros de un modelo."
+            },
+            "desarrollo": {
+              "tipo": "seleccion"
             }
           }
         ]
-      }
+      },
+      "tablaEspecificaciones": [
+        {
+          "forma": "A",
+          "pregunta": "C1-A-1",
+          "objetivo": "Formulación lineal indexada",
+          "nivelCognitivo": "Aplicar",
+          "tipo": "formulacion",
+          "puntaje": 30
+        },
+        {
+          "forma": "A",
+          "pregunta": "C1-A-2",
+          "objetivo": "Verificación de factibilidad y holgura",
+          "nivelCognitivo": "Aplicar",
+          "tipo": "numerica",
+          "puntaje": 25
+        },
+        {
+          "forma": "A",
+          "pregunta": "C1-A-3",
+          "objetivo": "Consistencia dimensional y balance",
+          "nivelCognitivo": "Analizar",
+          "tipo": "seleccion",
+          "puntaje": 25
+        },
+        {
+          "forma": "A",
+          "pregunta": "C1-A-4",
+          "objetivo": "Distinción CSP vs. COP",
+          "nivelCognitivo": "Evaluar",
+          "tipo": "seleccion",
+          "puntaje": 20
+        },
+        {
+          "forma": "B",
+          "pregunta": "C1-B-1",
+          "objetivo": "Formulación lineal indexada",
+          "nivelCognitivo": "Aplicar",
+          "tipo": "formulacion",
+          "puntaje": 30
+        },
+        {
+          "forma": "B",
+          "pregunta": "C1-B-2",
+          "objetivo": "Verificación de factibilidad y holgura",
+          "nivelCognitivo": "Aplicar",
+          "tipo": "numerica",
+          "puntaje": 25
+        },
+        {
+          "forma": "B",
+          "pregunta": "C1-B-3",
+          "objetivo": "Consistencia dimensional y balance",
+          "nivelCognitivo": "Analizar",
+          "tipo": "seleccion",
+          "puntaje": 25
+        },
+        {
+          "forma": "B",
+          "pregunta": "C1-B-4",
+          "objetivo": "Distinción CSP vs. COP",
+          "nivelCognitivo": "Evaluar",
+          "tipo": "seleccion",
+          "puntaje": 20
+        }
+      ]
     },
     {
       "code": "C2",
@@ -900,6 +1008,14 @@
                   "x_1+2x_2<=8"
                 ]
               }
+            },
+            "desarrollo": {
+              "tipo": "formulacion",
+              "criterios": [
+                "Defino cantidades no negativas para ambos productos.",
+                "Escribo la utilidad total y el sentido de maximización.",
+                "Relaciono cada consumo con su recurso y con el máximo disponible."
+              ]
             }
           },
           {
@@ -1007,6 +1123,13 @@
                   "220"
                 ]
               }
+            },
+            "desarrollo": {
+              "tipo": "numerica",
+              "consigna": "Ingresa el valor objetivo máximo, en dólares.",
+              "respuesta": 220,
+              "tolerancia": 1e-06,
+              "resultadoVerificado": "z"
             }
           },
           {
@@ -1119,6 +1242,9 @@
                   "300"
                 ]
               }
+            },
+            "desarrollo": {
+              "tipo": "seleccion"
             }
           },
           {
@@ -1220,6 +1346,9 @@
                   "(6,0)"
                 ]
               }
+            },
+            "desarrollo": {
+              "tipo": "seleccion"
             }
           }
         ],
@@ -1329,6 +1458,14 @@
                   "x_1+2x_2<=9"
                 ]
               }
+            },
+            "desarrollo": {
+              "tipo": "formulacion",
+              "criterios": [
+                "Defino cantidades no negativas para ambos productos.",
+                "Escribo la utilidad total y el sentido de maximización.",
+                "Relaciono cada consumo con su recurso y con el máximo disponible."
+              ]
             }
           },
           {
@@ -1436,6 +1573,13 @@
                   "330"
                 ]
               }
+            },
+            "desarrollo": {
+              "tipo": "numerica",
+              "consigna": "Ingresa el valor objetivo máximo, en dólares.",
+              "respuesta": 330,
+              "tolerancia": 1e-06,
+              "resultadoVerificado": "z"
             }
           },
           {
@@ -1548,6 +1692,9 @@
                   "480"
                 ]
               }
+            },
+            "desarrollo": {
+              "tipo": "seleccion"
             }
           },
           {
@@ -1649,10 +1796,79 @@
                   "(5,0)"
                 ]
               }
+            },
+            "desarrollo": {
+              "tipo": "seleccion"
             }
           }
         ]
-      }
+      },
+      "tablaEspecificaciones": [
+        {
+          "forma": "A",
+          "pregunta": "C2-A-1",
+          "objetivo": "Formulación lineal (habilidad previa O1)",
+          "nivelCognitivo": "Aplicar",
+          "tipo": "formulacion",
+          "puntaje": 25
+        },
+        {
+          "forma": "A",
+          "pregunta": "C2-A-2",
+          "objetivo": "Evaluación de vértices y óptimo gráfico",
+          "nivelCognitivo": "Aplicar",
+          "tipo": "numerica",
+          "puntaje": 30
+        },
+        {
+          "forma": "A",
+          "pregunta": "C2-A-3",
+          "objetivo": "Lectura de rectas de nivel y óptimos múltiples",
+          "nivelCognitivo": "Analizar",
+          "tipo": "seleccion",
+          "puntaje": 25
+        },
+        {
+          "forma": "A",
+          "pregunta": "C2-A-4",
+          "objetivo": "Región no acotada con óptimo finito",
+          "nivelCognitivo": "Evaluar",
+          "tipo": "seleccion",
+          "puntaje": 20
+        },
+        {
+          "forma": "B",
+          "pregunta": "C2-B-1",
+          "objetivo": "Formulación lineal (habilidad previa O1)",
+          "nivelCognitivo": "Aplicar",
+          "tipo": "formulacion",
+          "puntaje": 25
+        },
+        {
+          "forma": "B",
+          "pregunta": "C2-B-2",
+          "objetivo": "Evaluación de vértices y óptimo gráfico",
+          "nivelCognitivo": "Aplicar",
+          "tipo": "numerica",
+          "puntaje": 30
+        },
+        {
+          "forma": "B",
+          "pregunta": "C2-B-3",
+          "objetivo": "Lectura de rectas de nivel y óptimos múltiples",
+          "nivelCognitivo": "Analizar",
+          "tipo": "seleccion",
+          "puntaje": 25
+        },
+        {
+          "forma": "B",
+          "pregunta": "C2-B-4",
+          "objetivo": "Región no acotada con óptimo finito",
+          "nivelCognitivo": "Evaluar",
+          "tipo": "seleccion",
+          "puntaje": 20
+        }
+      ]
     },
     {
       "code": "C3",
@@ -1775,6 +1991,14 @@
                   "x_1+x_2+s_2=7"
                 ]
               }
+            },
+            "desarrollo": {
+              "tipo": "formulacion",
+              "criterios": [
+                "Conservo el objetivo y declaro no negativas las decisiones.",
+                "Agrego una holgura distinta a cada fila de capacidad.",
+                "Escribo ambas igualdades y declaro no negativas las holguras."
+              ]
             }
           },
           {
@@ -1887,6 +2111,13 @@
                   "Z="
                 ]
               }
+            },
+            "desarrollo": {
+              "tipo": "numerica",
+              "consigna": "Ingresa el valor que toma la variable entrante x_1 después del pivote.",
+              "respuesta": 5,
+              "tolerancia": 1e-06,
+              "resultadoVerificado": "x.0"
             }
           },
           {
@@ -1991,6 +2222,9 @@
                   "s_2=2"
                 ]
               }
+            },
+            "desarrollo": {
+              "tipo": "seleccion"
             }
           },
           {
@@ -2087,6 +2321,9 @@
                   "e_1=-4"
                 ]
               }
+            },
+            "desarrollo": {
+              "tipo": "seleccion"
             }
           }
         ],
@@ -2202,6 +2439,14 @@
                   "x_1+x_2+s_2=6"
                 ]
               }
+            },
+            "desarrollo": {
+              "tipo": "formulacion",
+              "criterios": [
+                "Conservo el objetivo y declaro no negativas las decisiones.",
+                "Agrego una holgura distinta a cada fila de capacidad.",
+                "Escribo ambas igualdades y declaro no negativas las holguras."
+              ]
             }
           },
           {
@@ -2314,6 +2559,13 @@
                   "Z="
                 ]
               }
+            },
+            "desarrollo": {
+              "tipo": "numerica",
+              "consigna": "Ingresa el valor que toma la variable entrante x_1 después del pivote.",
+              "respuesta": 4,
+              "tolerancia": 1e-06,
+              "resultadoVerificado": "x.0"
             }
           },
           {
@@ -2418,6 +2670,9 @@
                   "s_2=2"
                 ]
               }
+            },
+            "desarrollo": {
+              "tipo": "seleccion"
             }
           },
           {
@@ -2522,10 +2777,79 @@
                   "(0,0)"
                 ]
               }
+            },
+            "desarrollo": {
+              "tipo": "seleccion"
             }
           }
         ]
-      }
+      },
+      "tablaEspecificaciones": [
+        {
+          "forma": "A",
+          "pregunta": "C3-A-1",
+          "objetivo": "Forma estándar con holguras",
+          "nivelCognitivo": "Aplicar",
+          "tipo": "formulacion",
+          "puntaje": 25
+        },
+        {
+          "forma": "A",
+          "pregunta": "C3-A-2",
+          "objetivo": "Criterios de entrada, salida y pivoteo",
+          "nivelCognitivo": "Aplicar",
+          "tipo": "numerica",
+          "puntaje": 30
+        },
+        {
+          "forma": "A",
+          "pregunta": "C3-A-3",
+          "objetivo": "Lectura geométrica del vértice Simplex (habilidad previa O2)",
+          "nivelCognitivo": "Analizar",
+          "tipo": "seleccion",
+          "puntaje": 25
+        },
+        {
+          "forma": "A",
+          "pregunta": "C3-A-4",
+          "objetivo": "Criterio de parada y necesidad de Fase I",
+          "nivelCognitivo": "Evaluar",
+          "tipo": "seleccion",
+          "puntaje": 20
+        },
+        {
+          "forma": "B",
+          "pregunta": "C3-B-1",
+          "objetivo": "Forma estándar con holguras",
+          "nivelCognitivo": "Aplicar",
+          "tipo": "formulacion",
+          "puntaje": 25
+        },
+        {
+          "forma": "B",
+          "pregunta": "C3-B-2",
+          "objetivo": "Criterios de entrada, salida y pivoteo",
+          "nivelCognitivo": "Aplicar",
+          "tipo": "numerica",
+          "puntaje": 30
+        },
+        {
+          "forma": "B",
+          "pregunta": "C3-B-3",
+          "objetivo": "Lectura geométrica del vértice Simplex (habilidad previa O2)",
+          "nivelCognitivo": "Analizar",
+          "tipo": "seleccion",
+          "puntaje": 25
+        },
+        {
+          "forma": "B",
+          "pregunta": "C3-B-4",
+          "objetivo": "Criterio de parada y necesidad de Fase I",
+          "nivelCognitivo": "Evaluar",
+          "tipo": "seleccion",
+          "puntaje": 20
+        }
+      ]
     },
     {
       "code": "C4",
@@ -2598,6 +2922,14 @@
             "solucion": "Activación: x_i <= M_i y_i. Implicación (y_2=1 -> y_1=1): y_2 <= y_1.",
             "verificacion": {
               "revisionManual": "Activación e implicación con capacidades simbólicas M_i."
+            },
+            "desarrollo": {
+              "tipo": "formulacion",
+              "criterios": [
+                "Defino el flujo no negativo y la variable binaria de apertura para cada sede.",
+                "Escribo una cota de activación con el máximo de la instalación multiplicado por su binaria.",
+                "Escribo la implicación en la dirección que pide el enunciado."
+              ]
             }
           },
           {
@@ -2706,6 +3038,13 @@
                   "Z*=15"
                 ]
               }
+            },
+            "desarrollo": {
+              "tipo": "numerica",
+              "consigna": "Ingresa el valor objetivo del mejor plan entero entre los candidatos.",
+              "respuesta": 15,
+              "tolerancia": 1e-06,
+              "resultadoVerificado": "z"
             }
           },
           {
@@ -2795,6 +3134,9 @@
                   "Z_inc=40"
                 ]
               }
+            },
+            "desarrollo": {
+              "tipo": "seleccion"
             }
           },
           {
@@ -2885,6 +3227,9 @@
                   "18.4 >= 18"
                 ]
               }
+            },
+            "desarrollo": {
+              "tipo": "seleccion"
             }
           }
         ],
@@ -2950,6 +3295,14 @@
             "solucion": "x_j <= K_j y_j y y_1 <= y_2.",
             "verificacion": {
               "revisionManual": "Activación e implicación con capacidades simbólicas K_j."
+            },
+            "desarrollo": {
+              "tipo": "formulacion",
+              "criterios": [
+                "Defino el flujo no negativo y la variable binaria de apertura para cada sede.",
+                "Escribo una cota de activación con el máximo de la instalación multiplicado por su binaria.",
+                "Escribo la implicación en la dirección que pide el enunciado."
+              ]
             }
           },
           {
@@ -3058,6 +3411,13 @@
                   "Z*=17"
                 ]
               }
+            },
+            "desarrollo": {
+              "tipo": "numerica",
+              "consigna": "Ingresa el valor objetivo del mejor plan entero entre los candidatos.",
+              "respuesta": 17,
+              "tolerancia": 1e-06,
+              "resultadoVerificado": "z"
             }
           },
           {
@@ -3150,6 +3510,9 @@
                   "27.5 <= 30"
                 ]
               }
+            },
+            "desarrollo": {
+              "tipo": "seleccion"
             }
           },
           {
@@ -3240,10 +3603,79 @@
                   "49.8 < Z_inc = 50"
                 ]
               }
+            },
+            "desarrollo": {
+              "tipo": "seleccion"
             }
           }
         ]
-      }
+      },
+      "tablaEspecificaciones": [
+        {
+          "forma": "A",
+          "pregunta": "C4-A-1",
+          "objetivo": "Activación Big-M e implicación binaria",
+          "nivelCognitivo": "Aplicar",
+          "tipo": "formulacion",
+          "puntaje": 25
+        },
+        {
+          "forma": "A",
+          "pregunta": "C4-A-2",
+          "objetivo": "Fallo del redondeo vs. óptimo entero",
+          "nivelCognitivo": "Aplicar",
+          "tipo": "numerica",
+          "puntaje": 25
+        },
+        {
+          "forma": "A",
+          "pregunta": "C4-A-3",
+          "objetivo": "Árbol Branch & Bound y cota de relajación (habilidad previa O3)",
+          "nivelCognitivo": "Analizar",
+          "tipo": "seleccion",
+          "puntaje": 30
+        },
+        {
+          "forma": "A",
+          "pregunta": "C4-A-4",
+          "objetivo": "Cierre de árbol sin mejorar incumbente",
+          "nivelCognitivo": "Evaluar",
+          "tipo": "seleccion",
+          "puntaje": 20
+        },
+        {
+          "forma": "B",
+          "pregunta": "C4-B-1",
+          "objetivo": "Activación Big-M e implicación binaria",
+          "nivelCognitivo": "Aplicar",
+          "tipo": "formulacion",
+          "puntaje": 25
+        },
+        {
+          "forma": "B",
+          "pregunta": "C4-B-2",
+          "objetivo": "Fallo del redondeo vs. óptimo entero",
+          "nivelCognitivo": "Aplicar",
+          "tipo": "numerica",
+          "puntaje": 25
+        },
+        {
+          "forma": "B",
+          "pregunta": "C4-B-3",
+          "objetivo": "Árbol Branch & Bound y cota de relajación (habilidad previa O3)",
+          "nivelCognitivo": "Analizar",
+          "tipo": "seleccion",
+          "puntaje": 30
+        },
+        {
+          "forma": "B",
+          "pregunta": "C4-B-4",
+          "objetivo": "Cierre de árbol sin mejorar incumbente",
+          "nivelCognitivo": "Evaluar",
+          "tipo": "seleccion",
+          "puntaje": 20
+        }
+      ]
     },
     {
       "code": "C5",
@@ -3372,6 +3804,9 @@
                   "t_3=3"
                 ]
               }
+            },
+            "desarrollo": {
+              "tipo": "seleccion"
             }
           },
           {
@@ -3483,6 +3918,14 @@
                   "0<=x_{21}<=20"
                 ]
               }
+            },
+            "desarrollo": {
+              "tipo": "formulacion",
+              "criterios": [
+                "Defino los flujos no negativos y las cotas superiores de oferta.",
+                "Exijo que la suma de llegadas coincida con la demanda de cada destino.",
+                "Fijo a cero el arco prohibido y aplico la capacidad del otro arco."
+              ]
             }
           },
           {
@@ -3595,6 +4038,13 @@
                   "$360"
                 ]
               }
+            },
+            "desarrollo": {
+              "tipo": "numerica",
+              "consigna": "Ingresa el costo total del plan propuesto, en dólares.",
+              "respuesta": 360,
+              "tolerancia": 1e-06,
+              "resultadoVerificado": "z"
             }
           },
           {
@@ -3658,6 +4108,9 @@
             "solucion": "La binaria y_{22} convierte el transporte en MILP (carga fija). Su relajación lineal aporta la cota inferior usada para podar ramas en B&B.",
             "verificacion": {
               "revisionManual": "Justificación del método ante una carga fija; no se solicita un valor óptimo."
+            },
+            "desarrollo": {
+              "tipo": "seleccion"
             }
           }
         ],
@@ -3778,6 +4231,9 @@
                   "s_3=3"
                 ]
               }
+            },
+            "desarrollo": {
+              "tipo": "seleccion"
             }
           },
           {
@@ -3889,6 +4345,14 @@
                   "0<=x_{12}<=25"
                 ]
               }
+            },
+            "desarrollo": {
+              "tipo": "formulacion",
+              "criterios": [
+                "Defino los flujos no negativos y las cotas superiores de oferta.",
+                "Exijo que la suma de llegadas coincida con la demanda de cada destino.",
+                "Fijo a cero el arco prohibido y aplico la capacidad del otro arco."
+              ]
             }
           },
           {
@@ -4001,6 +4465,13 @@
                   "$320"
                 ]
               }
+            },
+            "desarrollo": {
+              "tipo": "numerica",
+              "consigna": "Ingresa el costo total del plan propuesto, en dólares.",
+              "respuesta": 320,
+              "tolerancia": 1e-06,
+              "resultadoVerificado": "z"
             }
           },
           {
@@ -4064,10 +4535,79 @@
             "solucion": "La binaria y_{11} exige MILP; su relajación continua entrega cota inferior para podar en B&B.",
             "verificacion": {
               "revisionManual": "Justificación del método ante una carga fija; no se solicita un valor óptimo."
+            },
+            "desarrollo": {
+              "tipo": "seleccion"
             }
           }
         ]
-      }
+      },
+      "tablaEspecificaciones": [
+        {
+          "forma": "A",
+          "pregunta": "C5-A-1",
+          "objetivo": "Propagación CP sobre dominios discretos",
+          "nivelCognitivo": "Aplicar",
+          "tipo": "seleccion",
+          "puntaje": 25
+        },
+        {
+          "forma": "A",
+          "pregunta": "C5-A-2",
+          "objetivo": "Transporte desbalanceado con ruta prohibida",
+          "nivelCognitivo": "Aplicar",
+          "tipo": "formulacion",
+          "puntaje": 25
+        },
+        {
+          "forma": "A",
+          "pregunta": "C5-A-3",
+          "objetivo": "Costo óptimo de transporte y holgura",
+          "nivelCognitivo": "Analizar",
+          "tipo": "numerica",
+          "puntaje": 25
+        },
+        {
+          "forma": "A",
+          "pregunta": "C5-A-4",
+          "objetivo": "Cotas y variables enteras en decisiones logísticas (habilidad previa O4/O5)",
+          "nivelCognitivo": "Evaluar",
+          "tipo": "seleccion",
+          "puntaje": 25
+        },
+        {
+          "forma": "B",
+          "pregunta": "C5-B-1",
+          "objetivo": "Propagación CP sobre dominios discretos",
+          "nivelCognitivo": "Aplicar",
+          "tipo": "seleccion",
+          "puntaje": 25
+        },
+        {
+          "forma": "B",
+          "pregunta": "C5-B-2",
+          "objetivo": "Transporte desbalanceado con ruta prohibida",
+          "nivelCognitivo": "Aplicar",
+          "tipo": "formulacion",
+          "puntaje": 25
+        },
+        {
+          "forma": "B",
+          "pregunta": "C5-B-3",
+          "objetivo": "Costo óptimo de transporte y holgura",
+          "nivelCognitivo": "Analizar",
+          "tipo": "numerica",
+          "puntaje": 25
+        },
+        {
+          "forma": "B",
+          "pregunta": "C5-B-4",
+          "objetivo": "Cotas y variables enteras en decisiones logísticas (habilidad previa O4/O5)",
+          "nivelCognitivo": "Evaluar",
+          "tipo": "seleccion",
+          "puntaje": 25
+        }
+      ]
     },
     {
       "code": "C6",
@@ -4140,6 +4680,14 @@
             "solucion": "x_{O1,H} + x_{O2,H} - x_{H,D1} - x_{H,D2} = 0.",
             "verificacion": {
               "revisionManual": "Ecuación simbólica de conservación sin flujos ni capacidades."
+            },
+            "desarrollo": {
+              "tipo": "formulacion",
+              "criterios": [
+                "Identifico las variables como flujos no negativos de cada arco.",
+                "Sumo todos los flujos de entrada con el mismo signo y todos los de salida con el signo contrario.",
+                "Igualo la diferencia a cero porque el nodo no tiene oferta ni demanda propia."
+              ]
             }
           },
           {
@@ -4247,6 +4795,13 @@
                   "26"
                 ]
               }
+            },
+            "desarrollo": {
+              "tipo": "numerica",
+              "consigna": "Ingresa el costo o tiempo total de la mejor asignación uno a uno.",
+              "respuesta": 26,
+              "tolerancia": 1e-06,
+              "resultadoVerificado": "z"
             }
           },
           {
@@ -4383,6 +4938,9 @@
                   "$90"
                 ]
               }
+            },
+            "desarrollo": {
+              "tipo": "seleccion"
             }
           },
           {
@@ -4446,6 +5004,9 @@
             "solucion": "Asignación = transporte con oferta 1 y demanda 1. Si hay más técnicos que tareas (5>3), los técnicos usan <= 1.",
             "verificacion": {
               "revisionManual": "Relación estructural transporte-asignación, sin matriz de costos o compatibilidad."
+            },
+            "desarrollo": {
+              "tipo": "seleccion"
             }
           }
         ],
@@ -4511,6 +5072,14 @@
             "solucion": "x_{N1,R} + x_{N2,R} - x_{R,S1} - x_{R,S2} = 0.",
             "verificacion": {
               "revisionManual": "Ecuación simbólica de conservación sin flujos ni capacidades."
+            },
+            "desarrollo": {
+              "tipo": "formulacion",
+              "criterios": [
+                "Identifico las variables como flujos no negativos de cada arco.",
+                "Sumo todos los flujos de entrada con el mismo signo y todos los de salida con el signo contrario.",
+                "Igualo la diferencia a cero porque el nodo no tiene oferta ni demanda propia."
+              ]
             }
           },
           {
@@ -4620,6 +5189,13 @@
                   "$23"
                 ]
               }
+            },
+            "desarrollo": {
+              "tipo": "numerica",
+              "consigna": "Ingresa el costo o tiempo total de la mejor asignación uno a uno.",
+              "respuesta": 23,
+              "tolerancia": 1e-06,
+              "resultadoVerificado": "z"
             }
           },
           {
@@ -4756,6 +5332,9 @@
                   "$60"
                 ]
               }
+            },
+            "desarrollo": {
+              "tipo": "seleccion"
             }
           },
           {
@@ -4819,12 +5398,81 @@
             "solucion": "Es transporte bipartito con ofertas y demandas unitarias. Con más tareas que personas, las tareas llevan <= 1.",
             "verificacion": {
               "revisionManual": "Relación estructural transporte-asignación, sin matriz de costos o compatibilidad."
+            },
+            "desarrollo": {
+              "tipo": "seleccion"
             }
           }
         ]
       },
       "afterLessons": [
         "O9-2"
+      ],
+      "tablaEspecificaciones": [
+        {
+          "forma": "A",
+          "pregunta": "C6-A-1",
+          "objetivo": "Conservación de flujo en transbordo",
+          "nivelCognitivo": "Aplicar",
+          "tipo": "formulacion",
+          "puntaje": 25
+        },
+        {
+          "forma": "A",
+          "pregunta": "C6-A-2",
+          "objetivo": "Óptimo global vs. heurística miope en asignación",
+          "nivelCognitivo": "Aplicar",
+          "tipo": "numerica",
+          "puntaje": 30
+        },
+        {
+          "forma": "A",
+          "pregunta": "C6-A-3",
+          "objetivo": "Conveniencia del hub en transbordo",
+          "nivelCognitivo": "Analizar",
+          "tipo": "seleccion",
+          "puntaje": 25
+        },
+        {
+          "forma": "A",
+          "pregunta": "C6-A-4",
+          "objetivo": "Asignación como caso especial de transporte (habilidad previa O7)",
+          "nivelCognitivo": "Evaluar",
+          "tipo": "seleccion",
+          "puntaje": 20
+        },
+        {
+          "forma": "B",
+          "pregunta": "C6-B-1",
+          "objetivo": "Conservación de flujo en transbordo",
+          "nivelCognitivo": "Aplicar",
+          "tipo": "formulacion",
+          "puntaje": 25
+        },
+        {
+          "forma": "B",
+          "pregunta": "C6-B-2",
+          "objetivo": "Óptimo global vs. heurística miope en asignación",
+          "nivelCognitivo": "Aplicar",
+          "tipo": "numerica",
+          "puntaje": 30
+        },
+        {
+          "forma": "B",
+          "pregunta": "C6-B-3",
+          "objetivo": "Conveniencia del hub en transbordo",
+          "nivelCognitivo": "Analizar",
+          "tipo": "seleccion",
+          "puntaje": 25
+        },
+        {
+          "forma": "B",
+          "pregunta": "C6-B-4",
+          "objetivo": "Asignación como caso especial de transporte (habilidad previa O7)",
+          "nivelCognitivo": "Evaluar",
+          "tipo": "seleccion",
+          "puntaje": 20
+        }
       ]
     },
     {
@@ -4920,6 +5568,14 @@
                   "-1 = 1"
                 ]
               }
+            },
+            "desarrollo": {
+              "tipo": "formulacion",
+              "criterios": [
+                "Defino las variables binarias que indican si se selecciona un arco.",
+                "La desigualdad incluye todos los arcos internos con extremos distintos.",
+                "Uso una cota superior igual al cardinal del subconjunto menos uno."
+              ]
             }
           },
           {
@@ -5022,6 +5678,13 @@
                   "$450"
                 ]
               }
+            },
+            "desarrollo": {
+              "tipo": "numerica",
+              "consigna": "Ingresa el nuevo costo mínimo después del aumento de demanda, en dólares.",
+              "respuesta": 950,
+              "tolerancia": 1e-06,
+              "resultadoVerificado": "despues"
             }
           },
           {
@@ -5106,6 +5769,9 @@
                   "48"
                 ]
               }
+            },
+            "desarrollo": {
+              "tipo": "seleccion"
             }
           },
           {
@@ -5169,6 +5835,9 @@
             "solucion": "Usa variables continuas para el flujo y binarias para el arranque. Impón demanda, capacidad y redundancia. Resuelve el MILP y excluye el gasto hundido del objetivo. Declara que las demandas y capacidades se toman como conocidas.",
             "verificacion": {
               "revisionManual": "Argumentación técnica de un caso sin instancia cuantitativa."
+            },
+            "desarrollo": {
+              "tipo": "seleccion"
             }
           }
         ],
@@ -5252,6 +5921,14 @@
                   "<= 2"
                 ]
               }
+            },
+            "desarrollo": {
+              "tipo": "formulacion",
+              "criterios": [
+                "Defino las variables binarias que indican si se selecciona un arco.",
+                "La desigualdad incluye todos los arcos internos con extremos distintos.",
+                "Uso una cota superior igual al cardinal del subconjunto menos uno."
+              ]
             }
           },
           {
@@ -5354,6 +6031,13 @@
                   "$525"
                 ]
               }
+            },
+            "desarrollo": {
+              "tipo": "numerica",
+              "consigna": "Ingresa el nuevo costo mínimo después del aumento de demanda, en dólares.",
+              "respuesta": 1050,
+              "tolerancia": 1e-06,
+              "resultadoVerificado": "despues"
             }
           },
           {
@@ -5438,6 +6122,9 @@
                   "62"
                 ]
               }
+            },
+            "desarrollo": {
+              "tipo": "seleccion"
             }
           },
           {
@@ -5501,12 +6188,81 @@
             "solucion": "Defensa: (1) dominio discreto, (2) NoOverlap/precedencias, (3) CP con propagación, (4) límites de determinismo.",
             "verificacion": {
               "revisionManual": "Elección de método y supuestos sin duraciones ni precedencias concretas."
+            },
+            "desarrollo": {
+              "tipo": "seleccion"
             }
           }
         ]
       },
       "afterLessons": [
         "O12-2"
+      ],
+      "tablaEspecificaciones": [
+        {
+          "forma": "A",
+          "pregunta": "C7-A-1",
+          "objetivo": "Eliminación de subciclos DFJ en TSP",
+          "nivelCognitivo": "Aplicar",
+          "tipo": "formulacion",
+          "puntaje": 25
+        },
+        {
+          "forma": "A",
+          "pregunta": "C7-A-2",
+          "objetivo": "Sensibilidad a demanda/capacidad y verificación (habilidad previa O11)",
+          "nivelCognitivo": "Aplicar",
+          "tipo": "numerica",
+          "puntaje": 25
+        },
+        {
+          "forma": "A",
+          "pregunta": "C7-A-3",
+          "objetivo": "Ruta válida vs. demostración de optimalidad en TSP",
+          "nivelCognitivo": "Analizar",
+          "tipo": "seleccion",
+          "puntaje": 25
+        },
+        {
+          "forma": "A",
+          "pregunta": "C7-A-4",
+          "objetivo": "Defensa técnica en 4 pilares",
+          "nivelCognitivo": "Evaluar",
+          "tipo": "seleccion",
+          "puntaje": 25
+        },
+        {
+          "forma": "B",
+          "pregunta": "C7-B-1",
+          "objetivo": "Eliminación de subciclos DFJ en TSP",
+          "nivelCognitivo": "Aplicar",
+          "tipo": "formulacion",
+          "puntaje": 25
+        },
+        {
+          "forma": "B",
+          "pregunta": "C7-B-2",
+          "objetivo": "Sensibilidad a demanda/capacidad y verificación (habilidad previa O11)",
+          "nivelCognitivo": "Aplicar",
+          "tipo": "numerica",
+          "puntaje": 25
+        },
+        {
+          "forma": "B",
+          "pregunta": "C7-B-3",
+          "objetivo": "Ruta válida vs. demostración de optimalidad en TSP",
+          "nivelCognitivo": "Analizar",
+          "tipo": "seleccion",
+          "puntaje": 25
+        },
+        {
+          "forma": "B",
+          "pregunta": "C7-B-4",
+          "objetivo": "Defensa técnica en 4 pilares",
+          "nivelCognitivo": "Evaluar",
+          "tipo": "seleccion",
+          "puntaje": 25
+        }
       ]
     }
   ]

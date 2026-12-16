@@ -630,6 +630,13 @@ Una clínica debe decidir entre Política A (minimizar costo eléctrico continuo
 
 ### Forma A
 
+| Objetivo | Nivel cognitivo | Formato | Puntos |
+| --- | --- | --- | --- |
+| Formulación lineal indexada | Aplicar | formulacion | 30 |
+| Verificación de factibilidad y holgura | Aplicar | numerica | 25 |
+| Consistencia dimensional y balance | Analizar | seleccion | 25 |
+| Distinción CSP vs. COP | Evaluar | seleccion | 20 |
+
 ### C1-A-1
 
 Una planta fabrica 2 tipos de placas electrónicas (x_1, x_2 >= 0) con ganancia $15 y $22. Cada placa 1 usa 2h de montaje y 1h de prueba; cada placa 2 usa 3h de montaje y 2h de prueba. Se dispone de 60h de montaje y 35h de prueba. ¿Qué modelo formula correctamente el problema?
@@ -701,6 +708,13 @@ Un equipo formula un horario de servidores verificando solo capacidad y demanda 
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### Forma B
+
+| Objetivo | Nivel cognitivo | Formato | Puntos |
+| --- | --- | --- | --- |
+| Formulación lineal indexada | Aplicar | formulacion | 30 |
+| Verificación de factibilidad y holgura | Aplicar | numerica | 25 |
+| Consistencia dimensional y balance | Analizar | seleccion | 25 |
+| Distinción CSP vs. COP | Evaluar | seleccion | 20 |
 
 ### C1-B-1
 
@@ -776,6 +790,13 @@ Un analista modela el despacho de camiones imponiendo que toda tienda reciba su 
 
 ### Forma A
 
+| Objetivo | Nivel cognitivo | Formato | Puntos |
+| --- | --- | --- | --- |
+| Formulación lineal (habilidad previa O1) | Aplicar | formulacion | 25 |
+| Evaluación de vértices y óptimo gráfico | Aplicar | numerica | 30 |
+| Lectura de rectas de nivel y óptimos múltiples | Analizar | seleccion | 25 |
+| Región no acotada con óptimo finito | Evaluar | seleccion | 20 |
+
 ### C2-A-1
 
 [Acumulada O1] Un taller arma routers (x_1) y switches (x_2) con ganancias $40 y $30. Cada router requiere 2h de placa y 1h de firmware; cada switch 1h de placa y 2h de firmware. Hay 10h de placa y 8h de firmware. Formula el PL.
@@ -845,6 +866,13 @@ En min Z = 4x_1 + 5x_2 sujeto a x_1 + x_2 >= 6, x_1, x_2 >= 0, la región factib
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### Forma B
+
+| Objetivo | Nivel cognitivo | Formato | Puntos |
+| --- | --- | --- | --- |
+| Formulación lineal (habilidad previa O1) | Aplicar | formulacion | 25 |
+| Evaluación de vértices y óptimo gráfico | Aplicar | numerica | 30 |
+| Lectura de rectas de nivel y óptimos múltiples | Analizar | seleccion | 25 |
+| Región no acotada con óptimo finito | Evaluar | seleccion | 20 |
 
 ### C2-B-1
 
@@ -918,6 +946,13 @@ En min Z = 3x_1 + 6x_2 sujeto a x_1 + x_2 >= 5, x_1, x_2 >= 0, la región es no 
 
 ### Forma A
 
+| Objetivo | Nivel cognitivo | Formato | Puntos |
+| --- | --- | --- | --- |
+| Forma estándar con holguras | Aplicar | formulacion | 25 |
+| Criterios de entrada, salida y pivoteo | Aplicar | numerica | 30 |
+| Lectura geométrica del vértice Simplex (habilidad previa O2) | Analizar | seleccion | 25 |
+| Criterio de parada y necesidad de Fase I | Evaluar | seleccion | 20 |
+
 ### C3-A-1
 
 Convierte a forma estándar: max Z = 4x_1 + 3x_2 sujeto a 2x_1 + x_2 <= 10, x_1 + x_2 <= 7, x_1, x_2 >= 0.
@@ -987,6 +1022,13 @@ Para el modelo anterior, parte de s_1=10, s_2=7, con fila Z: -4x_1 - 3x_2 = 0. A
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### Forma B
+
+| Objetivo | Nivel cognitivo | Formato | Puntos |
+| --- | --- | --- | --- |
+| Forma estándar con holguras | Aplicar | formulacion | 25 |
+| Criterios de entrada, salida y pivoteo | Aplicar | numerica | 30 |
+| Lectura geométrica del vértice Simplex (habilidad previa O2) | Analizar | seleccion | 25 |
+| Criterio de parada y necesidad de Fase I | Evaluar | seleccion | 20 |
 
 ### C3-B-1
 
@@ -1060,6 +1102,13 @@ Justifica cuándo termina el Simplex con óptimo certificado y por qué una igua
 
 ### Forma A
 
+| Objetivo | Nivel cognitivo | Formato | Puntos |
+| --- | --- | --- | --- |
+| Activación Big-M e implicación binaria | Aplicar | formulacion | 25 |
+| Fallo del redondeo vs. óptimo entero | Aplicar | numerica | 25 |
+| Árbol Branch & Bound y cota de relajación (habilidad previa O3) | Analizar | seleccion | 30 |
+| Cierre de árbol sin mejorar incumbente | Evaluar | seleccion | 20 |
+
 ### C4-A-1
 
 Una bodega i in {1,2} tiene costo fijo F_i si se abre (y_i in {0,1}) y capacidad M_i para almacenar x_i >= 0. Además, si abre bodega 2 debe abrir bodega 1. Formula activación e implicación.
@@ -1131,6 +1180,13 @@ En minimización entera con Z_inc = 18, solo queda el nodo activo N7 cuya relaja
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### Forma B
+
+| Objetivo | Nivel cognitivo | Formato | Puntos |
+| --- | --- | --- | --- |
+| Activación Big-M e implicación binaria | Aplicar | formulacion | 25 |
+| Fallo del redondeo vs. óptimo entero | Aplicar | numerica | 25 |
+| Árbol Branch & Bound y cota de relajación (habilidad previa O3) | Analizar | seleccion | 30 |
+| Cierre de árbol sin mejorar incumbente | Evaluar | seleccion | 20 |
 
 ### C4-B-1
 
@@ -1206,6 +1262,13 @@ En maximización entera, Z_inc = 50 y el único nodo pendiente N8 tiene cota rel
 
 ### Forma A
 
+| Objetivo | Nivel cognitivo | Formato | Puntos |
+| --- | --- | --- | --- |
+| Propagación CP sobre dominios discretos | Aplicar | seleccion | 25 |
+| Transporte desbalanceado con ruta prohibida | Aplicar | formulacion | 25 |
+| Costo óptimo de transporte y holgura | Analizar | numerica | 25 |
+| Cotas y variables enteras en decisiones logísticas (habilidad previa O4/O5) | Evaluar | seleccion | 25 |
+
 ### C5-A-1
 
 Tres tareas tienen dominios D(t_1)=D(t_2)=D(t_3)={1,2,3}. Se impone AllDifferent(t_1,t_2,t_3), t_1=2, t_3>t_2 y t_2!=3. ¿Qué valores quedan tras propagar?
@@ -1277,6 +1340,13 @@ En el problema anterior con costos c_{11}=3, c_{21}=4, c_{22}=5, el óptimo env�
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### Forma B
+
+| Objetivo | Nivel cognitivo | Formato | Puntos |
+| --- | --- | --- | --- |
+| Propagación CP sobre dominios discretos | Aplicar | seleccion | 25 |
+| Transporte desbalanceado con ruta prohibida | Aplicar | formulacion | 25 |
+| Costo óptimo de transporte y holgura | Analizar | numerica | 25 |
+| Cotas y variables enteras en decisiones logísticas (habilidad previa O4/O5) | Evaluar | seleccion | 25 |
 
 ### C5-B-1
 
@@ -1352,6 +1422,13 @@ Con c_{11}=4, c_{12}=6, c_{22}=3, el envío óptimo es x_{11}=50, x_{12}=0, x_{2
 
 ### Forma A
 
+| Objetivo | Nivel cognitivo | Formato | Puntos |
+| --- | --- | --- | --- |
+| Conservación de flujo en transbordo | Aplicar | formulacion | 25 |
+| Óptimo global vs. heurística miope en asignación | Aplicar | numerica | 30 |
+| Conveniencia del hub en transbordo | Analizar | seleccion | 25 |
+| Asignación como caso especial de transporte (habilidad previa O7) | Evaluar | seleccion | 20 |
+
 ### C6-A-1
 
 Un nodo intermedio H recibe flujo de O1 y O2 (x_{O1,H}, x_{O2,H}) y despacha hacia D1 y D2 (x_{H,D1}, x_{H,D2}) sin oferta ni demanda propia. Escribe su ecuación de balance.
@@ -1425,6 +1502,13 @@ Enviar 50 TB directo O->D cuesta $12/TB (cap 30 TB). Vía hub H cuesta $5 + $4 =
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### Forma B
+
+| Objetivo | Nivel cognitivo | Formato | Puntos |
+| --- | --- | --- | --- |
+| Conservación de flujo en transbordo | Aplicar | formulacion | 25 |
+| Óptimo global vs. heurística miope en asignación | Aplicar | numerica | 30 |
+| Conveniencia del hub en transbordo | Analizar | seleccion | 25 |
+| Asignación como caso especial de transporte (habilidad previa O7) | Evaluar | seleccion | 20 |
 
 ### C6-B-1
 
@@ -1502,6 +1586,13 @@ Enviar 40 Gbps directo cuesta $14/Gbps (cap 20). Por el hub H cuesta $6 + $5 = $
 
 ### Forma A
 
+| Objetivo | Nivel cognitivo | Formato | Puntos |
+| --- | --- | --- | --- |
+| Eliminación de subciclos DFJ en TSP | Aplicar | formulacion | 25 |
+| Sensibilidad a demanda/capacidad y verificación (habilidad previa O11) | Aplicar | numerica | 25 |
+| Ruta válida vs. demostración de optimalidad en TSP | Analizar | seleccion | 25 |
+| Defensa técnica en 4 pilares | Evaluar | seleccion | 25 |
+
 ### C7-A-1
 
 En un TSP de 5 nodos, la solución con solo restricciones de grado produce los subciclos (1->2->1) y (3->4->5->3). Escribe la restricción DFJ para eliminar el subciclo S={1,2}.
@@ -1573,6 +1664,13 @@ En una revisión técnica presentas un modelo MILP de logística con redundancia
 - Sin evidencia / error grave · 0 pts · No identifica las variables, ecuaciones o criterios esenciales.
 
 ### Forma B
+
+| Objetivo | Nivel cognitivo | Formato | Puntos |
+| --- | --- | --- | --- |
+| Eliminación de subciclos DFJ en TSP | Aplicar | formulacion | 25 |
+| Sensibilidad a demanda/capacidad y verificación (habilidad previa O11) | Aplicar | numerica | 25 |
+| Ruta válida vs. demostración de optimalidad en TSP | Analizar | seleccion | 25 |
+| Defensa técnica en 4 pilares | Evaluar | seleccion | 25 |
 
 ### C7-B-1
 

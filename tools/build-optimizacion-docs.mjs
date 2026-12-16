@@ -163,6 +163,11 @@ ${controls.map((control) => [
   `## ${control.title} · semana ${control.week}`,
   ...Object.entries(control.versions).map(([form, questions]) => [
     `### Forma ${form}`,
+    [
+      row("Objetivo", "Nivel cognitivo", "Formato", "Puntos"), row("---", "---", "---", "---"),
+      ...control.tablaEspecificaciones.filter((entry) => entry.forma === form)
+        .map((entry) => row(entry.objetivo, entry.nivelCognitivo, entry.tipo, entry.puntaje)),
+    ].join("\n"),
     ...questions.map((question) => [
       item(question),
       `**Rúbrica (${question.puntaje} puntos)**`,
