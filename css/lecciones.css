@@ -2021,7 +2021,7 @@ main:has(.welcome-page) > :is(.chapter-actions, .chapter-pager) { display: none;
   gap: .8rem;
 }
 
-.welcome-courses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.welcome-courses { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
 .welcome-page .welcome-steps {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   padding: 0;
