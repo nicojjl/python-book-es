@@ -233,7 +233,7 @@
       "tipo": "conceptual",
       "rolPrep": "deteccion_errores",
       "objetivo": "Identificar errores de consistencia dimensional y balance multiperíodo.",
-      "dificultad": "Intermedia",
+      "dificultad": "Básica",
       "tiempoEstimadoMin": 6,
       "enunciado": "En un modelo de inventario semanal se escribió: I_t = I_{t-1} + p_t + d_t, donde p_t es producción en cajas y d_t es demanda en pallets. ¿Qué debe corregir primero el estudiante?",
       "pistas": [
@@ -350,7 +350,7 @@
       "tipo": "conceptual",
       "rolPrep": "deteccion_errores",
       "objetivo": "Detectar el error de asumir que toda región no acotada implica óptimo infinito.",
-      "dificultad": "Intermedia",
+      "dificultad": "Básica",
       "tiempoEstimadoMin": 6,
       "enunciado": "Al graficar min Z = 3x_1 + 2x_2 sujeto a x_1 + x_2 >= 4, x_1, x_2 >= 0, un estudiante afirma: 'Como la región factible es no acotada hacia arriba y a la derecha, el problema es no acotado y no tiene óptimo'. ¿Qué debe revisar?",
       "pistas": [
@@ -935,7 +935,7 @@
       "tipo": "conceptual",
       "rolPrep": "deteccion_errores",
       "objetivo": "Justificar igualdades vs. desigualdades en modelos de transporte desbalanceados.",
-      "dificultad": "Intermedia",
+      "dificultad": "Básica",
       "tiempoEstimadoMin": 6,
       "enunciado": "Las plantas tienen oferta total de 120 unidades y los clientes demanda total de 95 unidades. Un estudiante escribe sum_j x_ij = S_i para toda planta i y sum_i x_ij = D_j para todo cliente j. ¿Por qué el solver reporta infactibilidad?",
       "pistas": [
@@ -1403,7 +1403,7 @@
       "tipo": "conceptual",
       "rolPrep": "deteccion_errores",
       "objetivo": "Interpretar correctamente los estados del solver (infactible vs. no acotado vs. sin certificar).",
-      "dificultad": "Intermedia",
+      "dificultad": "Básica",
       "tiempoEstimadoMin": 6,
       "enunciado": "Un solver MILP se detiene por límite de tiempo de 60s y retorna status='feasible_no_opt' (factible sin optimalidad certificada) con x=(1,0,1) y Z=140. Un estudiante reporta 'Z*=140 es el óptimo global garantizado'. ¿Qué debe revisar?",
       "pistas": [
