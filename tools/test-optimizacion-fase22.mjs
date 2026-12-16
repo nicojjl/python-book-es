@@ -135,7 +135,9 @@ assert.ok(els.article.innerHTML.includes("Entregar y revisar simulacro"));
 session.freeze(att1.id, resumed.codigos);
 session.recordGrade(att1.id, [35, 35, 30]);
 await PyBook._renderOptimizacionRoute("opt-certamen-final", ++PyBook._ctx.activeRenderToken);
-assert.ok(els.article.innerHTML.includes("Resultado de revisión (Forma A): 100/100 pts"));
+assert.ok(els.article.innerHTML.includes("Resultado de revisión (Forma A)"));
+assert.ok(els.article.innerHTML.includes("Afirmaciones presentes en mi justificación"));
+assert.ok(!els.article.innerHTML.includes("Estimación por palabras clave"));
 assert.ok(els.article.innerHTML.includes("Solución desarrollada:"));
 
 console.log("  ✅ Simulacro 90 min (práctica), 2 versiones, rúbrica y flujo reanudar/entregar/revisar verificados");

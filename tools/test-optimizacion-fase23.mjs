@@ -91,6 +91,7 @@ assert.equal(v.evaluateOpenJustification(prob1, "123456789012345678901234").acce
 assert.equal(v.evaluateOpenJustification(prob1, "ok ok ok ok ok ok ok").accepted, false);
 const goodJust = v.evaluateOpenJustification(prob1, "Se requiere variable binaria porque el costo fijo de encendido es discontinuo en cero y la implicación y_2 <= y_1 obliga a encender G1.");
 assert.equal(goodJust.accepted, true);
-assert.ok(goodJust.points > 0 && Array.isArray(goodJust.rubric) && goodJust.solucionComentada.length > 0);
+assert.equal(goodJust.points, undefined);
+assert.ok(Array.isArray(goodJust.rubric) && goodJust.solucionComentada.length > 0);
 
 console.log("  ✅ Validador matemático (óptimos alternativos, flujos, TSP sin subciclos, antitrampa y rúbrica) verificado");

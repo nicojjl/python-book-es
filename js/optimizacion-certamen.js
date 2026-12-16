@@ -39,22 +39,12 @@
     const decisionMax = Math.round(prob.puntaje * 0.7);
     const whyMax = prob.puntaje - decisionMax;
     const decisionPts = op ? Math.round(decisionMax * Number(op.credito || 0)) : 0;
-    let whyPts = 0;
-    let whyReason = "";
-    if (PyBook.optValidator) {
-      const ev = PyBook.optValidator.evaluateOpenJustification(prob, draft.why);
-      whyPts = Math.min(whyMax, ev.points);
-      whyReason = ev.reason;
-    } else {
-      const whyText = String(draft.why || "").trim();
-      whyPts = whyText.length >= 20 ? whyMax : 0;
-    }
+    const validation = PyBook.optValidator?.evaluateOpenJustification(prob, draft.why);
     return {
-      earned: decisionPts + whyPts,
-      max: prob.puntaje,
-      decisionPts,
-      whyPts,
-      feedback: `${op ? op.feedback : "No seleccionaste una decisión."}${whyReason ? " " + whyReason : ""}`,
+      earned: decisionPts,
+      max: decisionMax,
+      feedback: op?.feedback || "No seleccionaste una decisión.",
+      validation,
     };
   }
 
@@ -67,6 +57,7 @@
     let activeVersion = "A";
     let reviewAttemptId = null;
     let timerId = null;
+    const reviewKey = PyBook.storage.KEYS.OPT_SELF_REVIEW.key;
 
     function buildExamObj(ver) {
       const v = data.versions?.[ver] || data.versions?.A || { problemas: [] };
@@ -133,6 +124,7 @@
       const problems = verData.problemas || [];
       const isRunning = Boolean(shownAttempt && shownAttempt.estado === "en_curso");
       const isReviewed = Boolean(shownAttempt && shownAttempt.estado === "entregado");
+      const review = isReviewed ? (PyBook.storage.get(reviewKey, {})[shownAttempt.id] || {}) : {};
 
       const remainingSec = isRunning
         ? PyBook.certamenSession.remaining(shownAttempt, Date.now())
@@ -190,7 +182,7 @@
                           (att, i) => html`
                             <li>
                               <button type="button" class="code-btn" data-cf-open-att="${att.id}">
-                                Intento ${i + 1} (Forma ${att.revision === 2 ? "B" : "A"}) · ${att.estado === "entregado" ? `Entregado (${(Array.isArray(att.puntajes) ? att.puntajes.reduce((a, b) => a + Number(b || 0), 0) : att.total)}/100)` : "En curso"}
+                                Intento ${i + 1} (Forma ${att.revision === 2 ? "B" : "A"}) · ${att.estado === "entregado" ? "Entregado" : "En curso"}
                               </button>
                             </li>
                           `
@@ -248,11 +240,22 @@
 
                           ${isReviewed && graded
                             ? html`
-                                <div class="opt-prep-feedback ${graded.earned >= Math.round(p.puntaje * 0.7) ? "is-ok" : "is-warn"}">
-                                  <p><strong>Puntaje: ${graded.earned}/${graded.max} pts</strong> (Decisión: ${graded.decisionPts} + Estimación por palabras clave: ${graded.whyPts}) — ${graded.feedback}</p>
+                                <div class="opt-prep-feedback ${graded.earned === graded.max ? "is-ok" : "is-warn"}">
+                                  <p><strong>Alternativa elegida</strong> ${graded.feedback}</p>
                                 </div>
                                 <div class="opt-prep-solution" data-cf-sol>
                                   <p><strong>Solución desarrollada:</strong> ${p.solucionDesarrollada}</p>
+                                  <p>${graded.validation?.reason || "Compara tu justificación con la pauta."}</p>
+                                  <fieldset ${graded.validation?.accepted === false ? "disabled" : ""}>
+                                    <legend>Afirmaciones presentes en mi justificación</legend>
+                                    ${(p.autoevaluacion?.afirmaciones || []).map((statement, i) => html`
+                                      <label class="opt-prep-option"><input type="checkbox" data-cf-review="${p.id}" value="${i}"
+                                        ${review[p.id]?.includes(i) ? "checked" : ""}> ${statement}</label>
+                                    `)}
+                                  </fieldset>
+                                  <details><summary>Errores que debo evitar</summary>
+                                    <ul>${(p.autoevaluacion?.errores || []).map((error) => html`<li>${error}</li>`)}</ul>
+                                  </details>
                                 </div>
                               `
                             : html`<div class="opt-prep-solution" data-cf-sol hidden></div>`}
@@ -270,7 +273,7 @@
                       `
                     : html`
                         <div class="opt-prep-feedback is-ok">
-                          <p><strong>Resultado de revisión (${verData.label}): ${(Array.isArray(shownAttempt.puntajes) ? shownAttempt.puntajes.reduce((a, b) => a + Number(b || 0), 0) : shownAttempt.total)}/100 pts</strong> (Simulacro de práctica completado).</p>
+                          <p><strong>Resultado de revisión (${verData.label})</strong> · Compara tu justificación con cada pauta.</p>
                         </div>
                       `}
                 `
@@ -296,6 +299,17 @@
         b.addEventListener("click", () => {
           reviewAttemptId = b.getAttribute("data-cf-open-att");
           draw();
+        });
+      });
+
+      els.article.querySelectorAll("[data-cf-review]").forEach((input) => {
+        input.addEventListener("change", () => {
+          const problem = input.dataset.cfReview;
+          const selected = [...els.article.querySelectorAll(`[data-cf-review="${problem}"]:checked`)]
+            .map((control) => Number(control.value));
+          const saved = PyBook.storage.get(reviewKey, {});
+          const record = { ...saved[shownAttempt.id], [problem]: selected };
+          PyBook.storage.set(reviewKey, { ...saved, [shownAttempt.id]: record });
         });
       });
 

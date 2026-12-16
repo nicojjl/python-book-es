@@ -384,3 +384,16 @@ test("El control de desarrollo combina formulación, tolerancia y alternativas",
   await page.getByRole("button", { name: "Nuevo intento" }).click();
   await expect(numeric.locator(".opt-prep-statement")).not.toHaveText(numericCase.prompt);
 });
+
+test("La justificación del simulacro se revisa con una pauta local", async ({ page }) => {
+  await page.goto("/#opt-certamen-final");
+  await page.locator("#opt-cf-start-btn").click();
+  const first = page.locator("[data-cf-prob]").first();
+  await first.locator("[data-cf-why]").fill("Uso variables binarias para el encendido y flujos continuos de potencia.");
+  await page.locator("#opt-cf-submit-btn").click();
+  await expect(first.getByText("Afirmaciones presentes en mi justificación")).toBeVisible();
+  await first.getByRole("checkbox").first().check();
+  await expect(first.getByText(/Estimación por palabras clave/)).toHaveCount(0);
+  await page.reload();
+  await expect(first.getByRole("checkbox").first()).toBeChecked();
+});

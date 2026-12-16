@@ -221,62 +221,15 @@
 
   function evaluateOpenJustification(prob, text) {
     const raw = String(text || "").trim();
-    const maxPts = Math.round(Number(prob?.puntaje || 10) * 0.3);
-    const rubric = prob?.rubricaApartados || [];
-    const solution = prob?.solucionDesarrollada || "";
-
-    if (!raw || raw.length < 15) {
-      return {
-        points: 0,
-        max: maxPts,
-        accepted: false,
-        reason: "Justificación insuficiente o vacía (explica el porqué con argumentos del modelo).",
-        rubric,
-        solucionComentada: solution,
-      };
-    }
-
-    // Anti-cheat: reject repeated characters, pure numbers, or low-diversity filler
-    const norm = raw.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-    const words = norm.split(/\s+/).filter((w) => w.length >= 2);
-    const uniqueChars = new Set(norm.replace(/\s+/g, "")).size;
-    const uniqueWords = new Set(words).size;
-    if (/^\d[\d\s.,-]*$/.test(norm) || uniqueChars < 6 || uniqueWords < 3) {
-      return {
-        points: 0,
-        max: maxPts,
-        accepted: false,
-        reason: "Respuesta fija o sin contenido argumentativo válido (no intentes aprobar con relleno o números sueltos).",
-        rubric,
-        solucionComentada: solution,
-      };
-    }
-
-    const keywords = (prob?.palabrasClaveJustificacion || []).map((k) =>
-      String(k).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-    );
-    const hits = keywords.filter((kw) => norm.includes(kw)).length;
-
-    if (keywords.length > 0 && hits === 0) {
-      return {
-        points: Math.round(maxPts * 0.3),
-        max: maxPts,
-        accepted: false,
-        reason: "Texto redactado pero sin conceptos clave del criterio técnico; revisa la rúbrica y solución comentada.",
-        rubric,
-        solucionComentada: solution,
-      };
-    }
-
-    const ratio = keywords.length > 0 ? Math.min(1, hits / Math.min(2, keywords.length)) : 1;
-    const pts = ratio >= 1 ? maxPts : Math.round(maxPts * 0.6);
+    const words = raw.toLowerCase().normalize("NFD").match(/[a-z]{2,}/g) || [];
+    const accepted = raw.length >= 15 && new Set(words).size >= 3;
     return {
-      points: pts,
-      max: maxPts,
-      accepted: true,
-      reason: ratio >= 1 ? "Justificación técnica sólida alineada con la rúbrica." : "Justificación parcial; compara con la solución comentada.",
-      rubric,
-      solucionComentada: solution,
+      accepted,
+      reason: accepted
+        ? "Compara tu texto con la pauta y marca solo las afirmaciones presentes."
+        : "La respuesta está vacía o es demasiado repetitiva para revisarla.",
+      rubric: prob?.rubricaApartados || [],
+      solucionComentada: prob?.solucionDesarrollada || "",
     };
   }
 

@@ -59,7 +59,7 @@
         return update(id, current => {
           if (current.estado === "entregado") return current;
           if (!current.entrega_iniciada) throw new Error("La entrega aún no se ha iniciado.");
-          return { ...current, estado: "entregado", puntajes: scores.slice(), total: scores[0] + scores[1] };
+          return { ...current, estado: "entregado", puntajes: scores.slice(), total: scores.reduce((sum, score) => sum + score, 0) };
         });
       },
     };

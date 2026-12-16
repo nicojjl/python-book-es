@@ -55,13 +55,6 @@
               "feedback": "Incorrecto: los costos fijos dependen del encendido (discontinuidad en 0)."
             }
           ],
-          "palabrasClaveJustificacion": [
-            "binaria",
-            "fijo",
-            "encendido",
-            "implicacion",
-            "y_2 <= y_1"
-          ],
           "rubricaApartados": [
             {
               "nombre": "Variables binarias y acoplamiento x_i <= C_i y_i",
@@ -128,6 +121,18 @@
                 "y_2 <= y_1"
               ]
             }
+          },
+          "autoevaluacion": {
+            "afirmaciones": [
+              "Distingo los flujos de generación en kW de las variables binarias de encendido.",
+              "Multiplico cada cargo fijo únicamente por la binaria de su generador.",
+              "Vinculo cada flujo con su capacidad mediante x_1<=40y_1 y x_2<=30y_2.",
+              "Impongo al menos 50 kW e interpreto y_2<=y_1 como una implicación unidireccional."
+            ],
+            "errores": [
+              "Invertir la implicación entre los dos generadores.",
+              "Cobrar ambos costos fijos aunque el generador esté apagado."
+            ]
           }
         },
         {
@@ -157,14 +162,6 @@
               "credito": 0.0,
               "feedback": "Incorrecto: G1 tiene capacidad máxima de 40 kW (< 50 kW)."
             }
-          ],
-          "palabrasClaveJustificacion": [
-            "branch",
-            "bound",
-            "milp",
-            "relajacion",
-            "cota",
-            "fraccionario"
           ],
           "rubricaApartados": [
             {
@@ -262,6 +259,18 @@
                 "$1.210"
               ]
             }
+          },
+          "autoevaluacion": {
+            "afirmaciones": [
+              "Justifico que 40 kW de G1 no cubren por sí solos la demanda de 50.",
+              "Despacho 40 kW de G1 y 10 kW de G2 por el orden de costos variables.",
+              "Sumo los dos costos fijos y los dos cargos por generación para obtener $1.210.",
+              "Explico que la relajación permite y_2=1/3 y solo cobra $30 de activación."
+            ],
+            "errores": [
+              "Confundir la cota relajada con un plan de encendido válido.",
+              "Omitir uno de los costos fijos al calcular el despacho entero."
+            ]
           }
         },
         {
@@ -291,13 +300,6 @@
               "credito": 0.0,
               "feedback": "Incorrecto: 40 + 20 = 60 kW y 40 + 30 = 70 kW son factibles."
             }
-          ],
-          "palabrasClaveJustificacion": [
-            "demanda",
-            "ahorro",
-            "bateria",
-            "politica",
-            "costo"
           ],
           "rubricaApartados": [
             {
@@ -369,6 +371,18 @@
                 "$1.460"
               ]
             }
+          },
+          "autoevaluacion": {
+            "afirmaciones": [
+              "Declaro el encendido y el flujo de la batería y uso su capacidad de 20 kW.",
+              "Actualizo la demanda de 60 kW conservando la dependencia entre generadores.",
+              "Calculo $1.270 para G1 más batería y $1.460 para G1 más G2.",
+              "Verifico que 40+20 cubre el objetivo y que el ahorro es $190."
+            ],
+            "errores": [
+              "Olvidar el cargo fijo de batería.",
+              "Sumar la batería a la infraestructura sin añadir su generación al balance."
+            ]
           }
         }
       ]
@@ -403,13 +417,6 @@
               "credito": 0.0,
               "feedback": "Incorrecto: el costo fijo de activación requiere binarias."
             }
-          ],
-          "palabrasClaveJustificacion": [
-            "binaria",
-            "fijo",
-            "activacion",
-            "replicacion",
-            "y_2 <= y_1"
           ],
           "rubricaApartados": [
             {
@@ -477,6 +484,18 @@
                 "y_2 <= y_1"
               ]
             }
+          },
+          "autoevaluacion": {
+            "afirmaciones": [
+              "Uso variables de flujo en TB y binarias de activación.",
+              "Incluyo cargos fijos 180 y 100 y costos variables 14 y 22.",
+              "Activo capacidades de 50 y 40 mediante las respectivas binarias.",
+              "Exijo al menos 65 TB y mantengo y_2<=y_1."
+            ],
+            "errores": [
+              "Invertir la implicación.",
+              "Tratar cada cargo fijo como tarifa por TB."
+            ]
           }
         },
         {
@@ -506,13 +525,6 @@
               "credito": 0.0,
               "feedback": "Incorrecto: C1 tiene máximo 50 TB."
             }
-          ],
-          "palabrasClaveJustificacion": [
-            "branch",
-            "bound",
-            "milp",
-            "relajacion",
-            "cota"
           ],
           "rubricaApartados": [
             {
@@ -610,6 +622,18 @@
                 "$1.310"
               ]
             }
+          },
+          "autoevaluacion": {
+            "afirmaciones": [
+              "Justifico que se necesitan ambos centros para procesar 65 TB.",
+              "Asigno 50 TB a C1 y 15 TB a C2 por su orden de costos unitarios.",
+              "Calculo el costo $1.310 con cargos fijos y variables.",
+              "Explico que y_2=0.375 en la relajación permite una cota que no es un encendido entero."
+            ],
+            "errores": [
+              "Entregar como plan real una apertura parcial.",
+              "Tomar la salida más barata sin verificar sus 65 TB."
+            ]
           }
         },
         {
@@ -639,13 +663,6 @@
               "credito": 0.0,
               "feedback": "Incorrecto: 50 + 25 = 75 TB."
             }
-          ],
-          "palabrasClaveJustificacion": [
-            "demanda",
-            "ahorro",
-            "nube",
-            "politica",
-            "costo"
           ],
           "rubricaApartados": [
             {
@@ -717,6 +734,18 @@
                 "$1.530"
               ]
             }
+          },
+          "autoevaluacion": {
+            "afirmaciones": [
+              "Introduzco la binaria del tercer centro y uno el flujo a su capacidad de 25 TB.",
+              "Reescribo la demanda mínima para los tres centros como 75 TB.",
+              "Comparo $1.300 con C1+C3 frente a $1.530 con C1+C2.",
+              "Verifico la factibilidad del plan elegido y el ahorro de $230."
+            ],
+            "errores": [
+              "Omitir la activación de C3 en su costo.",
+              "Usar un centro por encima de su capacidad."
+            ]
           }
         }
       ]
