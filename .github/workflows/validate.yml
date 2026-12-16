@@ -70,7 +70,7 @@ jobs:
         run: npm ci
 
       - name: Preparar Pyodide local
-        run: npm run setup:offline
+        run: npm run setup:offline -- --scipy
 
       - name: Comprobar el libro en el navegador
         run: npm run test:browser

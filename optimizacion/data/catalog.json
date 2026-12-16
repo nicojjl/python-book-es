@@ -28,7 +28,7 @@
       "id": "DEC-01",
       "topic": "Herramienta computacional en navegador",
       "programGap": "El programa exige 'herramientas computacionales' sin fijar un solver específico.",
-      "decision": "Se usa Python y SciPy como referencia. El visor integrado presenta resultados ilustrativos."
+      "decision": "O11-1 ofrece un panel que ejecuta linprog y milp con HiGHS en el Web Worker de Pyodide. SciPy se carga bajo demanda. Los casos ilustrativos de la lección se identifican como tales."
     },
     {
       "id": "DEC-02",

@@ -6,7 +6,7 @@
 - **Ruta principal** · `#optimizacion-bienvenida`
 - **Prerrequisitos** · INF129 (Introducción a la Programación) y MAT061 (Álgebra Lineal). El módulo O0 incluye un diagnóstico formativo.
 - **Evaluación** · Controles 50% y proyectos 50%. Promedios mínimos de 50 en controles y 50 en proyectos. Nota final mínima de 55.
-- **Herramienta computacional** · Se usa Python y SciPy como referencia. El visor integrado presenta resultados ilustrativos.
+- **Herramienta computacional** · O11-1 ofrece un panel que ejecuta linprog y milp con HiGHS en el Web Worker de Pyodide. SciPy se carga bajo demanda. Los casos ilustrativos de la lección se identifican como tales.
 
 ## Temario y recorrido semanal
 

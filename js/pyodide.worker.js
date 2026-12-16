@@ -515,13 +515,15 @@ def _analyze(source, checks_json):
     return json.dumps(results)
 `;
 
-async function loadExecutionPackages(py, code, files) {
+async function loadExecutionPackages(py, code, files, packages = []) {
   const sources = [code, ...Object.values(files)].join("\n");
-  if (/\bsqlite3\b/.test(sources)) await py.loadPackage("sqlite3");
+  const required = new Set(Array.isArray(packages) ? packages.filter((pkg) => ["numpy", "scipy"].includes(pkg)) : []);
+  if (/\bsqlite3\b/.test(sources)) required.add("sqlite3");
+  if (required.size) await py.loadPackage([...required]);
 }
 
 self.onmessage = async (e) => {
-  const { id, action, code, inputs, interactive, checksJson, files, args } = e.data;
+  const { id, action, code, inputs, interactive, checksJson, files, args, packages } = e.data;
   const virtualFiles = files && typeof files === "object" ? files : {};
   try {
     const py = await getPyodide();
@@ -548,7 +550,7 @@ self.onmessage = async (e) => {
     }
 
     if (action === "debug_trace") {
-      await loadExecutionPackages(py, code, virtualFiles);
+      await loadExecutionPackages(py, code, virtualFiles, packages);
       const globals = py.toPy({ __dbg_code__: code, __virtual_files__: virtualFiles });
       const tracePy = `
 import builtins, importlib, io, json, os, sys, tempfile
@@ -889,7 +891,7 @@ with __tempfile__.TemporaryDirectory(prefix="pybook_run_") as __run_dir__:
 `;
 
     try {
-      await loadExecutionPackages(py, code, virtualFiles);
+      await loadExecutionPackages(py, code, virtualFiles, packages);
       await py.runPythonAsync(wrapper, { globals });
       const needPrompt = globals.get("__need_prompt__");
       const vfsProxy = globals.get("__vfs_snapshot__");

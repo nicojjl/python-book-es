@@ -268,7 +268,14 @@ print(result.x, result.fun)  # [5. 2. 1. 1.] 27.0`,
     cierre: "En O11-2 aplicaremos esta misma verificación computacional a algoritmos de redes y análisis de decisiones.",
     nextLesson: { id: "opt-o11-2", label: "Continuar con O11-2: Verificación en redes y decisiones →" },
     mount(article) {
-      mountComputationalSolverLab(article.querySelector("#opt-o11-1-lab"));
+      const lab = article.querySelector("#opt-o11-1-lab");
+      mountComputationalSolverLab(lab);
+      if (lab && PyBook.optHighs) {
+        const panel = document.createElement("div");
+        panel.dataset.optHighs = "";
+        lab.after(panel);
+        PyBook.optHighs.mount(panel);
+      }
       mountO111Exercises(article.querySelector("#opt-o11-1-ejercicios"));
     },
   };

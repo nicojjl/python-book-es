@@ -1849,7 +1849,7 @@ Escenario modificado: se habilita un clúster nube C3 (c in {0,1}, fijo $220, ca
 
 ## Decisiones de contenido
 
-- **DEC-01 · Herramienta computacional en navegador**. Se usa Python y SciPy como referencia. El visor integrado presenta resultados ilustrativos.
+- **DEC-01 · Herramienta computacional en navegador**. O11-1 ofrece un panel que ejecuta linprog y milp con HiGHS en el Web Worker de Pyodide. SciPy se carga bajo demanda. Los casos ilustrativos de la lección se identifican como tales.
 - **DEC-02 · Número exacto de controles y proyectos**. Se fijan 7 controles (C1–C7) y 3 proyectos (P1–P3) distribuidos en las 17 semanas.
 - **DEC-03 · Alcance de Programación con Restricciones (CP)**. Se estudian dominios finitos, propagación de dominios, restricciones globales y retroceso. MRV y el algoritmo completo AC-3 quedan fuera del recorrido.
 - **DEC-04 · Algoritmos específicos en RdA3**. En transporte y transbordo se formulan modelos de flujo, en asignación se comparan soluciones uno a uno y en TSP se enseñan cortes de subciclo. Los algoritmos tabulares Vogel, MODI y esquina noroeste, y el problema independiente de ruta más corta quedan fuera del recorrido.

@@ -48,5 +48,20 @@ if (sqlitePkg && sqlitePkg.file_name) {
   console.log(`  ✅ ${sqlitePkg.file_name} (${(bytes / 1024 / 1024).toFixed(2)} MB)`);
 }
 
+if (process.argv.includes("--scipy")) {
+  const visited = new Set();
+  async function downloadPackage(name) {
+    if (visited.has(name)) return;
+    const pkg = lock.packages[name];
+    if (!pkg?.file_name) throw new Error(`Paquete ausente de pyodide-lock.json: ${name}`);
+    visited.add(name);
+    for (const dependency of pkg.depends || []) await downloadPackage(dependency);
+    const size = await downloadFile(pkg.file_name);
+    total += size;
+    console.log(`  ✅ ${name} (${(size / 1024 / 1024).toFixed(2)} MiB)`);
+  }
+  await downloadPackage("scipy");
+}
+
 console.log(`\n✅ Pyodide local listo en vendor/pyodide/ (${(total / 1024 / 1024).toFixed(2)} MB).`);
 console.log("   Abre el libro con ./iniciar.sh, iniciar.bat o 'npm start' y funcionará 100 % offline.");

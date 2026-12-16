@@ -239,6 +239,7 @@
         inputs: Array.isArray(inputs) ? inputs : [],
         interactive,
         files: options.files || null,
+        packages: options.packages || [],
         args: Array.isArray(options.args) ? options.args.map(String) : []
       },
       timeoutMs
