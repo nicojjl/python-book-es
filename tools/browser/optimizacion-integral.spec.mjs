@@ -1,0 +1,164 @@
+import { expect, test } from "@playwright/test";
+
+test.use({ serviceWorkers: "allow" });
+
+const SCREENSHOT_DIR = "test-results/optimizacion";
+
+test("Recorrido integral de Optimización: URL directa, clase, teclado, práctica, control, resultados, proyecto y certamen", async ({ page }) => {
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (msg) => {
+    if (msg.type() === "error") errors.push(msg.text());
+  });
+
+  // 1. Entrada por URL directa y animación con teclado
+  await page.goto("/index.html#opt-o1-1", { waitUntil: "domcontentloaded" });
+  await expect(page.locator("#chapter-article h1")).toContainText("O1-1 · Del encargo al modelo");
+
+  const stepper = page.locator("#opt-o1-1-anim");
+  await stepper.focus();
+  await stepper.press("ArrowRight");
+  await expect(stepper.locator(":scope > .stepper-status")).toContainText("Paso 2 de 4");
+  await stepper.getByRole("button", { name: "Reiniciar" }).click();
+  await expect(stepper.locator(":scope > .stepper-status")).toContainText("Paso 1 de 4");
+  await page.screenshot({ path: `${SCREENSHOT_DIR}/o1-1-desktop.png`, fullPage: false });
+
+  // 2. Completar la clase y verificar progreso en barra lateral
+  const completeBtn = page.locator("#mark-complete-btn");
+  await completeBtn.click();
+  await expect(completeBtn).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#opt-progress-summary")).toContainText("1/29");
+
+  // 3. Resolver una práctica por módulo (#opt-o4-prep)
+  await page.goto("/index.html#opt-o4-prep", { waitUntil: "domcontentloaded" });
+  await expect(page.locator("#chapter-article h1")).toContainText("O4");
+  const firstCard = page.locator("[data-opt-ex-card]").first();
+  await expect(firstCard).toBeVisible();
+  await expect(firstCard.locator("[data-solution-box]")).toBeHidden();
+  const hintBtn = firstCard.locator("[data-hint-btn]");
+  if (await hintBtn.count()) {
+    await hintBtn.click();
+    await expect(firstCard.locator("[data-hints-box]")).toBeVisible();
+  }
+  const firstOption = firstCard.locator('input[type="radio"]').first();
+  if (await firstOption.count()) {
+    await firstOption.check();
+  } else {
+    const textarea = firstCard.locator("textarea");
+    if (await textarea.count()) {
+      await textarea.fill("x >= 0 entero, verificamos factibilidad en la relajación lineal y ramificamos sobre la variable fraccionaria.");
+    }
+  }
+  await firstCard.locator("[data-submit-btn]").click();
+  await expect(firstCard.locator("[data-solution-box]")).toBeVisible();
+  await page.screenshot({ path: `${SCREENSHOT_DIR}/o4-prep.png`, fullPage: false });
+
+  // 4. Resolver y calificar un control (#opt-c1) y consultar resultados (#opt-resultado-c1)
+  await page.goto("/index.html#opt-c1", { waitUntil: "domcontentloaded" });
+  await expect(page.locator("[data-opt-control='C1']")).toBeVisible();
+  const ctrlTextareas = page.locator("[data-opt-control='C1'] textarea");
+  const textareaCount = await ctrlTextareas.count();
+  for (let i = 0; i < textareaCount; i += 1) {
+    await ctrlTextareas.nth(i).fill("x1, x2 >= 0; función objetivo Z = 40*x1 + 30*x2; sujeto a 2*x1 + x2 <= 100 y x1 + x2 <= 80; factible en el punto esquina.");
+  }
+  await page.locator("#opt-ctrl-grade-btn").click();
+  await expect(page.locator("#opt-ctrl-summary")).toBeVisible();
+  await page.screenshot({ path: `${SCREENSHOT_DIR}/c1-control.png`, fullPage: false });
+
+  await page.goto("/index.html#opt-resultado-c1", { waitUntil: "domcontentloaded" });
+  await expect(page.locator("#chapter-article")).toContainText("C1");
+
+  // 5. Abrir un proyecto laboral (#opt-p1), revisar archivos descargables, guía desplegable y escenario nuevo
+  await page.goto("/index.html#opt-p1", { waitUntil: "domcontentloaded" });
+  await expect(page.locator("[data-opt-project='P1']")).toBeVisible();
+  await expect(page.locator('a[href*="p1-andescircuits.csv"]')).toBeVisible();
+  await expect(page.locator('a[href*="p1-andescircuits.json"]')).toBeVisible();
+  const guideDetails = page.locator("[data-opt-project='P1'] details").first();
+  await guideDetails.locator("summary").click();
+  await expect(guideDetails).toHaveAttribute("open", "");
+  await page.locator("input[name=\"proj-scen-P1\"]").first().check();
+  await page.locator("#opt-proj-check-btn").click();
+  await expect(page.locator("#opt-proj-scen-fb")).toBeVisible();
+  await page.screenshot({ path: `${SCREENSHOT_DIR}/p1-proyecto.png`, fullPage: false });
+
+  // 6. Guardar borrador, reanudar, entregar y revisar el certamen final integrador (#opt-certamen-final)
+  await page.goto("/index.html#opt-certamen-final", { waitUntil: "domcontentloaded" });
+  await expect(page.locator("[data-opt-certamen-final]")).toBeVisible();
+  await page.locator("#opt-cf-start-btn").click();
+  const cfTextareas = page.locator("[data-opt-certamen-final] textarea");
+  const cfCount = await cfTextareas.count();
+  if (cfCount > 0) {
+    await cfTextareas.first().fill("Modelo LP: max Z = 12*x1 + 18*x2 sujeto a x1 + 2*x2 <= 40, x1 >= 0, x2 >= 0. Precio sombra positivo indica capacidad saturada.");
+  }
+  await page.locator("#opt-cf-save-btn").click();
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#opt-cf-timer")).toBeVisible();
+  await page.locator("#opt-cf-submit-btn").click();
+  await expect(page.locator("[data-opt-certamen-final]")).toContainText("Resultado");
+  await page.screenshot({ path: `${SCREENSHOT_DIR}/certamen-final.png`, fullPage: false });
+
+  expect(errors).toEqual([]);
+});
+
+test("Móvil, zoom, 4 temas, respaldo, reinicio y caché de Service Worker en Optimización", async ({ page, context }) => {
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+
+  await page.goto("/index.html#opt-o1-1", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => navigator.serviceWorker?.controller !== null);
+
+  // Temas: paper, light, coal, ayu
+  for (const theme of ["paper", "light", "coal", "ayu"]) {
+    await page.locator("#theme-toggle").click();
+    await page.locator(`.theme-option[data-theme-value="${theme}"]`).click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+  }
+
+  // Zoom 200% simulado sin desborde
+  await page.evaluate(() => {
+    document.documentElement.style.zoom = "2";
+  });
+  await expect(page.locator("#chapter-article h1")).toBeVisible();
+  await page.evaluate(() => {
+    document.documentElement.style.zoom = "1";
+  });
+
+  // Móvil (360x800) sin desborde horizontal
+  await page.setViewportSize({ width: 360, height: 800 });
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+  expect(overflow).toBe(false);
+  await page.screenshot({ path: `${SCREENSHOT_DIR}/o1-1-mobile.png`, fullPage: false });
+
+  // Progreso + respaldo JSON + reinicio preservando tema
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.locator("#mark-complete-btn").click();
+  await expect(page.locator("#opt-progress-summary")).toContainText("1/29");
+
+  const downloadPromise = page.waitForEvent("download");
+  await page.locator("#export-progress-btn").click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toContain(".json");
+
+  await page.locator("#reset-progress-btn").focus();
+  await page.locator("#reset-progress-btn").press("Enter");
+  await page.locator("#reset-progress-btn").press("Enter");
+  await page.locator("#reset-progress-btn").press("Enter");
+  await expect(page.locator("#opt-progress-summary")).toContainText("0/29");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "ayu");
+
+  // Service Worker caché y carga sin conexión
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect.poll(async () => {
+    return page.evaluate(async () => Boolean(
+      (await caches.match(new URL("/index.html", location.href).href)) &&
+      (await caches.match(new URL("/js/optimizacion-o1-1.js", location.href).href)) &&
+      (await caches.match(new URL("/optimizacion/data/catalog.json", location.href).href))
+    ));
+  }).toBe(true);
+
+  await context.setOffline(true);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#chapter-article h1")).toContainText("O1-1 · Del encargo al modelo");
+
+  expect(errors).toEqual([]);
+});
