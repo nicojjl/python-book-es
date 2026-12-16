@@ -243,7 +243,7 @@
   }
 
   PyBook.optLessonSpecs["opt-o1-1"] = {
-    introduccion: "Un encargo suele mezclar decisiones, datos y reglas. Separa lo que puedes elegir de lo que la empresa ya fijó. Luego escribe cómo medirás una buena decisión y comprueba que cada regla se traduzca en una ecuación o desigualdad con unidades coherentes.",
+    introduccion: ["Un encargo suele mezclar decisiones, datos y reglas. Separa lo que puedes elegir de lo que la empresa ya fijó. Luego escribe cómo medirás una buena decisión y comprueba que cada regla se traduzca en una ecuación o desigualdad con unidades coherentes.", "Imagina que fabricas placas de dos clases. La capacidad, la energía por placa y la utilidad por unidad vienen del enunciado. La cantidad de placas de cada clase es lo que debes decidir. Para comprobar la restricción de energía, multiplica cada cantidad por el consumo por placa y suma. El resultado tiene que estar en la misma unidad que el límite. Para comprobar el objetivo repite el procedimiento con la utilidad por placa. Así puedes justificar de dónde sale cada coeficiente antes de pedirle a un solucionador que busque el mejor plan."],
     layoutMode: "modelamiento",
     preguntaInicial: {
       prompt: "¿Cuántas horas semanales conviene asignar a nodos GPU (x1) y a nodos FPGA (x2) en un clúster de laboratorio para maximizar el puntaje de cómputo sin exceder la energía ni el tiempo de calibración?",

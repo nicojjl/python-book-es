@@ -402,7 +402,7 @@
   }
 
   PyBook.optLessonSpecs["opt-o2-1"] = {
-    introduccion: "Cada restricción dibuja una frontera y conserva un lado del plano. Superponer las restricciones deja la región factible. Al mover una recta que representa un valor constante del objetivo verás qué vértices pueden ser óptimos.",
+    introduccion: ["Cada restricción dibuja una frontera y conserva un lado del plano. Superponer las restricciones deja la región factible. Al mover una recta que representa un valor constante del objetivo verás qué vértices pueden ser óptimos.", "Si una máquina puede atender hasta ocho trabajos y otra hasta diez, cada capacidad corta las opciones posibles. Halla los puntos donde dos límites se vuelven exactos al mismo tiempo y sustituye esos puntos en las demás restricciones. Así descartas intersecciones que quedan fuera de la región antes de comparar la función objetivo."],
     layoutMode: "grafico",
     preguntaInicial: {
       prompt: "¿Cómo encontramos gráficamente el plan óptimo de servidores de inferencia (x1) y entrenamiento (x2) y qué nos dice la holgura de cada restricción?",
@@ -611,7 +611,7 @@
   }
 
   PyBook.optLessonSpecs["opt-o2-2"] = {
-    introduccion: "Un gráfico puede mostrar una esquina óptima, una arista completa de óptimos o una región vacía. Si la región se prolonga, sigue la dirección en la que el objetivo mejora para saber si existe un valor óptimo finito.",
+    introduccion: ["Un gráfico puede mostrar una esquina óptima, una arista completa de óptimos o una región vacía. Si la región se prolonga, sigue la dirección en la que el objetivo mejora para saber si existe un valor óptimo finito.", "Si el objetivo es constante a lo largo de una arista que toca la última recta de nivel factible, los dos extremos y todo punto intermedio tienen el mismo valor. En cambio, si las restricciones se contradicen, no queda ningún punto que puedas evaluar. Dibujar las fronteras te permite distinguir esas situaciones a partir de lo que ves."],
     layoutMode: "grafico",
     preguntaInicial: {
       prompt: "¿Qué ocurre geométricamente cuando un modelo PL no tiene un único vértice óptimo?",
@@ -754,7 +754,7 @@
   }
 
   PyBook.optLessonSpecs["opt-o2-3"] = {
-    introduccion: "Dos funciones objetivo sobre el mismo conjunto de puntos pueden tener comportamientos distintos. Compara lo que pasa al avanzar por una dirección que permanece factible y observa cuándo alejarte deja de ser conveniente.",
+    introduccion: ["Dos funciones objetivo sobre el mismo conjunto de puntos pueden tener comportamientos distintos. Compara lo que pasa al avanzar por una dirección que permanece factible y observa cuándo alejarte deja de ser conveniente.", "Piensa en una exigencia de producción mínima sin cota superior. Es posible producir indefinidamente. Si cada unidad aumenta el costo y tu objetivo es minimizarlo, producir más de lo necesario puede empeorar la decisión. Repite el razonamiento si el objetivo fuera maximizar ingresos y pregunta si existe una dirección en la que puedes aumentar el valor sin límites."],
     layoutMode: "grafico",
     preguntaInicial: {
       prompt: "¿Si una región factible es no acotada, significa automáticamente que la función objetivo es no acotada?",

@@ -104,26 +104,27 @@
           </section>
 
           <section class="opt-ex-card" data-ex="2">
-            <h3>Ejercicio 2 (Nivel intermedio) · Balance de inventario e índices</h3>
+            <p class="opt-exercise-kicker">Ejercicio 2 · Nivel intermedio</p>
+            <h3>Balance de inventario e índices</h3>
             <p>Para un horizonte <code>T = {1, 2, 3}</code>, completa la ecuación general de balance y el dominio de <code>I_t</code> cuando se exige una reserva mínima <code>S_min</code>:</p>
             <div class="opt-ex2-grid">
-              <label>Balance: <code>I_t =</code>
+              <label>Ecuación de balance <span data-opt-math>I_t =</span>
                 <select data-ex2-bal aria-label="Ecuación de balance de inventario">
                   <option value="">-- elegir --</option>
-                  <option value="ok">I_{t-1} + x_t - d_t</option>
-                  <option value="sign">I_{t-1} - x_t + d_t</option>
-                  <option value="noinv">x_t - d_t</option>
+                  <option value="ok">Iₜ₋₁ + xₜ − dₜ</option>
+                  <option value="sign">Iₜ₋₁ − xₜ + dₜ</option>
+                  <option value="noinv">xₜ − dₜ</option>
                 </select>
               </label>
-              <label>Cota de reserva para todo <code>t in T</code>:
+              <label>Cota de reserva para todo <span data-opt-math>t ∈ T</span>
                 <select data-ex2-res aria-label="Cota de reserva">
                   <option value="">-- elegir --</option>
-                  <option value="ok">I_t &gt;= S_min</option>
-                  <option value="le">I_t &lt;= S_min</option>
+                  <option value="ok">Iₜ ≥ Sₘᵢₙ</option>
+                  <option value="le">Iₜ ≤ Sₘᵢₙ</option>
                 </select>
               </label>
             </div>
-            <button type="button" class="code-btn" data-check-ex2>Verificar Ejercicio 2</button>
+            <button type="button" class="code-btn" data-check-ex2>✓ Verificar ejercicio 2</button>
             <p class="opt-feedback" data-fb-ex2 aria-live="polite"></p>
           </section>
 
@@ -216,7 +217,15 @@
   }
 
   PyBook.optLessonSpecs["opt-o1-2"] = {
-    introduccion: "Un horario sin choques resuelve un problema de satisfacción. Si además quieres minimizar tiempos muertos, necesitas comparar horarios válidos. En un inventario, el stock final de hoy pasa a ser el inicial de mañana, así que conviene modelar los períodos juntos.",
+    introduccion: [
+      "Imagina que tienes tres enlaces de radio y tres canales. El único requisito es que los enlaces que interfieren entre sí usen canales distintos. Puedes empezar por asignar un canal a un enlace y comprobar cómo esa decisión reduce las opciones de los demás. Si encuentras una asignación que respeta todas las incompatibilidades, ya resolviste el encargo. Eso es un problema de satisfacción de restricciones, o CSP. Si además te piden reducir el consumo o priorizar determinados canales, ya tienes una razón para comparar las asignaciones válidas. Para formular ese problema de optimización, o COP, agregas una función objetivo que expresa la preferencia del cliente.",
+      "En el problema de baterías ocurre algo parecido, pero las decisiones están conectadas a través del tiempo. Piensa en tres turnos consecutivos. En cada turno puedes comprar energía, el campus consume lo que necesita y la batería conserva lo que sobra. Si compras menos de lo necesario en un turno, puedes cubrir la diferencia con energía almacenada antes. Para saber si un plan funciona, debes seguir la batería turno por turno. Evaluar cada turno como si partiera con la misma carga inicial contaría la energía inicial varias veces. Por eso el modelo necesita una variable de estado que conecte lo que hiciste antes con lo que puedes hacer después.",
+      "El conjunto ⟦T = {1, 2, 3}⟧ representa los turnos. La letra ⟦t⟧ señala el turno que estás analizando. Para cada turno hay una demanda conocida ⟦d_t⟧ y un precio de compra conocido ⟦c_t⟧. Esos números vienen del enunciado. Tú escoges cuánto comprar, ⟦x_t⟧. También incluyes ⟦I_t⟧, la energía que queda al cierre, porque necesitas saber si el plan respeta la reserva. En este modelo, una vez fijadas todas las compras, cada inventario final queda determinado por el balance. El inventario inicial ⟦I_0 = 10⟧ es un dato y aparece una sola vez, al comenzar el primer turno.",
+      "Para construir el balance, haz una cuenta que puedas explicar sin símbolos. La energía disponible en un turno es lo que quedó del turno anterior más la compra nueva. Del total se resta el consumo. Por eso escribimos ⟦I_t = I_{t-1} + x_t - d_t⟧. Por ejemplo, si compras 35 MWh en el primer turno y se consumen 20 MWh, quedan ⟦10 + 35 - 20 = 25⟧ MWh. Si en el segundo turno compras 15 y se consumen 35, quedarán ⟦25 + 15 - 35 = 5⟧ MWh. Observa cómo el primer 25 reaparece en la operación siguiente. Esa conexión es lo que convierte un conjunto de compras independientes en un plan multiperíodo.",
+      "Ahora incorpora las reglas físicas. Comprar una cantidad negativa carece de sentido para este encargo, y el equipo solo puede cargar hasta 35 MWh por turno. Esto produce ⟦0 ≤ x_t ≤ 35⟧. Al cierre de cada turno se exige conservar al menos 5 MWh, lo que se escribe ⟦I_t ≥ 5⟧. Un plan puede consumir exactamente lo solicitado y aun así ser inaceptable si deja la reserva bajo cinco en un turno intermedio. Por eso la frase «para todo turno» importa: esa condición se verifica tres veces. Prueba, por ejemplo, con una compra de 10 MWh al comenzar. Después del primer consumo quedarían cero, así que esa decisión incumple la reserva.",
+      "Para comparar planes factibles, suma el costo de comprar y almacenar. En un turno, si el precio es ⟦c_t⟧ por MWh y compras ⟦x_t⟧ MWh, el producto ⟦c_t x_t⟧ te da el costo de compra. El costo de conservación es ⟦h I_t⟧ porque se cobra sobre la energía restante al cierre. La suma de ambos conceptos en todos los turnos define el valor que quieres minimizar. La compra en el primer turno cuesta 40 por MWh. Si conservas una unidad hasta el segundo, pagas otros 5, de modo que adelantarla cuesta 45 frente a 55 de comprarla directamente en el segundo turno. Ese ahorro explica por qué tiene sentido comparar el plan uniforme con una compra anticipada.",
+      "Cuando llegues a la notación de abajo, vuelve a estas tres preguntas: qué sale de los datos, qué puede decidir el operador y qué se deduce del balance. Luego sustituye un plan completo antes de comparar costos. Este procedimiento también te ayuda a detectar errores al formular. Si una línea suma la demanda, prueba un turno en que aumente el consumo y comprueba si el inventario debería subir o bajar. Si olvidaste el inventario anterior, intenta calcular el segundo turno con el ejemplo de arriba. Si tienes dudas sobre el objetivo, verifica que cada término esté expresado en dólares. Así puedes defender el modelo a partir de lo que sucede físicamente en la batería."
+    ],
     layoutMode: "modelamiento",
     preguntaInicial: {
       prompt: "¿En qué se diferencia buscar cualquier configuración válida (CSP) de elegir la trayectoria más económica a lo largo de varios períodos (COP)?",
@@ -224,8 +233,20 @@
     },
     notacion: {
       summary: "Usamos conjuntos e índices (t in T) para escribir una familia compacta de variables, parámetros, balance de inventario y función objetivo.",
-      formula: "Conjunto: T = {1, 2, 3}\nParámetros: d_t, c_t, h = 5, I_0 = 10\nVariables: x_t >= 0, I_t >= 5   para todo t in T\n\nmin Z = sum_{t in T} (c_t x_t + h I_t)\ns.a.  I_t = I_{t-1} + x_t - d_t   (balance, t in T)\n      0 <= x_t <= 35              (capacidad, t in T)\n      I_t >= 5                    (reserva mínima, t in T)",
-      caption: "Modelo COP multiperíodo con balance de inventario",
+      caption: "Modelo multiperíodo con balance de inventario",
+      model: {
+        definitions: [
+          ["Conjunto", "T = {1, 2, 3}"],
+          ["Parámetros", "d_t, c_t, h = 5, I_0 = 10"],
+          ["Variables", "x_t ≥ 0, I_t ≥ 5"],
+        ],
+        objective: "Z = ∑_{t∈T} (c_t x_t + h I_t)",
+        constraints: [
+          ["I_t = I_{t-1} + x_t - d_t", "∀ t ∈ T", "Balance de inventario"],
+          ["0 ≤ x_t ≤ 35", "∀ t ∈ T", "Capacidad de carga"],
+          ["I_t ≥ 5", "∀ t ∈ T", "Reserva mínima"],
+        ],
+      },
       translationRows: [
         { enunciado: "Horizonte de 3 turnos", ecuacion: "t in T = {1, 2, 3}", rol: "Conjunto e índice" },
         { enunciado: "Energía cargada y almacenada", ecuacion: "x_t >= 0, I_t >= 5", rol: "Variables y dominio" },
@@ -502,7 +523,7 @@
   }
 
   PyBook.optLessonSpecs["opt-o1-3"] = {
-    introduccion: "Antes de comparar costos, comprueba si cada candidato cumple las reglas. Una solución puede ser mejor que sus vecinas y aun así quedar por debajo de otra solución lejana. Usa esta distinción para justificar qué puedes afirmar del resultado.",
+    introduccion: ["Antes de comparar costos, comprueba si cada candidato cumple las reglas. Una solución puede ser mejor que sus vecinas y aun así quedar por debajo de otra solución lejana. Usa esta distinción para justificar qué puedes afirmar del resultado.", "Considera un sistema donde la calidad solo se garantiza a partir de cierto nivel de tráfico. Un ajuste que reduzca mucho la latencia puede quedar fuera de ese rango y por eso no servir. Primero anota el dominio permitido. Luego compara los puntos dentro de ese dominio. Si el método solo revisa pequeñas variaciones, todavía te falta revisar zonas alejadas y los extremos del intervalo. Distinguir las dos comprobaciones te ayuda a leer con cuidado qué garantiza un método."],
     layoutMode: "estandar",
     preguntaInicial: {
       prompt: "¿Por qué una solución que parece mejor que todas sus vecinas (óptimo local) puede seguir lejos del óptimo global, y cómo detectar defectos en un enunciado antes de modelar?",

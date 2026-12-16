@@ -273,7 +273,7 @@
   };
 
   PyBook.optLessonSpecs["opt-o0-1"] = {
-    introduccion: "Cada ecuación expresa una condición que los dos flujos deben cumplir. Para encontrar un reparto común, combina las filas hasta despejar un flujo y sustituye el resultado para hallar el otro. La matriz te permite seguir los coeficientes sin reescribir las incógnitas.",
+    introduccion: ["Cada ecuación expresa una condición que los dos flujos deben cumplir. Para encontrar un reparto común, combina las filas hasta despejar un flujo y sustituye el resultado para hallar el otro. La matriz te permite seguir los coeficientes sin reescribir las incógnitas.", "Supón que dos enlaces comparten capacidad y que ambos límites deben saturarse. Si fijas arbitrariamente un flujo, puedes calcular el otro a partir de la primera ecuación, pero todavía debes comprobar la segunda. La eliminación hace esa comprobación de forma ordenada. Multiplicar una fila por un número distinto de cero y sumarla a otra cambia la forma de las ecuaciones conservando sus soluciones comunes. Por eso podemos volver al sistema original al final y sustituir ambos valores para comprobar el reparto."],
     layoutMode: "estandar",
     preguntaInicial: {
       prompt: "En una red de enlaces de campus con dos rutas troncales (flujos x1 y x2 en Gbps), ¿cómo hallamos el reparto exacto que satura dos restricciones de tráfico y cómo lo escribimos en forma matricial Ax = b?",
@@ -353,7 +353,7 @@
   };
 
   PyBook.optLessonSpecs["opt-o0-2"] = {
-    introduccion: "Un límite de capacidad permite muchos repartos. Dibuja primero la recta donde se agota el recurso y prueba un punto para identificar el lado permitido. Con esa misma idea puedes verificar un reparto en Python y calcular su costo.",
+    introduccion: ["Un límite de capacidad permite muchos repartos. Dibuja primero la recta donde se agota el recurso y prueba un punto para identificar el lado permitido. Con esa misma idea puedes verificar un reparto en Python y calcular su costo.", "Para decidir qué lado conserva una inecuación, prueba el origen cuando no esté sobre la recta. Si la capacidad es diez y ambos flujos son cero, el consumo también es cero, así que el origen queda del lado factible. Para calcular el costo necesitas otra operación: multiplicar el flujo de cada enlace por su costo por unidad y sumar esos productos. En Python, esos dos pasos se pueden separar, de modo que el costo calculado tenga sentido después de validar el reparto."],
     layoutMode: "estandar",
     preguntaInicial: {
       prompt: "En la misma red de campus, ¿cómo verificamos geométricamente y en Python si un vector de tráfico x = (x1, x2) respeta un límite de capacidad 2x1 + x2 <= 10 y calculamos su costo acumulado ⟦∑_i c_i x_i⟧?",

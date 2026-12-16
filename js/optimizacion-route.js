@@ -250,10 +250,14 @@
     return spec;
   }
 
-  function renderLesson(catalog, lesson) {
+  function renderLesson(catalog, lesson, next) {
     const { els } = PyBook._ctx;
     const spec = (PyBook.optLessonSpecs && PyBook.optLessonSpecs[lesson.id]) || defaultSpecForLesson(lesson);
-    PyBook.setSafeHtml(els.article, PyBook.optTemplates.renderLesson(catalog, lesson, spec));
+    PyBook.setSafeHtml(els.article, PyBook.optTemplates.renderLesson(catalog, lesson, { ...spec, nextLesson: next || spec.nextLesson }));
+    els.article.querySelector(".opt-continue")?.addEventListener("click", (event) => {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (!PyBook.progress.getOptCompletedSet().has(lesson.id)) PyBook._toggleOptComplete();
+    });
     if (typeof spec.mount === "function") spec.mount(els.article);
   }
 
@@ -333,7 +337,7 @@
       pageTitle = lesson.title;
       expandedNodes.add(lesson.moduleId);
       setPrevNext(classChain[lessonIdx - 1] || null, classChain[lessonIdx + 1] || null);
-      renderLesson(catalog, lesson);
+      renderLesson(catalog, lesson, classChain[lessonIdx + 1]);
     } else if (controlIdx >= 0) {
       const ctrl = controls[controlIdx];
       pageTitle = ctrl.title;

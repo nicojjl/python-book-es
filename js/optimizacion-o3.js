@@ -228,7 +228,7 @@
   }
 
   PyBook.optLessonSpecs["opt-o3-1"] = {
-    introduccion: "El simplex hace con una tabla lo que el gráfico hace con vértices. Una variable de holgura mide el recurso sobrante. Al cambiar una variable básica por otra, el pivote describe el paso a un nuevo vértice.",
+    introduccion: ["El simplex hace con una tabla lo que el gráfico hace con vértices. Una variable de holgura mide el recurso sobrante. Al cambiar una variable básica por otra, el pivote describe el paso a un nuevo vértice.", "Si una fila dice que se pueden gastar hasta ocho horas, agrega una variable para las horas que sobran. Empezar sin producir deja ocho horas de holgura. Cuando una variable de producción aumenta, algunas holguras bajan. La razón mínima identifica cuál se agotará primero. En ese punto cambias la base y actualizas todas las filas manteniendo ecuaciones equivalentes."],
     layoutMode: "simplex",
     preguntaInicial: {
       prompt: "¿Cómo traduce el método Simplex cada vértice y arista de O2 en operaciones algebraicas sobre una tabla?",
@@ -362,7 +362,7 @@
   }
 
   PyBook.optLessonSpecs["opt-o3-2"] = {
-    introduccion: "Las reglas del simplex también funcionan con tres o más variables. Sigue qué variable entra, cuál limita el avance y cómo cambia la fila del objetivo. Esas señales permiten saber si continuar, detenerte o buscar una base inicial.",
+    introduccion: ["Las reglas del simplex también funcionan con tres o más variables. Sigue qué variable entra, cuál limita el avance y cómo cambia la fila del objetivo. Esas señales permiten saber si continuar, detenerte o buscar una base inicial.", "Con tres recursos, cada fila puede imponer un límite distinto al crecimiento de la variable que entra. Solo las filas que reducen una cantidad que debe mantenerse no negativa ponen un tope en esa dirección. Examina esas filas antes de dividir. Después interpreta los coeficientes de la fila del objetivo con la convención de la tabla usada en clase."],
     layoutMode: "simplex",
     preguntaInicial: {
       prompt: "¿Cómo escala el Simplex a 3 o más variables, cuándo se detiene exactamente y qué pasa si el origen no es factible?",

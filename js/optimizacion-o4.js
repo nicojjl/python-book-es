@@ -137,7 +137,7 @@
   }
 
   PyBook.optLessonSpecs["opt-o4-1"] = {
-    introduccion: "Una solución continua puede recomendar una fracción de un equipo. Cuando la decisión debe ser entera, revisa los puntos de la cuadrícula dentro de la región. Redondear puede mover el resultado fuera de ella.",
+    introduccion: ["Una solución continua puede recomendar una fracción de un equipo. Cuando la decisión debe ser entera, revisa los puntos de la cuadrícula dentro de la región. Redondear puede mover el resultado fuera de ella.", "Si un modelo continuo recomienda dos equipos y medio, prueba las decisiones enteras vecinas contra todas las restricciones. Dos equipos podrían quedar por debajo de la cobertura y tres podrían superar el presupuesto. El gráfico ayuda a ver que una solución entera debe cumplir ambos requisitos antes de comparar costos."],
     layoutMode: "grafico",
     preguntaInicial: {
       prompt: "¿Cuándo debemos exigir variables continuas, enteras o binarias, y por qué no basta redondear la solución del Simplex?",
@@ -271,7 +271,7 @@
   }
 
   PyBook.optLessonSpecs["opt-o4-2"] = {
-    introduccion: "Una variable binaria representa una decisión como abrir o cerrar. Usa su valor para conectar la decisión con lo que puede operar, por ejemplo fijando el flujo máximo en cero cuando una sede está cerrada.",
+    introduccion: ["Una variable binaria representa una decisión como abrir o cerrar. Usa su valor para conectar la decisión con lo que puede operar, por ejemplo fijando el flujo máximo en cero cuando una sede está cerrada.", "Una restricción de activación vincula decisiones de tipos distintos. Si una estación tiene capacidad 30 y la variable de apertura vale cero, el flujo debe ser cero. Si vale uno, el flujo puede llegar hasta 30. Usar una cota que represente esa capacidad mantiene la relación interpretable."],
     layoutMode: "modelamiento",
     preguntaInicial: {
       prompt: "¿Cómo expresamos decisiones de selección, exclusión, implicación, activación y capacidad al abrir instalaciones?",
@@ -378,7 +378,7 @@
   }
 
   PyBook.optLessonSpecs["opt-o4-3"] = {
-    introduccion: "En un calendario debes comprobar cobertura y descanso al mismo tiempo. Define una variable por persona y turno, y formula cada regla sobre el conjunto de decisiones que afecta. Así podrás explicar por qué un turno concreto es válido.",
+    introduccion: ["En un calendario debes comprobar cobertura y descanso al mismo tiempo. Define una variable por persona y turno, y formula cada regla sobre el conjunto de decisiones que afecta. Así podrás explicar por qué un turno concreto es válido.", "En una planificación de turnos, la cobertura se comprueba sumando personas para un turno fijo. El descanso se comprueba siguiendo a una persona a través de varios turnos. Dibuja ambas lecturas en una tabla para saber qué índice se suma y cuál debe mantenerse fijo."],
     layoutMode: "modelamiento",
     preguntaInicial: {
       prompt: "¿Cómo combinamos variables binarias de turno y horas extra continuas en un modelo de asignación de personal?",

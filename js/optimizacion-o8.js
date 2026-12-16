@@ -147,7 +147,7 @@
   }
 
   PyBook.optLessonSpecs["opt-o8-1"] = {
-    introduccion: "Un envío puede pasar por un nodo intermedio. Comprueba el balance: en un nodo sin producción ni consumo, lo que entra debe ser igual a lo que sale. Después compara costos y capacidades a lo largo de la ruta.",
+    introduccion: ["Un envío puede pasar por un nodo intermedio. Comprueba el balance: en un nodo sin producción ni consumo, lo que entra debe ser igual a lo que sale. Después compara costos y capacidades a lo largo de la ruta.", "Si a un centro llegan veinte unidades y ninguna se produce ni se consume allí, deben salir veinte. Esa igualdad impide que el modelo cree o pierda unidades en el centro. Cuando el nodo sí abastece a un cliente, la diferencia entre entradas y salidas debe representar ese consumo."],
     layoutMode: "grafico",
     preguntaInicial: {
       prompt: "¿Por qué puede ser más barato o necesario enviar flujo a través de un nodo intermedio en lugar de usar un enlace directo?",
@@ -219,7 +219,7 @@
   }
 
   PyBook.optLessonSpecs["opt-o8-2"] = {
-    introduccion: "En una red telemática, varios enlaces pueden alimentar el mismo router. Formula el balance del tráfico en cada uno y revisa qué enlace limita el envío cuando la demanda aumenta.",
+    introduccion: ["En una red telemática, varios enlaces pueden alimentar el mismo router. Formula el balance del tráfico en cada uno y revisa qué enlace limita el envío cuando la demanda aumenta.", "Supón que dos equipos quieren enviar datos al mismo destino a través de un enlace de salida. Cada enlace de entrada puede tener capacidad de sobra y aun así el envío conjunto superar la capacidad de salida. El balance en el router y el límite en su arco saliente permiten detectar esa situación."],
     layoutMode: "modelamiento",
     preguntaInicial: {
       prompt: "¿Cómo se modela el tráfico agregado en una red telemática con routers intermedios capacitados?",

@@ -30,17 +30,17 @@
       "preguntaInicial",
       "ejemploResuelto",
       "visualizacion",
-      "notacion",
       "intuicion",
+      "notacion",
       "practicaGuiada",
       "ejerciciosAutonomos",
       "resumen",
     ],
     modelamiento: [
       "preguntaInicial",
+      "intuicion",
       "notacion",
       "ejemploResuelto",
-      "intuicion",
       "visualizacion",
       "practicaGuiada",
       "ejerciciosAutonomos",
@@ -107,6 +107,24 @@
           `)}
         </div>
         <p>Sistema compacto <span data-opt-math>${compact}</span></p>
+      </div>
+    `;
+  }
+
+  function renderModelReview(html, { caption, definitions, objective, constraints }) {
+    return html`
+      <div class="opt-model-review">
+        <h3>${caption}</h3>
+        <ul>${definitions.map(([label, equation]) => html`<li>${label} <span data-opt-math>${equation}</span></li>`)}</ul>
+        <dl class="opt-model-equations">
+          <div><dt>Minimizar</dt><dd><span data-opt-math>${objective}</span></dd></div>
+          ${constraints.map(([formula, domain, meaning], index) => html`
+            <div>
+              <dt>${index === 0 ? "Sujeto a" : ""}</dt>
+              <dd><span data-opt-math>${formula}</span> <span data-opt-math>${domain}</span><small>${meaning}</small></dd>
+            </div>
+          `)}
+        </dl>
       </div>
     `;
   }
@@ -294,7 +312,7 @@
             <p class="opt-review-kicker">Repaso rápido</p>
             <h2>Notación y formulación</h2>
             ${n.summary ? html`<p>${n.summary}</p>` : ""}
-            ${n.matrices ? renderMatrixReview(html, n) : n.rows?.length
+            ${n.model ? renderModelReview(html, { ...n.model, caption: n.caption }) : n.matrices ? renderMatrixReview(html, n) : n.rows?.length
               ? renderNotationRows(html, n) : renderFormulaBlock(html, n.formula, n.caption || "Modelo matemático")}
             ${renderTranslationTable(html, n.translationRows)}
           </section>
@@ -391,7 +409,7 @@
               `)}
             </ul>
             ${spec.cierre ? html`<p class="opt-cierre-note"><strong>Cierre</strong> ${spec.cierre.replace(/^Cierre:\s*/i, "")}</p>` : ""}
-            ${spec.nextLesson ? html`<p><a href="#${spec.nextLesson.id}" class="code-btn opt-primary-btn">${spec.nextLesson.label}</a></p>` : ""}
+            ${spec.nextLesson ? html`<p><a href="#${spec.nextLesson.id}" class="code-btn opt-primary-btn opt-continue">✓ Marcar completada y continuar <span aria-hidden="true">→</span></a></p>` : ""}
           </section>
         `;
       },
@@ -422,7 +440,8 @@
           ${spec.introduccion ? html`
             <section class="opt-introduction" aria-label="Introducción">
               <h2>Introducción</h2>
-              <p>${spec.introduccion}</p>
+              ${(Array.isArray(spec.introduccion) ? spec.introduccion : [spec.introduccion]).map((paragraph) =>
+                html`<p>${paragraph}</p>`)}
             </section>
           ` : ""}
           ${renderedSections}

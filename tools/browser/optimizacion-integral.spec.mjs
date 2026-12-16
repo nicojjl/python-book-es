@@ -237,3 +237,21 @@ test("Reproducir avanza y permite volver a ver la animación con movimiento redu
   await expect(animation.locator(".stepper-status")).toContainText("Paso 1 de 3");
   await expect(animation.locator(".stepper-status")).toContainText("Paso 3 de 3");
 });
+
+test("Continuar marca la clase y el modelo de inventario conserva sus restricciones", async ({ page }) => {
+  await page.goto("/#opt-o0-1");
+  await page.getByRole("link", { name: /Marcar completada y continuar/ }).click();
+  await expect(page).toHaveURL(/#opt-o0-2$/);
+  await expect(page.locator("#opt-progress-summary")).toContainText("1/29");
+
+  await page.goto("/#opt-o1-2");
+  const intro = page.getByRole("region", { name: "Introducción" });
+  await expect(intro).toBeVisible();
+  expect((await intro.innerText()).trim().split(/\s+/).length).toBeGreaterThanOrEqual(600);
+  await expect(page.locator(".opt-model-equations dt").filter({ hasText: "Sujeto a" })).toBeVisible();
+  await expect(page.locator(".opt-model-equations math")).toHaveCount(7);
+  await page.locator("[data-ex2-bal]").selectOption("ok");
+  await page.locator("[data-ex2-res]").selectOption("ok");
+  await page.locator("[data-check-ex2]").click();
+  await expect(page.locator("[data-fb-ex2]")).toHaveAttribute("data-state", "ok");
+});

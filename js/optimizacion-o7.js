@@ -175,7 +175,7 @@
   }
 
   PyBook.optLessonSpecs["opt-o7-1"] = {
-    introduccion: "Para distribuir desde varias bodegas, decide cuánto enviar por cada ruta. Sumar por origen comprueba la capacidad y sumar por destino comprueba que se cubra la demanda. La tabla de envíos te permite calcular el costo.",
+    introduccion: ["Para distribuir desde varias bodegas, decide cuánto enviar por cada ruta. Sumar por origen comprueba la capacidad y sumar por destino comprueba que se cubra la demanda. La tabla de envíos te permite calcular el costo.", "Para comprobar un plan de transporte, escribe las bodegas en las filas y las tiendas en las columnas. Una celda contiene las unidades enviadas entre ambas. Las sumas de fila muestran cuánto salió de cada bodega y las de columna cuánto recibió cada tienda. Para calcular el costo total, multiplica el envío de cada celda por su costo unitario."],
     layoutMode: "grafico",
     preguntaInicial: {
       prompt: "¿Cómo modelamos una red de envíos entre orígenes y destinos, y cómo cambia el costo total al redistribuir flujos?",
@@ -285,7 +285,7 @@
   }
 
   PyBook.optLessonSpecs["opt-o7-2"] = {
-    introduccion: "Oferta y demanda pueden diferir, y ciertas rutas pueden estar cerradas. Distingue capacidad disponible, demanda obligatoria y rutas permitidas antes de escribir los balances.",
+    introduccion: ["Oferta y demanda pueden diferir, y ciertas rutas pueden estar cerradas. Distingue capacidad disponible, demanda obligatoria y rutas permitidas antes de escribir los balances.", "Una tienda que necesita exactamente veinte unidades impone una igualdad. Una bodega con hasta veinte unidades impone una cota superior. Si cierras una ruta, también debes comprobar que la tienda siga teniendo acceso a capacidad suficiente. Un sistema puede quedar infactible aunque su oferta total supere la demanda."],
     layoutMode: "modelamiento",
     preguntaInicial: {
       prompt: "¿Qué ocurre cuando oferta y demanda no coinciden, hay rutas prohibidas o arcos con capacidad máxima, y cómo justificamos = vs. <= o >=?",

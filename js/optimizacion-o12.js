@@ -137,7 +137,7 @@
   }
 
   PyBook.optLessonSpecs["opt-o12-1"] = {
-    introduccion: "Dos políticas sobre el mismo sistema pueden conducir a decisiones diferentes. Pon por escrito los supuestos y compara los modelos cuando cambien datos como demanda o capacidad.",
+    introduccion: ["Dos políticas sobre el mismo sistema pueden conducir a decisiones diferentes. Pon por escrito los supuestos y compara los modelos cuando cambien datos como demanda o capacidad.", "Imagina que un plan económico concentra toda la carga en una estación. Si la empresa exige mantener servicio ante un fallo, el objetivo y las restricciones deben representar una política diferente. Formula las dos decisiones y comprueba cómo se modifica la recomendación cuando cambian los costos o la demanda."],
     layoutMode: "modelamiento",
     preguntaInicial: {
       prompt: "¿Cómo pasamos de un encargo con ruido y dos políticas posibles a elegir el método correcto y explicar cómo cambia el óptimo al variar demanda o capacidad?",
@@ -246,7 +246,7 @@
   }
 
   PyBook.optLessonSpecs["opt-o12-2"] = {
-    introduccion: "Al defender un modelo, explica qué representa cada variable, cómo comprobaste la solución y qué supuestos limitan tu conclusión. Practica reconstruir la decisión desde esos elementos.",
+    introduccion: ["Al defender un modelo, explica qué representa cada variable, cómo comprobaste la solución y qué supuestos limitan tu conclusión. Practica reconstruir la decisión desde esos elementos.", "En una revisión, presenta primero qué decisión debe tomar la persona que usa el modelo. Después muestra los datos, las reglas y el resultado en ese orden. Reserva un momento para explicar en qué condiciones cambiaría la recomendación. Una prueba con una demanda distinta puede mostrar si la decisión es estable."],
     layoutMode: "modelamiento",
     preguntaInicial: {
       prompt: "¿Cómo defender un modelo de optimización ante una revisión técnica sin quedarse solo en 'el computador dio este número'?",

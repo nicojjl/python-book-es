@@ -169,8 +169,8 @@ await PyBook.render.renderChapter("opt-o1-1");
 assert.ok(els.article.innerHTML.includes("opt-layout-modelamiento"));
 assert.ok(els.article.innerHTML.includes("opt-translation-table"));
 assert.ok(
-  els.article.innerHTML.indexOf('data-opt-section="notacion"') < els.article.innerHTML.indexOf('data-opt-section="intuicion"'),
-  "En modelamiento el enunciado y la traducción a ecuaciones deben priorizarse"
+  els.article.innerHTML.indexOf('data-opt-section="intuicion"') < els.article.innerHTML.indexOf('data-opt-section="notacion"'),
+  "En modelamiento se explica la intuición antes de mostrar la notación"
 );
 console.log("  ✅ Layouts especializados verificados: Gráfico, Simplex y Modelamiento");
 

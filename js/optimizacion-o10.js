@@ -130,7 +130,7 @@
   }
 
   PyBook.optLessonSpecs["opt-o10-1"] = {
-    introduccion: "Exigir una entrada y una salida por ciudad permite que aparezcan varios ciclos separados. Dibuja el recorrido que producen los arcos elegidos y comprueba si puedes visitar todas las ciudades en una vuelta.",
+    introduccion: ["Exigir una entrada y una salida por ciudad permite que aparezcan varios ciclos separados. Dibuja el recorrido que producen los arcos elegidos y comprueba si puedes visitar todas las ciudades en una vuelta.", "Si cuatro puntos forman parejas cercanas, elegir arcos baratos puede producir dos recorridos cortos. Cada punto tendrá una entrada y una salida, pero el conductor no podrá visitar todos los puntos en una sola salida. Seguir los arcos desde una ciudad hasta volver al inicio permite contar cuántas ciudades cubre el recorrido."],
     layoutMode: "grafico",
     preguntaInicial: {
       prompt: "¿Por qué exigir exactamente una entrada y una salida por nodo no basta para garantizar un recorrido cerrado único en el Problema del Vendedor Viajero (TSP)?",
@@ -240,7 +240,7 @@
   }
 
   PyBook.optLessonSpecs["opt-o10-2"] = {
-    introduccion: "Una ruta válida te da un costo que puedes comparar. Para certificar que es óptima, estudia las cotas y las rutas que quedan por considerar. Las restricciones de subciclos ayudan a exigir un recorrido único.",
+    introduccion: ["Una ruta válida te da un costo que puedes comparar. Para certificar que es óptima, estudia las cotas y las rutas que quedan por considerar. Las restricciones de subciclos ayudan a exigir un recorrido único.", "Si encuentras una ruta de costo cuarenta, ya tienes una referencia para comparar. Para afirmar que es la mejor, necesitas demostrar que ningún recorrido válido da menos. Una cota obtenida al relajar condiciones puede orientar la búsqueda, siempre que distingas el recorrido válido del resultado relajado."],
     layoutMode: "modelamiento",
     preguntaInicial: {
       prompt: "¿Cómo formulamos la eliminación de subciclos y qué separa encontrar una ruta válida de demostrar que es óptima?",

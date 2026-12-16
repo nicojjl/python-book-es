@@ -193,7 +193,7 @@
   }
 
   PyBook.optLessonSpecs["opt-o11-1"] = {
-    introduccion: "El resultado computacional depende del modelo y de los datos que ingreses. Antes de aceptar un valor, lee el estado del solucionador y sustituye la solución en las restricciones y el objetivo.",
+    introduccion: ["El resultado computacional depende del modelo y de los datos que ingreses. Antes de aceptar un valor, lee el estado del solucionador y sustituye la solución en las restricciones y el objetivo.", "Antes de escalar un modelo a cientos de variables, prepara un ejemplo que puedas resolver con lápiz. Comprueba que los signos del objetivo, la matriz de coeficientes y el dominio representan ese ejemplo. Si la salida dice que el problema es infactible, revisa las restricciones y las unidades antes de interpretar cantidades que el solucionador quizá no devolvió."],
     layoutMode: "modelamiento",
     preguntaInicial: {
       prompt: "¿Cómo pasamos de los datos crudos a un modelo indexado en Python, interpretamos el estado del solucionador y verificamos la solución independientemente?",
@@ -268,7 +268,7 @@
   }
 
   PyBook.optLessonSpecs["opt-o11-2"] = {
-    introduccion: "Separa los datos, la construcción del modelo y la comprobación. En una red puedes verificar balances y capacidades con los flujos obtenidos, incluso si el programa se construyó mediante índices.",
+    introduccion: ["Separa los datos, la construcción del modelo y la comprobación. En una red puedes verificar balances y capacidades con los flujos obtenidos, incluso si el programa se construyó mediante índices.", "En una red, el programa puede construir todas las ecuaciones con un ciclo. La verificación reconstruye una cuenta distinta: toma los flujos finales, suma entradas y salidas por nodo y compara las diferencias con las demandas. Comprueba también cada capacidad de arco y recalcula el costo con los datos originales."],
     layoutMode: "modelamiento",
     preguntaInicial: {
       prompt: "¿Cómo auditamos soluciones computacionales en redes de transporte, transbordo y asignación antes de entregar una recomendación?",

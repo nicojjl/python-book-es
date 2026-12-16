@@ -193,7 +193,7 @@
   }
 
   PyBook.optLessonSpecs["opt-o6-1"] = {
-    introduccion: "Cada tarea tiene un conjunto de horarios posibles. Al fijar una tarea, las reglas descartan horarios de las demás. Si un dominio queda vacío, vuelve a la decisión anterior y prueba otra alternativa.",
+    introduccion: ["Cada tarea tiene un conjunto de horarios posibles. Al fijar una tarea, las reglas descartan horarios de las demás. Si un dominio queda vacío, vuelve a la decisión anterior y prueba otra alternativa.", "Si dos tareas deben ocurrir en horarios distintos y la primera queda fija a las nueve, la segunda pierde esa opción. Otra regla puede eliminar un horario adicional. Repite el proceso hasta que ya no aparezcan consecuencias nuevas. Cuando una decisión deja a otra tarea sin horario, la rama es inconsistente y corresponde volver atrás."],
     layoutMode: "grafico",
     preguntaInicial: {
       prompt: "¿Cómo resuelve la Programación con Restricciones (CP) un horario con condiciones que se descubren de a poco, reduciendo dominios antes de probar a ciegas?",
@@ -311,7 +311,7 @@
   }
 
   PyBook.optLessonSpecs["opt-o6-2"] = {
-    introduccion: "Puede haber varios horarios sin choques. Define qué criterio usarás para compararlos y revisa qué restricciones globales permiten descartar combinaciones desde el principio.",
+    introduccion: ["Puede haber varios horarios sin choques. Define qué criterio usarás para compararlos y revisa qué restricciones globales permiten descartar combinaciones desde el principio.", "Dos turnos pueden respetar el mismo conjunto de reglas y diferir en horas ociosas. Calcula ese valor sobre cada horario válido y compara los resultados. Antes de evaluar el objetivo, usa las restricciones para reducir el conjunto de horarios que debes considerar."],
     layoutMode: "modelamiento",
     preguntaInicial: {
       prompt: "¿Cómo modelamos el no solapamiento de tareas con duración y cómo optimizamos un criterio sobre las soluciones factibles de CP?",
