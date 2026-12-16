@@ -1,0 +1,843 @@
+{
+  "O2-1": {
+    "title": "Escoger un vértice factible",
+    "description": "Recibe vértices candidatos, filas de capacidad y aportes. Devuelve el mayor valor objetivo entre candidatos no negativos que cumplen A·x <= b, o None si no hay ninguno.",
+    "minutes": 20,
+    "signature": "resolver(vertices, A, b, c)",
+    "solution": "def resolver(vertices, A, b, c):\n    def cumple(x):\n        return min(x) >= 0 and all(\n            sum(a * valor for a, valor in zip(fila, x)) <= limite\n            for fila, limite in zip(A, b)\n        )\n    # Primero descarta los cruces que violan una capacidad.\n    return max((sum(a * valor for a, valor in zip(c, x))\n                for x in vertices if cumple(x)), default=None)",
+    "visible": [
+      {
+        "args": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          [
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          [
+            10,
+            8
+          ],
+          [
+            5,
+            4
+          ]
+        ],
+        "expected": 28
+      }
+    ],
+    "hidden": [
+      {
+        "args": [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            3
+          ],
+          [
+            4,
+            2
+          ]
+        ],
+        "expected": 6
+      },
+      {
+        "args": [
+          [
+            [
+              -1,
+              0
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            3
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "expected": null
+      }
+    ],
+    "packages": []
+  },
+  "O3-1": {
+    "title": "Normalizar el pivote con NumPy",
+    "description": "Recibe una tabla aumentada y los índices de fila y columna del pivote, desde cero. Devuelve una matriz nueva con el pivote igual a uno y ceros en el resto de la columna.",
+    "minutes": 20,
+    "signature": "resolver(tabla, fila, columna)",
+    "solution": "import numpy as np\n\ndef resolver(tabla, fila, columna):\n    nueva = np.array(tabla, dtype=float)\n    # Normaliza antes de eliminar el coeficiente en las otras filas.\n    nueva[fila] /= nueva[fila, columna]\n    for i in range(len(nueva)):\n        if i != fila:\n            nueva[i] -= nueva[i, columna] * nueva[fila]\n    return nueva.tolist()",
+    "visible": [
+      {
+        "args": [
+          [
+            [
+              2,
+              1,
+              8
+            ],
+            [
+              1,
+              2,
+              8
+            ],
+            [
+              -3,
+              -2,
+              0
+            ]
+          ],
+          0,
+          0
+        ],
+        "expected": [
+          [
+            1,
+            0.5,
+            4
+          ],
+          [
+            0,
+            1.5,
+            4
+          ],
+          [
+            0,
+            -0.5,
+            12
+          ]
+        ]
+      }
+    ],
+    "hidden": [
+      {
+        "args": [
+          [
+            [
+              1,
+              3,
+              9
+            ],
+            [
+              2,
+              4,
+              8
+            ]
+          ],
+          1,
+          1
+        ],
+        "expected": [
+          [
+            -0.5,
+            0,
+            3
+          ],
+          [
+            0.5,
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            [
+              4,
+              2,
+              12
+            ],
+            [
+              -8,
+              -6,
+              3
+            ]
+          ],
+          0,
+          1
+        ],
+        "expected": [
+          [
+            2,
+            1,
+            6
+          ],
+          [
+            4,
+            0,
+            39
+          ]
+        ]
+      }
+    ],
+    "packages": [
+      "numpy"
+    ]
+  },
+  "O4-1": {
+    "title": "Comprobar integralidad y capacidad",
+    "description": "Recibe un punto, dos conjuntos de cotas A·x <= b y una máscara de integralidad. Devuelve True solo si cumple no negatividad, las cotas y la integralidad indicada.",
+    "minutes": 20,
+    "signature": "resolver(x, A, b, enteras)",
+    "solution": "def resolver(x, A, b, enteras):\n    # La máscara solo obliga a ser enteras a ciertas variables.\n    for valor, entera in zip(x, enteras):\n        if valor < 0 or (entera and abs(valor - round(valor)) > 1e-8):\n            return False\n    return all(sum(a * valor for a, valor in zip(fila, x)) <= limite\n               for fila, limite in zip(A, b))",
+    "visible": [
+      {
+        "args": [
+          [
+            2,
+            1.5
+          ],
+          [
+            [
+              2,
+              3
+            ]
+          ],
+          [
+            9
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "expected": true
+      }
+    ],
+    "hidden": [
+      {
+        "args": [
+          [
+            2,
+            1.5
+          ],
+          [
+            [
+              2,
+              3
+            ]
+          ],
+          [
+            9
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          [
+            2,
+            2
+          ],
+          [
+            [
+              2,
+              3
+            ]
+          ],
+          [
+            9
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "expected": false
+      }
+    ],
+    "packages": []
+  },
+  "O5-2": {
+    "title": "Podar un árbol de tres nodos",
+    "description": "Se maximiza. Recibe una incumbente y una lista de nodos con cota superior, o None si son infactibles. Devuelve los índices desde cero de las ramas que pueden mejorar la incumbente.",
+    "minutes": 20,
+    "signature": "resolver(incumbente, cotas)",
+    "solution": "def resolver(incumbente, cotas):\n    # Una cota igual permite empates, pero no una mejora estricta.\n    return [i for i, cota in enumerate(cotas)\n            if cota is not None and cota > incumbente]",
+    "visible": [
+      {
+        "args": [
+          39,
+          [
+            null,
+            41.2,
+            39
+          ]
+        ],
+        "expected": [
+          1
+        ]
+      }
+    ],
+    "hidden": [
+      {
+        "args": [
+          10,
+          [
+            10.1,
+            11,
+            9
+          ]
+        ],
+        "expected": [
+          0,
+          1
+        ]
+      },
+      {
+        "args": [
+          -4,
+          [
+            -5,
+            null,
+            -4
+          ]
+        ],
+        "expected": []
+      }
+    ],
+    "packages": []
+  },
+  "O6-1": {
+    "title": "Propagar dominios con AllDifferent",
+    "description": "Recibe dominios para variables que deben tomar valores distintos. Propaga asignaciones forzadas hasta estabilizar los dominios. Devuelve listas ordenadas o [] si un dominio se vacía o dos variables quedan forzadas al mismo valor.",
+    "minutes": 20,
+    "signature": "resolver(dominios)",
+    "solution": "def resolver(dominios):\n    pendientes = [set(dominio) for dominio in dominios]\n    while True:\n        fijos = [next(iter(dominio)) for dominio in pendientes if len(dominio) == 1]\n        if len(fijos) != len(set(fijos)) or any(not dominio for dominio in pendientes):\n            return []\n        usados = set(fijos)\n        # No retires el valor del dominio que lo fijó.\n        siguiente = [dominio - usados if len(dominio) > 1 else dominio\n                     for dominio in pendientes]\n        if siguiente == pendientes:\n            return [sorted(dominio) for dominio in siguiente]\n        pendientes = siguiente",
+    "visible": [
+      {
+        "args": [
+          [
+            [
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              3
+            ]
+          ]
+        ],
+        "expected": [
+          [
+            2
+          ],
+          [
+            1
+          ],
+          [
+            3
+          ]
+        ]
+      }
+    ],
+    "hidden": [
+      {
+        "args": [
+          [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              3
+            ]
+          ]
+        ],
+        "expected": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            [
+              1
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              3
+            ]
+          ]
+        ],
+        "expected": []
+      }
+    ],
+    "packages": []
+  },
+  "O7-2": {
+    "title": "Resolver una tabla de transporte con linprog",
+    "description": "Recibe dos ofertas, dos demandas, cuatro tarifas por fila y los arcos permitidos. Declara capacidades de oferta, igualdad de demanda y cotas cero para rutas cerradas. Devuelve el costo óptimo o None si es infactible.",
+    "minutes": 20,
+    "signature": "resolver(oferta, demanda, costos, arcos)",
+    "solution": "from scipy.optimize import linprog\n\ndef resolver(oferta, demanda, costos, arcos):\n    # Orden de variables: 11, 12, 21, 22.\n    oferta_filas = [[1, 1, 0, 0], [0, 0, 1, 1]]\n    demanda_columnas = [[1, 0, 1, 0], [0, 1, 0, 1]]\n    cotas = [(0, None if permitido else 0) for permitido in arcos]\n    resultado = linprog(costos, A_ub=oferta_filas, b_ub=oferta,\n                        A_eq=demanda_columnas, b_eq=demanda,\n                        bounds=cotas, method=\"highs\")\n    return float(resultado.fun) if resultado.success else None",
+    "visible": [
+      {
+        "args": [
+          [
+            6,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            2,
+            5,
+            4,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "expected": 19
+      }
+    ],
+    "hidden": [
+      {
+        "args": [
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            2,
+            5,
+            4,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            1
+          ]
+        ],
+        "expected": null
+      },
+      {
+        "args": [
+          [
+            4,
+            4
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            7,
+            1,
+            2,
+            9
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "expected": 9
+      }
+    ],
+    "packages": [
+      "scipy"
+    ]
+  },
+  "O8-1": {
+    "title": "Auditar balances de una red",
+    "description": "Recibe la cantidad de nodos y arcos [origen, destino, flujo]. Los índices empiezan en cero. Devuelve el flujo neto entrante de cada nodo, incluidos los que no tienen arcos.",
+    "minutes": 20,
+    "signature": "resolver(nodos, arcos)",
+    "solution": "def resolver(nodos, arcos):\n    balance = [0] * nodos\n    for origen, destino, flujo in arcos:\n        # Registrar los dos extremos conserva unidades globales.\n        balance[origen] -= flujo\n        balance[destino] += flujo\n    return balance",
+    "visible": [
+      {
+        "args": [
+          3,
+          [
+            [
+              0,
+              1,
+              8
+            ],
+            [
+              1,
+              2,
+              8
+            ]
+          ]
+        ],
+        "expected": [
+          -8,
+          0,
+          8
+        ]
+      }
+    ],
+    "hidden": [
+      {
+        "args": [
+          4,
+          [
+            [
+              0,
+              1,
+              5
+            ],
+            [
+              0,
+              2,
+              2
+            ],
+            [
+              1,
+              2,
+              1
+            ]
+          ]
+        ],
+        "expected": [
+          -7,
+          4,
+          3,
+          0
+        ]
+      },
+      {
+        "args": [
+          2,
+          [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              0,
+              5
+            ]
+          ]
+        ],
+        "expected": [
+          3,
+          -3
+        ]
+      }
+    ],
+    "packages": []
+  },
+  "O9-2": {
+    "title": "Comparar asignaciones uno a uno",
+    "description": "Recibe una matriz cuadrada pequeña. None significa que un técnico no puede tomar la tarea. Devuelve el menor costo entre permutaciones válidas o None si no hay ninguna.",
+    "minutes": 20,
+    "signature": "resolver(costos)",
+    "solution": "from itertools import permutations\n\ndef resolver(costos):\n    candidatos = []\n    for tareas in permutations(range(len(costos))):\n        # Cada permutación usa una vez cada columna.\n        valores = [fila[tarea] for fila, tarea in zip(costos, tareas)]\n        if None not in valores:\n            candidatos.append(sum(valores))\n    return min(candidatos, default=None)",
+    "visible": [
+      {
+        "args": [
+          [
+            [
+              8,
+              12,
+              15
+            ],
+            [
+              7,
+              null,
+              11
+            ],
+            [
+              14,
+              10,
+              9
+            ]
+          ]
+        ],
+        "expected": 28
+      }
+    ],
+    "hidden": [
+      {
+        "args": [
+          [
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              10
+            ]
+          ]
+        ],
+        "expected": 6
+      },
+      {
+        "args": [
+          [
+            [
+              1,
+              null
+            ],
+            [
+              2,
+              null
+            ]
+          ]
+        ],
+        "expected": null
+      }
+    ],
+    "packages": []
+  },
+  "O10-1": {
+    "title": "Detectar subciclos en una permutación",
+    "description": "Recibe una permutación de sucesores, con nodos desde cero. Sigue los arcos hasta cerrar cada ciclo y devuelve la lista ordenada de longitudes de los ciclos.",
+    "minutes": 20,
+    "signature": "resolver(siguiente)",
+    "solution": "def resolver(siguiente):\n    vistos = set()\n    tamanos = []\n    for inicio in range(len(siguiente)):\n        if inicio in vistos:\n            continue\n        nodo = inicio\n        longitud = 0\n        # Grado de entrada y salida uno: cada recorrido cierra su ciclo.\n        while nodo not in vistos:\n            vistos.add(nodo)\n            longitud += 1\n            nodo = siguiente[nodo]\n        tamanos.append(longitud)\n    return sorted(tamanos)",
+    "visible": [
+      {
+        "args": [
+          [
+            1,
+            0,
+            3,
+            4,
+            2
+          ]
+        ],
+        "expected": [
+          2,
+          3
+        ]
+      }
+    ],
+    "hidden": [
+      {
+        "args": [
+          [
+            2,
+            0,
+            1
+          ]
+        ],
+        "expected": [
+          3
+        ]
+      },
+      {
+        "args": [
+          [
+            0,
+            2,
+            1,
+            4,
+            3
+          ]
+        ],
+        "expected": [
+          1,
+          2,
+          2
+        ]
+      }
+    ],
+    "packages": []
+  },
+  "O11-2": {
+    "title": "Verificar la salida de un solucionador",
+    "description": "Recibe c, A, b y una solución candidata no negativa. Devuelve [costo, filas_violadas], con índices de fila desde cero. Una fila se viola si el exceso es mayor que 1e-8.",
+    "minutes": 20,
+    "signature": "resolver(c, A, b, x)",
+    "solution": "def resolver(c, A, b, x):\n    def evaluar(fila):\n        return sum(a * valor for a, valor in zip(fila, x))\n    # Implementa la auditoría sin leer el estado del solucionador.\n    violadas = [i for i, (fila, limite) in enumerate(zip(A, b))\n                if evaluar(fila) - limite > 1e-8]\n    return [evaluar(c), violadas]",
+    "visible": [
+      {
+        "args": [
+          [
+            10,
+            15
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            [
+              4,
+              2
+            ]
+          ],
+          [
+            5,
+            13
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "expected": [
+          65,
+          [
+            1
+          ]
+        ]
+      }
+    ],
+    "hidden": [
+      {
+        "args": [
+          [
+            0,
+            2
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              -1,
+              1
+            ]
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "expected": [
+          4,
+          []
+        ]
+      },
+      {
+        "args": [
+          [
+            1,
+            0
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "expected": [
+          2,
+          [
+            0,
+            1
+          ]
+        ]
+      }
+    ],
+    "packages": []
+  }
+}

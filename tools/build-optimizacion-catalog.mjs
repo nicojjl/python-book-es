@@ -10,6 +10,7 @@ const OUT_PATH = path.join(ROOT, "optimizacion/data/catalog.json");
 const curriculum = JSON.parse(fs.readFileSync(CURRICULUM_PATH, "utf8"));
 
 const loadData = (name) => JSON.parse(fs.readFileSync(path.join(ROOT, "optimizacion/data", name + ".json"), "utf8"));
+const miniLabs = loadData("mini-labs");
 const bank = new Map(loadData("ejercicios-bank").exercises.map((exercise) => [exercise.id, exercise]));
 const controlBank = new Map(loadData("controles").controls.map((control) => [control.code, control]));
 const projectBank = new Map(loadData("proyectos").projects.map((project) => [project.code, project]));
@@ -55,6 +56,7 @@ const modules = (curriculum.units || []).map((unit) => {
         alignment: cls.alignment,
         ...(cls.sequence ? { sequence: cls.sequence } : {}),
         ...(cls.extension ? { extension: cls.extension } : {}),
+        ...(miniLabs[cls.id] ? { miniLab: true } : {}),
         prerrequisitos: cls.prerrequisitos || [],
         ejercicioComprobacion: cls.ejercicioComprobacion,
         practica: `${practice.id} · ${practice.objetivo}`,

@@ -46,3 +46,26 @@ test("HiGHS resuelve PL y MILP reales y funciona con los paquetes cacheados", as
     await context.setOffline(false);
   }
 });
+
+test("El mini-lab aplica AST y distingue el caso visible de los adicionales", async ({ page, request }) => {
+  const runtime = await request.head("/vendor/pyodide/pyodide.js");
+  test.skip(!runtime.ok(), "Instala el runtime con npm run setup:offline.");
+  const labs = await (await request.get("/optimizacion/data/mini-labs.json")).json();
+
+  await page.goto("/#opt-o2-1");
+  const lab = page.locator("[data-opt-mini-lab]");
+  await lab.getByRole("button", { name: "Empezar práctica" }).click();
+  const editor = lab.getByRole("textbox", { name: "Código del mini-lab" });
+  const check = lab.getByRole("button", { name: "Comprobar código" });
+  const status = lab.getByRole("status");
+
+  await editor.fill("import sys\ndef resolver(vertices, A, b, c):\n    return 28");
+  await check.click();
+  await expect(status).toContainText("argumentos recibidos", { timeout: 15000 });
+  await editor.fill("def resolver(vertices, A, b, c):\n    return 28");
+  await check.click();
+  await expect(status).toHaveText("Caso visible: correcto. Casos adicionales: 0/2.");
+  await editor.fill(labs["O2-1"].solution);
+  await check.click();
+  await expect(status).toHaveText("Caso visible: correcto. Casos adicionales: 2/2.");
+});

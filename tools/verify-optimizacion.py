@@ -303,6 +303,21 @@ def verify(item):
     return True
 
 
+def verify_minilabs():
+    verified = 0
+    for code, lab in load("mini-labs").items():
+        try:
+            scope = {}
+            exec(compile(lab["solution"], f"mini-lab/{code}", "exec"), scope)
+            for case in lab["visible"] + lab["hidden"]:
+                if not equal(scope["resolver"](*case["args"]), case["expected"]):
+                    raise ValueError(f"la solución de referencia discrepa en {case}")
+                verified += 1
+        except (KeyError, TypeError, ValueError) as error:
+            raise ValueError(f"{code}: {error}") from error
+    return verified
+
+
 def main():
     items = load("ejercicios-bank")["exercises"]
     items += [q for ctrl in load("controles")["controls"] for group in ctrl["versions"].values() for q in group]
@@ -326,6 +341,7 @@ def main():
                     sequences += 1
                 except (KeyError, TypeError, ValueError) as error:
                     errors.append(f"{lesson['code']}/{stage}: {error}")
+    print(f"Mini-labs: {verify_minilabs()} casos visibles y adicionales verificados.")
     print(f"Secuencias didácticas: {sequences} ejemplos verificados.")
     print(f"Verificación de Optimización: {automated}/{len(items)} automatizados · {manual} revisión manual.")
     for error in errors:

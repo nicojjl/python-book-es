@@ -1082,6 +1082,7 @@
               "answer": "Porque una tercera restricción puede violarse aunque ambas fronteras se cumplan."
             }
           },
+          "miniLab": true,
           "prerrequisitos": [
             "O1-3"
           ],
@@ -1574,6 +1575,7 @@
               "answer": "Aumentar más x_1 haría negativa la primera holgura, aunque la segunda todavía admitiera aumento."
             }
           },
+          "miniLab": true,
           "prerrequisitos": [
             "O2-3"
           ],
@@ -1887,6 +1889,7 @@
               "answer": "Las fracciones sobrantes de presupuesto no compran fracciones de equipo. Otra mezcla puede usar mejor la capacidad total."
             }
           },
+          "miniLab": true,
           "prerrequisitos": [
             "O3-2"
           ],
@@ -2473,6 +2476,7 @@
             },
             "control": "C4"
           },
+          "miniLab": true,
           "prerrequisitos": [
             "O5-1"
           ],
@@ -2627,6 +2631,7 @@
               "answer": "Fijar deja un dominio de un solo valor. Quitar un valor puede dejar varias opciones y no autoriza elegir una por conveniencia."
             }
           },
+          "miniLab": true,
           "prerrequisitos": [
             "O5-2"
           ],
@@ -3144,6 +3149,7 @@
               "answer": "El flujo debe llegar a cada destino y puede quedar bloqueado por arcos ausentes o saturados."
             }
           },
+          "miniLab": true,
           "prerrequisitos": [
             "O7-1"
           ],
@@ -3304,6 +3310,7 @@
               "answer": "Que no crea ni consume unidades. El total que entra es igual al que sale."
             }
           },
+          "miniLab": true,
           "prerrequisitos": [
             "O7-2"
           ],
@@ -3793,6 +3800,7 @@
             },
             "control": "C6"
           },
+          "miniLab": true,
           "prerrequisitos": [
             "O9-1"
           ],
@@ -3889,6 +3897,7 @@
               "answer": "El límite también bloquea un ciclo que use otros arcos dentro del mismo conjunto de nodos."
             }
           },
+          "miniLab": true,
           "prerrequisitos": [
             "O9-2"
           ],
@@ -4139,6 +4148,7 @@
             "criterion": "verifica los límites de ambos enlaces y cuantifica el incremento de costo",
             "assessment": "C7-B-2"
           },
+          "miniLab": true,
           "prerrequisitos": [
             "O11-1"
           ],

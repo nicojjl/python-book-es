@@ -438,6 +438,12 @@
             <p>${sequence.explanation.prompt}</p>
             <details><summary>Comparar con la explicación experta</summary><p>${sequence.explanation.answer}</p></details>
           </section>` : ""}
+        ${key === "ejerciciosAutonomos" && lesson.miniLab ? html`
+          <section class="opt-meta-card opt-block" data-opt-mini-lab>
+            <h2>Mini-lab de Python</h2>
+            <button type="button" class="code-btn" data-opt-mini-lab-open>Empezar práctica</button>
+            <p role="status" aria-live="polite"></p>
+          </section>` : ""}
         ${key === "ejerciciosAutonomos" && lesson.extension ? html`
           <section class="opt-meta-card opt-block" data-opt-section="extension">
             <h2>${lesson.extension.title}</h2>
