@@ -194,6 +194,7 @@ test("Cada clase de Optimización tiene cierre y distingue fórmulas de Python",
   for (const { id, title } of catalog.modules.flatMap(({ lessons }) => lessons)) {
     await page.evaluate((id) => { location.hash = id; }, id);
     await expect(page.locator("#chapter-article h1")).toHaveText(title);
+    await expect(page.getByRole("region", { name: "Introducción" })).toBeVisible();
     const summary = page.locator(".opt-block-resumen");
     await expect(summary.getByRole("heading", { name: "Resumen y cierre" })).toBeVisible();
     await expect(summary.locator(".opt-summary-list li").first()).toBeVisible();
@@ -222,4 +223,17 @@ test("Preparaciones, controles y certamen componen las fórmulas al mostrar las 
 
   await page.goto("/#opt-o0-2");
   await expect(page.locator(".opt-notation-list code")).toHaveText("sum(c[i] * x[i] for i in range(n))");
+});
+
+test("Reproducir avanza y permite volver a ver la animación con movimiento reducido", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/#opt-o0-1");
+  const animation = page.locator("#opt-o0-1-anim");
+  await expect(page.getByRole("region", { name: "Introducción" })).toContainText("Cada ecuación");
+  await animation.getByLabel("Velocidad").selectOption("2");
+  await animation.getByRole("button", { name: /Reproducir/ }).click();
+  await expect(animation.locator(".stepper-status")).toContainText("Paso 3 de 3");
+  await animation.getByRole("button", { name: /Reproducir/ }).click();
+  await expect(animation.locator(".stepper-status")).toContainText("Paso 1 de 3");
+  await expect(animation.locator(".stepper-status")).toContainText("Paso 3 de 3");
 });

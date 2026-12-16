@@ -144,6 +144,7 @@
   }
 
   PyBook.optLessonSpecs["opt-o9-1"] = {
+    introduccion: "Asignar a cada persona su tarea más rápida por separado puede generar conflictos. Mira la matriz completa y busca una combinación que respete exclusividad y reduzca el costo total.",
     layoutMode: "grafico",
     preguntaInicial: {
       prompt: "¿Por qué elegir la tarea más barata para cada persona por separado falla frente al óptimo global en una asignación 1 a 1?",
@@ -242,6 +243,7 @@
   }
 
   PyBook.optLessonSpecs["opt-o9-2"] = {
+    introduccion: "Cuando sobran tareas o personas, define quién debe quedar asignado y qué pares están permitidos. Esa regla determina cuáles sumas deben ser exactamente uno y cuáles pueden ser menores.",
     layoutMode: "modelamiento",
     preguntaInicial: {
       prompt: "¿Cómo adaptamos la asignación cuando hay más técnicos que tareas (matriz rectangular) y restricciones de habilidades requeridas?",

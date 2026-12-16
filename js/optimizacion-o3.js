@@ -228,6 +228,7 @@
   }
 
   PyBook.optLessonSpecs["opt-o3-1"] = {
+    introduccion: "El simplex hace con una tabla lo que el gráfico hace con vértices. Una variable de holgura mide el recurso sobrante. Al cambiar una variable básica por otra, el pivote describe el paso a un nuevo vértice.",
     layoutMode: "simplex",
     preguntaInicial: {
       prompt: "¿Cómo traduce el método Simplex cada vértice y arista de O2 en operaciones algebraicas sobre una tabla?",
@@ -361,6 +362,7 @@
   }
 
   PyBook.optLessonSpecs["opt-o3-2"] = {
+    introduccion: "Las reglas del simplex también funcionan con tres o más variables. Sigue qué variable entra, cuál limita el avance y cómo cambia la fila del objetivo. Esas señales permiten saber si continuar, detenerte o buscar una base inicial.",
     layoutMode: "simplex",
     preguntaInicial: {
       prompt: "¿Cómo escala el Simplex a 3 o más variables, cuándo se detiene exactamente y qué pasa si el origen no es factible?",

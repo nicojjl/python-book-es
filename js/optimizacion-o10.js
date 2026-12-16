@@ -130,6 +130,7 @@
   }
 
   PyBook.optLessonSpecs["opt-o10-1"] = {
+    introduccion: "Exigir una entrada y una salida por ciudad permite que aparezcan varios ciclos separados. Dibuja el recorrido que producen los arcos elegidos y comprueba si puedes visitar todas las ciudades en una vuelta.",
     layoutMode: "grafico",
     preguntaInicial: {
       prompt: "¿Por qué exigir exactamente una entrada y una salida por nodo no basta para garantizar un recorrido cerrado único en el Problema del Vendedor Viajero (TSP)?",
@@ -239,6 +240,7 @@
   }
 
   PyBook.optLessonSpecs["opt-o10-2"] = {
+    introduccion: "Una ruta válida te da un costo que puedes comparar. Para certificar que es óptima, estudia las cotas y las rutas que quedan por considerar. Las restricciones de subciclos ayudan a exigir un recorrido único.",
     layoutMode: "modelamiento",
     preguntaInicial: {
       prompt: "¿Cómo formulamos la eliminación de subciclos y qué separa encontrar una ruta válida de demostrar que es óptima?",

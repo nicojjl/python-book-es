@@ -137,6 +137,7 @@
   }
 
   PyBook.optLessonSpecs["opt-o12-1"] = {
+    introduccion: "Dos políticas sobre el mismo sistema pueden conducir a decisiones diferentes. Pon por escrito los supuestos y compara los modelos cuando cambien datos como demanda o capacidad.",
     layoutMode: "modelamiento",
     preguntaInicial: {
       prompt: "¿Cómo pasamos de un encargo con ruido y dos políticas posibles a elegir el método correcto y explicar cómo cambia el óptimo al variar demanda o capacidad?",
@@ -245,6 +246,7 @@
   }
 
   PyBook.optLessonSpecs["opt-o12-2"] = {
+    introduccion: "Al defender un modelo, explica qué representa cada variable, cómo comprobaste la solución y qué supuestos limitan tu conclusión. Practica reconstruir la decisión desde esos elementos.",
     layoutMode: "modelamiento",
     preguntaInicial: {
       prompt: "¿Cómo defender un modelo de optimización ante una revisión técnica sin quedarse solo en 'el computador dio este número'?",

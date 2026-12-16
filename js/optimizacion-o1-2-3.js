@@ -216,6 +216,7 @@
   }
 
   PyBook.optLessonSpecs["opt-o1-2"] = {
+    introduccion: "Un horario sin choques resuelve un problema de satisfacción. Si además quieres minimizar tiempos muertos, necesitas comparar horarios válidos. En un inventario, el stock final de hoy pasa a ser el inicial de mañana, así que conviene modelar los períodos juntos.",
     layoutMode: "modelamiento",
     preguntaInicial: {
       prompt: "¿En qué se diferencia buscar cualquier configuración válida (CSP) de elegir la trayectoria más económica a lo largo de varios períodos (COP)?",
@@ -501,6 +502,7 @@
   }
 
   PyBook.optLessonSpecs["opt-o1-3"] = {
+    introduccion: "Antes de comparar costos, comprueba si cada candidato cumple las reglas. Una solución puede ser mejor que sus vecinas y aun así quedar por debajo de otra solución lejana. Usa esta distinción para justificar qué puedes afirmar del resultado.",
     layoutMode: "estandar",
     preguntaInicial: {
       prompt: "¿Por qué una solución que parece mejor que todas sus vecinas (óptimo local) puede seguir lejos del óptimo global, y cómo detectar defectos en un enunciado antes de modelar?",

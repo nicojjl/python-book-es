@@ -214,6 +214,7 @@
     const decisions = new Map();
     const locked = (i) => Boolean(animation.steps[i].predict && !decisions.has(i));
     const motionOff = () => reducedMotion.matches || document.documentElement.hasAttribute("data-motion-off");
+    const playbackBlocked = () => motionOff() && !animation.allowStepPlayback;
     const button = (label, action) => {
       const node = text("button", label, "code-btn");
       node.type = "button";
@@ -251,11 +252,15 @@
 
     function togglePlayback() {
       if (timer) return pause();
-      if (motionOff() || locked(index) || index === animation.steps.length - 1) return;
+      if (playbackBlocked() || locked(index)) return;
+      if (index === animation.steps.length - 1) {
+        if (!animation.allowStepPlayback) return;
+        go(0);
+      }
       play.textContent = "Pausar";
       play.classList.add("stepper-playing");
       timer = setInterval(() => {
-        if (!root.isConnected || motionOff()) {
+        if (!root.isConnected || playbackBlocked()) {
           pause();
           syncControls();
           return;
@@ -279,7 +284,7 @@
       const last = index === animation.steps.length - 1;
       prev.disabled = index === 0;
       next.disabled = last || locked(index);
-      play.disabled = last || locked(index) || motionOff();
+      play.disabled = animation.steps.length < 2 || (last && !animation.allowStepPlayback) || locked(index) || playbackBlocked();
     }
 
     function draw() {

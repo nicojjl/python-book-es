@@ -147,6 +147,7 @@
   }
 
   PyBook.optLessonSpecs["opt-o8-1"] = {
+    introduccion: "Un envío puede pasar por un nodo intermedio. Comprueba el balance: en un nodo sin producción ni consumo, lo que entra debe ser igual a lo que sale. Después compara costos y capacidades a lo largo de la ruta.",
     layoutMode: "grafico",
     preguntaInicial: {
       prompt: "¿Por qué puede ser más barato o necesario enviar flujo a través de un nodo intermedio en lugar de usar un enlace directo?",
@@ -218,6 +219,7 @@
   }
 
   PyBook.optLessonSpecs["opt-o8-2"] = {
+    introduccion: "En una red telemática, varios enlaces pueden alimentar el mismo router. Formula el balance del tráfico en cada uno y revisa qué enlace limita el envío cuando la demanda aumenta.",
     layoutMode: "modelamiento",
     preguntaInicial: {
       prompt: "¿Cómo se modela el tráfico agregado en una red telemática con routers intermedios capacitados?",

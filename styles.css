@@ -4755,6 +4755,84 @@ body[data-course="optimizacion"] math[display="block"] {
   }
 }
 
+.opt-introduction,
+.opt-block-notacion {
+  padding: clamp(0.85rem, 2vw, 1.3rem);
+  border: 1px solid var(--border);
+  border-inline-start: 0.3rem solid var(--accent);
+  border-radius: 0.8rem;
+  background: var(--code-card-bg);
+}
+
+.opt-introduction h2,
+.opt-block-notacion h2 {
+  margin: 0 0 0.45rem;
+  padding: 0;
+  border: 0;
+}
+
+.opt-introduction p,
+.opt-block-notacion > p:not(.opt-review-kicker) {
+  margin: 0.35rem 0;
+  line-height: 1.55;
+}
+
+.opt-review-kicker {
+  margin: 0 0 0.25rem;
+  color: var(--accent);
+  font: 650 0.82em/1.4 system-ui, sans-serif;
+  text-transform: uppercase;
+}
+
+.opt-block-notacion .opt-formula-wrap,
+.opt-block-notacion .opt-notation-sheet {
+  margin-block: 0.65rem 0;
+  padding: 0.65rem 0.8rem;
+}
+
+.opt-matrix-review h3,
+.opt-matrix-review p {
+  margin: 0.2rem 0;
+}
+
+.opt-matrix-review p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.opt-matrix-parts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), max-content));
+  justify-content: center;
+  gap: 0.3rem 1.1rem;
+}
+
+.opt-matrix-parts figure {
+  margin: 0;
+  text-align: center;
+}
+
+.opt-matrix-parts figcaption {
+  font-size: 0.85em;
+}
+
+.opt-template-prep .opt-prep-ex-card {
+  padding: 0.75rem 0.9rem;
+  gap: 0.45rem;
+}
+
+.opt-template-prep .opt-prep-statement,
+.opt-template-prep .opt-prep-meta-note {
+  margin-block: 0.25rem;
+}
+
+.opt-template-prep .opt-prep-option {
+  padding-block: 0.35rem;
+}
+
 /* ==========================================================================
    Widgets interactivos del Módulo 2 (Listas)
    ========================================================================== */

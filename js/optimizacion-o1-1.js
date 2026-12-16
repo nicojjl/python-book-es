@@ -243,6 +243,7 @@
   }
 
   PyBook.optLessonSpecs["opt-o1-1"] = {
+    introduccion: "Un encargo suele mezclar decisiones, datos y reglas. Separa lo que puedes elegir de lo que la empresa ya fijó. Luego escribe cómo medirás una buena decisión y comprueba que cada regla se traduzca en una ecuación o desigualdad con unidades coherentes.",
     layoutMode: "modelamiento",
     preguntaInicial: {
       prompt: "¿Cuántas horas semanales conviene asignar a nodos GPU (x1) y a nodos FPGA (x2) en un clúster de laboratorio para maximizar el puntaje de cómputo sin exceder la energía ni el tiempo de calibración?",

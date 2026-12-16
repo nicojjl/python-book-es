@@ -175,6 +175,7 @@
   }
 
   PyBook.optLessonSpecs["opt-o7-1"] = {
+    introduccion: "Para distribuir desde varias bodegas, decide cuánto enviar por cada ruta. Sumar por origen comprueba la capacidad y sumar por destino comprueba que se cubra la demanda. La tabla de envíos te permite calcular el costo.",
     layoutMode: "grafico",
     preguntaInicial: {
       prompt: "¿Cómo modelamos una red de envíos entre orígenes y destinos, y cómo cambia el costo total al redistribuir flujos?",
@@ -284,6 +285,7 @@
   }
 
   PyBook.optLessonSpecs["opt-o7-2"] = {
+    introduccion: "Oferta y demanda pueden diferir, y ciertas rutas pueden estar cerradas. Distingue capacidad disponible, demanda obligatoria y rutas permitidas antes de escribir los balances.",
     layoutMode: "modelamiento",
     preguntaInicial: {
       prompt: "¿Qué ocurre cuando oferta y demanda no coinciden, hay rutas prohibidas o arcos con capacidad máxima, y cómo justificamos = vs. <= o >=?",

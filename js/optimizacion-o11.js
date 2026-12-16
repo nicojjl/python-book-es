@@ -193,6 +193,7 @@
   }
 
   PyBook.optLessonSpecs["opt-o11-1"] = {
+    introduccion: "El resultado computacional depende del modelo y de los datos que ingreses. Antes de aceptar un valor, lee el estado del solucionador y sustituye la solución en las restricciones y el objetivo.",
     layoutMode: "modelamiento",
     preguntaInicial: {
       prompt: "¿Cómo pasamos de los datos crudos a un modelo indexado en Python, interpretamos el estado del solucionador y verificamos la solución independientemente?",
@@ -267,6 +268,7 @@
   }
 
   PyBook.optLessonSpecs["opt-o11-2"] = {
+    introduccion: "Separa los datos, la construcción del modelo y la comprobación. En una red puedes verificar balances y capacidades con los flujos obtenidos, incluso si el programa se construyó mediante índices.",
     layoutMode: "modelamiento",
     preguntaInicial: {
       prompt: "¿Cómo auditamos soluciones computacionales en redes de transporte, transbordo y asignación antes de entregar una recomendación?",

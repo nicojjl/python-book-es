@@ -94,6 +94,23 @@
     `;
   }
 
+  function renderMatrixReview(html, { caption, matrices, compact }) {
+    return html`
+      <div class="opt-formula-wrap opt-matrix-review">
+        <h3>${caption}</h3>
+        <div class="opt-matrix-parts">
+          ${matrices.map(({ expression, label }) => html`
+            <figure>
+              <div class="opt-formula-block" data-opt-math="block">${expression}</div>
+              <figcaption>${label}</figcaption>
+            </figure>
+          `)}
+        </div>
+        <p>Sistema compacto <span data-opt-math>${compact}</span></p>
+      </div>
+    `;
+  }
+
   function renderNotationRows(html, notation) {
     return html`
       <div class="opt-notation-sheet" role="group" aria-label="${notation.caption}">
@@ -274,9 +291,11 @@
         const n = spec.notacion || {};
         return html`
           <section class="opt-meta-card opt-block opt-block-notacion ${layoutMode === "modelamiento" ? "opt-focus-primary" : ""}" data-opt-section="notacion">
+            <p class="opt-review-kicker">Repaso rápido</p>
             <h2>Notación y formulación</h2>
             ${n.summary ? html`<p>${n.summary}</p>` : ""}
-            ${n.rows?.length ? renderNotationRows(html, n) : renderFormulaBlock(html, n.formula, n.caption || "Modelo matemático")}
+            ${n.matrices ? renderMatrixReview(html, n) : n.rows?.length
+              ? renderNotationRows(html, n) : renderFormulaBlock(html, n.formula, n.caption || "Modelo matemático")}
             ${renderTranslationTable(html, n.translationRows)}
           </section>
         `;
@@ -392,7 +411,6 @@
           <div class="opt-lesson-badges">
             <span class="${categoryBadgeClass(lesson.category)}">${categoryLabel(lesson.category)}</span>
             <span class="opt-tag">${formatWeeks(lesson.weeks)}</span>
-            <span class="opt-tag">Diseño: ${layoutMode}</span>
             ${officialTags}
           </div>
           <h1>${lesson.title}</h1>
@@ -401,6 +419,12 @@
           </p>
         </header>
         <div class="opt-sections-flow">
+          ${spec.introduccion ? html`
+            <section class="opt-introduction" aria-label="Introducción">
+              <h2>Introducción</h2>
+              <p>${spec.introduccion}</p>
+            </section>
+          ` : ""}
           ${renderedSections}
         </div>
       </article>
@@ -600,6 +624,7 @@
     if (typeof PyBook.mountStepper === "function" && root.isConnected !== false) {
       PyBook.mountStepper(root, {
         eyebrow: "Optimización · Animación didáctica",
+        allowStepPlayback: true,
         ...animation,
       });
     }

@@ -214,6 +214,7 @@
   }
 
   PyBook.optLessonSpecs["opt-o5-1"] = {
+    introduccion: "Relajar la integridad permite calcular una cota para un problema entero. Si la solución es fraccionaria, divide el problema en dos regiones que sí cubran todas las decisiones enteras. Usa las cotas para decidir qué ramas merecen explorarse.",
     layoutMode: "grafico",
     preguntaInicial: {
       prompt: "¿Cómo garantiza el método de Ramificación y Acotamiento (Branch & Bound) el óptimo entero exacto sin enumerar todas las combinaciones?",
@@ -305,6 +306,7 @@
   }
 
   PyBook.optLessonSpecs["opt-o5-2"] = {
+    introduccion: "Encontrar una solución entera permite comparar, pero aún queda justificar por qué ninguna rama puede mejorarla. Recorre las cotas pendientes y compara cada una con la mejor solución factible conocida.",
     layoutMode: "estandar",
     preguntaInicial: {
       prompt: "¿Cómo justificamos matemáticamente que podar por cota no descarta nunca el óptimo global?",

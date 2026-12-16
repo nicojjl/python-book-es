@@ -402,6 +402,7 @@
   }
 
   PyBook.optLessonSpecs["opt-o2-1"] = {
+    introduccion: "Cada restricción dibuja una frontera y conserva un lado del plano. Superponer las restricciones deja la región factible. Al mover una recta que representa un valor constante del objetivo verás qué vértices pueden ser óptimos.",
     layoutMode: "grafico",
     preguntaInicial: {
       prompt: "¿Cómo encontramos gráficamente el plan óptimo de servidores de inferencia (x1) y entrenamiento (x2) y qué nos dice la holgura de cada restricción?",
@@ -610,6 +611,7 @@
   }
 
   PyBook.optLessonSpecs["opt-o2-2"] = {
+    introduccion: "Un gráfico puede mostrar una esquina óptima, una arista completa de óptimos o una región vacía. Si la región se prolonga, sigue la dirección en la que el objetivo mejora para saber si existe un valor óptimo finito.",
     layoutMode: "grafico",
     preguntaInicial: {
       prompt: "¿Qué ocurre geométricamente cuando un modelo PL no tiene un único vértice óptimo?",
@@ -752,6 +754,7 @@
   }
 
   PyBook.optLessonSpecs["opt-o2-3"] = {
+    introduccion: "Dos funciones objetivo sobre el mismo conjunto de puntos pueden tener comportamientos distintos. Compara lo que pasa al avanzar por una dirección que permanece factible y observa cuándo alejarte deja de ser conveniente.",
     layoutMode: "grafico",
     preguntaInicial: {
       prompt: "¿Si una región factible es no acotada, significa automáticamente que la función objetivo es no acotada?",

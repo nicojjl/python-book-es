@@ -273,6 +273,7 @@
   };
 
   PyBook.optLessonSpecs["opt-o0-1"] = {
+    introduccion: "Cada ecuación expresa una condición que los dos flujos deben cumplir. Para encontrar un reparto común, combina las filas hasta despejar un flujo y sustituye el resultado para hallar el otro. La matriz te permite seguir los coeficientes sin reescribir las incógnitas.",
     layoutMode: "estandar",
     preguntaInicial: {
       prompt: "En una red de enlaces de campus con dos rutas troncales (flujos x1 y x2 en Gbps), ¿cómo hallamos el reparto exacto que satura dos restricciones de tráfico y cómo lo escribimos en forma matricial Ax = b?",
@@ -281,8 +282,13 @@
     intuicion: "Cada ecuación lineal en dos variables representa una recta. Resolver un sistema 2×2 equivale geométricamente a encontrar el punto donde dos rectas se cruzan, y el pivoteo gaussiano automatiza esa búsqueda para sistemas de cualquier tamaño.",
     notacion: {
       summary: "Repaso corto de Sistemas lineales y Matrices: un sistema de m ecuaciones y n incógnitas se compacta como A x = b, donde A es m×n, x es n×1 y b es m×1.",
-      formula: "A = [[2, 1], [1, 2]], x = [[x1], [x2]], b = [[10], [8]]\nAx = b",
       caption: "Forma matricial del balance de tráfico",
+      matrices: [
+        { expression: "A = [[2, 1], [1, 2]]", label: "Matriz de coeficientes · 2 × 2" },
+        { expression: "x = [[x1], [x2]]", label: "Vector de flujos · 2 × 1" },
+        { expression: "b = [[10], [8]]", label: "Vector de capacidades · 2 × 1" },
+      ],
+      compact: "[[2, 1], [1, 2]] [[x1], [x2]] = [[10], [8]]",
     },
     ejemploResuelto: {
       statement: "Resolvemos el sistema 3×3 de flujo en nodos mediante pivoteo gaussiano: E1: x1 + x2 + x3 = 9, E2: 2x1 + x2 = 8, E3: x2 + 2x3 = 10.",
@@ -347,6 +353,7 @@
   };
 
   PyBook.optLessonSpecs["opt-o0-2"] = {
+    introduccion: "Un límite de capacidad permite muchos repartos. Dibuja primero la recta donde se agota el recurso y prueba un punto para identificar el lado permitido. Con esa misma idea puedes verificar un reparto en Python y calcular su costo.",
     layoutMode: "estandar",
     preguntaInicial: {
       prompt: "En la misma red de campus, ¿cómo verificamos geométricamente y en Python si un vector de tráfico x = (x1, x2) respeta un límite de capacidad 2x1 + x2 <= 10 y calculamos su costo acumulado ⟦∑_i c_i x_i⟧?",

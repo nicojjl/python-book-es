@@ -168,7 +168,7 @@ assert.ok(fullText().includes("Paso 2 de 4"));
 root.dispatchEvent({ type: "keydown", key: "ArrowLeft", target: root, preventDefault() {}, stopPropagation() {} });
 assert.ok(fullText().includes("Paso 1 de 4"));
 
-// Movimiento reducido deshabilita Reproducir
+// Optimización permite el avance explícito de estados discretos con movimiento reducido.
 reducedMotionFlag = true;
 const rootRM = makeNode("div");
 await sandbox.PyBook.optTemplates.mountOptStepper(rootRM, {
@@ -181,6 +181,7 @@ await sandbox.PyBook.optTemplates.mountOptStepper(rootRM, {
   ],
 });
 const playBtn = rootRM.querySelector(".stepper-play");
-assert.equal(playBtn.disabled, true, "Con prefers-reduced-motion el botón Reproducir debe quedar deshabilitado");
+assert.equal(playBtn.disabled, false, "El avance explícito debe estar disponible con movimiento reducido");
+assert.equal(playBtn.textContent, "Reproducir", "La reproducción debe esperar una acción del usuario");
 
 console.log("  ✅ Motor stepper adaptado: controles coherentes, teclado, velocidad, reduced-motion y explicación textual verificados");

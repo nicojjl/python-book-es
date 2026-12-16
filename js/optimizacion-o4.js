@@ -137,6 +137,7 @@
   }
 
   PyBook.optLessonSpecs["opt-o4-1"] = {
+    introduccion: "Una solución continua puede recomendar una fracción de un equipo. Cuando la decisión debe ser entera, revisa los puntos de la cuadrícula dentro de la región. Redondear puede mover el resultado fuera de ella.",
     layoutMode: "grafico",
     preguntaInicial: {
       prompt: "¿Cuándo debemos exigir variables continuas, enteras o binarias, y por qué no basta redondear la solución del Simplex?",
@@ -270,6 +271,7 @@
   }
 
   PyBook.optLessonSpecs["opt-o4-2"] = {
+    introduccion: "Una variable binaria representa una decisión como abrir o cerrar. Usa su valor para conectar la decisión con lo que puede operar, por ejemplo fijando el flujo máximo en cero cuando una sede está cerrada.",
     layoutMode: "modelamiento",
     preguntaInicial: {
       prompt: "¿Cómo expresamos decisiones de selección, exclusión, implicación, activación y capacidad al abrir instalaciones?",
@@ -376,6 +378,7 @@
   }
 
   PyBook.optLessonSpecs["opt-o4-3"] = {
+    introduccion: "En un calendario debes comprobar cobertura y descanso al mismo tiempo. Define una variable por persona y turno, y formula cada regla sobre el conjunto de decisiones que afecta. Así podrás explicar por qué un turno concreto es válido.",
     layoutMode: "modelamiento",
     preguntaInicial: {
       prompt: "¿Cómo combinamos variables binarias de turno y horas extra continuas en un modelo de asignación de personal?",
