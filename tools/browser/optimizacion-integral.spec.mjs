@@ -295,6 +295,8 @@ test("Optimización conserva el orden por intento y califica por ID de opción",
   const result = await page.evaluate(() => JSON.parse(localStorage.getItem("pybook_opt_controls_v1")).C1);
   expect(result.seed).toBe(seed);
   expect(result.answers[0].optionOrder).toEqual(order);
+  await page.getByText("Indicadores locales de la práctica").click();
+  await expect(page.locator("[data-opt-metrics] tbody tr").first()).toContainText("100%");
 
   await page.getByRole("button", { name: "Nuevo intento" }).click();
   expect(await getSeed()).not.toBe(seed);

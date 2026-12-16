@@ -304,10 +304,13 @@
               <a href="#opt-prep-${ctrl.code.toLowerCase()}" class="code-btn">Guía de preparación</a>
             </div>
             <div class="opt-prep-feedback" id="opt-ctrl-summary" hidden aria-live="polite"></div>
+            ${mode === "alternativas" && PyBook.optMetrics ? html`<details class="opt-module-card" data-opt-metrics></details>` : ""}
           </article>
         `
       );
 
+      const metricsPanel = els.article.querySelector("[data-opt-metrics]");
+      PyBook.optMetrics?.render(metricsPanel, ctrl.code, activeVersion, questions);
       els.article.querySelectorAll("[data-ctrl-ver]").forEach((btn) => {
         btn.addEventListener("click", () => {
           activeVersion = btn.getAttribute("data-ctrl-ver") || "A";
@@ -382,6 +385,10 @@
               : [`Obtuviste ${total}/100 (mínimo 50). Revisa las preguntas con crédito parcial o 0 pts en la Forma ${activeVersion === "A" ? "B" : "A"}.`],
         };
         saveControlResult(ctrl.code, resultObj);
+        if (mode === "alternativas" && PyBook.optMetrics && answers.every((answer) => answer.selectedId)) {
+          PyBook.optMetrics.record(ctrl.code, activeVersion, seed, criteria.map((criterion) => criterion.earned));
+          PyBook.optMetrics.render(metricsPanel, ctrl.code, activeVersion, questions);
+        }
 
         const summary = els.article.querySelector("#opt-ctrl-summary");
         if (summary) {
