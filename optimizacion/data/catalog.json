@@ -67,7 +67,7 @@
         "O1-2"
       ],
       "practices": [
-        "P-O1-2 (De CSP a COP en telecomunicaciones)"
+        "O1-FOR-01 · Distinguir entre CSP y COP y formular un modelo indexado de servidores."
       ],
       "evaluations": [
         "C1"
@@ -84,7 +84,7 @@
         "O1-1"
       ],
       "practices": [
-        "P-O1-1 (Descomposición de enunciados de ingeniería)"
+        "O1-CON-01 · Identificar errores de consistencia dimensional y balance multiperíodo."
       ],
       "evaluations": [
         "C1",
@@ -102,7 +102,7 @@
         "O1-3"
       ],
       "practices": [
-        "P-O1-3 (Exploración de paisaje objetivo)"
+        "O1-CAL-01 · Verificar el inventario final y costo total de un plan de 2 períodos."
       ],
       "evaluations": [
         "C1"
@@ -119,7 +119,7 @@
         "O1-2"
       ],
       "practices": [
-        "P-O1-2 (De CSP a COP en telecomunicaciones)"
+        "O1-FOR-01 · Distinguir entre CSP y COP y formular un modelo indexado de servidores."
       ],
       "evaluations": [
         "C1",
@@ -139,9 +139,9 @@
         "O2-3"
       ],
       "practices": [
-        "P-O2-1 (Modelamiento de capacidad en centro de datos)",
-        "P-O2-2 (Planificación energética/logística a 4 períodos)",
-        "P-O2-3 (Auditoría de modelos con datos incompletos)"
+        "O2-CAL-01 · Encontrar el óptimo gráfico evaluando vértices y detectando restricciones activas.",
+        "O2-FOR-01 · Identificar óptimos múltiples al comparar la pendiente de la función objetivo.",
+        "O2-CON-01 · Detectar el error de asumir que toda región no acotada implica óptimo infinito."
       ],
       "evaluations": [
         "C2",
@@ -160,8 +160,8 @@
         "O3-2"
       ],
       "practices": [
-        "P-O3-1 (Gráfico interactivo de semiplanos)",
-        "P-O3-2 (Diagnóstico de anomalías en 2D)"
+        "O3-CAL-01 · Ejecutar un pivoteo Simplex y leer la nueva solución básica factible.",
+        "O3-CON-01 · Detectar un error en la prueba de razón mínima del Simplex."
       ],
       "evaluations": [
         "C2",
@@ -182,9 +182,9 @@
         "O4-3"
       ],
       "practices": [
-        "P-O4-1 (Estandarización de modelos)",
-        "P-O4-2 (Traza paso a paso de tabla Simplex)",
-        "P-O4-3 (Dos Fases en Python/tabla)"
+        "O4-CAL-01 · Verificar por qué redondear el óptimo continuo falla frente al óptimo entero.",
+        "O4-CON-01 · Detectar el error de redondear el óptimo continuo en PLE y de omitir activación Big-M.",
+        "O4-FOR-01 · Formular restricciones lógicas de selección, exclusión e implicación con binarias."
       ],
       "evaluations": [
         "C4",
@@ -203,8 +203,8 @@
         "O5-2"
       ],
       "practices": [
-        "P-O5-1 (Valoración marginal de ancho de banda)",
-        "P-O5-2 (Informe de sensibilidad)"
+        "O5-FOR-01 · Especificar las restricciones de ramificación sobre una variable fraccionaria.",
+        "O5-CAL-01 · Determinar la cota de ramificación y justificar la poda final en un árbol."
       ],
       "evaluations": [
         "C4",
@@ -223,8 +223,8 @@
         "O6-2"
       ],
       "practices": [
-        "P-O6-1 (Selección de antenas con costo fijo)",
-        "P-O6-2 (Retícula entera vs. poliedro relajado)"
+        "O6-CON-01 · Identificar qué valores elimina la propagación ante una restricción AllDifferent.",
+        "O6-CAL-01 · Encontrar todas las soluciones factibles y optimizar un criterio de tiempo total."
       ],
       "evaluations": [
         "C5",
@@ -243,8 +243,8 @@
         "O7-2"
       ],
       "practices": [
-        "P-O7-1 (Trazador de árbol B&B)",
-        "P-O7-2 (Análisis de gap en instancias medianas)"
+        "O7-CAL-01 · Calcular el costo total de una asignación de transporte con ruta prohibida.",
+        "O7-FOR-01 · Formular transporte con capacidad máxima por arco y ruta prohibida."
       ],
       "evaluations": [
         "C6",
@@ -263,8 +263,8 @@
         "O8-2"
       ],
       "practices": [
-        "P-O8-1 (Propagador de horarios en Python)",
-        "P-O8-2 (Implementación de AC-3 + búsqueda)"
+        "O8-CON-01 · Detectar un error en la ecuación de conservación de flujo en un nodo de transbordo.",
+        "O8-CAL-01 · Decidir si conviene usar un hub de transbordo frente al enlace directo."
       ],
       "evaluations": [
         "C6",
@@ -283,8 +283,8 @@
         "O9-2"
       ],
       "practices": [
-        "P-O9-1 (Tabla de transporte logística)",
-        "P-O9-2 (Red logística con centros de transbordo)"
+        "O9-FOR-01 · Formular un problema de asignación rectangular (4 técnicos, 3 tareas).",
+        "O9-CAL-01 · Resolver una asignación 3x3 con una tarea incompatible."
       ],
       "evaluations": [
         "C6",
@@ -303,8 +303,8 @@
         "O10-2"
       ],
       "practices": [
-        "P-O10-1 (Asignación de tareas a microservicios)",
-        "P-O10-2 (Ruteo de reparto urbano sin subtours)"
+        "O10-CON-01 · Explicar por qué las restricciones de grado no bastan en el TSP.",
+        "O10-FOR-01 · Escribir la restricción DFJ de eliminación de subciclos para un subconjunto S."
       ],
       "evaluations": [
         "C7",
@@ -323,8 +323,8 @@
         "O11-2"
       ],
       "practices": [
-        "P-O11-1 (Solver Python en navegador)",
-        "P-O11-2 (Comparativa exacta vs. heurística)"
+        "O11-FOR-01 · Convertir una restricción >= al formato matricial A_ub x <= b_ub de scipy.optimize.",
+        "O11-CAL-01 · Verificar independientemente la solución devuelta por un solver contra el modelo original."
       ],
       "evaluations": [
         "C7",
@@ -364,8 +364,11 @@
             "MAT061: matrices y sistemas lineales"
           ],
           "ejercicioComprobacion": "ej-opt-o0-1",
-          "practica": "P-O0-1 (Ayudantía 1: pivoteo en Python)",
-          "evaluacion": "Diagnóstico O0 (formativo)"
+          "practica": "O0-CAL-01 · Calcular la intersección de dos rectas frontera y evaluar una función lineal.",
+          "practiceId": "O0-CAL-01",
+          "practiceRoute": "opt-o0-prep",
+          "evaluacion": "Formativa",
+          "assessmentIds": []
         },
         {
           "id": "opt-o0-2",
@@ -387,8 +390,11 @@
             "O0-1"
           ],
           "ejercicioComprobacion": "ej-opt-o0-2",
-          "practica": "P-O0-2 (Taller Python: verificador de restricciones)",
-          "evaluacion": "Diagnóstico O0 (formativo)"
+          "practica": "O0-FOR-01 · Expresar geométricamente una restricción de ancho de banda compartido.",
+          "practiceId": "O0-FOR-01",
+          "practiceRoute": "opt-o0-prep",
+          "evaluacion": "Formativa",
+          "assessmentIds": []
         }
       ]
     },
@@ -424,8 +430,14 @@
             "O0-2"
           ],
           "ejercicioComprobacion": "ej-opt-o1-1",
-          "practica": "P-O1-1 (Descomposición de enunciados de ingeniería)",
-          "evaluacion": "C1, P1"
+          "practica": "O1-CON-01 · Identificar errores de consistencia dimensional y balance multiperíodo.",
+          "practiceId": "O1-CON-01",
+          "practiceRoute": "opt-o1-prep",
+          "evaluacion": "C1, C2",
+          "assessmentIds": [
+            "C1",
+            "C2"
+          ]
         },
         {
           "id": "opt-o1-2",
@@ -449,8 +461,14 @@
             "O1-1"
           ],
           "ejercicioComprobacion": "ej-opt-o1-2",
-          "practica": "P-O1-2 (De CSP a COP en telecomunicaciones)",
-          "evaluacion": "C1"
+          "practica": "O1-FOR-01 · Distinguir entre CSP y COP y formular un modelo indexado de servidores.",
+          "practiceId": "O1-FOR-01",
+          "practiceRoute": "opt-o1-prep",
+          "evaluacion": "C1, C2",
+          "assessmentIds": [
+            "C1",
+            "C2"
+          ]
         },
         {
           "id": "opt-o1-3",
@@ -473,8 +491,14 @@
             "O1-1"
           ],
           "ejercicioComprobacion": "ej-opt-o1-3",
-          "practica": "P-O1-3 (Exploración de paisaje objetivo)",
-          "evaluacion": "C1"
+          "practica": "O1-CAL-01 · Verificar el inventario final y costo total de un plan de 2 períodos.",
+          "practiceId": "O1-CAL-01",
+          "practiceRoute": "opt-o1-prep",
+          "evaluacion": "C1, C2",
+          "assessmentIds": [
+            "C1",
+            "C2"
+          ]
         }
       ]
     },
@@ -509,8 +533,14 @@
             "O1-3"
           ],
           "ejercicioComprobacion": "ej-opt-o2-1",
-          "practica": "P-O2-1 (Modelamiento de capacidad en centro de datos)",
-          "evaluacion": "C1, P1"
+          "practica": "O2-CAL-01 · Encontrar el óptimo gráfico evaluando vértices y detectando restricciones activas.",
+          "practiceId": "O2-CAL-01",
+          "practiceRoute": "opt-o2-prep",
+          "evaluacion": "C2, C3",
+          "assessmentIds": [
+            "C2",
+            "C3"
+          ]
         },
         {
           "id": "opt-o2-2",
@@ -533,8 +563,14 @@
             "O2-1"
           ],
           "ejercicioComprobacion": "ej-opt-o2-2",
-          "practica": "P-O2-2 (Planificación energética/logística a 4 períodos)",
-          "evaluacion": "C1, P1"
+          "practica": "O2-FOR-01 · Identificar óptimos múltiples al comparar la pendiente de la función objetivo.",
+          "practiceId": "O2-FOR-01",
+          "practiceRoute": "opt-o2-prep",
+          "evaluacion": "C2, C3",
+          "assessmentIds": [
+            "C2",
+            "C3"
+          ]
         },
         {
           "id": "opt-o2-3",
@@ -557,8 +593,14 @@
             "O2-2"
           ],
           "ejercicioComprobacion": "ej-opt-o2-3",
-          "practica": "P-O2-3 (Auditoría de modelos con datos incompletos)",
-          "evaluacion": "C1, P1"
+          "practica": "O2-CON-01 · Detectar el error de asumir que toda región no acotada implica óptimo infinito.",
+          "practiceId": "O2-CON-01",
+          "practiceRoute": "opt-o2-prep",
+          "evaluacion": "C2, C3",
+          "assessmentIds": [
+            "C2",
+            "C3"
+          ]
         }
       ]
     },
@@ -593,8 +635,13 @@
             "O2-3"
           ],
           "ejercicioComprobacion": "ej-opt-o3-1",
-          "practica": "P-O3-1 (Gráfico interactivo de semiplanos)",
-          "evaluacion": "C2, P1"
+          "practica": "O3-CAL-01 · Ejecutar un pivoteo Simplex y leer la nueva solución básica factible.",
+          "practiceId": "O3-CAL-01",
+          "practiceRoute": "opt-o3-prep",
+          "evaluacion": "C3",
+          "assessmentIds": [
+            "C3"
+          ]
         },
         {
           "id": "opt-o3-2",
@@ -617,8 +664,13 @@
             "O3-1"
           ],
           "ejercicioComprobacion": "ej-opt-o3-2",
-          "practica": "P-O3-2 (Diagnóstico de anomalías en 2D)",
-          "evaluacion": "C2"
+          "practica": "O3-CON-01 · Detectar un error en la prueba de razón mínima del Simplex.",
+          "practiceId": "O3-CON-01",
+          "practiceRoute": "opt-o3-prep",
+          "evaluacion": "C3",
+          "assessmentIds": [
+            "C3"
+          ]
         }
       ]
     },
@@ -655,8 +707,14 @@
             "O3-2"
           ],
           "ejercicioComprobacion": "ej-opt-o4-1",
-          "practica": "P-O4-1 (Estandarización de modelos)",
-          "evaluacion": "C2, P1"
+          "practica": "O4-CAL-01 · Verificar por qué redondear el óptimo continuo falla frente al óptimo entero.",
+          "practiceId": "O4-CAL-01",
+          "practiceRoute": "opt-o4-prep",
+          "evaluacion": "C4, C5",
+          "assessmentIds": [
+            "C4",
+            "C5"
+          ]
         },
         {
           "id": "opt-o4-2",
@@ -680,8 +738,14 @@
             "O4-1"
           ],
           "ejercicioComprobacion": "ej-opt-o4-2",
-          "practica": "P-O4-2 (Traza paso a paso de tabla Simplex)",
-          "evaluacion": "C2, C3, P1"
+          "practica": "O4-CON-01 · Detectar el error de redondear el óptimo continuo en PLE y de omitir activación Big-M.",
+          "practiceId": "O4-CON-01",
+          "practiceRoute": "opt-o4-prep",
+          "evaluacion": "C4, C5",
+          "assessmentIds": [
+            "C4",
+            "C5"
+          ]
         },
         {
           "id": "opt-o4-3",
@@ -705,8 +769,14 @@
             "O4-2"
           ],
           "ejercicioComprobacion": "ej-opt-o4-3",
-          "practica": "P-O4-3 (Dos Fases en Python/tabla)",
-          "evaluacion": "C3, P1"
+          "practica": "O4-FOR-01 · Formular restricciones lógicas de selección, exclusión e implicación con binarias.",
+          "practiceId": "O4-FOR-01",
+          "practiceRoute": "opt-o4-prep",
+          "evaluacion": "C4, C5",
+          "assessmentIds": [
+            "C4",
+            "C5"
+          ]
         }
       ]
     },
@@ -741,8 +811,13 @@
             "O4-3"
           ],
           "ejercicioComprobacion": "ej-opt-o5-1",
-          "practica": "P-O5-1 (Valoración marginal de ancho de banda)",
-          "evaluacion": "C3 (bono / extensión), P1"
+          "practica": "O5-FOR-01 · Especificar las restricciones de ramificación sobre una variable fraccionaria.",
+          "practiceId": "O5-FOR-01",
+          "practiceRoute": "opt-o5-prep",
+          "evaluacion": "C4",
+          "assessmentIds": [
+            "C4"
+          ]
         },
         {
           "id": "opt-o5-2",
@@ -765,8 +840,13 @@
             "O5-1"
           ],
           "ejercicioComprobacion": "ej-opt-o5-2",
-          "practica": "P-O5-2 (Informe de sensibilidad)",
-          "evaluacion": "P1"
+          "practica": "O5-CAL-01 · Determinar la cota de ramificación y justificar la poda final en un árbol.",
+          "practiceId": "O5-CAL-01",
+          "practiceRoute": "opt-o5-prep",
+          "evaluacion": "C4",
+          "assessmentIds": [
+            "C4"
+          ]
         }
       ]
     },
@@ -801,8 +881,13 @@
             "O5-2"
           ],
           "ejercicioComprobacion": "ej-opt-o6-1",
-          "practica": "P-O6-1 (Selección de antenas con costo fijo)",
-          "evaluacion": "C4, P2"
+          "practica": "O6-CON-01 · Identificar qué valores elimina la propagación ante una restricción AllDifferent.",
+          "practiceId": "O6-CON-01",
+          "practiceRoute": "opt-o6-prep",
+          "evaluacion": "C5",
+          "assessmentIds": [
+            "C5"
+          ]
         },
         {
           "id": "opt-o6-2",
@@ -825,8 +910,13 @@
             "O6-1"
           ],
           "ejercicioComprobacion": "ej-opt-o6-2",
-          "practica": "P-O6-2 (Retícula entera vs. poliedro relajado)",
-          "evaluacion": "C4, P2"
+          "practica": "O6-CAL-01 · Encontrar todas las soluciones factibles y optimizar un criterio de tiempo total.",
+          "practiceId": "O6-CAL-01",
+          "practiceRoute": "opt-o6-prep",
+          "evaluacion": "C5",
+          "assessmentIds": [
+            "C5"
+          ]
         }
       ]
     },
@@ -863,8 +953,14 @@
             "O6-2"
           ],
           "ejercicioComprobacion": "ej-opt-o7-1",
-          "practica": "P-O7-1 (Trazador de árbol B&B)",
-          "evaluacion": "C4, P2"
+          "practica": "O7-CAL-01 · Calcular el costo total de una asignación de transporte con ruta prohibida.",
+          "practiceId": "O7-CAL-01",
+          "practiceRoute": "opt-o7-prep",
+          "evaluacion": "C5, C6",
+          "assessmentIds": [
+            "C5",
+            "C6"
+          ]
         },
         {
           "id": "opt-o7-2",
@@ -888,8 +984,14 @@
             "O7-1"
           ],
           "ejercicioComprobacion": "ej-opt-o7-2",
-          "practica": "P-O7-2 (Análisis de gap en instancias medianas)",
-          "evaluacion": "C4, P2"
+          "practica": "O7-FOR-01 · Formular transporte con capacidad máxima por arco y ruta prohibida.",
+          "practiceId": "O7-FOR-01",
+          "practiceRoute": "opt-o7-prep",
+          "evaluacion": "C5, C6",
+          "assessmentIds": [
+            "C5",
+            "C6"
+          ]
         }
       ]
     },
@@ -924,8 +1026,13 @@
             "O7-2"
           ],
           "ejercicioComprobacion": "ej-opt-o8-1",
-          "practica": "P-O8-1 (Propagador de horarios en Python)",
-          "evaluacion": "C5, P2"
+          "practica": "O8-CON-01 · Detectar un error en la ecuación de conservación de flujo en un nodo de transbordo.",
+          "practiceId": "O8-CON-01",
+          "practiceRoute": "opt-o8-prep",
+          "evaluacion": "C6",
+          "assessmentIds": [
+            "C6"
+          ]
         },
         {
           "id": "opt-o8-2",
@@ -948,8 +1055,13 @@
             "O8-1"
           ],
           "ejercicioComprobacion": "ej-opt-o8-2",
-          "practica": "P-O8-2 (Implementación de AC-3 + búsqueda)",
-          "evaluacion": "C5, P2"
+          "practica": "O8-CAL-01 · Decidir si conviene usar un hub de transbordo frente al enlace directo.",
+          "practiceId": "O8-CAL-01",
+          "practiceRoute": "opt-o8-prep",
+          "evaluacion": "C6",
+          "assessmentIds": [
+            "C6"
+          ]
         }
       ]
     },
@@ -986,8 +1098,13 @@
             "O8-2"
           ],
           "ejercicioComprobacion": "ej-opt-o9-1",
-          "practica": "P-O9-1 (Tabla de transporte logística)",
-          "evaluacion": "C6, P3"
+          "practica": "O9-FOR-01 · Formular un problema de asignación rectangular (4 técnicos, 3 tareas).",
+          "practiceId": "O9-FOR-01",
+          "practiceRoute": "opt-o9-prep",
+          "evaluacion": "C6",
+          "assessmentIds": [
+            "C6"
+          ]
         },
         {
           "id": "opt-o9-2",
@@ -1011,8 +1128,13 @@
             "O9-1"
           ],
           "ejercicioComprobacion": "ej-opt-o9-2",
-          "practica": "P-O9-2 (Red logística con centros de transbordo)",
-          "evaluacion": "C6, P3"
+          "practica": "O9-CAL-01 · Resolver una asignación 3x3 con una tarea incompatible.",
+          "practiceId": "O9-CAL-01",
+          "practiceRoute": "opt-o9-prep",
+          "evaluacion": "C6",
+          "assessmentIds": [
+            "C6"
+          ]
         }
       ]
     },
@@ -1047,8 +1169,13 @@
             "O9-2"
           ],
           "ejercicioComprobacion": "ej-opt-o10-1",
-          "practica": "P-O10-1 (Asignación de tareas a microservicios)",
-          "evaluacion": "C6, P3"
+          "practica": "O10-CON-01 · Explicar por qué las restricciones de grado no bastan en el TSP.",
+          "practiceId": "O10-CON-01",
+          "practiceRoute": "opt-o10-prep",
+          "evaluacion": "C7",
+          "assessmentIds": [
+            "C7"
+          ]
         },
         {
           "id": "opt-o10-2",
@@ -1071,8 +1198,13 @@
             "O10-1"
           ],
           "ejercicioComprobacion": "ej-opt-o10-2",
-          "practica": "P-O10-2 (Ruteo de reparto urbano sin subtours)",
-          "evaluacion": "C7, P3"
+          "practica": "O10-FOR-01 · Escribir la restricción DFJ de eliminación de subciclos para un subconjunto S.",
+          "practiceId": "O10-FOR-01",
+          "practiceRoute": "opt-o10-prep",
+          "evaluacion": "C7",
+          "assessmentIds": [
+            "C7"
+          ]
         }
       ]
     },
@@ -1107,8 +1239,11 @@
             "O10-2"
           ],
           "ejercicioComprobacion": "ej-opt-o11-1",
-          "practica": "P-O11-1 (Solver Python en navegador)",
-          "evaluacion": "C7, P3"
+          "practica": "O11-FOR-01 · Convertir una restricción >= al formato matricial A_ub x <= b_ub de scipy.optimize.",
+          "practiceId": "O11-FOR-01",
+          "practiceRoute": "opt-o11-prep",
+          "evaluacion": "Formativa",
+          "assessmentIds": []
         },
         {
           "id": "opt-o11-2",
@@ -1131,8 +1266,11 @@
             "O11-1"
           ],
           "ejercicioComprobacion": "ej-opt-o11-2",
-          "practica": "P-O11-2 (Comparativa exacta vs. heurística)",
-          "evaluacion": "C7, P3"
+          "practica": "O11-CAL-01 · Verificar independientemente la solución devuelta por un solver contra el modelo original.",
+          "practiceId": "O11-CAL-01",
+          "practiceRoute": "opt-o11-prep",
+          "evaluacion": "Formativa",
+          "assessmentIds": []
         }
       ]
     },
@@ -1167,8 +1305,13 @@
             "O11-2"
           ],
           "ejercicioComprobacion": "ej-opt-o12-1",
-          "practica": "P-O12-1 (Explorador de descenso de gradiente)",
-          "evaluacion": "Formativa / extensión"
+          "practica": "O12-CAL-01 · Evaluar el impacto de variar demanda y capacidad sobre el óptimo y las holguras.",
+          "practiceId": "O12-CAL-01",
+          "practiceRoute": "opt-o12-prep",
+          "evaluacion": "C7",
+          "assessmentIds": [
+            "C7"
+          ]
         },
         {
           "id": "opt-o12-2",
@@ -1190,8 +1333,13 @@
             "O12-1"
           ],
           "ejercicioComprobacion": "ej-opt-o12-2",
-          "practica": "P-O12-2 (2-opt en instancias de 20+ nodos)",
-          "evaluacion": "P3 (sección comparativa)"
+          "practica": "O12-FOR-01 · Elegir el método adecuado y defender los límites de la conclusión ante dos políticas.",
+          "practiceId": "O12-FOR-01",
+          "practiceRoute": "opt-o12-prep",
+          "evaluacion": "C7",
+          "assessmentIds": [
+            "C7"
+          ]
         }
       ]
     }
@@ -1219,6 +1367,7 @@
       "shortTitle": "C2 · Semana 5",
       "week": 5,
       "units": [
+        "O1",
         "O2"
       ],
       "officialIds": [],
@@ -1233,6 +1382,7 @@
       "shortTitle": "C3 · Semana 7",
       "week": 7,
       "units": [
+        "O2",
         "O3"
       ],
       "officialIds": [],
@@ -1262,6 +1412,7 @@
       "shortTitle": "C5 · Semana 11",
       "week": 11,
       "units": [
+        "O4",
         "O6",
         "O7"
       ],
@@ -1277,6 +1428,7 @@
       "shortTitle": "C6 · Semana 13",
       "week": 13,
       "units": [
+        "O7",
         "O8",
         "O9"
       ],
@@ -1293,7 +1445,6 @@
       "week": 17,
       "units": [
         "O10",
-        "O11",
         "O12"
       ],
       "officialIds": [],
@@ -1306,36 +1457,63 @@
       "id": "opt-p1",
       "code": "P1",
       "groupId": "opt-proyectos",
-      "title": "P1 · undefined",
+      "title": "P1 · Plan de producción e inventario multiperíodo (PL)",
       "shortTitle": "P1 · Semana 7",
       "week": 7,
-      "units": [],
+      "units": [
+        "O1",
+        "O2"
+      ],
       "officialIds": [],
-      "deliverables": [],
+      "deliverables": [
+        "Documento breve con formulación matemática indexada (conjuntos, parámetros, variables, objetivo y restricciones).",
+        "Script reproducible en Python (scipy.optimize.linprog con method='highs') que lea el CSV/JSON.",
+        "Tabla de plan óptimo semanal (producción regular, extra, inventario y holguras de máquina).",
+        "Memo ejecutivo de 1 página explicando en qué semanas conviene adelantar producción."
+      ],
       "type": "proyecto"
     },
     {
       "id": "opt-p2",
       "code": "P2",
       "groupId": "opt-proyectos",
-      "title": "P2 · undefined",
+      "title": "P2 · Distribución de recursos en red de transporte y transbordo",
       "shortTitle": "P2 · Semana 11",
       "week": 11,
-      "units": [],
+      "units": [
+        "O7",
+        "O8"
+      ],
       "officialIds": [],
-      "deliverables": [],
+      "deliverables": [
+        "Diagrama de red dirigido indicando ofertas, demandas, capacidades y arcos prohibidos.",
+        "Script Python que cargue los arcos activos desde CSV y resuelva con linprog.",
+        "Tabla de verificación nodo por nodo (flujo entrante, saliente y balance = b_k).",
+        "Recomendación operativa sobre saturación de enlaces y rol de H1 y H2."
+      ],
       "type": "proyecto"
     },
     {
       "id": "opt-p3",
       "code": "P3",
       "groupId": "opt-proyectos",
-      "title": "P3 · undefined",
+      "title": "P3 · Planificación de servicios técnicos (MILP, asignación y rutas)",
       "shortTitle": "P3 · Semana 17",
       "week": 17,
-      "units": [],
+      "units": [
+        "O4",
+        "O9",
+        "O10",
+        "O11",
+        "O12"
+      ],
       "officialIds": [],
-      "deliverables": [],
+      "deliverables": [
+        "Formulación MILP completa (binarias de turno y_k, asignación x_{kj} y arcos de ruta z_{ij} con DFJ/MTZ).",
+        "Script en Python (scipy.optimize.milp) que resuelva el problema combinado.",
+        "Verificación independiente de habilidades, activación x_{kj} <= y_k y ausencia de subciclos.",
+        "Defensa técnica estructurada en los 4 pilares (dominio, restricciones, método y límites)."
+      ],
       "type": "proyecto"
     }
   ]

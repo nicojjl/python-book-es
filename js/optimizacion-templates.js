@@ -408,6 +408,7 @@
                 </li>
               `)}
             </ul>
+            ${lesson.practiceRoute ? html`<p><a href="#${lesson.practiceRoute}">Practicar · ${lesson.practica}</a></p>` : ""}
             ${spec.cierre ? html`<p class="opt-cierre-note"><strong>Cierre</strong> ${spec.cierre.replace(/^Cierre:\s*/i, "")}</p>` : ""}
             ${spec.nextLesson ? html`<p><a href="#${spec.nextLesson.id}" class="code-btn opt-primary-btn opt-continue">✓ Marcar completada y continuar <span aria-hidden="true">→</span></a></p>` : ""}
           </section>
