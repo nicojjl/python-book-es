@@ -583,6 +583,111 @@
             "criterion": "comprueba los cuatro vértices y el valor objetivo en cada uno",
             "assessment": "C2-A-2"
           },
+          "sequence": {
+            "full": {
+              "statement": "Dos servicios tienen aportes 4 y 3. Restricciones: 2x_1+x_2<=8 y x_1+x_2<=5.",
+              "prompt": "Resta las ecuaciones activas: x_1=3 y x_2=2. Los ejes dan (4,0) y (0,5), con valores 16 y 15.",
+              "answer": "El cruce (3,2) maximiza con 18.",
+              "verificacion": {
+                "metodo": "pl",
+                "parametros": {
+                  "c": [
+                    4,
+                    3
+                  ],
+                  "a": [
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "b": [
+                    8,
+                    5
+                  ],
+                  "sense": "max",
+                  "integer": []
+                },
+                "resultado": {
+                  "z": 18
+                }
+              }
+            },
+            "guided": {
+              "statement": "Aumenta los límites a 9 y 6.",
+              "prompt": "Completa el cruce restando ecuaciones y compáralo con ambos ejes.",
+              "answer": "El máximo es 21 en (3,3).",
+              "verificacion": {
+                "metodo": "pl",
+                "parametros": {
+                  "c": [
+                    4,
+                    3
+                  ],
+                  "a": [
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "b": [
+                    9,
+                    6
+                  ],
+                  "sense": "max",
+                  "integer": []
+                },
+                "resultado": {
+                  "z": 21
+                }
+              }
+            },
+            "new": {
+              "statement": "Una tercera planta tiene límites 10 y 7.",
+              "prompt": "Determina el plan óptimo y comprueba las dos cotas.",
+              "answer": "El máximo es 24 en (3,4).",
+              "verificacion": {
+                "metodo": "pl",
+                "parametros": {
+                  "c": [
+                    4,
+                    3
+                  ],
+                  "a": [
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "b": [
+                    10,
+                    7
+                  ],
+                  "sense": "max",
+                  "integer": []
+                },
+                "resultado": {
+                  "z": 24
+                }
+              }
+            },
+            "explanation": {
+              "prompt": "¿Por qué el cruce de dos fronteras puede descartarse?",
+              "answer": "Porque una tercera restricción puede violarse aunque ambas fronteras se cumplan."
+            }
+          },
           "prerrequisitos": [
             "O1-3"
           ],
@@ -619,6 +724,147 @@
             "action": "determina qué puntos maximizan la función sobre una arista",
             "criterion": "justifica que ambos extremos y todas sus combinaciones tienen el mismo valor",
             "assessment": "C2-A-3"
+          },
+          "sequence": {
+            "full": {
+              "statement": "Con x_1+x_2<=6, x_1<=4 y x>=0, maximiza x_1+x_2.",
+              "prompt": "El máximo cumple la primera cota con igualdad. Los extremos (0,6) y (4,2) comparten valor.",
+              "answer": "Z*=6 en todo ese segmento.",
+              "verificacion": {
+                "metodo": "segmento_optimo",
+                "parametros": {
+                  "a": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      0
+                    ]
+                  ],
+                  "b": [
+                    6,
+                    4
+                  ],
+                  "c": [
+                    1,
+                    1
+                  ],
+                  "endpoints": [
+                    [
+                      0,
+                      6
+                    ],
+                    [
+                      4,
+                      2
+                    ]
+                  ]
+                },
+                "resultado": {
+                  "z": 6,
+                  "extremos": [
+                    6,
+                    6
+                  ]
+                }
+              }
+            },
+            "guided": {
+              "statement": "Cambia la capacidad total a 7 y conserva x_1<=4.",
+              "prompt": "Escribe los extremos del nuevo segmento óptimo del mismo objetivo.",
+              "answer": "Son (0,7) y (4,3), con valor 7.",
+              "verificacion": {
+                "metodo": "segmento_optimo",
+                "parametros": {
+                  "a": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      0
+                    ]
+                  ],
+                  "b": [
+                    7,
+                    4
+                  ],
+                  "c": [
+                    1,
+                    1
+                  ],
+                  "endpoints": [
+                    [
+                      0,
+                      7
+                    ],
+                    [
+                      4,
+                      3
+                    ]
+                  ]
+                },
+                "resultado": {
+                  "z": 7,
+                  "extremos": [
+                    7,
+                    7
+                  ]
+                }
+              }
+            },
+            "new": {
+              "statement": "Cambia la capacidad total a 8 y limita x_1 a 3.",
+              "prompt": "Encuentra todos los óptimos y sus extremos.",
+              "answer": "El segmento entre (0,8) y (3,5) alcanza 8.",
+              "verificacion": {
+                "metodo": "segmento_optimo",
+                "parametros": {
+                  "a": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      0
+                    ]
+                  ],
+                  "b": [
+                    8,
+                    3
+                  ],
+                  "c": [
+                    1,
+                    1
+                  ],
+                  "endpoints": [
+                    [
+                      0,
+                      8
+                    ],
+                    [
+                      3,
+                      5
+                    ]
+                  ]
+                },
+                "resultado": {
+                  "z": 8,
+                  "extremos": [
+                    8,
+                    8
+                  ]
+                }
+              }
+            },
+            "explanation": {
+              "prompt": "¿Por qué un punto interior de la arista empata con los extremos?",
+              "answer": "La función objetivo es lineal y una combinación convexa de valores iguales conserva el valor."
+            }
           },
           "prerrequisitos": [
             "O2-1"
@@ -659,6 +905,102 @@
             "action": "determina si un objetivo de costo tiene mínimo finito",
             "criterion": "exhibe un plan factible y una cota inferior que alcance ese plan",
             "assessment": "C2-A-4"
+          },
+          "sequence": {
+            "full": {
+              "statement": "Minimiza 4x_1+3x_2 con x_1+x_2>=5.",
+              "prompt": "Reescribe Z como 3(x_1+x_2)+x_1. La demanda hace que el primer término valga al menos 15.",
+              "answer": "(0,5) alcanza 15 y certifica el mínimo.",
+              "verificacion": {
+                "metodo": "pl",
+                "parametros": {
+                  "c": [
+                    4,
+                    3
+                  ],
+                  "a": [
+                    [
+                      -1,
+                      -1
+                    ]
+                  ],
+                  "b": [
+                    -5
+                  ]
+                },
+                "resultado": {
+                  "x": [
+                    0,
+                    5
+                  ],
+                  "z": 15
+                }
+              }
+            },
+            "guided": {
+              "statement": "La demanda ahora es 6 con las mismas tarifas.",
+              "prompt": "Completa la cota inferior y construye el plan que la alcanza.",
+              "answer": "(0,6) alcanza 18.",
+              "verificacion": {
+                "metodo": "pl",
+                "parametros": {
+                  "c": [
+                    4,
+                    3
+                  ],
+                  "a": [
+                    [
+                      -1,
+                      -1
+                    ]
+                  ],
+                  "b": [
+                    -6
+                  ]
+                },
+                "resultado": {
+                  "x": [
+                    0,
+                    6
+                  ],
+                  "z": 18
+                }
+              }
+            },
+            "new": {
+              "statement": "La demanda sube a 7.",
+              "prompt": "Certifica el mínimo con un plan y una cota.",
+              "answer": "(0,7) alcanza 21.",
+              "verificacion": {
+                "metodo": "pl",
+                "parametros": {
+                  "c": [
+                    4,
+                    3
+                  ],
+                  "a": [
+                    [
+                      -1,
+                      -1
+                    ]
+                  ],
+                  "b": [
+                    -7
+                  ]
+                },
+                "resultado": {
+                  "x": [
+                    0,
+                    7
+                  ],
+                  "z": 21
+                }
+              }
+            },
+            "explanation": {
+              "prompt": "¿Por qué la región no acotada no impide un mínimo?",
+              "answer": "Alejarse en cualquier dirección no negativa aumenta el costo y el punto propuesto alcanza la cota inferior."
+            }
           },
           "prerrequisitos": [
             "O2-2"
@@ -709,6 +1051,135 @@
             "criterion": "identifica entrada, salida, nueva base y valor objetivo",
             "assessment": "C3-A-2"
           },
+          "sequence": {
+            "full": {
+              "statement": "Maximiza 4x_1+3x_2 con 2x_1+x_2<=10 y x_1+x_2<=7.",
+              "prompt": "Entra x_1 por 4>3. Las razones son 10/2=5 y 7/1=7. Sale s_1.",
+              "answer": "La base queda en x_1=5, s_2=2 y Z=20.",
+              "verificacion": {
+                "metodo": "pivote",
+                "parametros": {
+                  "a": [
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "b": [
+                    10,
+                    7
+                  ],
+                  "c": [
+                    4,
+                    3
+                  ]
+                },
+                "resultado": {
+                  "entra": 1,
+                  "sale": 1,
+                  "x": [
+                    5,
+                    0
+                  ],
+                  "holguras": [
+                    0,
+                    2
+                  ],
+                  "z": 20
+                }
+              }
+            },
+            "guided": {
+              "statement": "Cambia los lados derechos a 12 y 8.",
+              "prompt": "Completa las dos razones y la segunda holgura al hacer entrar x_1.",
+              "answer": "Sale s_1; x_1=6, s_2=2, Z=24.",
+              "verificacion": {
+                "metodo": "pivote",
+                "parametros": {
+                  "a": [
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "b": [
+                    12,
+                    8
+                  ],
+                  "c": [
+                    4,
+                    3
+                  ]
+                },
+                "resultado": {
+                  "entra": 1,
+                  "sale": 1,
+                  "x": [
+                    6,
+                    0
+                  ],
+                  "holguras": [
+                    0,
+                    2
+                  ],
+                  "z": 24
+                }
+              }
+            },
+            "new": {
+              "statement": "Con lados derechos 14 y 10, empieza en el origen.",
+              "prompt": "Ejecuta un pivote y reporta el punto y el valor objetivo.",
+              "answer": "Sale s_1; x_1=7, s_2=3, Z=28.",
+              "verificacion": {
+                "metodo": "pivote",
+                "parametros": {
+                  "a": [
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "b": [
+                    14,
+                    10
+                  ],
+                  "c": [
+                    4,
+                    3
+                  ]
+                },
+                "resultado": {
+                  "entra": 1,
+                  "sale": 1,
+                  "x": [
+                    7,
+                    0
+                  ],
+                  "holguras": [
+                    0,
+                    3
+                  ],
+                  "z": 28
+                }
+              }
+            },
+            "explanation": {
+              "prompt": "¿Por qué se elige la menor razón positiva de este caso?",
+              "answer": "Aumentar más x_1 haría negativa la primera holgura, aunque la segunda todavía admitiera aumento."
+            }
+          },
           "prerrequisitos": [
             "O2-3"
           ],
@@ -746,6 +1217,120 @@
             "action": "justifica el criterio de parada y cuándo aplicar Fase I",
             "criterion": "comprueba el signo de los costos reducidos y muestra por qué el origen falla",
             "assessment": "C3-A-4"
+          },
+          "sequence": {
+            "full": {
+              "statement": "Maximiza 4x_1+3x_2+x_3 con 2x_1+x_2+x_3<=8 y x_1+x_2<=5.",
+              "prompt": "Suma la primera fila y dos veces la segunda: Z<=18. El candidato (3,2,0) alcanza las dos cotas.",
+              "answer": "El óptimo es 18; otro óptimo es (2,3,1).",
+              "verificacion": {
+                "metodo": "pl",
+                "parametros": {
+                  "c": [
+                    4,
+                    3,
+                    1
+                  ],
+                  "a": [
+                    [
+                      2,
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1,
+                      0
+                    ]
+                  ],
+                  "b": [
+                    8,
+                    5
+                  ],
+                  "sense": "max",
+                  "integer": []
+                },
+                "resultado": {
+                  "z": 18
+                }
+              }
+            },
+            "guided": {
+              "statement": "Aumenta la primera capacidad a 9.",
+              "prompt": "Completa la nueva cota y encuentra un óptimo con x_3=0.",
+              "answer": "La cota 19 se alcanza en (4,1,0).",
+              "verificacion": {
+                "metodo": "pl",
+                "parametros": {
+                  "c": [
+                    4,
+                    3,
+                    1
+                  ],
+                  "a": [
+                    [
+                      2,
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1,
+                      0
+                    ]
+                  ],
+                  "b": [
+                    9,
+                    5
+                  ],
+                  "sense": "max",
+                  "integer": []
+                },
+                "resultado": {
+                  "z": 19
+                }
+              }
+            },
+            "new": {
+              "statement": "Usa capacidades 10 y 6.",
+              "prompt": "Certifica un óptimo en tres variables sin suponer que es único.",
+              "answer": "El máximo es 22, por ejemplo en (4,2,0) y en (3,3,1).",
+              "verificacion": {
+                "metodo": "pl",
+                "parametros": {
+                  "c": [
+                    4,
+                    3,
+                    1
+                  ],
+                  "a": [
+                    [
+                      2,
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1,
+                      0
+                    ]
+                  ],
+                  "b": [
+                    10,
+                    6
+                  ],
+                  "sense": "max",
+                  "integer": []
+                },
+                "resultado": {
+                  "z": 22
+                }
+              }
+            },
+            "explanation": {
+              "prompt": "¿Qué evidencia permite detener el Simplex?",
+              "answer": "Los costos reducidos no permiten mejorar desde una base factible. En este ejemplo, una cota alcanzada ofrece una segunda certificación."
+            }
           },
           "prerrequisitos": [
             "O3-1"
@@ -796,6 +1381,105 @@
             "criterion": "verifica todas las cotas del plan y calcula su aporte",
             "assessment": "C4-A-2"
           },
+          "sequence": {
+            "full": {
+              "statement": "Un módulo A cuesta 4 y aporta 7; B cuesta 3 y aporta 5. Presupuesto 10.",
+              "prompt": "Prueba 0, 1 y 2 unidades de A. Para cada cantidad llena con los B que caben. Los valores son 15, 17 y 14.",
+              "answer": "El mejor plan entero es (1,2) con valor 17.",
+              "verificacion": {
+                "metodo": "pl",
+                "parametros": {
+                  "c": [
+                    7,
+                    5
+                  ],
+                  "a": [
+                    [
+                      4,
+                      3
+                    ]
+                  ],
+                  "b": [
+                    10
+                  ],
+                  "sense": "max",
+                  "integer": [
+                    1,
+                    1
+                  ]
+                },
+                "resultado": {
+                  "z": 17
+                }
+              }
+            },
+            "guided": {
+              "statement": "Con presupuesto 11 y el mismo catálogo, A sigue teniendo la mayor razón aporte/costo.",
+              "prompt": "Enumera las cantidades factibles de A y completa con B.",
+              "answer": "El óptimo es (2,1), de valor 19.",
+              "verificacion": {
+                "metodo": "pl",
+                "parametros": {
+                  "c": [
+                    7,
+                    5
+                  ],
+                  "a": [
+                    [
+                      4,
+                      3
+                    ]
+                  ],
+                  "b": [
+                    11
+                  ],
+                  "sense": "max",
+                  "integer": [
+                    1,
+                    1
+                  ]
+                },
+                "resultado": {
+                  "z": 19
+                }
+              }
+            },
+            "new": {
+              "statement": "Con presupuesto 13 y los mismos equipos, calcula el óptimo entero.",
+              "prompt": "Indica el plan, el aporte y la capacidad que queda libre.",
+              "answer": "Gana (1,3), de valor 22.",
+              "verificacion": {
+                "metodo": "pl",
+                "parametros": {
+                  "c": [
+                    7,
+                    5
+                  ],
+                  "a": [
+                    [
+                      4,
+                      3
+                    ]
+                  ],
+                  "b": [
+                    13
+                  ],
+                  "sense": "max",
+                  "integer": [
+                    1,
+                    1
+                  ]
+                },
+                "resultado": {
+                  "z": 22
+                }
+              }
+            },
+            "explanation": {
+              "prompt": "¿Por qué la razón unitaria más alta puede conducir a un plan peor?",
+              "answer": "Las fracciones sobrantes de presupuesto no compran fracciones de equipo. Otra mezcla puede usar mejor la capacidad total."
+            }
+          },
           "prerrequisitos": [
             "O3-2"
           ],
@@ -832,6 +1516,90 @@
             "action": "modela las decisiones binarias y su vínculo con el flujo",
             "criterion": "comprueba los casos de planta abierta y cerrada y el sentido de la implicación",
             "assessment": "C4-A-1"
+          },
+          "sequence": {
+            "full": {
+              "statement": "Una sede A cuesta 4 al abrir y cobra 2 por unidad; B cuesta 3 al abrir y cobra 5. Cada sede admite 5 unidades. Demanda 7.",
+              "prompt": "Acopla flujo y apertura con x_i<=5y_i. Como 7>5, abre ambas y coloca 5 unidades en A.",
+              "answer": "A atiende 5, B atiende 2 y el costo es 27.",
+              "verificacion": {
+                "metodo": "despacho",
+                "parametros": {
+                  "capacity": [
+                    5,
+                    5
+                  ],
+                  "variable": [
+                    2,
+                    5
+                  ],
+                  "fixed": [
+                    4,
+                    3
+                  ],
+                  "demand": 7
+                },
+                "resultado": {
+                  "z": 27
+                }
+              }
+            },
+            "guided": {
+              "statement": "La demanda sube a 8 con la misma activación.",
+              "prompt": "Completa el flujo de B y calcula el costo.",
+              "answer": "A atiende 5, B atiende 3; costo 32.",
+              "verificacion": {
+                "metodo": "despacho",
+                "parametros": {
+                  "capacity": [
+                    5,
+                    5
+                  ],
+                  "variable": [
+                    2,
+                    5
+                  ],
+                  "fixed": [
+                    4,
+                    3
+                  ],
+                  "demand": 8
+                },
+                "resultado": {
+                  "z": 32
+                }
+              }
+            },
+            "new": {
+              "statement": "Mantén las capacidades y reduce la demanda a 4.",
+              "prompt": "Decide qué sedes deben abrirse y calcula el costo.",
+              "answer": "Solo se abre A: costo 4+2(4)=12.",
+              "verificacion": {
+                "metodo": "despacho",
+                "parametros": {
+                  "capacity": [
+                    5,
+                    5
+                  ],
+                  "variable": [
+                    2,
+                    5
+                  ],
+                  "fixed": [
+                    4,
+                    3
+                  ],
+                  "demand": 4
+                },
+                "resultado": {
+                  "z": 12
+                }
+              }
+            },
+            "explanation": {
+              "prompt": "¿Qué valor de x permite x<=5y cuando la sede está cerrada?",
+              "answer": "Solo x=0, porque y=0 y x también es no negativo."
+            }
           },
           "prerrequisitos": [
             "O4-1"
@@ -871,6 +1639,174 @@
             "action": "formula la regla de activación y una condición lógica entre dos permisos",
             "criterion": "rechaza un permiso incompatible al sustituir sus valores binarios",
             "assessment": "C4-B-1"
+          },
+          "sequence": {
+            "full": {
+              "statement": "Selecciona tres equipos binarios. A y B se excluyen; C exige A. Aportes 4, 5 y 3.",
+              "prompt": "La exclusión es y_A+y_B<=1 y la implicación y_C<=y_A. Elige entre B solo y el paquete A+C.",
+              "answer": "A+C gana con 7 frente a 5.",
+              "verificacion": {
+                "metodo": "pl",
+                "parametros": {
+                  "c": [
+                    4,
+                    5,
+                    3
+                  ],
+                  "a": [
+                    [
+                      1,
+                      1,
+                      0
+                    ],
+                    [
+                      -1,
+                      0,
+                      1
+                    ]
+                  ],
+                  "b": [
+                    1,
+                    0
+                  ],
+                  "sense": "max",
+                  "bounds": [
+                    [
+                      0,
+                      1
+                    ],
+                    [
+                      0,
+                      1
+                    ],
+                    [
+                      0,
+                      1
+                    ]
+                  ],
+                  "integer": [
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                "resultado": {
+                  "z": 7
+                }
+              }
+            },
+            "guided": {
+              "statement": "C aporta 2 y el aporte de B sube a 6.",
+              "prompt": "Completa la comparación entre las dos alternativas máximas.",
+              "answer": "B y A+C empatan en 6.",
+              "verificacion": {
+                "metodo": "pl",
+                "parametros": {
+                  "c": [
+                    4,
+                    6,
+                    2
+                  ],
+                  "a": [
+                    [
+                      1,
+                      1,
+                      0
+                    ],
+                    [
+                      -1,
+                      0,
+                      1
+                    ]
+                  ],
+                  "b": [
+                    1,
+                    0
+                  ],
+                  "sense": "max",
+                  "bounds": [
+                    [
+                      0,
+                      1
+                    ],
+                    [
+                      0,
+                      1
+                    ],
+                    [
+                      0,
+                      1
+                    ]
+                  ],
+                  "integer": [
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                "resultado": {
+                  "z": 6
+                }
+              }
+            },
+            "new": {
+              "statement": "Mantén las reglas y usa aportes 3, 7 y 2.",
+              "prompt": "Identifica el mejor paquete y justifica la exclusión.",
+              "answer": "B solo obtiene 7; A+C obtiene 5.",
+              "verificacion": {
+                "metodo": "pl",
+                "parametros": {
+                  "c": [
+                    3,
+                    7,
+                    2
+                  ],
+                  "a": [
+                    [
+                      1,
+                      1,
+                      0
+                    ],
+                    [
+                      -1,
+                      0,
+                      1
+                    ]
+                  ],
+                  "b": [
+                    1,
+                    0
+                  ],
+                  "sense": "max",
+                  "bounds": [
+                    [
+                      0,
+                      1
+                    ],
+                    [
+                      0,
+                      1
+                    ],
+                    [
+                      0,
+                      1
+                    ]
+                  ],
+                  "integer": [
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                "resultado": {
+                  "z": 7
+                }
+              }
+            },
+            "explanation": {
+              "prompt": "¿Se puede tomar A sin C?",
+              "answer": "Sí. La implicación se activa cuando se elige C, no cuando se elige A."
+            }
           },
           "prerrequisitos": [
             "O4-2"
@@ -921,6 +1857,88 @@
             "criterion": "cubre todos los valores enteros y justifica el descarte o la actualización de cada hijo",
             "assessment": "C4-A-3"
           },
+          "sequence": {
+            "full": {
+              "statement": "Se maximiza con incumbente 39. Quedan cotas superiores de 38, 41 y 39.",
+              "prompt": "Compara cada cota con el valor ya alcanzado: 38 y 39 no lo mejoran. La otra rama sigue viva.",
+              "answer": "Se podan las ramas primera y tercera.",
+              "verificacion": {
+                "metodo": "poda",
+                "parametros": {
+                  "sense": "max",
+                  "incumbent": 39,
+                  "bounds": [
+                    38,
+                    41,
+                    39
+                  ],
+                  "integer_values": []
+                },
+                "resultado": {
+                  "incumbente": 39,
+                  "podados": [
+                    0,
+                    2
+                  ]
+                }
+              }
+            },
+            "guided": {
+              "statement": "Se mantiene la incumbente 39 y aparece un entero de valor 40. Las cotas abiertas son 39 y 42.",
+              "prompt": "Actualiza la incumbente y elimina las ramas dominadas por ella.",
+              "answer": "Incumbente 40; se poda la primera rama.",
+              "verificacion": {
+                "metodo": "poda",
+                "parametros": {
+                  "sense": "max",
+                  "incumbent": 39,
+                  "bounds": [
+                    39,
+                    42
+                  ],
+                  "integer_values": [
+                    40
+                  ]
+                },
+                "resultado": {
+                  "incumbente": 40,
+                  "podados": [
+                    0
+                  ]
+                }
+              }
+            },
+            "new": {
+              "statement": "La incumbente es 25 y quedan cotas superiores 24, 25 y 24.5.",
+              "prompt": "Decide si alguna rama puede mejorarla.",
+              "answer": "Ninguna mejora 25; se cierran las tres.",
+              "verificacion": {
+                "metodo": "poda",
+                "parametros": {
+                  "sense": "max",
+                  "incumbent": 25,
+                  "bounds": [
+                    24,
+                    25,
+                    24.5
+                  ],
+                  "integer_values": []
+                },
+                "resultado": {
+                  "incumbente": 25,
+                  "podados": [
+                    0,
+                    1,
+                    2
+                  ]
+                }
+              }
+            },
+            "explanation": {
+              "prompt": "¿Se puede sustituir la incumbente por la cota relajada?",
+              "answer": "Solo un plan entero factible puede ser incumbente; la cota describe lo que aún podría lograrse."
+            }
+          },
           "prerrequisitos": [
             "O4-3"
           ],
@@ -958,6 +1976,82 @@
             "action": "certifica si la búsqueda puede terminar",
             "criterion": "compara cada cota con la incumbente en el sentido correcto del objetivo",
             "assessment": "C4-B-4"
+          },
+          "sequence": {
+            "full": {
+              "statement": "Se minimiza con incumbente 24. Las hojas tienen cotas inferiores 25.2 y 24.",
+              "prompt": "Un valor de la rama no puede bajar de su cota. Ninguna puede dar menos de 24.",
+              "answer": "Se cierran ambas; 24 queda certificado.",
+              "verificacion": {
+                "metodo": "poda",
+                "parametros": {
+                  "sense": "min",
+                  "incumbent": 24,
+                  "bounds": [
+                    25.2,
+                    24
+                  ]
+                },
+                "resultado": {
+                  "incumbente": 24,
+                  "podados": [
+                    0,
+                    1
+                  ]
+                }
+              }
+            },
+            "guided": {
+              "statement": "La incumbente es 20 y quedan cotas inferiores 18 y 20.",
+              "prompt": "Decide cuál todavía puede mejorar el valor.",
+              "answer": "La rama de cota 18 sigue abierta; la de 20 se cierra.",
+              "verificacion": {
+                "metodo": "poda",
+                "parametros": {
+                  "sense": "min",
+                  "incumbent": 20,
+                  "bounds": [
+                    18,
+                    20
+                  ]
+                },
+                "resultado": {
+                  "incumbente": 20,
+                  "podados": [
+                    1
+                  ]
+                }
+              }
+            },
+            "new": {
+              "statement": "La incumbente es 15 y quedan cotas 15, 16 y 15.5.",
+              "prompt": "Certifica o rechaza la terminación.",
+              "answer": "Se cierran las tres y 15 queda certificado.",
+              "verificacion": {
+                "metodo": "poda",
+                "parametros": {
+                  "sense": "min",
+                  "incumbent": 15,
+                  "bounds": [
+                    15,
+                    16,
+                    15.5
+                  ]
+                },
+                "resultado": {
+                  "incumbente": 15,
+                  "podados": [
+                    0,
+                    1,
+                    2
+                  ]
+                }
+              }
+            },
+            "explanation": {
+              "prompt": "¿Podar por igualdad pierde soluciones?",
+              "answer": "Puede descartar otros planes de igual valor. Conserva esas ramas si también debes enumerar todos los óptimos."
+            }
           },
           "prerrequisitos": [
             "O5-1"
@@ -1007,6 +2101,112 @@
             "criterion": "muestra qué restricción elimina cada valor descartado",
             "assessment": "C5-A-1"
           },
+          "sequence": {
+            "full": {
+              "statement": "Tres tareas usan bloques distintos. A solo puede ir en 2, B en 1 o 2 y C en 1, 2 o 3.",
+              "prompt": "Elimina 2 de los dominios de B y C. B toma 1. Elimina 1 de C.",
+              "answer": "La única agenda es (2,1,3).",
+              "verificacion": {
+                "metodo": "horarios",
+                "parametros": {
+                  "domains": [
+                    [
+                      2
+                    ],
+                    [
+                      1,
+                      2
+                    ],
+                    [
+                      1,
+                      2,
+                      3
+                    ]
+                  ],
+                  "different": true
+                },
+                "resultado": {
+                  "admisibles": [
+                    [
+                      2,
+                      1,
+                      3
+                    ]
+                  ]
+                }
+              }
+            },
+            "guided": {
+              "statement": "A solo puede ir en 1, B en 1 o 3 y C en 2 o 3.",
+              "prompt": "Propaga la elección obligatoria de A. Completa la agenda.",
+              "answer": "La única agenda es (1,3,2).",
+              "verificacion": {
+                "metodo": "horarios",
+                "parametros": {
+                  "domains": [
+                    [
+                      1
+                    ],
+                    [
+                      1,
+                      3
+                    ],
+                    [
+                      2,
+                      3
+                    ]
+                  ],
+                  "different": true
+                },
+                "resultado": {
+                  "admisibles": [
+                    [
+                      1,
+                      3,
+                      2
+                    ]
+                  ]
+                }
+              }
+            },
+            "new": {
+              "statement": "A solo puede ir en 3, B en 1 o 3 y C en 1 o 2.",
+              "prompt": "Determina todas las agendas con bloques distintos.",
+              "answer": "La única agenda es (3,1,2).",
+              "verificacion": {
+                "metodo": "horarios",
+                "parametros": {
+                  "domains": [
+                    [
+                      3
+                    ],
+                    [
+                      1,
+                      3
+                    ],
+                    [
+                      1,
+                      2
+                    ]
+                  ],
+                  "different": true
+                },
+                "resultado": {
+                  "admisibles": [
+                    [
+                      3,
+                      1,
+                      2
+                    ]
+                  ]
+                }
+              }
+            },
+            "explanation": {
+              "prompt": "¿Qué diferencia hay entre quitar un valor y fijar una variable?",
+              "answer": "Fijar deja un dominio de un solo valor. Quitar un valor puede dejar varias opciones y no autoriza elegir una por conveniencia."
+            }
+          },
           "prerrequisitos": [
             "O5-2"
           ],
@@ -1044,6 +2244,139 @@
             "action": "justifica cómo modelar los horarios con CP",
             "criterion": "distingue dominios, precedencias y no solapamiento, y explicita el supuesto de duraciones conocidas",
             "assessment": "C7-B-4"
+          },
+          "sequence": {
+            "full": {
+              "statement": "A dura 2 y B dura 3. B debe comenzar después de A. Los inicios son enteros entre 0 y 3 y B no puede partir en 2.",
+              "prompt": "La precedencia excluye 0 y 1 del dominio de B, y la indisponibilidad excluye 2. Empieza en 3. A puede empezar en 0 o en 1.",
+              "answer": "El mínimo cierre es 6.",
+              "verificacion": {
+                "metodo": "horarios",
+                "parametros": {
+                  "domains": [
+                    [
+                      0,
+                      1,
+                      2,
+                      3
+                    ],
+                    [
+                      0,
+                      1,
+                      2,
+                      3
+                    ]
+                  ],
+                  "precedences": [
+                    [
+                      0,
+                      1,
+                      2
+                    ]
+                  ],
+                  "excluded": [
+                    [
+                      1,
+                      2
+                    ]
+                  ],
+                  "duration": [
+                    2,
+                    3
+                  ]
+                },
+                "resultado": {
+                  "z": 6
+                }
+              }
+            },
+            "guided": {
+              "statement": "La misma máquina ahora permite que B empiece en 2, pero prohíbe que empiece en 3.",
+              "prompt": "Completa el inicio más temprano compatible con A.",
+              "answer": "A comienza en 0, B en 2 y el cierre es 5.",
+              "verificacion": {
+                "metodo": "horarios",
+                "parametros": {
+                  "domains": [
+                    [
+                      0,
+                      1,
+                      2,
+                      3
+                    ],
+                    [
+                      0,
+                      1,
+                      2,
+                      3
+                    ]
+                  ],
+                  "precedences": [
+                    [
+                      0,
+                      1,
+                      2
+                    ]
+                  ],
+                  "excluded": [
+                    [
+                      1,
+                      3
+                    ]
+                  ],
+                  "duration": [
+                    2,
+                    3
+                  ]
+                },
+                "resultado": {
+                  "z": 5
+                }
+              }
+            },
+            "new": {
+              "statement": "B dura ahora 4 y debe comenzar después de A, con inicios entre 0 y 3.",
+              "prompt": "Encuentra el cierre mínimo si B puede usar cualquier inicio de ese dominio.",
+              "answer": "A en 0 y B en 2 terminan en 6.",
+              "verificacion": {
+                "metodo": "horarios",
+                "parametros": {
+                  "domains": [
+                    [
+                      0,
+                      1,
+                      2,
+                      3
+                    ],
+                    [
+                      0,
+                      1,
+                      2,
+                      3
+                    ]
+                  ],
+                  "precedences": [
+                    [
+                      0,
+                      1,
+                      2
+                    ]
+                  ],
+                  "excluded": [],
+                  "duration": [
+                    2,
+                    4
+                  ]
+                },
+                "resultado": {
+                  "z": 6
+                }
+              }
+            },
+            "explanation": {
+              "prompt": "¿Por qué elegir un inicio distinto no asegura que las tareas no se solapen?",
+              "answer": "Sus intervalos pueden compartir tiempo aunque comiencen en instantes diferentes."
+            }
           },
           "prerrequisitos": [
             "O6-1"
@@ -1094,6 +2427,135 @@
             "criterion": "reporta el costo total y los sobrantes por origen",
             "assessment": "C5-A-3"
           },
+          "sequence": {
+            "full": {
+              "statement": "Dos bodegas tienen 6 y 4 cajas. Dos tiendas necesitan 5 cada una. Costos ((2,5),(4,1)).",
+              "prompt": "Sea t el envío B1→T1. Los demás son 6-t, 5-t y t-1. Así Z=49-6t y 1<=t<=5.",
+              "answer": "En t=5 envías (5,1,0,4) y obtienes costo 19.",
+              "verificacion": {
+                "metodo": "transporte",
+                "parametros": {
+                  "supply": [
+                    6,
+                    4
+                  ],
+                  "demand": [
+                    5,
+                    5
+                  ],
+                  "costs": [
+                    [
+                      2,
+                      5
+                    ],
+                    [
+                      4,
+                      1
+                    ]
+                  ],
+                  "caps": [
+                    [
+                      null,
+                      null
+                    ],
+                    [
+                      null,
+                      null
+                    ]
+                  ]
+                },
+                "resultado": {
+                  "z": 19
+                }
+              }
+            },
+            "guided": {
+              "statement": "Mismas tarifas y demandas, pero oferta 7 y 3.",
+              "prompt": "Envíos (t,7-t,5-t,t-2). Completa la expresión y el mejor costo.",
+              "answer": "Z=53-6t; t=5 da costo 23.",
+              "verificacion": {
+                "metodo": "transporte",
+                "parametros": {
+                  "supply": [
+                    7,
+                    3
+                  ],
+                  "demand": [
+                    5,
+                    5
+                  ],
+                  "costs": [
+                    [
+                      2,
+                      5
+                    ],
+                    [
+                      4,
+                      1
+                    ]
+                  ],
+                  "caps": [
+                    [
+                      null,
+                      null
+                    ],
+                    [
+                      null,
+                      null
+                    ]
+                  ]
+                },
+                "resultado": {
+                  "z": 23
+                }
+              }
+            },
+            "new": {
+              "statement": "Con oferta 8 y 2 y demandas 5 y 5, conserva tarifas.",
+              "prompt": "Encuentra y comprueba todos los envíos del plan de menor costo.",
+              "answer": "Envíos (5,3,0,2); costo 27.",
+              "verificacion": {
+                "metodo": "transporte",
+                "parametros": {
+                  "supply": [
+                    8,
+                    2
+                  ],
+                  "demand": [
+                    5,
+                    5
+                  ],
+                  "costs": [
+                    [
+                      2,
+                      5
+                    ],
+                    [
+                      4,
+                      1
+                    ]
+                  ],
+                  "caps": [
+                    [
+                      null,
+                      null
+                    ],
+                    [
+                      null,
+                      null
+                    ]
+                  ]
+                },
+                "resultado": {
+                  "z": 27
+                }
+              }
+            },
+            "explanation": {
+              "prompt": "¿Por qué basta mover una celda para describir todos los planes?",
+              "answer": "Cuando las filas y las columnas se fijan por balance, las otras tres celdas quedan determinadas por la primera."
+            }
+          },
           "prerrequisitos": [
             "O6-2"
           ],
@@ -1132,6 +2594,135 @@
             "action": "escribe las restricciones de transporte",
             "criterion": "separa oferta máxima de demanda exacta y respeta ambos límites de arco",
             "assessment": "C5-B-2"
+          },
+          "sequence": {
+            "full": {
+              "statement": "B1 ofrece 8 y B2 ofrece 4. T1 necesita 5 y T2 necesita 3. B2→T1 está prohibido y B1→T1 admite 4.",
+              "prompt": "Toda la demanda de T1 depende de B1. El tope de 4 queda una unidad por debajo de la demanda.",
+              "answer": "El modelo es infactible. La oferta sobrante no salva un destino aislado.",
+              "verificacion": {
+                "metodo": "transporte",
+                "parametros": {
+                  "supply": [
+                    8,
+                    4
+                  ],
+                  "demand": [
+                    5,
+                    3
+                  ],
+                  "costs": [
+                    [
+                      2,
+                      5
+                    ],
+                    [
+                      4,
+                      1
+                    ]
+                  ],
+                  "caps": [
+                    [
+                      4,
+                      null
+                    ],
+                    [
+                      0,
+                      null
+                    ]
+                  ]
+                },
+                "resultado": {
+                  "estado": "infactible"
+                }
+              }
+            },
+            "guided": {
+              "statement": "La empresa solo modifica el máximo de B1→T1 y lo sube a 5.",
+              "prompt": "Comprueba qué ruta debe cubrir T1 y si T2 todavía dispone de oferta.",
+              "answer": "Es factible: B1 envía 5 a T1 y B2 puede enviar 3 a T2.",
+              "verificacion": {
+                "metodo": "transporte",
+                "parametros": {
+                  "supply": [
+                    8,
+                    4
+                  ],
+                  "demand": [
+                    5,
+                    3
+                  ],
+                  "costs": [
+                    [
+                      2,
+                      5
+                    ],
+                    [
+                      4,
+                      1
+                    ]
+                  ],
+                  "caps": [
+                    [
+                      5,
+                      null
+                    ],
+                    [
+                      0,
+                      null
+                    ]
+                  ]
+                },
+                "resultado": {
+                  "estado": "optimo"
+                }
+              }
+            },
+            "new": {
+              "statement": "Parecen suficientes 12 cajas, pero T1 ahora pide 6 y el tope de su único arco es 5.",
+              "prompt": "Determina la factibilidad sin confundir oferta total con capacidad de llegada.",
+              "answer": "Es infactible: T1 solo puede recibir 5.",
+              "verificacion": {
+                "metodo": "transporte",
+                "parametros": {
+                  "supply": [
+                    8,
+                    4
+                  ],
+                  "demand": [
+                    6,
+                    3
+                  ],
+                  "costs": [
+                    [
+                      2,
+                      5
+                    ],
+                    [
+                      4,
+                      1
+                    ]
+                  ],
+                  "caps": [
+                    [
+                      5,
+                      null
+                    ],
+                    [
+                      0,
+                      null
+                    ]
+                  ]
+                },
+                "resultado": {
+                  "estado": "infactible"
+                }
+              }
+            },
+            "explanation": {
+              "prompt": "¿Por qué una oferta total mayor que la demanda es insuficiente para concluir factibilidad?",
+              "answer": "El flujo debe llegar a cada destino y puede quedar bloqueado por arcos ausentes o saturados."
+            }
           },
           "prerrequisitos": [
             "O7-1"
@@ -1182,6 +2773,117 @@
             "criterion": "usa signos opuestos para entradas y salidas y un flujo neto igual a cero",
             "assessment": "C6-A-1"
           },
+          "sequence": {
+            "full": {
+              "statement": "Un origen envía 8 unidades al hub H. El destino A recibe 3 desde H y B recibe el resto. El costo por salida es 2 a A y 4 a B.",
+              "prompt": "El balance sin consumo local exige sumar 8 entre ambas salidas. Sustituye A=3 y obtén B=5.",
+              "answer": "Las salidas son (3,5), de costo 26.",
+              "verificacion": {
+                "metodo": "pl",
+                "parametros": {
+                  "c": [
+                    2,
+                    4
+                  ],
+                  "eq": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      0
+                    ]
+                  ],
+                  "rhs": [
+                    8,
+                    3
+                  ]
+                },
+                "resultado": {
+                  "x": [
+                    3,
+                    5
+                  ],
+                  "z": 26
+                }
+              }
+            },
+            "guided": {
+              "statement": "La primera salida aumenta a 4 y siguen entrando 8.",
+              "prompt": "Completa la segunda salida y su costo.",
+              "answer": "Las salidas son (4,4) y el costo es 24.",
+              "verificacion": {
+                "metodo": "pl",
+                "parametros": {
+                  "c": [
+                    2,
+                    4
+                  ],
+                  "eq": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      0
+                    ]
+                  ],
+                  "rhs": [
+                    8,
+                    4
+                  ]
+                },
+                "resultado": {
+                  "x": [
+                    4,
+                    4
+                  ],
+                  "z": 24
+                }
+              }
+            },
+            "new": {
+              "statement": "Llegan 10 unidades y A exige exactamente 6. Mantén los costos por arco.",
+              "prompt": "Verifica conservación y costo total.",
+              "answer": "Las salidas son (6,4), de costo 28.",
+              "verificacion": {
+                "metodo": "pl",
+                "parametros": {
+                  "c": [
+                    2,
+                    4
+                  ],
+                  "eq": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      0
+                    ]
+                  ],
+                  "rhs": [
+                    10,
+                    6
+                  ]
+                },
+                "resultado": {
+                  "x": [
+                    6,
+                    4
+                  ],
+                  "z": 28
+                }
+              }
+            },
+            "explanation": {
+              "prompt": "¿Qué significa que el balance del hub sea cero?",
+              "answer": "Que no crea ni consume unidades. El total que entra es igual al que sale."
+            }
+          },
           "prerrequisitos": [
             "O7-2"
           ],
@@ -1219,6 +2921,129 @@
             "action": "compara dos encaminamientos factibles",
             "criterion": "verifica cantidades, costos y el ahorro de la ruta elegida",
             "assessment": "C6-B-3"
+          },
+          "sequence": {
+            "full": {
+              "statement": "Un destino requiere 10 unidades. La ruta por H cobra 2+3 y admite 7; la directa cobra 8.",
+              "prompt": "La conservación en H hace iguales sus dos flujos. Usa primero el camino de costo 5 y asigna el resto al directo.",
+              "answer": "Por H van 7, directo 3 y el costo es 59.",
+              "verificacion": {
+                "metodo": "pl",
+                "parametros": {
+                  "c": [
+                    5,
+                    8
+                  ],
+                  "a": [
+                    [
+                      1,
+                      0
+                    ]
+                  ],
+                  "b": [
+                    7
+                  ],
+                  "eq": [
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "rhs": [
+                    10
+                  ]
+                },
+                "resultado": {
+                  "x": [
+                    7,
+                    3
+                  ],
+                  "z": 59
+                }
+              }
+            },
+            "guided": {
+              "statement": "La demanda sube a 12 sin cambiar la cota de 7.",
+              "prompt": "Completa el flujo directo y recalcula el costo.",
+              "answer": "Por H van 7, directo 5 y el costo es 75.",
+              "verificacion": {
+                "metodo": "pl",
+                "parametros": {
+                  "c": [
+                    5,
+                    8
+                  ],
+                  "a": [
+                    [
+                      1,
+                      0
+                    ]
+                  ],
+                  "b": [
+                    7
+                  ],
+                  "eq": [
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "rhs": [
+                    12
+                  ]
+                },
+                "resultado": {
+                  "x": [
+                    7,
+                    5
+                  ],
+                  "z": 75
+                }
+              }
+            },
+            "new": {
+              "statement": "La demanda es 12 y el enlace de salida de H baja a 5.",
+              "prompt": "Determina el mínimo costo y verifica balance en H.",
+              "answer": "Por H van 5, directo 7 y el costo es 81.",
+              "verificacion": {
+                "metodo": "pl",
+                "parametros": {
+                  "c": [
+                    5,
+                    8
+                  ],
+                  "a": [
+                    [
+                      1,
+                      0
+                    ]
+                  ],
+                  "b": [
+                    5
+                  ],
+                  "eq": [
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "rhs": [
+                    12
+                  ]
+                },
+                "resultado": {
+                  "x": [
+                    5,
+                    7
+                  ],
+                  "z": 81
+                }
+              }
+            },
+            "explanation": {
+              "prompt": "¿Por qué el costo unitario de H suma dos tarifas y su capacidad toma el mínimo de los tramos?",
+              "answer": "Cada unidad atraviesa los dos arcos, paga ambos y debe caber en cada uno."
+            }
           },
           "prerrequisitos": [
             "O8-1"
@@ -1269,6 +3094,120 @@
             "criterion": "exige una persona por tarea y permite técnicos libres",
             "assessment": "C6-A-4"
           },
+          "sequence": {
+            "full": {
+              "statement": "Tres técnicos cubren tres tareas. Costos por fila: (2,5,8), (6,2,4), (7,4,1).",
+              "prompt": "Cada mínimo por fila cae en columna distinta. Sumarlos da cota inferior 5 y los tres se pueden asignar juntos.",
+              "answer": "El óptimo A→1, B→2, C→3 cuesta 5.",
+              "verificacion": {
+                "metodo": "asignacion",
+                "parametros": {
+                  "costs": [
+                    [
+                      2,
+                      5,
+                      8
+                    ],
+                    [
+                      6,
+                      2,
+                      4
+                    ],
+                    [
+                      7,
+                      4,
+                      1
+                    ]
+                  ]
+                },
+                "resultado": {
+                  "asignacion": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "z": 5,
+                  "optimos": 1
+                }
+              }
+            },
+            "guided": {
+              "statement": "Prohíbe A→1 sin cambiar los demás costos.",
+              "prompt": "Descarta las dos permutaciones donde A toma 1. Compara las restantes.",
+              "answer": "Gana A→2, B→1, C→3 por 12.",
+              "verificacion": {
+                "metodo": "asignacion",
+                "parametros": {
+                  "costs": [
+                    [
+                      null,
+                      5,
+                      8
+                    ],
+                    [
+                      6,
+                      2,
+                      4
+                    ],
+                    [
+                      7,
+                      4,
+                      1
+                    ]
+                  ]
+                },
+                "resultado": {
+                  "asignacion": [
+                    2,
+                    1,
+                    3
+                  ],
+                  "z": 12,
+                  "optimos": 1
+                }
+              }
+            },
+            "new": {
+              "statement": "Restablece A→1 y prohíbe B→2.",
+              "prompt": "Determina una asignación válida de menor costo.",
+              "answer": "Gana A→1, B→3, C→2 por 10.",
+              "verificacion": {
+                "metodo": "asignacion",
+                "parametros": {
+                  "costs": [
+                    [
+                      2,
+                      5,
+                      8
+                    ],
+                    [
+                      6,
+                      null,
+                      4
+                    ],
+                    [
+                      7,
+                      4,
+                      1
+                    ]
+                  ]
+                },
+                "resultado": {
+                  "asignacion": [
+                    1,
+                    3,
+                    2
+                  ],
+                  "z": 10,
+                  "optimos": 1
+                }
+              }
+            },
+            "explanation": {
+              "prompt": "¿Cuándo es válida la suma de los mínimos por fila como valor óptimo?",
+              "answer": "Es una cota inferior. Se convierte en valor óptimo cuando puede elegirse un conjunto de mínimos en columnas distintas."
+            }
+          },
           "prerrequisitos": [
             "O8-2"
           ],
@@ -1306,6 +3245,120 @@
             "action": "encuentra la asignación global de menor costo",
             "criterion": "cubre cada tarea una vez y explica por qué los mínimos por fila no son admisibles",
             "assessment": "C6-A-2"
+          },
+          "sequence": {
+            "full": {
+              "statement": "Los tiempos por fila son (6,10,14), (8,15,11) y (12,9,13).",
+              "prompt": "Los técnicos 1 y 2 prefieren A. Conserva A para 1 y mueve 2 a C, con B para 3. Al comparar las seis permutaciones se obtiene (A,C,B).",
+              "answer": "El costo global mínimo es 26.",
+              "verificacion": {
+                "metodo": "asignacion",
+                "parametros": {
+                  "costs": [
+                    [
+                      6,
+                      10,
+                      14
+                    ],
+                    [
+                      8,
+                      15,
+                      11
+                    ],
+                    [
+                      12,
+                      9,
+                      13
+                    ]
+                  ]
+                },
+                "resultado": {
+                  "asignacion": [
+                    1,
+                    3,
+                    2
+                  ],
+                  "z": 26,
+                  "optimos": 1
+                }
+              }
+            },
+            "guided": {
+              "statement": "Ahora el tiempo del técnico 2 en A baja de 8 a 2.",
+              "prompt": "Reexamina el conflicto y compara los costos de (A,C,B) y (B,A,C).",
+              "answer": "Hay dos óptimos de costo 25: (B,A,C) y (C,A,B).",
+              "verificacion": {
+                "metodo": "asignacion",
+                "parametros": {
+                  "costs": [
+                    [
+                      6,
+                      10,
+                      14
+                    ],
+                    [
+                      2,
+                      15,
+                      11
+                    ],
+                    [
+                      12,
+                      9,
+                      13
+                    ]
+                  ]
+                },
+                "resultado": {
+                  "asignacion": [
+                    2,
+                    1,
+                    3
+                  ],
+                  "z": 25,
+                  "optimos": 2
+                }
+              }
+            },
+            "new": {
+              "statement": "Mantén ese cambio y reduce el costo 1→C a 5.",
+              "prompt": "Encuentra el nuevo óptimo global sin asignar dos veces la misma tarea.",
+              "answer": "El óptimo es (C,A,B), con costo 16.",
+              "verificacion": {
+                "metodo": "asignacion",
+                "parametros": {
+                  "costs": [
+                    [
+                      6,
+                      10,
+                      5
+                    ],
+                    [
+                      2,
+                      15,
+                      11
+                    ],
+                    [
+                      12,
+                      9,
+                      13
+                    ]
+                  ]
+                },
+                "resultado": {
+                  "asignacion": [
+                    3,
+                    1,
+                    2
+                  ],
+                  "z": 16,
+                  "optimos": 1
+                }
+              }
+            },
+            "explanation": {
+              "prompt": "¿Por qué reservar siempre A al técnico 1 dejó de funcionar?",
+              "answer": "El costo de oportunidad cambió al abaratar A para el segundo técnico. Hay que volver a comparar el conjunto completo."
+            }
           },
           "prerrequisitos": [
             "O9-1"
@@ -1355,6 +3408,54 @@
             "criterion": "evalúa el corte con la solución para demostrar que la elimina",
             "assessment": "C7-A-1"
           },
+          "sequence": {
+            "full": {
+              "statement": "En seis ciudades aparece el ciclo 1→2→1. La otra componente contiene los cuatro vértices restantes.",
+              "prompt": "S={1,2} tiene dos arcos internos en el ciclo. Una vuelta válida puede tener a lo más |S|-1 internos en un subconjunto propio.",
+              "answer": "x_{12}+x_{21}<=1 elimina el ciclo y permite visitar ambos nodos.",
+              "verificacion": {
+                "metodo": "dfj",
+                "parametros": {
+                  "size": 2
+                },
+                "resultado": {
+                  "limite": 1
+                }
+              }
+            },
+            "guided": {
+              "statement": "En la misma red se encuentra el nuevo subciclo 1→3→5→1.",
+              "prompt": "Completa el lado derecho DFJ para S={1,3,5}.",
+              "answer": "La suma de todos los arcos internos debe ser <=2. El ciclo tenía tres.",
+              "verificacion": {
+                "metodo": "dfj",
+                "parametros": {
+                  "size": 3
+                },
+                "resultado": {
+                  "limite": 2
+                }
+              }
+            },
+            "new": {
+              "statement": "Aparece el ciclo 1→2→3→4→1 separado del resto.",
+              "prompt": "Escribe el corte en términos de arcos internos y verifica que excluye la solución.",
+              "answer": "El máximo de arcos internos es 3 y el ciclo usa 4.",
+              "verificacion": {
+                "metodo": "dfj",
+                "parametros": {
+                  "size": 4
+                },
+                "resultado": {
+                  "limite": 3
+                }
+              }
+            },
+            "explanation": {
+              "prompt": "¿Por qué se agregan todos los arcos internos y no solo los del ciclo observado?",
+              "answer": "El límite también bloquea un ciclo que use otros arcos dentro del mismo conjunto de nodos."
+            }
+          },
           "prerrequisitos": [
             "O9-2"
           ],
@@ -1392,6 +3493,132 @@
             "action": "acota el costo óptimo del TSP",
             "criterion": "etiqueta cada cota y explica si la brecha permite certificar el tour",
             "assessment": "C7-B-3"
+          },
+          "sequence": {
+            "full": {
+              "statement": "Cuatro nodos forman dos parejas. Cada arco dentro de una pareja cuesta 1 y cada cruce cuesta 5.",
+              "prompt": "Dos ciclos de dos nodos cuestan 4. Un tour debe cruzar al menos dos veces y puede hacerlo con dos arcos internos.",
+              "answer": "El mínimo de tours es 12 y la relajación de asignación cuesta 4.",
+              "verificacion": {
+                "metodo": "tsp",
+                "parametros": {
+                  "costs": [
+                    [
+                      0,
+                      1,
+                      5,
+                      5
+                    ],
+                    [
+                      1,
+                      0,
+                      5,
+                      5
+                    ],
+                    [
+                      5,
+                      5,
+                      0,
+                      1
+                    ],
+                    [
+                      5,
+                      5,
+                      1,
+                      0
+                    ]
+                  ]
+                },
+                "resultado": {
+                  "z": 12,
+                  "relajacion": 4
+                }
+              }
+            },
+            "guided": {
+              "statement": "Cambia el costo de cruzar de 5 a 4 y conserva arcos internos de costo 1.",
+              "prompt": "Completa la nueva cota superior con dos cruces y dos arcos internos.",
+              "answer": "El tour mínimo cuesta 10; la relajación sigue en 4.",
+              "verificacion": {
+                "metodo": "tsp",
+                "parametros": {
+                  "costs": [
+                    [
+                      0,
+                      1,
+                      4,
+                      4
+                    ],
+                    [
+                      1,
+                      0,
+                      4,
+                      4
+                    ],
+                    [
+                      4,
+                      4,
+                      0,
+                      1
+                    ],
+                    [
+                      4,
+                      4,
+                      1,
+                      0
+                    ]
+                  ]
+                },
+                "resultado": {
+                  "z": 10,
+                  "relajacion": 4
+                }
+              }
+            },
+            "new": {
+              "statement": "Los arcos internos cuestan 2 y los cruces 6.",
+              "prompt": "Calcula la brecha entre el mejor tour y la asignación relajada.",
+              "answer": "Mejor tour 16; relajación 8; brecha 8.",
+              "verificacion": {
+                "metodo": "tsp",
+                "parametros": {
+                  "costs": [
+                    [
+                      0,
+                      2,
+                      6,
+                      6
+                    ],
+                    [
+                      2,
+                      0,
+                      6,
+                      6
+                    ],
+                    [
+                      6,
+                      6,
+                      0,
+                      2
+                    ],
+                    [
+                      6,
+                      6,
+                      2,
+                      0
+                    ]
+                  ]
+                },
+                "resultado": {
+                  "z": 16,
+                  "relajacion": 8
+                }
+              }
+            },
+            "explanation": {
+              "prompt": "¿Es factible como tour el valor de la relajación?",
+              "answer": "Solo si la solución resultante tiene un ciclo que visita todas las ciudades. Cubrirlas con dos ciclos separados no satisface el TSP."
+            }
           },
           "prerrequisitos": [
             "O10-1"

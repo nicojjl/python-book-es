@@ -233,7 +233,16 @@ def no_overlap(domain, durations):
                         for a, b in itertools.product(domain, repeat=2))}
 
 
+def tsp(costs):
+    size = len(costs)
+    tours = ((0, *permutation, 0) for permutation in itertools.permutations(range(1, size)))
+    exact = min(sum(costs[i][j] for i, j in zip(tour, tour[1:])) for tour in tours)
+    relaxed = assignment([[None if i == j else cost for j, cost in enumerate(row)] for i, row in enumerate(costs)])
+    return {"z": exact, "relajacion": relaxed["z"]}
+
+
 METHODS = {
+    "tsp": tsp,
     "no_solape": no_overlap,
     "particion": lambda value: {"inferior": math.floor(value), "superior": math.ceil(value)},
     "dfj": lambda size: {"limite": size - 1},
@@ -271,6 +280,13 @@ def texts(item):
     return {"opcion": correct[0], "solucion": reference}
 
 
+def verify_case(case):
+    actual = METHODS[case["metodo"]](**case["parametros"])
+    for key, value in case["resultado"].items():
+        if key not in actual or not equal(actual[key], value):
+            raise ValueError(f"{case['metodo']}.{key}: calculado {actual.get(key)!r}, publicado {value!r}")
+
+
 def verify(item):
     spec = item.get("verificacion")
     if not spec:
@@ -279,10 +295,7 @@ def verify(item):
         print(f"MANUAL {item.get('id')}: {spec['revisionManual']}")
         return False
     for case in spec["casos"]:
-        actual = METHODS[case["metodo"]](**case["parametros"])
-        for key, value in case["resultado"].items():
-            if key not in actual or not equal(actual[key], value):
-                raise ValueError(f"{case['metodo']}.{key}: calculado {actual.get(key)!r}, publicado {value!r}")
+        verify_case(case)
     for field, body in texts(item).items():
         fragments = spec["evidencia"][field]
         if not fragments or any(normalized(token) not in normalized(body) for token in fragments):
@@ -301,7 +314,20 @@ def main():
             automated += verify(item)
         except (KeyError, TypeError, ValueError) as error:
             errors.append(f"{item.get('id')}: {error}")
-    print(f"Verificación de Optimización: {automated}/{len(items)} automatizados · {len(items) - automated - len(errors)} revisión manual.")
+    manual = len(items) - automated - len(errors)
+    sequences = 0
+    for module in load("catalog")["modules"]:
+        for lesson in module["lessons"]:
+            if "sequence" not in lesson:
+                continue
+            for stage in ("full", "guided", "new"):
+                try:
+                    verify_case(lesson["sequence"][stage]["verificacion"])
+                    sequences += 1
+                except (KeyError, TypeError, ValueError) as error:
+                    errors.append(f"{lesson['code']}/{stage}: {error}")
+    print(f"Secuencias didácticas: {sequences} ejemplos verificados.")
+    print(f"Verificación de Optimización: {automated}/{len(items)} automatizados · {manual} revisión manual.")
     for error in errors:
         print(f"ERROR {error}")
     return bool(errors)

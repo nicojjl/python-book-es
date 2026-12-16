@@ -191,12 +191,18 @@ test("Cada clase de Optimización incluye una introducción desarrollada y un ci
   await expect(notation.locator("code")).toHaveText("sum(c[i] * x[i] for i in range(n))");
   await expect(page.locator(".opt-block-practica code").first()).toContainText("all(");
 
-  for (const { id, title, ejercicioComprobacion } of catalog.modules.flatMap(({ lessons }) => lessons)) {
+  for (const { id, title, ejercicioComprobacion, sequence } of catalog.modules.flatMap(({ lessons }) => lessons)) {
     await page.evaluate((id) => { location.hash = id; }, id);
     await expect(page.locator("#chapter-article h1")).toHaveText(title);
     const introduction = page.getByRole("region", { name: "Introducción" });
     await expect(introduction).toBeVisible();
     await expect(page.locator(`[data-opt-activity="${ejercicioComprobacion}"]`)).toBeVisible();
+    if (sequence) {
+      await expect(page.getByRole("heading", { name: "Caso resuelto paso a paso" })).toBeVisible();
+      await expect(page.locator('[data-opt-section="ejemploIncompleto"] details[open]')).toHaveCount(0);
+      await expect(page.getByRole("heading", { name: "Problema nuevo sin pistas" })).toBeVisible();
+      await expect(page.locator('[data-opt-section="problemaTransferencia"] details[open]')).toHaveCount(0);
+    }
     const paragraphs = await introduction.locator("p").allInnerTexts();
     expect(paragraphs.join(" ").trim().split(/\s+/).length, id).toBeGreaterThanOrEqual(600);
     const summary = page.locator(".opt-block-resumen");

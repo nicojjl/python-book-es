@@ -53,6 +53,7 @@ const modules = (curriculum.units || []).map((unit) => {
         officialIds: cls.officialIds || [],
         objetivoVerificable: `${cls.alignment.condition}, ${cls.alignment.action}. Para comprobarlo, ${cls.alignment.criterion}.`,
         alignment: cls.alignment,
+        ...(cls.sequence ? { sequence: cls.sequence } : {}),
         prerrequisitos: cls.prerrequisitos || [],
         ejercicioComprobacion: cls.ejercicioComprobacion,
         practica: `${practice.id} · ${practice.objetivo}`,

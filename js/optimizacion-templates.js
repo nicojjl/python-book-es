@@ -273,6 +273,7 @@
     const { html, raw } = PyBook._ctx;
     const layoutMode = spec.layoutMode || "estandar";
     const pilot = spec.lessonPilot;
+    const sequence = lesson.sequence;
     const order = pilot ? DEFAULT_SECTION_ORDER : resolveSectionOrder(spec);
     const officialTags = (lesson.officialIds || []).length
       ? lesson.officialIds.map((id) => html`<span class="opt-tag">${id}</span>`)
@@ -329,6 +330,11 @@
             ${renderSimplexTableau(html, ex.tableau)}
             ${steps.length ? html`<ol class="opt-step-list">${steps.map((s) => html`<li>${s}</li>`)}</ol>` : ""}
             ${ex.conclusion ? html`<p class="opt-conclusion"><strong>Conclusión:</strong> ${ex.conclusion}</p>` : ""}
+            ${sequence ? html`
+              <h3>Caso resuelto paso a paso</h3>
+              <p>${sequence.full.statement}</p>
+              <p>${sequence.full.prompt}</p>
+              <p><strong>Resultado</strong> ${sequence.full.answer}</p>` : ""}
           </section>
         `;
       },
@@ -423,13 +429,21 @@
         return typeof blocks[key] === "function";
       })
       .map((key) => html`${blocks[key]()}
-        ${key === "ejemploResuelto" && spec.workedGap ? html`
+        ${key === "ejemploResuelto" && sequence ? html`
           <section class="opt-meta-card opt-block" data-opt-section="ejemploIncompleto">
             <h2>Completa el paso</h2>
-            <p>${spec.workedGap.statement}</p>
-            <p>${spec.workedGap.prompt}</p>
-            ${spec.workedGap.hint ? html`<details><summary>Ver pista</summary><p>${spec.workedGap.hint}</p></details>` : ""}
-            <details><summary>Comparar con el paso resuelto</summary><p>${spec.workedGap.answer}</p></details>
+            <p>${sequence.guided.statement}</p>
+            <p>${sequence.guided.prompt}</p>
+            <details><summary>Comparar con el paso resuelto</summary><p>${sequence.guided.answer}</p></details>
+            <p>${sequence.explanation.prompt}</p>
+            <details><summary>Comparar con la explicación experta</summary><p>${sequence.explanation.answer}</p></details>
+          </section>` : ""}
+        ${key === "ejerciciosAutonomos" && sequence ? html`
+          <section class="opt-meta-card opt-block" data-opt-section="problemaTransferencia">
+            <h2>Problema nuevo sin pistas</h2>
+            <p>${sequence.new.statement}</p>
+            <p>${sequence.new.prompt}</p>
+            <details><summary>Verificar después de resolver</summary><p>${sequence.new.answer}</p></details>
           </section>` : ""}
         ${key === "ejerciciosAutonomos" && pilot ? html`
           <section class="opt-meta-card opt-block" data-opt-section="errorComun">
