@@ -1,0 +1,105 @@
+{
+  "visibleWords": {
+    "O0-1": 1369,
+    "O0-2": 1372,
+    "O1-1": 1795,
+    "O1-2": 2015,
+    "O1-3": 1869,
+    "O2-1": 1799,
+    "O2-2": 1638,
+    "O2-3": 1682,
+    "O3-1": 1714,
+    "O3-2": 1868,
+    "O4-1": 1499,
+    "O4-2": 1579,
+    "O4-3": 1416,
+    "O5-1": 1557,
+    "O5-2": 1367,
+    "O6-1": 1460,
+    "O6-2": 1427,
+    "O7-1": 1515,
+    "O7-2": 1454,
+    "O8-1": 1466,
+    "O8-2": 1318,
+    "O9-1": 1359,
+    "O9-2": 1498,
+    "O10-1": 1354,
+    "O10-2": 1389,
+    "O11-1": 1487,
+    "O11-2": 1009,
+    "O12-1": 1334,
+    "O12-2": 1267
+  },
+  "readingWordsPerMinute": 170,
+  "activeMinutesPerLesson": 50,
+  "diagnosticMinutes": 25,
+  "controlMinutes": {
+    "formular": 12,
+    "calcular": 15,
+    "interpretar": 8,
+    "justificar": 10
+  },
+  "projectPlan": {
+    "P1": [
+      {
+        "week": 4,
+        "minutes": 75,
+        "task": "Leer datos, fijar índices y comprobar una semana a mano."
+      },
+      {
+        "week": 5,
+        "minutes": 125,
+        "task": "Construir balances de las cuatro semanas y anticipar inventario."
+      },
+      {
+        "week": 6,
+        "minutes": 150,
+        "task": "Resolver con el patrón de O2-3 y auditar horas y existencias."
+      },
+      {
+        "week": 7,
+        "minutes": 100,
+        "task": "Comparar el escenario modificado y terminar el memo."
+      }
+    ],
+    "P2": [
+      {
+        "week": 9,
+        "minutes": 75,
+        "task": "Revisar CSV, capacidades, unidades y rutas prohibidas."
+      },
+      {
+        "week": 10,
+        "minutes": 125,
+        "task": "Preparar balances de los extremos y un comprobador de flujos."
+      },
+      {
+        "week": 11,
+        "minutes": 250,
+        "task": "Después de O8-2, añadir los balances de hubs, resolver y probar el corte."
+      }
+    ],
+    "P3": [
+      {
+        "week": 14,
+        "minutes": 150,
+        "task": "Formular compatibilidades y detectar subciclos en la instancia pequeña."
+      },
+      {
+        "week": 15,
+        "minutes": 175,
+        "task": "Después de O11-1, implementar y auditar el MILP."
+      },
+      {
+        "week": 16,
+        "minutes": 175,
+        "task": "Comparar escenarios y separar costos, distancia y supuestos."
+      },
+      {
+        "week": 17,
+        "minutes": 150,
+        "task": "Cerrar validación y defensa antes de entregar."
+      }
+    ]
+  }
+}
