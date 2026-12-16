@@ -302,3 +302,38 @@ test("Optimización conserva el orden por intento y califica por ID de opción",
   await expect(card.locator("[data-feedback-box]")).toContainText("Respuesta correcta");
   await expect(card.locator("[data-solution-box]")).toContainText(`respuesta: ${letter}`);
 });
+
+test("Piloto O2 y O3 ofrece práctica gradual y mide densidad de lectura", async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/#opt-o2-1");
+  const measured = [];
+  for (const code of ["o2-1", "o2-2", "o2-3", "o3-1", "o3-2"]) {
+    await page.evaluate((code) => { location.hash = "opt-" + code; }, code);
+    await expect(page.locator("#chapter-article h1")).toContainText(code.toUpperCase());
+    const shell = page.locator(".opt-sections-flow");
+    await expect(shell.getByRole("heading", { name: "Mapa de prerrequisitos" })).toBeVisible();
+    await expect(shell.getByRole("heading", { name: "Pregunta inicial" })).toBeVisible();
+    await expect(shell.getByRole("heading", { name: "Ejemplo resuelto" })).toBeVisible();
+    await expect(shell.getByRole("heading", { name: "Completa el paso" })).toBeVisible();
+    await expect(shell.locator('[data-opt-section="practicaGuiada"] .opt-hint-details')).toHaveCount(1);
+    await expect(shell.getByRole("heading", { name: "Error común" })).toBeVisible();
+    await expect(shell.locator(".opt-summary-list li")).toHaveCount(5);
+    const ticket = shell.locator('[data-opt-section="ticketSalida"]');
+    await expect(ticket.locator("li")).toHaveCount(3);
+    await expect(ticket.locator("details[open]")).toHaveCount(0);
+    const stats = await shell.evaluate((element) => {
+      const words = element.innerText.trim().split(/\s+/).length;
+      const headings = [...element.querySelectorAll("section > h2, section > header > h2")]
+        .map((heading) => heading.getBoundingClientRect().top)
+        .sort((a, b) => a - b);
+      const density = Math.max(...headings.map((first) =>
+        headings.filter((top) => top >= first && top < first + 800).length));
+      return { words, readingMinutes: Math.round(words / 170 * 10) / 10, maxHeadingsPerScreen: density };
+    });
+    measured.push({ code, ...stats });
+    await ticket.getByText("Ver respuesta").first().click();
+    await expect(ticket.locator("details[open]")).toHaveCount(1);
+  }
+  await testInfo.attach("piloto-lectura.json", { body: JSON.stringify(measured, null, 2), contentType: "application/json" });
+  console.log("PILOTO OPT " + JSON.stringify(measured));
+});

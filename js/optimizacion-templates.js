@@ -272,7 +272,8 @@
   function renderLesson(catalog, lesson, spec = {}) {
     const { html, raw } = PyBook._ctx;
     const layoutMode = spec.layoutMode || "estandar";
-    const order = resolveSectionOrder(spec);
+    const pilot = spec.lessonPilot;
+    const order = pilot ? DEFAULT_SECTION_ORDER : resolveSectionOrder(spec);
     const officialTags = (lesson.officialIds || []).length
       ? lesson.officialIds.map((id) => html`<span class="opt-tag">${id}</span>`)
       : [html`<span class="opt-tag">${categoryLabel(lesson.category)}</span>`];
@@ -290,7 +291,7 @@
               <h2>Pregunta inicial</h2>
               <span>Introducción · Motivación</span>
             </header>
-            <p class="opt-question-prompt">${q.prompt}</p>
+            <p class="opt-question-prompt">${pilot?.motivation || q.prompt}</p>
             ${q.context ? html`<p class="opt-question-context">${q.context}</p>` : ""}
             ${q.translationRows ? renderTranslationTable(html, q.translationRows) : ""}
           </section>
@@ -389,13 +390,13 @@
         `;
       },
       resumen: () => {
-        const points = Array.isArray(spec.resumen) && spec.resumen.length
+        const points = pilot?.recap || (Array.isArray(spec.resumen) && spec.resumen.length
           ? spec.resumen
           : [
               `Objetivo: ${lesson.objetivoVerificable}`,
               `Práctica asociada: ${lesson.practica}`,
               `Evaluación: ${lesson.evaluacion}`,
-            ];
+            ]);
         return html`
           <section class="callout opt-block opt-block-resumen" data-opt-section="resumen">
             <p class="opt-summary-kicker">Conclusión · ${lesson.code}</p>
@@ -410,7 +411,7 @@
             </ul>
             ${lesson.practiceRoute ? html`<p><a href="#${lesson.practiceRoute}">Practicar · ${lesson.practica}</a></p>` : ""}
             ${spec.cierre ? html`<p class="opt-cierre-note"><strong>Cierre</strong> ${spec.cierre.replace(/^Cierre:\s*/i, "")}</p>` : ""}
-            ${spec.nextLesson ? html`<p><a href="#${spec.nextLesson.id}" class="code-btn opt-primary-btn opt-continue">✓ Marcar completada y continuar <span aria-hidden="true">→</span></a></p>` : ""}
+            ${spec.nextLesson && !pilot ? html`<p><a href="#${spec.nextLesson.id}" class="code-btn opt-primary-btn opt-continue">✓ Marcar completada y continuar <span aria-hidden="true">→</span></a></p>` : ""}
           </section>
         `;
       },
@@ -422,6 +423,26 @@
         return typeof blocks[key] === "function";
       })
       .map((key) => html`${blocks[key]()}
+        ${key === "ejemploResuelto" && spec.workedGap ? html`
+          <section class="opt-meta-card opt-block" data-opt-section="ejemploIncompleto">
+            <h2>Completa el paso</h2>
+            <p>${spec.workedGap.statement}</p>
+            <p>${spec.workedGap.prompt}</p>
+            ${spec.workedGap.hint ? html`<details><summary>Ver pista</summary><p>${spec.workedGap.hint}</p></details>` : ""}
+            <details><summary>Comparar con el paso resuelto</summary><p>${spec.workedGap.answer}</p></details>
+          </section>` : ""}
+        ${key === "ejerciciosAutonomos" && pilot ? html`
+          <section class="opt-meta-card opt-block" data-opt-section="errorComun">
+            <h2>Error común</h2><p>${pilot.error}</p>
+          </section>` : ""}
+        ${key === "resumen" && pilot ? html`
+          <section class="opt-meta-card opt-block" data-opt-section="ticketSalida">
+            <h2>Ticket de salida</h2>
+            <ol>${pilot.ticket.map(([prompt, answer]) => html`<li>
+              <p>${prompt}</p><details><summary>Ver respuesta</summary><p>${answer}</p></details>
+            </li>`)}</ol>
+            ${spec.nextLesson ? html`<a href="#${spec.nextLesson.id}" class="code-btn opt-primary-btn opt-continue">✓ Marcar completada y continuar →</a>` : ""}
+          </section>` : ""}
         ${key === "ejemploResuelto" && spec.computationalPrimer ? html`
           <section class="opt-meta-card opt-block" aria-label="${spec.computationalPrimer.title}">
             <h2>${spec.computationalPrimer.title}</h2>
@@ -440,11 +461,17 @@
           </div>
           <h1>${lesson.title}</h1>
           ${lesson.alignment ? html`<p class="opt-lead"><strong>Objetivo</strong> ${lesson.objetivoVerificable}</p>` : ""}
-          <p class="opt-prereq-inline">
+          ${pilot ? "" : html`<p class="opt-prereq-inline">
             <strong>Prerrequisitos:</strong> ${(lesson.prerrequisitos || []).join(" · ") || "Ninguno"}
-          </p>
+          </p>`}
         </header>
-        <div class="opt-sections-flow">
+        <div class="opt-sections-flow" ${pilot ? html`data-opt-pilot="v2"` : ""}>
+          ${pilot ? html`<section class="opt-meta-card opt-block" data-opt-section="mapaPrerrequisitos">
+            <h2>Mapa de prerrequisitos</h2>
+            <ol>${(lesson.prerrequisitos || []).map((topic) => html`<li>${topic}</li>`)}
+              <li>Meta · ${lesson.objetivoVerificable}</li>
+            </ol>
+          </section>` : ""}
           ${spec.introduccion ? html`
             <section class="opt-introduction" aria-label="Introducción">
               <h2>Introducción</h2>
