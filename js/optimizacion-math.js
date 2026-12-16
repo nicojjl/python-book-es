@@ -2,11 +2,19 @@
   "use strict";
 
   const namespace = "http://www.w3.org/1998/Math/MathML";
-  const variable = String.raw`(?:[xyzabcEIZ]\d+|[A-Za-zα-ωΑ-Ω]_(?:[A-Za-z0-9]+|\{[^}]+\})|[xyzZ])`;
-  const term = String.raw`(?:-?\d+(?:[.,]\d+)?\s*)?(?:${variable})|-?\d+(?:[.,]\d+)?`;
-  const sum = String.raw`(?:${term})(?:\s*[+−-]\s*(?:${term}))*`;
+  const indexed = String.raw`(?:[A-Za-zα-ωΑ-Ω]_)\w+|[A-Za-zα-ωΑ-Ω]_\{[^{}\n]+\}|[A-Zxyz]\d+`;
+  const variable = String.raw`(?:${indexed}|[A-Za-zα-ωΑ-Ω])(?:\*|\^[A-Za-z0-9]+)?`;
+  const number = String.raw`\$?-?\d+(?:[.,]\d+)?`;
+  const tuple = String.raw`\(\s*(?:${variable}|${number})(?:\s*,\s*(?:${variable}|${number}))+\s*\)`;
+  const group = String.raw`\((?:[\d\s.,+−*/|^-]|${indexed})+\)`;
+  const collection = String.raw`(?:\{\s*${number}(?:\s*,\s*${number})*\s*\}|\[\s*${number}(?:\s*,\s*${number})*\s*\])`;
+  const atom = String.raw`(?:(?:${variable})?${tuple}|${number}(?:\s?${indexed}|(?=[a-z]\b)[a-z]|\s?${group})?|${indexed}(?:\s+${indexed})?|${variable}|${group}(?:\s*${indexed})?|\|(?:${indexed}|${number}|[A-Za-z])\||[A-Za-z]\(\s*(?:${indexed}|${number}|[A-Za-z])\s*\)|\bA\s*x\b|${collection})`;
+  const operand = String.raw`(?:${atom})(?:\s*[+−*/·-]\s*(?:${atom}))*`;
+  const aggregate = String.raw`(?:sum|∑)(?:_\{[^{}\n]+\}|_[A-Za-z0-9]+)?(?:\s+${indexed})+`;
+  const relation = String.raw`(?:<=>|<=|>=|!=|→|->|≤|≥|≠|∈|∉|=|<|>|\b(?:not in|in)\b)`;
+  const side = String.raw`(?:${aggregate}|${operand})`;
   const expression = new RegExp(
-    String.raw`⟦([^⟧]+)⟧|\x60([^\x60\n]+)\x60|(?<![\p{L}\d])(?:(?:${sum})(?:\s*(?:<=|>=|≤|≥|=|<|>)\s*(?:${sum}))+|${variable.replace("|[xyzZ]", "")})(?![\p{L}\d])`,
+    String.raw`⟦([^⟧]+)⟧|\x60([^\x60\n]+)\x60|(?<![\p{L}\d_])(?:(?:scipy\.optimize(?:\.(?:linprog|milp))?|linprog|milp)\b()|(?:\b(?:min|max)\s+)?${side}(?:\s*${relation}\s*${side})+|${aggregate}|${tuple}|${indexed}|[A-Za-z]\*|[A-Za-z]\^\d+|(?:${number}\s*(?:kW|kg|h|TB)\s*(?:<=|>=|≤|≥|<|>)\s*${number}\s*(?:kW|kg|h|TB))|(?:<=|>=|!=|≤|≥|≠|=|<|>)\s*${number}|<=|>=|!=|≤|≥|≠|=|(?<=\s)[<>](?=\s)|->|→)(?![\p{L}\d_])`,
     "gu"
   );
 
@@ -18,9 +26,17 @@
 
   function line(source) {
     const row = element("mrow");
-    source = source.replace(/\bsum(?=_)/g, "∑").replace(/\bnot in\b/g, "∉").replace(/\bin\b/g, "∈");
-    const tokens = /\[\s*\[[^\]]+\](?:\s*,\s*\[[^\]]+\])*\s*\]|\[[\d, .;−-]+\]|[\p{L}∑]+(?:_(?:\{[^}]+\}|[A-Za-z0-9]+)|\d+)?(?:\^[A-Za-z0-9]+)?|\d+(?:[.,]\d+)?|<=>|<=|>=|<-|->|[^\s]/gu;
+    source = source.replace(/\bsum(?=_|\s)/g, "∑").replace(/\bnot in\b/g, "∉").replace(/\bin\b/g, "∈");
+    const fraction = String.raw`(?:\d+(?:[.,]\d+)?|${indexed})`;
+    const simpleFraction = new RegExp(String.raw`^(${fraction})\s*/\s*(${fraction})$`, "u");
+    const fractions = String.raw`${fraction}\s*/\s*${fraction}`;
+    const tokens = new RegExp(fractions + "|" + /\[\s*\[[^\]]+\](?:\s*,\s*\[[^\]]+\])*\s*\]|\[[\d, .;−-]+\]|[\p{L}∑]+(?:_(?:\{[^}]+\}|[A-Za-z0-9]+)|\d+)?(?:\^[A-Za-z0-9]+|\*(?![\p{L}\d(]))?|\d+(?:[.,]\d+)?|<=>|<=|>=|!=|<-|->|[^\s]/u.source, "gu");
     for (const [token] of source.matchAll(tokens)) {
+      const divided = simpleFraction.exec(token);
+      if (divided) {
+        row.append(element("mfrac", line(divided[1]), line(divided[2])));
+        continue;
+      }
       if (token.startsWith("[") && token.endsWith("]")) {
         const rows = token.startsWith("[[") ? [...token.matchAll(/\[([^\[\]]+)\]/g)].map((match) => match[1]) : token.slice(1, -1).split(";");
         row.append(element("mrow", element("mo", "["), element("mtable", ...rows.map((cells) =>
@@ -28,18 +44,19 @@
         ))), element("mo", "]")));
         continue;
       }
-      const identifier = /^([\p{L}∑]+)(?:_(\{[^}]+\}|[A-Za-z0-9]+)|(\d+))?(?:\^([A-Za-z0-9]+))?$/u.exec(token);
+      const identifier = /^([\p{L}∑]+)(?:_(\{[^}]+\}|[A-Za-z0-9]+)|(\d+))?(?:\^([A-Za-z0-9]+)|(\*))?$/u.exec(token);
       if (identifier) {
-        const [, base, namedSub, digits, sup] = identifier;
+        const [, base, namedSub, digits, power, star] = identifier;
+        const sup = power || star;
         const sub = namedSub || digits;
         let part = element(base === "∑" ? "mo" : "mi", base);
         if (sub) part = sup
           ? element(base === "∑" ? "munderover" : "msubsup", part, line(sub.replace(/^\{|\}$/g, "")), line(sup))
           : element("msub", part, line(sub.replace(/^\{|\}$/g, "")));
-        if (sup && !sub) part = element("msup", part, element("mi", sup));
+        if (sup && !sub) part = element("msup", part, element(star ? "mo" : "mi", sup));
         row.append(part);
       } else {
-        const symbols = { "<=": "≤", ">=": "≥", "<=>": "⇔", "->": "→", "<-": "←", "-": "−", "*": "·" };
+        const symbols = { "<=": "≤", ">=": "≥", "<=>": "⇔", "!=": "≠", "->": "→", "<-": "←", "-": "−", "*": "·" };
         row.append(element(/^\d/.test(token) ? "mn" : "mo", symbols[token] || token));
       }
     }
@@ -104,9 +121,9 @@
         let cursor = 0;
         for (const match of matches) {
           fragment.append(content.slice(cursor, match.index));
-          if (match[2]) {
+          if (match[2] || match[3] !== undefined) {
             const snippet = document.createElement("code");
-            snippet.textContent = match[2];
+            snippet.textContent = match[2] || match[0];
             fragment.append(snippet);
           } else {
             fragment.append(typeset(match[1] || match[0]));

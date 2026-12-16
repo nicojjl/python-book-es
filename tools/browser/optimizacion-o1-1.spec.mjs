@@ -54,7 +54,7 @@ test("O1-1 Del encargo al modelo: stepper adaptado, 3 ejercicios, cierre y móvi
 
   // Ejercicio 3: plan óptimo (15, 20)
   await page.locator("[data-check-ex3]").click();
-  await expect(page.locator("[data-fb-ex3]")).toContainText("Z* = 1550");
+  await expect(page.locator("[data-fb-ex3] math").filter({ hasText: "1550" })).toContainText("Z*=1550");
 
   // Verificar móvil (360px) sin desborde horizontal
   await page.setViewportSize({ width: 360, height: 800 });

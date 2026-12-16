@@ -200,3 +200,26 @@ test("Cada clase de Optimización tiene cierre y distingue fórmulas de Python",
     await expect(summary.locator(".opt-cierre-note")).toBeVisible();
   }
 });
+
+test("Preparaciones, controles y certamen componen las fórmulas al mostrar las soluciones", async ({ page }) => {
+  await page.goto("/#opt-o1-prep");
+  await expect(page.locator("[data-opt-ex-card] math").first()).toBeVisible();
+
+  await page.goto("/#opt-c1");
+  const firstQuestion = page.locator("[data-ctrl-q]").first();
+  await expect(firstQuestion.locator(".opt-prep-statement math").first()).toBeVisible();
+  await page.locator("#opt-ctrl-grade-btn").click();
+  await expect(firstQuestion.locator("[data-ctrl-q-sol] math").first()).toBeVisible();
+
+  await page.goto("/#opt-certamen-final");
+  await page.locator("#opt-cf-start-btn").click();
+  await expect(page.locator(".opt-prep-statement math").first()).toBeVisible();
+  const answer = page.locator("[data-cf-why]").first();
+  await answer.fill("x_1 <= 40");
+  await expect(answer).toHaveValue("x_1 <= 40");
+  await page.locator("#opt-cf-submit-btn").click();
+  await expect(page.locator("math mfrac").first()).toBeVisible();
+
+  await page.goto("/#opt-o0-2");
+  await expect(page.locator(".opt-notation-list code")).toHaveText("sum(c[i] * x[i] for i in range(n))");
+});
