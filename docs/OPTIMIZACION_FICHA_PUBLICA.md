@@ -4,7 +4,9 @@
 - **Ruta principal**: `#optimizacion-bienvenida`
 - **Requisitos de entrada**: Álgebra lineal elemental, sistemas de ecuaciones lineales, desigualdades en $\mathbb{R}^2$ y programación básica en Python (nivelados en el diagnóstico sin nota `#opt-o0-diagnostico` y el módulo `O0`).
 - **Herramienta computacional (`DEC-01`)**: `Python 3` + `scipy.optimize` (`linprog` y `milp` con backend HiGHS) para modelamiento indexado y verificación independiente.
-- **Evaluación oficial**: `50%` Controles acumulativos (`C1`–`C7`, con promedio `Con >= 50`) + `50%` Proyectos aplicados (`P1`–`P3`, con promedio `Pro >= 50`), nota mínima de aprobación `55`. Incluye además un **Simulacro Final Integrador de 90 minutos** (`#opt-certamen-final`) como práctica no calificatoria.
+- **Evaluación del programa y práctica**: `50%` Controles acumulativos (`C1`–`C7`, con promedio `Con >= 50`) + `50%` Proyectos aplicados (`P1`–`P3`, con promedio `Pro >= 50`), nota mínima de aprobación `55`. El curso elige siete controles y tres proyectos dentro de los rangos del programa. Incluye además un **Simulacro Final Integrador de 90 minutos** (`#opt-certamen-final`) como práctica no calificatoria.
+
+Para estudiar, intenta cada ejercicio antes de abrir la guía. Después explica qué decidiste, cómo comprobaste la factibilidad y por qué tu solución es óptima. Anota qué paso debes volver a practicar antes del control.
 
 ## Temario y recorrido semanal (O0–O12)
 

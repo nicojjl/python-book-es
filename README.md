@@ -9,6 +9,8 @@ Plataforma gratuita de cursos para estudiar de forma autónoma. Elige un curso, 
 - [Python 3](https://nicojjl.github.io/python-book-es/#m0-leccion-1) · Desde los fundamentos hasta proyectos y rutas de especialización, con código ejecutable en el navegador y ejercicios autocorregibles.
 - [Inglés (Texto, Listening y Speaking, A1–C2)](https://nicojjl.github.io/python-book-es/#ingles-diagnostico) · Diagnóstico adaptativo, 218 páginas de lectura graduada, 61 lecciones de Listening y 61 lecciones de Speaking con reconocimiento de voz y modos alternativos.
 
+- [Optimización](https://nicojjl.github.io/python-book-es/#optimizacion-bienvenida) · Preparación autónoma para INF30625 con clases, visualizaciones, controles y proyectos. Consulta la [ficha y el recorrido](docs/OPTIMIZACION_FICHA_PUBLICA.md).
+
 ## Plan de estudios de Python (26 módulos: 19 del núcleo + 4 rutas + cierre)
 
 ### Python — Básico
