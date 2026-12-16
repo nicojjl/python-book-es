@@ -433,8 +433,8 @@
     },
     ejerciciosMountId: "opt-o2-1-ejercicios",
     resumen: [
-      "La intersección de semiplanos lineales forma un poliedro convexo cuyos vértices concentran los candidatos óptimos.",
-      "Una restricción es activa si su holgura es 0 en el óptimo; es redundante si al eliminarla la región factible no cambia.",
+      { title: "Vértices y región factible", text: "La intersección de semiplanos lineales forma un poliedro convexo cuyos vértices concentran los candidatos óptimos." },
+      { title: "Holgura y redundancia", text: "Una restricción es activa si su holgura es 0 en el óptimo; es redundante si al eliminarla la región factible no cambia." },
     ],
     cierre: "Ya sabes graficar semiplanos, calcular vértices y leer holguras. En O2-2 veremos qué ocurre cuando hay múltiples óptimos, infactibilidad o un objetivo no acotado.",
     nextLesson: { id: "opt-o2-2", label: "Continuar con O2-2: Casos especiales en PL →" },
@@ -641,8 +641,8 @@
     },
     ejerciciosMountId: "opt-o2-2-ejercicios",
     resumen: [
-      "Múltiples óptimos ocurren cuando la recta de nivel coincide con la pendiente de una arista óptima.",
-      "Infactibilidad (F = vacío) y objetivo no acotado (Z -> +inf) indican errores en las restricciones.",
+      { title: "Óptimos alternativos", text: "Múltiples óptimos ocurren cuando la recta de nivel coincide con la pendiente de una arista óptima." },
+      { title: "Infactibilidad y no acotación", text: "Infactibilidad (F = vacío) y objetivo no acotado (Z -> +inf) indican errores en las restricciones." },
     ],
     cierre: "Queda una distinción clave: ¿una región factible no acotada implica siempre un objetivo no acotado? Lo comprobaremos en O2-3.",
     nextLesson: { id: "opt-o2-3", label: "Continuar con O2-3: Región no acotada con óptimo finito →" },
@@ -782,8 +782,8 @@
     },
     ejerciciosMountId: "opt-o2-3-ejercicios",
     resumen: [
-      "Región factible no acotada != objetivo no acotado.",
-      "Un óptimo finito existe sobre una región no acotada siempre que todas las direcciones de recesión empeoren (o mantengan) el objetivo.",
+      { title: "Región y objetivo", text: "Región factible no acotada != objetivo no acotado." },
+      { title: "Óptimo finito", text: "Un óptimo finito existe sobre una región no acotada siempre que todas las direcciones de recesión empeoren (o mantengan) el objetivo." },
     ],
     cierre: "Completaste O2 · Programación lineal y método gráfico. En O3 escalaremos a más de 2 variables con el método Simplex.",
     nextLesson: { id: "opt-o3-1", label: "Continuar con O3-1 →" },

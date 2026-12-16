@@ -175,8 +175,8 @@
     },
     ejerciciosMountId: "opt-o9-1-ejercicios",
     resumen: [
-      "La asignación 1 a 1 requiere exactamente un 1 por fila y por columna.",
-      "Optimizar por fila separadamente produce conflictos o costos subóptimos frente al óptimo global.",
+      { title: "Reglas de asignación", text: "La asignación 1 a 1 requiere exactamente un 1 por fila y por columna." },
+      { title: "Óptimo global", text: "Optimizar por fila separadamente produce conflictos o costos subóptimos frente al óptimo global." },
     ],
     cierre: "En O9-2 extenderemos este modelo a matrices rectangulares, tareas incompatibles por habilidades y la nota de extensión sobre el Algoritmo Húngaro.",
     nextLesson: { id: "opt-o9-2", label: "Continuar con O9-2: Matrices rectangulares y habilidades →" },
@@ -271,8 +271,8 @@
     },
     ejerciciosMountId: "opt-o9-2-ejercicios",
     resumen: [
-      "En problemas rectangulares (m > n), las filas llevan <= 1 y las columnas = 1.",
-      "Las habilidades requeridas se modelan restringiendo el dominio de pares válidos (i, j) in H.",
+      { title: "Pares habilitados", text: "En problemas rectangulares (m > n), las filas llevan <= 1 y las columnas = 1." },
+      { title: "Algoritmo húngaro", text: "Las habilidades requeridas se modelan restringiendo el dominio de pares válidos (i, j) in H." },
       "El Algoritmo Húngaro queda identificado como extensión para el caso cuadrado clásico.",
     ],
     cierre: "Completaste O9 · Asignación. En O10 abordarás flujo en redes de camino más corto, flujo máximo y flujo a costo mínimo.",

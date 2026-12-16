@@ -177,8 +177,8 @@
     },
     ejerciciosMountId: "opt-o8-1-ejercicios",
     resumen: [
-      "Todo nodo de transbordo cumple sum(entrante) = sum(saliente).",
-      "Los arcos dirigidos pueden tener capacidades u_{ij} que obligan a desviar flujo por nodos intermedios.",
+      { title: "Balance de cada nodo", text: "Todo nodo de transbordo cumple sum(entrante) = sum(saliente)." },
+      { title: "Costo del flujo", text: "Los arcos dirigidos pueden tener capacidades u_{ij} que obligan a desviar flujo por nodos intermedios." },
     ],
     cierre: "En O8-2 aplicaremos este mismo principio a una red telemática con tráfico agregado en routers núcleo.",
     nextLesson: { id: "opt-o8-2", label: "Continuar con O8-2: Caso telemático con tráfico agregado →" },
@@ -247,8 +247,8 @@
     },
     ejerciciosMountId: "opt-o8-2-ejercicios",
     resumen: [
-      "El transbordo unifica transporte, ruteo telemático y cadenas de suministro bajo la misma ecuación de balance nodal.",
-      "Un enlace troncal entre nodos intermedios permite aprovechar capacidad ociosa entre rutas.",
+      { title: "Red y capacidades", text: "El transbordo unifica transporte, ruteo telemático y cadenas de suministro bajo la misma ecuación de balance nodal." },
+      { title: "Interpretación de los flujos", text: "Un enlace troncal entre nodos intermedios permite aprovechar capacidad ociosa entre rutas." },
     ],
     cierre: "Completaste O8 · Transbordo. En O9 estudiarás flujos en redes de camino más corto, flujo máximo y flujo a costo mínimo.",
     nextLesson: { id: "opt-o9-1", label: "Continuar con O9-1 →" },

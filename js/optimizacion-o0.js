@@ -304,9 +304,9 @@
     },
     ejerciciosMountId: "opt-o0-1-ej",
     resumen: [
-      "Un sistema lineal 2×2 no paralelo tiene solución única dada por la intersección de sus rectas.",
-      "El pivoteo gaussiano usa operaciones elementales de fila para triangular el sistema e identificar variables básicas y libres.",
-      "La forma matricial Ax = b permite expresar cientos de restricciones de manera compacta.",
+      { title: "Intersección única", text: "Un sistema lineal 2×2 no paralelo tiene solución única dada por la intersección de sus rectas." },
+      { title: "Operaciones de fila", text: "El pivoteo gaussiano usa operaciones elementales de fila para triangular el sistema e identificar variables básicas y libres." },
+      { title: "Forma matricial", text: "La forma matricial Ax = b permite expresar cientos de restricciones de manera compacta." },
     ],
     cierre: "Cierre: dominado el equilibrio algebraico y matricial, en O0-2 pasarás a desigualdades (semiplanos), sumatorias y verificación en Python.",
     nextLesson: { id: "opt-o0-2", label: "Continuar con O0-2: Semiplanos y Python →" },
@@ -355,8 +355,13 @@
     intuicion: "Una ecuación divide el plano con una recta; una inecuación elige uno de los dos lados (un semiplano). En Python, verificar un modelo significa evaluar una suma ponderada y comprobar que todas las desigualdades devuelvan True.",
     notacion: {
       summary: "Cuatro piezas de repaso rápido antes de O1:",
-      formula: "Recta: ax + by = c  (interceptos (c/a, 0) y (0, c/b))\nInecuación: -kx <= m  <=>  kx >= -m  (invertir al dividir por negativo)\nSumatoria: sum_{i=1..n} c_i x_i  <=>  sum(c[i]*x[i] for i in range(n))",
-      caption: "Síntesis: rectas, inecuaciones, sumatorias y Python",
+      caption: "Síntesis de rectas, inecuaciones, sumatorias y Python",
+      rows: [
+        { label: "Recta", expression: "ax + by = c", description: "Interceptos en ⟦(c/a, 0)⟧ y ⟦(0, c/b)⟧ cuando los coeficientes correspondientes son distintos de cero." },
+        { label: "Inecuación", expression: "-kx <= m <=> kx >= -m", description: "El sentido cambia al multiplicar o dividir por un número negativo." },
+        { label: "Sumatoria", expression: "∑_{i=1}^n c_i x_i = c_1 x_1 + c_2 x_2 + … + c_n x_n", description: "La notación compacta representa la suma de los productos." },
+        { label: "Python", code: "sum(c[i] * x[i] for i in range(n))", description: "La misma suma con índices de Python, que empiezan en cero." },
+      ],
     },
     ejemploResuelto: {
       statement: "Evaluamos el plan x = [3, 4] en la red con c = [5, 2] y límite 2x1 + x2 <= 10:",
@@ -378,9 +383,9 @@
     },
     ejerciciosMountId: "opt-o0-2-ej",
     resumen: [
-      "Dividir o multiplicar una inecuación por un número negativo invierte su sentido.",
-      "Un punto de prueba fuera de la recta frontera determina qué semiplano es factible.",
-      "Las sumatorias lineales se traducen directamente a `sum(a*b for a, b in zip(c, x))` en Python.",
+      { title: "Sentido de la desigualdad", text: "Dividir o multiplicar una inecuación por un número negativo invierte su sentido." },
+      { title: "Costo acumulado", text: "Un punto de prueba fuera de la recta frontera determina qué semiplano es factible." },
+      { title: "Código de comprobación", text: "Las sumatorias lineales se traducen directamente a `sum(a*b for a, b in zip(c, x))` en Python." },
     ],
     cierre: "Cierre de O0: ya tienes los prerrequisitos listos. Si alguna duda persiste, repite el diagnóstico sin nota o avanza a modelar en O1-1.",
     nextLesson: { id: "opt-o1-1", label: "Comenzar O1-1: Del encargo al modelo →" },

@@ -160,8 +160,8 @@
     },
     ejerciciosMountId: "opt-o10-1-ejercicios",
     resumen: [
-      "Las restricciones de entrada y salida (grado 1) son necesarias pero no suficientes para un recorrido cerrado único.",
-      "Un subconjunto de nodos puede formar un subciclo cerrado de bajo costo si no se prohíbe explícitamente.",
+      { title: "Entrada y salida", text: "Las restricciones de entrada y salida (grado 1) son necesarias pero no suficientes para un recorrido cerrado único." },
+      { title: "Detección de subciclos", text: "Un subconjunto de nodos puede formar un subciclo cerrado de bajo costo si no se prohíbe explícitamente." },
     ],
     cierre: "En O10-2 formularemos las restricciones de eliminación de subciclos y distinguiremos entre hallar una ruta válida y demostrar que es óptima.",
     nextLesson: { id: "opt-o10-2", label: "Continuar con O10-2: Eliminación de subciclos y optimalidad →" },
@@ -268,8 +268,8 @@
     },
     ejerciciosMountId: "opt-o10-2-ejercicios",
     resumen: [
-      "DFJ prohíbe que cualquier subconjunto S (2 <= |S| <= n-1) contenga |S| arcos internos.",
-      "Encontrar un tour válido fija un incumbente (cota superior); demostrar optimalidad exige acotar el resto del espacio.",
+      { title: "Restricciones DFJ", text: "DFJ prohíbe que cualquier subconjunto S (2 <= |S| <= n-1) contenga |S| arcos internos." },
+      { title: "Factibilidad y optimalidad", text: "Encontrar un tour válido fija un incumbente (cota superior); demostrar optimalidad exige acotar el resto del espacio." },
     ],
     cierre: "Completaste O10 · Vendedor viajero. En O11 estudiarás flujo máximo y camino más corto en redes.",
     nextLesson: { id: "opt-o11-1", label: "Continuar con O11-1 →" },

@@ -224,9 +224,9 @@
     },
     ejerciciosMountId: "opt-o11-1-ejercicios",
     resumen: [
-      "Herramienta documentada del curso (DEC-01): Python 3 + scipy.optimize (linprog / milp).",
-      "Distingue siempre: óptimo certificado, factible sin optimalidad certificada, infactible y no acotado.",
-      "Verifica independientemente A x <= b y c^T x fuera del solver.",
+      { title: "Herramientas de referencia", text: "Herramienta documentada del curso (DEC-01): Python 3 + scipy.optimize (linprog / milp)." },
+      { title: "Estados del solucionador", text: "Distingue siempre: óptimo certificado, factible sin optimalidad certificada, infactible y no acotado." },
+      { title: "Verificación independiente", text: "Verifica independientemente A x <= b y c^T x fuera del solver." },
     ],
     cierre: "En O11-2 aplicaremos esta misma verificación computacional a algoritmos de redes y análisis de decisiones.",
     nextLesson: { id: "opt-o11-2", label: "Continuar con O11-2: Verificación en redes y decisiones →" },
@@ -296,8 +296,8 @@
     },
     ejerciciosMountId: "opt-o11-2-ejercicios",
     resumen: [
-      "Separa datos (JSON/diccionarios) de la construcción indexada del modelo.",
-      "Ejecuta siempre una verificación independiente de balances y cotas sobre la salida del solver.",
+      { title: "Datos y modelo", text: "Separa datos (JSON/diccionarios) de la construcción indexada del modelo." },
+      { title: "Balances y cotas", text: "Ejecuta siempre una verificación independiente de balances y cotas sobre la salida del solver." },
     ],
     cierre: "Completaste O11 · Implementación computacional. En O12 cerrarás el curso integrando el proyecto de modelamiento y solución.",
     nextLesson: { id: "opt-o12-1", label: "Continuar con O12-1 →" },

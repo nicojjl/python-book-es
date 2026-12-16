@@ -4652,6 +4652,109 @@ body[data-course="optimizacion"] math[display="block"] {
   padding: 0.5rem 0.65rem;
 }
 
+.opt-block-resumen {
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--border);
+  border-inline-start: 0.35rem solid var(--accent);
+  border-radius: 0.9rem;
+  background: var(--code-card-bg);
+  box-shadow: 0 3px 8px #0001;
+}
+
+.opt-block-resumen > h2 {
+  border: 0;
+  margin: 0 0 0.85rem;
+  padding: 0;
+}
+
+.opt-summary-kicker,
+.opt-notation-caption {
+  color: var(--accent);
+  font: 650 0.85em/1.4 system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.opt-block-resumen .opt-summary-list {
+  display: grid;
+  gap: 0.85rem;
+  padding: 0;
+  list-style: none;
+}
+
+.opt-summary-list li {
+  display: grid;
+  grid-template-columns: 1.3em minmax(0, 1fr);
+  gap: 0.45em;
+}
+
+.opt-summary-list p {
+  margin: 0.15em 0 0;
+}
+
+.opt-summary-check,
+.opt-block-resumen .opt-cierre-note > strong {
+  color: var(--accent);
+}
+
+.opt-block-resumen .opt-cierre-note {
+  margin-block: 1rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--bg);
+}
+
+.opt-notation-sheet {
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+  padding: 0.75rem;
+  box-shadow: 0 2px 5px #0001;
+}
+
+.opt-notation-caption {
+  margin: 0 0 0.65rem;
+}
+
+.opt-notation-list {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+}
+
+.opt-notation-row {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, max-content) minmax(0, 1fr);
+  gap: 0.65rem;
+  align-items: baseline;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 0.55rem;
+  padding: 0.45rem 0.6rem;
+}
+
+.opt-notation-row dt {
+  color: var(--accent);
+  font: 650 0.8em/1.3 system-ui, sans-serif;
+  text-transform: uppercase;
+}
+
+.opt-notation-row dd {
+  margin: 0;
+  min-width: 0;
+}
+
+.opt-notation-row code {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 720px) {
+  .opt-notation-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.3rem;
+  }
+}
+
 /* ==========================================================================
    Widgets interactivos del Módulo 2 (Listas)
    ========================================================================== */

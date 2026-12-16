@@ -246,8 +246,8 @@
     },
     ejerciciosMountId: "opt-o5-1-ejercicios",
     resumen: [
-      "La relajación lineal entrega una cota optimista en cada nodo.",
-      "La primera solución entera encontrada puede ser subóptima; solo se certifica el óptimo cuando no quedan nodos abiertos con cota mejor que el incumbente.",
+      { title: "Relajación y cotas", text: "La relajación lineal entrega una cota optimista en cada nodo." },
+      { title: "Cuándo se certifica el óptimo", text: "La primera solución entera encontrada puede ser subóptima; solo se certifica el óptimo cuando no quedan nodos abiertos con cota mejor que el incumbente." },
     ],
     cierre: "En O5-2 cerrarás el módulo justificando rigurosamente cuándo la exploración restante no puede mejorar el incumbente.",
     nextLesson: { id: "opt-o5-2", label: "Continuar con O5-2: Justificación de poda y optimalidad →" },
@@ -334,10 +334,10 @@
     },
     ejerciciosMountId: "opt-o5-2-ejercicios",
     resumen: [
-      "Agregar restricciones de ramificación nunca mejora el valor de la relajación LP.",
-      "Cuando todas las ramas restantes tienen cota peor o igual al incumbente, queda demostrado que el incumbente es óptimo global.",
+      { title: "Efecto de ramificar", text: "Agregar restricciones de ramificación nunca mejora el valor de la relajación LP." },
+      { title: "Certificado de optimalidad", text: "Cuando todas las ramas restantes tienen cota peor o igual al incumbente, queda demostrado que el incumbente es óptimo global." },
     ],
-    cierre: "Completaste O5 · Relajación, cotas y ramificación y acotamiento. En O6 abordarás el flujo en redes (camino más corto, flujo máximo y flujo a costo mínimo).",
+    cierre: "Completaste O5 · Relajación, cotas y ramificación y acotamiento. En O6 practicarás propagación de dominios y búsqueda con retroceso.",
     nextLesson: { id: "opt-o6-1", label: "Continuar con O6-1 →" },
     mount(article) {
       mountO52Exercises(article.querySelector("#opt-o5-2-ejercicios"));

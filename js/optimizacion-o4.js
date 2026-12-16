@@ -168,8 +168,8 @@
     },
     ejerciciosMountId: "opt-o4-1-ejercicios",
     resumen: [
-      "Continuas (flujos), enteras (conteo de equipos) y binarias (decisiones sí/no).",
-      "Redondear una solución continua puede violar restricciones o empeorar el objetivo.",
+      { title: "Dominios de las variables", text: "Continuas (flujos), enteras (conteo de equipos) y binarias (decisiones sí/no)." },
+      { title: "Riesgo del redondeo", text: "Redondear una solución continua puede violar restricciones o empeorar el objetivo." },
     ],
     cierre: "En O4-2 usaremos variables binarias para modelar selección, exclusión, implicación, activación y capacidad en apertura de instalaciones.",
     nextLesson: { id: "opt-o4-2", label: "Continuar con O4-2: Restricciones lógicas y Big-M →" },
@@ -309,8 +309,8 @@
     },
     ejerciciosMountId: "opt-o4-2-ejercicios",
     resumen: [
-      "Selección (sum y_j <= k), exclusión (y_1 + y_2 <= 1) e implicación (y_1 <= y_2).",
-      "x_j <= M_j y_j acopla variables continuas y binarias usando la capacidad real M_j.",
+      { title: "Reglas binarias", text: "Selección (sum y_j <= k), exclusión (y_1 + y_2 <= 1) e implicación (y_1 <= y_2)." },
+      { title: "Activación y capacidad", text: "x_j <= M_j y_j acopla variables continuas y binarias usando la capacidad real M_j." },
     ],
     cierre: "En O4-3 aplicaremos este mismo enfoque mixto a la asignación de turnos con cobertura, descanso y horas extra.",
     nextLesson: { id: "opt-o4-3", label: "Continuar con O4-3: Asignación de turnos →" },
@@ -406,8 +406,8 @@
     },
     ejerciciosMountId: "opt-o4-3-ejercicios",
     resumen: [
-      "Siempre documenta qué representa y_{i,t}=1 y el significado físico de cada constante (R_t, M_j, H_max).",
-      "Los modelos MILP combinan variables binarias de decisión lógica con variables continuas de operación.",
+      { title: "Significado de los coeficientes", text: "Siempre documenta qué representa y_{i,t}=1 y el significado físico de cada constante (R_t, M_j, H_max)." },
+      { title: "Decisiones mixtas", text: "Los modelos MILP combinan variables binarias de decisión lógica con variables continuas de operación." },
     ],
     cierre: "Completaste O4 · Programación lineal entera y binaria. En O5 aprenderás algoritmos de solución para modelos enteros (Ramificación y Acotamiento).",
     nextLesson: { id: "opt-o5-1", label: "Continuar con O5-1 →" },

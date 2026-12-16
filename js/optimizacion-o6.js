@@ -224,8 +224,8 @@
     },
     ejerciciosMountId: "opt-o6-1-ejercicios",
     resumen: [
-      "AllDifferent(x_1..x_n) prohíbe valores repetidos y propaga eliminaciones apenas una variable se fija.",
-      "El backtracking deshace la última elección cuando una rama conduce a un dominio vacío o conflicto.",
+      { title: "Dominios finitos", text: "AllDifferent(x_1..x_n) prohíbe valores repetidos y propaga eliminaciones apenas una variable se fija." },
+      { title: "Propagación", text: "El backtracking deshace la última elección cuando una rama conduce a un dominio vacío o conflicto." },
     ],
     cierre: "En O6-2 agregaremos no solapamiento de duraciones y optimización de un criterio sobre las soluciones factibles.",
     nextLesson: { id: "opt-o6-2", label: "Continuar con O6-2: No solapamiento y optimización en CP →" },
@@ -340,8 +340,8 @@
     },
     ejerciciosMountId: "opt-o6-2-ejercicios",
     resumen: [
-      "El no solapamiento exige que un intervalo termine antes de que comience el otro.",
-      "Optimizar en CP añade cotas dinámicas Z < Z_inc sobre las soluciones factibles encontradas.",
+      { title: "No solapamiento", text: "El no solapamiento exige que un intervalo termine antes de que comience el otro." },
+      { title: "Objetivo del problema", text: "Optimizar en CP añade cotas dinámicas Z < Z_inc sobre las soluciones factibles encontradas." },
     ],
     cierre: "Completaste O6 · Programación con restricciones. En O7 explorarás heurísticas y metaheurísticas para problemas a gran escala.",
     nextLesson: { id: "opt-o7-1", label: "Continuar con O7-1 →" },

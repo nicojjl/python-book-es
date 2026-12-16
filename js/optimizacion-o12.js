@@ -168,9 +168,9 @@
     },
     ejerciciosMountId: "opt-o12-1-ejercicios",
     resumen: [
-      "Descarta información irrelevante y declara explícitamente los supuestos (demanda determinística, divisibilidad).",
-      "Políticas distintas (costo puro vs. redundancia) producen modelos y métodos distintos (PL vs. MILP).",
-      "El análisis de sensibilidad muestra cuándo una restricción pasa de tener holgura a ser cuello de botella.",
+      { title: "Datos y supuestos", text: "Descarta información irrelevante y declara explícitamente los supuestos (demanda determinística, divisibilidad)." },
+      { title: "Comparación de políticas", text: "Políticas distintas (costo puro vs. redundancia) producen modelos y métodos distintos (PL vs. MILP)." },
+      { title: "Sensibilidad", text: "El análisis de sensibilidad muestra cuándo una restricción pasa de tener holgura a ser cuello de botella." },
     ],
     cierre: "En O12-2 cerrarás el curso con la guía práctica para defender tu modelo en una revisión técnica.",
     nextLesson: { id: "opt-o12-2", label: "Continuar con O12-2: Guía de defensa en revisión técnica →" },
@@ -277,9 +277,9 @@
     },
     ejerciciosMountId: "opt-o12-2-ejercicios",
     resumen: [
-      "Justifica siempre el dominio de cada variable y el sentido (=, <=, >=) de cada restricción.",
-      "Documenta el método empleado, su estado de convergencia y tu verificación independiente.",
-      "Explicita los límites de la conclusión y cómo cambia la decisión ante variaciones de demanda o capacidad.",
+      { title: "Variables y restricciones", text: "Justifica siempre el dominio de cada variable y el sentido (=, <=, >=) de cada restricción." },
+      { title: "Método y verificación", text: "Documenta el método empleado, su estado de convergencia y tu verificación independiente." },
+      { title: "Límites de la decisión", text: "Explicita los límites de la conclusión y cómo cambia la decisión ante variaciones de demanda o capacidad." },
     ],
     cierre: "¡Completaste todas las unidades O0–O12 de Optimización! Ya puedes revisar controles (C1–C7) y proyectos integradores (P1–P3).",
     mount(article) {

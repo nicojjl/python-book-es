@@ -205,8 +205,8 @@
     },
     ejerciciosMountId: "opt-o7-1-ejercicios",
     resumen: [
-      "Un modelo de transporte balanceado cumple sum S_i = sum D_j y usa igualdades en oferta y demanda.",
-      "La matriz de envíos x_{ij} y el diagrama de red bipartito representan exactamente el mismo flujo.",
+      { title: "Oferta y demanda", text: "Un modelo de transporte balanceado cumple sum S_i = sum D_j y usa igualdades en oferta y demanda." },
+      { title: "Matriz y red de envíos", text: "La matriz de envíos x_{ij} y el diagrama de red bipartito representan exactamente el mismo flujo." },
     ],
     cierre: "En O7-2 trabajaremos modelos desbalanceados, rutas prohibidas, capacidades en arcos y cuándo justificar = frente a <= o >=.",
     nextLesson: { id: "opt-o7-2", label: "Continuar con O7-2: Desbalance, rutas prohibidas y capacidades →" },
@@ -313,9 +313,9 @@
     },
     ejerciciosMountId: "opt-o7-2-ejercicios",
     resumen: [
-      "Justifica =, <= o >= según si el encargo habla de capacidad máxima, obligación exacta o mínimo requerido.",
-      "Las rutas prohibidas (x_{ij} = 0) y capacidades (x_{ij} <= u_{ij}) pueden volver infactible una red incluso con exceso de oferta.",
-      "Los algoritmos tabulares clásicos (Vogel, Stepping-Stone) quedan identificados como extensión.",
+      { title: "Sentido de las restricciones", text: "Justifica =, <= o >= según si el encargo habla de capacidad máxima, obligación exacta o mínimo requerido." },
+      { title: "Capacidades y rutas prohibidas", text: "Las rutas prohibidas (x_{ij} = 0) y capacidades (x_{ij} <= u_{ij}) pueden volver infactible una red incluso con exceso de oferta." },
+      { title: "Métodos especializados", text: "Los algoritmos tabulares clásicos (Vogel, Stepping-Stone) quedan identificados como extensión." },
     ],
     cierre: "Completaste O7 · Transporte. En O8 generalizarás este modelo a flujo en redes con nodos de transbordo, flujo máximo y camino más corto.",
     nextLesson: { id: "opt-o8-1", label: "Continuar con O8-1 →" },

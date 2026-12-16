@@ -6,7 +6,7 @@
   const term = String.raw`(?:-?\d+(?:[.,]\d+)?\s*)?(?:${variable})|-?\d+(?:[.,]\d+)?`;
   const sum = String.raw`(?:${term})(?:\s*[+−-]\s*(?:${term}))*`;
   const expression = new RegExp(
-    String.raw`⟦([^⟧]+)⟧|(?<![\p{L}\d])(?:(?:${sum})(?:\s*(?:<=|>=|≤|≥|=|<|>)\s*(?:${sum}))+|${variable.replace("|[xyzZ]", "")})(?![\p{L}\d])`,
+    String.raw`⟦([^⟧]+)⟧|\x60([^\x60\n]+)\x60|(?<![\p{L}\d])(?:(?:${sum})(?:\s*(?:<=|>=|≤|≥|=|<|>)\s*(?:${sum}))+|${variable.replace("|[xyzZ]", "")})(?![\p{L}\d])`,
     "gu"
   );
 
@@ -33,8 +33,10 @@
         const [, base, namedSub, digits, sup] = identifier;
         const sub = namedSub || digits;
         let part = element(base === "∑" ? "mo" : "mi", base);
-        if (sub) part = element("msub", part, line(sub.replace(/^\{|\}$/g, "")));
-        if (sup) part = element("msup", part, element("mi", sup));
+        if (sub) part = sup
+          ? element(base === "∑" ? "munderover" : "msubsup", part, line(sub.replace(/^\{|\}$/g, "")), line(sup))
+          : element("msub", part, line(sub.replace(/^\{|\}$/g, "")));
+        if (sup && !sub) part = element("msup", part, element("mi", sup));
         row.append(part);
       } else {
         const symbols = { "<=": "≤", ">=": "≥", "<=>": "⇔", "->": "→", "<-": "←", "-": "−", "*": "·" };
@@ -101,7 +103,14 @@
         const fragment = document.createDocumentFragment();
         let cursor = 0;
         for (const match of matches) {
-          fragment.append(content.slice(cursor, match.index), typeset(match[1] || match[0]));
+          fragment.append(content.slice(cursor, match.index));
+          if (match[2]) {
+            const snippet = document.createElement("code");
+            snippet.textContent = match[2];
+            fragment.append(snippet);
+          } else {
+            fragment.append(typeset(match[1] || match[0]));
+          }
           cursor = match.index + match[0].length;
         }
         fragment.append(content.slice(cursor));

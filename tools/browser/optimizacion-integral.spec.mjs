@@ -181,3 +181,22 @@ test("Optimización muestra matrices, sistemas y fórmulas dinámicas con MathML
   await expect(page.locator(".opt-question-prompt math").first()).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
 });
+
+test("Cada clase de Optimización tiene cierre y distingue fórmulas de Python", async ({ page, request }) => {
+  const catalog = await (await request.get("/optimizacion/data/catalog.json")).json();
+  await page.goto("/#opt-o0-2");
+  const notation = page.locator(".opt-notation-list");
+  await expect(notation.locator("dt")).toHaveText(["Recta", "Inecuación", "Sumatoria", "Python"]);
+  await expect(notation.locator("math munderover")).toHaveCount(1);
+  await expect(notation.locator("code")).toHaveText("sum(c[i] * x[i] for i in range(n))");
+  await expect(page.locator(".opt-block-practica code").first()).toContainText("all(");
+
+  for (const { id, title } of catalog.modules.flatMap(({ lessons }) => lessons)) {
+    await page.evaluate((id) => { location.hash = id; }, id);
+    await expect(page.locator("#chapter-article h1")).toHaveText(title);
+    const summary = page.locator(".opt-block-resumen");
+    await expect(summary.getByRole("heading", { name: "Resumen y cierre" })).toBeVisible();
+    await expect(summary.locator(".opt-summary-list li").first()).toBeVisible();
+    await expect(summary.locator(".opt-cierre-note")).toBeVisible();
+  }
+});

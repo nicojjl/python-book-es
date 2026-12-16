@@ -282,9 +282,9 @@
     },
     ejerciciosMountId: "opt-o1-1-ejercicios",
     resumen: [
-      "Todo modelo parte identificando parámetros fijos (datos) y variables de decisión con su dominio físico.",
-      "Cada restricción exige consistencia dimensional entre lado izquierdo y derecho, además del sentido correcto (<= para topes, >= para mínimos).",
-      "Comprobar una solución candidata contra todas las restricciones y unidades previene errores silenciosos.",
+      { title: "Parámetros y variables de decisión", text: "Todo modelo parte identificando parámetros fijos (datos) y variables de decisión con su dominio físico." },
+      { title: "Consistencia dimensional y sentido", text: "Cada restricción exige consistencia dimensional entre lado izquierdo y derecho, además del sentido correcto (<= para topes, >= para mínimos)." },
+      { title: "Validación y prevención de errores", text: "Comprobar una solución candidata contra todas las restricciones y unidades previene errores silenciosos." },
     ],
     cierre: "Cierre: ya cuentas con un protocolo verificable para pasar de un encargo verbal a un modelo matemático consistente. En la siguiente clase distinguirás cuándo basta encontrar una solución factible (CSP) y cuándo optimizar un objetivo (COP).",
     nextLesson: { id: "opt-o1-2", label: "Continuar con O1-2: CSP vs. COP →" },

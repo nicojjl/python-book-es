@@ -94,6 +94,23 @@
     `;
   }
 
+  function renderNotationRows(html, notation) {
+    return html`
+      <div class="opt-notation-sheet" role="group" aria-label="${notation.caption}">
+        <p class="opt-notation-caption">${notation.caption}</p>
+        <dl class="opt-notation-list">
+          ${notation.rows.map(({ label, expression, code, description }) => html`
+            <div class="opt-notation-row">
+              <dt><span>${label}</span></dt>
+              <dd>${code ? html`<code>${code}</code>` : html`<span data-opt-math>${expression}</span>`}</dd>
+              <dd>${description}</dd>
+            </div>
+          `)}
+        </dl>
+      </div>
+    `;
+  }
+
   function renderTranslationTable(html, rows) {
     if (!Array.isArray(rows) || !rows.length) return "";
     return html`
@@ -259,7 +276,7 @@
           <section class="opt-meta-card opt-block opt-block-notacion ${layoutMode === "modelamiento" ? "opt-focus-primary" : ""}" data-opt-section="notacion">
             <h2>Notación y formulación</h2>
             ${n.summary ? html`<p>${n.summary}</p>` : ""}
-            ${renderFormulaBlock(html, n.formula, n.caption || "Modelo matemático")}
+            ${n.rows?.length ? renderNotationRows(html, n) : renderFormulaBlock(html, n.formula, n.caption || "Modelo matemático")}
             ${renderTranslationTable(html, n.translationRows)}
           </section>
         `;
@@ -344,9 +361,17 @@
             ];
         return html`
           <section class="callout opt-block opt-block-resumen" data-opt-section="resumen">
-            <div class="callout-title">Resumen y cierre</div>
-            <ul>${points.map((pt) => html`<li>${pt}</li>`)}</ul>
-            ${spec.cierre ? html`<p class="opt-cierre-note">${spec.cierre}</p>` : ""}
+            <p class="opt-summary-kicker">Conclusión · ${lesson.code}</p>
+            <h2>Resumen y cierre</h2>
+            <ul class="opt-summary-list">
+              ${points.map((point) => html`
+                <li>
+                  <span class="opt-summary-check" aria-hidden="true">✓</span>
+                  <div>${point.title ? html`<strong>${point.title}</strong>` : ""}<p>${point.text ?? point}</p></div>
+                </li>
+              `)}
+            </ul>
+            ${spec.cierre ? html`<p class="opt-cierre-note"><strong>Cierre</strong> ${spec.cierre.replace(/^Cierre:\s*/i, "")}</p>` : ""}
             ${spec.nextLesson ? html`<p><a href="#${spec.nextLesson.id}" class="code-btn opt-primary-btn">${spec.nextLesson.label}</a></p>` : ""}
           </section>
         `;
