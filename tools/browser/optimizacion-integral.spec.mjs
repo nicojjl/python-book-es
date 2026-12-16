@@ -56,10 +56,10 @@ test("Recorrido integral de Optimización: URL directa, clase, teclado, práctic
   // 4. Resolver y calificar un control (#opt-c1) y consultar resultados (#opt-resultado-c1)
   await page.goto("/index.html#opt-c1", { waitUntil: "domcontentloaded" });
   await expect(page.locator("[data-opt-control='C1']")).toBeVisible();
-  const ctrlTextareas = page.locator("[data-opt-control='C1'] textarea");
-  const textareaCount = await ctrlTextareas.count();
-  for (let i = 0; i < textareaCount; i += 1) {
-    await ctrlTextareas.nth(i).fill("x1, x2 >= 0; función objetivo Z = 40*x1 + 30*x2; sujeto a 2*x1 + x2 <= 100 y x1 + x2 <= 80; factible en el punto esquina.");
+  const questions = page.locator("[data-ctrl-q]");
+  await expect(questions.first()).toBeVisible();
+  for (const question of await questions.all()) {
+    await question.getByRole("radio").first().check();
   }
   await page.locator("#opt-ctrl-grade-btn").click();
   await expect(page.locator("#opt-ctrl-summary")).toBeVisible();

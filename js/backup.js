@@ -262,9 +262,11 @@
 
       const optKey = storage.KEYS.OPT_PROGRESS?.key;
       const optCompleted = optKey ? storage.get(optKey, null) : null;
-      if (Array.isArray(optCompleted) && optCompleted.length > 0) {
+      const controls = storage.get(storage.KEYS.OPT_CONTROLS?.key, null);
+      const attempts = storage.get(storage.KEYS.OPT_CERTAMEN?.key, null);
+      if (optCompleted?.length || controls || attempts) {
         const payload = JSON.parse(jsonStr);
-        payload.optimizacion = { completed: optCompleted };
+        payload.optimizacion = { completed: optCompleted || [], controls, attempts };
         jsonStr = JSON.stringify(payload, null, 2);
       }
       const dateTag = new Date().toISOString().slice(0, 10);
@@ -323,7 +325,9 @@
         const opt = data.optimizacion;
         const validOpt = opt && typeof opt === "object" && !Array.isArray(opt) &&
           Array.isArray(opt.completed) &&
-          opt.completed.every((id) => typeof id === "string" && id.trim().length > 0);
+          opt.completed.every((id) => typeof id === "string" && id.trim().length > 0) &&
+          (opt.controls == null || (typeof opt.controls === "object" && !Array.isArray(opt.controls))) &&
+          (opt.attempts == null || storage.isCertamenAttempts(opt.attempts));
         if (!optKey || !validOpt) {
           return { ok: false, error: "El progreso de Optimización del respaldo es inválido." };
         }
@@ -334,6 +338,13 @@
       }
       if (res.ok && hasOpt && !storage.set(optKey, [...new Set(data.optimizacion.completed)])) {
         return { ok: false, error: "No se pudo guardar el progreso de Optimización." };
+      }
+      if (res.ok && hasOpt) {
+        const { controls, attempts } = data.optimizacion;
+        if ((controls != null && !storage.set(storage.KEYS.OPT_CONTROLS.key, controls)) ||
+            (attempts != null && !storage.set(storage.KEYS.OPT_CERTAMEN.key, attempts))) {
+          return { ok: false, error: "No se pudo guardar el historial de Optimización." };
+        }
       }
       if (res.ok && englishWrites.size) {
         const adapter = englishStorage.createEvalAdapter();

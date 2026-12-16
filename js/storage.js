@@ -30,6 +30,8 @@
     PROJECT_CHECKS: { key: "pybook_project_checks_v1", group: "progress", exportable: true },
     MEXAM_HISTORY: { key: "pybook_mexam_history_v1", group: "progress", exportable: true },
     CERTAMEN_ATTEMPTS: { key: "pybook_certamen_v1", group: "progress", exportable: true },
+    OPT_CONTROLS: { key: "pybook_opt_controls_v1", group: "progress" },
+    OPT_CERTAMEN: { key: "pybook_opt_certamen_v1", group: "progress" },
     OPT_PROGRESS: { key: "pybook_opt_progress_v1", group: "progress", exportable: true },
     SCHEMA_VERSION: { key: "pybook_schema_version", group: "misc", exportable: false },
     BACKUP_META: { key: "pybook_backup_meta_v1", group: "misc", exportable: false },
@@ -174,7 +176,7 @@
           return raw;
         }
       }
-      // Preservar el valor corrupto en memoria y NO sobrescribir localStorage en silencio
+      // Conservar el valor original si está corrupto.
       corruptedRaw.set(key, raw);
       notifyError({ type: "corrupt", key, raw, error: err });
       return cloneFallback(fallback);
