@@ -34,56 +34,40 @@
     return list;
   }
 
-  function ensureInglesManifest() {
+  const tracks = [
+    ["texto", "ingles", "lessons"],
+    ["listening", "listening", "listening"],
+    ["speaking", "speaking", "speaking"]
+  ];
+
+  function ensureManifest([track, key, file]) {
     const ctx = PyBook._ctx;
-    if (ctx.inglesManifest) return Promise.resolve(ctx.inglesManifest);
-    if (ctx.inglesManifestPromise) return ctx.inglesManifestPromise;
-    ctx.inglesManifestPromise = fetch("ingles/data/lessons.json")
+    const manifest = key + "Manifest";
+    const pending = manifest + "Promise";
+    const failed = manifest + "Failed";
+    if (ctx[manifest]) return Promise.resolve(ctx[manifest]);
+    if (ctx[pending]) return ctx[pending];
+    ctx[failed] = false;
+    ctx[pending] = fetch(`ingles/data/${file}.json`)
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
       })
       .then((data) => {
-        ctx.inglesManifest = data;
-        ctx.inglesLessons = flattenInglesManifest(data, "texto");
-        return ctx.inglesManifest;
+        ctx[key + "Lessons"] = flattenInglesManifest(data, track);
+        ctx[manifest] = data;
+        return data;
       })
       .catch((err) => {
-        ctx.inglesManifestPromise = null;
+        ctx[pending] = null;
+        ctx[failed] = true;
         throw err;
       });
-    return ctx.inglesManifestPromise;
+    return ctx[pending];
   }
 
-  function ensureListeningManifest() {
-    const ctx = PyBook._ctx;
-    if (ctx.listeningManifest) return Promise.resolve(ctx.listeningManifest);
-    if (ctx.listeningManifestPromise) return ctx.listeningManifestPromise;
-    ctx.listeningManifestPromise = fetch("ingles/data/listening.json")
-      .then((res) => (res.ok ? res.json() : null))
-      .catch(() => null)
-      .then((data) => {
-        ctx.listeningManifest = data || { levels: [] };
-        ctx.listeningLessons = flattenInglesManifest(ctx.listeningManifest, "listening");
-        return ctx.listeningManifest;
-      });
-    return ctx.listeningManifestPromise;
-  }
-
-  function ensureSpeakingManifest() {
-    const ctx = PyBook._ctx;
-    if (ctx.speakingManifest) return Promise.resolve(ctx.speakingManifest);
-    if (ctx.speakingManifestPromise) return ctx.speakingManifestPromise;
-    ctx.speakingManifestPromise = fetch("ingles/data/speaking.json")
-      .then((res) => (res.ok ? res.json() : null))
-      .catch(() => null)
-      .then((data) => {
-        ctx.speakingManifest = data || { levels: [] };
-        ctx.speakingLessons = flattenInglesManifest(ctx.speakingManifest, "speaking");
-        return ctx.speakingManifest;
-      });
-    return ctx.speakingManifestPromise;
-  }
+  const [ensureInglesManifest, ensureListeningManifest, ensureSpeakingManifest] =
+    tracks.map((track) => () => ensureManifest(track));
 
   function inglesUnitNodeId(nodePrefix, unitId) {
     if (nodePrefix === "ingles-listening") return `ingles-listening-${unitId}`;
@@ -303,14 +287,18 @@
       html`<li><div class="nav-row"><span class="nav-caret-spacer" aria-hidden="true"></span><span class="nav-label">${msg}</span></div></li>`;
     const renderCourseRoot = (id, label, icon, body) => html`<li class="nav-group ${expandedNodes.has(id) ? "is-expanded" : ""}" data-node-id="${id}">${navRowBtns(id, expandedNodes.has(id), `curso ${label}`, html`${icon}<span>${label}</span>`, "is-module nav-track-row nav-course-root", "", "nav-module-btn nav-course-btn")}<ul id="nav-children-${id}" class="nav-list nav-children">${body}</ul></li>`;
 
+    const syllabusMessage = (key, emptyMessage) => navMessage(
+      ctx[`${key}ManifestFailed`] ? "No se pudo cargar el temario. Cierra y vuelve a abrir para reintentar." :
+        ctx[`${key}Manifest`] ? emptyMessage : "Cargando temario..."
+    );
     const textoHtml = renderInglesOutline(ctx.inglesManifest, "ingles");
     const listeningHtml = renderInglesOutline(ctx.listeningManifest, "ingles-listening");
     const speakingHtml = renderInglesOutline(ctx.speakingManifest, "ingles-speaking");
     const optHtml = PyBook._renderOptimizacionOutline ? PyBook._renderOptimizacionOutline(ctx.optCatalog) : raw("");
     const inglesBody = html`
-      ${renderInglesTrack("ingles-track-texto", "Inglés · Texto (A1–C2)", textoHtml.value ? textoHtml : navMessage("Cargando temario..."), { icon: "book" })}
-      ${renderInglesTrack("ingles-track-listening", "Inglés · Listening (A1–C2)", listeningHtml.value ? listeningHtml : navMessage(ctx.listeningManifest ? "Las lecciones de Listening estarán disponibles próximamente." : "Cargando temario..."), { icon: "speaker" })}
-      ${renderInglesTrack("ingles-track-speaking", "Inglés · Speaking (A1–C2)", speakingHtml.value ? speakingHtml : navMessage(ctx.speakingManifest ? "Las lecciones de Speaking estarán disponibles próximamente." : "Cargando temario..."), { icon: "microphone" })}
+      ${renderInglesTrack("ingles-track-texto", "Inglés · Texto (A1–C2)", textoHtml.value ? textoHtml : syllabusMessage("ingles", "Todavía no hay lecciones de Texto."), { icon: "book" })}
+      ${renderInglesTrack("ingles-track-listening", "Inglés · Listening (A1–C2)", listeningHtml.value ? listeningHtml : syllabusMessage("listening", "Las lecciones de Listening estarán disponibles próximamente."), { icon: "speaker" })}
+      ${renderInglesTrack("ingles-track-speaking", "Inglés · Speaking (A1–C2)", speakingHtml.value ? speakingHtml : syllabusMessage("speaking", "Las lecciones de Speaking estarán disponibles próximamente."), { icon: "microphone" })}
       ${renderInglesTrack("ingles-track-examenes", "Certámenes por destreza (MCER A1–C2)", html`<li><div class="nav-row"><a href="#ingles-certamenes" class="nav-label" data-id="ingles-certamenes">Elegir destreza o simulacro</a></div></li>`, { icon: "certamen" })}
       ${renderInglesTrack("ingles-track-anki", "Anki · Tarjetas de repaso (A1–C2)", html`<li><div class="nav-row"><a href="#ingles-anki" class="nav-label" data-id="ingles-anki">Abrir mazos y repaso</a></div></li>`, { icon: "review" })}
     `;
@@ -358,6 +346,11 @@
     if (!ctx) return;
     const { els, expandedNodes } = ctx;
 
+    function refreshSidebar() {
+      renderSidebar();
+      PyBook.progress.updateProgressUI();
+    }
+
     els.nav.addEventListener("click", (e) => {
       const caret = e.target.closest(".nav-toggle-caret");
       const modBtn = e.target.closest(".nav-module-btn");
@@ -368,11 +361,12 @@
         if (nodeId) {
           const nextExpanded = !expandedNodes.has(nodeId);
           if (nextExpanded) {
-            if (nodeId === "course-ingles" && (!PyBook._ctx.inglesManifest || !PyBook._ctx.listeningManifest || !PyBook._ctx.speakingManifest)) {
-              Promise.allSettled([ensureInglesManifest(), ensureListeningManifest(), ensureSpeakingManifest()]).then(() => {
-                renderSidebar();
-                PyBook.progress.updateProgressUI();
-              });
+            for (const track of tracks) {
+              const [id, key] = track;
+              if ((nodeId === "course-ingles" || nodeId === `ingles-track-${id}`) &&
+                  !ctx[key + "Manifest"] && !ctx[key + "ManifestPromise"]) {
+                ensureManifest(track).then(refreshSidebar, refreshSidebar);
+              }
             }
             if (nodeId === "course-optimizacion" && !PyBook._ctx.optCatalog) {
               PyBook.ensureOptimizacionRoute?.().then(() => PyBook._ensureOptimizacionCatalog?.()).then(() => {
@@ -492,7 +486,7 @@
       }
     });
 
-    resetButton.addEventListener("click", (event) => {
+    resetButton.addEventListener("click", async (event) => {
       if (event.detail > 1) return;
       resetStep += 1;
       if (resetStep < 3) {
@@ -500,13 +494,23 @@
         resetLabel.textContent = resetStep === 1 ? "¿Seguro?" : "Sí, reiniciar";
         resetButton.setAttribute("aria-label", resetStep === 1 ? "Confirmar reinicio" : "Sí, borrar progreso");
         resetStatus.textContent = resetStep === 1
-          ? "¿Estás seguro? Se borrará el progreso guardado (Python y Optimización) y sus borradores."
+          ? "¿Estás seguro? Se borrará el progreso de los cursos y los borradores de Python."
           : "¿Seguro de nuevo? Pulsa una vez más para borrar el progreso.";
         clearTimeout(resetTimeout);
         resetTimeout = setTimeout(cancelReset, 15000);
         return;
       }
       cancelReset();
+      resetButton.disabled = true;
+      try {
+        await PyBook._loadInglesScript("ingles/js/storage.js");
+        window.ReadBook.storage.clearGroups("progress");
+      } catch {
+        resetStatus.textContent = "No se pudo reiniciar el progreso. Inténtalo de nuevo.";
+        return;
+      } finally {
+        resetButton.disabled = false;
+      }
       PyBook.storage.clearGroups(["progress", "drafts", "hints", "vfs"]);
       if (PyBook.storage.KEYS && PyBook.storage.KEYS.BACKUP_META) {
         PyBook.storage.remove(PyBook.storage.KEYS.BACKUP_META.key);
