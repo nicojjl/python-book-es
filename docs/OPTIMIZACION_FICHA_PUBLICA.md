@@ -1,39 +1,39 @@
 # Ficha Pública · Optimización (INF30625)
 
-- **Código y créditos**: `INF30625` · 5 SCT-Chile · 17 semanas.
-- **Ruta principal**: `#optimizacion-bienvenida`
-- **Requisitos de entrada**: Álgebra lineal elemental, sistemas de ecuaciones lineales, desigualdades en $\mathbb{R}^2$ y programación básica en Python (nivelados en el diagnóstico sin nota `#opt-o0-diagnostico` y el módulo `O0`).
-- **Herramienta computacional (`DEC-01`)**: `Python 3` + `scipy.optimize` (`linprog` y `milp` con backend HiGHS) para modelamiento indexado y verificación independiente.
-- **Evaluación del programa y práctica**: `50%` Controles acumulativos (`C1`–`C7`, con promedio `Con >= 50`) + `50%` Proyectos aplicados (`P1`–`P3`, con promedio `Pro >= 50`), nota mínima de aprobación `55`. El curso elige siete controles y tres proyectos dentro de los rangos del programa. Incluye además un **Simulacro Final Integrador de 90 minutos** (`#opt-certamen-final`) como práctica no calificatoria.
+<!-- Generado por tools/build-optimizacion-docs.mjs -->
 
-Para estudiar, intenta cada ejercicio antes de abrir la guía. Después explica qué decidiste, cómo comprobaste la factibilidad y por qué tu solución es óptima. Anota qué paso debes volver a practicar antes del control.
+- **Código y créditos** · `INF30625` · 5 SCT-Chile · 17 semanas.
+- **Ruta principal** · `#optimizacion-bienvenida`
+- **Prerrequisitos** · INF129 (Introducción a la Programación) y MAT061 (Álgebra Lineal). El módulo O0 incluye un diagnóstico formativo.
+- **Evaluación** · Controles 50% y proyectos 50%. Promedios mínimos de 50 en controles y 50 en proyectos. Nota final mínima de 55.
+- **Herramienta computacional** · Se usa Python y SciPy como referencia. El visor integrado presenta resultados ilustrativos.
 
-## Temario y recorrido semanal (O0–O12)
+## Temario y recorrido semanal
 
-| Módulo | Qué practicar |
-| --- | --- |
-| **O0 · Nivelación: Álgebra Lineal y Estructuras en Python** | Sistemas lineales, matrices y pivoteo gaussiano, Semiplanos, convexidad básica y grafos en Python |
-| **O1 · Fundamentos de Modelamiento Matemático** | Del encargo al modelo, Problemas CSP vs. problemas COP, Factibilidad, óptimo local y óptimo global |
-| **O2 · Programación lineal y método gráfico** | Construir la región factible y hallar el óptimo, Distinguir los cuatro regímenes geométricos, Comparar dos objetivos sobre una región no acotada |
-| **O3 · Método simplex** | Relacionar pivotes simplex con vértices, Resolver un modelo de tres variables e interpretar la parada |
-| **O4 · Programación lineal entera y binaria** | Graficar puntos enteros y evaluar el redondeo, Formular decisiones binarias y reglas lógicas, Verificar restricciones de selección y turnos |
-| **O5 · Ramificación y acotamiento** | Construir un árbol y justificar las podas, Certificar la optimalidad con cotas e incumbente |
-| **O6 · Programación con restricciones** | Propagar dominios y aplicar retroceso, Pasar de satisfacción a optimización con restricciones |
-| **O7 · Transporte** | Formular y verificar una tabla de envíos, Analizar desbalance, capacidades y métodos de transporte |
-| **O8 · Transbordo** | Verificar la conservación de flujo por nodo, Modelar transbordo en una red telemática |
-| **O9 · Asignación** | Modelar la asignación uno a uno, Comparar la asignación óptima con una heurística |
-| **O10 · Vendedor viajero** | Detectar y eliminar subciclos, Distinguir factibilidad de optimalidad de una ruta |
-| **O11 · Implementación computacional** | Interpretar casos ilustrativos de un solucionador, Verificar independientemente una solución de redes |
-| **O12 · Integración y defensa técnica** | Comparar políticas y analizar cambios en los datos, Justificar el modelo y sus límites en una revisión |
+| Módulo | Semanas | Clases |
+| --- | --- | --- |
+| **O0 · Nivelación: Álgebra Lineal y Estructuras en Python** | 1 | `#opt-o0-1` Sistemas lineales, matrices y pivoteo gaussiano; `#opt-o0-2` Semiplanos, convexidad básica y grafos en Python |
+| **O1 · Fundamentos de Modelamiento Matemático** | 2 | `#opt-o1-1` Del encargo al modelo; `#opt-o1-2` Problemas CSP vs. problemas COP; `#opt-o1-3` Factibilidad, óptimo local y óptimo global |
+| **O2 · Programación lineal y método gráfico** | 3 | `#opt-o2-1` Construir la región factible y hallar el óptimo; `#opt-o2-2` Distinguir los cuatro regímenes geométricos; `#opt-o2-3` Comparar dos objetivos sobre una región no acotada |
+| **O3 · Método simplex** | 4 | `#opt-o3-1` Relacionar pivotes simplex con vértices; `#opt-o3-2` Resolver un modelo de tres variables e interpretar la parada |
+| **O4 · Programación lineal entera y binaria** | 5, 6 | `#opt-o4-1` Graficar puntos enteros y evaluar el redondeo; `#opt-o4-2` Formular decisiones binarias y reglas lógicas; `#opt-o4-3` Verificar restricciones de selección y turnos |
+| **O5 · Ramificación y acotamiento** | 7 | `#opt-o5-1` Construir un árbol y justificar las podas; `#opt-o5-2` Certificar la optimalidad con cotas e incumbente |
+| **O6 · Programación con restricciones** | 8 | `#opt-o6-1` Propagar dominios y aplicar retroceso; `#opt-o6-2` Pasar de satisfacción a optimización con restricciones |
+| **O7 · Transporte** | 9, 10 | `#opt-o7-1` Formular y verificar una tabla de envíos; `#opt-o7-2` Analizar desbalance, capacidades y métodos de transporte |
+| **O8 · Transbordo** | 11 | `#opt-o8-1` Verificar la conservación de flujo por nodo; `#opt-o8-2` Modelar transbordo en una red telemática |
+| **O9 · Asignación** | 12, 13 | `#opt-o9-1` Modelar la asignación uno a uno; `#opt-o9-2` Comparar la asignación óptima con una heurística |
+| **O10 · Vendedor viajero** | 14 | `#opt-o10-1` Detectar y eliminar subciclos; `#opt-o10-2` Distinguir factibilidad de optimalidad de una ruta |
+| **O11 · Implementación computacional** | 15 | `#opt-o11-1` Interpretar casos ilustrativos de un solucionador; `#opt-o11-2` Verificar independientemente una solución de redes |
+| **O12 · Integración y defensa técnica** | 16, 17 | `#opt-o12-1` Comparar políticas y analizar cambios en los datos; `#opt-o12-2` Justificar el modelo y sus límites en una revisión |
 
 ## Calendario de evaluaciones y práctica
 
-- **Controles acumulativos**: `C1` (Semana 3, `#opt-c1`), `C2` (Semana 5, `#opt-c2`), `C3` (Semana 7, `#opt-c3`), `C4` (Semana 10, `#opt-c4`), `C5` (Semana 11, `#opt-c5`), `C6` (Semana 13, `#opt-c6`), `C7` (Semana 17, `#opt-c7`)
-- **Proyectos laborales**: `P1` (Semana 7, `#opt-p1`), `P2` (Semana 11, `#opt-p2`), `P3` (Semana 17, `#opt-p3`)
-- **Simulacro final integrador (90 min, práctica)**: `#opt-certamen-final`
+- **Controles acumulativos** · `C1` (Semana 3, `#opt-c1`), `C2` (Semana 5, `#opt-c2`), `C3` (Semana 7, `#opt-c3`), `C4` (Semana 10, `#opt-c4`), `C5` (Semana 11, `#opt-c5`), `C6` (Semana 13, `#opt-c6`), `C7` (Semana 17, `#opt-c7`)
+- **Proyectos** · `P1` (Semana 7, `#opt-p1`), `P2` (Semana 11, `#opt-p2`), `P3` (Semana 17, `#opt-p3`)
+- **Simulacro** · 90 minutos · `#opt-certamen-final`. Práctica integradora del curso (simulacro no calificatorio para la nota oficial INF30625).
 
-## Procedencia y licencias de recursos
+## Procedencia y licencias
 
-- **Textos, enunciados, rúbricas y datasets (`.json`/`.csv`)**: Obra original redactada en español para el curso `INF30625` dentro de `nicojjl/python-book-es`.
-- **Visualizaciones interactivas (SVG/HTML/JS)**: Implementadas nativamente en Vanilla JS/SVG (`js/optimizacion-*.js`) sin imágenes de terceros ni activos con restricciones de redistribución.
-- **Ecosistema de referencia computacional**: Ejemplos de código alineados a `Python 3` (PSF License) y `SciPy` (`scipy.optimize.linprog` / `milp` con motor `HiGHS`, BSD-3-Clause / MIT).
+Los textos, bancos, pautas y conjuntos de datos se redactaron para este curso. Las visualizaciones usan HTML, SVG y JavaScript. Los ejemplos computacionales usan Python y SciPy con HiGHS como referencia.
+
+[Mapa de cobertura](MATRIZ_COBERTURA_OPTIMIZACION.md) · [Dossier de revisión](OPTIMIZACION_DOSSIER_REVISION.md)

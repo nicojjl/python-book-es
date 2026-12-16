@@ -4,10 +4,10 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const MATRIX_PATH = path.join(ROOT, "docs/matriz-cobertura-optimizacion.json");
+const CURRICULUM_PATH = path.join(ROOT, "optimizacion/curriculum.json");
 const OUT_PATH = path.join(ROOT, "optimizacion/data/catalog.json");
 
-const matrix = JSON.parse(fs.readFileSync(MATRIX_PATH, "utf8"));
+const curriculum = JSON.parse(fs.readFileSync(CURRICULUM_PATH, "utf8"));
 
 const loadData = (name) => JSON.parse(fs.readFileSync(path.join(ROOT, "optimizacion/data", name + ".json"), "utf8"));
 const bank = new Map(loadData("ejercicios-bank").exercises.map((exercise) => [exercise.id, exercise]));
@@ -25,7 +25,7 @@ function lessonPractice(id, unitId) {
   return practice;
 }
 
-const modules = (matrix.units || []).map((unit) => {
+const modules = (curriculum.units || []).map((unit) => {
   const modId = `opt-${unit.id.toLowerCase()}`;
   const weeks = Array.isArray(unit.weeks) ? unit.weeks : [unit.week];
   return {
@@ -63,45 +63,64 @@ const modules = (matrix.units || []).map((unit) => {
   };
 });
 
-const controls = (matrix.assessments?.controls || []).map((ctrl) => ({
-  id: `opt-${ctrl.id.toLowerCase()}`,
-  code: ctrl.id,
+const controls = [...controlBank.values()].map((ctrl) => ({
+  id: ctrl.id,
+  code: ctrl.code,
   groupId: "opt-controles",
-  title: `${ctrl.id} · ${ctrl.focus}`,
-  shortTitle: `${ctrl.id} · Semana ${ctrl.week}`,
+  title: ctrl.title,
+  shortTitle: `${ctrl.code} · Semana ${ctrl.week}`,
   week: ctrl.week,
-  units: controlUnits(controlBank.get(ctrl.id)),
+  units: controlUnits(ctrl),
   officialIds: ctrl.officialIds || [],
-  focus: ctrl.focus,
+  focus: ctrl.title.split(" · ").slice(1).join(" · "),
   type: "control",
 }));
 
-const projects = (matrix.assessments?.projects || []).map((proj) => ({
-  id: `opt-${proj.id.toLowerCase()}`,
-  code: proj.id,
+const projects = [...projectBank.values()].map((project) => ({
+  id: project.id,
+  code: project.code,
   groupId: "opt-proyectos",
-  title: projectBank.get(proj.id).title,
-  shortTitle: `${proj.id} · Semana ${proj.week}`,
-  week: proj.week,
-  units: projectBank.get(proj.id).units,
-  officialIds: proj.officialIds || [],
-  deliverables: projectBank.get(proj.id).entregables,
+  title: project.title,
+  shortTitle: `${project.code} · Semana ${project.week}`,
+  week: project.week,
+  units: project.units,
+  officialIds: project.officialIds || [],
+  deliverables: project.entregables,
   type: "proyecto",
 }));
+
+const allLessons = modules.flatMap((module) => module.lessons);
+const officialContents = curriculum.officialContents.map((content) => {
+  const covered = allLessons.filter((lesson) => lesson.officialIds.includes(content.id));
+  const units = [...new Set(covered.map((lesson) => lesson.moduleCode))];
+  return {
+    ...content,
+    units,
+    classes: covered.map((lesson) => lesson.code),
+    practices: [...new Set(covered.map((lesson) => lesson.practica))],
+    evaluations: [...new Set(covered.flatMap((lesson) => lesson.assessmentIds).concat(
+      projects.filter((project) => project.units.some((unit) => units.includes(unit))).map((project) => project.code)))],
+  };
+});
 
 const catalog = {
   schemaVersion: "1.0.0",
   welcomeId: "optimizacion-bienvenida",
-  course: matrix.course,
-  courseDecisions: matrix.courseDecisions || [],
-  officialContents: matrix.officialContents || [],
+  course: curriculum.course,
+  courseDecisions: curriculum.courseDecisions || [],
+  officialContents,
   modules,
   controls,
   projects,
 };
 
-fs.mkdirSync(path.dirname(OUT_PATH), { recursive: true });
-fs.writeFileSync(OUT_PATH, `${JSON.stringify(catalog, null, 2)}\n`, "utf8");
-console.log(
-  `✅ optimizacion/data/catalog.json generado (${modules.length} módulos, ${modules.reduce((acc, m) => acc + m.lessons.length, 0)} clases, ${controls.length} controles, ${projects.length} proyectos).`
-);
+const output = `${JSON.stringify(catalog, null, 2)}\n`;
+if (process.argv.includes("--check")) {
+  if (fs.readFileSync(OUT_PATH, "utf8").replace(/\r\n/g, "\n") !== output) {
+    console.error("El catálogo diverge del currículo o de los bancos. Ejecuta npm run build.");
+    process.exitCode = 1;
+  }
+} else {
+  fs.writeFileSync(OUT_PATH, output, "utf8");
+  console.log(`Catálogo de Optimización generado · ${modules.length} módulos · ${allLessons.length} clases.`);
+}

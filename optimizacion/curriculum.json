@@ -1,0 +1,619 @@
+{
+  "schemaVersion": "1.0.0",
+  "course": {
+    "code": "INF30625",
+    "name": "Optimización",
+    "institution": "Universidad Técnica Federico Santa María · Departamento de Informática",
+    "sctCredits": 5,
+    "totalHours": 129.36,
+    "weeks": 17,
+    "prerequisites": [
+      "INF129 (Introducción a la Programación)",
+      "MAT061 (Álgebra Lineal)"
+    ],
+    "evaluationFormula": {
+      "controlsCount": 7,
+      "controlsWeight": 0.5,
+      "projectsCount": 3,
+      "projectsWeight": 0.5,
+      "minControlsAvg": 50,
+      "minProjectsAvg": 50,
+      "minFinalGrade": 55,
+      "failRule": "Si Con < 50 o Pro < 50, NF = min(Con, Pro)"
+    }
+  },
+  "courseDecisions": [
+    {
+      "id": "DEC-01",
+      "topic": "Herramienta computacional en navegador",
+      "programGap": "El programa exige 'herramientas computacionales' sin fijar un solver específico.",
+      "decision": "Se usa Python y SciPy como referencia. El visor integrado presenta resultados ilustrativos."
+    },
+    {
+      "id": "DEC-02",
+      "topic": "Número exacto de controles y proyectos",
+      "programGap": "El programa indica un rango de 6 a 8 controles y 2 a 3 proyectos.",
+      "decision": "Se fijan 7 controles (C1–C7) y 3 proyectos (P1–P3) distribuidos en las 17 semanas."
+    },
+    {
+      "id": "DEC-03",
+      "topic": "Alcance de Programación con Restricciones (CP)",
+      "programGap": "Menciona 'técnicas de programación con restricciones' sin detallar algoritmos.",
+      "decision": "Se cubren dominios finitos, propagación por consistencia de arco (AC-3), restricciones globales (all-different) y backtracking con MRV."
+    },
+    {
+      "id": "DEC-04",
+      "topic": "Algoritmos específicos en RdA3",
+      "programGap": "Menciona 'modelos y algoritmos específicos' de forma abierta.",
+      "decision": "Se seleccionan Algoritmo Húngaro (asignación), MODI/Vogel (transporte), formulaciones MTZ/DFJ (TSP), ruta más corta y flujo máximo en redes."
+    },
+    {
+      "id": "DEC-05",
+      "topic": "Separación de repaso previo y extensiones",
+      "programGap": "Los requisitos de entrada (INF129, MAT061) y temas complementarios (dualidad/sensibilidad, no lineal, metaheurísticas) no tienen horas explícitas en los 3 RdA.",
+      "decision": "O0 repasa prerrequisitos y O12 integra contenidos mediante sensibilidad y defensa técnica."
+    }
+  ],
+  "officialContents": [
+    {
+      "id": "INF-O-01",
+      "rda": "RdA1",
+      "title": "Modelamiento: problemas de satisfacción de restricciones (CSP) y optimización con satisfacción de restricciones (COP)"
+    },
+    {
+      "id": "INF-O-02",
+      "rda": "RdA1",
+      "title": "Conceptos de parámetros, variables, restricciones y función objetivo"
+    },
+    {
+      "id": "INF-O-03",
+      "rda": "RdA1",
+      "title": "Conceptos de solución, solución factible, solución óptima local y solución óptima global"
+    },
+    {
+      "id": "INF-O-04",
+      "rda": "RdA1",
+      "title": "Ejemplos de modelos (operaciones, distribución, planificación, multiperíodo)"
+    },
+    {
+      "id": "INF-O-05",
+      "rda": "RdA2",
+      "title": "Técnicas completas de resolución en PL: método gráfico"
+    },
+    {
+      "id": "INF-O-06",
+      "rda": "RdA2",
+      "title": "Técnicas completas de resolución en PL: método simplex"
+    },
+    {
+      "id": "INF-O-07",
+      "rda": "RdA2",
+      "title": "Programación lineal entera: método gráfico"
+    },
+    {
+      "id": "INF-O-08",
+      "rda": "RdA2",
+      "title": "Programación lineal entera: técnica de ramificación y acotamiento (Branch & Bound)"
+    },
+    {
+      "id": "INF-O-09",
+      "rda": "RdA2",
+      "title": "Técnicas de programación con restricciones (CP)"
+    },
+    {
+      "id": "INF-O-10",
+      "rda": "RdA3",
+      "title": "Problemas especiales de PL y PLE: problema de transporte"
+    },
+    {
+      "id": "INF-O-11",
+      "rda": "RdA3",
+      "title": "Problemas especiales de PL y PLE: problema de transbordo"
+    },
+    {
+      "id": "INF-O-12",
+      "rda": "RdA3",
+      "title": "El problema de asignación"
+    },
+    {
+      "id": "INF-O-13",
+      "rda": "RdA3",
+      "title": "El problema del vendedor viajero (TSP)"
+    },
+    {
+      "id": "INF-O-14",
+      "rda": "RdA3",
+      "title": "Modelos y algoritmos específicos e implementación computacional para la toma de decisiones"
+    }
+  ],
+  "units": [
+    {
+      "id": "O0",
+      "title": "Nivelación: Álgebra Lineal y Estructuras en Python",
+      "category": "repaso_previo",
+      "week": 1,
+      "classes": [
+        {
+          "id": "O0-1",
+          "title": "Sistemas lineales, matrices y pivoteo gaussiano",
+          "officialIds": [],
+          "objetivoVerificable": "Resolver un sistema de 3 ecuaciones lineales mediante operaciones elementales de fila identificando variables básicas y libres.",
+          "prerrequisitos": [
+            "MAT061: matrices y sistemas lineales"
+          ],
+          "ejercicioComprobacion": "ej-opt-o0-1",
+          "practiceId": "O0-CAL-01"
+        },
+        {
+          "id": "O0-2",
+          "title": "Semiplanos, convexidad básica y grafos en Python",
+          "officialIds": [],
+          "objetivoVerificable": "Evaluar factibilidad de un punto frente a un conjunto de desigualdades lineales y representar una red dirigida como diccionario de adyacencia.",
+          "prerrequisitos": [
+            "INF129: colecciones y funciones",
+            "O0-1"
+          ],
+          "ejercicioComprobacion": "ej-opt-o0-2",
+          "practiceId": "O0-FOR-01"
+        }
+      ]
+    },
+    {
+      "id": "O1",
+      "title": "Fundamentos de Modelamiento Matemático",
+      "category": "oficial",
+      "week": 2,
+      "classes": [
+        {
+          "id": "O1-1",
+          "title": "Del encargo al modelo",
+          "officialIds": [
+            "INF-O-02"
+          ],
+          "objetivoVerificable": "Distinguir parámetros de entrada, variables de decisión, restricciones y función objetivo en un enunciado de ruteo o manufactura.",
+          "prerrequisitos": [
+            "O0-1",
+            "O0-2"
+          ],
+          "ejercicioComprobacion": "ej-opt-o1-1",
+          "practiceId": "O1-CON-01"
+        },
+        {
+          "id": "O1-2",
+          "title": "Problemas CSP vs. problemas COP",
+          "officialIds": [
+            "INF-O-01",
+            "INF-O-04"
+          ],
+          "objetivoVerificable": "Clasificar y formular un problema de asignación de frecuencias o turnos como CSP y extenderlo a COP agregando una métrica objetivo.",
+          "prerrequisitos": [
+            "O1-1"
+          ],
+          "ejercicioComprobacion": "ej-opt-o1-2",
+          "practiceId": "O1-FOR-01"
+        },
+        {
+          "id": "O1-3",
+          "title": "Factibilidad, óptimo local y óptimo global",
+          "officialIds": [
+            "INF-O-03"
+          ],
+          "objetivoVerificable": "Identificar soluciones infactibles, factibles subóptimas, óptimos locales y globales sobre un dominio dado.",
+          "prerrequisitos": [
+            "O1-1"
+          ],
+          "ejercicioComprobacion": "ej-opt-o1-3",
+          "practiceId": "O1-CAL-01"
+        }
+      ]
+    },
+    {
+      "id": "O2",
+      "title": "Programación lineal y método gráfico",
+      "category": "oficial",
+      "week": 3,
+      "classes": [
+        {
+          "id": "O2-1",
+          "title": "Construir la región factible y hallar el óptimo",
+          "officialIds": [
+            "INF-O-05"
+          ],
+          "objetivoVerificable": "Construir la región factible y hallar el óptimo",
+          "prerrequisitos": [
+            "O1-3"
+          ],
+          "ejercicioComprobacion": "ej-opt-o2-1",
+          "practiceId": "O2-CAL-01"
+        },
+        {
+          "id": "O2-2",
+          "title": "Distinguir los cuatro regímenes geométricos",
+          "officialIds": [
+            "INF-O-05"
+          ],
+          "objetivoVerificable": "Distinguir los cuatro regímenes geométricos",
+          "prerrequisitos": [
+            "O2-1"
+          ],
+          "ejercicioComprobacion": "ej-opt-o2-2",
+          "practiceId": "O2-FOR-01"
+        },
+        {
+          "id": "O2-3",
+          "title": "Comparar dos objetivos sobre una región no acotada",
+          "officialIds": [
+            "INF-O-05"
+          ],
+          "objetivoVerificable": "Comparar dos objetivos sobre una región no acotada",
+          "prerrequisitos": [
+            "O2-2"
+          ],
+          "ejercicioComprobacion": "ej-opt-o2-3",
+          "practiceId": "O2-CON-01"
+        }
+      ]
+    },
+    {
+      "id": "O3",
+      "title": "Método simplex",
+      "category": "oficial",
+      "week": 4,
+      "classes": [
+        {
+          "id": "O3-1",
+          "title": "Relacionar pivotes simplex con vértices",
+          "officialIds": [
+            "INF-O-06"
+          ],
+          "objetivoVerificable": "Relacionar pivotes simplex con vértices",
+          "prerrequisitos": [
+            "O2-3"
+          ],
+          "ejercicioComprobacion": "ej-opt-o3-1",
+          "practiceId": "O3-CAL-01"
+        },
+        {
+          "id": "O3-2",
+          "title": "Resolver un modelo de tres variables e interpretar la parada",
+          "officialIds": [
+            "INF-O-06"
+          ],
+          "objetivoVerificable": "Resolver un modelo de tres variables e interpretar la parada",
+          "prerrequisitos": [
+            "O3-1"
+          ],
+          "ejercicioComprobacion": "ej-opt-o3-2",
+          "practiceId": "O3-CON-01"
+        }
+      ]
+    },
+    {
+      "id": "O4",
+      "title": "Programación lineal entera y binaria",
+      "category": "oficial",
+      "weeks": [
+        5,
+        6
+      ],
+      "classes": [
+        {
+          "id": "O4-1",
+          "title": "Graficar puntos enteros y evaluar el redondeo",
+          "officialIds": [
+            "INF-O-07"
+          ],
+          "objetivoVerificable": "Graficar puntos enteros y evaluar el redondeo",
+          "prerrequisitos": [
+            "O3-2"
+          ],
+          "ejercicioComprobacion": "ej-opt-o4-1",
+          "practiceId": "O4-CAL-01"
+        },
+        {
+          "id": "O4-2",
+          "title": "Formular decisiones binarias y reglas lógicas",
+          "officialIds": [
+            "INF-O-07"
+          ],
+          "objetivoVerificable": "Formular decisiones binarias y reglas lógicas",
+          "prerrequisitos": [
+            "O4-1"
+          ],
+          "ejercicioComprobacion": "ej-opt-o4-2",
+          "practiceId": "O4-CON-01"
+        },
+        {
+          "id": "O4-3",
+          "title": "Verificar restricciones de selección y turnos",
+          "officialIds": [
+            "INF-O-07"
+          ],
+          "objetivoVerificable": "Verificar restricciones de selección y turnos",
+          "prerrequisitos": [
+            "O4-2"
+          ],
+          "ejercicioComprobacion": "ej-opt-o4-3",
+          "practiceId": "O4-FOR-01"
+        }
+      ]
+    },
+    {
+      "id": "O5",
+      "title": "Ramificación y acotamiento",
+      "category": "oficial",
+      "week": 7,
+      "classes": [
+        {
+          "id": "O5-1",
+          "title": "Construir un árbol y justificar las podas",
+          "officialIds": [
+            "INF-O-08"
+          ],
+          "objetivoVerificable": "Construir un árbol y justificar las podas",
+          "prerrequisitos": [
+            "O4-3"
+          ],
+          "ejercicioComprobacion": "ej-opt-o5-1",
+          "practiceId": "O5-FOR-01"
+        },
+        {
+          "id": "O5-2",
+          "title": "Certificar la optimalidad con cotas e incumbente",
+          "officialIds": [
+            "INF-O-08"
+          ],
+          "objetivoVerificable": "Certificar la optimalidad con cotas e incumbente",
+          "prerrequisitos": [
+            "O5-1"
+          ],
+          "ejercicioComprobacion": "ej-opt-o5-2",
+          "practiceId": "O5-CAL-01"
+        }
+      ]
+    },
+    {
+      "id": "O6",
+      "title": "Programación con restricciones",
+      "category": "oficial",
+      "week": 8,
+      "classes": [
+        {
+          "id": "O6-1",
+          "title": "Propagar dominios y aplicar retroceso",
+          "officialIds": [
+            "INF-O-09"
+          ],
+          "objetivoVerificable": "Propagar dominios y aplicar retroceso",
+          "prerrequisitos": [
+            "O5-2"
+          ],
+          "ejercicioComprobacion": "ej-opt-o6-1",
+          "practiceId": "O6-CON-01"
+        },
+        {
+          "id": "O6-2",
+          "title": "Pasar de satisfacción a optimización con restricciones",
+          "officialIds": [
+            "INF-O-09"
+          ],
+          "objetivoVerificable": "Pasar de satisfacción a optimización con restricciones",
+          "prerrequisitos": [
+            "O6-1"
+          ],
+          "ejercicioComprobacion": "ej-opt-o6-2",
+          "practiceId": "O6-CAL-01"
+        }
+      ]
+    },
+    {
+      "id": "O7",
+      "title": "Transporte",
+      "category": "oficial",
+      "weeks": [
+        9,
+        10
+      ],
+      "classes": [
+        {
+          "id": "O7-1",
+          "title": "Formular y verificar una tabla de envíos",
+          "officialIds": [
+            "INF-O-10"
+          ],
+          "objetivoVerificable": "Formular y verificar una tabla de envíos",
+          "prerrequisitos": [
+            "O6-2"
+          ],
+          "ejercicioComprobacion": "ej-opt-o7-1",
+          "practiceId": "O7-CAL-01"
+        },
+        {
+          "id": "O7-2",
+          "title": "Analizar desbalance, capacidades y métodos de transporte",
+          "officialIds": [
+            "INF-O-10"
+          ],
+          "objetivoVerificable": "Analizar desbalance, capacidades y métodos de transporte",
+          "prerrequisitos": [
+            "O7-1"
+          ],
+          "ejercicioComprobacion": "ej-opt-o7-2",
+          "practiceId": "O7-FOR-01"
+        }
+      ]
+    },
+    {
+      "id": "O8",
+      "title": "Transbordo",
+      "category": "oficial",
+      "week": 11,
+      "classes": [
+        {
+          "id": "O8-1",
+          "title": "Verificar la conservación de flujo por nodo",
+          "officialIds": [
+            "INF-O-11"
+          ],
+          "objetivoVerificable": "Verificar la conservación de flujo por nodo",
+          "prerrequisitos": [
+            "O7-2"
+          ],
+          "ejercicioComprobacion": "ej-opt-o8-1",
+          "practiceId": "O8-CON-01"
+        },
+        {
+          "id": "O8-2",
+          "title": "Modelar transbordo en una red telemática",
+          "officialIds": [
+            "INF-O-11"
+          ],
+          "objetivoVerificable": "Modelar transbordo en una red telemática",
+          "prerrequisitos": [
+            "O8-1"
+          ],
+          "ejercicioComprobacion": "ej-opt-o8-2",
+          "practiceId": "O8-CAL-01"
+        }
+      ]
+    },
+    {
+      "id": "O9",
+      "title": "Asignación",
+      "category": "oficial",
+      "weeks": [
+        12,
+        13
+      ],
+      "classes": [
+        {
+          "id": "O9-1",
+          "title": "Modelar la asignación uno a uno",
+          "officialIds": [
+            "INF-O-12"
+          ],
+          "objetivoVerificable": "Modelar la asignación uno a uno",
+          "prerrequisitos": [
+            "O8-2"
+          ],
+          "ejercicioComprobacion": "ej-opt-o9-1",
+          "practiceId": "O9-FOR-01"
+        },
+        {
+          "id": "O9-2",
+          "title": "Comparar la asignación óptima con una heurística",
+          "officialIds": [
+            "INF-O-12"
+          ],
+          "objetivoVerificable": "Comparar la asignación óptima con una heurística",
+          "prerrequisitos": [
+            "O9-1"
+          ],
+          "ejercicioComprobacion": "ej-opt-o9-2",
+          "practiceId": "O9-CAL-01"
+        }
+      ]
+    },
+    {
+      "id": "O10",
+      "title": "Vendedor viajero",
+      "category": "oficial",
+      "week": 14,
+      "classes": [
+        {
+          "id": "O10-1",
+          "title": "Detectar y eliminar subciclos",
+          "officialIds": [
+            "INF-O-13"
+          ],
+          "objetivoVerificable": "Detectar y eliminar subciclos",
+          "prerrequisitos": [
+            "O9-2"
+          ],
+          "ejercicioComprobacion": "ej-opt-o10-1",
+          "practiceId": "O10-CON-01"
+        },
+        {
+          "id": "O10-2",
+          "title": "Distinguir factibilidad de optimalidad de una ruta",
+          "officialIds": [
+            "INF-O-13"
+          ],
+          "objetivoVerificable": "Distinguir factibilidad de optimalidad de una ruta",
+          "prerrequisitos": [
+            "O10-1"
+          ],
+          "ejercicioComprobacion": "ej-opt-o10-2",
+          "practiceId": "O10-FOR-01"
+        }
+      ]
+    },
+    {
+      "id": "O11",
+      "title": "Implementación computacional",
+      "category": "oficial",
+      "week": 15,
+      "classes": [
+        {
+          "id": "O11-1",
+          "title": "Interpretar casos ilustrativos de un solucionador",
+          "officialIds": [
+            "INF-O-14"
+          ],
+          "objetivoVerificable": "Interpretar casos ilustrativos de un solucionador",
+          "prerrequisitos": [
+            "O10-2"
+          ],
+          "ejercicioComprobacion": "ej-opt-o11-1",
+          "practiceId": "O11-FOR-01"
+        },
+        {
+          "id": "O11-2",
+          "title": "Verificar independientemente una solución de redes",
+          "officialIds": [
+            "INF-O-14"
+          ],
+          "objetivoVerificable": "Verificar independientemente una solución de redes",
+          "prerrequisitos": [
+            "O11-1"
+          ],
+          "ejercicioComprobacion": "ej-opt-o11-2",
+          "practiceId": "O11-CAL-01"
+        }
+      ]
+    },
+    {
+      "id": "O12",
+      "title": "Integración y defensa técnica",
+      "category": "extension",
+      "weeks": [
+        16,
+        17
+      ],
+      "classes": [
+        {
+          "id": "O12-1",
+          "title": "Comparar políticas y analizar cambios en los datos",
+          "officialIds": [],
+          "objetivoVerificable": "Comparar políticas y analizar cambios en los datos",
+          "prerrequisitos": [
+            "O11-2"
+          ],
+          "ejercicioComprobacion": "ej-opt-o12-1",
+          "practiceId": "O12-CAL-01"
+        },
+        {
+          "id": "O12-2",
+          "title": "Justificar el modelo y sus límites en una revisión",
+          "officialIds": [],
+          "objetivoVerificable": "Justificar el modelo y sus límites en una revisión",
+          "prerrequisitos": [
+            "O12-1"
+          ],
+          "ejercicioComprobacion": "ej-opt-o12-2",
+          "practiceId": "O12-FOR-01"
+        }
+      ]
+    }
+  ]
+}

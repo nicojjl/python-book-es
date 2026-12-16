@@ -70,7 +70,9 @@
         "O1-FOR-01 · Distinguir entre CSP y COP y formular un modelo indexado de servidores."
       ],
       "evaluations": [
-        "C1"
+        "C1",
+        "C2",
+        "P1"
       ]
     },
     {
@@ -88,6 +90,7 @@
       ],
       "evaluations": [
         "C1",
+        "C2",
         "P1"
       ]
     },
@@ -105,7 +108,9 @@
         "O1-CAL-01 · Verificar el inventario final y costo total de un plan de 2 períodos."
       ],
       "evaluations": [
-        "C1"
+        "C1",
+        "C2",
+        "P1"
       ]
     },
     {
@@ -123,6 +128,7 @@
       ],
       "evaluations": [
         "C1",
+        "C2",
         "P1"
       ]
     },
@@ -145,6 +151,7 @@
       ],
       "evaluations": [
         "C2",
+        "C3",
         "P1"
       ]
     },
@@ -164,9 +171,7 @@
         "O3-CON-01 · Detectar un error en la prueba de razón mínima del Simplex."
       ],
       "evaluations": [
-        "C2",
-        "C3",
-        "P1"
+        "C3"
       ]
     },
     {
@@ -188,7 +193,8 @@
       ],
       "evaluations": [
         "C4",
-        "P2"
+        "C5",
+        "P3"
       ]
     },
     {
@@ -207,8 +213,7 @@
         "O5-CAL-01 · Determinar la cota de ramificación y justificar la poda final en un árbol."
       ],
       "evaluations": [
-        "C4",
-        "P2"
+        "C4"
       ]
     },
     {
@@ -227,8 +232,7 @@
         "O6-CAL-01 · Encontrar todas las soluciones factibles y optimizar un criterio de tiempo total."
       ],
       "evaluations": [
-        "C5",
-        "P2"
+        "C5"
       ]
     },
     {
@@ -247,8 +251,9 @@
         "O7-FOR-01 · Formular transporte con capacidad máxima por arco y ruta prohibida."
       ],
       "evaluations": [
+        "C5",
         "C6",
-        "P3"
+        "P2"
       ]
     },
     {
@@ -268,7 +273,7 @@
       ],
       "evaluations": [
         "C6",
-        "P3"
+        "P2"
       ]
     },
     {
@@ -327,9 +332,6 @@
         "O11-CAL-01 · Verificar independientemente la solución devuelta por un solver contra el modelo original."
       ],
       "evaluations": [
-        "C7",
-        "P1",
-        "P2",
         "P3"
       ]
     }
