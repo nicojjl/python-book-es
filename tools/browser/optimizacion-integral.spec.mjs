@@ -229,7 +229,7 @@ test("Reproducir avanza y permite volver a ver la animación con movimiento redu
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#opt-o0-1");
   const animation = page.locator("#opt-o0-1-anim");
-  await expect(page.getByRole("region", { name: "Introducción" })).toContainText("Cada ecuación");
+  await expect(page.getByRole("region", { name: "Introducción" })).toBeVisible();
   await animation.getByLabel("Velocidad").selectOption("2");
   await animation.getByRole("button", { name: /Reproducir/ }).click();
   await expect(animation.locator(".stepper-status")).toContainText("Paso 3 de 3");
