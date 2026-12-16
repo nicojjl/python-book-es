@@ -31,6 +31,7 @@
     MEXAM_HISTORY: { key: "pybook_mexam_history_v1", group: "progress", exportable: true },
     CERTAMEN_ATTEMPTS: { key: "pybook_certamen_v1", group: "progress", exportable: true },
     OPT_OPTION_ATTEMPTS: { key: "pybook_opt_option_attempts_v1", group: "progress" },
+    OPT_REVIEW: { key: "pybook_opt_review_v1", group: "progress", exportable: false },
     OPT_CONTROLS: { key: "pybook_opt_controls_v1", group: "progress" },
     OPT_CERTAMEN: { key: "pybook_opt_certamen_v1", group: "progress" },
     OPT_PROGRESS: { key: "pybook_opt_progress_v1", group: "progress", exportable: true },

@@ -377,6 +377,13 @@
           ],
         })
       );
+      if (target?.type === "control" && PyBook.optReview) {
+        const review = document.createElement("section");
+        review.className = "opt-meta-card opt-block";
+        review.dataset.optReview = "";
+        els.article.querySelector(".opt-template-prep")?.append(review);
+        PyBook.optReview.mount(catalog, target, review);
+      }
     } else if (/^opt-resultado-(c\d+|p\d+)$/.test(routeId)) {
       const code = routeId.replace("opt-resultado-", "").toUpperCase();
       const target = controls.find((c) => c.code === code) || projects.find((p) => p.code === code);

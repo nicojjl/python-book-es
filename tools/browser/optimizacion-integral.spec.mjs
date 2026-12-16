@@ -348,3 +348,16 @@ test("Piloto O2 y O3 ofrece práctica gradual y mide densidad de lectura", async
   await testInfo.attach("piloto-lectura.json", { body: JSON.stringify(measured, null, 2), contentType: "application/json" });
   console.log("PILOTO OPT " + JSON.stringify(measured));
 });
+
+test("El repaso previo al control guarda Leitner por habilidad", async ({ page }) => {
+  await page.goto("/#opt-prep-c3");
+  const review = page.locator("[data-opt-review]");
+  await expect(review.getByRole("heading")).toHaveText("Repaso espaciado por habilidad");
+  await review.getByRole("textbox", { name: "Respuesta numérica" }).fill("-1");
+  await review.getByRole("button", { name: "Comprobar" }).click();
+  await expect(review.locator("[data-opt-review-feedback]")).toContainText("Resultado para revisar");
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("pybook_opt_review_v1")));
+  expect(Object.values(saved.leitner.boxes)).toMatchObject([{ box: 1, misses: 1 }]);
+  await review.getByRole("button", { name: "Continuar el repaso" }).click();
+  await expect(review.getByRole("textbox", { name: "Respuesta numérica" })).toBeFocused();
+});

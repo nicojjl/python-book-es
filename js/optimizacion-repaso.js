@@ -1,0 +1,130 @@
+(function () {
+  "use strict";
+
+  const PyBook = (window.PyBook = window.PyBook || {});
+  const DAY = 86_400_000;
+  const INTERVALS = [1, 7, 14];
+  const skillCards = {
+    O0: ["Evaluar una desigualdad", (n) => [`Evalúa 2x_1+x_2 en (${n}, 3).`, 2 * n + 3]],
+    O1: ["Calcular el inventario final", (n) => [`El inventario inicial es ${n}, produces 18 y entregas 12. ¿Cuál es el saldo final?`, n + 6]],
+    O2: ["Evaluar el óptimo sobre una arista", (n) => [`Maximiza 3x_1+3x_2 con x_1+x_2<=${n} y x>=0. Ingresa el valor óptimo.`, 3 * n]],
+    O3: ["Aplicar la razón mínima", (n) => [`Una columna entrante tiene coeficientes 2 y 1. Las holguras iniciales son ${2 * n} y ${n + 3}. ¿Hasta cuánto puede aumentar la entrante?`, n]],
+    O4: ["Vincular capacidad y activación", (n) => [`El flujo satisface x<=${n}y, con y binaria. Si la sede está ${n % 2 ? "abierta" : "cerrada"}, ¿cuál es el flujo máximo?`, n % 2 ? n : 0]],
+    O5: ["Verificar una cota de poda", (n) => [`Minimizas con incumbente ${n}. La única rama tiene cota inferior 8. ¿Cuántas unidades puede mejorar como máximo la incumbente?`, Math.max(0, n - 8)]],
+    O6: ["Propagar un inicio mínimo", (n) => [`A comienza en el bloque ${n} y dura 2. B debe esperar a que termine. ¿Cuál es el primer inicio permitido para B?`, n + 2]],
+    O7: ["Calcular capacidad de despacho ociosa", (n) => [`Una bodega ofrece ${n + 5} unidades y envía 3 a un destino y 2 a otro. ¿Cuánta oferta queda?`, n]],
+    O8: ["Conservar flujo en un nodo", (n) => [`Un router recibe ${n + 6} unidades, consume 2 y envía 4 por el primer arco. ¿Cuántas envía por el segundo?`, n]],
+    O9: ["Comparar dos asignaciones", (n) => [`Los costos por técnico son (${n}, ${n + 1}) y (${n + 2}, ${n + 5}). Cada tarea se cubre una vez. ¿Cuál es el mínimo costo?`, 2 * n + 3]],
+    O10: ["Calcular el límite de un corte DFJ", (n) => [`En una red de ${n + 3} ciudades detectas un subciclo de ${n} ciudades. ¿Cuántos arcos internos permite como máximo el corte DFJ?`, n - 1]],
+    O11: ["Auditar una holgura", (n) => [`Un plan usa ${n + 1} unidades de un recurso y dispone de 20. ¿Cuál es su holgura?`, 19 - n]],
+    O12: ["Calcular el incremento de costo", (n) => [`Satisfecho el tope del generador barato, la demanda aumenta en ${n} kW. El otro cobra $7/kW y dispone de capacidad suficiente. ¿Cuánto sube el costo?`, 7 * n]],
+  };
+
+  function variant(unit, seed) {
+    const n = 3 + seed % 15;
+    const [name, generate] = skillCards[unit];
+    const [prompt, answer] = generate(n);
+    return { unit, name, prompt, answer };
+  }
+
+  function chooseUnits(catalog, control, state, now, limit = 6) {
+    const eligible = catalog.modules.filter((module) => skillCards[module.code] &&
+      (Math.max(...module.weeks) < control.week || control.units.includes(module.code)));
+    const due = eligible.filter(({ code }) => (state.due[code] || 0) <= now).map(({ code }) => code);
+    const leitner = globalThis.PyBookEval;
+    const scheduled = [];
+    for (const group of [due.filter((code) => control.units.includes(code)), due.filter((code) => !control.units.includes(code))]) {
+      const boxes = Object.fromEntries(group.map((code) => [code, state.leitner.boxes[code] || { box: 1 }]));
+      scheduled.push(leitner.pickNextLeitnerBatch({ boxes }, limit));
+    }
+    const [current, prior] = scheduled;
+    const session = [];
+    for (let i = 0; session.length < limit && (i < current.length || i < prior.length); i++) {
+      if (current[i]) session.push(current[i]);
+      if (prior[i] && session.length < limit) session.push(prior[i]);
+    }
+    return session;
+  }
+
+  function record(state, unit, correct, now) {
+    const leitner = globalThis.PyBookEval.recordLeitnerAnswer(state.leitner, unit, correct);
+    const age = (now - (state.last[unit] ?? now)) / DAY;
+    const cohort = age >= 14 ? "d14" : age >= 7 ? "d7" : null;
+    const metrics = { ...state.metrics };
+    if (cohort) {
+      const prev = metrics[cohort] || { correct: 0, total: 0 };
+      metrics[cohort] = { correct: prev.correct + Number(correct), total: prev.total + 1 };
+    }
+    return {
+      leitner,
+      due: { ...state.due, [unit]: now + INTERVALS[leitner.boxes[unit].box - 1] * DAY },
+      last: { ...state.last, [unit]: now },
+      metrics,
+    };
+  }
+
+  function mount(catalog, control, root) {
+    if (!root || !globalThis.PyBookEval) return;
+    const { html } = PyBook._ctx;
+    const storage = PyBook.storage;
+    const key = storage.KEYS.OPT_REVIEW.key;
+    const newState = () => ({ leitner: globalThis.PyBookEval.createLeitnerState([]), due: {}, last: {}, metrics: {} });
+    let state = storage.get(key) || newState();
+    const session = chooseUnits(catalog, control, state, Date.now());
+    let index = 0;
+
+    function draw() {
+      const unit = session[index];
+      const progress = ["d7", "d14"].map((cohort, i) => {
+        const sample = state.metrics[cohort];
+        return `${i === 0 ? "7–13" : "14+"} días · ${sample ? `${sample.correct}/${sample.total}` : "sin mediciones"}`;
+      });
+      const card = unit && variant(unit, window.crypto.getRandomValues(new Uint32Array(1))[0]);
+      PyBook.setSafeHtml(root, html`
+        <h2>Repaso espaciado por habilidad</h2>
+        <p>Retención local · ${progress.join(" · ")}</p>
+        ${card ? html`
+          <p>${index + 1}/${session.length} · ${card.name}</p>
+          <form>
+            <label>${card.prompt}
+              <input name="answer" inputmode="decimal" required aria-label="Respuesta numérica">
+            </label>
+            <button class="code-btn opt-primary-btn">Comprobar</button>
+          </form>
+          <p data-opt-review-feedback aria-live="polite"></p>
+          <button type="button" class="code-btn" data-opt-review-next hidden>Continuar el repaso</button>
+        ` : html`<p>${session.length ? "Sesión terminada." : "No hay habilidades programadas para repasar hoy."}</p>`}
+      `);
+      if (!card) return;
+      const form = root.querySelector("form");
+      const next = root.querySelector("[data-opt-review-next]");
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const input = form.elements.namedItem("answer");
+        if (input.disabled) return;
+        const raw = input.value.trim().replace(",", ".");
+        if (!/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(raw)) {
+          root.querySelector("[data-opt-review-feedback]").textContent = "Ingresa un número.";
+          return;
+        }
+        const correct = Math.abs(Number(raw) - card.answer) < 1e-8;
+        state = record(storage.get(key) || state, unit, correct, Date.now());
+        storage.set(key, state);
+        root.querySelector("[data-opt-review-feedback]").textContent = correct
+          ? "Respuesta correcta." : `Resultado para revisar · ${card.answer}.`;
+        input.disabled = true;
+        form.querySelector("button").disabled = true;
+        next.hidden = false;
+        next.focus();
+      });
+      next.addEventListener("click", () => {
+        index += 1;
+        draw();
+        root.querySelector("input")?.focus();
+      });
+    }
+    draw();
+  }
+
+  PyBook.optReview = { mount, chooseUnits, record, variant };
+})();
