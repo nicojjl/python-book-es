@@ -37,7 +37,7 @@
     return "Banco del módulo";
   }
 
-  function mountPrepInteractions(root, modExercises) {
+  function mountPrepInteractions(root, modExercises, catalog) {
     if (!root) return;
     const byId = new Map(modExercises.map((ex) => [ex.id, ex]));
 
@@ -120,6 +120,7 @@
             html`
               <p><strong>${choice.esCorrecta ? "Respuesta correcta" : "Respuesta incorrecta"}</strong> · <span class="opt-tag">${choice.esCorrecta ? "Verificación" : revLabel}</span></p>
               <p>${choice.diagnostico}</p>
+              ${PyBook.optTemplates.renderRemediation(catalog, choice)}
             `
           );
           feedbackBox.hidden = false;
@@ -294,7 +295,7 @@
         `
       );
 
-      mountPrepInteractions(els.article, modExercises);
+      mountPrepInteractions(els.article, modExercises, catalog);
       els.article.querySelector("[data-opt-prep-restart]")?.addEventListener("click", () => draw(true));
     }
     draw();

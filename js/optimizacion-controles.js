@@ -275,7 +275,8 @@
             fb.className = `opt-prep-feedback ${earned === q.puntaje ? "is-ok" : earned > 0 ? "is-warn" : "is-error"}`;
             PyBook.setSafeHtml(
               fb,
-              html`<p><strong>${earned}/${q.puntaje} pts</strong> — ${op ? op.feedback : "No seleccionaste alternativa."}</p>`
+              html`<p><strong>${earned}/${q.puntaje} pts</strong> — ${op ? op.feedback : "No seleccionaste alternativa."}</p>
+                ${PyBook.optTemplates.renderRemediation(catalog, op)}`
             );
             fb.hidden = false;
           }

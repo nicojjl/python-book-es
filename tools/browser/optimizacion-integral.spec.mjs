@@ -301,6 +301,11 @@ test("Optimización conserva el orden por intento y califica por ID de opción",
   const exercise = bank.exercises.find((q) => q.moduleCode === "O0" && q.rolPrep === "deteccion_errores");
   await page.goto("/#opt-o0-prep");
   const card = page.locator(`[data-opt-ex-card="${exercise.id}"]`);
+  const mistake = exercise.opciones.find((choice) => choice.errorId);
+  await card.locator(`input[value="${mistake.id}"]`).check();
+  await card.getByRole("button", { name: "Entregar respuesta" }).click();
+  await expect(card.getByRole("link", { name: /Repasar O0-/ })).toBeVisible();
+  await expect(card.getByRole("link", { name: /Practicar O0-/ })).toBeVisible();
   const option = card.locator(`.opt-prep-option:has(input[value="${exercise.respuesta}"])`);
   const letter = (await option.locator("strong").innerText()).replace(")", "");
   await option.locator("input").check();

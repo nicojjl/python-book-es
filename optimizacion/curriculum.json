@@ -3065,5 +3065,392 @@
         }
       ]
     }
-  ]
+  ],
+  "misconceptions": {
+    "O0.pendiente-linealidad": {
+      "title": "Confundir pendiente negativa con falta de linealidad",
+      "lesson": "O0-2",
+      "practice": "O0-CON-01"
+    },
+    "O0.sentido-semiplano": {
+      "title": "Invertir la desigualdad para aceptar un punto elegido",
+      "lesson": "O0-2",
+      "practice": "O0-CON-01"
+    },
+    "O0.positividad-no-factibilidad": {
+      "title": "Verificar solo no negatividad en vez de sustituir en la cota",
+      "lesson": "O0-2",
+      "practice": "O0-CON-01"
+    },
+    "O0.interseccion-sustitucion": {
+      "title": "Intercambiar coordenadas o coeficientes al sustituir en un sistema",
+      "lesson": "O0-1",
+      "practice": "O0-CAL-01"
+    },
+    "O0.proporcion-capacidad": {
+      "title": "Invertir una proporción o confundir capacidad máxima con consumo obligatorio",
+      "lesson": "O0-2",
+      "practice": "O0-FOR-01"
+    },
+    "O1.signo-balance": {
+      "title": "Sumar una demanda o restar una producción en el balance",
+      "lesson": "O1-2",
+      "practice": "O1-CON-01"
+    },
+    "O1.unidades-incompatibles": {
+      "title": "Sumar inventario y flujos expresados en unidades diferentes",
+      "lesson": "O1-1",
+      "practice": "O1-CON-01"
+    },
+    "O1.dominio-incorrecto": {
+      "title": "Modelar cantidades de stock como binarias o interpretar existencias como dinero",
+      "lesson": "O1-2",
+      "practice": "O1-CON-01"
+    },
+    "O1.costo-incompleto": {
+      "title": "Omitir costos de inventario o intercambiar coeficientes de costo",
+      "lesson": "O1-2",
+      "practice": "O1-CAL-01"
+    },
+    "O1.csp-optimiza": {
+      "title": "Atribuir un objetivo o una preferencia a un modelo que solo verifica factibilidad",
+      "lesson": "O1-2",
+      "practice": "O1-FOR-01"
+    },
+    "O1.modelo-recursos": {
+      "title": "Intercambiar recursos o inventar restricciones sin respaldo en el encargo",
+      "lesson": "O1-1",
+      "practice": "O1-FOR-01"
+    },
+    "O1.saldo-automatico": {
+      "title": "Suponer que un déficit se corrige sin modificar producción o demanda",
+      "lesson": "O1-2",
+      "practice": "O1-CAL-01"
+    },
+    "O2.region-objetivo": {
+      "title": "Confundir región no acotada con objetivo no acotado",
+      "lesson": "O2-3",
+      "practice": "O2-CON-01"
+    },
+    "O2.vertice-infactible": {
+      "title": "Evaluar un cruce que incumple una cota como candidato factible",
+      "lesson": "O2-1",
+      "practice": "O2-CAL-01"
+    },
+    "O2.vertice-suboptimo": {
+      "title": "Dar por óptimo el primer vértice factible sin comparar valores",
+      "lesson": "O2-1",
+      "practice": "O2-CAL-01"
+    },
+    "O2.arista-equivocada": {
+      "title": "Usar una arista o dirección de mejora que no coincide con el objetivo",
+      "lesson": "O2-2",
+      "practice": "O2-FOR-01"
+    },
+    "O2.empate-extremos": {
+      "title": "Limitar el empate a extremos pese a la linealidad sobre toda la arista",
+      "lesson": "O2-2",
+      "practice": "O2-FOR-01"
+    },
+    "O2.dominio-pl": {
+      "title": "Omitir no negatividad o cambiar las cotas del modelo al formular un PL",
+      "lesson": "O2-1",
+      "practice": "O2-CAL-01"
+    },
+    "O3.razon-negativa": {
+      "title": "Incluir coeficientes no positivos en la razón mínima",
+      "lesson": "O3-1",
+      "practice": "O3-CON-01"
+    },
+    "O3.razon-no-minima": {
+      "title": "Elegir una fila de salida que produce una holgura negativa",
+      "lesson": "O3-1",
+      "practice": "O3-CAL-01"
+    },
+    "O3.holgura-exceso": {
+      "title": "Confundir el signo o el significado de la holgura y el exceso",
+      "lesson": "O3-1",
+      "practice": "O3-FOR-01"
+    },
+    "O3.base-sin-recalcular": {
+      "title": "Confundir una holgura con una variable de decisión u omitir el recálculo de la base",
+      "lesson": "O3-1",
+      "practice": "O3-CAL-01"
+    },
+    "O3.fase-inicial": {
+      "title": "Dar por factible el origen pese a una igualdad o una restricción de mínimo",
+      "lesson": "O3-2",
+      "practice": "O3-FOR-01"
+    },
+    "O3.parada-prematura": {
+      "title": "Declarar optimalidad por una holgura nula, el número de pivotes o el signo de Z",
+      "lesson": "O3-2",
+      "practice": "O3-CON-01"
+    },
+    "O3.columna-entrante": {
+      "title": "Usar una columna distinta de la indicada por el criterio de entrada",
+      "lesson": "O3-1",
+      "practice": "O3-CAL-01"
+    },
+    "O4.redondeo": {
+      "title": "Redondear cantidades o el objetivo relajado sin validar un plan entero",
+      "lesson": "O4-1",
+      "practice": "O4-CAL-01"
+    },
+    "O4.cota-activacion": {
+      "title": "Usar el sentido incorrecto en una cota que activa el flujo",
+      "lesson": "O4-2",
+      "practice": "O4-CON-01"
+    },
+    "O4.implicacion-inversa": {
+      "title": "Intercambiar antecedente y consecuente de una implicación",
+      "lesson": "O4-2",
+      "practice": "O4-FOR-01"
+    },
+    "O4.exclusion-cantidad": {
+      "title": "Confundir exclusión mutua con igualdad u obligación mínima de selección",
+      "lesson": "O4-3",
+      "practice": "O4-FOR-01"
+    },
+    "O4.dominio-binariedad": {
+      "title": "Relajar una binaria y esperar que el estado de apertura se siga cumpliendo",
+      "lesson": "O4-2",
+      "practice": "O4-CON-01"
+    },
+    "O4.entero-suboptimo": {
+      "title": "Confundir un plan entero factible con el mejor entero",
+      "lesson": "O4-1",
+      "practice": "O4-CAL-01"
+    },
+    "O5.cota-incumbente": {
+      "title": "Tomar una cota relajada como sustituto de un plan entero factible",
+      "lesson": "O5-2",
+      "practice": "O5-CAL-01"
+    },
+    "O5.fraccion-poda": {
+      "title": "Podar solo porque la solución o el valor relajado es fraccionario",
+      "lesson": "O5-1",
+      "practice": "O5-CON-01"
+    },
+    "O5.signo-poda": {
+      "title": "Invertir la comparación entre la cota de una rama y la incumbente",
+      "lesson": "O5-2",
+      "practice": "O5-CAL-01"
+    },
+    "O5.particion-no-entera": {
+      "title": "Construir hijos alrededor de un punto fraccionario dejando solapamientos o casos fuera",
+      "lesson": "O5-1",
+      "practice": "O5-FOR-01"
+    },
+    "O5.variable-ramificacion": {
+      "title": "Ramificar sobre una variable integral que conserva el punto a eliminar",
+      "lesson": "O5-1",
+      "practice": "O5-FOR-01"
+    },
+    "O5.igualdad-poda": {
+      "title": "Seguir buscando una mejora estricta en un nodo cuya cota iguala la incumbente",
+      "lesson": "O5-2",
+      "practice": "O5-CAL-01"
+    },
+    "O6.dominio-compartido": {
+      "title": "Tratar dominios comunes como repetición efectiva o como prueba de infactibilidad",
+      "lesson": "O6-1",
+      "practice": "O6-CON-01"
+    },
+    "O6.propagacion-incompleta": {
+      "title": "Detener la propagación al obtener la primera reducción",
+      "lesson": "O6-1",
+      "practice": "O6-CON-01"
+    },
+    "O6.precedencia": {
+      "title": "Omitir la duración de la tarea que debe terminar primero",
+      "lesson": "O6-2",
+      "practice": "O6-CAL-01"
+    },
+    "O6.fuera-dominio": {
+      "title": "Proponer un valor prohibido o fuera del dominio de un inicio",
+      "lesson": "O6-2",
+      "practice": "O6-CAL-01"
+    },
+    "O6.conjuncion-disyuncion": {
+      "title": "Exigir simultáneamente los dos órdenes alternativos",
+      "lesson": "O6-2",
+      "practice": "O6-FOR-01"
+    },
+    "O6.solape-inicios": {
+      "title": "Comparar solo instantes de inicio en lugar de los intervalos",
+      "lesson": "O6-2",
+      "practice": "O6-FOR-01"
+    },
+    "O7.oferta-exacta": {
+      "title": "Obligar a despachar toda la oferta aunque la demanda exacta sea menor",
+      "lesson": "O7-2",
+      "practice": "O7-FOR-01"
+    },
+    "O7.arco-prohibido": {
+      "title": "Enviar flujo por una ruta cerrada",
+      "lesson": "O7-2",
+      "practice": "O7-CAL-01"
+    },
+    "O7.capacidad-arco": {
+      "title": "Sustituir la capacidad física por una demanda o confundir máximo con mínimo",
+      "lesson": "O7-2",
+      "practice": "O7-FOR-01"
+    },
+    "O7.oferta-local": {
+      "title": "Evaluar oferta total y omitir el máximo del origen que sí puede llegar al destino",
+      "lesson": "O7-1",
+      "practice": "O7-CAL-01"
+    },
+    "O7.costo-holgura": {
+      "title": "Confundir el costo de despacho con la capacidad sin usar o calcular mal el sobrante",
+      "lesson": "O7-1",
+      "practice": "O7-CAL-01"
+    },
+    "O8.balance-signos": {
+      "title": "Sumar entradas y salidas en el balance o invertir la demanda local",
+      "lesson": "O8-1",
+      "practice": "O8-CON-01"
+    },
+    "O8.balance-desigualdad": {
+      "title": "Permitir acumulación o creación de flujo en un nodo conservativo",
+      "lesson": "O8-1",
+      "practice": "O8-CON-01"
+    },
+    "O8.balance-local": {
+      "title": "Ignorar el consumo del nodo o imponer emparejamientos de arcos innecesarios",
+      "lesson": "O8-1",
+      "practice": "O8-FOR-01"
+    },
+    "O8.ruta-directa": {
+      "title": "Usar el enlace directo por costumbre o interpretar su tope como capacidad de toda la red",
+      "lesson": "O8-2",
+      "practice": "O8-CAL-01"
+    },
+    "O8.costo-ruta": {
+      "title": "Comparar rutas sin sumar sus tramos o sin respetar capacidades",
+      "lesson": "O8-2",
+      "practice": "O8-CAL-01"
+    },
+    "O9.minimo-fila": {
+      "title": "Tomar mínimos por fila que reutilizan una tarea o un técnico",
+      "lesson": "O9-2",
+      "practice": "O9-CAL-01"
+    },
+    "O9.miope-suboptima": {
+      "title": "Declarar óptima una asignación factible sin probar mejores permutaciones",
+      "lesson": "O9-2",
+      "practice": "O9-CAL-01"
+    },
+    "O9.incompatibilidad": {
+      "title": "Asignar una tarea a un técnico sin la cobertura o certificación requerida",
+      "lesson": "O9-1",
+      "practice": "O9-CAL-01"
+    },
+    "O9.rectangular-inviable": {
+      "title": "Imponer igualdad a las filas y columnas en un caso rectangular",
+      "lesson": "O9-1",
+      "practice": "O9-FOR-01"
+    },
+    "O9.tarea-opcional": {
+      "title": "Permitir omitir tareas obligatorias o exigir tareas que son opcionales",
+      "lesson": "O9-1",
+      "practice": "O9-FOR-01"
+    },
+    "O9.modelo-no-red": {
+      "title": "Ignorar la interpretación de la asignación como red bipartita",
+      "lesson": "O9-1",
+      "practice": "O9-FOR-01"
+    },
+    "O10.grado-conectividad": {
+      "title": "Creer que los grados bastan para construir un ciclo conectado",
+      "lesson": "O10-1",
+      "practice": "O10-CON-01"
+    },
+    "O10.corte-debil": {
+      "title": "Usar un límite DFJ demasiado alto que deja intacto el subciclo",
+      "lesson": "O10-1",
+      "practice": "O10-FOR-01"
+    },
+    "O10.corte-excesivo": {
+      "title": "Obligar una igualdad o prohibir arcos válidos para eliminar un subciclo",
+      "lesson": "O10-1",
+      "practice": "O10-FOR-01"
+    },
+    "O10.relajacion-es-tour": {
+      "title": "Aceptar una solución relajada con subciclos como tour válido",
+      "lesson": "O10-2",
+      "practice": "O10-CAL-01"
+    },
+    "O10.cotas-invertidas": {
+      "title": "Confundir cota superior de un tour y cota inferior de la relajación",
+      "lesson": "O10-2",
+      "practice": "O10-CAL-01"
+    },
+    "O10.optimo-sin-prueba": {
+      "title": "Certificar un tour factible antes de cerrar la brecha",
+      "lesson": "O10-2",
+      "practice": "O10-CAL-01"
+    },
+    "O11.estado-solver": {
+      "title": "Confundir límite de tiempo con infactibilidad u optimalidad",
+      "lesson": "O11-1",
+      "practice": "O11-CON-01"
+    },
+    "O11.relajacion-entero": {
+      "title": "Usar una solución continua como si certificara integralidad",
+      "lesson": "O11-1",
+      "practice": "O11-CON-01"
+    },
+    "O11.verificacion-incompleta": {
+      "title": "Comprobar solo una cota o ignorar un residuo de factibilidad",
+      "lesson": "O11-2",
+      "practice": "O11-CAL-01"
+    },
+    "O11.signo-cotas": {
+      "title": "Invertir incorrectamente el sentido de una fila al preparar linprog",
+      "lesson": "O11-1",
+      "practice": "O11-FOR-01"
+    },
+    "O11.signo-objetivo": {
+      "title": "No negar la función objetivo al transformar max a min",
+      "lesson": "O11-1",
+      "practice": "O11-FOR-01"
+    },
+    "O12.gasto-hundido": {
+      "title": "Imputar un gasto histórico que no depende de la decisión actual",
+      "lesson": "O12-2",
+      "practice": "O12-CON-01"
+    },
+    "O12.costo-politica": {
+      "title": "Comparar políticas solo por costo aunque tengan requisitos distintos",
+      "lesson": "O12-1",
+      "practice": "O12-FOR-01"
+    },
+    "O12.capacidad-individual": {
+      "title": "Confundir la capacidad de un recurso con la disponibilidad conjunta",
+      "lesson": "O12-1",
+      "practice": "O12-CAL-01"
+    },
+    "O12.orden-despacho": {
+      "title": "Saturar primero el recurso más caro o ignorar el cambio de costo marginal",
+      "lesson": "O12-1",
+      "practice": "O12-CAL-01"
+    },
+    "O12.metodo-dominio": {
+      "title": "Elegir el método sin atender a integralidad, no solapamiento o tipo de objetivo",
+      "lesson": "O12-2",
+      "practice": "O12-FOR-01"
+    },
+    "O12.defensa-supuestos": {
+      "title": "Omitir los supuestos o el criterio por el que se eligió el método",
+      "lesson": "O12-2",
+      "practice": "O12-FOR-01"
+    },
+    "O1.holgura-intercambiada": {
+      "title": "Confundir el consumo con la holgura o asignar el sobrante a otro recurso",
+      "lesson": "O1-3",
+      "practice": "O1-CAL-01"
+    }
+  }
 }

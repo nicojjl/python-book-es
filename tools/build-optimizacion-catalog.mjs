@@ -115,6 +115,7 @@ const catalog = {
   course: curriculum.course,
   courseDecisions: curriculum.courseDecisions || [],
   officialContents,
+  misconceptions: curriculum.misconceptions || {},
   modules,
   controls,
   projects,

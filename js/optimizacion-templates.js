@@ -499,6 +499,17 @@
     `;
   }
 
+  function renderRemediation(catalog, option) {
+    const mistake = catalog.misconceptions?.[option?.errorId];
+    if (!mistake) return "";
+    const { html } = PyBook._ctx;
+    const unit = mistake.lesson.split("-")[0].toLowerCase();
+    return html`
+      <p><strong>Qué revisar</strong> ${mistake.title}.</p>
+      <p><a href="#opt-${mistake.lesson.toLowerCase()}">Repasar <code>${mistake.lesson}</code></a> ·
+        <a href="#opt-${unit}-prep">Practicar <code>${mistake.practice}</code></a></p>`;
+  }
+
   function renderPrep(catalog, prepSpec) {
     const { html } = PyBook._ctx;
     const targetHref = prepSpec.targetId ? `#${prepSpec.targetId}` : `#${catalog.welcomeId || "optimizacion-bienvenida"}`;
@@ -704,6 +715,7 @@
     resolveSectionOrder,
     renderLesson,
     renderPrep,
+    renderRemediation,
     renderControl,
     renderResult,
     renderProject,

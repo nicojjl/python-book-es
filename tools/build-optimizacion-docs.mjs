@@ -220,11 +220,27 @@ ${[
 ].join("\n")}
 `;
 
+const misconceptionCatalog = `# Errores conceptuales de Optimización
+
+${header}
+
+Cada alternativa incorrecta del banco y de los controles se vincula con un error. La selección de una alternativa orienta el repaso, pero por sí sola no demuestra qué razonamiento siguió el estudiante.
+
+${modules.map((module) => [
+  `## ${module.title}`,
+  row("ID", "Razonamiento a revisar", "Clase", "Práctica"),
+  row("---", "---", "---", "---"),
+  ...Object.entries(catalog.misconceptions).filter(([id]) => id.startsWith(module.code + "."))
+    .map(([id, entry]) => row(inline(id), entry.title, inline("#opt-" + entry.lesson.toLowerCase()), inline(entry.practice))),
+].join("\n")).join("\n\n")}
+`;
+
 const outputs = new Map([
   ["matriz-cobertura-optimizacion.json", JSON.stringify(matrix, null, 2) + "\n"],
   ["OPTIMIZACION_FICHA_PUBLICA.md", ficha],
   ["MATRIZ_COBERTURA_OPTIMIZACION.md", coverage],
   ["OPTIMIZACION_ALINEACION_OBJETIVOS.md", alignment],
+  ["MISCONCEPCIONES_OPTIMIZACION.md", misconceptionCatalog],
   ["OPTIMIZACION_DOSSIER_REVISION.md", dossier],
 ]);
 for (const [file, content] of outputs) {
