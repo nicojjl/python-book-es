@@ -143,7 +143,8 @@
     });
   }
 
-  function renderExerciseBlock(html, ex, contextTag) {
+  function renderExerciseBlock(html, ex, contextTag, options) {
+    const correctPosition = options.findIndex((op) => op.id === ex.respuesta);
     const hintsCount = (ex.pistas || []).length;
     return html`
       <article class="opt-prep-ex-card" data-opt-ex-card="${ex.id}" data-bank-item-tipo="${ex.tipo}">
@@ -159,11 +160,11 @@
         <p class="opt-prep-statement">${ex.enunciado}</p>
         <fieldset class="opt-prep-fieldset">
           <legend class="sr-only">Alternativas para ${ex.id}</legend>
-          ${(ex.opciones || []).map(
-            (op) => html`
+          ${options.map(
+            (op, position) => html`
               <label class="opt-prep-option">
                 <input type="radio" name="opt-ex-${ex.id}" value="${op.id}" />
-                <span><strong>${op.id.toUpperCase()})</strong> ${op.texto}</span>
+                <span><strong>${String.fromCharCode(65 + position)})</strong> ${op.texto}</span>
               </label>
             `
           )}
@@ -178,7 +179,7 @@
         <div class="opt-prep-hints" data-hints-box hidden></div>
         <div class="opt-prep-feedback" data-feedback-box hidden aria-live="polite"></div>
         <div class="opt-prep-solution" data-solution-box hidden>
-          <p><strong>Solución desarrollada (respuesta: ${String(ex.respuesta || "").toUpperCase()}):</strong></p>
+          <p><strong>Solución desarrollada (respuesta: ${String.fromCharCode(65 + correctPosition)}):</strong></p>
           <p>${ex.solucionDesarrollada}</p>
         </div>
       </article>
@@ -198,98 +199,105 @@
     const lessons = mod.lessons || [];
     const lastLesson = lessons[lessons.length - 1];
 
-    PyBook.setSafeHtml(
-      els.article,
-      html`
-        <article class="opt-lesson-shell opt-template-prep" data-opt-module-prep="${mod.code}">
-          <nav class="opt-breadcrumb" aria-label="Ruta del módulo">
-            <a href="#${catalog.welcomeId || "optimizacion-bienvenida"}">Optimización</a>
-            <span aria-hidden="true">/</span>
-            ${lastLesson ? html`<a href="#${lastLesson.id}">${mod.code}</a>` : html`<span>${mod.code}</span>`}
-            <span aria-hidden="true">/</span>
-            <span>Preparación y banco</span>
-          </nav>
+    function draw(restart = false) {
+      const seed = PyBook.optOptions.attemptSeed(`banco:${mod.code}`, restart);
+      const options = PyBook.optOptions.ordered(modExercises, seed, (op) => op.esCorrecta);
+      PyBook.setSafeHtml(
+        els.article,
+        html`
+          <article class="opt-lesson-shell opt-template-prep" data-opt-module-prep="${mod.code}">
+            <nav class="opt-breadcrumb" aria-label="Ruta del módulo">
+              <a href="#${catalog.welcomeId || "optimizacion-bienvenida"}">Optimización</a>
+              <span aria-hidden="true">/</span>
+              ${lastLesson ? html`<a href="#${lastLesson.id}">${mod.code}</a>` : html`<span>${mod.code}</span>`}
+              <span aria-hidden="true">/</span>
+              <span>Preparación y banco</span>
+            </nav>
 
-          <header class="opt-lesson-header">
-            <div class="opt-lesson-badges">
-              <span class="opt-badge opt-badge-prep">Preparación ${mod.code}</span>
-              <span class="opt-tag">Banco v${bank?.bankVersion || "2026.12.1"} · esquema ${bank?.schemaVersion || "1.0.0"}</span>
-              <span class="opt-tag">${modExercises.length} ejercicios</span>
-            </div>
-            <h1>${mod.code} · Preparación y banco de ejercicios</h1>
-            <p class="opt-lead">
-              ${prepInfo.title || mod.title}: repaso breve, detección de errores, práctica guiada, problema autónomo y banco versionado con soluciones ocultas hasta que entregues o las solicites.
-            </p>
-          </header>
+            <header class="opt-lesson-header">
+              <div class="opt-lesson-badges">
+                <span class="opt-badge opt-badge-prep">Preparación ${mod.code}</span>
+                <span class="opt-tag">Banco v${bank?.bankVersion || "2026.12.1"} · esquema ${bank?.schemaVersion || "1.0.0"}</span>
+                <span class="opt-tag">${modExercises.length} ejercicios</span>
+              </div>
+              <h1>${mod.code} · Preparación y banco de ejercicios</h1>
+              <p class="opt-lead">
+                ${prepInfo.title || mod.title}: repaso breve, detección de errores, práctica guiada, problema autónomo y banco versionado con soluciones ocultas hasta que entregues o las solicites.
+              </p>
+              <button type="button" class="code-btn" data-opt-prep-restart>Nuevo intento</button>
+            </header>
 
-          <section class="opt-lesson-section" aria-labelledby="prep-repaso-${mod.code}">
-            <h2 id="prep-repaso-${mod.code}">1. Repaso breve del módulo</h2>
-            <div class="opt-meta-card">
-              <ul>
-                ${(prepInfo.repasoBreve || ["Revisa los apuntes y ejemplos resueltos del módulo."]).map(
-                  (bullet) => html`<li>${bullet}</li>`
-                )}
-              </ul>
-            </div>
-          </section>
+            <section class="opt-lesson-section" aria-labelledby="prep-repaso-${mod.code}">
+              <h2 id="prep-repaso-${mod.code}">1. Repaso breve del módulo</h2>
+              <div class="opt-meta-card">
+                <ul>
+                  ${(prepInfo.repasoBreve || ["Revisa los apuntes y ejemplos resueltos del módulo."]).map(
+                    (bullet) => html`<li>${bullet}</li>`
+                  )}
+                </ul>
+              </div>
+            </section>
 
-          ${errEx
-            ? html`
-                <section class="opt-lesson-section" aria-labelledby="prep-err-${mod.code}">
-                  <h2 id="prep-err-${mod.code}">2. Detección de errores</h2>
-                  ${renderExerciseBlock(html, errEx, rolLabel(errEx.rolPrep))}
-                </section>
-              `
-            : ""}
-
-          ${guidedEx
-            ? html`
-                <section class="opt-lesson-section" aria-labelledby="prep-gui-${mod.code}">
-                  <h2 id="prep-gui-${mod.code}">3. Práctica guiada</h2>
-                  ${renderExerciseBlock(html, guidedEx, rolLabel(guidedEx.rolPrep))}
-                </section>
-              `
-            : ""}
-
-          ${autoEx
-            ? html`
-                <section class="opt-lesson-section" aria-labelledby="prep-aut-${mod.code}">
-                  <h2 id="prep-aut-${mod.code}">4. Problema autónomo</h2>
-                  ${renderExerciseBlock(html, autoEx, rolLabel(autoEx.rolPrep))}
-                </section>
-              `
-            : ""}
-
-          <section class="opt-lesson-section" aria-labelledby="prep-banco-${mod.code}">
-            <h2 id="prep-banco-${mod.code}">5. Banco versionado de ejercicios (${mod.code})</h2>
-            <p>Filtra por tipo para practicar ítems conceptuales, de cálculo o de formulación:</p>
-            <div class="opt-guided-actions" role="group" aria-label="Filtrar banco por tipo">
-              <button type="button" class="code-btn opt-primary-btn" data-bank-filter-tipo="todos">Todos (${modExercises.length})</button>
-              <button type="button" class="code-btn" data-bank-filter-tipo="conceptual">Conceptual</button>
-              <button type="button" class="code-btn" data-bank-filter-tipo="calculo">Cálculo</button>
-              <button type="button" class="code-btn" data-bank-filter-tipo="formulacion">Formulación</button>
-            </div>
-            <div class="opt-prep-bank-summary">
-              ${modExercises.map(
-                (ex) => html`
-                  <div class="opt-meta-card" data-bank-item-tipo="${ex.tipo}">
-                    <div class="opt-lesson-badges">
-                      <span class="opt-badge opt-badge-prep">${tipoLabel(ex.tipo)}</span>
-                      <span class="opt-tag">${ex.dificultad}</span>
-                      <span class="opt-tag">${ex.tiempoEstimadoMin} min</span>
-                    </div>
-                    <p><strong>${ex.id}</strong> — ${ex.objetivo}</p>
-                    <p class="opt-prep-meta-note">Rol: ${rolLabel(ex.rolPrep)} · Pistas disponibles: ${(ex.pistas || []).length} · Solución oculta hasta entrega o solicitud.</p>
-                  </div>
+            ${errEx
+              ? html`
+                  <section class="opt-lesson-section" aria-labelledby="prep-err-${mod.code}">
+                    <h2 id="prep-err-${mod.code}">2. Detección de errores</h2>
+                    ${renderExerciseBlock(html, errEx, rolLabel(errEx.rolPrep), options.get(errEx.id))}
+                  </section>
                 `
-              )}
-            </div>
-          </section>
-        </article>
-      `
-    );
+              : ""}
 
-    mountPrepInteractions(els.article, modExercises);
+            ${guidedEx
+              ? html`
+                  <section class="opt-lesson-section" aria-labelledby="prep-gui-${mod.code}">
+                    <h2 id="prep-gui-${mod.code}">3. Práctica guiada</h2>
+                    ${renderExerciseBlock(html, guidedEx, rolLabel(guidedEx.rolPrep), options.get(guidedEx.id))}
+                  </section>
+                `
+              : ""}
+
+            ${autoEx
+              ? html`
+                  <section class="opt-lesson-section" aria-labelledby="prep-aut-${mod.code}">
+                    <h2 id="prep-aut-${mod.code}">4. Problema autónomo</h2>
+                    ${renderExerciseBlock(html, autoEx, rolLabel(autoEx.rolPrep), options.get(autoEx.id))}
+                  </section>
+                `
+              : ""}
+
+            <section class="opt-lesson-section" aria-labelledby="prep-banco-${mod.code}">
+              <h2 id="prep-banco-${mod.code}">5. Banco versionado de ejercicios (${mod.code})</h2>
+              <p>Filtra por tipo para practicar ítems conceptuales, de cálculo o de formulación:</p>
+              <div class="opt-guided-actions" role="group" aria-label="Filtrar banco por tipo">
+                <button type="button" class="code-btn opt-primary-btn" data-bank-filter-tipo="todos">Todos (${modExercises.length})</button>
+                <button type="button" class="code-btn" data-bank-filter-tipo="conceptual">Conceptual</button>
+                <button type="button" class="code-btn" data-bank-filter-tipo="calculo">Cálculo</button>
+                <button type="button" class="code-btn" data-bank-filter-tipo="formulacion">Formulación</button>
+              </div>
+              <div class="opt-prep-bank-summary">
+                ${modExercises.map(
+                  (ex) => html`
+                    <div class="opt-meta-card" data-bank-item-tipo="${ex.tipo}">
+                      <div class="opt-lesson-badges">
+                        <span class="opt-badge opt-badge-prep">${tipoLabel(ex.tipo)}</span>
+                        <span class="opt-tag">${ex.dificultad}</span>
+                        <span class="opt-tag">${ex.tiempoEstimadoMin} min</span>
+                      </div>
+                      <p><strong>${ex.id}</strong> — ${ex.objetivo}</p>
+                      <p class="opt-prep-meta-note">Rol: ${rolLabel(ex.rolPrep)} · Pistas disponibles: ${(ex.pistas || []).length} · Solución oculta hasta entrega o solicitud.</p>
+                    </div>
+                  `
+                )}
+              </div>
+            </section>
+          </article>
+        `
+      );
+
+      mountPrepInteractions(els.article, modExercises);
+      els.article.querySelector("[data-opt-prep-restart]")?.addEventListener("click", () => draw(true));
+    }
+    draw();
   }
 
   PyBook.optPrepModule = {

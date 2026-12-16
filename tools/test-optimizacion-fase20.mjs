@@ -139,6 +139,7 @@ for (const file of [
   "js/app/nav.js",
   "js/app/render.js",
   "js/optimizacion-templates.js",
+  "js/optimizacion-options.js",
   "js/optimizacion-controles.js",
   "js/optimizacion-route.js",
 ]) {

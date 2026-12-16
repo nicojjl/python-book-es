@@ -91,10 +91,11 @@
 
     let activeVersion = "A";
     const eq = checkVersionEquivalence(ctrlSpec);
-    const saved = loadSavedResults()[ctrl.code];
-
-    function draw() {
+    function draw(restart = false) {
+      const saved = loadSavedResults()[ctrl.code];
+      const seed = PyBook.optOptions.attemptSeed(`control:${ctrl.code}:${activeVersion}`, restart);
       const questions = ctrlSpec.versions[activeVersion] || [];
+      const optionsByQuestion = PyBook.optOptions.ordered(questions, seed, (op) => op.credito === 1);
       const unitLinks = (ctrl.units || []).map((unitCode) => {
         const mod = (catalog.modules || []).find((m) => m.code === unitCode);
         const targetId = mod?.lessons?.[0]?.id || catalog.welcomeId || "optimizacion-bienvenida";
@@ -198,11 +199,11 @@
                     <p class="opt-prep-statement">${q.enunciado}</p>
                     <fieldset class="opt-prep-fieldset">
                       <legend class="sr-only">Alternativas para ${q.id}</legend>
-                      ${(q.opciones || []).map(
-                        (op) => html`
+                      ${optionsByQuestion.get(q.id).map(
+                        (op, position) => html`
                           <label class="opt-prep-option">
                             <input type="radio" name="ctrl-q-${q.id}" value="${op.id}" />
-                            <span><strong>${op.id.toUpperCase()})</strong> ${op.texto}</span>
+                            <span><strong>${String.fromCharCode(65 + position)})</strong> ${op.texto}</span>
                           </label>
                         `
                       )}
@@ -226,6 +227,7 @@
 
             <div class="opt-guided-actions">
               <button type="button" class="code-btn opt-primary-btn" id="opt-ctrl-grade-btn">Calificar control (crédito parcial)</button>
+              <button type="button" class="code-btn" id="opt-ctrl-restart-btn">Nuevo intento</button>
               <a href="#opt-resultado-${ctrl.code.toLowerCase()}" class="code-btn">Ver informe de desempeño</a>
               <a href="#opt-prep-${ctrl.code.toLowerCase()}" class="code-btn">Guía de preparación</a>
             </div>
@@ -241,23 +243,29 @@
         });
       });
 
+      els.article.querySelector("#opt-ctrl-restart-btn")?.addEventListener("click", () => draw(true));
+
       const gradeBtn = els.article.querySelector("#opt-ctrl-grade-btn");
       gradeBtn?.addEventListener("click", () => {
         let total = 0;
         const criteria = [];
+        const answers = [];
         for (const q of questions) {
           const card = els.article.querySelector(`[data-ctrl-q="${q.id}"]`);
           const selected = card?.querySelector(`input[name="ctrl-q-${q.id}"]:checked`);
           const fb = card?.querySelector("[data-ctrl-q-fb]");
           const sol = card?.querySelector("[data-ctrl-q-sol]");
-          const op = (q.opciones || []).find((o) => o.id === selected?.value);
+          const options = optionsByQuestion.get(q.id);
+          const position = options.findIndex((o) => o.id === selected?.value);
+          const op = options[position];
+          answers.push({ questionId: q.id, selectedId: op?.id ?? null, optionOrder: options.map((o) => o.id) });
           const earned = op ? Math.round(q.puntaje * Number(op.credito || 0)) : 0;
           total += earned;
           criteria.push({
             name: `${q.id} (${tipoBadge(q.tipoPregunta)} · ${q.habilidad})`,
             earned,
             max: q.puntaje,
-            feedback: op ? op.feedback : "Sin respuesta seleccionada (0 pts).",
+            feedback: op ? `Alternativa ${String.fromCharCode(65 + position)}. ${op.feedback}` : "Sin respuesta seleccionada (0 pts).",
           });
           if (fb) {
             fb.className = `opt-prep-feedback ${earned === q.puntaje ? "is-ok" : earned > 0 ? "is-warn" : "is-error"}`;
@@ -276,6 +284,8 @@
         const resultObj = {
           code: ctrl.code,
           version: activeVersion,
+          seed,
+          answers,
           score: total,
           minPass: 50,
           criteria,

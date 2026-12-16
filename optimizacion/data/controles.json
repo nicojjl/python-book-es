@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-16",
   "controls": [
     {
       "code": "C1",
@@ -22,21 +22,27 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "max Z = 15x_1 + 22x_2  s.a.  2x_1 + 3x_2 <= 60,  x_1 + 2x_2 <= 35,  x_1, x_2 >= 0",
+                "texto": "max Z=15x_1+22x_2; 2x_1+3x_2<=60, x_1+2x_2<=35; x>=0.",
                 "credito": 1.0,
                 "feedback": "Correcto (30/30): objetivo, coeficientes tecnológicos y cotas <= están exactos."
               },
               {
                 "id": "b",
-                "texto": "max Z = 15x_1 + 22x_2  s.a.  2x_1 + x_2 <= 60,  3x_1 + 2x_2 <= 35,  x_1, x_2 >= 0",
+                "texto": "max Z=15x_1+22x_2; 2x_1+x_2<=60, 3x_1+2x_2<=35; x>=0.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (15/30): la función objetivo es correcta, pero transpuse los coeficientes de la matriz tecnológica A (mezclaste filas por columnas)."
               },
               {
                 "id": "c",
-                "texto": "min Z = 15x_1 + 22x_2  s.a.  2x_1 + 3x_2 >= 60,  x_1 + 2x_2 >= 35",
+                "texto": "min Z=15x_1+22x_2; 2x_1+3x_2>=60, x_1+2x_2>=35; x>=0.",
                 "credito": 0.0,
                 "feedback": "0/30: se maximiza ganancia y los recursos disponibles imponen <=, no >=."
+              },
+              {
+                "id": "d",
+                "texto": "max Z=22x_1+15x_2; 2x_1+3x_2<=60, x_1+2x_2<=35; x>=0. El producto 1 recibe así el aporte de $22.",
+                "credito": 0.0,
+                "feedback": "Se intercambiaron las utilidades de las dos placas."
               }
             ],
             "rubrica": [
@@ -73,19 +79,25 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "Factible: montaje = 60 (holgura 0h), prueba = 34 (holgura 1h), Z = $446.",
+                "texto": "Factible; sobran 1 h de montaje y 0 h de prueba; Z=$446.",
+                "credito": 0.0,
+                "feedback": "Se intercambiaron las holguras: montaje consume 60 y prueba 34."
+              },
+              {
+                "id": "b",
+                "texto": "Factible; sobran 0 h de montaje y 1 h de prueba; Z=$446.",
                 "credito": 1.0,
                 "feedback": "Correcto (25/25): 2(18)+3(8)=60<=60 y 18+2(8)=34<=35; Z=270+176=446."
               },
               {
-                "id": "b",
-                "texto": "Factible con holgura 0 en ambas restricciones y Z = $446.",
+                "id": "c",
+                "texto": "Factible; sobran 0 h de montaje y 0 h de prueba; Z=$446.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (12/25): verificaste factibilidad y Z, pero en prueba queda 35 - 34 = 1h de holgura."
               },
               {
-                "id": "c",
-                "texto": "Infactible porque 18 + 8 = 26 supera 25.",
+                "id": "d",
+                "texto": "Infactible por producir 26 placas frente a un supuesto máximo de 25.",
                 "credito": 0.0,
                 "feedback": "0/25: no existe restricción x_1 + x_2 <= 25 en el modelo."
               }
@@ -124,21 +136,27 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "I_1 = 15 son unidades en bodega al cierre de semana 1; con d_1 = 55 resultaría I_1 = -5 < 0, volviendo el plan infactible sin quiebre de stock.",
+                "texto": "Es un costo de bodegaje de $15; con demanda 55 se sigue cubriendo el pedido sin incumplir la cota.",
+                "credito": 0.0,
+                "feedback": "0/25: I_1 está en unidades físicas y -5 viola I_1 >= 0."
+              },
+              {
+                "id": "b",
+                "texto": "Quedan 15 unidades; con demanda 55 quedan 5 por reposición automática.",
+                "credito": 0.0,
+                "feedback": "La producción está fijada en 30 y esa reposición no forma parte del plan."
+              },
+              {
+                "id": "c",
+                "texto": "Quedan 15 unidades al cierre; con demanda 55 faltan 5 y se viola I_1>=0.",
                 "credito": 1.0,
                 "feedback": "Correcto (25/25): interpretas el stock físico y detectas infactibilidad por I_1 >= 0."
               },
               {
-                "id": "b",
-                "texto": "I_1 = 15 es la producción neta; con d_1 = 55 el stock queda en 0.",
+                "id": "d",
+                "texto": "Es la producción neta de 15 unidades; con demanda 55 se agotan las existencias sin déficit.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (12/25): reconoces que hay falta de stock, pero I_1 es inventario final, no producción, y 20+30-55 = -5 < 0."
-              },
-              {
-                "id": "c",
-                "texto": "I_1 = 15 es el costo de bodegaje y d_1 = 55 es factible.",
-                "credito": 0.0,
-                "feedback": "0/25: I_1 está en unidades físicas y -5 viola I_1 >= 0."
               }
             ],
             "rubrica": [
@@ -175,21 +193,27 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "Es un CSP: garantiza factibilidad pero se detiene en cualquier asignación válida sin minimizar costo eléctrico ni latencia.",
-                "credito": 1.0,
-                "feedback": "Correcto (20/20): distingue CSP de COP y explica el riesgo económico/operativo."
-              },
-              {
-                "id": "b",
-                "texto": "Es un CSP, y entrega automáticamente el menor costo posible.",
+                "texto": "CSP: verifica capacidad y demanda y escoge automáticamente el plan de menor costo eléctrico.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (10/20): clasificas bien como CSP, pero un CSP no optimiza costo."
               },
               {
-                "id": "c",
-                "texto": "Es un COP porque tiene restricciones de desigualdad.",
+                "id": "b",
+                "texto": "COP: la presencia de desigualdades determina el objetivo aun sin introducir una medida de preferencia.",
                 "credito": 0.0,
                 "feedback": "0/20: sin función objetivo no es un COP."
+              },
+              {
+                "id": "c",
+                "texto": "COP: la capacidad no utilizada se minimiza de forma implícita al satisfacer la demanda.",
+                "credito": 0.0,
+                "feedback": "Cumplir demanda no minimiza automáticamente el uso de recursos."
+              },
+              {
+                "id": "d",
+                "texto": "CSP: garantiza capacidad y demanda, pero puede devolver un plan más caro que otro factible.",
+                "credito": 1.0,
+                "feedback": "Correcto (20/20): distingue CSP de COP y explica el riesgo económico/operativo."
               }
             ],
             "rubrica": [
@@ -228,21 +252,27 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "max Z = 18x_1 + 25x_2  s.a.  3x_1 + 2x_2 <= 72,  x_1 + 2x_2 <= 40,  x_1, x_2 >= 0",
-                "credito": 1.0,
-                "feedback": "Correcto (30/30): modelo lineal completo y consistente."
-              },
-              {
-                "id": "b",
-                "texto": "max Z = 18x_1 + 25x_2  s.a.  3x_1 + x_2 <= 72,  2x_1 + 2x_2 <= 40,  x_1, x_2 >= 0",
+                "texto": "max Z=18x_1+25x_2; 3x_1+x_2<=72, 2x_1+2x_2<=40; x>=0.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (15/30): objetivo correcto, pero invertiste filas y columnas en las restricciones."
               },
               {
-                "id": "c",
-                "texto": "min Z = 18x_1 + 25x_2  s.a.  3x_1 + 2x_2 >= 72",
+                "id": "b",
+                "texto": "min Z=18x_1+25x_2; 3x_1+2x_2>=72, x_1+2x_2>=40; x>=0.",
                 "credito": 0.0,
                 "feedback": "0/30: objetivo y sentido de desigualdad invertidos."
+              },
+              {
+                "id": "c",
+                "texto": "max Z=25x_1+18x_2; 3x_1+2x_2<=72, x_1+2x_2<=40; x>=0. El lote 1 queda valorado a $25.",
+                "credito": 0.0,
+                "feedback": "Los límites de recursos sirven, pero las utilidades se intercambiaron."
+              },
+              {
+                "id": "d",
+                "texto": "max Z=18x_1+25x_2; 3x_1+2x_2<=72, x_1+2x_2<=40; x>=0.",
+                "credito": 1.0,
+                "feedback": "Correcto (30/30): modelo lineal completo y consistente."
               }
             ],
             "rubrica": [
@@ -279,21 +309,27 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "Factible: harina = 72 (holgura 0 kg), horno = 40 (holgura 0h), Z = $588.",
+                "texto": "Factible; sobran 0 kg de harina y 0 h de horno; Z=$588.",
                 "credito": 1.0,
                 "feedback": "Correcto (25/25): ambas restricciones quedan activas y Z = 288 + 300 = $588."
               },
               {
                 "id": "b",
-                "texto": "Factible con holgura 2 en horno y Z = $588.",
+                "texto": "Factible; sobran 0 kg de harina y 2 h de horno; Z=$588.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (12/25): Z es $588 y es factible, pero 16 + 2(12) = 40 -> holgura 0h."
               },
               {
                 "id": "c",
-                "texto": "Infactible en harina.",
+                "texto": "Infactible en harina porque el consumo alcanza el límite de 72 kg.",
                 "credito": 0.0,
                 "feedback": "0/25: 3(16) + 2(12) = 48 + 24 = 72 <= 72."
+              },
+              {
+                "id": "d",
+                "texto": "Factible; sobran 0 kg de harina y 0 h de horno; Z=$616.",
+                "credito": 0.0,
+                "feedback": "El valor del objetivo se obtiene como 18(16)+25(12)=$588."
               }
             ],
             "rubrica": [
@@ -330,19 +366,25 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "I_1 = 10 es el inventario físico al cierre del mes 1; si d_1 = 45 daría I_1 = -5 < 0, haciendo el plan infactible.",
+                "texto": "Quedan 10 unidades; con demanda 45 el inventario se recorta a cero sin afectar la demanda satisfecha.",
+                "credito": 0.0,
+                "feedback": "Recortar un saldo negativo a cero ocultaría cinco unidades no atendidas."
+              },
+              {
+                "id": "b",
+                "texto": "Quedan 10 unidades al final del mes; con demanda 45 faltan 5 y se viola I_1>=0.",
                 "credito": 1.0,
                 "feedback": "Correcto (25/25): interpreta correctamente el inventario final y la infactibilidad."
               },
               {
-                "id": "b",
-                "texto": "I_1 = 10 es el déficit y con d_1 = 45 queda en 0.",
+                "id": "c",
+                "texto": "Es un déficit de 10 unidades; con demanda 45 se agotan las existencias sin faltantes.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (12/25): notas que d_1=45 excede la disponibilidad, pero I_1=10 es excedente positivo, no déficit."
               },
               {
-                "id": "c",
-                "texto": "I_1 = 10 es el costo mensual.",
+                "id": "d",
+                "texto": "I_1 mide costo mensual; con demanda 45 sube el gasto, no cambia el saldo.",
                 "credito": 0.0,
                 "feedback": "0/25: I_1 mide unidades físicas en bodega."
               }
@@ -381,21 +423,27 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "Es un CSP: encuentra una ruta factible cualquiera, sin distinguir entre rutas baratas y rutas excesivamente caras.",
+                "texto": "COP: se minimiza combustible aunque se haya descartado toda restricción sobre el despacho.",
+                "credito": 0.0,
+                "feedback": "0/20: tiene restricciones y carece de función objetivo."
+              },
+              {
+                "id": "b",
+                "texto": "COP: el límite de flota minimiza automáticamente el combustible.",
+                "credito": 0.0,
+                "feedback": "La capacidad de flota limita planes, pero no establece su orden de preferencia."
+              },
+              {
+                "id": "c",
+                "texto": "CSP: verifica demanda y flota sin comparar el gasto de combustible.",
                 "credito": 1.0,
                 "feedback": "Correcto (20/20): diferencia CSP de COP y explica la consecuencia operativa."
               },
               {
-                "id": "b",
-                "texto": "Es un CSP, pero siempre elige la ruta más corta.",
+                "id": "d",
+                "texto": "CSP: verifica demanda y flota y selecciona automáticamente la ruta de distancia mínima.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (10/20): es CSP, pero sin función objetivo no prioriza distancia ni costo."
-              },
-              {
-                "id": "c",
-                "texto": "Es un COP sin restricciones.",
-                "credito": 0.0,
-                "feedback": "0/20: tiene restricciones y carece de función objetivo."
               }
             ],
             "rubrica": [
@@ -445,21 +493,27 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "max Z = 40x_1 + 30x_2  s.a.  2x_1 + x_2 <= 10,  x_1 + 2x_2 <= 8,  x_1, x_2 >= 0",
+                "texto": "min Z=40x_1+30x_2; 2x_1+x_2>=10, x_1+2x_2>=8; x>=0.",
+                "credito": 0.0,
+                "feedback": "0/25: objetivo y restricciones invertidos."
+              },
+              {
+                "id": "b",
+                "texto": "max Z=40x_1+30x_2; 2x_1+x_2<=8, x_1+2x_2<=10; x>=0.",
+                "credito": 0.0,
+                "feedback": "Se intercambiaron las disponibilidades de placa y firmware."
+              },
+              {
+                "id": "c",
+                "texto": "max Z=40x_1+30x_2; 2x_1+x_2<=10, x_1+2x_2<=8; x>=0.",
                 "credito": 1.0,
                 "feedback": "Correcto (25/25): formulación exacta lista para graficar."
               },
               {
-                "id": "b",
-                "texto": "max Z = 40x_1 + 30x_2  s.a.  2x_1 + x_2 <= 10,  x_1 + 2x_2 <= 8",
+                "id": "d",
+                "texto": "max Z=40x_1+30x_2; 2x_1+x_2<=10, x_1+2x_2<=8; x libres.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (12/25): ecuaciones correctas, pero omitiste la no negatividad x_1, x_2 >= 0."
-              },
-              {
-                "id": "c",
-                "texto": "min Z = 40x_1 + 30x_2  s.a.  2x_1 + x_2 >= 10",
-                "credito": 0.0,
-                "feedback": "0/25: objetivo y restricciones invertidos."
               }
             ],
             "rubrica": [
@@ -496,21 +550,27 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "Vértices (0,0)->0, (5,0)->200, (0,4)->120, (4,2)->220. Óptimo: (4, 2) con Z* = $220.",
-                "credito": 1.0,
-                "feedback": "Correcto (30/30): intersección exacta en (4, 2) y Z* = 220."
-              },
-              {
-                "id": "b",
-                "texto": "Óptimo en (5, 0) con Z* = $200.",
+                "texto": "(5, 0), Z=$200; se usa todo el recurso de placa.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (15/30): evaluaste un vértice factible pero omitiste la intersección interior (4, 2) que da $220."
               },
               {
-                "id": "c",
-                "texto": "Óptimo en (2, 4) con Z* = $200.",
+                "id": "b",
+                "texto": "(2, 4), Z=$200; se usarían 10 horas de firmware.",
                 "credito": 0.0,
                 "feedback": "0/30: (2, 4) viola x_1 + 2x_2 <= 8 (2+8=10>8)."
+              },
+              {
+                "id": "c",
+                "texto": "(0, 4), Z=$120; se usa todo el recurso de firmware.",
+                "credito": 0.0,
+                "feedback": "El punto del eje es factible, pero el cruce genera más utilidad."
+              },
+              {
+                "id": "d",
+                "texto": "(4, 2), Z=$220; es el cruce de ambas cotas.",
+                "credito": 1.0,
+                "feedback": "Correcto (30/30): intersección exacta en (4, 2) y Z* = 220."
               }
             ],
             "rubrica": [
@@ -547,21 +607,27 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "La recta de nivel 60x_1 + 30x_2 = k es paralela a 2x_1 + x_2 = 10, generando infinitos óptimos sobre el segmento de (4,2) a (5,0) con Z* = $300.",
+                "texto": "Todo el segmento da $300; el objetivo es 30 veces la cota de placa.",
                 "credito": 1.0,
                 "feedback": "Correcto (25/25): detectas paralelismo y segmento óptimo completo."
               },
               {
                 "id": "b",
-                "texto": "Ambos vértices dan Z = 300, pero solo (5, 0) es óptimo.",
+                "texto": "Ambos vértices dan $300, pero solo (5, 0) puede ser óptimo por estar sobre un eje.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (12/25): calculaste Z = 300 en ambos, pero toda combinación convexa entre ellos también es óptima."
               },
               {
                 "id": "c",
-                "texto": "El problema se vuelve infactible.",
+                "texto": "El segmento queda infactible porque la nueva recta de nivel no cruza la segunda frontera.",
                 "credito": 0.0,
                 "feedback": "0/25: cambiar c no altera la región factible."
+              },
+              {
+                "id": "d",
+                "texto": "La arista sigue factible, pero solo (4, 2) alcanza el máximo.",
+                "credito": 0.0,
+                "feedback": "Ambos extremos y todas sus combinaciones dan el mismo valor."
               }
             ],
             "rubrica": [
@@ -598,19 +664,25 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "Z* es finito (= 24 en (6, 0)): al minimizar con coeficientes positivos, crecer indefinidamente en x_1 o x_2 empeora Z.",
+                "texto": "Mínimo 30 en (0, 6); al ser x_2 más caro, usarlo primero minimiza el costo total.",
+                "credito": 0.0,
+                "feedback": "La unidad más barata es x_1, por lo que 24 mejora a 30."
+              },
+              {
+                "id": "b",
+                "texto": "Mínimo 24 en (6, 0); cubrir seis unidades con x_1 cuesta menos que hacerlo con x_2.",
                 "credito": 1.0,
                 "feedback": "Correcto (20/20): distingues región no acotada de objetivo no acotado y hallas Z*=24."
               },
               {
-                "id": "b",
-                "texto": "Z* es finito pero no se puede calcular sin cota superior.",
+                "id": "c",
+                "texto": "El mínimo es finito, pero sin una cota superior para x_1 no se puede calcular su valor.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (10/20): aciertas que es finito, pero sí se calcula evaluando los vértices (6,0)->24 y (0,6)->30."
               },
               {
-                "id": "c",
-                "texto": "El problema es no acotado porque la región es abierta.",
+                "id": "d",
+                "texto": "El problema no está acotado porque la región queda abierta hacia arriba y hacia la derecha.",
                 "credito": 0.0,
                 "feedback": "0/20: región no acotada no implica óptimo no acotado."
               }
@@ -651,19 +723,25 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "max Z = 50x_1 + 40x_2  s.a.  2x_1 + x_2 <= 12,  x_1 + 2x_2 <= 9,  x_1, x_2 >= 0",
+                "texto": "max Z=50x_1+40x_2; 2x_1+x_2<=9, x_1+2x_2<=12; x>=0.",
+                "credito": 0.0,
+                "feedback": "Se intercambiaron las disponibilidades de calibración y empaque."
+              },
+              {
+                "id": "b",
+                "texto": "max Z=50x_1+40x_2; 2x_1+x_2<=12, x_1+2x_2<=9; x>=0.",
                 "credito": 1.0,
                 "feedback": "Correcto (25/25): formulación lineal exacta."
               },
               {
-                "id": "b",
-                "texto": "max Z = 50x_1 + 40x_2  s.a.  2x_1 + x_2 <= 12,  x_1 + 2x_2 <= 9",
+                "id": "c",
+                "texto": "max Z=50x_1+40x_2; 2x_1+x_2<=12, x_1+2x_2<=9; x libres.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (12/25): faltó declarar x_1, x_2 >= 0."
               },
               {
-                "id": "c",
-                "texto": "min Z = 50x_1 + 40x_2  s.a.  2x_1 + x_2 >= 12",
+                "id": "d",
+                "texto": "min Z=50x_1+40x_2; 2x_1+x_2>=12, x_1+2x_2>=9; x>=0.",
                 "credito": 0.0,
                 "feedback": "0/25: objetivo y restricciones incorrectos."
               }
@@ -702,21 +780,27 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "Vértices (0,0)->0, (6,0)->300, (0,4.5)->180, (5,2)->330. Óptimo: (5, 2) con Z* = $330.",
+                "texto": "(4, 4), Z=$360; se usarían doce horas de empaque.",
+                "credito": 0.0,
+                "feedback": "0/30: (4, 4) viola x_1 + 2x_2 <= 9 (12 > 9)."
+              },
+              {
+                "id": "b",
+                "texto": "(0, 4.5), Z=$180; se usan las nueve horas disponibles de empaque.",
+                "credito": 0.0,
+                "feedback": "Saturar empaque por sí solo no garantiza el óptimo."
+              },
+              {
+                "id": "c",
+                "texto": "(5, 2), Z=$330; se usan ambos recursos por completo.",
                 "credito": 1.0,
                 "feedback": "Correcto (30/30): intersección en (5, 2) y Z* = 250 + 80 = 330."
               },
               {
-                "id": "b",
-                "texto": "Óptimo en (6, 0) con Z* = $300.",
+                "id": "d",
+                "texto": "(6, 0), Z=$300; se usan las doce horas de calibración.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (15/30): faltó evaluar la intersección (5, 2) que da $330."
-              },
-              {
-                "id": "c",
-                "texto": "Óptimo en (4, 4) con Z* = $360.",
-                "credito": 0.0,
-                "feedback": "0/30: (4, 4) viola x_1 + 2x_2 <= 9 (12 > 9)."
               }
             ],
             "rubrica": [
@@ -753,21 +837,27 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "La recta de nivel 80x_1 + 40x_2 = k es paralela a 2x_1 + x_2 = 12, produciendo infinitos óptimos en el segmento de (5,2) a (6,0) con Z* = $480.",
-                "credito": 1.0,
-                "feedback": "Correcto (25/25): paralelismo exacto y segmento completo con Z*=480."
-              },
-              {
-                "id": "b",
-                "texto": "Solo (6, 0) y (5, 2) son óptimos con Z = 480, ningún punto intermedio.",
+                "texto": "Ambos extremos dan $480, pero el interior del segmento no puede ser óptimo porque no es un vértice.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (12/25): Z=480 es correcto, pero por convexidad todo el segmento es óptimo."
               },
               {
-                "id": "c",
-                "texto": "Z* diverge a infinito.",
+                "id": "b",
+                "texto": "El objetivo crece sin límite porque al duplicar la utilidad del sensor A desaparece su máximo factible.",
                 "credito": 0.0,
                 "feedback": "0/25: la región es acotada."
+              },
+              {
+                "id": "c",
+                "texto": "El tramo sigue factible, pero solo (6, 0) alcanza el máximo.",
+                "credito": 0.0,
+                "feedback": "La recta objetivo coincide con la arista en el máximo, no solo con el extremo del eje."
+              },
+              {
+                "id": "d",
+                "texto": "Todo el segmento da $480; el objetivo es 40 veces la cota de calibración.",
+                "credito": 1.0,
+                "feedback": "Correcto (25/25): paralelismo exacto y segmento completo con Z*=480."
               }
             ],
             "rubrica": [
@@ -804,21 +894,27 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "Sí, Z* = 15 en (5, 0): los coeficientes positivos hacen que alejarse aumente Z, acotando por abajo en los vértices.",
+                "texto": "Mínimo 15 en (5, 0); se cubren las cinco unidades con x_1, que cuesta tres por unidad.",
                 "credito": 1.0,
                 "feedback": "Correcto (20/20): justifica y encuentra (5, 0) con Z*=15."
               },
               {
                 "id": "b",
-                "texto": "Sí es finito, pero ocurre en (0, 5).",
+                "texto": "Mínimo 30 en (0, 5); cubrir toda la cota con x_2 minimiza el costo.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (10/20): Z(0,5)=30 > Z(5,0)=15; aciertas que es finito pero elegiste el vértice más caro."
               },
               {
                 "id": "c",
-                "texto": "No existe mínimo porque la región es infinita.",
+                "texto": "No existe mínimo porque las cantidades pueden crecer arbitrariamente manteniendo factibilidad.",
                 "credito": 0.0,
                 "feedback": "0/20: una región no acotada puede tener mínimo finito."
+              },
+              {
+                "id": "d",
+                "texto": "Mínimo 18 en (2, 2); repartir la carga en partes iguales utiliza ambos recursos.",
+                "credito": 0.0,
+                "feedback": "(2, 2) tiene costo 18, pero no cumple el mínimo total de cinco."
               }
             ],
             "rubrica": [
@@ -868,21 +964,27 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "2x_1 + x_2 + s_1 = 10,  x_1 + x_2 + s_2 = 7,  x_1, x_2, s_1, s_2 >= 0",
+                "texto": "2x_1+x_2+s_1=10, x_1+x_2+s_2=7; x,s>=0.",
                 "credito": 1.0,
                 "feedback": "Correcto (25/25): holguras no negativas correctamente incorporadas."
               },
               {
                 "id": "b",
-                "texto": "2x_1 + x_2 + s_1 = 10,  x_1 + x_2 - s_2 = 7",
+                "texto": "2x_1+x_2+s_1=10, x_1+x_2-s_2=7; x,s>=0.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (12/25): s_1 está bien, pero <= 7 suma +s_2, no -s_2."
               },
               {
                 "id": "c",
-                "texto": "2x_1 + x_2 = 10,  x_1 + x_2 = 7",
+                "texto": "2x_1+x_2=10, x_1+x_2=7; x>=0, sin holguras.",
                 "credito": 0.0,
                 "feedback": "0/25: omitiste las variables de holgura."
+              },
+              {
+                "id": "d",
+                "texto": "2x_1+x_2+s_1=10, x_1+x_2+s_1=7; x,s>=0.",
+                "credito": 0.0,
+                "feedback": "Cada recurso necesita su propia holgura; pueden sobrar cantidades diferentes."
               }
             ],
             "rubrica": [
@@ -915,23 +1017,29 @@
             "puntaje": 30,
             "moduloOrigen": "O3",
             "habilidadPrevia": false,
-            "enunciado": "En el modelo anterior, en la tabla inicial (base s_1=10, s_2=7, fila Z: -4x_1 -3x_2 = 0), ¿qué variable entra, cuál sale y cuál es la nueva solución básica?",
+            "enunciado": "Para el modelo anterior, parte de s_1=10, s_2=7, con fila Z: -4x_1 - 3x_2 = 0. Aplica la regla del costo reducido más negativo y la razón mínima. ¿Qué variable entra, cuál sale y cuál es la nueva solución básica?",
             "opciones": [
               {
                 "id": "a",
-                "texto": "Entra x_1 (-4 más negativo), sale s_1 (razón 10/2=5 < 7/1=7); nueva base: x_1=5, s_2=2, Z=20.",
+                "texto": "Entra x_2, sale s_2 por razón 7; x_2=7, s_1=3, Z=21. Quedan tres unidades del primer recurso.",
+                "credito": 0.0,
+                "feedback": "Ese pivote puede ser factible, pero no usa la columna más negativa según la regla indicada."
+              },
+              {
+                "id": "b",
+                "texto": "Entra x_1, sale s_1 por razón 5; x_1=5, s_2=2, Z=20.",
                 "credito": 1.0,
                 "feedback": "Correcto (30/30): entrada, razón mínima y pivoteo exactos."
               },
               {
-                "id": "b",
-                "texto": "Entra x_1, sale s_2 (razón 7/1=7); nueva base: x_1=7, Z=28.",
+                "id": "c",
+                "texto": "Entra x_1, sale s_2 por razón 7; x_1=7, s_1=-4, Z=28.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (15/30): elegiste bien x_1, pero 7 > 5 viola la primera restricción (14 > 10)."
               },
               {
-                "id": "c",
-                "texto": "Entra x_2 y sale s_1.",
+                "id": "d",
+                "texto": "Entra x_2, sale s_1 por razón 10; x_2=10, s_2=-3, Z=30.",
                 "credito": 0.0,
                 "feedback": "0/30: -4 mejora más rápido que -3 por unidad."
               }
@@ -970,21 +1078,27 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "Corresponde al vértice (5, 0) sobre el eje x_1; s_2 = 2 indica que la segunda restricción aún tiene 2 unidades de holgura (no está activa).",
+                "texto": "(5, 0); es un punto interior porque la segunda restricción todavía admite cambios.",
+                "credito": 0.0,
+                "feedback": "0/25: toda solución básica factible del Simplex es un vértice."
+              },
+              {
+                "id": "b",
+                "texto": "(5, 0); las dos unidades representan un exceso sobre el máximo del segundo recurso.",
+                "credito": 0.0,
+                "feedback": "Una holgura positiva mide cuánto falta para alcanzar el máximo, no el exceso."
+              },
+              {
+                "id": "c",
+                "texto": "(5, 0); quedan dos unidades del segundo recurso porque solo se consumieron cinco de siete.",
                 "credito": 1.0,
                 "feedback": "Correcto (25/25): conectas la tabla Simplex con el vértice geométrico y su holgura."
               },
               {
-                "id": "b",
-                "texto": "Corresponde al vértice (5, 2) donde ambas restricciones están activas.",
+                "id": "d",
+                "texto": "(5, 2); ambas restricciones quedan saturadas y las dos variables de decisión son positivas.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (12/25): confundiste x_2 (no básica = 0) con s_2 = 2."
-              },
-              {
-                "id": "c",
-                "texto": "Es un punto interior fuera de los vértices.",
-                "credito": 0.0,
-                "feedback": "0/25: toda solución básica factible del Simplex es un vértice."
               }
             ],
             "rubrica": [
@@ -1021,21 +1135,27 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "Se detiene cuando ningún costo reducido mejora Z (>= 0 en max); el origen da e_1 = -4 < 0, requiriendo Fase I para hallar una base factible inicial.",
-                "credito": 1.0,
-                "feedback": "Correcto (20/20): condición de optimalidad y justificación de Fase I exactas."
-              },
-              {
-                "id": "b",
-                "texto": "Se detiene cuando Z >= 0; el origen falla porque no tiene holgura.",
+                "texto": "Para si Z>=0; el origen falla porque la primera fila no deja disponibilidad sobrante.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (10/20): entiendes que el origen es infactible, pero la parada depende de los costos reducidos en la fila Z, no del signo de Z."
               },
               {
-                "id": "c",
-                "texto": "Nunca se detiene si hay exceso e_1.",
+                "id": "b",
+                "texto": "Nunca termina cuando el modelo incluye una variable de exceso.",
                 "credito": 0.0,
                 "feedback": "0/20: Fase I resuelve la inicialización y luego Fase II converge."
+              },
+              {
+                "id": "c",
+                "texto": "Para si se agota alguna holgura; el origen sirve con una variable de exceso igual a cuatro.",
+                "credito": 0.0,
+                "feedback": "Agotar una holgura identifica una frontera, no certifica optimalidad; el exceso sería negativo."
+              },
+              {
+                "id": "d",
+                "texto": "Para si ningún costo reducido mejora Z; el origen exige e_1=-4 y requiere Fase I.",
+                "credito": 1.0,
+                "feedback": "Correcto (20/20): condición de optimalidad y justificación de Fase I exactas."
               }
             ],
             "rubrica": [
@@ -1074,21 +1194,27 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "3x_1 + x_2 + s_1 = 12,  x_1 + x_2 + s_2 = 6,  x_1, x_2, s_1, s_2 >= 0",
-                "credito": 1.0,
-                "feedback": "Correcto (25/25): forma estándar exacta."
-              },
-              {
-                "id": "b",
-                "texto": "3x_1 + x_2 + s_1 = 12,  x_1 + x_2 - s_2 = 6",
+                "texto": "3x_1+x_2+s_1=12, x_1+x_2-s_2=6; x,s>=0.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (12/25): signo incorrecto en s_2."
               },
               {
-                "id": "c",
-                "texto": "3x_1 + x_2 = 12,  x_1 + x_2 = 6",
+                "id": "b",
+                "texto": "3x_1+x_2=12, x_1+x_2=6; x>=0, sin holguras.",
                 "credito": 0.0,
                 "feedback": "0/25: faltan variables de holgura."
+              },
+              {
+                "id": "c",
+                "texto": "3x_1+x_2+s_1=12, x_1+x_2+s_1=6; x,s>=0.",
+                "credito": 0.0,
+                "feedback": "Compartir holgura obliga a que ambos recursos tengan el mismo sobrante."
+              },
+              {
+                "id": "d",
+                "texto": "3x_1+x_2+s_1=12, x_1+x_2+s_2=6; x,s>=0.",
+                "credito": 1.0,
+                "feedback": "Correcto (25/25): forma estándar exacta."
               }
             ],
             "rubrica": [
@@ -1121,25 +1247,31 @@
             "puntaje": 30,
             "moduloOrigen": "O3",
             "habilidadPrevia": false,
-            "enunciado": "Desde la base inicial (s_1=12, s_2=6, fila Z: -5x_1 -2x_2 = 0), determina variable entrante, saliente y la nueva solución básica.",
+            "enunciado": "Parte de s_1=12, s_2=6, con fila Z: -5x_1 - 2x_2 = 0. Aplica la regla del costo reducido más negativo y la razón mínima. ¿Qué variable entra, cuál sale y cuál es la nueva solución básica?",
             "opciones": [
               {
                 "id": "a",
-                "texto": "Entra x_1 (-5 más negativo), sale s_1 (razón 12/3=4 < 6/1=6); nueva base: x_1=4, s_2=2, Z=20.",
+                "texto": "Entra x_1, sale s_1 por razón 4; x_1=4, s_2=2, Z=20.",
                 "credito": 1.0,
                 "feedback": "Correcto (30/30): pivoteo y valores exactos."
               },
               {
                 "id": "b",
-                "texto": "Entra x_1, sale s_2 (razón 6/1=6); nueva base: x_1=6, Z=30.",
+                "texto": "Entra x_1, sale s_2 por razón 6; x_1=6, s_1=-6, Z=30.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (15/30): x_1=6 viola 3(6)<=12."
               },
               {
                 "id": "c",
-                "texto": "Entra x_2 y sale s_2.",
+                "texto": "Entra x_2, sale s_2 por razón 6; x_2=6, s_1=6, Z=12.",
                 "credito": 0.0,
                 "feedback": "0/30: -5 tiene mayor mejora por unidad."
+              },
+              {
+                "id": "d",
+                "texto": "Entra x_1, sale s_1 por razón 4; x_1=4, s_2=6, Z=20. Se conserva toda la segunda holgura.",
+                "credito": 0.0,
+                "feedback": "La segunda holgura se recalcula como 6-4=2."
               }
             ],
             "rubrica": [
@@ -1176,19 +1308,25 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "Es el vértice (4, 0); s_2 = 2 muestra que quedan 2 unidades disponibles en la segunda restricción.",
+                "texto": "(4, 0); quedan dos unidades de capacidad del primer recurso y ninguna del segundo.",
+                "credito": 0.0,
+                "feedback": "La primera restricción queda activa; s_2 corresponde al segundo recurso."
+              },
+              {
+                "id": "b",
+                "texto": "(4, 0); quedan dos unidades del segundo recurso porque solo se consumieron cuatro de seis.",
                 "credito": 1.0,
                 "feedback": "Correcto (25/25): enlace exacto entre álgebra Simplex y geometría O2."
               },
               {
-                "id": "b",
-                "texto": "Es el vértice (4, 2) con ambas restricciones saturadas.",
+                "id": "c",
+                "texto": "(4, 2); la segunda holgura se interpreta como cantidad positiva de x_2 en el vértice.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (12/25): x_2 vale 0, no 2."
               },
               {
-                "id": "c",
-                "texto": "Indica solución infactible.",
+                "id": "d",
+                "texto": "(4, 0); el plan es infactible porque la segunda restricción no se satisface con igualdad.",
                 "credito": 0.0,
                 "feedback": "0/25: s_2 = 2 >= 0 es factible."
               }
@@ -1227,21 +1365,27 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "Termina cuando todos los costos reducidos son no mejorables (>= 0 en max); en (0,0) no se cumple 0 = 8, exigiendo variables artificiales (Fase I).",
+                "texto": "La igualdad fija el número de pivotes y el método para en el segundo.",
+                "credito": 0.0,
+                "feedback": "0/20: el número de iteraciones depende del poliedro."
+              },
+              {
+                "id": "b",
+                "texto": "Para cuando una base resulta factible; esta igualdad admite el origen si se elige x_1 como entrante.",
+                "credito": 0.0,
+                "feedback": "La factibilidad es el inicio de la optimización; el origen sigue sin cumplir la igualdad."
+              },
+              {
+                "id": "c",
+                "texto": "Para si ningún costo reducido mejora Z; el origen incumple 0=8 y requiere una base factible.",
                 "credito": 1.0,
                 "feedback": "Correcto (20/20): condición de optimalidad y justificación de Fase I claras."
               },
               {
-                "id": "b",
-                "texto": "Termina cuando todas las holguras son 0; la igualdad falla porque no tiene holgura.",
+                "id": "d",
+                "texto": "Para cuando todas las holguras se agotan; para esta igualdad basta agregar una holgura positiva.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (10/20): la igualdad no tiene base identidad natural, pero el criterio de parada son los costos reducidos, no holguras nulas."
-              },
-              {
-                "id": "c",
-                "texto": "Termina en la segunda iteración siempre.",
-                "credito": 0.0,
-                "feedback": "0/20: el número de iteraciones depende del poliedro."
               }
             ],
             "rubrica": [
@@ -1291,21 +1435,27 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "x_i <= M_i y_i  (i=1,2)   y   y_2 <= y_1",
+                "texto": "x_i<=M_i para i=1,2; y_1+y_2<=1.",
+                "credito": 0.0,
+                "feedback": "0/25: desacopla x_i de y_i y modela exclusión en vez de implicación."
+              },
+              {
+                "id": "b",
+                "texto": "x_i>=M_i y_i para i=1,2; y_2<=y_1.",
+                "credito": 0.0,
+                "feedback": "Activar requiere una cota superior; la cota inferior incluso permite flujo en una bodega cerrada."
+              },
+              {
+                "id": "c",
+                "texto": "x_i<=M_i y_i para i=1,2; y_2<=y_1.",
                 "credito": 1.0,
                 "feedback": "Correcto (25/25): acoplamiento capacidad-binaria e implicación exactos."
               },
               {
-                "id": "b",
-                "texto": "x_i <= M_i y_i  (i=1,2)   y   y_1 <= y_2",
+                "id": "d",
+                "texto": "x_i<=M_i y_i para i=1,2; y_1<=y_2.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (12/25): activación correcta, pero y_1 <= y_2 invierte la implicación."
-              },
-              {
-                "id": "c",
-                "texto": "x_i <= M_i  y  y_1 + y_2 <= 1",
-                "credito": 0.0,
-                "feedback": "0/25: desacopla x_i de y_i y modela exclusión en vez de implicación."
               }
             ],
             "rubrica": [
@@ -1338,25 +1488,31 @@
             "puntaje": 25,
             "moduloOrigen": "O4",
             "habilidadPrevia": false,
-            "enunciado": "En max Z = 5x_1 + 4x_2 s.a. 2x_1 + 3x_2 <= 9, x_1, x_2 in Z_+, el óptimo continuo es (4.5, 0) con Z=22.5? No, con x_1 <= 3 el óptimo continuo es (3, 1) no; con 3x_1 + 2x_2 <= 10 y 2x_1 + 3x_2 <= 9, el óptimo continuo es (2.4, 1.4) con Z=17.6. Evalúa (2,2), (3,0) y (2,1).",
+            "enunciado": "En max Z = 5x_1 + 4x_2 sujeto a 2x_1 + 3x_2 <= 9, 3x_1 + 2x_2 <= 10 y x_1, x_2 enteros no negativos, la relajación da (2.4, 1.4) y Z=17.6. Compara (2,2), (3,0) y (2,1).",
             "opciones": [
               {
                 "id": "a",
-                "texto": "(2,2) viola 2(2)+3(2)=10>9; (3,0) es factible con Z=15; (2,1) da Z=14 -> óptimo entero (3,0) con Z*=15.",
-                "credito": 1.0,
-                "feedback": "Correcto (25/25): verifica factibilidad de candidatos enteros y halla Z*=15."
-              },
-              {
-                "id": "b",
-                "texto": "(2,2) es factible y da Z=18.",
+                "texto": "(2,2) respeta ambas cotas, lleva 10 unidades y da 18.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (12/25): evaluaste Z=18, pero olvidaste verificar 2x_1 + 3x_2 <= 9."
               },
               {
-                "id": "c",
-                "texto": "Z* = 17.6 redondeado a 18 siempre es válido.",
+                "id": "b",
+                "texto": "El mejor valor entero es 18, obtenido al redondear 17.6 de la relajación.",
                 "credito": 0.0,
                 "feedback": "0/25: el redondeo no garantiza factibilidad."
+              },
+              {
+                "id": "c",
+                "texto": "(2,2) viola una cota; (2,1) da 14 y (3,0) viola la segunda capacidad.",
+                "credito": 0.0,
+                "feedback": "(3,0) consume nueve unidades de la segunda cota de diez, así que es factible."
+              },
+              {
+                "id": "d",
+                "texto": "(2,2) viola una cota; (3,0) da 15 y (2,1) da 14.",
+                "credito": 1.0,
+                "feedback": "Correcto (25/25): verifica factibilidad de candidatos enteros y halla Z*=15."
               }
             ],
             "rubrica": [
@@ -1393,21 +1549,27 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "N4 no se poda porque 41.2 > 39; al explorar sus hijos, N5 se poda por infactibilidad y N6 actualiza Z_inc = 40 (nuevo óptimo).",
+                "texto": "Se abre N4; N5 se poda por infactibilidad y N6 mejora la incumbente de 39 a 40.",
                 "credito": 1.0,
                 "feedback": "Correcto (30/30): aplica correctamente ramificación, poda por infactibilidad y actualización de incumbente."
               },
               {
                 "id": "b",
-                "texto": "N4 se poda de inmediato porque 4.5 es fraccionario, quedando Z*=39.",
+                "texto": "Se poda N4 por su coordenada fraccionaria y se mantiene 39 como óptimo.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (15/30): recuerdas Z_inc=39, pero un nodo fraccionario con cota > Z_inc se ramifica, no se poda."
               },
               {
                 "id": "c",
-                "texto": "N5 actualiza Z_inc a infinito.",
+                "texto": "Se usa la infactibilidad de N5 para actualizar la incumbente y declarar el problema con valor infinito.",
                 "credito": 0.0,
                 "feedback": "0/30: un nodo infactible se poda y no produce incumbente."
+              },
+              {
+                "id": "d",
+                "texto": "Se poda N5 y se mantiene 39 porque el entero de N6 no alcanza la cota 41.2 del padre.",
+                "credito": 0.0,
+                "feedback": "Para actualizar se compara 40 con 39, no con la cota relajada del padre."
               }
             ],
             "rubrica": [
@@ -1444,19 +1606,25 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "En minimización Z_RL = 18.4 es cota inferior de todo entero en N7; ningún descendiente podrá costar menos de 18.4, así que nunca mejorará Z_inc = 18 (poda por cota).",
+                "texto": "N7 se poda por integralidad redondeando la relajación a 18 y adoptando ese valor como nuevo plan.",
+                "credito": 0.0,
+                "feedback": "Redondear un objetivo no produce un plan; se poda porque la cota descarta mejoras."
+              },
+              {
+                "id": "b",
+                "texto": "18.4 es cota inferior de N7; incluso el mejor descendiente posible no podría mejorar 18.",
                 "credito": 1.0,
                 "feedback": "Correcto (20/20): justificación rigurosa de cota inferior en minimización."
               },
               {
-                "id": "b",
-                "texto": "Se poda porque 18.4 no es entero.",
+                "id": "c",
+                "texto": "N7 se poda porque un valor fraccionario en la relajación impide que sus hijos tengan soluciones enteras.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (10/20): aciertas la poda, pero el motivo es 18.4 >= Z_inc (cota), no que sea fraccionario."
               },
               {
-                "id": "c",
-                "texto": "Debe ramificarse N7 hasta hallar un entero.",
+                "id": "d",
+                "texto": "Se ramifica N7 hasta hallar un entero, aunque la cota sea mayor que 18.",
                 "credito": 0.0,
                 "feedback": "0/20: ramificar N7 jamás bajará de 18.4."
               }
@@ -1497,19 +1665,25 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "x_j <= K_j y_j  (j=1,2)   y   y_1 <= y_2",
+                "texto": "x_j>=K_j y_j para j=1,2; y_1<=y_2.",
+                "credito": 0.0,
+                "feedback": "La implicación sirve, pero la desigualdad de capacidad no apaga el flujo cuando y_j=0."
+              },
+              {
+                "id": "b",
+                "texto": "x_j<=K_j y_j para j=1,2; y_1<=y_2.",
                 "credito": 1.0,
                 "feedback": "Correcto (25/25): activación e implicación y_1 -> y_2 exactas."
               },
               {
-                "id": "b",
-                "texto": "x_j <= K_j y_j  (j=1,2)   y   y_2 <= y_1",
+                "id": "c",
+                "texto": "x_j<=K_j y_j para j=1,2; y_2<=y_1.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (12/25): activación bien, implicación invertida."
               },
               {
-                "id": "c",
-                "texto": "x_j <= K_j  y  y_1 + y_2 = 1",
+                "id": "d",
+                "texto": "x_j<=K_j para j=1,2; y_1+y_2=1.",
                 "credito": 0.0,
                 "feedback": "0/25: falta acoplamiento y modela exclusión."
               }
@@ -1548,21 +1722,27 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "(2,2) viola 2(2)+2(2)=8>7; (2,1) da Z=17 y (1,2) da Z=16 -> óptimo entero (2,1) con Z*=17.",
+                "texto": "El mejor valor entero es 20, obtenido al redondear 19.75 de la relajación.",
+                "credito": 0.0,
+                "feedback": "0/25: 19.75 es cota superior continua, inalcanzable en enteros."
+              },
+              {
+                "id": "b",
+                "texto": "(2,2) viola una cota; (1,2) da 16 y (2,1) viola la segunda capacidad.",
+                "credito": 0.0,
+                "feedback": "La segunda capacidad permite hasta ocho y (2,1) consume siete."
+              },
+              {
+                "id": "c",
+                "texto": "(2,2) viola una cota; (2,1) da 17 y (1,2) da 16.",
                 "credito": 1.0,
                 "feedback": "Correcto (25/25): descarta (2,2) por infactibilidad y halla Z*=17."
               },
               {
-                "id": "b",
-                "texto": "(2,2) es factible con Z=22.",
+                "id": "d",
+                "texto": "(2,2) respeta ambas cotas, lleva ocho unidades y da 22.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (12/25): Z=22 bien evaluado, pero 2(2)+2(2)=8 > 7."
-              },
-              {
-                "id": "c",
-                "texto": "El óptimo es 20 redondeando 19.75.",
-                "credito": 0.0,
-                "feedback": "0/25: 19.75 es cota superior continua, inalcanzable en enteros."
               }
             ],
             "rubrica": [
@@ -1599,21 +1779,27 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "N4 actualiza Z_inc = 30 (poda por integralidad) y N5 se poda por cota (27.5 <= 30).",
-                "credito": 1.0,
-                "feedback": "Correcto (30/30): actualización de incumbente y poda por cota exactas."
-              },
-              {
-                "id": "b",
-                "texto": "N4 actualiza Z_inc = 30 y N5 se sigue ramificando.",
+                "texto": "N4 sube la incumbente a 30; N5 sigue abierto hasta encontrar una solución entera.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (15/30): actualizaste Z_inc=30, pero N5 con cota 27.5 <= 30 se poda por cota."
               },
               {
-                "id": "c",
-                "texto": "N3 se poda sin ramificar.",
+                "id": "b",
+                "texto": "N3 se poda al tener una coordenada fraccionaria y se conserva el valor de 28 como óptimo.",
                 "credito": 0.0,
                 "feedback": "0/30: 31 > 28 exige ramificar."
+              },
+              {
+                "id": "c",
+                "texto": "Se poda N5, pero se conserva 28 porque N4 no alcanza la cota 31.",
+                "credito": 0.0,
+                "feedback": "El 31 es cota del padre; el plan entero de valor 30 sí mejora la incumbente de 28."
+              },
+              {
+                "id": "d",
+                "texto": "N4 sube la incumbente a 30; N5 se poda porque su cota 27.5 ya no puede mejorarla.",
+                "credito": 1.0,
+                "feedback": "Correcto (30/30): actualización de incumbente y poda por cota exactas."
               }
             ],
             "rubrica": [
@@ -1650,21 +1836,27 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "En maximización Z_RL = 49.8 es cota superior; ningún entero en N8 superará 49.8 < 50, por lo que N8 se poda por cota y Z* = 50.",
+                "texto": "49.8 es cota superior de N8; ningún descendiente puede superar el 50 de la incumbente.",
                 "credito": 1.0,
                 "feedback": "Correcto (20/20): argumento exacto de cota superior."
               },
               {
                 "id": "b",
-                "texto": "Se poda porque 49.8 es decimal.",
+                "texto": "N8 se poda solo porque una cota decimal demuestra que ningún descendiente satisface integralidad.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (10/20): la razón es que 49.8 <= Z_inc, no ser decimal."
               },
               {
                 "id": "c",
-                "texto": "Hay que ramificar N8 hasta llegar a 50.",
+                "texto": "Se ramifica N8 hasta llegar a 50, pese a la cota de 49.8.",
                 "credito": 0.0,
                 "feedback": "0/20: las cotas solo empeoran o se mantienen al ramificar."
+              },
+              {
+                "id": "d",
+                "texto": "N8 reemplaza la incumbente por 49.8 porque es el último nodo abierto y su relajación es factible.",
+                "credito": 0.0,
+                "feedback": "Una solución relajada no reemplaza un entero válido, y su cota ni siquiera lo mejora."
               }
             ],
             "rubrica": [
@@ -1711,25 +1903,31 @@
             "puntaje": 25,
             "moduloOrigen": "O6",
             "habilidadPrevia": false,
-            "enunciado": "Tres tareas tienen dominios iniciales D(t_1)={1,2,3}, D(t_2)={1,2,3}, D(t_3)={1,2,3}. Se impone AllDifferent(t_1,t_2,t_3), t_1 = 2 y t_3 >= t_1 + 1? No, t_3 > t_2 y t_2 != 3. ¿Qué valores quedan tras propagar?",
+            "enunciado": "Tres tareas tienen dominios D(t_1)=D(t_2)=D(t_3)={1,2,3}. Se impone AllDifferent(t_1,t_2,t_3), t_1=2, t_3>t_2 y t_2!=3. ¿Qué valores quedan tras propagar?",
             "opciones": [
               {
                 "id": "a",
-                "texto": "t_1=2 elimina 2 de t_2,t_3 -> D(t_2)={1,3}; con t_2!=3 queda t_2=1; y t_3>t_2 elimina 1 dejando t_3=3.",
+                "texto": "t_1=2; al quitar 2 y 3 del dominio de t_2 queda 1; la tercera tarea queda en 3.",
                 "credito": 1.0,
                 "feedback": "Correcto (25/25): propagación en cascada sin retroceso -> (2, 1, 3)."
               },
               {
                 "id": "b",
-                "texto": "D(t_2)={1,3} y D(t_3)={1,3} sin poder reducir más.",
+                "texto": "t_1=2 y ambos dominios restantes son {1,3}; la propagación termina al retirar el 2.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (12/25): propagaste AllDifferent tras t_1=2, pero faltó aplicar t_2 != 3 y luego t_3 > t_2."
               },
               {
                 "id": "c",
-                "texto": "Es infactible.",
+                "texto": "La instancia es infactible porque t_2 y t_3 comparten el dominio después de fijar t_1.",
                 "credito": 0.0,
                 "feedback": "0/25: (2, 1, 3) satisface todas las restricciones."
+              },
+              {
+                "id": "d",
+                "texto": "t_1=2, t_2=3, t_3=1; basta reservar valores distintos para las tres tareas.",
+                "credito": 0.0,
+                "feedback": "Esa asignación viola tanto t_2!=3 como t_3>t_2."
               }
             ],
             "rubrica": [
@@ -1766,19 +1964,25 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "Oferta <= S_i (110 > 90), Demanda = D_j, x_{12} = 0 y 0 <= x_{21} <= 20.",
+                "texto": "Oferta <= S_i; demanda = D_j; x_{12}=0; 20<=x_{21}<=50. Todos los envíos son no negativos.",
+                "credito": 0.0,
+                "feedback": "Se convirtió un máximo de tráfico del arco en una obligación mínima."
+              },
+              {
+                "id": "b",
+                "texto": "Oferta <= S_i; demanda = D_j; x_{12}=0; 0<=x_{21}<=20.",
                 "credito": 1.0,
                 "feedback": "Correcto (25/25): <= para oferta excedente, = para demanda, 0 en ruta prohibida y cota 20."
               },
               {
-                "id": "b",
-                "texto": "Oferta = S_i, Demanda = D_j, x_{12} = 0, x_{21} <= 20.",
+                "id": "c",
+                "texto": "Oferta = S_i; demanda = D_j; x_{12}=0; 0<=x_{21}<=20.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (12/25): arco prohibido y capacidad bien, pero Oferta = 110 != Demanda = 90 vuelve infactible el modelo."
               },
               {
-                "id": "c",
-                "texto": "Oferta <= S_i, Demanda <= D_j, x_{12} >= 0.",
+                "id": "d",
+                "texto": "Oferta <= S_i; demanda <= D_j; x_{12}>=0; 0<=x_{21}<=20.",
                 "credito": 0.0,
                 "feedback": "0/25: Demanda <= permitiría enviar 0 y no prohíbe x_{12}."
               }
@@ -1817,21 +2021,27 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "Costo = 45(3)+45(5) = $360; sobran 15 unidades en P1 (60-45) y 5 unidades en P2 (50-45).",
+                "texto": "$405; sobran 15 unidades en P1 y 5 en P2.",
+                "credito": 0.0,
+                "feedback": "0/25: revisa c_{11}=3 y c_{22}=5."
+              },
+              {
+                "id": "b",
+                "texto": "$360; sobran 5 unidades en P1 y 15 en P2.",
+                "credito": 0.0,
+                "feedback": "Los sobrantes se obtienen restando el despacho a la oferta de cada planta."
+              },
+              {
+                "id": "c",
+                "texto": "$360; sobran 15 unidades en P1 y 5 en P2.",
                 "credito": 1.0,
                 "feedback": "Correcto (25/25): costo y holguras de oferta exactos."
               },
               {
-                "id": "b",
-                "texto": "Costo = $360 sin sobrantes.",
+                "id": "d",
+                "texto": "$360; no sobra oferta ni en P1 ni en P2.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (12/25): costo $360 correcto, pero 110 - 90 = 20 unidades quedan en plantas."
-              },
-              {
-                "id": "c",
-                "texto": "Costo = $405.",
-                "credito": 0.0,
-                "feedback": "0/25: revisa c_{11}=3 y c_{22}=5."
               }
             ],
             "rubrica": [
@@ -1868,21 +2078,27 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "Pasa a MILP por la binaria y_{22} y costo fijo discontinuo; la relajación lineal (0 <= y_{22} <= 1) da una cota inferior de costo para podar en Branch & Bound.",
-                "credito": 1.0,
-                "feedback": "Correcto (25/25): conectas activación binaria (O4) con cota inferior de minimización (O5)."
-              },
-              {
-                "id": "b",
-                "texto": "Sigue siendo PL porque x_{22} es continuo.",
+                "texto": "PL porque el flujo x_{22} sigue siendo continuo; basta calcular el costo fijo después de resolver.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (12/25): x_{22} es continuo, pero basta una variable binaria y_{22} para convertirlo en MILP."
               },
               {
-                "id": "c",
-                "texto": "La relajación lineal entrega cota superior en minimización.",
+                "id": "b",
+                "texto": "MILP por y_{22}; la relajación da una cota superior para minimizar.",
                 "credito": 0.0,
                 "feedback": "0/25: en minimización la relajación entrega cota inferior."
+              },
+              {
+                "id": "c",
+                "texto": "MILP por y_{22}; la solución relajada se acepta si redondear y_{22} mantiene el valor del objetivo.",
+                "credito": 0.0,
+                "feedback": "El redondeo no certifica todas las restricciones ni convierte la cota en solución válida."
+              },
+              {
+                "id": "d",
+                "texto": "MILP por y_{22} binaria; admitir valores en [0,1] produce una cota inferior para podar.",
+                "credito": 1.0,
+                "feedback": "Correcto (25/25): conectas activación binaria (O4) con cota inferior de minimización (O5)."
               }
             ],
             "rubrica": [
@@ -1921,21 +2137,27 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "s_2=1 deja {2,3} para s_1 y s_3; s_1!=3 fija s_1=2; luego AllDifferent/s_3>s_1 deja s_3=3.",
-                "credito": 1.0,
-                "feedback": "Correcto (25/25): (s_1, s_2, s_3) = (2, 1, 3)."
-              },
-              {
-                "id": "b",
-                "texto": "D(s_1)={2,3} y D(s_3)={2,3} sin reducción.",
+                "texto": "s_2=1 y los dominios restantes son {2,3}; la propagación termina al retirar el 1.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (12/25): faltó aplicar s_1 != 3."
               },
               {
-                "id": "c",
-                "texto": "No tiene solución.",
+                "id": "b",
+                "texto": "La instancia es infactible porque dos variables comparten el dominio {2,3} tras la primera reducción.",
                 "credito": 0.0,
                 "feedback": "0/25: (2, 1, 3) es factible."
+              },
+              {
+                "id": "c",
+                "texto": "s_1=3, s_2=1, s_3=2; basta reservar un turno distinto para cada variable.",
+                "credito": 0.0,
+                "feedback": "El turno de s_1 está prohibido y la precedencia queda invertida."
+              },
+              {
+                "id": "d",
+                "texto": "s_2=1; al quitar 1 y 3 del dominio de s_1 queda 2; el tercer turno queda en 3.",
+                "credito": 1.0,
+                "feedback": "Correcto (25/25): (s_1, s_2, s_3) = (2, 1, 3)."
               }
             ],
             "rubrica": [
@@ -1972,21 +2194,27 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "Oferta <= S_i (110 > 90), Demanda = D_j, x_{21} = 0 y 0 <= x_{12} <= 25.",
+                "texto": "Oferta <= S_i; demanda = D_j; x_{21}=0; 0<=x_{12}<=25.",
                 "credito": 1.0,
                 "feedback": "Correcto (25/25): modelo desbalanceado con ruta cerrada y capacidad exactos."
               },
               {
                 "id": "b",
-                "texto": "Oferta = S_i, Demanda = D_j, x_{21} = 0, x_{12} <= 25.",
+                "texto": "Oferta = S_i; demanda = D_j; x_{21}=0; 0<=x_{12}<=25.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (12/25): ofertas con = son infactibles (110 != 90)."
               },
               {
                 "id": "c",
-                "texto": "Demanda <= D_j y x_{21} >= 0.",
+                "texto": "Oferta <= S_i; demanda <= D_j; x_{21}>=0; 0<=x_{12}<=25.",
                 "credito": 0.0,
                 "feedback": "0/25: viola cobertura y prohibición."
+              },
+              {
+                "id": "d",
+                "texto": "Oferta <= S_i; demanda = D_j; x_{21}=0; 25<=x_{12}<=70. Todos los envíos son no negativos.",
+                "credito": 0.0,
+                "feedback": "El arco admite hasta veinticinco unidades, pero no exige despachar esa cantidad."
               }
             ],
             "rubrica": [
@@ -2023,19 +2251,25 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "Costo = 50(4)+40(3) = $320; sobran 20 unidades en B1 (70-50) y 0 en B2.",
+                "texto": "$320; sobra toda la diferencia de 20 unidades en B2.",
+                "credito": 0.0,
+                "feedback": "B2 despacha sus 40 unidades; el sobrante corresponde a B1."
+              },
+              {
+                "id": "b",
+                "texto": "$320; sobran 20 unidades en B1 y ninguna en B2.",
                 "credito": 1.0,
                 "feedback": "Correcto (25/25): costo y holguras exactos."
               },
               {
-                "id": "b",
-                "texto": "Costo = $320 sin sobrantes.",
+                "id": "c",
+                "texto": "$320; no sobra oferta en ninguna de las dos bodegas.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (12/25): faltó reportar la holgura de 20 en B1."
               },
               {
-                "id": "c",
-                "texto": "Costo = $440.",
+                "id": "d",
+                "texto": "$440; sobran 20 unidades en B1 y ninguna en B2.",
                 "credito": 0.0,
                 "feedback": "0/25: verifica 50(4)+40(3)."
               }
@@ -2074,21 +2308,27 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "Pasa de PL a MILP por la binaria y_{11}; la relajación 0 <= y_{11} <= 1 entrega una cota inferior de costo para podar ramas en B&B.",
+                "texto": "MILP por y_{11}; la relajación da una cota superior para minimizar.",
+                "credito": 0.0,
+                "feedback": "0/25: en minimización es cota inferior."
+              },
+              {
+                "id": "b",
+                "texto": "MILP por y_{11}; la relajación fija esa variable a uno en todas las ramas, aunque el arco no se use.",
+                "credito": 0.0,
+                "feedback": "Relajar permite valores en [0,1]; fijar a uno elimina planes legítimos."
+              },
+              {
+                "id": "c",
+                "texto": "MILP por y_{11} binaria; admitir valores en [0,1] produce una cota inferior de costo.",
                 "credito": 1.0,
                 "feedback": "Correcto (25/25): justificación precisa de MILP y cota inferior."
               },
               {
-                "id": "b",
-                "texto": "Sigue siendo PL si x_{11} es real.",
+                "id": "d",
+                "texto": "PL porque x_{11} es real; la activación solo corrige el costo al finalizar el cálculo.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (12/25): y_{11} binaria obliga a MILP."
-              },
-              {
-                "id": "c",
-                "texto": "La relajación entrega cota superior en minimización.",
-                "credito": 0.0,
-                "feedback": "0/25: en minimización es cota inferior."
               }
             ],
             "rubrica": [
@@ -2138,21 +2378,27 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "(x_{O1,H} + x_{O2,H}) - (x_{H,D1} + x_{H,D2}) = 0",
+                "texto": "x_{O1,H}+x_{O2,H}+x_{H,D1}+x_{H,D2}=0.",
+                "credito": 0.0,
+                "feedback": "0/25: sumar todo con + fuerza cero flujo."
+              },
+              {
+                "id": "b",
+                "texto": "x_{O1,H}-x_{O2,H}=x_{H,D1}-x_{H,D2}. Se cancelan entre sí las dos entradas.",
+                "credito": 0.0,
+                "feedback": "Los flujos de un mismo sentido se suman, no se cancelan entre sí."
+              },
+              {
+                "id": "c",
+                "texto": "(x_{O1,H}+x_{O2,H})-(x_{H,D1}+x_{H,D2})=0.",
                 "credito": 1.0,
                 "feedback": "Correcto (25/25): flujo entrante menos saliente igual a 0."
               },
               {
-                "id": "b",
-                "texto": "(x_{O1,H} + x_{O2,H}) - (x_{H,D1} + x_{H,D2}) <= 0",
+                "id": "d",
+                "texto": "(x_{O1,H}+x_{O2,H})-(x_{H,D1}+x_{H,D2})<=0.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (12/25): <= 0 permitiría crear flujo de la nada en H; debe ser igualdad = 0."
-              },
-              {
-                "id": "c",
-                "texto": "x_{O1,H} + x_{O2,H} + x_{H,D1} + x_{H,D2} = 0",
-                "credito": 0.0,
-                "feedback": "0/25: sumar todo con + fuerza cero flujo."
               }
             ],
             "rubrica": [
@@ -2185,25 +2431,31 @@
             "puntaje": 30,
             "moduloOrigen": "O9",
             "habilidadPrevia": false,
-            "enunciado": "Matriz de tiempos 3x3: Téc1=(6, 10, 14), Téc2=(8, 15, 11), Téc3=(12, 9, 13). Compara elegir el mínimo por fila (miope para Téc1->A, Téc2->B?, Téc3->B conflicto) vs. asignación óptima 1 a 1.",
+            "enunciado": "Los tiempos para las tareas A, B y C son (6, 10, 14) para Téc1, (8, 15, 11) para Téc2 y (12, 9, 13) para Téc3. ¿Qué ocurre al elegir el mínimo por fila y cuál es la asignación 1 a 1 óptima?",
             "opciones": [
               {
                 "id": "a",
-                "texto": "Miope conflictúa en B o da 6+11+9 = 26? Verifica: (1->A:6, 2->C:11, 3->B:9) = 26, y (1->B:10, 2->A:8, 3->C:13) = 31; óptimo = 26.",
-                "credito": 1.0,
-                "feedback": "Correcto (30/30): detecta el conflicto de la heurística miope y encuentra el óptimo global 26."
-              },
-              {
-                "id": "b",
-                "texto": "Miope asigna 1->A (6), 2->A (8), 3->B (9) = 23.",
+                "texto": "El mínimo por fila repite A; 1→A, 2→A, 3→B suman 23 y son admisibles.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (15/30): elegiste los mínimos por fila pero asignaste A dos veces (viola 1 a 1)."
               },
               {
-                "id": "c",
-                "texto": "Óptimo = 31.",
+                "id": "b",
+                "texto": "El mínimo por fila repite A; 1→B, 2→A, 3→C suman 31 y minimizan el tiempo.",
                 "credito": 0.0,
                 "feedback": "0/30: existe una permutación de costo 26."
+              },
+              {
+                "id": "c",
+                "texto": "El mínimo por fila repite A; 1→A, 2→B, 3→C suman 34 y minimizan el tiempo.",
+                "credito": 0.0,
+                "feedback": "Ese plan es factible, pero el intercambio de las tareas de los técnicos 2 y 3 ahorra ocho."
+              },
+              {
+                "id": "d",
+                "texto": "Elegir mínimos por fila asigna A dos veces; el óptimo 1→A, 2→C, 3→B cuesta 26.",
+                "credito": 1.0,
+                "feedback": "Correcto (30/30): detecta el conflicto de la heurística miope y encuentra el óptimo global 26."
               }
             ],
             "rubrica": [
@@ -2240,21 +2492,27 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "Vía H cuesta $9/TB < $12/TB y cubre los 50 TB ($450); usar 30 TB directo + 20 TB por H costaría $540, ahorrando $90.",
+                "texto": "Todo por H cuesta $450, frente a $540; ahorro $90.",
                 "credito": 1.0,
                 "feedback": "Correcto (25/25): compara costos por ruta y cuantifica el ahorro de $90."
               },
               {
                 "id": "b",
-                "texto": "Conviene usar ambos enlaces para repartir carga, total $540.",
+                "texto": "Usar 30 TB directos y 20 por H es óptimo y cuesta $540.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (12/25): calculaste $540, pero H tiene capacidad 60 >= 50 y es más barato."
               },
               {
                 "id": "c",
-                "texto": "Es infactible enviar 50 TB.",
+                "texto": "Enviar 50 TB es infactible porque el enlace directo tiene capacidad de solo 30 TB.",
                 "credito": 0.0,
                 "feedback": "0/25: H soporta hasta 60 TB."
+              },
+              {
+                "id": "d",
+                "texto": "Todo por H cuesta $450, frente a $600 usando el directo al máximo; ahorro $150.",
+                "credito": 0.0,
+                "feedback": "$600 supone 50 TB directos; la alternativa factible satura con 30 y envía 20 por el hub."
               }
             ],
             "rubrica": [
@@ -2291,19 +2549,25 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "Con S_i=D_j=1 se convierte en asignación 1 a 1; si m=5 > n=3 (rectangular), las filas de técnicos pasan a <= 1 mientras las tareas siguen = 1.",
+                "texto": "Asignación 1 a 1; con 5 técnicos y 3 tareas, filas =1 y columnas <=1 para dejar técnicos libres.",
+                "credito": 0.0,
+                "feedback": "Filas =1 exige asignar a todos los técnicos; la desigualdad debe aplicarse a sus filas."
+              },
+              {
+                "id": "b",
+                "texto": "Asignación 1 a 1; con 5 técnicos y 3 tareas, filas <=1 y columnas =1; dos técnicos quedan libres.",
                 "credito": 1.0,
                 "feedback": "Correcto (20/20): conecta transporte (O7) con asignación cuadrada y rectangular (O9)."
               },
               {
-                "id": "b",
-                "texto": "Siempre mantiene igualdad = 1 en técnicos y tareas aunque m=5 y n=3.",
+                "id": "c",
+                "texto": "Asignación 1 a 1; con 5 técnicos y 3 tareas, tanto filas como columnas siguen obligadas a sumar uno.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (10/20): aciertas la relación con S_i=D_j=1, pero con m=5 > n=3 las igualdades serían infactibles."
               },
               {
-                "id": "c",
-                "texto": "No tienen relación matemática.",
+                "id": "d",
+                "texto": "Transporte sin relación con asignación: capacidad y demanda unitarias no limitan el número de tareas por técnico.",
                 "credito": 0.0,
                 "feedback": "0/20: asignación es caso particular de transporte."
               }
@@ -2344,19 +2608,25 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "(x_{N1,R} + x_{N2,R}) - (x_{R,S1} + x_{R,S2}) = 0",
+                "texto": "x_{N1,R}-x_{N2,R}=x_{R,S1}-x_{R,S2}.",
+                "credito": 0.0,
+                "feedback": "Restar dos entradas o dos salidas no mide el flujo total del router."
+              },
+              {
+                "id": "b",
+                "texto": "(x_{N1,R}+x_{N2,R})-(x_{R,S1}+x_{R,S2})=0.",
                 "credito": 1.0,
                 "feedback": "Correcto (25/25): balance exacto en R."
               },
               {
-                "id": "b",
-                "texto": "(x_{N1,R} + x_{N2,R}) - (x_{R,S1} + x_{R,S2}) >= 0",
+                "id": "c",
+                "texto": "(x_{N1,R}+x_{N2,R})-(x_{R,S1}+x_{R,S2})>=0.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (12/25): un router puro no retiene tráfico; debe ser = 0."
               },
               {
-                "id": "c",
-                "texto": "x_{N1,R} + x_{R,S1} = 0",
+                "id": "d",
+                "texto": "x_{N1,R}+x_{R,S1}=0; se emparejan los arcos de N1 y S1.",
                 "credito": 0.0,
                 "feedback": "0/25: mezcla flujos sin conservar."
               }
@@ -2395,21 +2665,27 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "P1->A ($5), P2->C ($10), P3->B ($8) = $23 (frente a P1->B, P2->A, P3->C = $28).",
+                "texto": "P1→B, P2→A, P3→C; el costo mínimo suma $28.",
+                "credito": 0.0,
+                "feedback": "0/30: existe permutación de $23."
+              },
+              {
+                "id": "b",
+                "texto": "P1→C, P2→A, P3→B; el costo mínimo suma $27. Se cubren las tres columnas sin repetir.",
+                "credito": 0.0,
+                "feedback": "Es una asignación factible, sin embargo el costo de $23 es menor."
+              },
+              {
+                "id": "c",
+                "texto": "P1→A, P2→C, P3→B; el costo total es $23.",
                 "credito": 1.0,
                 "feedback": "Correcto (30/30): óptimo global $23."
               },
               {
-                "id": "b",
-                "texto": "P1->A ($5), P2->A ($7), P3->B ($8) = $20.",
+                "id": "d",
+                "texto": "P1→A, P2→A, P3→B; el costo mínimo suma $20.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (15/30): asignaste A dos veces violando 1 a 1."
-              },
-              {
-                "id": "c",
-                "texto": "Óptimo = $28.",
-                "credito": 0.0,
-                "feedback": "0/30: existe permutación de $23."
               }
             ],
             "rubrica": [
@@ -2446,21 +2722,27 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "Por H cuesta $11 < $14 y alcanza los 40 Gbps ($440); usar 20 directo + 20 por H costaría $500, ahorrando $60.",
-                "credito": 1.0,
-                "feedback": "Correcto (25/25): compara costos y calcula ahorro $60."
-              },
-              {
-                "id": "b",
-                "texto": "Conviene 20 directo + 20 por H ($500).",
+                "texto": "La opción óptima envía 20 Gbps directos y 20 por H, a un costo de $500.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (12/25): el directo es más caro, no conviene usarlo."
               },
               {
-                "id": "c",
-                "texto": "Es infactible.",
+                "id": "b",
+                "texto": "Enviar 40 Gbps es infactible porque la capacidad directa es de 20 Gbps.",
                 "credito": 0.0,
                 "feedback": "0/25: H tiene capacidad 50 >= 40."
+              },
+              {
+                "id": "c",
+                "texto": "Todo por H cuesta $440 frente a $560 usando el directo al máximo; ahorro $120.",
+                "credito": 0.0,
+                "feedback": "$560 supone que los 40 Gbps van directos, pero el arco solo admite 20."
+              },
+              {
+                "id": "d",
+                "texto": "Enviar los 40 Gbps por H cuesta $440, frente a $500 con el directo saturado; se ahorran $60.",
+                "credito": 1.0,
+                "feedback": "Correcto (25/25): compara costos y calcula ahorro $60."
               }
             ],
             "rubrica": [
@@ -2497,21 +2779,27 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "Es transporte con S_i=D_j=1; con 3 personas y 4 tareas opcionales, personas = 1 (o <=1) y tareas <= 1 (1 tarea queda libre).",
+                "texto": "Transporte unitario; en el caso rectangular filas y columnas permiten a lo más una asignación.",
                 "credito": 1.0,
                 "feedback": "Correcto (20/20): relación exacta y ajuste rectangular correcto."
               },
               {
                 "id": "b",
-                "texto": "Todas las restricciones siguen siendo = 1.",
+                "texto": "Transporte unitario; en el caso rectangular todas las filas y columnas deben sumar exactamente uno.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (10/20): con 3 personas y 4 tareas, tareas = 1 sería infactible."
               },
               {
                 "id": "c",
-                "texto": "No es un problema de red.",
+                "texto": "Modelo sin red: al ser opcionales las tareas desaparecen los arcos entre personas y tareas.",
                 "credito": 0.0,
                 "feedback": "0/20: es una red bipartita."
+              },
+              {
+                "id": "d",
+                "texto": "Transporte unitario; filas <=1 y columnas =1 porque todas las tareas opcionales requieren cobertura.",
+                "credito": 0.0,
+                "feedback": "Una igualdad de columna contradice la opcionalidad y exige cuatro asignaciones con tres personas."
               }
             ],
             "rubrica": [
@@ -2563,21 +2851,27 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "x_{12} + x_{21} <= 1  (es decir, sum_{i,j in S, i!=j} x_{ij} <= |S| - 1)",
+                "texto": "x_{12}+x_{21}<=1; se permite a lo más un arco interno.",
                 "credito": 1.0,
                 "feedback": "Correcto (25/25): corta el subciclo de tamaño 2 imponiendo <= 1 arco interno."
               },
               {
                 "id": "b",
-                "texto": "x_{12} + x_{21} <= 2",
+                "texto": "x_{12}+x_{21}<=2; se permite a lo más un arco interno por ciudad.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (12/25): <= |S| sigue permitiendo ambos arcos del subciclo; debe ser <= |S| - 1 = 1."
               },
               {
                 "id": "c",
-                "texto": "x_{12} = 0 y x_{21} = 0",
+                "texto": "x_{12}=0 y x_{21}=0; se prohíbe cualquier conexión directa entre las dos ciudades.",
                 "credito": 0.0,
                 "feedback": "0/25: prohibir ambos arcos podría eliminar el óptimo global si 1->2 forma parte del tour."
+              },
+              {
+                "id": "d",
+                "texto": "x_{12}+x_{21}=1; se obliga a incluir un arco entre las dos ciudades en todo recorrido.",
+                "credito": 0.0,
+                "feedback": "El corte DFJ limita el máximo; un tour válido también podría incluir cero arcos internos."
               }
             ],
             "rubrica": [
@@ -2614,19 +2908,25 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "Para D=25: Z=$500 (G1=25). Para D=40: G1=30, G2=10 -> Z*=$950 (+$450). Ambos <= 30 y 30+10=40 (verificado).",
+                "texto": "G1=10 y G2=30; $1250 (+$750); ambos respetan 30 kW.",
+                "credito": 0.0,
+                "feedback": "Es factible pero usa el generador más caro antes de agotar el barato."
+              },
+              {
+                "id": "b",
+                "texto": "G1=30 y G2=10; $950 (+$450); ambos respetan 30 kW.",
                 "credito": 1.0,
                 "feedback": "Correcto (25/25): cálculo exacto, delta de costo y verificación independiente."
               },
               {
-                "id": "b",
-                "texto": "Para D=40: G1=40 -> Z*=$800.",
+                "id": "c",
+                "texto": "G1=40 y G2=0; $800 (+$300); G1 cubre las 40 unidades.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (12/25): calculaste bien $20/kW, pero G1 satura en 30 kW (violaste capacidad)."
               },
               {
-                "id": "c",
-                "texto": "Infactible para D=40.",
+                "id": "d",
+                "texto": "Es infactible porque 40 kW exceden el tope de 30 de un generador.",
                 "credito": 0.0,
                 "feedback": "0/25: capacidad conjunta = 60 kW >= 40."
               }
@@ -2665,21 +2965,27 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "44 <= Z* <= 48: 48 es cota superior (factible) y 44 es cota inferior; aún no se demuestra optimalidad de 48 sin cerrar la brecha.",
+                "texto": "Z*=48; hallar un recorrido válido demuestra por sí solo optimalidad global.",
+                "credito": 0.0,
+                "feedback": "0/25: existe una brecha de 4 entre 44 y 48."
+              },
+              {
+                "id": "b",
+                "texto": "48<=Z*; un recorrido factible solo aporta una cota inferior en un problema de costo.",
+                "credito": 0.0,
+                "feedback": "En minimización un plan factible da una cota superior."
+              },
+              {
+                "id": "c",
+                "texto": "44<=Z*<=48; el recorrido pone el techo de costo y todavía falta cerrar la brecha.",
                 "credito": 1.0,
                 "feedback": "Correcto (25/25): distingues factibilidad (cota superior) de certificación de optimalidad."
               },
               {
-                "id": "b",
-                "texto": "44 es el óptimo verdadero del TSP.",
+                "id": "d",
+                "texto": "Z*=44; la relajación tiene menor costo que cualquier recorrido evaluado.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (12/25): 44 viene de la relajación (puede tener subciclos), solo es cota inferior."
-              },
-              {
-                "id": "c",
-                "texto": "48 está demostrado como óptimo global.",
-                "credito": 0.0,
-                "feedback": "0/25: existe una brecha de 4 entre 44 y 48."
               }
             ],
             "rubrica": [
@@ -2716,21 +3022,27 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "1) Dominio: continuos para flujo y binarias para encendido; 2) Restricciones: demanda, capacidad y exclusión de costo hundido; 3) Método: MILP (B&B); 4) Límites: validez bajo demanda determinista y supuestos de capacidad.",
-                "credito": 1.0,
-                "feedback": "Correcto (25/25): defensa completa en los 4 pilares técnicos."
+                "texto": "Flujo continuo y arranque binario; capacidad y demanda; MILP; basta el valor objetivo sin verificar supuestos ni factibilidad.",
+                "credito": 0.5,
+                "feedback": "Crédito parcial: identificas dominio, restricciones y método; falta explicar qué supuestos limitan la validez del resultado."
               },
               {
                 "id": "b",
-                "texto": "Solo basta mostrar el Z* que entregó scipy.optimize.milp.",
-                "credito": 0.5,
-                "feedback": "Crédito parcial (12/25): el solver no reemplaza justificar dominio, restricciones ni límites."
+                "texto": "Flujo continuo y arranque binario; capacidad y demanda; MILP; imputar el gasto hundido.",
+                "credito": 0.0,
+                "feedback": "0/25: los costos hundidos no se incluyen en optimización."
               },
               {
                 "id": "c",
-                "texto": "El gasto pasado debe sumarse a Z* para ser conservador.",
+                "texto": "Flujo continuo y arranque continuo; capacidad y demanda; Simplex; suponer que redondear preserva la factibilidad de la redundancia.",
                 "credito": 0.0,
-                "feedback": "0/25: los costos hundidos no se incluyen en optimización."
+                "feedback": "El arranque requiere una decisión binaria; redondear la relajación puede romper las restricciones."
+              },
+              {
+                "id": "d",
+                "texto": "Flujo continuo y arranque binario; demanda y capacidad; MILP sin gasto hundido; demanda conocida.",
+                "credito": 1.0,
+                "feedback": "Correcto (25/25): defensa completa en los 4 pilares técnicos."
               }
             ],
             "rubrica": [
@@ -2753,7 +3065,7 @@
                 "criterio": "No identifica las variables, ecuaciones o criterios esenciales."
               }
             ],
-            "solucion": "Defensa completa: (1) dominio, (2) restricciones + filtro de irrelevantes, (3) método MILP, (4) límites y supuestos."
+            "solucion": "Usa variables continuas para el flujo y binarias para el arranque. Impón demanda, capacidad y redundancia. Resuelve el MILP y excluye el gasto hundido del objetivo. Declara que las demandas y capacidades se toman como conocidas."
           }
         ],
         "B": [
@@ -2769,21 +3081,27 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "sum_{i,j in {2,3,4}, i!=j} x_{ij} <= 2  (|S| - 1 = 2)",
-                "credito": 1.0,
-                "feedback": "Correcto (25/25): con |S|=3, cota <= 2 rompe el subciclo."
-              },
-              {
-                "id": "b",
-                "texto": "sum_{i,j in {2,3,4}, i!=j} x_{ij} <= 3",
+                "texto": "sum_{i,j in S, i!=j} x_{ij}<=3; S={2,3,4}.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (12/25): <= 3 permite los 3 arcos del subciclo; debe ser <= 2."
               },
               {
-                "id": "c",
-                "texto": "x_{23} = 0",
+                "id": "b",
+                "texto": "x_{23}=0 sin cota para los demás arcos internos.",
                 "credito": 0.0,
                 "feedback": "0/25: prohibir un arco suelto puede descartar el tour óptimo."
+              },
+              {
+                "id": "c",
+                "texto": "sum_{i,j in S, i!=j} x_{ij}=2; S={2,3,4}.",
+                "credito": 0.0,
+                "feedback": "Exigir dos arcos internos excluye recorridos válidos que usen uno o ninguno."
+              },
+              {
+                "id": "d",
+                "texto": "sum_{i,j in S, i!=j} x_{ij}<=2; S={2,3,4}.",
+                "credito": 1.0,
+                "feedback": "Correcto (25/25): con |S|=3, cota <= 2 rompe el subciclo."
               }
             ],
             "rubrica": [
@@ -2820,21 +3138,27 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "D=35: L1=35, Z=$525. D=55: L1=40, L2=15 -> Z*=$1050 (+$525). 40<=40, 15<=40, suma=55 (verificado).",
+                "texto": "L1=40 y L2=15; $1050 (+$525); ambos respetan 40 Gbps.",
                 "credito": 1.0,
                 "feedback": "Correcto (25/25): cálculo exacto, delta $525 y verificación."
               },
               {
                 "id": "b",
-                "texto": "D=55: L1=55 -> Z*=$825.",
+                "texto": "L1=55 y L2=0; $825 (+$300); el primero cubre las 55 unidades.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (12/25): violaste la capacidad de 40 Gbps de L1."
               },
               {
                 "id": "c",
-                "texto": "Infactible para D=55.",
+                "texto": "Es infactible porque 55 Gbps exceden la capacidad individual de ambos enlaces.",
                 "credito": 0.0,
                 "feedback": "0/25: 40+40 = 80 >= 55."
+              },
+              {
+                "id": "d",
+                "texto": "L1=15 y L2=40; $1425 (+$900); ambos respetan 40 Gbps.",
+                "credito": 0.0,
+                "feedback": "El reparto factible coloca todo lo posible en el enlace de mayor tarifa."
               }
             ],
             "rubrica": [
@@ -2871,19 +3195,25 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "57 <= Z* <= 62: 62 es cota superior válida y 57 es cota inferior; falta cerrar el gap para certificar optimalidad.",
+                "texto": "62<=Z*; el costo de un recorrido válido es una cota inferior para el óptimo.",
+                "credito": 0.0,
+                "feedback": "En minimización el costo factible da una cota superior."
+              },
+              {
+                "id": "b",
+                "texto": "57<=Z*<=62; la relajación da el piso de costo y todavía falta cerrar la brecha.",
                 "credito": 1.0,
                 "feedback": "Correcto (25/25): interpretación precisa de cotas en TSP."
               },
               {
-                "id": "b",
-                "texto": "57 es óptimo porque no hay nada menor.",
+                "id": "c",
+                "texto": "Z*=57; el valor relajado es menor y por eso ya certifica el recorrido óptimo.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (12/25): 57 tiene subciclos, no es tour válido."
               },
               {
-                "id": "c",
-                "texto": "62 está demostrado como óptimo.",
+                "id": "d",
+                "texto": "Z*=62; un recorrido válido certifica el mínimo sin más comprobación.",
                 "credito": 0.0,
                 "feedback": "0/25: hay brecha de 5 unidades."
               }
@@ -2922,21 +3252,27 @@
             "opciones": [
               {
                 "id": "a",
-                "texto": "1) Dominio: variables discretas de inicio; 2) Restricciones: NoOverlap y precedencias; 3) Método: CP por propagación combinatoria; 4) Límites: validez sujeta a duraciones fijas y sin incertidumbre.",
+                "texto": "Inicios continuos; precedencias y NoOverlap en Simplex; redondear el orden.",
+                "credito": 0.0,
+                "feedback": "0/25: NoOverlap es disyuntivo/combinatorio."
+              },
+              {
+                "id": "b",
+                "texto": "Inicios discretos; conservar precedencias y omitir NoOverlap; CP; resolver empates de máquina tras obtener el horario.",
+                "credito": 0.0,
+                "feedback": "Omitir NoOverlap permite que dos actividades ocupen simultáneamente el mismo recurso."
+              },
+              {
+                "id": "c",
+                "texto": "Inicios discretos; precedencias y NoOverlap; CP por propagación; duraciones conocidas.",
                 "credito": 1.0,
                 "feedback": "Correcto (25/25): defensa sólida en los 4 pilares."
               },
               {
-                "id": "b",
-                "texto": "Se usa CP simplemente porque es más rápido siempre.",
+                "id": "d",
+                "texto": "Inicios discretos; precedencias y NoOverlap; CP por ser siempre más rápido; omitir los supuestos sobre duraciones.",
                 "credito": 0.5,
                 "feedback": "Crédito parcial (12/25): falta justificar dominio, restricciones globales y límites."
-              },
-              {
-                "id": "c",
-                "texto": "Simplex resuelve NoOverlap directamente sin disyunciones.",
-                "credito": 0.0,
-                "feedback": "0/25: NoOverlap es disyuntivo/combinatorio."
               }
             ],
             "rubrica": [

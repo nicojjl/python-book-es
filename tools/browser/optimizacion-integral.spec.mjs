@@ -258,3 +258,46 @@ test("Continuar marca la clase y el modelo de inventario conserva sus restriccio
   await page.locator("[data-check-ex2]").click();
   await expect(page.locator("[data-fb-ex2]")).toHaveAttribute("data-state", "ok");
 });
+
+test("Optimización conserva el orden por intento y califica por ID de opción", async ({ page, request }) => {
+  const data = await (await request.get("/optimizacion/data/controles.json")).json();
+  const questions = data.controls.find((ctrl) => ctrl.code === "C1").versions.A;
+  await page.goto("/#opt-c1");
+
+  const firstQuestion = page.locator('[data-ctrl-q="C1-A-1"]');
+  const choices = firstQuestion.locator('.opt-prep-option input');
+  await expect(choices).toHaveCount(4);
+  await expect(firstQuestion.locator(".opt-prep-option strong")).toHaveText(["A)", "B)", "C)", "D)"]);
+  const order = await choices.evaluateAll((inputs) => inputs.map((input) => input.value));
+  const getSeed = () => page.evaluate(() => JSON.parse(localStorage.getItem("pybook_opt_option_attempts_v1"))["control:C1:A"]);
+  const seed = await getSeed();
+
+  await page.reload();
+  await expect(choices).toHaveCount(4);
+  expect(await choices.evaluateAll((inputs) => inputs.map((input) => input.value))).toEqual(order);
+  expect(await getSeed()).toBe(seed);
+  for (const question of questions) {
+    const correct = question.opciones.find((option) => option.credito === 1);
+    await page.locator(`[data-ctrl-q="${question.id}"] input[value="${correct.id}"]`).check();
+  }
+  await page.locator("#opt-ctrl-grade-btn").click();
+  await expect(page.locator("#opt-ctrl-summary")).toContainText("100/100");
+  const result = await page.evaluate(() => JSON.parse(localStorage.getItem("pybook_opt_controls_v1")).C1);
+  expect(result.seed).toBe(seed);
+  expect(result.answers[0].optionOrder).toEqual(order);
+
+  await page.getByRole("button", { name: "Nuevo intento" }).click();
+  expect(await getSeed()).not.toBe(seed);
+  await expect(page.locator('[data-ctrl-q] input:checked')).toHaveCount(0);
+
+  const bank = await (await request.get("/optimizacion/data/ejercicios-bank.json")).json();
+  const exercise = bank.exercises.find((q) => q.moduleCode === "O0" && q.rolPrep === "deteccion_errores");
+  await page.goto("/#opt-o0-prep");
+  const card = page.locator(`[data-opt-ex-card="${exercise.id}"]`);
+  const option = card.locator(`.opt-prep-option:has(input[value="${exercise.respuesta}"])`);
+  const letter = (await option.locator("strong").innerText()).replace(")", "");
+  await option.locator("input").check();
+  await card.getByRole("button", { name: "Entregar respuesta" }).click();
+  await expect(card.locator("[data-feedback-box]")).toContainText("Respuesta correcta");
+  await expect(card.locator("[data-solution-box]")).toContainText(`respuesta: ${letter}`);
+});
