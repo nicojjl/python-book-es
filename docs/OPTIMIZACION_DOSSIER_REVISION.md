@@ -1855,7 +1855,7 @@ La cuadrilla K3 entra en licencia médica (y_3 = 0) y se exige que las órdenes 
 
 ### CF-A-1
 
-Una clínica opera 2 generadores (G1, G2). Encender G1 cuesta $150 fijos y genera hasta 40 kW a $18/kW; encender G2 cuesta $90 fijos y genera hasta 30 kW a $25/kW. La demanda mínima es 50 kW y, por norma técnica, si se enciende G2 debe estar encendido G1. Decide la formulación correcta y explica por qué el costo fijo exige variables binarias.
+Una clínica opera 2 generadores (G1, G2). Encender G1 cuesta $150 fijos y genera hasta 40 kW a $18/kW; encender G2 cuesta $90 fijos y genera hasta 30 kW a $25/kW. La demanda mínima es 50 kW y, por norma técnica, si se enciende G2 debe estar encendido G1. Escribe la formulación y explica por qué el costo fijo exige variables binarias.
 
 - A) Variables x_1, x_2 >= 0, y_1, y_2 in {0,1}; min Z = 150y_1 + 90y_2 + 18x_1 + 25x_2; x_1 <= 40y_1, x_2 <= 30y_2, x_1 + x_2 >= 50, y_2 <= y_1. **[correcta]** Decisión exacta: acoplamiento capacidad-binaria, demanda e implicación y_2 -> y_1.
 - B) Variables x_1, x_2 >= 0, y_1, y_2 in {0,1}; x_1 <= 40y_1, x_2 <= 30y_2, x_1 + x_2 >= 50, y_1 <= y_2. **[crédito parcial 60%]** Crédito parcial: activación bien planteada, pero y_1 <= y_2 invierte la implicación requerida.

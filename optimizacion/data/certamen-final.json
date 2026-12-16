@@ -34,7 +34,7 @@
           "tiempoMin": 30,
           "dificultad": "Intermedia",
           "puntaje": 35,
-          "enunciado": "Una clínica opera 2 generadores (G1, G2). Encender G1 cuesta $150 fijos y genera hasta 40 kW a $18/kW; encender G2 cuesta $90 fijos y genera hasta 30 kW a $25/kW. La demanda mínima es 50 kW y, por norma técnica, si se enciende G2 debe estar encendido G1. Decide la formulación correcta y explica por qué el costo fijo exige variables binarias.",
+          "enunciado": "Una clínica opera 2 generadores (G1, G2). Encender G1 cuesta $150 fijos y genera hasta 40 kW a $18/kW; encender G2 cuesta $90 fijos y genera hasta 30 kW a $25/kW. La demanda mínima es 50 kW y, por norma técnica, si se enciende G2 debe estar encendido G1. Escribe la formulación y explica por qué el costo fijo exige variables binarias.",
           "opciones": [
             {
               "id": "a",
@@ -59,17 +59,23 @@
             {
               "nombre": "Variables binarias y acoplamiento x_i <= C_i y_i",
               "puntos": 15,
-              "criterio": "Define y_i in {0,1} y acota generación por capacidad activa."
+              "criterio": "Define y_i in {0,1} y acota generación por capacidad activa.",
+              "habilidad": "Modelar decisiones",
+              "repaso": "O4-2"
             },
             {
               "nombre": "Implicación lógica y demanda",
               "puntos": 10,
-              "criterio": "Escribe y_2 <= y_1 y x_1 + x_2 >= 50."
+              "criterio": "Escribe y_2 <= y_1 y x_1 + x_2 >= 50.",
+              "habilidad": "Formular restricciones",
+              "repaso": "O1-1"
             },
             {
               "nombre": "Justificación escrita del porqué",
               "puntos": 10,
-              "criterio": "Explica que el costo fijo es discontinuo en 0 e interpreta el encendido."
+              "criterio": "Explica que el costo fijo es discontinuo en 0 e interpreta el encendido.",
+              "habilidad": "Justificar el método",
+              "repaso": "O5-2"
             }
           ],
           "solucionDesarrollada": "Conjuntos: {1,2}. Variables: x_1, x_2 >= 0 (kW), y_1, y_2 in {0,1}. Objetivo: min 150y_1 + 90y_2 + 18x_1 + 25x_2. Restricciones: x_1 <= 40y_1, x_2 <= 30y_2, x_1 + x_2 >= 50, y_2 <= y_1. Sin binarias no es posible apagar G2 sin pagar $90.",
@@ -167,17 +173,23 @@
             {
               "nombre": "Cálculo exacto de x_1*, x_2* y Z*",
               "puntos": 15,
-              "criterio": "Determina x_1=40, x_2=10 y Z*=$1.210."
+              "criterio": "Determina x_1=40, x_2=10 y Z*=$1.210.",
+              "habilidad": "Calcular el plan",
+              "repaso": "O11-1"
             },
             {
               "nombre": "Elección e idoneidad del método (MILP / B&B)",
               "puntos": 10,
-              "criterio": "Justifica B&B frente a PL puro."
+              "criterio": "Justifica B&B frente a PL puro.",
+              "habilidad": "Comprobar restricciones y costos",
+              "repaso": "O11-2"
             },
             {
               "nombre": "Explicación de brecha en relajación lineal",
               "puntos": 10,
-              "criterio": "Muestra que la relajación permite y_2 fraccionario y subestima el costo fijo."
+              "criterio": "Muestra que la relajación permite y_2 fraccionario y subestima el costo fijo.",
+              "habilidad": "Justificar el método",
+              "repaso": "O5-2"
             }
           ],
           "solucionDesarrollada": "Como G1 máx es 40 kW < 50 kW, es obligatorio encender G2 (y_2=1) y por y_2<=y_1 también G1 (y_1=1). Al ser G1 más barato por kW ($18 < $25), se satura x_1=40 y se cubre el resto con x_2=10: Z* = 150+90+40(18)+10(25) = $1.210. La relajación lineal pondría y_2=10/30=0.333 ($30 en vez de $90), exigiendo Branch & Bound.",
@@ -305,17 +317,23 @@
             {
               "nombre": "Adaptación de restricciones y variables",
               "puntos": 12,
-              "criterio": "Incorpora b, x_b <= 20b y actualiza x_1+x_2+x_b >= 60."
+              "criterio": "Incorpora b, x_b <= 20b y actualiza x_1+x_2+x_b >= 60.",
+              "habilidad": "Adaptar el modelo",
+              "repaso": "O12-1"
             },
             {
               "nombre": "Comparación cuantitativa de alternativas",
               "puntos": 10,
-              "criterio": "Compara G1+Batería ($1.270) vs G1+G2 ($1.460)."
+              "criterio": "Compara G1+Batería ($1.270) vs G1+G2 ($1.460).",
+              "habilidad": "Comparar escenarios",
+              "repaso": "O12-1"
             },
             {
               "nombre": "Justificación de la decisión final",
               "puntos": 8,
-              "criterio": "Explica el intercambio entre costo fijo y costo marginal."
+              "criterio": "Explica el intercambio entre costo fijo y costo marginal.",
+              "habilidad": "Verificar y defender",
+              "repaso": "O12-2"
             }
           ],
           "solucionDesarrollada": "Opción 1 (G1+G2): 150+90+40(18)+20(25) = $1.460. Opción 2 (G1+Batería): 150+200+40(18)+20(10) = $1.270 (ahorro $190, y_2=0 cumple y_2<=y_1). Se debe agregar b, x_b<=20b y ampliar la suma de demanda.",
@@ -422,17 +440,23 @@
             {
               "nombre": "Variables binarias y acoplamiento x_i <= K_i y_i",
               "puntos": 15,
-              "criterio": "Define y_i in {0,1} y cotas de capacidad."
+              "criterio": "Define y_i in {0,1} y cotas de capacidad.",
+              "habilidad": "Modelar decisiones",
+              "repaso": "O4-2"
             },
             {
               "nombre": "Implicación lógica y demanda",
               "puntos": 10,
-              "criterio": "Escribe y_2 <= y_1 y x_1 + x_2 >= 65."
+              "criterio": "Escribe y_2 <= y_1 y x_1 + x_2 >= 65.",
+              "habilidad": "Formular restricciones",
+              "repaso": "O1-1"
             },
             {
               "nombre": "Justificación escrita del porqué",
               "puntos": 10,
-              "criterio": "Explica discontinuidad del costo fijo."
+              "criterio": "Explica discontinuidad del costo fijo.",
+              "habilidad": "Justificar el método",
+              "repaso": "O5-2"
             }
           ],
           "solucionDesarrollada": "min 180y_1 + 100y_2 + 14x_1 + 22x_2 sujeto a x_1 <= 50y_1, x_2 <= 40y_2, x_1 + x_2 >= 65, y_2 <= y_1, x >= 0, y in {0,1}.",
@@ -530,17 +554,23 @@
             {
               "nombre": "Cálculo exacto de x_1*, x_2* y Z*",
               "puntos": 15,
-              "criterio": "Determina x_1=50, x_2=15 y Z*=$1.310."
+              "criterio": "Determina x_1=50, x_2=15 y Z*=$1.310.",
+              "habilidad": "Calcular el plan",
+              "repaso": "O11-1"
             },
             {
               "nombre": "Elección del método MILP / B&B",
               "puntos": 10,
-              "criterio": "Justifica B&B frente a PL."
+              "criterio": "Justifica B&B frente a PL.",
+              "habilidad": "Comprobar restricciones y costos",
+              "repaso": "O11-2"
             },
             {
               "nombre": "Explicación de brecha relajada",
               "puntos": 10,
-              "criterio": "Señala y_2 = 0.375 en relajación lineal."
+              "criterio": "Señala y_2 = 0.375 en relajación lineal.",
+              "habilidad": "Justificar el método",
+              "repaso": "O5-2"
             }
           ],
           "solucionDesarrollada": "C1 se satura en 50 TB ($14<$22) y C2 cubre 15 TB: Z* = 180+100+50(14)+15(22) = $1.310. En relajación lineal y_2=15/40=0.375, subestimando el costo fijo a $37.50.",
@@ -668,17 +698,23 @@
             {
               "nombre": "Adaptación de restricciones y variables",
               "puntos": 12,
-              "criterio": "Agrega c, x_3 <= 25c y actualiza demanda >= 75."
+              "criterio": "Agrega c, x_3 <= 25c y actualiza demanda >= 75.",
+              "habilidad": "Adaptar el modelo",
+              "repaso": "O12-1"
             },
             {
               "nombre": "Comparación cuantitativa de alternativas",
               "puntos": 10,
-              "criterio": "Compara C1+C3 ($1.300) vs C1+C2 ($1.530)."
+              "criterio": "Compara C1+C3 ($1.300) vs C1+C2 ($1.530).",
+              "habilidad": "Comparar escenarios",
+              "repaso": "O12-1"
             },
             {
               "nombre": "Justificación de la decisión final",
               "puntos": 8,
-              "criterio": "Explica el ahorro neto de $230."
+              "criterio": "Explica el ahorro neto de $230.",
+              "habilidad": "Verificar y defender",
+              "repaso": "O12-2"
             }
           ],
           "solucionDesarrollada": "C1+C2 para 75 TB: 180+100+50(14)+25(22) = $1.530. C1+C3 para 75 TB: 180+220+50(14)+25(8) = $1.300 (ahorro $230).",

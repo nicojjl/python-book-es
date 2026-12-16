@@ -55,6 +55,7 @@
     }
     const data = await ensureCertamenData();
     let activeVersion = "A";
+    let selectedMode = "desarrollo";
     let reviewAttemptId = null;
     let timerId = null;
     const reviewKey = PyBook.storage.KEYS.OPT_SELF_REVIEW.key;
@@ -66,7 +67,7 @@
         revision: ver === "B" ? 2 : 1,
         problemas: (v.problemas || []).map((p) => ({
           ...p,
-          codigoInicial: JSON.stringify({ version: ver, choice: "", why: "" }),
+          codigoInicial: JSON.stringify({ version: ver, mode: selectedMode, choice: "", parts: [], why: "" }),
         })),
       };
     }
@@ -112,7 +113,7 @@
 
     function draw() {
       clearTimer();
-      const { exam, session } = getSession(activeVersion);
+      const { session } = getSession(activeVersion);
       const attempts = session.attempts();
       const activeAttempt = attempts.find((a) => a.estado === "en_curso") || null;
       const shownAttempt = reviewAttemptId
@@ -122,6 +123,7 @@
       const effectiveVer = shownAttempt?.revision === 2 ? "B" : shownAttempt?.revision === 1 ? "A" : activeVersion;
       const verData = data.versions?.[effectiveVer] || data.versions?.A || { problemas: [] };
       const problems = verData.problemas || [];
+      const mode = shownAttempt ? parseDraft(shownAttempt.codigos?.[0]).mode || "rapida" : selectedMode;
       const isRunning = Boolean(shownAttempt && shownAttempt.estado === "en_curso");
       const isReviewed = Boolean(shownAttempt && shownAttempt.estado === "entregado");
       const review = isReviewed ? (PyBook.storage.get(reviewKey, {})[shownAttempt.id] || {}) : {};
@@ -148,6 +150,7 @@
               </div>
               <h1>${data.title}</h1>
               <p class="opt-lead">${data.practiceNotice}</p>
+              ${shownAttempt ? html`<p>Modalidad del intento · ${mode === "desarrollo" ? "Desarrollo" : "Práctica rápida"}</p>` : ""}
             </header>
 
             <section class="opt-meta-grid">
@@ -164,6 +167,8 @@
                 <div class="opt-guided-actions">
                   ${!activeAttempt
                     ? html`
+                        <button type="button" class="code-btn" data-cf-mode="desarrollo" aria-pressed="${String(selectedMode === "desarrollo")}">Desarrollo</button>
+                        <button type="button" class="code-btn" data-cf-mode="rapida" aria-pressed="${String(selectedMode === "rapida")}">Práctica rápida</button>
                         <button type="button" class="code-btn ${activeVersion === "A" ? "opt-primary-btn" : ""}" data-cf-ver="A">Forma A</button>
                         <button type="button" class="code-btn ${activeVersion === "B" ? "opt-primary-btn" : ""}" data-cf-ver="B">Forma B</button>
                       `
@@ -212,7 +217,13 @@
                           </header>
                           <p class="opt-prep-statement">${p.enunciado}</p>
 
-                          <fieldset class="opt-prep-fieldset" ${isReviewed ? "disabled" : ""}>
+                          ${mode === "desarrollo" ? html`
+                            ${(p.rubricaApartados || []).slice(0, -1).map((criterion, part) => html`
+                              <label class="opt-solver-editor-label">${criterion.nombre} · ${criterion.puntos} pts
+                                <textarea class="opt-solver-textarea" rows="5" data-cf-part="${idx}:${part}"
+                                  ${isReviewed ? "readonly" : ""}>${draft.parts?.[part] || ""}</textarea>
+                              </label>`)}
+                          ` : html`<fieldset class="opt-prep-fieldset" ${isReviewed ? "disabled" : ""}>
                             <legend class="sr-only">Decisión para ${p.id}</legend>
                             ${(p.opciones || []).map(
                               (op) => html`
@@ -222,10 +233,10 @@
                                 </label>
                               `
                             )}
-                          </fieldset>
+                          </fieldset>`}
 
                           <label class="opt-solver-editor-label">
-                            Explica tu decisión (por qué):
+                            ${mode === "desarrollo" ? (p.rubricaApartados || []).at(-1)?.nombre || "Justificación" : "Explica tu decisión (por qué)"}
                             <textarea class="opt-solver-textarea" rows="3" data-cf-why="${idx}" placeholder="Justifica supuestos, ecuaciones, método o límites..." ${isReviewed ? "readonly" : ""}>${draft.why || ""}</textarea>
                           </label>
 
@@ -240,11 +251,26 @@
 
                           ${isReviewed && graded
                             ? html`
-                                <div class="opt-prep-feedback ${graded.earned === graded.max ? "is-ok" : "is-warn"}">
+                                ${mode === "rapida" ? html`<div class="opt-prep-feedback ${graded.earned === graded.max ? "is-ok" : "is-warn"}">
                                   <p><strong>Alternativa elegida</strong> ${graded.feedback}</p>
-                                </div>
+                                </div>` : ""}
                                 <div class="opt-prep-solution" data-cf-sol>
                                   <p><strong>Solución desarrollada:</strong> ${p.solucionDesarrollada}</p>
+                                  ${mode === "desarrollo" ? html`<fieldset>
+                                    <legend>Autoevaluación por apartado</legend>
+                                    ${(p.rubricaApartados || []).map((criterion, part) => {
+                                      const saved = review[`puntos:${p.id}`]?.[part] ?? "";
+                                      const available = (part === p.rubricaApartados.length - 1 ? draft.why : draft.parts?.[part])?.trim();
+                                      return html`<label class="opt-solver-editor-label">${criterion.nombre} · ${criterion.criterio}
+                                        <select data-cf-score="${p.id}:${part}" ${available ? "" : "disabled"}>
+                                          <option value="" ${saved === "" ? "selected" : ""}>${available ? "Pendiente" : "Sin respuesta"}</option>
+                                          ${[0, Math.floor(criterion.puntos / 2), criterion.puntos].map((points) => html`
+                                            <option value="${points}" ${saved === points ? "selected" : ""}>${points} de ${criterion.puntos} pts</option>
+                                          `)}
+                                        </select>
+                                      </label>`;
+                                    })}
+                                  </fieldset>` : ""}
                                   <p>${graded.validation?.reason || "Compara tu justificación con la pauta."}</p>
                                   <fieldset ${graded.validation?.accepted === false ? "disabled" : ""}>
                                     <legend>Afirmaciones presentes en mi justificación</legend>
@@ -274,6 +300,7 @@
                     : html`
                         <div class="opt-prep-feedback is-ok">
                           <p><strong>Resultado de revisión (${verData.label})</strong> · Compara tu justificación con cada pauta.</p>
+                          ${mode === "desarrollo" ? html`<div data-cf-report aria-live="polite"></div>` : ""}
                         </div>
                       `}
                 `
@@ -285,6 +312,13 @@
       els.article.querySelectorAll("[data-cf-ver]").forEach((b) => {
         b.addEventListener("click", () => {
           activeVersion = b.getAttribute("data-cf-ver") || "A";
+          draw();
+        });
+      });
+
+      els.article.querySelectorAll("[data-cf-mode]").forEach((button) => {
+        button.addEventListener("click", () => {
+          selectedMode = button.dataset.cfMode;
           draw();
         });
       });
@@ -319,6 +353,8 @@
           const whyEl = els.article.querySelector(`[data-cf-why="${idx}"]`);
           return JSON.stringify({
             version: effectiveVer,
+            mode,
+            parts: [...els.article.querySelectorAll(`[data-cf-part^="${idx}:"]`)].map((part) => part.value),
             choice: checked?.value || "",
             why: whyEl?.value || "",
           });
@@ -331,16 +367,66 @@
         PyBook.announce("Borrador del simulacro guardado");
       });
 
-      els.article.querySelector("#opt-cf-submit-btn")?.addEventListener("click", () => {
+      function submit() {
         if (!shownAttempt) return;
-        const codes = collectCodes();
-        session.freeze(shownAttempt.id, codes);
-        const scores = problems.map((p, idx) => gradeProblem(p, parseDraft(codes[idx])).earned);
+        const frozen = session.freeze(shownAttempt.id, collectCodes());
+        const scores = problems.map((p, idx) => mode === "rapida" ? gradeProblem(p, parseDraft(frozen.codigos[idx])).earned : 0);
         session.recordGrade(shownAttempt.id, scores);
         reviewAttemptId = shownAttempt.id;
         draw();
         PyBook.announce("Simulacro entregado y listo para revisión");
-      });
+      }
+
+      els.article.querySelector("#opt-cf-submit-btn")?.addEventListener("click", submit);
+      if (isRunning) {
+        els.article.querySelectorAll("[data-cf-why], [data-cf-part], input[name^='cf-choice-']").forEach((field) =>
+          field.addEventListener("input", () => session.save(shownAttempt.id, collectCodes())));
+      }
+      if (isReviewed && mode === "desarrollo") {
+        const report = els.article.querySelector("[data-cf-report]");
+        function showReport(scores) {
+          if (!report) return;
+          const skills = new Map();
+          let total = 0, marked = 0, pending = 0;
+          for (const [index, problem] of problems.entries()) {
+            const draft = parseDraft(shownAttempt.codigos?.[index]);
+            for (const [i, criterion] of (problem.rubricaApartados || []).entries()) {
+              const item = skills.get(criterion.habilidad) || { earned: 0, max: 0, target: criterion.repaso };
+              const value = scores[`puntos:${problem.id}`]?.[i];
+              const answer = i === problem.rubricaApartados.length - 1 ? draft.why : draft.parts?.[i];
+              if (answer?.trim() && value === undefined) pending++;
+              if (value !== undefined) marked++;
+              item.earned += value || 0;
+              item.max += criterion.puntos;
+              total += value || 0;
+              skills.set(criterion.habilidad, item);
+            }
+          }
+          const needs = [...skills.values()].sort((a, b) => a.earned / a.max - b.earned / b.max)[0];
+          PyBook.setSafeHtml(report, html`
+            <h2>Puntaje de autoevaluación por habilidad</h2>
+            <p>${marked ? `${total}/100 pts autoevaluados` : "Aún no asignaste puntos."}${pending ? ` · ${pending} apartados pendientes.` : ""}</p>
+            <ul>${[...skills].map(([skill, points]) => html`<li>${skill} · ${points.earned}/${points.max}</li>`)}</ul>
+            ${marked && needs?.earned < needs?.max ? html`<p>Repaso sugerido ·
+              <a href="#opt-${needs.target.toLowerCase()}"><code>${needs.target}</code></a>.</p>` : ""}
+          `);
+        }
+        showReport(review);
+        els.article.querySelectorAll("[data-cf-score]").forEach((select) => {
+          select.addEventListener("change", () => {
+            const [problem, part] = select.dataset.cfScore.split(":");
+            const saved = PyBook.storage.get(reviewKey, {});
+            const previous = saved[shownAttempt.id] || {};
+            const key = `puntos:${problem}`;
+            const scores = { ...previous[key] };
+            if (select.value === "") delete scores[part];
+            else scores[part] = Number(select.value);
+            const next = { ...previous, [key]: scores };
+            PyBook.storage.set(reviewKey, { ...saved, [shownAttempt.id]: next });
+            showReport(next);
+          });
+        });
+      }
 
       if (isRunning && shownAttempt) {
         const timerEl = els.article.querySelector("#opt-cf-timer");
@@ -351,6 +437,7 @@
           }
           const rem = PyBook.certamenSession.remaining(shownAttempt, Date.now());
           timerEl.textContent = formatMMSS(rem);
+          if (rem === 0) submit();
         }, 1000);
       }
     }

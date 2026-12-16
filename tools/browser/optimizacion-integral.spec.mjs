@@ -397,3 +397,32 @@ test("La justificación del simulacro se revisa con una pauta local", async ({ p
   await page.reload();
   await expect(first.getByRole("checkbox").first()).toBeChecked();
 });
+
+test("El simulacro guarda los apartados, entrega al vencer y registra el puntaje propio", async ({ page }) => {
+  await page.goto("/#opt-certamen-final");
+  await page.locator("#opt-cf-start-btn").click();
+  const first = page.locator("[data-cf-prob]").first();
+  await expect(first.getByRole("radio")).toHaveCount(0);
+  await first.locator("[data-cf-part]").first().fill("Defino flujos x y binarias y para encender los generadores.");
+  await first.locator("[data-cf-why]").fill("El costo de arranque depende del estado y no del flujo producido.");
+
+  await page.evaluate(() => {
+    const key = "pybook_opt_certamen_v1";
+    const saved = JSON.parse(localStorage.getItem(key));
+    saved["opt-certamen-final"][0].fin_absoluto = Date.now() - 1000;
+    localStorage.setItem(key, JSON.stringify(saved));
+  });
+  await page.reload();
+  await expect(first.locator("[data-cf-part]").first()).toHaveValue("Defino flujos x y binarias y para encender los generadores.");
+  const scoring = first.locator("[data-cf-score]").first();
+  await expect(scoring).toBeVisible();
+  await scoring.selectOption("15");
+  await expect(page.locator("[data-cf-report]")).toContainText("15/100 pts autoevaluados");
+  await expect(page.locator("[data-cf-report] a")).toBeVisible();
+  await page.reload();
+  await expect(scoring).toHaveValue("15");
+
+  await page.getByRole("button", { name: "Práctica rápida" }).click();
+  await page.locator("#opt-cf-start-btn").click();
+  await expect(first.getByRole("radio").first()).toBeVisible();
+});
