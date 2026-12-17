@@ -11,6 +11,7 @@ test("O1-1 Del encargo al modelo: stepper adaptado, 3 ejercicios, cierre y móvi
   await expect(page.locator("#chapter-article h1")).toContainText("O1-1 · Del encargo al modelo");
 
   // Motor de animaciones adaptado (stepper.js)
+  await observar(page, "opt-o1-1-anim");
   const stepper = page.locator("#opt-o1-1-anim");
   await expect(stepper).toHaveAttribute("role", "region");
   await expect(stepper.getByRole("button", { name: "Anterior" })).toBeDisabled();
@@ -62,3 +63,14 @@ test("O1-1 Del encargo al modelo: stepper adaptado, 3 ejercicios, cierre y móvi
   expect(overflow).toBe(false);
   expect(errors).toEqual([]);
 });
+
+
+async function observar(page, id) {
+  const card = page.locator(`[data-opt-prediction="${id}"]`);
+  const observation = card.getByRole("region", { name: "Observación" });
+  await expect(observation).toBeHidden();
+  await card.getByRole("textbox", { name: "Mi predicción" }).fill("El siguiente paso conserva las restricciones.");
+  await card.getByRole("button", { name: "Observar" }).press("Enter");
+  await expect(observation).toBeFocused();
+  await expect(card.getByRole("textbox", { name: "Mi explicación" })).toBeVisible();
+}

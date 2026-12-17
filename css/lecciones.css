@@ -3349,3 +3349,28 @@ body[data-course="optimizacion"] math[display="block"] {
     display: none;
   }
 }
+
+/* Predicción y observación en las visualizaciones de Optimización. */
+.opt-prediction form {
+  display: grid;
+  gap: 0.65rem;
+  margin-block: 0.75rem;
+}
+.opt-prediction form input {
+  display: block;
+  width: 100%;
+  margin-top: 0.4rem;
+}
+.opt-prediction form button {
+  justify-self: start;
+}
+.opt-prediction [data-opt-observation][hidden] {
+  display: none !important;
+}
+.opt-prediction [data-opt-observation] details {
+  margin-block: 0.7rem;
+}
+.opt-prediction :is(input, button, summary, textarea, [data-opt-observation]):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}

@@ -348,7 +348,7 @@
             <section class="opt-meta-card opt-block opt-block-visualizacion" data-opt-section="visualizacion">
               <h2>${viz.title || "Visualización interactiva"}</h2>
               ${viz.summary ? html`<p>${viz.summary}</p>` : ""}
-              <div id="${viz.interactiveMountId}" class="opt-interactive-mount"></div>
+              ${PyBook.optVisualizations?.render(html, viz.interactiveMountId) ?? html`<div id="${viz.interactiveMountId}" class="opt-interactive-mount"></div>`}
             </section>
           `;
         }
@@ -367,7 +367,7 @@
           <section class="opt-meta-card opt-block opt-block-practica" data-opt-section="practicaGuiada">
             <h2>Práctica guiada</h2>
             <p>${g.prompt}</p>
-            ${g.interactiveMountId ? html`<div id="${g.interactiveMountId}" class="opt-interactive-mount"></div>` : ""}
+            ${g.interactiveMountId ? (PyBook.optVisualizations?.render(html, g.interactiveMountId) ?? html`<div id="${g.interactiveMountId}" class="opt-interactive-mount"></div>`) : ""}
             ${g.hint ? html`<details class="opt-hint-details"><summary>Ver pista</summary><p>${g.hint}</p></details>` : ""}
           </section>
         `;

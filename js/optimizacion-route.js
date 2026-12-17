@@ -259,6 +259,7 @@
       if (!PyBook.progress.getOptCompletedSet().has(lesson.id)) PyBook._toggleOptComplete();
     });
     if (typeof spec.mount === "function") spec.mount(els.article);
+    PyBook.optVisualizations?.mount(els.article);
     const miniLab = els.article.querySelector("[data-opt-mini-lab]");
     const open = miniLab?.querySelector("[data-opt-mini-lab-open]");
     if (open && PyBook.optMiniLabs) open.addEventListener("click", () => {

@@ -15,6 +15,7 @@ test("Recorrido integral de Optimización: URL directa, clase, teclado, práctic
   await page.goto("/index.html#opt-o1-1", { waitUntil: "domcontentloaded" });
   await expect(page.locator("#chapter-article h1")).toContainText("O1-1 · Del encargo al modelo");
 
+  await observar(page, "opt-o1-1-anim");
   const stepper = page.locator("#opt-o1-1-anim");
   await stepper.focus();
   await stepper.press("ArrowRight");
@@ -169,6 +170,7 @@ test("Optimización muestra matrices, sistemas y fórmulas dinámicas con MathML
   await expect(page.locator(".opt-question-heading")).toContainText("Pregunta inicial");
   await expect(page.locator(".opt-formula-block math mtable").first()).toBeVisible();
   await expect(page.locator(".opt-system math mtr")).toHaveCount(2);
+  await observar(page, "opt-o0-1-anim");
   const animation = page.locator("#opt-o0-1-anim");
   await expect(animation.locator(".stepper-panel math mtr")).toHaveCount(2);
   await animation.getByRole("button", { name: /Siguiente/ }).click();
@@ -239,6 +241,7 @@ test("Preparaciones, controles y certamen componen las fórmulas al mostrar las 
 test("Reproducir avanza y permite volver a ver la animación con movimiento reducido", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#opt-o0-1");
+  await observar(page, "opt-o0-1-anim");
   const animation = page.locator("#opt-o0-1-anim");
   await expect(page.getByRole("region", { name: "Introducción" })).toBeVisible();
   await animation.getByLabel("Velocidad").selectOption("2");
@@ -428,3 +431,14 @@ test("El simulacro guarda los apartados, entrega al vencer y registra el puntaje
   await page.locator("#opt-cf-start-btn").click();
   await expect(first.getByRole("radio").first()).toBeVisible();
 });
+
+
+async function observar(page, id) {
+  const card = page.locator(`[data-opt-prediction="${id}"]`);
+  const observation = card.getByRole("region", { name: "Observación" });
+  await expect(observation).toBeHidden();
+  await card.getByRole("textbox", { name: "Mi predicción" }).fill("El siguiente paso conserva las restricciones.");
+  await card.getByRole("button", { name: "Observar" }).press("Enter");
+  await expect(observation).toBeFocused();
+  await expect(card.getByRole("textbox", { name: "Mi explicación" })).toBeVisible();
+}
