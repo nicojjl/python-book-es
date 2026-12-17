@@ -2556,6 +2556,7 @@ La gerencia de operaciones de AndesCircuits S.A. necesita un plan maestro de pro
 - Tabla de plan óptimo semanal (producción regular, extra, inventario y holguras de máquina).
 - Memo ejecutivo de 1 página explicando en qué semanas conviene adelantar producción.
 - Compara las tres escalas con la misma implementación y documenta la decisión ante el dato que requiere validación.
+- Reflexión final obligatoria en el memo: ¿Qué supuesto cambió tu decisión? Nombra el supuesto, compara el plan antes y después y usa un indicador verificable.
 
 **Pauta**
 
@@ -2591,6 +2592,7 @@ TeleRed Austral Ltda. debe despachar 170 unidades de equipamiento energético de
 - Tabla de verificación nodo por nodo (flujo entrante, saliente y balance = b_k).
 - Recomendación operativa sobre saturación de enlaces y rol de H1 y H2.
 - Compara las tres escalas con la misma implementación y documenta la decisión ante el dato que requiere validación.
+- Reflexión final obligatoria en el memo: ¿Qué supuesto cambió tu decisión? Nombra el supuesto, compara el plan antes y después y usa un indicador verificable.
 
 **Pauta**
 
@@ -2626,6 +2628,7 @@ ServiTec Ingeniería SpA debe atender 3 órdenes técnicas (J1, J2, J3) activand
 - Verificación independiente de habilidades, activación x_{kj} <= y_k y ausencia de subciclos.
 - Defensa técnica estructurada en los 4 pilares (dominio, restricciones, método y límites).
 - Compara las tres escalas con la misma implementación y documenta la decisión ante el dato que requiere validación.
+- Reflexión final obligatoria en el memo: ¿Qué supuesto cambió tu decisión? Nombra el supuesto, compara el plan antes y después y usa un indicador verificable.
 
 **Pauta**
 

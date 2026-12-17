@@ -1331,7 +1331,8 @@
           "Script reproducible en Python (scipy.optimize.linprog con method='highs') que lea el CSV/JSON.",
           "Tabla de plan óptimo semanal (producción regular, extra, inventario y holguras de máquina).",
           "Memo ejecutivo de 1 página explicando en qué semanas conviene adelantar producción.",
-          "Compara las tres escalas con la misma implementación y documenta la decisión ante el dato que requiere validación."
+          "Compara las tres escalas con la misma implementación y documenta la decisión ante el dato que requiere validación.",
+          "Reflexión final obligatoria en el memo: ¿Qué supuesto cambió tu decisión? Nombra el supuesto, compara el plan antes y después y usa un indicador verificable."
         ],
         "scope": "Programación Lineal (PL) multiperíodo"
       },
@@ -1349,7 +1350,8 @@
           "Script Python que cargue los arcos activos desde CSV y resuelva con linprog.",
           "Tabla de verificación nodo por nodo (flujo entrante, saliente y balance = b_k).",
           "Recomendación operativa sobre saturación de enlaces y rol de H1 y H2.",
-          "Compara las tres escalas con la misma implementación y documenta la decisión ante el dato que requiere validación."
+          "Compara las tres escalas con la misma implementación y documenta la decisión ante el dato que requiere validación.",
+          "Reflexión final obligatoria en el memo: ¿Qué supuesto cambió tu decisión? Nombra el supuesto, compara el plan antes y después y usa un indicador verificable."
         ],
         "scope": "Flujo en redes / Transbordo (PL)"
       },
@@ -1370,7 +1372,8 @@
           "Script en Python (scipy.optimize.milp) que resuelva el problema combinado.",
           "Verificación independiente de habilidades, activación x_{kj} <= y_k y ausencia de subciclos.",
           "Defensa técnica estructurada en los 4 pilares (dominio, restricciones, método y límites).",
-          "Compara las tres escalas con la misma implementación y documenta la decisión ante el dato que requiere validación."
+          "Compara las tres escalas con la misma implementación y documenta la decisión ante el dato que requiere validación.",
+          "Reflexión final obligatoria en el memo: ¿Qué supuesto cambió tu decisión? Nombra el supuesto, compara el plan antes y después y usa un indicador verificable."
         ],
         "scope": "Programación Entera Mixta (MILP): activación, asignación y TSP"
       }

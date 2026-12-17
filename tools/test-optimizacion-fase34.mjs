@@ -78,3 +78,15 @@ for (const { problemas } of Object.values(exam.versions)) {
     }
   }
 }
+
+for (const project of read("../optimizacion/data/proyectos.json").projects) {
+  assert.match(project.reflexion, /qué supuesto cambió/i);
+  assert.ok(project.entregables.some((item) => item.includes(project.reflexion)), project.code);
+  const dirty = read(`../${project.datoSucio.path}`).instancias.find(({ escala }) => escala === "dato_sucio");
+  assert.equal(project.datoSucio.prompt, dirty.decision_solicitada, project.code);
+  for (const criterion of project.rubrica) {
+    for (const level of Object.keys(criterion.niveles)) {
+      assert.ok(criterion.anclas[level].length >= 3 && criterion.anclas[level].length <= 5, project.code);
+    }
+  }
+}

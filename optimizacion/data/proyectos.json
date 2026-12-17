@@ -30,7 +30,8 @@
         "Script reproducible en Python (scipy.optimize.linprog con method='highs') que lea el CSV/JSON.",
         "Tabla de plan óptimo semanal (producción regular, extra, inventario y holguras de máquina).",
         "Memo ejecutivo de 1 página explicando en qué semanas conviene adelantar producción.",
-        "Compara las tres escalas con la misma implementación y documenta la decisión ante el dato que requiere validación."
+        "Compara las tres escalas con la misma implementación y documenta la decisión ante el dato que requiere validación.",
+        "Reflexión final obligatoria en el memo: ¿Qué supuesto cambió tu decisión? Nombra el supuesto, compara el plan antes y después y usa un indicador verificable."
       ],
       "rubrica": [
         {
@@ -41,6 +42,28 @@
             "logrado": "Completa variables y balances; omite una cota terminal o mezcla una unidad que puede corregirse.",
             "enProceso": "Nombra variables pero no conecta períodos mediante el inventario.",
             "sinEvidencia": "No presenta evidencia que permita verificar este criterio."
+          },
+          "anclas": {
+            "avanzado": [
+              "Uso producción regular y extra por producto y semana",
+              "El stock final del período anterior alimenta la ecuación actual",
+              "Las capacidades convierten producción a horas y limitan ambos turnos"
+            ],
+            "logrado": [
+              "Escribo la ecuación de inventario por semana",
+              "Uso un límite para las horas regulares y otro para las extras",
+              "La cota mínima de stock final falta en la última fila"
+            ],
+            "enProceso": [
+              "Defino producción regular y extra",
+              "Cada semana resuelvo su pedido de forma aislada",
+              "El inventario inicial de las semanas posteriores no aparece"
+            ],
+            "sinEvidencia": [
+              "Entrego una tabla de cantidades",
+              "No identifico qué fila corresponde al stock",
+              "No se puede reconstruir ningún balance"
+            ]
           }
         },
         {
@@ -51,6 +74,28 @@
             "logrado": "El código reproduce pequeña y mediana; en grande falta generalizar un índice o documentar el tiempo.",
             "enProceso": "Solo reproduce la instancia pequeña con parámetros incrustados.",
             "sinEvidencia": "No presenta evidencia que permita verificar este criterio."
+          },
+          "anclas": {
+            "avanzado": [
+              "Leo demanda y capacidades de los archivos de escala",
+              "Construyo los índices a partir de sus dimensiones",
+              "Entrego comando, resultados y estado HiGHS para cada escala"
+            ],
+            "logrado": [
+              "Uso el mismo script para pequeña y mediana",
+              "La escala grande necesita editar el horizonte",
+              "Conservo el log de las primeras dos"
+            ],
+            "enProceso": [
+              "Declaro los coeficientes en listas literales",
+              "Solo ejecuto la instancia pequeña",
+              "No trato el archivo como entrada"
+            ],
+            "sinEvidencia": [
+              "Muestro una captura con el costo",
+              "No adjunto el script",
+              "Tampoco indico cómo ejecutar el caso"
+            ]
           }
         },
         {
@@ -61,6 +106,28 @@
             "logrado": "Comprueba balances y costo, pero omite alguna familia de límites de capacidad.",
             "enProceso": "Reporta el costo del solver con uno o ningún cálculo independiente.",
             "sinEvidencia": "No presenta evidencia que permita verificar este criterio."
+          },
+          "anclas": {
+            "avanzado": [
+              "Reconstruyo inventario producto por producto",
+              "Multiplico producción por horas y verifico cada tope",
+              "Sumo costo regular, extra y stock desde el plan en una tabla aparte"
+            ],
+            "logrado": [
+              "Recalculo balances y costo total",
+              "Chequeo horas regulares",
+              "Falta la comprobación independiente del turno extra"
+            ],
+            "enProceso": [
+              "Copio el costo de la salida HiGHS",
+              "Compruebo el inventario de un solo producto",
+              "El resto de los límites no se recalculan"
+            ],
+            "sinEvidencia": [
+              "Adjunto solo el estado óptimo del solver",
+              "No hay plan auditable",
+              "No puedo presentar un residuo"
+            ]
           }
         },
         {
@@ -71,6 +138,28 @@
             "logrado": "Identifica las semanas críticas y apoya una recomendación con una cifra.",
             "enProceso": "Describe el plan sin justificar cuáles decisiones cambiarían.",
             "sinEvidencia": "No presenta evidencia que permita verificar este criterio."
+          },
+          "anclas": {
+            "avanzado": [
+              "Compara stock previo a la semana crítica frente a producción tardía",
+              "Recalcula ambas alternativas tras reducir horas",
+              "Explica qué turno hay que proteger y por qué"
+            ],
+            "logrado": [
+              "Identifica la semana donde faltan horas",
+              "Compara el costo del escenario base y el nuevo",
+              "Falta describir el inventario que se debe anticipar"
+            ],
+            "enProceso": [
+              "Describe qué se produce en el último turno",
+              "Menciona que los costos aumentan",
+              "No explica cómo cambiaría el plan"
+            ],
+            "sinEvidencia": [
+              "Dice que conviene planificar mejor",
+              "No nombra semanas ni alternativas",
+              "No vincula la propuesta con un resultado"
+            ]
           }
         },
         {
@@ -81,6 +170,28 @@
             "logrado": "Detecta el faltante y justifica el criterio usado; falta comparar escenarios.",
             "enProceso": "Modifica el dato sin dejar evidencia de por qué.",
             "sinEvidencia": "No presenta evidencia que permita verificar este criterio."
+          },
+          "anclas": {
+            "avanzado": [
+              "Detecto la demanda nula en el archivo y detengo la corrida",
+              "Registro el dato pedido al responsable y separo una estimación como escenario",
+              "Comparo factibilidad antes de recomendar producir"
+            ],
+            "logrado": [
+              "Detecto la demanda ausente antes de optimizar",
+              "Solicito confirmación y marco como provisional cualquier sustitución",
+              "No comparo un segundo escenario"
+            ],
+            "enProceso": [
+              "Relleno la casilla vacía con cero",
+              "Corro el modelo como si fuera el archivo original",
+              "No advierto que la demanda real puede cambiar"
+            ],
+            "sinEvidencia": [
+              "Publiqué el resultado sin revisar el archivo",
+              "No identifico qué campo pudo faltar",
+              "El escenario no queda registrado"
+            ]
           }
         }
       ],
@@ -163,7 +274,12 @@
       ],
       "requiredSkills": [
         "linprog-highs"
-      ]
+      ],
+      "datoSucio": {
+        "path": "optimizacion/data/p1-instancias.json",
+        "prompt": "Pide confirmar la demanda de la primera semana. Explicita cómo reportarías una estimación y su efecto en factibilidad."
+      },
+      "reflexion": "¿Qué supuesto cambió tu decisión? Nombra el supuesto, compara el plan antes y después y usa un indicador verificable."
     },
     {
       "code": "P2",
@@ -193,7 +309,8 @@
         "Script Python que cargue los arcos activos desde CSV y resuelva con linprog.",
         "Tabla de verificación nodo por nodo (flujo entrante, saliente y balance = b_k).",
         "Recomendación operativa sobre saturación de enlaces y rol de H1 y H2.",
-        "Compara las tres escalas con la misma implementación y documenta la decisión ante el dato que requiere validación."
+        "Compara las tres escalas con la misma implementación y documenta la decisión ante el dato que requiere validación.",
+        "Reflexión final obligatoria en el memo: ¿Qué supuesto cambió tu decisión? Nombra el supuesto, compara el plan antes y después y usa un indicador verificable."
       ],
       "rubrica": [
         {
@@ -204,6 +321,28 @@
             "logrado": "Modelo de flujo correcto con un detalle pendiente en un arco o nodo.",
             "enProceso": "Dibuja las rutas pero no escribe la conservación por nodo.",
             "sinEvidencia": "No presenta evidencia que permita verificar este criterio."
+          },
+          "anclas": {
+            "avanzado": [
+              "Defino variables solo sobre arcos dirigidos activos",
+              "Escribo oferta, tránsito y demanda con signos coherentes",
+              "Fijo capacidades por arco y excluyo rutas cerradas"
+            ],
+            "logrado": [
+              "Dibujo la red y escribo sus balances",
+              "Fijo los arcos cerrados",
+              "Una capacidad aislada no entra en la matriz"
+            ],
+            "enProceso": [
+              "Marco origen, hub y destino",
+              "Límite solo el total enviado",
+              "Falta la ecuación de conservación de cada hub"
+            ],
+            "sinEvidencia": [
+              "Presento una lista de ciudades",
+              "No hay direcciones ni variables de flujo",
+              "Los pedidos no aparecen como restricciones"
+            ]
           }
         },
         {
@@ -214,6 +353,28 @@
             "logrado": "Resuelve las dos primeras; la grande requiere un ajuste localizado de indexación.",
             "enProceso": "Usa una matriz fija de la instancia pequeña.",
             "sinEvidencia": "No presenta evidencia que permita verificar este criterio."
+          },
+          "anclas": {
+            "avanzado": [
+              "Leo nodos y arcos de los archivos de las tres escalas",
+              "Derivo sus índices sin fijar tamaños",
+              "Guardo la configuración y los estados de las tres ejecuciones"
+            ],
+            "logrado": [
+              "Mi código carga dos escalas directamente",
+              "Ajusto manualmente el índice de hubs en la grande",
+              "Entrego los logs de ese ajuste"
+            ],
+            "enProceso": [
+              "Cargo una matriz escrita para la red pequeña",
+              "Uso índices de tamaño fijo",
+              "No puedo añadir un arco sin editar el código"
+            ],
+            "sinEvidencia": [
+              "Copio a mano un flujo por ruta",
+              "No incluyo el código",
+              "No se puede repetir la salida con otro archivo"
+            ]
           }
         },
         {
@@ -224,6 +385,28 @@
             "logrado": "Verifica balances y costo; no aclara qué restricción explica el caso infactible.",
             "enProceso": "Solo presenta una suma global o el estado devuelto por el solver.",
             "sinEvidencia": "No presenta evidencia que permita verificar este criterio."
+          },
+          "anclas": {
+            "avanzado": [
+              "Publico saldos por nodo y residuos de capacidad de cada arco",
+              "Reconstruyo el costo con las tarifas originales",
+              "En el escenario inviable muestro el corte que impide satisfacer la demanda"
+            ],
+            "logrado": [
+              "Recalculo balances y costo",
+              "Muestro qué arco está saturado",
+              "No demuestro la inviabilidad del escenario de corte"
+            ],
+            "enProceso": [
+              "La suma global coincide con la demanda",
+              "Repito que el solver dio óptimo",
+              "No verifico por separado cada hub"
+            ],
+            "sinEvidencia": [
+              "Entrego un número de costo",
+              "No entrego flujos en los arcos",
+              "No puedo comprobar la conservación"
+            ]
           }
         },
         {
@@ -234,6 +417,28 @@
             "logrado": "Identifica un cuello de botella y calcula el costo de una alternativa.",
             "enProceso": "Describe arcos usados sin conectar el análisis con la operación.",
             "sinEvidencia": "No presenta evidencia que permita verificar este criterio."
+          },
+          "anclas": {
+            "avanzado": [
+              "Comparo ruta directa y vía hub bajo los topes",
+              "Distingo el cuello de botella del arco más caro",
+              "Recomiendo un refuerzo y explico qué demanda protege"
+            ],
+            "logrado": [
+              "Identifico el enlace saturado",
+              "Valoro una ruta alternativa",
+              "No comparo qué ocurre si sube la demanda"
+            ],
+            "enProceso": [
+              "Enumero los enlaces que usa el plan",
+              "Digo que algunos tienen más tráfico",
+              "No propongo una decisión operativa"
+            ],
+            "sinEvidencia": [
+              "Recomiendo más infraestructura sin dar un enlace",
+              "No percibo la dirección del flujo",
+              "No vinculo la decisión a capacidad ni costo"
+            ]
           }
         },
         {
@@ -244,6 +449,28 @@
             "logrado": "Detecta y trata el dato incompatible con un criterio explicado.",
             "enProceso": "Sustituye por cero u otro valor sin explicar el impacto.",
             "sinEvidencia": "No presenta evidencia que permita verificar este criterio."
+          },
+          "anclas": {
+            "avanzado": [
+              "Rechazo resolver mientras la capacidad negativa siga tratada como real",
+              "Registro el cierre provisional y pido confirmación",
+              "Comparo el escenario de cierre con la capacidad confirmada"
+            ],
+            "logrado": [
+              "Detecto la capacidad incompatible al leer el archivo",
+              "Justifico el cierre provisional del arco",
+              "Todavía no comparo una capacidad confirmada"
+            ],
+            "enProceso": [
+              "Sustituyo la capacidad negativa por cero",
+              "No registro el cambio",
+              "Reporto la red como si el dato fuera definitivo"
+            ],
+            "sinEvidencia": [
+              "No identifico el arco dañado",
+              "Muestro un resultado sin validación",
+              "No indico si modifiqué el archivo"
+            ]
           }
         }
       ],
@@ -321,7 +548,12 @@
       ],
       "afterLessons": [
         "O8-2"
-      ]
+      ],
+      "datoSucio": {
+        "path": "optimizacion/data/p2-instancias.json",
+        "prompt": "Investiga la capacidad negativa del primer arco. Documenta si lo cierras provisionalmente o repones un valor confirmado."
+      },
+      "reflexion": "¿Qué supuesto cambió tu decisión? Nombra el supuesto, compara el plan antes y después y usa un indicador verificable."
     },
     {
       "code": "P3",
@@ -351,7 +583,8 @@
         "Script en Python (scipy.optimize.milp) que resuelva el problema combinado.",
         "Verificación independiente de habilidades, activación x_{kj} <= y_k y ausencia de subciclos.",
         "Defensa técnica estructurada en los 4 pilares (dominio, restricciones, método y límites).",
-        "Compara las tres escalas con la misma implementación y documenta la decisión ante el dato que requiere validación."
+        "Compara las tres escalas con la misma implementación y documenta la decisión ante el dato que requiere validación.",
+        "Reflexión final obligatoria en el memo: ¿Qué supuesto cambió tu decisión? Nombra el supuesto, compara el plan antes y después y usa un indicador verificable."
       ],
       "rubrica": [
         {
@@ -362,6 +595,28 @@
             "logrado": "La asignación es correcta; falta una restricción bien localizada de recorrido o activación.",
             "enProceso": "Mezcla unidades o permite ciclos separados y tareas repetidas.",
             "sinEvidencia": "No presenta evidencia que permita verificar este criterio."
+          },
+          "anclas": {
+            "avanzado": [
+              "Uso binarias separadas para activar, asignar y recorrer",
+              "Una tarea se cubre una vez con cuadrilla compatible",
+              "Exijo un tour conectado y separo costo monetario de kilómetros"
+            ],
+            "logrado": [
+              "Escribo activación y asignación exclusiva",
+              "Incluyo grados del recorrido",
+              "Falta una condición de conectividad que descarte ciclos separados"
+            ],
+            "enProceso": [
+              "Trato el costo monetario y los kilómetros como una misma suma",
+              "Puedo asignar la misma tarea dos veces",
+              "Los grados tampoco excluyen ciclos"
+            ],
+            "sinEvidencia": [
+              "Adjunto una ruta sin modelo",
+              "No declaro la activación de cuadrillas",
+              "No puedo revisar las restricciones del despacho"
+            ]
           }
         },
         {
@@ -372,6 +627,28 @@
             "logrado": "Reproduce pequeña y mediana; la grande exige un ajuste localizado.",
             "enProceso": "Solo reproduce el caso pequeño con decisiones escritas a mano.",
             "sinEvidencia": "No presenta evidencia que permita verificar este criterio."
+          },
+          "anclas": {
+            "avanzado": [
+              "Derivo de los archivos las dimensiones de cuadrillas y puntos",
+              "Registro por separado estado de asignación y de ruteo",
+              "Entrego un comando que funciona en las tres escalas"
+            ],
+            "logrado": [
+              "Resuelvo pequeña y mediana desde archivo",
+              "Para la grande debo ajustar un límite de índices",
+              "Presento la modificación que falta generalizar"
+            ],
+            "enProceso": [
+              "Escribo a mano los índices de tareas pequeñas",
+              "Dejo fijas las cuadrillas disponibles",
+              "No resuelvo escalas adicionales"
+            ],
+            "sinEvidencia": [
+              "Entrego únicamente una tabla final",
+              "No adjunto programa ni entrada",
+              "No puedo reproducir la asignación y ruta publicadas"
+            ]
           }
         },
         {
@@ -382,6 +659,28 @@
             "logrado": "Comprueba cobertura y ciclo, pero omite una comprobación de costo o activación.",
             "enProceso": "Lista arcos o tareas del solver sin verificar conectividad o compatibilidad.",
             "sinEvidencia": "No presenta evidencia que permita verificar este criterio."
+          },
+          "anclas": {
+            "avanzado": [
+              "Compruebo cobertura, compatibilidad y activación por tarea",
+              "Sigo sucesores desde la base hasta visitar todos los puntos",
+              "Recalculo pesos monetarios y distancias con tablas separadas"
+            ],
+            "logrado": [
+              "Compruebo cobertura y sigo el ciclo completo",
+              "Recalculo kilómetros",
+              "Falta comprobar el costo fijo de las cuadrillas activas"
+            ],
+            "enProceso": [
+              "Enumero arcos y tareas que devolvió el solver",
+              "Sumo distancias sin recorrer sucesores",
+              "No verifico si hubo dos ciclos"
+            ],
+            "sinEvidencia": [
+              "Reporto el objetivo del MILP",
+              "No presento asignaciones ni arcos",
+              "No es posible verificar la factibilidad"
+            ]
           }
         },
         {
@@ -392,6 +691,28 @@
             "logrado": "Explica el impacto de la cuadrilla y presenta costo o distancia, con una justificación parcial.",
             "enProceso": "Entrega una cifra agregada sin separar sus unidades.",
             "sinEvidencia": "No presenta evidencia que permita verificar este criterio."
+          },
+          "anclas": {
+            "avanzado": [
+              "Comparo despacho y recorrido al perder una cuadrilla",
+              "Reporto dólares y kilómetros en columnas independientes",
+              "Explico qué supuesto determina cambiar la recomendación"
+            ],
+            "logrado": [
+              "Muestro la pérdida de una cuadrilla y su efecto en costo",
+              "Presento la ruta factible",
+              "No explico la repercusión en kilómetros"
+            ],
+            "enProceso": [
+              "Declaro que perder una cuadrilla empeora el plan",
+              "Doy una sola suma que mezcla dinero y distancia",
+              "No indico qué decisión tomar"
+            ],
+            "sinEvidencia": [
+              "Recomiendo el primer recorrido disponible",
+              "No incluyo la variante de personal",
+              "No justifico la decisión con resultados"
+            ]
           }
         },
         {
@@ -402,6 +723,28 @@
             "logrado": "Detecta la distancia faltante y justifica su tratamiento; falta una sensibilidad.",
             "enProceso": "Interpreta una distancia ausente como cero sin justificación.",
             "sinEvidencia": "No presenta evidencia que permita verificar este criterio."
+          },
+          "anclas": {
+            "avanzado": [
+              "Detecto el tramo sin distancia y dejo de tratar la matriz como completa",
+              "Pido confirmar la medición y simulo excluir provisoriamente el arco",
+              "Expongo si el nuevo recorrido altera la recomendación"
+            ],
+            "logrado": [
+              "Detecto el tramo incompleto antes de resolver",
+              "Justifico excluirlo hasta que se confirme",
+              "Falta comparar contra una distancia validada"
+            ],
+            "enProceso": [
+              "Sustituyo por cero la distancia ausente",
+              "El modelo usa el arco como si fuera gratuito",
+              "No documento el cambio"
+            ],
+            "sinEvidencia": [
+              "Afirmo que todos los tramos están completos",
+              "No publico la validación inicial",
+              "El lector no sabe qué dato usé"
+            ]
           }
         }
       ],
@@ -483,7 +826,12 @@
       ],
       "afterLessons": [
         "O12-2"
-      ]
+      ],
+      "datoSucio": {
+        "path": "optimizacion/data/p3-instancias.json",
+        "prompt": "Confirma el tramo faltante. No interpretes la falta de dato como distancia cero."
+      },
+      "reflexion": "¿Qué supuesto cambió tu decisión? Nombra el supuesto, compara el plan antes y después y usa un indicador verificable."
     }
   ]
 }

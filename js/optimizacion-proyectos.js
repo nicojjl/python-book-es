@@ -163,6 +163,11 @@
             <div class="callout">
               <div class="callout-title">Contexto y mandato de ${spec.empresa}</div>
               <p>${spec.encargo}</p>
+              ${spec.datoSucio ? html`
+                <h3>Antes de optimizar los datos</h3>
+                <p>${spec.datoSucio.prompt} Deja la decisión y su justificación en el memo antes de reportar resultados.</p>
+                <p><a href="${spec.datoSucio.path}" download>Descargar instancias con el caso de datos sucios</a></p>
+              ` : ""}
             </div>
             <div class="opt-meta-grid">
               <div class="opt-meta-card">
@@ -202,10 +207,30 @@
                       <tr>
                         <th scope="row">${r.criterio}</th>
                         <td><code>${r.ponderacion}</code></td>
-                        <td>${r.niveles.avanzado}</td>
-                        <td>${r.niveles.logrado}</td>
-                        <td>${r.niveles.enProceso}</td>
-                        <td>${r.niveles.sinEvidencia}</td>
+                        <td>${r.niveles.avanzado}
+                          ${r.anclas ? html`<details>
+                            <summary>Ejemplo de ${r.criterio}</summary>
+                            ${r.anclas.avanzado.map((line) => html`<p>${line}.</p>`)}
+                          </details>` : ""}
+                        </td>
+                        <td>${r.niveles.logrado}
+                          ${r.anclas ? html`<details>
+                            <summary>Ejemplo de ${r.criterio}</summary>
+                            ${r.anclas.logrado.map((line) => html`<p>${line}.</p>`)}
+                          </details>` : ""}
+                        </td>
+                        <td>${r.niveles.enProceso}
+                          ${r.anclas ? html`<details>
+                            <summary>Ejemplo de ${r.criterio}</summary>
+                            ${r.anclas.enProceso.map((line) => html`<p>${line}.</p>`)}
+                          </details>` : ""}
+                        </td>
+                        <td>${r.niveles.sinEvidencia}
+                          ${r.anclas ? html`<details>
+                            <summary>Ejemplo de ${r.criterio}</summary>
+                            ${r.anclas.sinEvidencia.map((line) => html`<p>${line}.</p>`)}
+                          </details>` : ""}
+                        </td>
                       </tr>
                     `
                   )}
