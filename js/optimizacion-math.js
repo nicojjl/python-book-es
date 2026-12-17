@@ -68,7 +68,8 @@
     const lines = source.trim().split(/\n|\s+\|\s+(?=[EX]\d)/u);
     const value = lines.length === 1 ? line(lines[0]) :
       element("mtable", ...lines.map((text) => {
-        const equal = text.indexOf("=");
+        const alignment = /<=>|<=|>=|!=|≤|≥|≠|=/.exec(text);
+        const equal = alignment?.index ?? -1;
         const cells = equal < 0 ? [text] : [text.slice(0, equal), text.slice(equal)];
         return element("mtr", ...cells.map((cell, index) => {
           const node = element("mtd", line(cell));

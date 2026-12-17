@@ -92,12 +92,12 @@
         <div class="opt-ex-stack">
           <section class="opt-ex-card" data-ex="1">
             <h3>Ejercicio 1 (Nivel inicial) · Unidades, dominio y sentido</h3>
-            <p>Un respaldo automático tarda <strong>15 minutos por cada hora de GPU</strong> (<code>x1</code>) y hay a lo más <strong>6 horas semanales</strong> de ventana de respaldo. ¿Qué formulación es correcta?</p>
+            <p>Un respaldo automático tarda <strong>15 minutos por cada hora de GPU</strong> (<span data-opt-math>x_1</span>) y hay a lo más <strong>6 horas semanales</strong> de ventana de respaldo. ¿Qué formulación es correcta?</p>
             <div class="opt-ex-options">
-              <label><input type="radio" name="o11-ex1" value="units" /> <code>15 x1 &lt;= 6</code>, con <code>x1 &gt;= 0</code></label>
-              <label><input type="radio" name="o11-ex1" value="ineq" /> <code>0,25 x1 &gt;= 6</code>, con <code>x1 &gt;= 0</code></label>
-              <label><input type="radio" name="o11-ex1" value="domain" /> <code>0,25 x1 &lt;= 6</code>, con <code>x1 libre en R</code></label>
-              <label><input type="radio" name="o11-ex1" value="ok" /> <code>0,25 x1 &lt;= 6</code>, con <code>x1 &gt;= 0</code></label>
+              <label><input type="radio" name="o11-ex1" value="units" /> <span data-opt-math>15 x_1 &lt;= 6</span>, con <span data-opt-math>x_1 &gt;= 0</span></label>
+              <label><input type="radio" name="o11-ex1" value="ineq" /> <span data-opt-math>0,25 x_1 &gt;= 6</span>, con <span data-opt-math>x_1 &gt;= 0</span></label>
+              <label><input type="radio" name="o11-ex1" value="domain" /> <span data-opt-math>0,25 x_1 &lt;= 6</span>, con <span data-opt-math>x_1 ∈ ℝ</span></label>
+              <label><input type="radio" name="o11-ex1" value="ok" /> <span data-opt-math>0,25 x_1 &lt;= 6</span>, con <span data-opt-math>x_1 &gt;= 0</span></label>
             </div>
             <button type="button" class="code-btn" data-check-ex1>Verificar Ejercicio 1</button>
             <p class="opt-feedback" data-fb-ex1 aria-live="polite"></p>
@@ -105,29 +105,29 @@
 
           <section class="opt-ex-card" data-ex="2">
             <h3>Ejercicio 2 (Nivel intermedio) · Traducción con datos heterogéneos</h3>
-            <p>Se exige que el clúster ejecute <strong>al menos 12 horas combinadas</strong> entre GPU (<code>x1</code>) y FPGA (<code>x2</code>), y que las horas de GPU no superen el doble de las horas de FPGA. Selecciona el operador y la cota de cada regla:</p>
+            <p>Se exige que el clúster ejecute <strong>al menos 12 horas combinadas</strong> entre GPU (<span data-opt-math>x_1</span>) y FPGA (<span data-opt-math>x_2</span>), y que las horas de GPU no superen el doble de las horas de FPGA. Selecciona el operador y la cota de cada regla:</p>
             <div class="opt-ex2-grid">
-              <label>Cuota combinada: <code>x1 + x2</code>
+              <label>Cuota combinada: <span data-opt-math>x_1 + x_2</span>
                 <select data-ex2-op1 aria-label="Operador cuota combinada">
                   <option value="">-- elegir --</option>
-                  <option value="<=">&lt;=</option>
-                  <option value=">=">&gt;=</option>
+                  <option value="<=">≤ (menor o igual)</option>
+                  <option value=">=">≥ (mayor o igual)</option>
                 </select>
                 <input type="number" data-ex2-rhs1 value="12" aria-label="Cota cuota combinada" /> horas
               </label>
-              <label>Balance GPU/FPGA: <code>x1 - 2 x2</code>
+              <label>Balance GPU/FPGA: <span data-opt-math>x_1 - 2 x_2</span>
                 <select data-ex2-op2 aria-label="Operador balance GPU y FPGA">
                   <option value="">-- elegir --</option>
-                  <option value="<=">&lt;=</option>
-                  <option value=">=">&gt;=</option>
+                  <option value="<=">≤ (menor o igual)</option>
+                  <option value=">=">≥ (mayor o igual)</option>
                 </select>
-                <code>0</code>
+                <span data-opt-math>0</span>
               </label>
               <label>Dominio de ambas variables:
                 <select data-ex2-dom aria-label="Dominio de variables">
                   <option value="">-- elegir --</option>
-                  <option value="nonneg">x1 &gt;= 0, x2 &gt;= 0</option>
-                  <option value="neg">x1, x2 reales sin restricción</option>
+                  <option value="nonneg">Ambas variables son no negativas</option>
+                  <option value="neg">Ambas variables son reales sin restricción de signo</option>
                 </select>
               </label>
             </div>
@@ -137,10 +137,10 @@
 
           <section class="opt-ex-card" data-ex="3">
             <h3>Ejercicio 3 (Nivel avanzado) · Auditoría de un plan propuesto</h3>
-            <p>Para el modelo principal (<code>4x1 + 2x2 &lt;= 100</code> kWh, <code>2x1 + 3x2 &lt;= 90</code> min, <code>x2 &gt;= 5</code> h, <code>x1, x2 &gt;= 0</code>, <code>Z = 50x1 + 40x2</code>), ingresa un plan factible <code>(x1, x2)</code> que alcance el óptimo <code>Z* = 1550</code>:</p>
+            <p>Para el modelo principal (<span data-opt-math>4x_1 + 2x_2 &lt;= 100</span> kWh, <span data-opt-math>2x_1 + 3x_2 &lt;= 90</span> min, <span data-opt-math>x_2 &gt;= 5</span> h, <span data-opt-math>x_1, x_2 &gt;= 0</span>, <span data-opt-math>Z = 50x_1 + 40x_2</span>), ingresa un plan factible <span data-opt-math>(x_1, x_2)</span> que alcance el óptimo <span data-opt-math>Z* = 1550</span>:</p>
             <div class="opt-ex3-inputs">
-              <label><code>x1</code> (h GPU): <input type="number" step="0.5" data-ex3-x1 value="15" /></label>
-              <label><code>x2</code> (h FPGA): <input type="number" step="0.5" data-ex3-x2 value="20" /></label>
+              <label><span data-opt-math>x_1</span> (h GPU): <input type="number" step="0.5" data-ex3-x1 value="15" /></label>
+              <label><span data-opt-math>x_2</span> (h FPGA): <input type="number" step="0.5" data-ex3-x2 value="20" /></label>
             </div>
             <button type="button" class="code-btn" data-check-ex3>Evaluar plan</button>
             <p class="opt-feedback" data-fb-ex3 aria-live="polite"></p>

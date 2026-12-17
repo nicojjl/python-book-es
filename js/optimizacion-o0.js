@@ -418,7 +418,7 @@
             <div data-opt-math="block" class="opt-system">E1: x1 + 3x2 = 11${"\n"}E2: 2x1 + x2 = 7</div>
             <p><strong>¿Qué valor toma <span data-opt-math>x2</span> tras eliminar <span data-opt-math>x1</span>?</strong></p>
             <div class="opt-ex3-inputs">
-              <label><span data-opt-math>x2 =</span> <input type="number" id="o01-x2-input" placeholder="Escribe el valor numérico…" /></label>
+              <label><span data-opt-math>x2 =</span> <input type="number" id="o01-x2-input" aria-label="Valor de x subíndice dos" placeholder="Escribe el valor numérico…" /></label>
               <button type="button" class="code-btn opt-primary-btn" id="o01-check-btn">✓ Comprobar pivoteo</button>
             </div>
             <p class="opt-exercise-hint">Compara los coeficientes de <span data-opt-math>x1</span> antes de eliminarlo.</p>

@@ -33,8 +33,41 @@ test("Matrices, alternativa textual y feedback funcionan en móvil y con movimie
   await gate.getByText("Leer la observación sin animación").press("Enter");
   await expect(gate.locator("[data-opt-observation] > details > p")).toBeVisible();
   const exercise = page.locator("#opt-o0-1-ej");
-  await exercise.locator("#o01-x2-input").fill("3");
+  await exercise.getByRole("spinbutton", { name: "Valor de x subíndice dos" }).fill("3");
   await exercise.getByRole("button").press("Enter");
   await expect(exercise.locator("#o01-fb")).toHaveAttribute("aria-live", "polite");
   await expect(exercise.locator("#o01-fb")).toHaveAttribute("data-state", "ok");
+});
+
+test("Las desigualdades alineadas conservan el operador completo en MathML", async ({ page }) => {
+  await page.goto("/#opt-o0-1");
+  const system = page.locator(".opt-system").first();
+  await expect(system.locator("math")).toBeVisible();
+  await system.evaluate((element) => { element.textContent = "x_1 <= 2\nx_2 >= 3"; });
+  const operators = system.locator("math mtr mtd:nth-child(2) mo");
+  await expect(operators).toHaveText(["≤", "≥"]);
+  await expect(system.locator("math msub")).toHaveCount(2);
+});
+
+test("El simulacro conserva el foco de teclado y anuncia solo los hitos del reloj", async ({ page }) => {
+  await page.goto("/#opt-certamen-final");
+  const mode = page.getByRole("button", { name: "Práctica rápida" });
+  const version = page.getByRole("button", { name: "Forma B" });
+  await mode.press("Enter");
+  await expect(mode).toBeFocused();
+  await version.press("Enter");
+  await expect(version).toBeFocused();
+  await expect(version).toHaveAttribute("aria-pressed", "true");
+  await page.locator("#opt-cf-start-btn").press("Enter");
+  const timer = page.getByRole("timer", { name: "Tiempo restante" });
+  await expect(timer).toBeFocused();
+  await expect(timer).toHaveAttribute("aria-live", "off");
+  await page.evaluate(() => {
+    const remaining = window.PyBook.certamenSession.remaining;
+    window.PyBook.certamenSession.remaining = () => 300;
+    window.setTimeout(() => { window.PyBook.certamenSession.remaining = remaining; }, 5000);
+  });
+  await expect(page.getByText("Quedan cinco minutos en el simulacro", { exact: true })).toBeAttached();
+  await page.locator("#opt-cf-submit-btn").press("Enter");
+  await expect(page.locator("[data-opt-certamen-final] h1")).toBeFocused();
 });

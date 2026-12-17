@@ -23,6 +23,10 @@ test("Mide la carga visible de las 29 clases de Optimización", async ({ page, r
     });
     expect(size.density, code).toBeLessThanOrEqual(4);
     expect(Math.ceil(size.words / 170), code).toBeLessThanOrEqual(25);
+    const unrendered = await page.locator("#chapter-article [data-opt-math]").evaluateAll((nodes) =>
+      nodes.filter((node) => !node.querySelector("math") || !node.textContent.trim())
+        .map((node) => node.textContent));
+    expect(unrendered, `Fórmulas declaradas en ${code}`).toEqual([]);
     const declared = Object.values(curriculum.skillGlossary).filter(({ source }) => source === code).length;
     report.push({ code, ...size, declaredSkills: declared + new Set(teaches).size });
   }

@@ -113,7 +113,7 @@
       }
     }
 
-    function draw() {
+    function draw(focusTarget) {
       clearTimer();
       const { session } = getSession(activeVersion);
       const attempts = session.attempts();
@@ -150,7 +150,7 @@
                 <span class="opt-tag">Simulacro 90 min</span>
                 <span class="opt-tag">Forma ${effectiveVer}</span>
               </div>
-              <h1>${data.title}</h1>
+              <h1 tabindex="-1">${data.title}</h1>
               <p class="opt-lead">${data.practiceNotice}</p>
               ${shownAttempt ? html`<p>Modalidad del intento · ${mode === "desarrollo" ? "Desarrollo" : "Práctica rápida"}</p>` : ""}
             </header>
@@ -171,8 +171,8 @@
                     ? html`
                         <button type="button" class="code-btn" data-cf-mode="desarrollo" aria-pressed="${String(selectedMode === "desarrollo")}">Desarrollo</button>
                         <button type="button" class="code-btn" data-cf-mode="rapida" aria-pressed="${String(selectedMode === "rapida")}">Práctica rápida</button>
-                        <button type="button" class="code-btn ${activeVersion === "A" ? "opt-primary-btn" : ""}" data-cf-ver="A">Forma A</button>
-                        <button type="button" class="code-btn ${activeVersion === "B" ? "opt-primary-btn" : ""}" data-cf-ver="B">Forma B</button>
+                        <button type="button" class="code-btn ${activeVersion === "A" ? "opt-primary-btn" : ""}" data-cf-ver="A" aria-pressed="${activeVersion === "A"}">Forma A</button>
+                        <button type="button" class="code-btn ${activeVersion === "B" ? "opt-primary-btn" : ""}" data-cf-ver="B" aria-pressed="${activeVersion === "B"}">Forma B</button>
                       `
                     : ""}
                   <button type="button" class="code-btn opt-primary-btn" id="opt-cf-start-btn" ${attempts.length >= 3 && !activeAttempt ? "disabled" : ""}>
@@ -180,7 +180,7 @@
                   </button>
                 </div>
                 ${isRunning
-                  ? html`<p class="opt-prep-meta-note">Tiempo restante: <strong id="opt-cf-timer">${formatMMSS(remainingSec)}</strong></p>`
+                  ? html`<p class="opt-prep-meta-note">Tiempo restante: <strong id="opt-cf-timer" role="timer" aria-label="Tiempo restante" aria-live="off" tabindex="-1">${formatMMSS(remainingSec)}</strong></p>`
                   : ""}
                 ${attempts.length
                   ? html`
@@ -321,30 +321,32 @@
         `
       );
 
+      if (focusTarget) els.article.querySelector(focusTarget)?.focus();
+
       els.article.querySelectorAll("[data-cf-ver]").forEach((b) => {
         b.addEventListener("click", () => {
           activeVersion = b.getAttribute("data-cf-ver") || "A";
-          draw();
+          draw(`[data-cf-ver="${activeVersion}"]`);
         });
       });
 
       els.article.querySelectorAll("[data-cf-mode]").forEach((button) => {
         button.addEventListener("click", () => {
           selectedMode = button.dataset.cfMode;
-          draw();
+          draw(`[data-cf-mode="${selectedMode}"]`);
         });
       });
 
       els.article.querySelector("#opt-cf-start-btn")?.addEventListener("click", () => {
         const att = session.start();
         reviewAttemptId = att.id;
-        draw();
+        draw("#opt-cf-timer");
       });
 
       els.article.querySelectorAll("[data-cf-open-att]").forEach((b) => {
         b.addEventListener("click", () => {
           reviewAttemptId = b.getAttribute("data-cf-open-att");
-          draw();
+          draw("h1");
         });
       });
 
@@ -385,7 +387,7 @@
         const scores = problems.map((p, idx) => mode === "rapida" ? gradeProblem(p, parseDraft(frozen.codigos[idx])).earned : 0);
         session.recordGrade(shownAttempt.id, scores);
         reviewAttemptId = shownAttempt.id;
-        draw();
+        draw("h1");
         PyBook.announce("Simulacro entregado y listo para revisión");
       }
 
@@ -448,6 +450,7 @@
 
       if (isRunning && shownAttempt) {
         const timerEl = els.article.querySelector("#opt-cf-timer");
+        let previous = remainingSec;
         timerId = setInterval(() => {
           if (!timerEl || !timerEl.isConnected) {
             clearTimer();
@@ -455,7 +458,13 @@
           }
           const rem = PyBook.certamenSession.remaining(shownAttempt, Date.now());
           timerEl.textContent = formatMMSS(rem);
-          if (rem === 0) submit();
+          if (rem === 0) {
+            submit();
+            return;
+          }
+          const milestone = [300, 60].filter((seconds) => previous > seconds && rem <= seconds).at(-1);
+          if (milestone) PyBook.announce(milestone === 60 ? "Queda un minuto en el simulacro" : "Quedan cinco minutos en el simulacro");
+          previous = rem;
         }, 1000);
       }
     }
