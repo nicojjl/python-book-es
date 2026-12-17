@@ -441,6 +441,22 @@
   };
 
   PyBook.optLessonSpecs["opt-o0-2"] = {
+    guidedProof: {
+      title: "Por qué una región factible lineal es convexa",
+      claim: "Si dos puntos a y b cumplen todas las restricciones lineales, cada mezcla ⟦p=ta+(1-t)b⟧ con ⟦0≤t≤1⟧ también cumple.",
+      gaps: [
+        "Escribe el valor de una fila r cuando se aplica al punto p.",
+        "Usa el tope de la fila y los signos de t y (1−t).",
+        "Completa el argumento para igualdades e intersecciones.",
+      ],
+      solution: [
+        "Por linealidad, ⟦rp=t(ra)+(1-t)(rb)⟧.",
+        "Como ra y rb son a lo sumo el límite L y ambos pesos son no negativos, ⟦rp≤tL+(1-t)L=L⟧.",
+        "Una igualdad se conserva al ponderar dos valores iguales a L. El mismo argumento vale para cada fila y, por tanto, para su intersección.",
+      ],
+      challenge: "Demuestra o refuta: la unión de dos regiones factibles convexas siempre es convexa.",
+      answer: "Refuta. Une los intervalos cerrados [0,1] y [3,4]. El 0 y el 4 pertenecen a la unión, pero su punto medio 2 no.",
+    },
     introduccion: {
       lead: "Dibuja la frontera de la capacidad y prueba un punto para saber qué lado se conserva. Después calcula cuánto cuesta un reparto que cumple las restricciones.",
       sections: [

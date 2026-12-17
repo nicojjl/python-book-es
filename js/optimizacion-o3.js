@@ -389,6 +389,22 @@
   }
 
   PyBook.optLessonSpecs["opt-o3-2"] = {
+    guidedProof: {
+      title: "Por qué simplex termina con una regla anticiclo",
+      claim: "Una ejecución de simplex sobre una base factible termina si sus pivotes no repiten bases. La regla de Bland garantiza esa condición también cuando hay degeneración.",
+      gaps: [
+        "Cuenta cuántas bases podrían formarse al elegir m columnas entre n.",
+        "Justifica por qué un pivote que mejora estrictamente no puede repetir una base.",
+        "¿Qué condición falta cuando la razón mínima es cero?",
+      ],
+      solution: [
+        "Hay a lo sumo tantas bases como subconjuntos de m columnas de entre n. Algunos no son bases porque su matriz es singular.",
+        "Cada base determina una solución básica única. Si el objetivo crece estrictamente, regresar a la misma base implicaría regresar a un valor que ya era menor.",
+        "Con razón cero el objetivo puede quedar igual. Para ese caso se usa el teorema anticiclo de Bland: elegir la entrante admisible de menor índice y, entre empates, la saliente de menor índice evita repetir bases. La combinación de no repetición y finitud implica la parada.",
+      ],
+      challenge: "Demuestra o refuta: cada pivote válido aumenta estrictamente el objetivo.",
+      answer: "Refuta. Maximiza x₁ con x₁≤0 y x₁+x₂≤2. En el origen la razón de la primera fila es cero. El pivote puede cambiar la base manteniendo x₁=0 y Z=0.",
+    },
     lessonPilot: {"motivation": "Tres servicios comparten capacidad de placa y de verificación. ¿Cuándo puede detenerse un pivoteo y entregar un valor certificado?", "error": "Leer el signo sin declarar la convención de la fila objetivo puede invertir la decisión de entrada.", "recap": ["Distingue decisión y holgura", "Indica la convención de la fila Z", "Comprueba qué variables pueden entrar", "Prepara una base factible antes de optimizar", "Certifica la parada con todos los costos reducidos"], "ticket": [["¿Qué valor alcanza el primer punto básico?", "16."], ["¿Por qué entra x_2 después?", "Su coeficiente permite subir Z al aumentar x_2 desde cero."], ["¿Z=18 es óptimo?", "Sí. El objetivo es la suma de la primera fila y dos veces la segunda, cuya cota es 8+2(5)=18."]]},
     introduccion: {
       lead: "La tabla permite decidir hacia dónde avanzar cuando el gráfico ya no alcanza. La prueba de razón protege la factibilidad durante cada cambio de base.",

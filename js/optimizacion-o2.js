@@ -402,6 +402,22 @@
   }
 
   PyBook.optLessonSpecs["opt-o2-1"] = {
+    guidedProof: {
+      title: "Por qué basta evaluar vértices en un polígono acotado",
+      claim: "En un polígono factible no vacío y acotado, algún vértice alcanza el máximo de un objetivo lineal.",
+      gaps: [
+        "Escribe un punto factible como combinación convexa de vértices. ¿Qué condiciones cumplen los pesos?",
+        "Expresa el objetivo de ese punto usando linealidad.",
+        "Acota el promedio por el mayor valor entre los vértices.",
+      ],
+      solution: [
+        "Triangular el polígono permite ubicar el punto en un triángulo de vértices de la región. Sus pesos baricéntricos son no negativos y suman uno. En una arista basta una mezcla de dos extremos.",
+        "Si x es la mezcla de los vértices, su objetivo es la misma mezcla ponderada de los objetivos en esos vértices.",
+        "Un promedio no supera su mayor término. Un vértice de valor máximo existe porque la lista es finita y el vértice mismo es factible.",
+      ],
+      challenge: "Demuestra o refuta: todo punto óptimo de un polígono acotado es un vértice.",
+      answer: "Refuta. Maximizando x₁+x₂ sobre el triángulo no negativo con x₁+x₂≤4, los extremos (4,0) y (0,4) valen cuatro. Su punto medio (2,2) también es óptimo y no es un vértice.",
+    },
     advancedNote: {
       id: "dualidad",
       title: "Dualidad y sensibilidad",

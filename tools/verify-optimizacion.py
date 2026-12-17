@@ -382,6 +382,21 @@ def verify_variants():
     return len(fixtures)
 
 
+def verify_proof_examples():
+    from fractions import Fraction
+
+    middle = (Fraction(0) + Fraction(4)) / 2
+    if 0 <= middle <= 1 or 3 <= middle <= 4:
+        raise ValueError("Prueba de convexidad: el punto medio pertenece a la unión")
+    result = linear([1, 1], [[1, 1]], [4], sense="max")
+    if not equal(result["z"], 4) or 2 + 2 != result["z"]:
+        raise ValueError("El punto interior de la arista no alcanza el valor óptimo")
+    degenerate = pivot([[1, 0], [1, 1]], [0, 2], [1, 0])
+    if degenerate["x"] != [0, 0] or degenerate["z"] != 0 or degenerate["sale"] != 1:
+        raise ValueError("El pivote degenerado no conserva el punto y el objetivo")
+    print("Demostraciones: contraejemplos de convexidad, vértices y degeneración verificados.")
+
+
 def verify_duality():
     c = [-4, -3]
     a = [[2, 1], [1, 1]]
@@ -402,6 +417,7 @@ def verify_duality():
 
 def main():
     verify_duality()
+    verify_proof_examples()
     items = load("ejercicios-bank")["exercises"]
     items += [q for ctrl in load("controles")["controls"] for group in ctrl["versions"].values() for q in group]
     items += [q for version in load("certamen-final")["versions"].values() for q in version["problemas"]]

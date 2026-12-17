@@ -485,6 +485,17 @@
             </li>`)}</ol>
             ${spec.nextLesson ? html`<a href="#${spec.nextLesson.id}" class="code-btn opt-primary-btn opt-continue">✓ Marcar completada y continuar →</a>` : ""}
           </section>` : ""}
+        ${key === "ejemploResuelto" && spec.guidedProof ? html`
+          <details class="opt-meta-card opt-block" data-opt-proof>
+            <summary>Demostración guiada · ${spec.guidedProof.title}</summary>
+            <p>${spec.guidedProof.claim}</p>
+            <ol>${spec.guidedProof.gaps.map((gap, i) => html`<li>
+              <label>${gap}<textarea class="opt-solver-textarea" rows="2"></textarea></label>
+              <details><summary>Ver este paso</summary><p>${spec.guidedProof.solution[i]}</p></details>
+            </li>`)}</ol>
+            <p><strong>Demuestra o refuta</strong> ${spec.guidedProof.challenge}</p>
+            <details><summary>Ver pauta</summary><p>${spec.guidedProof.answer}</p></details>
+          </details>` : ""}
         ${key === "ejemploResuelto" && spec.advancedNote ? html`
           <details class="opt-meta-card opt-block" id="${spec.advancedNote.id || "extension-avanzada"}">
             <summary>Extensión avanzada · ${spec.advancedNote.title}</summary>
