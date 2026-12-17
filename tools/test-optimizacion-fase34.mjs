@@ -24,3 +24,11 @@ for (const [index, lesson] of lessons.entries()) {
   assert.deepEqual(lesson.prerrequisitos, [...new Set(edges.map(({ source }) => source))], lesson.id);
 }
 console.log("Precedencia de las habilidades declaradas comprobada en las 29 clases.");
+
+for (const lesson of lessons) {
+  const { full, new: transfer } = lesson.sequence;
+  assert.equal(transfer.level, "lejana", lesson.id);
+  assert.ok(transfer.structuralChange?.length > 10, lesson.id);
+  assert.notDeepEqual(transfer.verificacion.parametros, full.verificacion.parametros, lesson.id);
+}
+console.log("Las 29 clases declaran una transferencia lejana con cambio estructural.");

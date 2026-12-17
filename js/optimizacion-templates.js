@@ -455,6 +455,7 @@
         ${key === "ejerciciosAutonomos" && sequence ? html`
           <section class="opt-meta-card opt-block" data-opt-section="problemaTransferencia">
             <h2>Problema nuevo sin pistas</h2>
+            ${sequence.new.level ? html`<p class="opt-review-kicker">Transferencia ${sequence.new.level}</p>` : ""}
             <p>${sequence.new.statement}</p>
             <p>${sequence.new.prompt}</p>
             <details><summary>Verificar después de resolver</summary><p>${sequence.new.answer}</p></details>
