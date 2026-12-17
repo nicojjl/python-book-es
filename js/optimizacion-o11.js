@@ -350,7 +350,7 @@ print(result.x, result.fun)  # [5. 2. 1. 1.] 27.0`,
     intuicion: "Cuando separas los datos de la lógica algebraica indexada y agregas una función de verificación independiente, cualquier error de carga de datos o de signo queda atrapado antes de tomar decisiones.",
     practicaGuiada: {
       prompt: "Responde el ejercicio de auditoría independiente.",
-      hint: "Piensa en qué comprobarías si sospecharas que transpuse una fila de la matriz A.",
+      hint: "Comprueba que cada fila de la matriz A contiene los coeficientes de una misma restricción.",
     },
     ejerciciosMountId: "opt-o11-2-ejercicios",
     resumen: [

@@ -120,6 +120,7 @@ const catalog = {
   course: curriculum.course,
   courseDecisions: curriculum.courseDecisions || [],
   officialContents,
+  glossary: curriculum.glossary,
   misconceptions: curriculum.misconceptions || {},
   modules,
   controls,

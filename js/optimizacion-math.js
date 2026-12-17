@@ -2,7 +2,7 @@
   "use strict";
 
   const namespace = "http://www.w3.org/1998/Math/MathML";
-  const indexed = String.raw`(?:[A-Za-zα-ωΑ-Ω]_)\w+|[A-Za-zα-ωΑ-Ω]_\{[^{}\n]+\}|[A-Zxyz]\d+`;
+  const indexed = String.raw`(?:[A-Za-zα-ωΑ-Ω]_)\w+|[A-Za-zα-ωΑ-Ω]_\{[^{}\n]+\}|[A-Zxyz]\d+|[A-Za-zα-ωΑ-Ω][₀-₉]+`;
   const variable = String.raw`(?:${indexed}|[A-Za-zα-ωΑ-Ω])(?:\*|\^[A-Za-z0-9]+)?`;
   const number = String.raw`\$?-?\d+(?:[.,]\d+)?`;
   const tuple = String.raw`\(\s*(?:${variable}|${number})(?:\s*,\s*(?:${variable}|${number}))+\s*\)`;
@@ -26,6 +26,7 @@
 
   function line(source) {
     const row = element("mrow");
+    source = source.replace(/[₀-₉]+/gu, (digits) => "_" + [...digits].map((digit) => "₀₁₂₃₄₅₆₇₈₉".indexOf(digit)).join(""));
     source = source.replace(/\bsum(?=_|\s)/g, "∑").replace(/\bnot in\b/g, "∉").replace(/\bin\b/g, "∈");
     const fraction = String.raw`(?:\d+(?:[.,]\d+)?|${indexed})`;
     const simpleFraction = new RegExp(String.raw`^(${fraction})\s*/\s*(${fraction})$`, "u");
@@ -107,7 +108,7 @@
       const candidates = [];
       for (let node = walker.nextNode(); node; node = walker.nextNode()) {
         const parent = node.parentElement;
-        if (parent?.closest("math, textarea, script, style, svg, select")) continue;
+        if (parent?.closest("math, textarea, script, style, svg, select, [data-opt-python]")) continue;
         if (parent?.closest("pre") && !parent.closest(".opt-stepper")) continue;
         candidates.push(node);
       }

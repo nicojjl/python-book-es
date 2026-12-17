@@ -642,7 +642,7 @@ Una clínica debe decidir entre Política A (minimizar costo eléctrico continuo
 Una planta fabrica 2 tipos de placas electrónicas (x_1, x_2 >= 0) con ganancia $15 y $22. Cada placa 1 usa 2h de montaje y 1h de prueba; cada placa 2 usa 3h de montaje y 2h de prueba. Se dispone de 60h de montaje y 35h de prueba. ¿Qué modelo formula correctamente el problema?
 
 - A) max Z=15x_1+22x_2; 2x_1+3x_2<=60, x_1+2x_2<=35; x>=0. **[correcta]** Correcto (30/30): objetivo, coeficientes tecnológicos y cotas <= están exactos.
-- B) max Z=15x_1+22x_2; 2x_1+x_2<=60, 3x_1+2x_2<=35; x>=0. **[crédito parcial 50%]** Crédito parcial (15/30): la función objetivo es correcta, pero transpuse los coeficientes de la matriz tecnológica A (mezclaste filas por columnas).
+- B) max Z=15x_1+22x_2; 2x_1+x_2<=60, 3x_1+2x_2<=35; x>=0. **[crédito parcial 50%]** Crédito parcial (15/30): La función objetivo es correcta. Intercambiaste las filas y las columnas de la matriz tecnológica A.
 - C) min Z=15x_1+22x_2; 2x_1+3x_2>=60, x_1+2x_2>=35; x>=0. **[sin crédito]** 0/30: se maximiza ganancia y los recursos disponibles imponen <=, no >=.
 - D) max Z=22x_1+15x_2; 2x_1+3x_2<=60, x_1+2x_2<=35; x>=0. El producto 1 recibe así el aporte de $22. **[sin crédito]** Se intercambiaron las utilidades de las dos placas.
 

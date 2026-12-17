@@ -30,7 +30,7 @@
                 "id": "b",
                 "texto": "max Z=15x_1+22x_2; 2x_1+x_2<=60, 3x_1+2x_2<=35; x>=0.",
                 "credito": 0.5,
-                "feedback": "Crédito parcial (15/30): la función objetivo es correcta, pero transpuse los coeficientes de la matriz tecnológica A (mezclaste filas por columnas).",
+                "feedback": "Crédito parcial (15/30): La función objetivo es correcta. Intercambiaste las filas y las columnas de la matriz tecnológica A.",
                 "errorId": "O1.modelo-recursos"
               },
               {

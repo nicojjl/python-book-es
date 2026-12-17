@@ -323,6 +323,28 @@
       expandedNodes.add("opt-o0");
       setPrevNext({ id: welcomeId, title: "Bienvenida y temario" }, classChain[1] || null);
       PyBook.optO0Diagnostic.render(catalog);
+    } else if (routeId === "opt-glosario" && catalog) {
+      pageTitle = "Glosario de Optimización";
+      setPrevNext(null, null);
+      PyBook.setSafeHtml(els.article, html`
+        <article class="opt-lesson-shell">
+          <header class="opt-lesson-header">
+            <h1>${pageTitle}</h1>
+            <p><a href="#${welcomeId}">Volver al temario</a></p>
+          </header>
+          <section class="opt-meta-card opt-block">
+            <h2>Notación</h2>
+            <p>En las fórmulas, ⟦x_1⟧ identifica una variable por su índice y ⟦x_1 ≤ 10⟧ expresa un límite inclusivo.
+            La flecha → indica el sentido de un arco o el orden de un paso.</p>
+            <p>En Python se escriben <code data-opt-python>x_1</code> y <code data-opt-python>&lt;=</code>.</p>
+            <h2>Términos en español e inglés</h2>
+            <dl>${catalog.glossary.map((entry) => html`
+              <dt><strong>${entry.term}</strong> · <span lang="en">${entry.english}</span></dt>
+              <dd>${entry.definition} <a href="#${entry.lessonId}" aria-label="Ver en ${entry.lessonId.slice(4).toUpperCase()}">Ver clase</a></dd>
+            `)}</dl>
+          </section>
+        </article>
+      `);
     } else if (routeId === welcomeId && catalog) {
       pageTitle = "Optimización · Bienvenida y temario";
       setPrevNext(null, classChain[1] || null);

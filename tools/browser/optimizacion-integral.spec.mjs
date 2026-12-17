@@ -442,3 +442,15 @@ async function observar(page, id) {
   await expect(observation).toBeFocused();
   await expect(card.getByRole("textbox", { name: "Mi explicación" })).toBeVisible();
 }
+
+test("El glosario se abre desde una clase y distingue Python de MathML", async ({ page }) => {
+  await page.goto("/#opt-o5-1");
+  await page.getByRole("link", { name: "Glosario de Optimización" }).click();
+  await expect(page.getByRole("heading", { name: "Glosario de Optimización" })).toBeVisible();
+  await expect(page.getByText("Incumbent", { exact: true })).toBeVisible();
+  await expect(page.locator("article").locator("math msub").first()).toBeVisible();
+  await expect(page.locator("code[data-opt-python]").first()).toHaveText("x_1");
+  await expect(page.locator("code[data-opt-python] math")).toHaveCount(0);
+  await page.getByRole("link", { name: "Ver en O10-1" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("O10-1");
+});

@@ -488,6 +488,7 @@
             ${officialTags}
           </div>
           <h1>${lesson.title}</h1>
+          <p><a href="#opt-glosario">Glosario de Optimización</a></p>
           ${lesson.alignment ? html`<p class="opt-lead"><strong>Objetivo</strong> ${lesson.objetivoVerificable}</p>` : ""}
           ${pilot ? "" : html`<p class="opt-prereq-inline">
             <strong>Prerrequisitos:</strong> ${(lesson.prerrequisitos || []).join(" · ") || "Ninguno"}

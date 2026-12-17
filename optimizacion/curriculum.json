@@ -1,4 +1,36 @@
 {
+  "glossary": [
+    {
+      "term": "Incumbente",
+      "english": "Incumbent",
+      "definition": "Mejor solución entera factible encontrada hasta el momento. Su valor da una cota inferior en maximización y una superior en minimización.",
+      "lessonId": "opt-o5-1"
+    },
+    {
+      "term": "Holgura",
+      "english": "Slack",
+      "definition": "Capacidad sin utilizar en una restricción ⟦a^Tx ≤ b⟧. Su valor es ⟦b - a^Tx⟧ y vale cero si la restricción está activa.",
+      "lessonId": "opt-o3-1"
+    },
+    {
+      "term": "Cota",
+      "english": "Bound",
+      "definition": "Límite garantizado para el valor óptimo. En maximización, la relajación continua da una cota superior y una solución entera factible da una cota inferior.",
+      "lessonId": "opt-o5-1"
+    },
+    {
+      "term": "Relajación",
+      "english": "Relaxation",
+      "definition": "Modelo obtenido al retirar o debilitar restricciones. Por ejemplo, reemplazar la exigencia de integralidad por un dominio continuo amplía el conjunto factible.",
+      "lessonId": "opt-o4-1"
+    },
+    {
+      "term": "Subciclo",
+      "english": "Subtour",
+      "definition": "Ciclo cerrado que visita solo una parte de los nodos. Las restricciones de grado del problema del viajante pueden admitir varios subciclos separados.",
+      "lessonId": "opt-o10-1"
+    }
+  ],
   "schemaVersion": "1.0.0",
   "course": {
     "code": "INF30625",
