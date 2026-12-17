@@ -921,6 +921,11 @@
             "explanation": {
               "prompt": "¿Por qué conservas una de las filas originales?",
               "answer": "Con ella puedes revertir la operación y recuperar la otra ecuación."
+            },
+            "contrast": {
+              "stage": "guided",
+              "question": "¿Por qué cambia el segundo flujo aunque se conserven los coeficientes?",
+              "answer": "Al cambiar los totales a once y diez, restar media primera fila deja 4,5 en vez de tres. La misma división por 1,5 da tres en vez de dos."
             }
           },
           "lessonPilot": {
@@ -1102,6 +1107,11 @@
             "explanation": {
               "prompt": "¿Para qué calcular holguras por separado?",
               "answer": "La fila con holgura negativa localiza el enlace donde falla el plan."
+            },
+            "contrast": {
+              "stage": "new",
+              "question": "¿Por qué el mismo reparto cuesta 23 en ambos modelos y solo sirve en uno?",
+              "answer": "Las tarifas no cambian. El segundo enlace agregado consume quince con un máximo de doce; su incumplimiento no altera el costo calculado."
             }
           },
           "lessonPilot": {
@@ -1301,6 +1311,11 @@
             "explanation": {
               "prompt": "¿Por qué escribes una fila distinta para prueba?",
               "answer": "Cada fila mide el uso de un recurso y lo compara con su propia disponibilidad."
+            },
+            "contrast": {
+              "stage": "guided",
+              "question": "¿Por qué el aumento de aporte no valida el segundo plan?",
+              "answer": "Aunque el aporte sube de trece a diecisiete, el nuevo plan usa nueve horas y el límite pasó a ocho. La capacidad define admisibilidad antes del objetivo."
             }
           },
           "lessonPilot": {
@@ -1509,6 +1524,11 @@
             "explanation": {
               "prompt": "¿Por qué el saldo final no prueba factibilidad?",
               "answer": "Cada turno exige su propia reserva y el siguiente puede ocultar un déficit previo."
+            },
+            "contrast": {
+              "stage": "guided",
+              "question": "¿Por qué una sola unidad de demanda adicional cambia ambos saldos?",
+              "answer": "El déficit del primer turno se convierte en inventario inicial del segundo. Las cargas no cambian, por lo que ninguno recupera la unidad perdida."
             }
           },
           "lessonPilot": {
@@ -1695,6 +1715,11 @@
             "explanation": {
               "prompt": "¿Por qué empezar por factibilidad?",
               "answer": "Un objetivo atractivo no puede compensar la violación de un requisito obligatorio."
+            },
+            "contrast": {
+              "stage": "guided",
+              "question": "¿Por qué el plan de aporte veinticinco se descarta?",
+              "answer": "Usa diez unidades con un máximo de nueve. El otro plan usa siete y respeta la capacidad, aunque su aporte sea dieciocho."
             }
           },
           "lessonPilot": {
@@ -1888,6 +1913,11 @@
             "explanation": {
               "prompt": "¿Por qué el cruce de dos fronteras puede descartarse?",
               "answer": "Porque una tercera restricción puede violarse aunque ambas fronteras se cumplan."
+            },
+            "contrast": {
+              "stage": "guided",
+              "question": "¿Por qué se recalculan los vértices después de ampliar las capacidades?",
+              "answer": "Los coeficientes de las rectas siguen iguales, pero sus interceptos se mueven. El cruce pasa de (3,2) a (3,3) y el máximo de 18 a 21."
             }
           },
           "miniLab": true,
@@ -2075,6 +2105,11 @@
             "explanation": {
               "prompt": "¿Por qué un punto interior de la arista empata con los extremos?",
               "answer": "La función objetivo es lineal y una combinación convexa de valores iguales conserva el valor."
+            },
+            "contrast": {
+              "stage": "guided",
+              "question": "¿Por qué cambian los valores óptimos y se conserva el empate?",
+              "answer": "El objetivo suma las mismas cantidades que la restricción. En cada caso toda la arista de saturación alcanza la nueva capacidad total."
             }
           },
           "prerrequisitos": [
@@ -2217,6 +2252,11 @@
             "explanation": {
               "prompt": "¿Por qué la región no acotada no impide un mínimo?",
               "answer": "Alejarse en cualquier dirección no negativa aumenta el costo y el punto propuesto alcanza la cota inferior."
+            },
+            "contrast": {
+              "stage": "new",
+              "question": "¿Por qué cambiar solo de minimizar a maximizar elimina el óptimo finito?",
+              "answer": "Minimizar con costos positivos favorece el borde de demanda mínima. Al maximizar, aumentar x₁ sin límite mejora el aporte indefinidamente."
             }
           },
           "prerrequisitos": [
@@ -2416,6 +2456,11 @@
             "explanation": {
               "prompt": "¿Por qué se elige la menor razón positiva de este caso?",
               "answer": "Aumentar más x_1 haría negativa la primera holgura, aunque la segunda todavía admitiera aumento."
+            },
+            "contrast": {
+              "stage": "new",
+              "question": "¿Por qué en el segundo tableau se agotan dos holguras con un pivote?",
+              "answer": "Las dos razones son cuatro. El mismo aumento de la entrante alcanza ambos límites simultáneamente."
             }
           },
           "miniLab": true,
@@ -2593,6 +2638,11 @@
             "explanation": {
               "prompt": "¿Qué evidencia permite detener el Simplex?",
               "answer": "Los costos reducidos no permiten mejorar desde una base factible. En este ejemplo, una cota alcanzada ofrece una segunda certificación."
+            },
+            "contrast": {
+              "stage": "new",
+              "question": "¿Por qué el segundo modelo no puede entrar en la etapa de mejoras?",
+              "answer": "La igualdad exige seis donde otra fila impone cinco. La falta de una base factible precede a cualquier comparación del objetivo."
             }
           },
           "extension": {
@@ -2782,6 +2832,11 @@
             "explanation": {
               "prompt": "¿Por qué la razón unitaria más alta puede conducir a un plan peor?",
               "answer": "Las fracciones sobrantes de presupuesto no compran fracciones de equipo. Otra mezcla puede usar mejor la capacidad total."
+            },
+            "contrast": {
+              "stage": "guided",
+              "question": "¿Por qué el presupuesto extra cambia qué combinaciones enteras puedes comprar?",
+              "answer": "Con diez caben un A y dos B; con once caben dos A y un B. No existe una transición fraccionaria entre esos planes."
             }
           },
           "lessonPilot": {
@@ -2949,6 +3004,11 @@
             "explanation": {
               "prompt": "¿Qué valor de x permite x<=5y cuando la sede está cerrada?",
               "answer": "Solo x=0, porque y=0 y x también es no negativo."
+            },
+            "contrast": {
+              "stage": "guided",
+              "question": "¿Por qué la unidad adicional cuesta cinco después de cubrir siete?",
+              "answer": "A ya opera a su capacidad de cinco y B ya está abierta. B atiende la unidad marginal sin pagar otra apertura."
             }
           },
           "lessonPilot": {
@@ -3210,6 +3270,11 @@
             "explanation": {
               "prompt": "¿Se puede tomar A sin C?",
               "answer": "Sí. La implicación se activa cuando se elige C, no cuando se elige A."
+            },
+            "contrast": {
+              "stage": "guided",
+              "question": "¿Por qué se pasa de A con C a B aun con las mismas reglas?",
+              "answer": "El aporte de A con C baja de siete a seis y el de B sube a seis. Por tanto, B puede igualar la combinación; la factibilidad no decide por sí sola."
             }
           },
           "lessonPilot": {
@@ -3372,6 +3437,11 @@
             "explanation": {
               "prompt": "¿Se puede sustituir la incumbente por la cota relajada?",
               "answer": "Solo un plan entero factible puede ser incumbente; la cota describe lo que aún podría lograrse."
+            },
+            "contrast": {
+              "stage": "guided",
+              "question": "¿Por qué una nueva solución entera autoriza cerrar más alternativas por cota?",
+              "answer": "Un plan mejor sube la incumbente. Cualquier cota superior por debajo del nuevo valor queda descartada; la cota 42 sigue dejando margen."
             }
           },
           "lessonPilot": {
@@ -3521,6 +3591,11 @@
             "explanation": {
               "prompt": "¿Podar por igualdad pierde soluciones?",
               "answer": "Puede descartar otros planes de igual valor. Conserva esas ramas si también debes enumerar todos los óptimos."
+            },
+            "contrast": {
+              "stage": "guided",
+              "question": "¿Por qué una cota inferior menor que la incumbente mantiene abierta una rama?",
+              "answer": "En minimización la rama todavía podría producir un costo menor. Una cota superior o igual al costo conocido no ofrece esa posibilidad."
             }
           },
           "lessonPilot": {
@@ -3723,6 +3798,11 @@
             "explanation": {
               "prompt": "¿Qué diferencia hay entre quitar un valor y fijar una variable?",
               "answer": "Fijar deja un dominio de un solo valor. Quitar un valor puede dejar varias opciones y no autoriza elegir una por conveniencia."
+            },
+            "contrast": {
+              "stage": "guided",
+              "question": "¿Por qué cambian todos los bloques al fijar una sola tarea?",
+              "answer": "La regla de bloques distintos elimina esa elección de las demás. Si otro dominio queda con un único valor, su elección también se propaga."
             }
           },
           "lessonPilot": {
@@ -3928,6 +4008,11 @@
             "explanation": {
               "prompt": "¿Por qué elegir un inicio distinto no asegura que las tareas no se solapen?",
               "answer": "Sus intervalos pueden compartir tiempo aunque comiencen en instantes diferentes."
+            },
+            "contrast": {
+              "stage": "guided",
+              "question": "¿Por qué autorizar a B a empezar en dos adelanta el fin?",
+              "answer": "A termina en el bloque dos si parte en cero. B puede empezar justo allí en el segundo caso y terminar a cinco en vez de seis."
             }
           },
           "lessonPilot": {
@@ -4145,6 +4230,11 @@
             "explanation": {
               "prompt": "¿Por qué basta mover una celda para describir todos los planes?",
               "answer": "Cuando las filas y las columnas se fijan por balance, las otras tres celdas quedan determinadas por la primera."
+            },
+            "contrast": {
+              "stage": "guided",
+              "question": "¿Por qué el costo sube cuando una caja de oferta cambia de bodega?",
+              "answer": "La primera bodega puede enviar una caja adicional al destino que atiende con tarifa cinco, desplazando un envío de tarifa uno."
             }
           },
           "lessonPilot": {
@@ -4357,6 +4447,11 @@
             "explanation": {
               "prompt": "¿Por qué una oferta total mayor que la demanda es insuficiente para concluir factibilidad?",
               "answer": "El flujo debe llegar a cada destino y puede quedar bloqueado por arcos ausentes o saturados."
+            },
+            "contrast": {
+              "stage": "guided",
+              "question": "¿Por qué un cambio de una unidad en un arco hace viable el plan?",
+              "answer": "T1 tiene un único arco habilitado y requiere cinco. Con capacidad cuatro no hay alternativa; con capacidad cinco alcanza."
             }
           },
           "lessonPilot": {
@@ -4569,6 +4664,11 @@
             "explanation": {
               "prompt": "¿Qué significa que el balance del hub sea cero?",
               "answer": "Que no crea ni consume unidades. El total que entra es igual al que sale."
+            },
+            "contrast": {
+              "stage": "guided",
+              "question": "¿Por qué el costo del hub baja al desviar unidades a A?",
+              "answer": "Mantener la entrada total obliga a reducir lo enviado a B. A cobra dos por unidad frente a cuatro de B."
             }
           },
           "lessonPilot": {
@@ -4767,6 +4867,11 @@
             "explanation": {
               "prompt": "¿Por qué el costo unitario de H suma dos tarifas y su capacidad toma el mínimo de los tramos?",
               "answer": "Cada unidad atraviesa los dos arcos, paga ambos y debe caber en cada uno."
+            },
+            "contrast": {
+              "stage": "guided",
+              "question": "¿Por qué el costo marginal de las dos unidades adicionales es ocho?",
+              "answer": "La ruta indirecta de menor costo sigue saturada en siete. Ambas unidades adicionales deben ir por la ruta directa."
             }
           },
           "lessonPilot": {
@@ -4963,6 +5068,11 @@
             "explanation": {
               "prompt": "¿Cuándo es válida la suma de los mínimos por fila como valor óptimo?",
               "answer": "Es una cota inferior. Se convierte en valor óptimo cuando puede elegirse un conjunto de mínimos en columnas distintas."
+            },
+            "contrast": {
+              "stage": "guided",
+              "question": "¿Por qué bloquear un solo par obliga a mover a dos técnicos?",
+              "answer": "La tarea que queda vacante necesita otro técnico y ese técnico deja libre su tarea anterior. El resto depende de la nueva asignación completa."
             }
           },
           "lessonPilot": {
@@ -5234,6 +5344,11 @@
             "explanation": {
               "prompt": "¿Por qué reservar siempre A al técnico 1 dejó de funcionar?",
               "answer": "El costo de oportunidad cambió al abaratar A para el segundo técnico. Hay que volver a comparar el conjunto completo."
+            },
+            "contrast": {
+              "stage": "guided",
+              "question": "¿Por qué dos asignaciones pueden empatar cuando baja un solo tiempo?",
+              "answer": "Solo mejoran las asignaciones que usan ese par. Dos de ellas terminan con la misma suma mínima de 25."
             }
           },
           "lessonPilot": {
@@ -5383,6 +5498,11 @@
             "explanation": {
               "prompt": "¿Por qué se agregan todos los arcos internos y no solo los del ciclo observado?",
               "answer": "El límite también bloquea un ciclo que use otros arcos dentro del mismo conjunto de nodos."
+            },
+            "contrast": {
+              "stage": "guided",
+              "question": "¿Por qué se puede permitir un arco interno adicional en un grupo de tres?",
+              "answer": "Para visitar tres nodos consecutivos se necesitan dos enlaces internos. El tercero debe salir del grupo para que no cierre sobre sí mismo."
             }
           },
           "lessonPilot": {
@@ -5581,6 +5701,11 @@
             "explanation": {
               "prompt": "¿Es factible como tour el valor de la relajación?",
               "answer": "Solo si la solución resultante tiene un ciclo que visita todas las ciudades. Cubrirlas con dos ciclos separados no satisface el TSP."
+            },
+            "contrast": {
+              "stage": "guided",
+              "question": "¿Por qué baja el costo del tour y la relajación sigue igual?",
+              "answer": "El tour cruza dos veces entre parejas. La asignación relajada puede permanecer en ambos ciclos internos y no utiliza arcos cuyo costo cambió."
             }
           },
           "lessonPilot": {
@@ -5775,6 +5900,11 @@
             "explanation": {
               "prompt": "¿Por qué comprobar el objetivo con el signo original?",
               "answer": "Porque el solver minimiza el negativo de la ganancia y el informe usa la ganancia."
+            },
+            "contrast": {
+              "stage": "guided",
+              "question": "¿Por qué bajar un límite modifica el óptimo sin cambiar las tarifas?",
+              "answer": "La energía disponible recorta la región; la antigua propuesta usa dieciséis y excede catorce. El nuevo cruce reduce la ganancia."
             }
           },
           "lessonPilot": {
@@ -6036,6 +6166,11 @@
             "explanation": {
               "prompt": "¿Por qué dar holguras separadas?",
               "answer": "Una salida válida para su arco puede violar la conservación del nodo."
+            },
+            "contrast": {
+              "stage": "guided",
+              "question": "¿Por qué el mismo costo no demuestra que el nuevo plan es realizable?",
+              "answer": "Las cantidades no se han cambiado y por eso el costo coincide. La capacidad de salida bajó a once y el plan intenta enviar doce."
             }
           },
           "lessonPilot": {
@@ -6258,6 +6393,11 @@
             "explanation": {
               "prompt": "¿Qué supuesto mueve la tarifa marginal?",
               "answer": "La disponibilidad de la sede económica para atender la siguiente unidad."
+            },
+            "contrast": {
+              "stage": "guided",
+              "question": "¿Por qué exigir que B trabaje encarece el mismo nivel de servicio?",
+              "answer": "Cinco unidades pasan de una tarifa de dos a una de tres. Para las mismas treinta unidades se agregan cinco de costo."
             }
           },
           "lessonPilot": {
@@ -6456,6 +6596,11 @@
             "explanation": {
               "prompt": "¿Qué cambió la decisión en el último escenario?",
               "answer": "El mínimo de uso de la ruta cara, que resultó más restrictivo que el máximo de la barata."
+            },
+            "contrast": {
+              "stage": "guided",
+              "question": "¿Por qué una reducción de capacidad de tres encarece el plan en seis?",
+              "answer": "Tres cajas pasan a la ruta que cobra dos unidades más por caja. Se conserva la demanda atendida."
             }
           },
           "lessonPilot": {

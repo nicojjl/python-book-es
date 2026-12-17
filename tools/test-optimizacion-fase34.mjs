@@ -32,3 +32,11 @@ for (const lesson of lessons) {
   assert.notDeepEqual(transfer.verificacion.parametros, full.verificacion.parametros, lesson.id);
 }
 console.log("Las 29 clases declaran una transferencia lejana con cambio estructural.");
+
+
+for (const { id, sequence } of lessons) {
+  const { stage, question, answer } = sequence.contrast;
+  assert.ok(question.endsWith("?") && answer.length > 25, id);
+  assert.notDeepEqual(sequence[stage].verificacion.resultado, sequence.full.verificacion.resultado, id);
+}
+console.log("Contrastes de autoexplicación vinculados a un resultado distinto en cada clase.");

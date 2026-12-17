@@ -334,7 +334,19 @@
               <h3>Caso resuelto paso a paso</h3>
               <p>${sequence.full.statement}</p>
               <p>${sequence.full.prompt}</p>
-              <p><strong>Resultado</strong> ${sequence.full.answer}</p>` : ""}
+              <p><strong>Resultado</strong> ${sequence.full.answer}</p>
+              ${sequence.contrast ? html`
+                <div class="opt-ex-card" data-opt-self-explain>
+                  <h3>Explica y compara</h3>
+                  <p>${sequence.explanation.prompt}</p>
+                  <details><summary>Ver justificación</summary><p>${sequence.explanation.answer}</p></details>
+                  <p><strong>Caso de contraste</strong> ${sequence[sequence.contrast.stage].statement}</p>
+                  <p>${sequence.contrast.question}</p>
+                  <details><summary>Ver comparación</summary>
+                    <p>${sequence[sequence.contrast.stage].answer}</p>
+                    <p>${sequence.contrast.answer}</p>
+                  </details>
+                </div>` : ""}` : ""}
           </section>
         `;
       },
@@ -435,8 +447,8 @@
             <p>${sequence.guided.statement}</p>
             <p>${sequence.guided.prompt}</p>
             <details><summary>Comparar con el paso resuelto</summary><p>${sequence.guided.answer}</p></details>
-            <p>${sequence.explanation.prompt}</p>
-            <details><summary>Comparar con la explicación experta</summary><p>${sequence.explanation.answer}</p></details>
+            ${sequence.contrast ? "" : html`<p>${sequence.explanation.prompt}</p>
+            <details><summary>Comparar con la explicación experta</summary><p>${sequence.explanation.answer}</p></details>`}
           </section>` : ""}
         ${key === "ejerciciosAutonomos" && lesson.miniLab ? html`
           <section class="opt-meta-card opt-block" data-opt-mini-lab>
