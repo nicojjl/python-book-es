@@ -137,6 +137,11 @@
   }
 
   PyBook.optLessonSpecs["opt-o12-1"] = {
+    advancedNote: {
+      title: "El precio de una unidad adicional",
+      paragraphs: ["El costo marginal de la demanda mide cuánto cuesta servir una unidad más. El precio sombra de una capacidad mide el cambio del valor óptimo cuando amplías ese recurso. Ambos requieren verificar que el escenario se mantenga en su rango."],
+      link: { id: "opt-o2-1", label: "Ver dualidad y sensibilidad en O2-1" },
+    },
     introduccion: {
       lead: "La política más barata depende de lo que se exige al operar. Compáralas sobre la misma demanda y mide el costo de mantener una segunda sede activa.",
       sections: [

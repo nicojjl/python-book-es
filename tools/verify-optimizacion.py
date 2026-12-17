@@ -382,7 +382,26 @@ def verify_variants():
     return len(fixtures)
 
 
+def verify_duality():
+    c = [-4, -3]
+    a = [[2, 1], [1, 1]]
+    for b, solution, objective in (
+        ([8, 5], [3, 2], 18), ([5, 5], [0, 5], 15), ([10, 5], [5, 0], 20),
+        ([11, 5], [5, 0], 20), ([8, 4], [4, 0], 16), ([8, 8], [0, 8], 24),
+    ):
+        result = linprog(c, A_ub=a, b_ub=b, method="highs")
+        if not result.success or not equal(result.x.tolist(), solution) or not equal(-result.fun, objective):
+            raise ValueError(f"Dualidad: HiGHS discrepa en el escenario {b}")
+        if b == [8, 5] and not equal((-result.ineqlin.marginals).tolist(), [1, 2]):
+            raise ValueError("Dualidad: difiere el signo o valor de los precios sombra")
+    dual = linprog([8, 5], A_ub=[[-2, -1], [-1, -1]], b_ub=[-4, -3], method="highs")
+    if not dual.success or not equal(dual.x.tolist(), [1, 2]) or not equal(dual.fun, 18):
+        raise ValueError("El certificado dual no coincide")
+    print("Dualidad: seis escenarios y certificado dual comprobados con HiGHS.")
+
+
 def main():
+    verify_duality()
     items = load("ejercicios-bank")["exercises"]
     items += [q for ctrl in load("controles")["controls"] for group in ctrl["versions"].values() for q in group]
     items += [q for version in load("certamen-final")["versions"].values() for q in version["problemas"]]

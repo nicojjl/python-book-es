@@ -485,6 +485,15 @@
             </li>`)}</ol>
             ${spec.nextLesson ? html`<a href="#${spec.nextLesson.id}" class="code-btn opt-primary-btn opt-continue">✓ Marcar completada y continuar →</a>` : ""}
           </section>` : ""}
+        ${key === "ejemploResuelto" && spec.advancedNote ? html`
+          <details class="opt-meta-card opt-block" id="${spec.advancedNote.id || "extension-avanzada"}">
+            <summary>Extensión avanzada · ${spec.advancedNote.title}</summary>
+            ${spec.advancedNote.paragraphs.map((paragraph) => html`<p>${paragraph}</p>`)}
+            ${spec.advancedNote.code ? html`<pre><code class="language-python">${spec.advancedNote.code}</code></pre>` : ""}
+            ${spec.advancedNote.prompt ? html`<p>${spec.advancedNote.prompt}</p>
+              <details><summary>Ver respuesta</summary><p>${spec.advancedNote.answer}</p></details>` : ""}
+            ${spec.advancedNote.link ? html`<a href="#${spec.advancedNote.link.id}">${spec.advancedNote.link.label}</a>` : ""}
+          </details>` : ""}
         ${key === "ejemploResuelto" && spec.computationalPrimer ? html`
           <section class="opt-meta-card opt-block" aria-label="${spec.computationalPrimer.title}">
             <h2>${spec.computationalPrimer.title}</h2>

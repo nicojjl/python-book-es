@@ -402,6 +402,19 @@
   }
 
   PyBook.optLessonSpecs["opt-o2-1"] = {
+    advancedNote: {
+      id: "dualidad",
+      title: "Dualidad y sensibilidad",
+      paragraphs: [
+        "Considera el ejemplo con ⟦Z=4x_1+3x_2⟧, ⟦2x_1+x_2≤8⟧ y ⟦x_1+x_2≤5⟧. Si multiplicas las dos cotas por precios no negativos ⟦u,v⟧ y las sumas, obtienes una cota superior de Z cuando sus coeficientes dominan 4 y 3. El dual minimiza ⟦8u+5v⟧ con ⟦2u+v≥4⟧ y ⟦u+v≥3⟧.",
+        "Los dos productos se fabrican en cantidades positivas en ⟦(3,2)⟧. Igualar los dos lados del dual da ⟦u=1⟧ y ⟦v=2⟧. El plan vale 18 y la cota también vale 18, así que ambos certifican el óptimo. Las holguras complementarias exigen que una fila con holgura positiva tenga precio cero y que un producto positivo tenga su desigualdad dual activa.",
+        "Si solo cambias la primera disponibilidad en Δ, el cruce queda ⟦(3+Δ,2-Δ)⟧. La base se conserva para ⟦-3≤Δ≤2⟧ y el valor cambia en Δ. Si solo modificas la segunda disponibilidad, el cruce queda ⟦(3-Δ,2+2Δ)⟧. El rango es de −1 a 3 y el valor cambia en dos veces Δ. En un extremo puede aparecer degeneración. Los rangos son individuales; para cambios simultáneos debes comprobar ambas coordenadas.",
+        "SciPy minimiza el negativo del objetivo. Por eso el marginal de la primera fila aparece como −1 y el de la segunda como −2. Al invertir el signo recuperas los precios del máximo original. Compara esta idea con el costo marginal de una sede en O12-1.",
+      ],
+      code: "from scipy.optimize import linprog\n\nres = linprog([-4, -3], A_ub=[[2, 1], [1, 1]], b_ub=[8, 5], method='highs')\nassert res.success\nprint(-res.fun)\nprint(-res.ineqlin.marginals)",
+      prompt: "Aumenta la primera capacidad en tres. ¿Sigue valiendo uno su precio sombra para todo el cambio?",
+      answer: "No. El rango termina al aumentar en dos. Con capacidad once se obtiene (5,0) y Z=20. La tercera unidad no mejora el objetivo.",
+    },
     lessonPilot: {"motivation": "Enlace compartido: dos flujos generan 4 y 3 unidades de valor por Mbps. ¿Qué mezcla conviene dentro de dos límites de capacidad?", "error": "El modelo no obliga a consumir cada recurso; una igualdad impuesta sin justificación descartaría planes factibles.", "recap": ["Escribe las dos fronteras", "Selecciona el lado factible con un punto de prueba", "Comprueba cada intersección en todas las cotas", "Evalúa Z en los vértices", "Interpreta las holguras del ganador"], "ticket": [["¿Cuál es el cruce de las dos fronteras?", "(3,2)."], ["¿Qué consumo debe calcularse antes de aceptar (4,1)?", "2(4)+1=9, superior a 8."], ["¿Cuál es la holgura de la segunda fila en (4,0)?", "Una unidad."]]},
     introduccion: {
       lead: "Cada disponibilidad recorta el conjunto de planes. Las rectas de nivel permiten ver en qué vértice la ganancia llega más lejos.",
