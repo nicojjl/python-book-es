@@ -387,6 +387,20 @@ def main():
                     sequences += 1
                 except (KeyError, TypeError, ValueError) as error:
                     errors.append(f"{lesson['code']}/{stage}: {error}")
+    for task in load("encargos")["cases"]:
+        total = task["total"]
+        ca, cb = task["costs"]
+        (amin, amax), (bmin, bmax) = task["bounds"]
+        direct = linear([ca, cb], eq=[[1, 1]], rhs=[total], bounds=task["bounds"],
+                        sense=task["sense"], integer=[1, 1])
+        reduced = linear([ca - cb], bounds=[(max(amin, total - bmax), min(amax, total - bmin))],
+                         sense=task["sense"], integer=[1])
+        recovered = [reduced["x"][0], total - reduced["x"][0]]
+        if not equal(direct["x"], task["reference"]) or not equal(recovered, task["reference"]) or (
+            not equal(direct["z"], task["objective"]) or not equal(reduced["z"] + cb * total, task["objective"])
+        ):
+            errors.append(f"{task['id']}: las dos formulaciones deben recuperar la referencia.")
+    print("Modelado desde cero: 12 casos comprobados con las dos formulaciones.")
     print(f"Variantes paramétricas: {verify_variants()} respuestas comprobadas.")
     print(f"Mini-labs: {verify_minilabs()} casos visibles y adicionales verificados.")
     print(f"Secuencias didácticas: {sequences} ejemplos verificados.")

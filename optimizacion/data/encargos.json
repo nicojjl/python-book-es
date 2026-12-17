@@ -1,0 +1,340 @@
+{
+  "cases": [
+    {
+      "id": "ENC-01",
+      "title": "Guardia de enlaces",
+      "statement": "El campus exige procesar veinte lotes esta noche. El enlace principal admite doce y cuesta dos por lote. El alterno cuesta cinco. El informe menciona que el edificio tiene tres pisos. El encargado pide usar al menos cuatro lotes alternos como comprobación operativa.",
+      "total": 20,
+      "bounds": [
+        [
+          0,
+          12
+        ],
+        [
+          4,
+          20
+        ]
+      ],
+      "costs": [
+        2,
+        5
+      ],
+      "sense": "min",
+      "reference": [
+        12,
+        8
+      ],
+      "objective": 64,
+      "assumption": "La capacidad alterna cubre los lotes restantes; se cobra por lote.",
+      "noise": "Número de pisos."
+    },
+    {
+      "id": "ENC-02",
+      "title": "Bodega entre turnos",
+      "statement": "Un centro debe despachar dieciocho pedidos. El turno diurno cobra tres y admite ocho. El nocturno cobra cinco y admite dieciocho. La jefa usa en su hoja el teléfono de contacto y exige al menos dos pedidos diurnos para comprobar el equipo.",
+      "total": 18,
+      "bounds": [
+        [
+          2,
+          8
+        ],
+        [
+          0,
+          18
+        ]
+      ],
+      "costs": [
+        3,
+        5
+      ],
+      "sense": "min",
+      "reference": [
+        8,
+        10
+      ],
+      "objective": 74,
+      "assumption": "Cada pedido se procesa en un solo turno.",
+      "noise": "Teléfono de contacto."
+    },
+    {
+      "id": "ENC-03",
+      "title": "Ventana de mantenimiento",
+      "statement": "Hay quince intervenciones. El equipo interno puede atender hasta nueve y cuesta dos. El externo cobra cuatro y puede tomar todas, pero el convenio reserva al menos ocho intervenciones para él. El plan incluye el color de las credenciales.",
+      "total": 15,
+      "bounds": [
+        [
+          0,
+          9
+        ],
+        [
+          8,
+          15
+        ]
+      ],
+      "costs": [
+        2,
+        4
+      ],
+      "sense": "min",
+      "reference": [
+        7,
+        8
+      ],
+      "objective": 46,
+      "assumption": "La reserva externa cuenta como trabajo efectivamente realizado.",
+      "noise": "Color de las credenciales."
+    },
+    {
+      "id": "ENC-04",
+      "title": "Telemetría de respaldo",
+      "statement": "Se transmiten veinticuatro archivos de igual tamaño. Por pruebas de redundancia deben ir al menos seis por enlace satelital. La fibra acepta veintiuno y cuesta uno; el satélite cuesta cuatro y admite todos los archivos. En el anexo aparece el peso del gabinete.",
+      "total": 24,
+      "bounds": [
+        [
+          0,
+          21
+        ],
+        [
+          6,
+          24
+        ]
+      ],
+      "costs": [
+        1,
+        4
+      ],
+      "sense": "min",
+      "reference": [
+        18,
+        6
+      ],
+      "objective": 42,
+      "assumption": "Cada archivo se transmite una vez; el costo es por archivo.",
+      "noise": "Peso del gabinete."
+    },
+    {
+      "id": "ENC-05",
+      "title": "Repuestos de terreno",
+      "statement": "Se necesitan diecisiete piezas compatibles de dos centros. El centro norte dispone de diez y cobra seis; el sur dispone de doce y cobra cuatro. Una ficha antigua indica el año de apertura de los centros.",
+      "total": 17,
+      "bounds": [
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "costs": [
+        6,
+        4
+      ],
+      "sense": "min",
+      "reference": [
+        5,
+        12
+      ],
+      "objective": 78,
+      "assumption": "Las piezas se pueden mezclar sin cambiar su compatibilidad.",
+      "noise": "Año de apertura."
+    },
+    {
+      "id": "ENC-06",
+      "title": "Asignación de inspecciones",
+      "statement": "La oficina tiene dieciséis inspecciones. La cuadrilla A aporta siete unidades de cobertura por inspección y realiza a lo sumo seis. La B aporta cuatro y puede atenderlas todas. El contrato requiere al menos tres inspecciones de B. La hoja anota cuántos vehículos están pintados de azul.",
+      "total": 16,
+      "bounds": [
+        [
+          0,
+          6
+        ],
+        [
+          3,
+          16
+        ]
+      ],
+      "costs": [
+        7,
+        4
+      ],
+      "sense": "max",
+      "reference": [
+        6,
+        10
+      ],
+      "objective": 82,
+      "assumption": "La cobertura es aditiva y cada inspección ocupa un solo cupo.",
+      "noise": "Número de vehículos azules."
+    },
+    {
+      "id": "ENC-07",
+      "title": "Prioridad de segundo enlace",
+      "statement": "Debes repartir doce sesiones. La primera red aporta tres unidades de calidad por sesión y puede aceptar todas. La segunda aporta seis y acepta como máximo siete. Se certifica el servicio si la primera recibe al menos cuatro. El registro guarda el código del edificio.",
+      "total": 12,
+      "bounds": [
+        [
+          4,
+          12
+        ],
+        [
+          0,
+          7
+        ]
+      ],
+      "costs": [
+        3,
+        6
+      ],
+      "sense": "max",
+      "reference": [
+        5,
+        7
+      ],
+      "objective": 57,
+      "assumption": "La calidad por sesión es constante en el rango permitido.",
+      "noise": "Código del edificio."
+    },
+    {
+      "id": "ENC-08",
+      "title": "Centro de devoluciones",
+      "statement": "Se deben clasificar catorce devoluciones. El equipo fijo cobra dos por objeto y admite catorce. El móvil cobra cuatro y puede tomar hasta nueve. Por práctica supervisada el móvil debe procesar al menos cinco. El informe menciona el logotipo que va en los embalajes.",
+      "total": 14,
+      "bounds": [
+        [
+          0,
+          14
+        ],
+        [
+          5,
+          9
+        ]
+      ],
+      "costs": [
+        2,
+        4
+      ],
+      "sense": "min",
+      "reference": [
+        9,
+        5
+      ],
+      "objective": 38,
+      "assumption": "La cuota supervisada es un mínimo y ambos equipos son compatibles.",
+      "noise": "Logotipo de embalajes."
+    },
+    {
+      "id": "ENC-09",
+      "title": "Envío entre laboratorios",
+      "statement": "Dos laboratorios necesitan entregar veintidós muestras. La primera ruta admite dieciséis, pero por convenio debe enviar al menos diez. Su costo es cinco por muestra y la segunda cobra dos y admite todas. En la planilla consta la masa del terminal.",
+      "total": 22,
+      "bounds": [
+        [
+          10,
+          16
+        ],
+        [
+          0,
+          22
+        ]
+      ],
+      "costs": [
+        5,
+        2
+      ],
+      "sense": "min",
+      "reference": [
+        10,
+        12
+      ],
+      "objective": 74,
+      "assumption": "Las tarifas por muestra ya incluyen el embalaje.",
+      "noise": "Masa del terminal."
+    },
+    {
+      "id": "ENC-10",
+      "title": "Reserva de equipos",
+      "statement": "Una feria necesita veinte demostraciones. El equipo A aporta ocho unidades de alcance por demostración y puede tomar catorce. El equipo B aporta cinco y el contrato le reserva al menos nueve. La ficha conserva el nombre del patrocinador.",
+      "total": 20,
+      "bounds": [
+        [
+          0,
+          14
+        ],
+        [
+          9,
+          20
+        ]
+      ],
+      "costs": [
+        8,
+        5
+      ],
+      "sense": "max",
+      "reference": [
+        11,
+        9
+      ],
+      "objective": 133,
+      "assumption": "Las métricas de alcance se suman; una demostración va a un solo equipo.",
+      "noise": "Nombre del patrocinador."
+    },
+    {
+      "id": "ENC-11",
+      "title": "Atención de tickets",
+      "statement": "Se asignan trece tickets equivalentes durante una hora. El grupo A cobra cuatro y atiende como máximo nueve. El grupo B cobra dos y atiende como máximo siete. El informe tiene el número de sillas de la oficina.",
+      "total": 13,
+      "bounds": [
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          7
+        ]
+      ],
+      "costs": [
+        4,
+        2
+      ],
+      "sense": "min",
+      "reference": [
+        6,
+        7
+      ],
+      "objective": 38,
+      "assumption": "Los cupos son por hora y no hay que duplicar tickets.",
+      "noise": "Número de sillas."
+    },
+    {
+      "id": "ENC-12",
+      "title": "Baterías de respaldo",
+      "statement": "Una planta requiere dieciocho revisiones. La máquina automatizada da seis unidades de cobertura por inspección y admite hasta once. El equipo manual da tres, pero por garantía debe cubrir al menos ocho. Un anexo trae el año de instalación.",
+      "total": 18,
+      "bounds": [
+        [
+          0,
+          11
+        ],
+        [
+          8,
+          18
+        ]
+      ],
+      "costs": [
+        6,
+        3
+      ],
+      "sense": "max",
+      "reference": [
+        10,
+        8
+      ],
+      "objective": 84,
+      "assumption": "La garantía manual se interpreta como piso de actividad, no como turno separado.",
+      "noise": "Año de instalación."
+    }
+  ]
+}

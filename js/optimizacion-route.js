@@ -150,6 +150,7 @@
             <div class="opt-hero-actions">
               <a href="#opt-o0-diagnostico" class="code-btn opt-primary-btn">Diagnóstico de entrada (sin nota)</a>
               <a href="#opt-certamen-final" class="code-btn">Simulacro final 90 min (práctica)</a>
+              <a href="#opt-encargos" class="code-btn">Modelado desde cero</a>
               <a href="#${allLessons[0]?.id || "opt-o0-1"}" class="code-btn">Comenzar con ${allLessons[0]?.code || "O0-1"} →</a>
               <button type="button" class="code-btn" id="opt-expand-all-btn">Expandir temario</button>
               <button type="button" class="code-btn" id="opt-collapse-all-btn">Colapsar temario</button>
@@ -329,6 +330,11 @@
       expandedNodes.add("opt-o0");
       setPrevNext({ id: welcomeId, title: "Bienvenida y temario" }, classChain[1] || null);
       PyBook.optO0Diagnostic.render(catalog);
+    } else if (routeId === "opt-encargos" && catalog) {
+      pageTitle = "Modelado desde cero";
+      setPrevNext({ id: welcomeId, title: "Bienvenida y temario" }, null);
+      await PyBook.optProyectos.renderCreation(catalog);
+      if (token !== ctx.activeRenderToken) return true;
     } else if (routeId === "opt-glosario" && catalog) {
       pageTitle = "Glosario de Optimización";
       setPrevNext(null, null);

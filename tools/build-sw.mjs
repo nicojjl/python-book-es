@@ -63,7 +63,8 @@ export function computeSwPayload({ extraHashSalt = "" } = {}) {
     .map((file) => `js/${file}`);
 
   shellSet.add("optimizacion/semiplano.svg");
-  mathAssets.push("optimizacion/semiplano.svg");
+  shellSet.add("optimizacion/data/encargos.json");
+  mathAssets.push("optimizacion/semiplano.svg", "optimizacion/data/encargos.json");
 
   const assetHashes = manifest.assetHashes || {};
   for (const id of manifest.certamenModules || []) {

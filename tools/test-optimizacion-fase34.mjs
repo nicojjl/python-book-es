@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import vm from "node:vm";
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
 const curriculum = read("../optimizacion/curriculum.json");
@@ -40,3 +41,18 @@ for (const { id, sequence } of lessons) {
   assert.notDeepEqual(sequence[stage].verificacion.resultado, sequence.full.verificacion.resultado, id);
 }
 console.log("Contrastes de autoexplicación vinculados a un resultado distinto en cada clase.");
+
+const sandbox = { window: {} };
+vm.runInNewContext(readFileSync(new URL("../js/optimizacion-proyectos.js", import.meta.url), "utf8"), sandbox);
+const { verifyCreation } = sandbox.window.PyBook.optProyectos;
+const { cases } = read("../optimizacion/data/encargos.json");
+assert.equal(cases.length, 12);
+for (const task of cases) {
+  const direct = verifyCreation(task, "directa", task.reference);
+  const reduced = verifyCreation(task, "reducida", [task.reference[0]]);
+  assert.ok(direct.optimal && reduced.optimal, task.id);
+  assert.equal(direct.objective, reduced.objective, task.id);
+  assert.ok(verifyCreation(task, "directa", [0, 0]).error, task.id);
+  assert.ok(verifyCreation(task, "reducida", [0.5]).error, task.id);
+}
+console.log("Los 12 encargos aceptan ambos formatos y rechazan cantidades inválidas.");

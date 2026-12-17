@@ -3,6 +3,104 @@
 
   const PyBook = (window.PyBook = window.PyBook || {});
 
+  const creationRubric = [
+    ["Decisiones y dominios", "Omite decisiones", "Nombra cantidades sin dominio", "Declara variables enteras y unidad", "Justifica el dominio y prueba la representación alternativa"],
+    ["Balance y capacidades", "Omite restricciones", "Menciona la demanda sin capacidad", "Escribe demanda exacta y ambas capacidades", "Comprueba los límites de ambas opciones con el plan"],
+    ["Objetivo y verificación", "Omite el objetivo", "Calcula sin declarar el sentido", "Declara el sentido y reproduce el total", "Certifica el óptimo mediante costo marginal o comparación de extremos"],
+    ["Supuestos y datos", "Copia los datos sin distinguirlos", "Menciona un supuesto impreciso", "Declara un supuesto de operación y el dato superfluo", "Explica cómo cambiaría el modelo si falla el supuesto"],
+  ];
+
+  function verifyCreation(task, representation, values) {
+    if (!["directa", "reducida"].includes(representation) ||
+        values.length !== (representation === "directa" ? 2 : 1) ||
+        !values.every(Number.isSafeInteger)) return { error: "Ingresa las cantidades enteras de la formulación seleccionada." };
+    const x = values[0];
+    const y = representation === "directa" ? values[1] : task.total - x;
+    if (x + y !== task.total) return { error: "El total no coincide con la demanda." };
+    if ([x, y].some((value, i) => value < task.bounds[i][0] || value > task.bounds[i][1])) {
+      return { error: "El reparto incumple una capacidad o una cuota mínima." };
+    }
+    const objective = x * task.costs[0] + y * task.costs[1];
+    return { feasible: true, optimal: objective === task.objective, objective, x, y };
+  }
+
+  async function renderCreation(catalog) {
+    const ctx = PyBook._ctx;
+    const { activeRenderToken, els, html } = ctx;
+    const response = await fetch("optimizacion/data/encargos.json").catch(() => null);
+    const { cases } = response?.ok ? await response.json() : {};
+    if (activeRenderToken !== ctx.activeRenderToken) return;
+    PyBook.setSafeHtml(els.article, html`
+      <article class="opt-lesson-shell">
+        <header class="opt-lesson-header">
+          <h1>Modelado desde cero</h1>
+          <p><a href="#${catalog.welcomeId}">Volver al temario</a></p>
+        </header>
+        ${cases ? html`<section class="opt-meta-card opt-block">
+          <label>Encargo
+            <select data-opt-create-case>${cases.map((task) => html`<option value="${task.id}">${task.id} · ${task.title}</option>`)}</select>
+          </label>
+          <div data-opt-create-task></div>
+        </section>` : html`<p role="alert">No se pudieron cargar los encargos. Recarga la página para reintentar.</p>`}
+      </article>
+    `);
+    if (!cases) return;
+    const chooser = els.article.querySelector("[data-opt-create-case]");
+    const host = els.article.querySelector("[data-opt-create-task]");
+
+    function draw() {
+      const task = cases.find(({ id }) => chooser.value === id);
+      PyBook.setSafeHtml(host, html`
+        <h2>${task.title}</h2>
+        <p>${task.statement}</p>
+        <form class="opt-ex-stack">
+          <label>Tu modelo, supuestos y dato que descartaste<textarea name="model" rows="5" required></textarea></label>
+          <label>Formulación para comprobar el reparto<select name="representation">
+            <option value="directa">Dos asignaciones</option><option value="reducida">Una asignación y su complemento</option>
+          </select></label>
+          <label>Cantidad A <input name="a" type="number" step="1" required></label>
+          <label data-opt-create-b>Cantidad B <input name="b" type="number" step="1" required></label>
+          <button class="code-btn opt-primary-btn">Comprobar reparto</button>
+        </form>
+        <p role="status"></p>
+        <details>
+          <summary>Comparar las dos formulaciones y revisar la rúbrica</summary>
+          <p><strong>Dos variables.</strong> Usa x e y enteras con ⟦x+y=${task.total}⟧. Sus dominios son
+            ⟦${task.bounds[0][0]}≤x≤${task.bounds[0][1]}⟧ y ⟦${task.bounds[1][0]}≤y≤${task.bounds[1][1]}⟧.
+            ${task.sense === "min" ? "Minimiza" : "Maximiza"} ⟦${task.costs[0]}x+${task.costs[1]}y⟧.</p>
+          <p><strong>Una variable.</strong> Sustituye ⟦y=${task.total}-x⟧ en los límites y en el objetivo. El rango entero de x es
+            ⟦${Math.max(task.bounds[0][0], task.total - task.bounds[1][1])}≤x≤${Math.min(task.bounds[0][1], task.total - task.bounds[1][0])}⟧.
+            El objetivo reducido es ⟦(${task.costs[0]}-${task.costs[1]})x+${task.costs[1] * task.total}⟧.</p>
+          <p>Reparto óptimo ${task.reference.join(" y ")} · Valor ${task.objective}.</p>
+          <p><strong>Supuesto</strong> ${task.assumption} <strong>Dato superfluo</strong> ${task.noise}</p>
+          <div class="opt-table-wrap"><table class="opt-table">
+            <thead><tr><th scope="col">Criterio</th><th scope="col">0 · Ausente</th><th scope="col">1 · Inicial</th><th scope="col">2 · Logrado</th><th scope="col">3 · Sólido</th></tr></thead>
+            <tbody>${creationRubric.map(([criterion, ...levels]) => html`<tr><th scope="row">${criterion}</th>${levels.map((level) => html`<td>${level}</td>`)}</tr>`)}</tbody>
+          </table></div>
+        </details>
+      `);
+      const form = host.querySelector("form");
+      const controls = form.elements;
+      const representation = controls.namedItem("representation");
+      const second = controls.namedItem("b");
+      representation.addEventListener("change", () => {
+        const reduced = representation.value === "reducida";
+        second.disabled = reduced;
+        second.closest("label").hidden = reduced;
+      });
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const values = [controls.namedItem("a").valueAsNumber];
+        if (!second.disabled) values.push(second.valueAsNumber);
+        const result = verifyCreation(task, representation.value, values);
+        host.querySelector('[role="status"]').textContent = result.error ||
+          `Reparto ${result.x} y ${result.y} · Valor ${result.objective} · ${result.optimal ? "Óptimo verificado" : "Factible; todavía puede mejorar"}. Revisa la formulación escrita con la rúbrica.`;
+      });
+    }
+    chooser.addEventListener("change", draw);
+    draw();
+  }
+
   function ensureProjects() {
     const ctx = PyBook._ctx;
     if (!ctx) return Promise.resolve(null);
@@ -184,7 +282,7 @@
     });
   }
 
-  PyBook.optProyectos = {
+  PyBook.optProyectos = { renderCreation, verifyCreation,
     ensureProjects,
     render: renderProjectPage,
   };
