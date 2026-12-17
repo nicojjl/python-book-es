@@ -1155,6 +1155,144 @@
             "criterion": "declara las unidades y asigna cada coeficiente al recurso y producto correctos",
             "assessment": "C1-A-1"
           },
+          "sequence": {
+            "full": {
+              "statement": "Un lote A consume dos horas y un lote B consume tres. Hay doce horas; sus aportes unitarios son cuatro y cinco.",
+              "prompt": "Define x_A y x_B como cantidades de lotes y evalúa dos lotes A y uno B.",
+              "answer": "Se usan siete horas y quedan cinco. El aporte es trece.",
+              "verificacion": {
+                "metodo": "comprobar_plan",
+                "parametros": {
+                  "a": [
+                    [
+                      2,
+                      3
+                    ]
+                  ],
+                  "b": [
+                    12
+                  ],
+                  "x": [
+                    2,
+                    1
+                  ],
+                  "c": [
+                    4,
+                    5
+                  ]
+                },
+                "resultado": {
+                  "holguras": [
+                    5
+                  ],
+                  "factible": true,
+                  "z": 13
+                }
+              }
+            },
+            "guided": {
+              "statement": "Ahora hay ocho horas. Evalúa tres lotes A y uno B.",
+              "prompt": "Completa el consumo en horas y compáralo con el nuevo tope.",
+              "answer": "Nueve horas: el reparto excede el tope en una.",
+              "verificacion": {
+                "metodo": "comprobar_plan",
+                "parametros": {
+                  "a": [
+                    [
+                      2,
+                      3
+                    ]
+                  ],
+                  "b": [
+                    8
+                  ],
+                  "x": [
+                    3,
+                    1
+                  ],
+                  "c": [
+                    4,
+                    5
+                  ]
+                },
+                "resultado": {
+                  "holguras": [
+                    -1
+                  ],
+                  "factible": false,
+                  "z": 17
+                }
+              }
+            },
+            "new": {
+              "statement": "Además de doce horas de montaje, hay seis horas de prueba. Cada lote A requiere una hora de prueba y cada B, dos.",
+              "prompt": "Audita dos lotes A y tres B en ambas capacidades.",
+              "answer": "Montaje usa trece horas y prueba usa ocho. El reparto viola ambas cotas.",
+              "verificacion": {
+                "metodo": "comprobar_plan",
+                "parametros": {
+                  "a": [
+                    [
+                      2,
+                      3
+                    ],
+                    [
+                      1,
+                      2
+                    ]
+                  ],
+                  "b": [
+                    12,
+                    6
+                  ],
+                  "x": [
+                    2,
+                    3
+                  ],
+                  "c": [
+                    4,
+                    5
+                  ]
+                },
+                "resultado": {
+                  "holguras": [
+                    -1,
+                    -2
+                  ],
+                  "factible": false,
+                  "z": 23
+                }
+              }
+            },
+            "explanation": {
+              "prompt": "¿Por qué escribes una fila distinta para prueba?",
+              "answer": "Cada fila mide el uso de un recurso y lo compara con su propia disponibilidad."
+            }
+          },
+          "lessonPilot": {
+            "errorId": "O1.unidades-incompatibles",
+            "recap": [
+              "Define qué puedes decidir.",
+              "Fija unidades por variable.",
+              "Suma los consumos de cada recurso.",
+              "Aplica los topes.",
+              "Compara aportes de planes factibles."
+            ],
+            "ticket": [
+              [
+                "¿Qué unidad tienen los coeficientes de montaje?",
+                "Horas por lote."
+              ],
+              [
+                "¿Cuántas horas consume (2,1)?",
+                "Siete."
+              ],
+              [
+                "¿Qué límites viola (2,3) con ambos recursos?",
+                "Incumple montaje y prueba a la vez."
+              ]
+            ]
+          },
           "prerrequisitos": [
             "O0-1",
             "O0-2"
@@ -1194,6 +1332,162 @@
             "criterion": "identifica las restricciones que se conservan y escribe el objetivo que los distingue",
             "assessment": "C1-A-4"
           },
+          "sequence": {
+            "full": {
+              "statement": "Inventario inicial de 10, demanda de 8 y 4 en dos turnos, y reserva de 5. Se carga 3 y 4.",
+              "prompt": "Calcula los inventarios al final de ambos turnos.",
+              "answer": "El inventario queda en cinco en cada turno.",
+              "verificacion": {
+                "metodo": "comprobar_plan",
+                "parametros": {
+                  "a": [
+                    [
+                      -1,
+                      0
+                    ],
+                    [
+                      -1,
+                      -1
+                    ]
+                  ],
+                  "b": [
+                    -3,
+                    -7
+                  ],
+                  "x": [
+                    3,
+                    4
+                  ],
+                  "c": [
+                    1,
+                    1
+                  ]
+                },
+                "resultado": {
+                  "holguras": [
+                    0,
+                    0
+                  ],
+                  "factible": true,
+                  "z": 7
+                }
+              }
+            },
+            "guided": {
+              "statement": "La primera demanda sube a nueve. El plan todavía carga tres y cuatro.",
+              "prompt": "Completa el balance del primer turno y decide si la reserva se cumple.",
+              "answer": "Quedan cuatro al final de ambos turnos. Falta una unidad de reserva en ambos.",
+              "verificacion": {
+                "metodo": "comprobar_plan",
+                "parametros": {
+                  "a": [
+                    [
+                      -1,
+                      0
+                    ],
+                    [
+                      -1,
+                      -1
+                    ]
+                  ],
+                  "b": [
+                    -4,
+                    -8
+                  ],
+                  "x": [
+                    3,
+                    4
+                  ],
+                  "c": [
+                    1,
+                    1
+                  ]
+                },
+                "resultado": {
+                  "holguras": [
+                    -1,
+                    -1
+                  ],
+                  "factible": false,
+                  "z": 7
+                }
+              }
+            },
+            "new": {
+              "statement": "Vuelven las demandas de ocho y cuatro. La capacidad de carga del primer turno baja a dos.",
+              "prompt": "Prueba cargar dos al inicio y cinco después. ¿Basta con llegar a la reserva final?",
+              "answer": "El inventario del primer turno es cuatro. El final llega a cinco, pero el plan viola la reserva intermedia.",
+              "verificacion": {
+                "metodo": "comprobar_plan",
+                "parametros": {
+                  "a": [
+                    [
+                      -1,
+                      0
+                    ],
+                    [
+                      -1,
+                      -1
+                    ],
+                    [
+                      1,
+                      0
+                    ]
+                  ],
+                  "b": [
+                    -3,
+                    -7,
+                    2
+                  ],
+                  "x": [
+                    2,
+                    5
+                  ],
+                  "c": [
+                    1,
+                    1
+                  ]
+                },
+                "resultado": {
+                  "holguras": [
+                    -1,
+                    0,
+                    0
+                  ],
+                  "factible": false,
+                  "z": 7
+                }
+              }
+            },
+            "explanation": {
+              "prompt": "¿Por qué el saldo final no prueba factibilidad?",
+              "answer": "Cada turno exige su propia reserva y el siguiente puede ocultar un déficit previo."
+            }
+          },
+          "lessonPilot": {
+            "errorId": "O1.signo-balance",
+            "recap": [
+              "Indexa los turnos.",
+              "Traslada el inventario anterior.",
+              "Suma la carga.",
+              "Resta la demanda.",
+              "Aplica la reserva en cada turno."
+            ],
+            "ticket": [
+              [
+                "¿Por qué se resta la demanda?",
+                "Porque retira unidades del almacén."
+              ],
+              [
+                "¿Qué inventario deja el primer turno del ejemplo?",
+                "Cinco."
+              ],
+              [
+                "¿Qué ocurre si la demanda inicial sube en uno?",
+                "Con la misma carga, ambos saldos bajan a cuatro."
+              ]
+            ]
+          },
           "prerrequisitos": [
             "O1-1"
           ],
@@ -1232,6 +1526,144 @@
             "action": "determina si el plan es factible antes de compararlo",
             "criterion": "comprueba todas las cotas, calcula sus holguras y evita declarar optimalidad a partir de un solo plan",
             "assessment": "C1-A-2"
+          },
+          "sequence": {
+            "full": {
+              "statement": "El puerto puede procesar hasta nueve unidades. Una ruta consume una unidad por caja y la otra dos.",
+              "prompt": "Evalúa (3,2) y calcula la diferencia respecto al máximo.",
+              "answer": "Consume siete y queda una holgura de dos.",
+              "verificacion": {
+                "metodo": "comprobar_plan",
+                "parametros": {
+                  "a": [
+                    [
+                      1,
+                      2
+                    ]
+                  ],
+                  "b": [
+                    9
+                  ],
+                  "x": [
+                    3,
+                    2
+                  ],
+                  "c": [
+                    4,
+                    3
+                  ]
+                },
+                "resultado": {
+                  "holguras": [
+                    2
+                  ],
+                  "factible": true,
+                  "z": 18
+                }
+              }
+            },
+            "guided": {
+              "statement": "El candidato alternativo es (4,3).",
+              "prompt": "Completa el consumo y explica si sirve compararlo por costo.",
+              "answer": "Consume diez. Se descarta aunque su aporte sea 25.",
+              "verificacion": {
+                "metodo": "comprobar_plan",
+                "parametros": {
+                  "a": [
+                    [
+                      1,
+                      2
+                    ]
+                  ],
+                  "b": [
+                    9
+                  ],
+                  "x": [
+                    4,
+                    3
+                  ],
+                  "c": [
+                    4,
+                    3
+                  ]
+                },
+                "resultado": {
+                  "holguras": [
+                    -1
+                  ],
+                  "factible": false,
+                  "z": 25
+                }
+              }
+            },
+            "new": {
+              "statement": "Además se exige enviar cinco cajas como mínimo. Considera el reparto (2,2).",
+              "prompt": "Comprueba el máximo de consumo y el mínimo de cajas.",
+              "answer": "La capacidad alcanza, con holgura tres, pero al pedido le falta una caja.",
+              "verificacion": {
+                "metodo": "comprobar_plan",
+                "parametros": {
+                  "a": [
+                    [
+                      1,
+                      2
+                    ],
+                    [
+                      -1,
+                      -1
+                    ]
+                  ],
+                  "b": [
+                    9,
+                    -5
+                  ],
+                  "x": [
+                    2,
+                    2
+                  ],
+                  "c": [
+                    4,
+                    3
+                  ]
+                },
+                "resultado": {
+                  "holguras": [
+                    3,
+                    -1
+                  ],
+                  "factible": false,
+                  "z": 14
+                }
+              }
+            },
+            "explanation": {
+              "prompt": "¿Por qué empezar por factibilidad?",
+              "answer": "Un objetivo atractivo no puede compensar la violación de un requisito obligatorio."
+            }
+          },
+          "lessonPilot": {
+            "errorId": "O1.holgura-intercambiada",
+            "recap": [
+              "Identifica cada regla obligatoria.",
+              "Evalúa consumos.",
+              "Calcula holguras por fila.",
+              "Descarta planes que fallen una regla.",
+              "Compara los que sobreviven."
+            ],
+            "ticket": [
+              [
+                "¿Qué holgura tiene (3,2)?",
+                "Dos."
+              ],
+              [
+                "¿Cuánto excede la capacidad (4,3)?",
+                "Una unidad."
+              ],
+              [
+                "¿Por qué se descarta (2,2) con pedido mínimo?",
+                "Entrega cuatro y se necesitan cinco."
+              ]
+            ]
           },
           "prerrequisitos": [
             "O1-1"
