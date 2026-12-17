@@ -93,10 +93,82 @@
     },
   ];
 
+  const comparisonCaps = [6, 6.5, 7];
+  const tolerance = 1e-8;
+
+  function relaxCapacity(capacity, lower, upper) {
+    const rows = [[1, 1, capacity], [9, 5, 45], [-1, 0, -lower[0]], [0, -1, -lower[1]]];
+    upper.forEach((hi, i) => {
+      if (Number.isFinite(hi)) rows.push(i ? [0, 1, hi] : [1, 0, hi]);
+    });
+    let best = null;
+    for (const [i, [a, b, limit]] of rows.entries()) {
+      for (const [c, d, next] of rows.slice(i + 1)) {
+        const det = a * d - b * c;
+        if (!det) continue;
+        const x = (limit * d - b * next) / det;
+        const y = (a * next - limit * c) / det;
+        if (rows.some(([p, q, cap]) => p * x + q * y > cap + tolerance)) continue;
+        const bound = 8 * x + 5 * y;
+        if (!best || bound > best.bound + tolerance) best = { point: [x, y], bound };
+      }
+    }
+    return best;
+  }
+
+  function compareTree(capacity, selectNode, selectVariable) {
+    const waiting = [];
+    let solved = 0;
+    let visited = 0;
+    let incumbent = null;
+    let firstVariable = null;
+    let firstIntegerAt = null;
+    const trace = [];
+
+    function add(lower, upper) {
+      solved++;
+      const node = relaxCapacity(capacity, lower, upper);
+      if (node) waiting.push({ ...node, lower, upper });
+    }
+    add([0, 0], [Infinity, Infinity]);
+    while (waiting.length) {
+      const index = selectNode === "bound"
+        ? waiting.reduce((best, node, i) => node.bound > waiting[best].bound + tolerance ? i : best, 0) : 0;
+      const [node] = waiting.splice(index, 1);
+      visited++;
+      if (incumbent === null || node.bound > incumbent + tolerance) {
+        const distances = node.point.map((value) => Math.abs(value - Math.round(value)));
+        const fractional = distances.findIndex((value) => value > tolerance);
+        if (fractional < 0) {
+          incumbent = Math.round(node.bound);
+          firstIntegerAt ??= visited;
+        } else {
+          const branch = selectVariable === "fractional" && distances[1] > distances[0] + tolerance ? 1 : fractional;
+          firstVariable ??= branch + 1;
+          const lowUpper = [...node.upper], highLower = [...node.lower];
+          lowUpper[branch] = Math.min(lowUpper[branch], Math.floor(node.point[branch]));
+          highLower[branch] = Math.max(highLower[branch], Math.ceil(node.point[branch]));
+          add(node.lower, lowUpper);
+          add(highLower, node.upper);
+        }
+      }
+      const upperBound = Math.max(incumbent ?? -Infinity, ...waiting.map(({ bound }) => bound));
+      const gap = incumbent === null ? null : Math.max(0, upperBound - incumbent);
+      trace.push({ visited, solved, incumbent, bound: upperBound, gap });
+    }
+    return { solved, visited, incumbent, firstVariable, firstIntegerAt, trace };
+  }
+
+  PyBook.optBnBComparison = { compareTree, comparisonCaps };
+
   function mountBnBTreeExplorer(root) {
     if (!root) return;
     const { html, raw } = PyBook._ctx;
     let idx = 0;
+    let prediction = "";
+    let capacity = comparisonCaps[0];
+    let compared = false;
+    const number = (value) => value === null ? "—" : new Intl.NumberFormat("es", { maximumFractionDigits: 3 }).format(value);
 
     function nodeCard(id, data, activeId) {
       if (!data) return "";
@@ -111,6 +183,9 @@
 
     function draw() {
       const s = BNB_STEPS[idx];
+      const open = Object.values(s.nodes).filter(({ state }) => state === "open");
+      const incumbent = idx === 0 ? null : idx < BNB_STEPS.length - 1 ? 39 : 40;
+      const ceiling = open.length ? Math.max(...open.map(({ bound }) => Number(bound.replace("<= ", "")))) : incumbent;
       PyBook.setSafeHtml(
         root,
         html`
@@ -128,9 +203,45 @@
               <div class="opt-bnb-level">${nodeCard("N5", s.nodes.N5, s.activeId)}${nodeCard("N6", s.nodes.N6, s.activeId)}</div>
             </div>
             <p class="opt-lp-status" aria-live="polite">${s.note}</p>
+            <p>Nodos explorados: ${idx + 1} · Abiertos: ${open.length} · Brecha absoluta: ${number(incumbent === null ? null : ceiling - incumbent)}</p>
+            <section class="opt-ex-card">
+              <h3>Comparar reglas de ramificación</h3>
+              <form data-bnb-comparison>
+                <label>Capacidad de la primera fila
+                  <select name="capacity">${comparisonCaps.map((cap) => html`<option value="${cap}" ${raw(cap === capacity ? "selected" : "")}>${cap}</option>`)}</select>
+                </label>
+                <label>¿Qué regla crees que encontrará antes un entero y qué variable elegirías?
+                  <input name="prediction" value="${prediction}" required autocomplete="off">
+                </label>
+                <button class="code-btn opt-primary-btn">Observar comparación</button>
+              </form>
+              ${compared ? html`<div class="opt-table-wrap" tabindex="-1" data-bnb-comparison-result>
+                <table class="opt-table">
+                  <caption>Nodos de la búsqueda didáctica. Cada relajación se cuenta al resolverla; solo los nodos factibles entran en la cola.</caption>
+                  <thead><tr><th scope="col">Nodo / variable</th><th scope="col">Primera rama</th><th scope="col">Primer entero</th><th scope="col">Relajaciones</th><th scope="col">Óptimo</th><th scope="col">Brecha final</th></tr></thead>
+                  <tbody>${["fifo", "bound"].flatMap((nodeRule) => ["first", "fractional"].map((variableRule) => {
+                    const run = compareTree(capacity, nodeRule, variableRule);
+                    return html`<tr><th scope="row">${nodeRule === "fifo" ? "Orden de llegada" : "Mejor cota"} /
+                      ${variableRule === "first" ? "Primer índice fraccionario" : "Mayor distancia al entero"}</th>
+                      <td>x_${run.firstVariable}</td><td>${run.firstIntegerAt}</td><td>${run.solved}</td>
+                      <td>${run.incumbent}</td><td>${number(run.trace.at(-1).gap)}</td></tr>`;
+                  }))}</tbody>
+                </table>
+              </div>` : ""}
+            </section>
           </div>
         `
       );
+      const comparison = root.querySelector("[data-bnb-comparison]");
+      comparison?.addEventListener("submit", (event) => {
+        event.preventDefault();
+        prediction = comparison.elements.namedItem("prediction").value.trim();
+        if (!prediction) return;
+        capacity = Number(comparison.elements.namedItem("capacity").value);
+        compared = true;
+        draw();
+        root.querySelector("[data-bnb-comparison-result]")?.focus();
+      });
       root.querySelector("[data-bnb-prev]")?.addEventListener("click", () => {
         if (idx > 0) {
           idx -= 1;

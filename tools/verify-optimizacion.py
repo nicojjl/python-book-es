@@ -397,6 +397,17 @@ def verify_proof_examples():
     print("Demostraciones: contraejemplos de convexidad, vértices y degeneración verificados.")
 
 
+def verify_branch_comparison():
+    script = Path(__file__).with_name("test-optimizacion-fase35.mjs")
+    fixtures = json.loads(subprocess.check_output(["node", str(script), "--fixtures"], encoding="utf-8"))
+    for case in fixtures:
+        result = linear([8, 5], [[1, 1], [9, 5]], [case["cap"], 45],
+                        sense="max", integer=[1, 1])
+        if not equal(result["z"], case["incumbent"]):
+            raise ValueError(f"Ramas y cotas: HiGHS discrepa en {case['cap']}")
+    print(f"Ramificación: {len(fixtures)} estrategias contrastadas con el MILP de HiGHS.")
+
+
 def verify_duality():
     c = [-4, -3]
     a = [[2, 1], [1, 1]]
@@ -420,6 +431,7 @@ def main():
     experiments()
     verify_duality()
     verify_proof_examples()
+    verify_branch_comparison()
     items = load("ejercicios-bank")["exercises"]
     items += [q for ctrl in load("controles")["controls"] for group in ctrl["versions"].values() for q in group]
     items += [q for version in load("certamen-final")["versions"].values() for q in version["problemas"]]
