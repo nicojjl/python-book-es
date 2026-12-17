@@ -83,7 +83,45 @@
       ],
       why: "4*3 + 2*5 = 12 + 10 = 22, y 22 <= 20 evalúa a False.",
     },
+    {
+      id: "estructuras",
+      topic: "Estructuras de datos",
+      reviewId: "opt-o0-2",
+      reviewLabel: "Repasar índices y colecciones (O0-2)",
+      prompt: "7. Estructuras en Python: con filas = [[2, 1], [4, 3]], ¿qué devuelve filas[1][0]?",
+      options: [{ value: "bad", label: "2" }, { value: "bad2", label: "3" }, { value: "ok", label: "4" }],
+      why: "El primer índice elige la segunda fila y el segundo índice toma su primer elemento.",
+    },
   ];
+
+  const diagnosticDomains = {
+    sistemas: "Álgebra lineal", matrices: "Álgebra lineal",
+    inecuaciones: "Geometría", rectas: "Geometría", sumatorias: "Sumas ponderadas",
+    codigo: "Lectura de Python", estructuras: "Estructuras de Python",
+  };
+
+  const diagnosticPractice = {
+    sistemas: ["Resuelve ⟦x+y=7⟧ y ⟦x-y=1⟧ sumando las dos filas.", "⟦(4,3)⟧. Sumar elimina y, y sustituir permite recuperarla."],
+    matrices: ["¿Cuántos componentes produce una matriz de cuatro filas y tres columnas al aplicarla a un vector de tres componentes?", "Cuatro. Cada fila aporta un componente."],
+    inecuaciones: ["Despeja x en ⟦-2x≥8⟧.", "⟦x≤-4⟧. Dividir por un número negativo invierte el orden."],
+    rectas: ["Halla el intercepto vertical de ⟦3x+2y=6⟧.", "⟦(0,3)⟧. En el eje vertical x vale cero."],
+    sumatorias: ["Multiplica y suma por pares las tarifas [2, 4] y las cantidades [3, 2].", "Catorce, porque dos por tres más cuatro por dos da catorce."],
+    codigo: ["Evalúa `sum([3, 5]) > 8`.", "False. El resultado de la suma es igual a ocho."],
+    estructuras: ["Encuentra `costos[0][1]` si `costos = [[8, 6], [4, 9]]`.", "Seis. Toma la primera fila y luego la segunda columna."],
+  };
+
+  const diagnosticKey = PyBook.storage?.KEYS?.OPT_DIAG?.key;
+
+  function schedule(answers) {
+    const failed = DIAG_QUESTIONS.filter(({ id }) => answers[id] !== "ok");
+    const domains = [...new Set(failed.map(({ id }) => diagnosticDomains[id]))];
+    return { domains, minutes: domains.length >= 2 ? failed.length * 6 : 0 };
+  }
+
+  function weeklyPlan() {
+    const answers = PyBook.storage?.get(diagnosticKey, null);
+    return answers && typeof answers === "object" ? schedule(answers) : { minutes: 0 };
+  }
 
   function renderDiagnostic(catalog) {
     const { els, html } = PyBook._ctx;
@@ -103,11 +141,11 @@
             <div class="opt-lesson-badges">
               <span class="opt-badge opt-badge-prep">Diagnóstico formativo · Sin nota</span>
               <span class="opt-tag">Semana 1</span>
-              <span class="opt-tag">6 temas base</span>
+              <span class="opt-tag">5 habilidades · 7 preguntas</span>
             </div>
             <h1>O0 · Diagnóstico breve de prerrequisitos</h1>
             <p class="opt-lead">
-              Comprueba en 3 minutos qué herramientas de álgebra lineal, geometría y Python ya dominas y qué conviene repasar antes de modelar en O1. Este diagnóstico no lleva calificación.
+              Comprueba qué herramientas de álgebra lineal, geometría y Python ya dominas y qué conviene repasar antes de modelar en O1. Este diagnóstico no lleva calificación.
             </p>
           </header>
 
@@ -147,7 +185,15 @@
     resetBtn?.addEventListener("click", () => {
       form?.reset();
       resultBox?.replaceChildren();
+      PyBook.storage?.remove(diagnosticKey);
     });
+
+    const saved = diagnosticKey && PyBook.storage.get(diagnosticKey, null);
+    if (saved && form) {
+      for (const input of form.querySelectorAll("input[type=radio]")) {
+        input.checked = saved[input.name.replace(/^diag-/, "")] === input.value;
+      }
+    }
 
     form?.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -157,18 +203,22 @@
         return { ...q, chosen, ok };
       });
       const weak = rows.filter((r) => !r.ok);
+      const answers = Object.fromEntries(rows.map(({ id, chosen }) => [id, chosen]));
+      const plan = schedule(answers);
+      if (rows.every(({ chosen }) => chosen)) PyBook.storage?.set(diagnosticKey, answers);
       const readyCount = rows.length - weak.length;
 
       PyBook.setSafeHtml(
         resultBox,
         html`
           <section class="callout">
-            <div class="callout-title">Resultado formativo (sin calificación): ${readyCount} de ${rows.length} temas listos</div>
+            <div class="callout-title">Resultado formativo (sin calificación): ${readyCount} de ${rows.length} preguntas correctas</div>
             <p>
               ${weak.length === 0
-                ? "Tienes los 6 prerrequisitos cubiertos. Puedes avanzar directamente a O1-1 o revisar los ejemplos de red en O0-1 y O0-2."
+                ? "Respondiste correctamente las preguntas de las cinco habilidades. Puedes avanzar directamente a O1-1 o revisar los ejemplos de red en O0-1 y O0-2."
                 : `Te conviene reforzar ${weak.length} tema(s) antes de modelar en O1. Usa los enlaces directos de abajo para ir al repaso corto correspondiente.`}
             </p>
+            ${plan.minutes ? html`<p><strong>Semana 1 · Reserva ${plan.minutes} minutos extra</strong> antes de O1-1. Dedica seis minutos a cada repaso pendiente.</p>` : ""}
             <div class="opt-table-wrap">
               <table class="opt-table">
                 <thead>
@@ -184,13 +234,23 @@
                       <tr>
                         <th scope="row">${r.topic}</th>
                         <td>${r.ok ? "Dominado" : r.chosen ? "Conviene repasar" : "Sin responder"}</td>
-                        <td><a href="#${r.reviewId}">${r.reviewLabel}</a>${r.ok ? "" : html` — <span>${r.why}</span>`}</td>
+                        <td>${r.ok ? html`<a href="#${r.reviewId}">${r.reviewLabel}</a>` : html`
+                          <button type="button" class="code-btn" data-opt-micro-link="${r.id}">Repaso de ${r.topic} · 6 min</button>`}</td>
                       </tr>
                     `
                   )}
                 </tbody>
               </table>
             </div>
+            ${weak.map((r) => html`
+              <section id="micro-${r.id}" class="opt-meta-card opt-block" tabindex="-1">
+                <h2>${r.topic} · 6 min</h2>
+                <p>${r.why}</p>
+                <p><strong>Comprueba</strong> ${diagnosticPractice[r.id][0]}</p>
+                <details><summary>Ver solución</summary><p>${diagnosticPractice[r.id][1]}</p></details>
+                <p><a href="#${r.reviewId}">${r.reviewLabel}</a></p>
+              </section>
+            `)}
             <p class="opt-cierre-note">
               <a href="#opt-o0-1" class="code-btn">Ir a O0-1 (Sistemas y matrices)</a>
               <a href="#opt-o0-2" class="code-btn">Ir a O0-2 (Semiplanos, sumatorias y código)</a>
@@ -199,7 +259,13 @@
           </section>
         `
       );
+      for (const link of resultBox.querySelectorAll("[data-opt-micro-link]")) {
+        link.addEventListener("click", () => {
+          resultBox.querySelector(`#micro-${link.dataset.optMicroLink}`)?.focus();
+        });
+      }
     });
+    if (saved) form.requestSubmit();
   }
 
   const O01_ANIMATION = {
@@ -488,5 +554,7 @@
   PyBook.optO0Diagnostic = {
     id: "opt-o0-diagnostico",
     render: renderDiagnostic,
+    schedule,
+    weeklyPlan,
   };
 })();

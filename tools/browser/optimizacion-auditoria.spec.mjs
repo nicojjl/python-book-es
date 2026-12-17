@@ -69,3 +69,21 @@ test("Un control que termina de cargar tarde no tapa la clase abierta", async ({
   });
   await expect(heading).toContainText("O3-1");
 });
+
+test("El diagnóstico enruta a un ejercicio y reserva nivelación semanal", async ({ page }) => {
+  await page.goto("/#opt-o0-diagnostico");
+  const form = page.locator("#opt-o0-diag-form");
+  for (const id of ["sistemas", "inecuaciones", "rectas", "matrices", "sumatorias", "codigo", "estructuras"]) {
+    const value = id === "sistemas" ? "swap" : id === "estructuras" ? "bad" : "ok";
+    await form.locator(`input[name="diag-${id}"][value="${value}"]`).check();
+  }
+  await form.getByRole("button", { name: "Ver recomendación de repaso" }).click();
+  await expect(page.locator("#opt-o0-diag-result")).toContainText("Reserva 12 minutos extra");
+  await page.getByRole("button", { name: "Repaso de Estructuras de datos · 6 min" }).press("Enter");
+  await expect(page.locator("#micro-estructuras")).toBeFocused();
+  await page.locator("#micro-estructuras").getByText("Ver solución").click();
+  await expect(page.locator("#micro-estructuras details p")).toContainText("Seis");
+  await page.goto("/#optimizacion-bienvenida");
+  await expect(page.getByRole("heading", { name: "Semana 1 · Plan de nivelación" })).toBeVisible();
+  await expect(page.getByText("Reserva 12 minutos extra según tu diagnóstico de entrada.")).toBeVisible();
+});

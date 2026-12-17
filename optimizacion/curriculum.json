@@ -4247,7 +4247,7 @@
               "Ordena el vector de costos",
               "Traduce filas a capacidades",
               "Respeta el sentido del objetivo",
-              "Consulta el estado del solver",
+              "Distingue óptimo, factible sin optimalidad certificada, infactible y no acotado.",
               "Verifica el plan con las filas originales"
             ],
             "ticket": [

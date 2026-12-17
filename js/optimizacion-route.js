@@ -63,6 +63,7 @@
     const doneCount = allLessons.filter((l) => doneSet.has(l.id)).length;
     const totalCount = allLessons.length;
     const pct = totalCount ? Math.round((doneCount / totalCount) * 100) : 0;
+    const extra = PyBook.optO0Diagnostic?.weeklyPlan().minutes || 0;
     const formula = catalog.course?.evaluationFormula || {};
 
     const modulesHtml = (catalog.modules || []).map((mod) => {
@@ -155,6 +156,11 @@
             </div>
           </header>
 
+          ${extra ? html`<section class="opt-meta-card opt-block">
+            <h2>Semana 1 · Plan de nivelación</h2>
+            <p>Reserva ${extra} minutos extra según tu diagnóstico de entrada.</p>
+            <a href="#opt-o0-diagnostico">Volver al diagnóstico</a>
+          </section>` : ""}
           <section class="opt-section" aria-labelledby="opt-temario-heading">
             <h2 id="opt-temario-heading">Temario por módulos (O0–O12)</h2>
             <div class="opt-syllabus-grid">
