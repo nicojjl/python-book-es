@@ -37,7 +37,7 @@
     return "Banco del módulo";
   }
 
-  function mountPrepInteractions(root, modExercises, catalog) {
+  function mountPrepInteractions(root, modExercises, catalog, seed) {
     if (!root) return;
     const byId = new Map(modExercises.map((ex) => [ex.id, ex]));
 
@@ -46,7 +46,7 @@
       const ex = byId.get(exId);
       if (!ex) return;
 
-      let hintsShown = 0;
+      let hintsShown = PyBook.optReview?.bankAttempt(ex.id, seed).level || 0;
       const hintBtn = card.querySelector("[data-hint-btn]");
       const hintsBox = card.querySelector("[data-hints-box]");
       const submitBtn = card.querySelector("[data-submit-btn]");
@@ -65,14 +65,14 @@
       }
 
       if (hintBtn && hintsBox) {
-        hintBtn.addEventListener("click", () => {
-          const hints = ex.pistas || [];
-          if (hintsShown < hints.length) hintsShown += 1;
+        const stages = ["Reencuadre", "Siguiente paso", "Paso casi completo"];
+        const hints = ex.pistas || [];
+        const renderHints = () => {
           const visible = hints.slice(0, hintsShown);
           const { html } = PyBook._ctx;
           PyBook.setSafeHtml(
             hintsBox,
-            html`<ol class="opt-prep-hints-list">${visible.map((h) => html`<li>${h}</li>`)}</ol>`
+            html`<ol class="opt-prep-hints-list">${visible.map((h, i) => html`<li><strong>${stages[i]}</strong> · ${h}</li>`)}</ol>`
           );
           hintsBox.hidden = false;
           if (hintsShown >= hints.length) {
@@ -81,11 +81,18 @@
           } else {
             hintBtn.textContent = `Mostrar pista (${hintsShown}/${hints.length})`;
           }
+        };
+        hintBtn.addEventListener("click", () => {
+          hintsShown = Math.min(hints.length, hintsShown + 1);
+          PyBook.optReview?.bankAttempt(ex.id, seed, { level: hintsShown });
+          renderHints();
         });
+        if (hintsShown) renderHints();
       }
 
       if (revealBtn) {
         revealBtn.addEventListener("click", () => {
+          PyBook.optReview?.bankAttempt(ex.id, seed, { level: 3 });
           revealSolution();
           PyBook.announce(`Solución desarrollada mostrada para ${ex.id}`);
         });
@@ -114,12 +121,14 @@
                 ? "Ecuación a revisar"
                 : "Paso a revisar";
 
+          const attempt = PyBook.optReview?.bankAttempt(ex.id, seed, { correct: choice.esCorrecta });
           feedbackBox.className = `opt-prep-feedback ${choice.esCorrecta ? "is-ok" : "is-error"}`;
           PyBook.setSafeHtml(
             feedbackBox,
             html`
               <p><strong>${choice.esCorrecta ? "Respuesta correcta" : "Respuesta incorrecta"}</strong> · <span class="opt-tag">${choice.esCorrecta ? "Verificación" : revLabel}</span></p>
               <p>${choice.diagnostico}</p>
+              ${choice.esCorrecta && attempt?.level >= 3 ? html`<p>Respuesta asistida. La habilidad vuelve al repaso inicial.</p>` : ""}
               ${PyBook.optTemplates.renderRemediation(catalog, choice)}
             `
           );
@@ -281,15 +290,10 @@
               <div class="opt-prep-bank-summary">
                 ${modExercises.map(
                   (ex) => html`
-                    <div class="opt-meta-card" data-bank-item-tipo="${ex.tipo}">
-                      <div class="opt-lesson-badges">
-                        <span class="opt-badge opt-badge-prep">${tipoLabel(ex.tipo)}</span>
-                        <span class="opt-tag">${ex.dificultad}</span>
-                        <span class="opt-tag">${ex.tiempoEstimadoMin} min</span>
-                      </div>
-                      <p><strong>${ex.id}</strong> — ${ex.objetivo}</p>
-                      <p class="opt-prep-meta-note">Rol: ${rolLabel(ex.rolPrep)} · Pistas disponibles: ${(ex.pistas || []).length} · Solución oculta hasta entrega o solicitud.</p>
-                    </div>
+                    <details class="opt-meta-card" data-bank-item-tipo="${ex.tipo}">
+                      <summary>${ex.id} · ${ex.dificultad} · ${ex.tiempoEstimadoMin} min</summary>
+                      ${[errEx, guidedEx, autoEx].includes(ex) ? html`<p>Este ejercicio aparece en la preparación de arriba.</p>` :
+                        renderExerciseBlock(html, ex, rolLabel(ex.rolPrep), options.get(ex.id))}                    </details>
                   `
                 )}
               </div>
@@ -298,7 +302,7 @@
         `
       );
 
-      mountPrepInteractions(els.article, modExercises, catalog);
+      mountPrepInteractions(els.article, modExercises, catalog, seed);
       els.article.querySelector("[data-opt-prep-restart]")?.addEventListener("click", () => draw(true));
     }
     draw();

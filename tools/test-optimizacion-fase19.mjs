@@ -36,7 +36,7 @@ for (const mod of catalog.modules) {
   assert.ok(tipos.has("conceptual") && tipos.has("calculo") && tipos.has("formulacion"), `${mod.code} debe distinguir conceptual, calculo y formulacion`);
   for (const ex of exs) {
     assert.ok(ex.objetivo && ex.dificultad && ex.tiempoEstimadoMin > 0);
-    assert.ok(Array.isArray(ex.pistas) && ex.pistas.length >= 2);
+    assert.equal(ex.pistas.length, 3, ex.id);
     assert.ok(ex.respuesta && ex.solucionDesarrollada);
     assert.ok(Array.isArray(ex.opciones) && ex.opciones.length >= 3);
     assert.ok(ex.opciones.every((o) => ["supuesto", "ecuación", "paso"].includes(o.revisarTipo) && o.diagnostico));
@@ -177,7 +177,7 @@ for (const mod of catalog.modules) {
 
   // Verificar que todas las soluciones están ocultas inicialmente (hidden)
   const solBoxes = out.match(/data-solution-box[^>]*>/g) || [];
-  assert.equal(solBoxes.length, 3, `Deben existir 3 cajas de solución en ${prepId}`);
+  assert.equal(solBoxes.length, bank.exercises.filter(({ moduleCode }) => moduleCode === mod.code).length, prepId);
   assert.ok(solBoxes.every((tag) => tag.includes("hidden")), `Las soluciones en ${prepId} deben iniciar ocultas (hidden)`);
 
   // Verificar enlace previo apunta a la última clase del módulo

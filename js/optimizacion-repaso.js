@@ -56,6 +56,7 @@
       metrics[cohort] = { correct: prev.correct + Number(correct), total: prev.total + 1 };
     }
     return {
+      ...state,
       leitner,
       due: { ...state.due, [unit]: now + INTERVALS[leitner.boxes[unit].box - 1] * DAY },
       last: { ...state.last, [unit]: now },
@@ -63,13 +64,38 @@
     };
   }
 
+  function emptyState() {
+    return { leitner: globalThis.PyBookEval.createLeitnerState([]), due: {}, last: {}, metrics: {} };
+  }
+
+  function bankAttempt(id, seed, update = {}) {
+    const storage = PyBook.storage;
+    const key = storage.KEYS.OPT_REVIEW.key;
+    const state = storage.get(key) || emptyState();
+    const saved = state.bank?.[id];
+    const previous = saved?.seed === seed ? saved : { seed, level: 0 };
+    if (update.level === undefined && update.correct === undefined) return previous;
+    const next = { ...previous };
+    if (update.level !== undefined) next.level = Math.max(previous.level, update.level);
+    let result = state;
+    if (update.correct !== undefined && !previous.graded) {
+      next.graded = true;
+      const unit = id.split("-")[0];
+      const mastery = update.correct && next.level < 3;
+      const leitner = globalThis.PyBookEval.recordLeitnerAnswer(state.leitner, unit, mastery);
+      result = { ...state, leitner,
+        due: { ...state.due, [unit]: Date.now() + INTERVALS[leitner.boxes[unit].box - 1] * DAY } };
+    }
+    storage.set(key, { ...result, bank: { ...state.bank, [id]: next } });
+    return next;
+  }
+
   function mount(catalog, control, root) {
     if (!root || !globalThis.PyBookEval) return;
     const { html } = PyBook._ctx;
     const storage = PyBook.storage;
     const key = storage.KEYS.OPT_REVIEW.key;
-    const newState = () => ({ leitner: globalThis.PyBookEval.createLeitnerState([]), due: {}, last: {}, metrics: {} });
-    let state = storage.get(key) || newState();
+    let state = storage.get(key) || emptyState();
     const session = chooseUnits(catalog, control, state, Date.now());
     let index = 0;
 
@@ -126,5 +152,5 @@
     draw();
   }
 
-  PyBook.optReview = { mount, chooseUnits, record, variant };
+  PyBook.optReview = { mount, chooseUnits, record, variant, bankAttempt };
 })();

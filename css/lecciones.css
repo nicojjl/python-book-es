@@ -2927,6 +2927,15 @@ main:has(.welcome-page) > :is(.chapter-actions, .chapter-pager) { display: none;
   gap: 0.75rem;
   margin-top: 0.75rem;
 }
+
+.opt-prep-bank-summary > details {
+  grid-column: 1 / -1;
+}
+
+.opt-prep-bank-summary > details[open] > summary {
+  margin-block-end: 0.75rem;
+}
+
 .opt-prep-meta-note {
   font-size: 0.85rem;
   color: var(--fg-muted);

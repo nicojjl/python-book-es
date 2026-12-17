@@ -87,3 +87,17 @@ test("El diagnóstico enruta a un ejercicio y reserva nivelación semanal", asyn
   await expect(page.getByRole("heading", { name: "Semana 1 · Plan de nivelación" })).toBeVisible();
   await expect(page.getByText("Reserva 12 minutos extra según tu diagnóstico de entrada.")).toBeVisible();
 });
+
+test("Una respuesta correcta con tres pistas conserva la penalización Leitner", async ({ page }) => {
+  await page.goto("/#opt-o0-prep");
+  const card = page.locator('[data-opt-ex-card="O0-EXT-01"]');
+  await card.locator("xpath=..").getByText("O0-EXT-01 · Intermedia · 6 min").click();
+  for (let count = 0; count < 3; count++) await card.getByRole("button", { name: /Mostrar pista/ }).click();
+  await expect(card.locator("[data-hints-box] li")).toHaveCount(3);
+  await card.getByRole("radio", { name: /Resultado 3$/ }).check();
+  await card.getByRole("button", { name: "Entregar respuesta" }).click();
+  await expect(card.locator("[data-feedback-box]")).toContainText("Respuesta asistida");
+  const review = await page.evaluate(() => JSON.parse(localStorage.getItem("pybook_opt_review_v1")));
+  expect(review.bank["O0-EXT-01"].level).toBe(3);
+  expect(review.leitner.boxes.O0.box).toBe(1);
+});

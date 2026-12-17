@@ -120,8 +120,9 @@
       "tiempoEstimadoMin": 5,
       "enunciado": "Un estudiante grafica la restricción 2x_1 + x_2 <= 6. Traza la recta 2x_1 + x_2 = 6 y sombrea la región donde está el punto (4, 2) argumentando que ambos coeficientes son positivos. ¿Qué debe revisar?",
       "pistas": [
-        "Evalúa el punto de prueba (0, 0) y el punto (4, 2) en el lado izquierdo 2x_1 + x_2.",
-        "Compara el valor obtenido con el lado derecho 6."
+        "Identifica si debes resolver una igualdad o comprobar un punto dado.",
+        "Distingue los datos de cada coordenada antes de sustituir.",
+        "Sustituye la coordenada conocida o elimina la incógnita que tiene coeficientes proporcionales."
       ],
       "opciones": [
         {
@@ -205,8 +206,9 @@
       "tiempoEstimadoMin": 7,
       "enunciado": "Calcula el punto de intersección entre x_1 + x_2 = 5 y 2x_1 - x_2 = 4, y evalúa f(x_1, x_2) = 10x_1 + 6x_2 en dicho punto.",
       "pistas": [
-        "Suma ambas ecuaciones para eliminar x_2 directamente.",
-        "Sustituye x_1 en x_1 + x_2 = 5 y luego evalúa f."
+        "Identifica si debes resolver una igualdad o comprobar un punto dado.",
+        "Distingue los datos de cada coordenada antes de sustituir.",
+        "Sustituye la coordenada conocida o elimina la incógnita que tiene coeficientes proporcionales."
       ],
       "opciones": [
         {
@@ -298,8 +300,9 @@
       "tiempoEstimadoMin": 8,
       "enunciado": "Un enlace telemático de 120 Mbps transporta flujos de video (x_1 Mbps) y telemetría (x_2 Mbps). Por política de calidad, la telemetría debe recibir al menos un tercio del tráfico de video. ¿Qué par de desigualdades representa correctamente ambas condiciones?",
       "pistas": [
-        "La capacidad total del enlace acota la suma x_1 + x_2.",
-        "Que x_2 sea al menos un tercio de x_1 se escribe x_2 >= (1/3) x_1 o 3x_2 - x_1 >= 0."
+        "Identifica si debes resolver una igualdad o comprobar un punto dado.",
+        "Distingue los datos de cada coordenada antes de sustituir.",
+        "Sustituye la coordenada conocida o elimina la incógnita que tiene coeficientes proporcionales."
       ],
       "opciones": [
         {
@@ -392,8 +395,9 @@
       "tiempoEstimadoMin": 6,
       "enunciado": "En un modelo de inventario semanal se escribió: I_t = I_{t-1} + p_t + d_t, donde p_t es producción en cajas y d_t es demanda en pallets. ¿Qué debe corregir primero el estudiante?",
       "pistas": [
-        "La demanda sale del inventario, no entra.",
-        "Verifica además las unidades de p_t y d_t."
+        "Distingue los datos, las decisiones y la condición de factibilidad.",
+        "Escribe las unidades de cada término que vas a sumar o restar.",
+        "Si hay inventario, usa saldo anterior más entradas menos salidas. Para capacidad, resta el consumo al máximo que queda disponible."
       ],
       "opciones": [
         {
@@ -444,8 +448,9 @@
       "tiempoEstimadoMin": 8,
       "enunciado": "Con I_0 = 10, demandas d_1 = 25, d_2 = 20, producciones p_1 = 30, p_2 = 15, costo de producción $4/unidad y costo de mantener inventario al cierre de cada período $1/unidad, calcula I_1, I_2 y el costo total.",
       "pistas": [
-        "Aplica I_t = I_{t-1} + p_t - d_t para t=1 y t=2.",
-        "Suma 4(p_1 + p_2) + 1(I_1 + I_2)."
+        "Distingue los datos, las decisiones y la condición de factibilidad.",
+        "Escribe las unidades de cada término que vas a sumar o restar.",
+        "Si hay inventario, usa saldo anterior más entradas menos salidas. Para capacidad, resta el consumo al máximo que queda disponible."
       ],
       "opciones": [
         {
@@ -532,8 +537,9 @@
       "tiempoEstimadoMin": 12,
       "enunciado": "Una empresa asigna cargas x_i (en vCPU) a servidores i in S, cada uno con capacidad C_i y costo eléctrico c_i por vCPU, para cubrir una demanda total D. ¿Qué diferencia a un modelo COP bien formulado frente a un CSP?",
       "pistas": [
-        "Un CSP solo exige que sum_{i in S} x_i >= D y 0 <= x_i <= C_i.",
-        "Un COP añade una métrica de optimización sobre el conjunto factible."
+        "Distingue los datos, las decisiones y la condición de factibilidad.",
+        "Escribe las unidades de cada término que vas a sumar o restar.",
+        "Si hay inventario, usa saldo anterior más entradas menos salidas. Para capacidad, resta el consumo al máximo que queda disponible."
       ],
       "opciones": [
         {
@@ -584,8 +590,9 @@
       "tiempoEstimadoMin": 6,
       "enunciado": "Al graficar min Z = 3x_1 + 2x_2 sujeto a x_1 + x_2 >= 4, x_1, x_2 >= 0, un estudiante afirma: 'Como la región factible es no acotada hacia arriba y a la derecha, el problema es no acotado y no tiene óptimo'. ¿Qué debe revisar?",
       "pistas": [
-        "Observa los signos de los costos en min Z y la dirección hacia donde crece la región.",
-        "Evalúa Z en los vértices (4, 0) y (0, 4)."
+        "Separa el conjunto factible de la dirección del objetivo.",
+        "Identifica la frontera o el vértice que puede ser óptimo y comprueba las cotas.",
+        "Sustituye el candidato en la suma ponderada del objetivo y conserva el valor que satisface todas las filas."
       ],
       "opciones": [
         {
@@ -674,8 +681,9 @@
       "tiempoEstimadoMin": 10,
       "enunciado": "Maximiza Z = 5x_1 + 4x_2 sujeto a: 2x_1 + x_2 <= 10, x_1 + 2x_2 <= 8, x_1, x_2 >= 0.",
       "pistas": [
-        "Lista los cuatro vértices: (0,0), (5,0), (0,4) y la intersección de ambas rectas.",
-        "Resuelve 2x_1 + x_2 = 10 y x_1 + 2x_2 = 8."
+        "Separa el conjunto factible de la dirección del objetivo.",
+        "Identifica la frontera o el vértice que puede ser óptimo y comprueba las cotas.",
+        "Sustituye el candidato en la suma ponderada del objetivo y conserva el valor que satisface todas las filas."
       ],
       "opciones": [
         {
@@ -770,8 +778,9 @@
       "tiempoEstimadoMin": 12,
       "enunciado": "En max Z = c_1 x_1 + c_2 x_2 sobre el poliedro del ejercicio anterior (2x_1 + x_2 <= 10, x_1 + 2x_2 <= 8, x >= 0), ¿qué valores de (c_1, c_2) producen infinitos óptimos sobre el segmento entre (4, 2) y (5, 0)?",
       "pistas": [
-        "La recta Z = k debe ser paralela a la restricción activa 2x_1 + x_2 = 10.",
-        "Compara la razón c_1 / c_2 con 2 / 1."
+        "Separa el conjunto factible de la dirección del objetivo.",
+        "Identifica la frontera o el vértice que puede ser óptimo y comprueba las cotas.",
+        "Sustituye el candidato en la suma ponderada del objetivo y conserva el valor que satisface todas las filas."
       ],
       "opciones": [
         {
@@ -873,8 +882,9 @@
       "tiempoEstimadoMin": 6,
       "enunciado": "Entra x_1 en una tabla Simplex. La fila básica s_1 tiene b_1=8 y a_{11}=-2; la fila básica s_2 tiene b_2=9 y a_{21}=3. Un estudiante compara -4 con 3 y elige que salga s_1. ¿Qué regla debe aplicar?",
       "pistas": [
-        "¿Qué ocurre con el valor de s_1 cuando x_1 aumenta si su coeficiente en la fila es negativo (-2)?",
-        "La prueba de razón mínima solo considera denominadores estrictamente positivos."
+        "Decide si te piden un pivote, una holgura o una mejora de objetivo.",
+        "Para un pivote, divide cada holgura por su coeficiente positivo de la entrante.",
+        "Usa la menor razón para el avance y sustituye ese avance en la fila cuyo estado necesitas calcular."
       ],
       "opciones": [
         {
@@ -968,8 +978,9 @@
       "tiempoEstimadoMin": 10,
       "enunciado": "Para max Z = 3x_1 + 2x_2 sujeto a 2x_1 + x_2 + s_1 = 8 y x_1 + 2x_2 + s_2 = 8, entra x_1 y sale s_1 (pivote = 2 en fila 1). Tras pivotar, ¿cuál es la solución básica y el valor de Z?",
       "pistas": [
-        "Divide la fila 1 por 2: x_1 + 0.5x_2 + 0.5s_1 = 4.",
-        "Actualiza Z = 3(4) + 2(0) = 12."
+        "Decide si te piden un pivote, una holgura o una mejora de objetivo.",
+        "Para un pivote, divide cada holgura por su coeficiente positivo de la entrante.",
+        "Usa la menor razón para el avance y sustituye ese avance en la fila cuyo estado necesitas calcular."
       ],
       "opciones": [
         {
@@ -1069,8 +1080,9 @@
       "tiempoEstimadoMin": 10,
       "enunciado": "Considera min Z = 4x_1 + 5x_2 sujeto a x_1 + x_2 >= 6, x_1 <= 4, x_1, x_2 >= 0. ¿Cómo se escribe la forma estándar y por qué no basta el origen como base inicial?",
       "pistas": [
-        "Una restricción >= requiere restar una variable de exceso e_1 >= 0.",
-        "Evalúa x_1 = 0, x_2 = 0 en la primera restricción."
+        "Decide si te piden un pivote, una holgura o una mejora de objetivo.",
+        "Para un pivote, divide cada holgura por su coeficiente positivo de la entrante.",
+        "Usa la menor razón para el avance y sustituye ese avance en la fila cuyo estado necesitas calcular."
       ],
       "opciones": [
         {
@@ -1162,8 +1174,9 @@
       "tiempoEstimadoMin": 6,
       "enunciado": "Para modelar 'si se abre la planta y in {0,1}, se pueden producir hasta 50 unidades x >= 0', un estudiante escribe x <= 50 y agrega x >= y. ¿Qué error cometió?",
       "pistas": [
-        "Prueba y = 0 (planta cerrada) y x = 30 en ambas desigualdades.",
-        "¿Cuál debe ser el enlace entre x e y cuando y = 0?"
+        "Distingue cantidades enteras, activación y capacidades disponibles.",
+        "Escribe el costo fijo una vez por sede y aplica la capacidad solo a una sede que abre.",
+        "Si la variable cuenta equipos, conserva el mayor entero cuyo costo total no supone gastar más que el presupuesto."
       ],
       "opciones": [
         {
@@ -1247,8 +1260,9 @@
       "tiempoEstimadoMin": 10,
       "enunciado": "En max Z = 4x_1 + 3x_2 sujeto a 2x_1 + 3x_2 <= 9, 3x_1 + x_2 <= 8, x_1, x_2 in Z_+, el óptimo continuo es (2.14, 1.57) con Z = 13.29. Compara redondear hacia abajo a (2, 1), redondear a (2, 2) y el óptimo entero.",
       "pistas": [
-        "Evalúa (2, 2) en 2x_1 + 3x_2 <= 9.",
-        "Evalúa los puntos enteros factibles (2, 1) y (1, 2)."
+        "Distingue cantidades enteras, activación y capacidades disponibles.",
+        "Escribe el costo fijo una vez por sede y aplica la capacidad solo a una sede que abre.",
+        "Si la variable cuenta equipos, conserva el mayor entero cuyo costo total no supone gastar más que el presupuesto."
       ],
       "opciones": [
         {
@@ -1346,8 +1360,9 @@
       "tiempoEstimadoMin": 12,
       "enunciado": "Sean y_1, y_2, y_3 in {0,1} decisiones de compra de 3 equipos. Modela: (1) comprar a lo más 2 equipos, (2) los equipos 1 y 2 son mutuamente excluyentes, y (3) comprar el equipo 3 implica comprar el equipo 1.",
       "pistas": [
-        "Exclusión mutua entre 1 y 2: y_1 + y_2 <= 1.",
-        "Implicación 'si 3 entonces 1': cuando y_3 = 1 debe forzarse y_1 = 1."
+        "Distingue cantidades enteras, activación y capacidades disponibles.",
+        "Escribe el costo fijo una vez por sede y aplica la capacidad solo a una sede que abre.",
+        "Si la variable cuenta equipos, conserva el mayor entero cuyo costo total no supone gastar más que el presupuesto."
       ],
       "opciones": [
         {
@@ -1469,8 +1484,9 @@
       "tiempoEstimadoMin": 6,
       "enunciado": "En un problema de maximización entera, la incumbente actual es Z_inc = 39. Un nodo abierto N4 tiene relajación lineal factible con x = (4.5, 2) y cota Z_RL = 41.5. Un estudiante poda N4 diciendo '41.5 no es entero'. ¿Por qué está equivocado?",
       "pistas": [
-        "En maximización, la relajación lineal entrega una cota superior del mejor entero en ese subárbol.",
-        "Compara 41.5 contra Z_inc = 39."
+        "Separa la solución factible encontrada y las cotas de las ramas abiertas.",
+        "Determina qué dirección representa una mejora para el objetivo.",
+        "Compara la incumbente con la mejor cota viva. Utiliza la distancia absoluta si se pide la brecha."
       ],
       "opciones": [
         {
@@ -1545,8 +1561,9 @@
       "tiempoEstimadoMin": 10,
       "enunciado": "En un árbol de minimización entera, la incumbente es Z_inc = 24. Los únicos dos nodos restantes en la cola tienen cotas relajadas Z(N5) = 25.2 y Z(N6) = 24.0. ¿Qué ocurre?",
       "pistas": [
-        "En minimización, la relajación lineal entrega una cota inferior del subárbol.",
-        "¿Puede algún descendiente entero de N5 o N6 obtener un costo estrictamente menor que 24?"
+        "Separa la solución factible encontrada y las cotas de las ramas abiertas.",
+        "Determina qué dirección representa una mejora para el objetivo.",
+        "Compara la incumbente con la mejor cota viva. Utiliza la distancia absoluta si se pide la brecha."
       ],
       "opciones": [
         {
@@ -1625,8 +1642,9 @@
       "tiempoEstimadoMin": 8,
       "enunciado": "En el nodo N2, la relajación lineal entrega x = (2, 3.6) para x_1, x_2 in Z_+. ¿Qué dos subproblemas disyuntos se crean al ramificar y por qué no omiten ninguna solución entera?",
       "pistas": [
-        "Usa piso floor(3.6) = 3 y techo ceil(3.6) = 4.",
-        "No hay ningún entero estrictamente entre 3 y 4."
+        "Separa la solución factible encontrada y las cotas de las ramas abiertas.",
+        "Determina qué dirección representa una mejora para el objetivo.",
+        "Compara la incumbente con la mejor cota viva. Utiliza la distancia absoluta si se pide la brecha."
       ],
       "opciones": [
         {
@@ -1698,8 +1716,9 @@
       "tiempoEstimadoMin": 5,
       "enunciado": "Tres salas s_1, s_2, s_3 deben ser distintas (AllDifferent). Sus dominios son D(s_1)={2}, D(s_2)={1, 2} y D(s_3)={1, 2, 3}. Un estudiante fija s_3 = 1 sin propagar y luego dice que s_2 tiene el valor 1 disponible. ¿Qué falló?",
       "pistas": [
-        "Propaga primero el singleton s_1 = 2 sobre s_2 y s_3.",
-        "Observa qué queda en D(s_2) tras fijar s_1 = 2."
+        "Identifica los dominios permitidos y qué actividades no se pueden solapar.",
+        "Convierte cada precedencia en un límite para el inicio de la actividad siguiente.",
+        "El primer inicio permitido se obtiene sumando duración y separación al inicio del predecesor."
       ],
       "opciones": [
         {
@@ -1791,8 +1810,9 @@
       "tiempoEstimadoMin": 10,
       "enunciado": "Dos tareas A (duración 2h) y B (duración 3h) comienzan en t_A, t_B in {0, 1, 2, 3}. B debe iniciar después de que termine A (t_B >= t_A + 2), y B no puede empezar en t_B = 2. ¿Cuál es el makespan mínimo (t_B + 3)?",
       "pistas": [
-        "Prueba t_A = 0: la precedencia da t_B >= 2, pero t_B != 2.",
-        "Evalúa el menor t_B factible."
+        "Identifica los dominios permitidos y qué actividades no se pueden solapar.",
+        "Convierte cada precedencia en un límite para el inicio de la actividad siguiente.",
+        "El primer inicio permitido se obtiene sumando duración y separación al inicio del predecesor."
       ],
       "opciones": [
         {
@@ -1903,8 +1923,9 @@
       "tiempoEstimadoMin": 12,
       "enunciado": "En un laboratorio con 1 impresora 3D, los trabajos J_1 (2h) y J_2 (3h) inician en s_1, s_2 in {0,1,2,3,4}. Ninguno puede solaparse en la impresora y además J_1 != J_2 en el uso simultáneo. ¿Cómo se expresa el no solapamiento en CP?",
       "pistas": [
-        "O bien J_1 termina antes de que empiece J_2, o J_2 termina antes de que empiece J_1.",
-        "Usa una disyunción lógica."
+        "Identifica los dominios permitidos y qué actividades no se pueden solapar.",
+        "Convierte cada precedencia en un límite para el inicio de la actividad siguiente.",
+        "El primer inicio permitido se obtiene sumando duración y separación al inicio del predecesor."
       ],
       "opciones": [
         {
@@ -1985,8 +2006,9 @@
       "tiempoEstimadoMin": 6,
       "enunciado": "Las plantas tienen oferta total de 120 unidades y los clientes demanda total de 95 unidades. Un estudiante escribe sum_j x_ij = S_i para toda planta i y sum_i x_ij = D_j para todo cliente j. ¿Por qué el solver reporta infactibilidad?",
       "pistas": [
-        "Suma todas las igualdades de oferta y compáralas con la suma de las demandas.",
-        "120 != 95."
+        "Distingue oferta del origen, pedido del destino y capacidad de cada enlace.",
+        "Suma entradas o salidas del nodo que se pregunta, sin mezclar dimensiones.",
+        "Para detectar un déficit, resta a la demanda la suma de las capacidades de sus rutas habilitadas."
       ],
       "opciones": [
         {
@@ -2072,8 +2094,9 @@
       "tiempoEstimadoMin": 8,
       "enunciado": "P1 puede enviar hasta 40 unidades y P2 hasta 30. C1 y C2 deben recibir exactamente 35 unidades cada uno. La ruta P1→C2 está cerrada y las otras tres están disponibles. ¿Es factible satisfacer ambas demandas?",
       "pistas": [
-        "Como P1->C2 está prohibida, x_{12} = 0.",
-        "Todo lo de C2 debe venir de P2."
+        "Distingue oferta del origen, pedido del destino y capacidad de cada enlace.",
+        "Suma entradas o salidas del nodo que se pregunta, sin mezclar dimensiones.",
+        "Para detectar un déficit, resta a la demanda la suma de las capacidades de sus rutas habilitadas."
       ],
       "opciones": [
         {
@@ -2172,8 +2195,9 @@
       "tiempoEstimadoMin": 10,
       "enunciado": "En una red de 2 bodegas (S_1=50, S_2=40) y 2 tiendas (D_1=45, D_2=45), el camión entre B1 y T1 tiene capacidad máxima de 30 unidades y la ruta B2->T1 está cerrada. Escribe las cotas de x_{11} y x_{21}.",
       "pistas": [
-        "Capacidad de arco impone cota superior u_{11}.",
-        "Ruta cerrada fija la variable en 0."
+        "Distingue oferta del origen, pedido del destino y capacidad de cada enlace.",
+        "Suma entradas o salidas del nodo que se pregunta, sin mezclar dimensiones.",
+        "Para detectar un déficit, resta a la demanda la suma de las capacidades de sus rutas habilitadas."
       ],
       "opciones": [
         {
@@ -2271,8 +2295,9 @@
       "tiempoEstimadoMin": 5,
       "enunciado": "Un router intermedio R recibe flujos x_{A,R} y x_{B,R} y envía flujos x_{R,C} y x_{R,D}. No genera ni consume tráfico. Un estudiante escribe x_{A,R} + x_{B,R} + x_{R,C} + x_{R,D} = 0. ¿Qué debe corregir?",
       "pistas": [
-        "Las variables de flujo son no negativas.",
-        "El flujo que entra debe ser igual al que sale."
+        "Escribe qué nodos generan, almacenan o solo transfieren flujo.",
+        "Conserva entradas y salidas por nodo. Una caja paga cada tramo que usa.",
+        "Para un hub con inventario, resta primero el cambio de stock y el envío conocido al total de entradas."
       ],
       "opciones": [
         {
@@ -2323,8 +2348,9 @@
       "tiempoEstimadoMin": 9,
       "enunciado": "Se deben enviar 60 Gbps desde O1 hacia D1. El enlace directo O1->D1 cuesta $9/Gbps pero tiene capacidad máxima de 25 Gbps. La ruta por el hub H1 tiene costos O1->H1 = $4/Gbps y H1->D1 = $3/Gbps con capacidad de 80 Gbps. ¿Cómo se envía el tráfico al mínimo costo?",
       "pistas": [
-        "Compara el costo total por Gbps de O1->H1->D1 ($4 + $3) con el directo ($9).",
-        "Verifica la capacidad del camino más barato."
+        "Escribe qué nodos generan, almacenan o solo transfieren flujo.",
+        "Conserva entradas y salidas por nodo. Una caja paga cada tramo que usa.",
+        "Para un hub con inventario, resta primero el cambio de stock y el envío conocido al total de entradas."
       ],
       "opciones": [
         {
@@ -2423,8 +2449,9 @@
       "tiempoEstimadoMin": 12,
       "enunciado": "En una red telemática, O1 genera 50 Mbps, H1 es nodo intermedio con demanda local propia de 10 Mbps (recibe de O1 y envía a D1 y D2), y D1, D2 demandan 20 Mbps cada uno. ¿Qué ecuación de balance corresponde a H1?",
       "pistas": [
-        "H1 consume 10 Mbps localmente: lo que entra a H1 debe cubrir esos 10 Mbps más lo que sale hacia D1 y D2.",
-        "Verifica que la oferta total (50) coincida con las demandas totales (10 + 20 + 20 = 50)."
+        "Escribe qué nodos generan, almacenan o solo transfieren flujo.",
+        "Conserva entradas y salidas por nodo. Una caja paga cada tramo que usa.",
+        "Para un hub con inventario, resta primero el cambio de stock y el envío conocido al total de entradas."
       ],
       "opciones": [
         {
@@ -2530,8 +2557,9 @@
       "tiempoEstimadoMin": 6,
       "enunciado": "Matriz de costos 2x2: Técnico A -> (T1: $10, T2: $18); Técnico B -> (T1: $12, T2: $30). Un estudiante asigna a A su tarea más barata (T1, $10) y deja a B con T2 ($30), obteniendo $40. ¿Qué debe revisar?",
       "pistas": [
-        "Evalúa la asignación cruzada: A->T2 y B->T1.",
-        "La heurística miope por fila ignora el costo de oportunidad del otro técnico."
+        "Usa un par habilitado por tarea; revisa disponibilidad por persona.",
+        "Lee la fila de cada persona y la columna de su trabajo.",
+        "Suma solo los costos de los pares elegidos. Si usas una cota, suma los mínimos por fila por separado."
       ],
       "opciones": [
         {
@@ -2618,8 +2646,9 @@
       "tiempoEstimadoMin": 10,
       "enunciado": "Tres técnicos deben cubrir tres tareas, con una tarea por técnico y un técnico por tarea. Para las tareas 1, 2 y 3, los costos son A=(8, 12, 15), B=(7, X, 11) y C=(14, 10, 9). X indica que B no puede hacer la tarea 2. ¿Qué asignación válida cuesta menos y cuál es su costo total?",
       "pistas": [
-        "Como B no puede hacer la tarea 2, x_{B2} = 0.",
-        "Evalúa las 4 permutaciones válidas sin usar B->2."
+        "Usa un par habilitado por tarea; revisa disponibilidad por persona.",
+        "Lee la fila de cada persona y la columna de su trabajo.",
+        "Suma solo los costos de los pares elegidos. Si usas una cota, suma los mínimos por fila por separado."
       ],
       "opciones": [
         {
@@ -2716,8 +2745,9 @@
       "tiempoEstimadoMin": 12,
       "enunciado": "Hay 4 técnicos (i=1..4) y 3 tareas obligatorias (j=1..3), cada técnico puede tomar a lo más una tarea y cada tarea debe asignarse a exactamente un técnico. ¿Cómo cambian las restricciones?",
       "pistas": [
-        "Un técnico quedará libre.",
-        "Las tareas siguen siendo obligatorias (= 1)."
+        "Usa un par habilitado por tarea; revisa disponibilidad por persona.",
+        "Lee la fila de cada persona y la columna de su trabajo.",
+        "Suma solo los costos de los pares elegidos. Si usas una cota, suma los mínimos por fila por separado."
       ],
       "opciones": [
         {
@@ -2768,8 +2798,9 @@
       "tiempoEstimadoMin": 6,
       "enunciado": "En un TSP de 5 ciudades, el modelo solo incluye sum_j x_{ij} = 1 y sum_i x_{ij} = 1 (con x_{ii} = 0). El solver entrega x_{12}=x_{21}=1 y x_{34}=x_{45}=x_{53}=1. ¿Por qué esta solución cumple el modelo pero no es un recorrido TSP válido?",
       "pistas": [
-        "Dibuja los arcos activos en {1, 2} y en {3, 4, 5}.",
-        "¿Cuántos ciclos disjuntos hay?"
+        "Distingue una asignación de arcos de una vuelta que visita todos los nodos.",
+        "Sigue los sucesores y anota dónde se cierra cada recorrido.",
+        "En un subconjunto propio cuenta sus nodos y resta uno para el límite de arcos internos."
       ],
       "opciones": [
         {
@@ -2820,8 +2851,9 @@
       "tiempoEstimadoMin": 10,
       "enunciado": "En un TSP de cuatro nodos se busca el tour de menor costo. Se conocen dos tours válidos de costos 14 y 12. El óptimo de la relajación de asignación cuesta 11 y consiste en dos subciclos, 1→2→1 y 3→4→3. ¿Qué cotas establecen estos resultados y qué falta para certificar el óptimo?",
       "pistas": [
-        "La relajación sin subciclos es una cota inferior del TSP.",
-        "Un recorrido válido da una cota superior."
+        "Distingue una asignación de arcos de una vuelta que visita todos los nodos.",
+        "Sigue los sucesores y anota dónde se cierra cada recorrido.",
+        "En un subconjunto propio cuenta sus nodos y resta uno para el límite de arcos internos."
       ],
       "opciones": [
         {
@@ -2894,8 +2926,9 @@
       "tiempoEstimadoMin": 10,
       "enunciado": "En un TSP de 6 nodos, la solución relajada contiene el subciclo 2 -> 4 -> 5 -> 2. Escribe la desigualdad de eliminación de subciclos (DFJ) sobre S = {2, 4, 5}.",
       "pistas": [
-        "Un subconjunto S de tamaño |S| = 3 puede tener a lo más |S| - 1 arcos internos.",
-        "Suma todas las variables de arco cuyos extremos pertenecen a S."
+        "Distingue una asignación de arcos de una vuelta que visita todos los nodos.",
+        "Sigue los sucesores y anota dónde se cierra cada recorrido.",
+        "En un subconjunto propio cuenta sus nodos y resta uno para el límite de arcos internos."
       ],
       "opciones": [
         {
@@ -2966,8 +2999,9 @@
       "tiempoEstimadoMin": 6,
       "enunciado": "Un solver MILP se detiene por límite de tiempo de 60s y retorna status='feasible_no_opt' (factible sin optimalidad certificada) con x=(1,0,1) y Z=140. Un estudiante reporta 'Z*=140 es el óptimo global garantizado'. ¿Qué debe revisar?",
       "pistas": [
-        "El solver detuvo Branch & Bound por tiempo antes de cerrar el gap.",
-        "La incumbente 140 es válida, pero ¿qué falta para llamarla óptima?"
+        "Separa la salida del solver de tu propia comprobación.",
+        "Evalúa el candidato con las capacidades, tarifas y signos originales.",
+        "Para los residuos, resta el producto de la fila por el vector de decisión de la capacidad declarada."
       ],
       "opciones": [
         {
@@ -3018,8 +3052,9 @@
       "tiempoEstimadoMin": 8,
       "enunciado": "Un script reporta x = (2, 3) para max Z = 10x_1 + 15x_2 sujeto a x_1 + x_2 <= 5 y 4x_1 + 2x_2 <= 13. Al hacer la verificación independiente a mano, ¿qué resultado obtienes?",
       "pistas": [
-        "Evalúa x=(2,3) en la primera restricción.",
-        "Evalúa x=(2,3) en la segunda restricción: 4(2) + 2(3)."
+        "Separa la salida del solver de tu propia comprobación.",
+        "Evalúa el candidato con las capacidades, tarifas y signos originales.",
+        "Para los residuos, resta el producto de la fila por el vector de decisión de la capacidad declarada."
       ],
       "opciones": [
         {
@@ -3114,8 +3149,9 @@
       "tiempoEstimadoMin": 10,
       "enunciado": "Para pasar 2x_1 + 5x_2 >= 20 y max Z = 3x_1 + 4x_2 a scipy.optimize.linprog (que minimiza c^T x sujeto a A_ub x <= b_ub), ¿qué vectores c, fila de A_ub y b_ub debes ingresar?",
       "pistas": [
-        "Maximizar Z equivale a minimizar -Z.",
-        "Multiplicar >= por -1 invierte la desigualdad a <=."
+        "Separa la salida del solver de tu propia comprobación.",
+        "Evalúa el candidato con las capacidades, tarifas y signos originales.",
+        "Para los residuos, resta el producto de la fila por el vector de decisión de la capacidad declarada."
       ],
       "opciones": [
         {
@@ -3212,8 +3248,9 @@
       "tiempoEstimadoMin": 6,
       "enunciado": "Un cliente indica: 'La bodega se pintó hace 2 años por $500, opera 8h/día y cada envío cuesta $12/unidad con capacidad de 40 unidades'. Un analista incluye los $500 como costo fijo en la función objetivo diaria. ¿Qué debe revisar?",
       "pistas": [
-        "¿Cambian los $500 según la decisión de envío de hoy?",
-        "Distingue costos hundidos/irrelevantes de costos marginales o activables."
+        "Fija un nivel de servicio común antes de comparar dos políticas.",
+        "Identifica quién absorbe el cambio y revisa si se activa un costo fijo.",
+        "Multiplica la cantidad que cambia por la diferencia entre tarifas; incorpora el cargo fijo si cambia la apertura."
       ],
       "opciones": [
         {
@@ -3264,8 +3301,9 @@
       "tiempoEstimadoMin": 12,
       "enunciado": "En el caso de 2 nodos eléctricos (Nodo 1: $20/kW, cap=30 kW; Nodo 2: $35/kW, cap=30 kW) bajo Política A (PL sin redundancia), la demanda sube de D=30 kW a D=40 kW. ¿Cuánto aumenta el costo mínimo y cuál restricción pasa a tener holgura cero?",
       "pistas": [
-        "Con D=30 kW se usa 100% del Nodo 1 ($20*30 = $600).",
-        "Los 10 kW adicionales deben ir al Nodo 2 ($35/kW)."
+        "Fija un nivel de servicio común antes de comparar dos políticas.",
+        "Identifica quién absorbe el cambio y revisa si se activa un costo fijo.",
+        "Multiplica la cantidad que cambia por la diferencia entre tarifas; incorpora el cargo fijo si cambia la apertura."
       ],
       "opciones": [
         {
@@ -3354,8 +3392,9 @@
       "tiempoEstimadoMin": 15,
       "enunciado": "Una clínica debe decidir entre Política A (minimizar costo eléctrico continuo en 2 generadores) y Política B (exigir redundancia N+1 encendiendo ambos generadores con costo fijo de arranque). ¿Cómo justificas el cambio de método en la revisión técnica?",
       "pistas": [
-        "Política A solo tiene flujos continuos x_i >= 0 y costos lineales.",
-        "Política B introduce decisiones de encendido y_i in {0,1} y costos fijos."
+        "Fija un nivel de servicio común antes de comparar dos políticas.",
+        "Identifica quién absorbe el cambio y revisa si se activa un costo fijo.",
+        "Multiplica la cantidad que cambia por la diferencia entre tarifas; incorpora el cargo fijo si cambia la apertura."
       ],
       "opciones": [
         {
@@ -3409,8 +3448,9 @@
         "MAT061"
       ],
       "pistas": [
+        "Identifica si debes resolver una igualdad o comprobar un punto dado.",
         "Resta el segundo flujo antes de dividir por el coeficiente del primero.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión (10 − 4) ÷ 2. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -3482,8 +3522,9 @@
         "INF129"
       ],
       "pistas": [
+        "Identifica si debes resolver una igualdad o comprobar un punto dado.",
         "El índice de la segunda fila es uno y deben sumarse sus dos componentes.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 3 + 7. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -3553,8 +3594,9 @@
       "enunciado": "Un reparto (4,2) usa una red con capacidad doce y consumo 2x₁+x₂. ¿Cuánta capacidad queda?",
       "intercalados": [],
       "pistas": [
+        "Identifica si debes resolver una igualdad o comprobar un punto dado.",
         "Primero pondera cada flujo y luego resta el consumo a la capacidad.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 12 − (2 × 4 + 2). Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -3627,8 +3669,9 @@
         "INF129"
       ],
       "pistas": [
+        "Identifica si debes resolver una igualdad o comprobar un punto dado.",
         "Extrae la columna cero y multiplica cada tarifa por su cantidad.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 4 × 3 + 2 × 5. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -3701,8 +3744,9 @@
         "INF129"
       ],
       "pistas": [
+        "Identifica si debes resolver una igualdad o comprobar un punto dado.",
         "El segundo período tiene índice uno. La holgura compara solo ese consumo con su máximo.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 12 − 10. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -3772,8 +3816,9 @@
       "enunciado": "Una actividad consume dos litros por lote y otra tres. El plan usa cinco y dos lotes. ¿Cuántos litros debe poder suministrar el depósito?",
       "intercalados": [],
       "pistas": [
+        "Distingue los datos, las decisiones y la condición de factibilidad.",
         "Suma las cantidades ponderadas por los coeficientes de consumo.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 2 × 5 + 3 × 2. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -3843,8 +3888,9 @@
       "enunciado": "Un depósito empieza con ocho unidades, recibe seis y entrega nueve. ¿Cuántas unidades quedan al cierre?",
       "intercalados": [],
       "pistas": [
+        "Distingue los datos, las decisiones y la condición de factibilidad.",
         "Las entregas se restan del inventario y las entradas se agregan.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 8 + 6 − 9. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -3914,8 +3960,9 @@
       "enunciado": "Tienes veinticuatro unidades y conservas una reserva de seis. ¿Cuál es la entrega máxima admisible?",
       "intercalados": [],
       "pistas": [
+        "Distingue los datos, las decisiones y la condición de factibilidad.",
         "Separa la reserva obligatoria del inventario que se puede usar.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 24 − 6. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -3987,8 +4034,9 @@
         "O0"
       ],
       "pistas": [
+        "Distingue los datos, las decisiones y la condición de factibilidad.",
         "Usa la holgura de la desigualdad; cada unidad de tipo 2 consume una unidad.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 20 − (2 × 6 + 5). Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -4060,8 +4108,9 @@
         "O0"
       ],
       "pistas": [
+        "Distingue los datos, las decisiones y la condición de factibilidad.",
         "Multiplica por unidad antes de agregar el cargo fijo.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 4 × 6 + 3 × 8 + 10. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -4131,8 +4180,9 @@
       "enunciado": "En una región no negativa, las capacidades son x₁+x₂≤6 y x₁≤4. ¿Qué valor máximo toma 4x₁+2x₂?",
       "intercalados": [],
       "pistas": [
+        "Separa el conjunto factible de la dirección del objetivo.",
         "Conviene ocupar el límite de la decisión con aporte mayor y completar la capacidad restante.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 4 × 4 + 2 × 2. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -4202,8 +4252,9 @@
       "enunciado": "Minimiza ⟦3x_1+5x_2⟧ imponiendo ⟦x_1+x_2=9⟧ y ⟦x_1≤7⟧. ¿Cuál es el costo mínimo?",
       "intercalados": [],
       "pistas": [
+        "Separa el conjunto factible de la dirección del objetivo.",
         "La actividad más barata cubre hasta su tope; la otra cubre lo que falta.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 3 × 7 + 5 × 2. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -4273,8 +4324,9 @@
       "enunciado": "Maximiza ⟦3x_1+3x_2⟧ con ⟦x_1+x_2≤11⟧ y cantidades no negativas. ¿Qué valor comparten todos los óptimos?",
       "intercalados": [],
       "pistas": [
+        "Separa el conjunto factible de la dirección del objetivo.",
         "Las rectas objetivo son paralelas a la frontera de capacidad.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 3 × 11. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -4347,8 +4399,9 @@
         "O1"
       ],
       "pistas": [
+        "Separa el conjunto factible de la dirección del objetivo.",
         "Resuelve el cruce y después aplica la fila de consumo.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 2 × ((7 + 3) ÷ 2) + (7 − 3) ÷ 2. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -4421,8 +4474,9 @@
         "O1"
       ],
       "pistas": [
+        "Separa el conjunto factible de la dirección del objetivo.",
         "La reserva cambia el máximo disponible antes de evaluar el vértice.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 16 − 2 − (3 × 3 + 4). Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -4492,8 +4546,9 @@
       "enunciado": "Dos filas limitan una variable entrante: coeficientes dos y tres, y holguras ocho y quince. ¿Cuánto puede crecer antes del pivote?",
       "intercalados": [],
       "pistas": [
+        "Decide si te piden un pivote, una holgura o una mejora de objetivo.",
         "Compara las razones y usa la que se agota primero.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 8 ÷ 2. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -4563,8 +4618,9 @@
       "enunciado": "Las holguras iniciales son doce y diez. La columna que entra consume tres y dos. Tras el primer pivote, ¿cuánto queda en la segunda holgura?",
       "intercalados": [],
       "pistas": [
+        "Decide si te piden un pivote, una holgura o una mejora de objetivo.",
         "La primera fila limita el avance a cuatro. Sustituye ese avance en la segunda.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 10 − 2 × (12 ÷ 3). Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -4634,8 +4690,9 @@
       "enunciado": "En una tabla de maximización, haces crecer en tres unidades una variable con mejora de cuatro unidades de valor por unidad. Si partes de siete, ¿qué objetivo alcanzas?",
       "intercalados": [],
       "pistas": [
+        "Decide si te piden un pivote, una holgura o una mejora de objetivo.",
         "Agrega la mejora marginal multiplicada por el avance al valor actual.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 7 + 3 × 4. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -4708,8 +4765,9 @@
         "O2"
       ],
       "pistas": [
+        "Decide si te piden un pivote, una holgura o una mejora de objetivo.",
         "Sustituye las coordenadas del nuevo vértice en la fila original.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 9 − (4 + 2 × 0). Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -4782,8 +4840,9 @@
         "O2"
       ],
       "pistas": [
+        "Decide si te piden un pivote, una holgura o una mejora de objetivo.",
         "Elimina x₂ restando las filas. Usa ambas coordenadas para evaluar el objetivo.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 5 × (10 − 7) + 2 × (7 − (10 − 7)). Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -4853,8 +4912,9 @@
       "enunciado": "Un modelo paga cinco por abrir una estación y tres por envío. Si procesa seis unidades y la sede es la única abierta, ¿cuánto cuesta?",
       "intercalados": [],
       "pistas": [
+        "Distingue cantidades enteras, activación y capacidades disponibles.",
         "Cobra la apertura una vez y el costo variable por cada unidad.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 5 + 3 × 6. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -4924,8 +4984,9 @@
       "enunciado": "Una estación cerrada tiene capacidad nominal de nueve. Su flujo se rige por ⟦x≤9y⟧ con y=0. ¿Cuánto puede enviar?",
       "intercalados": [],
       "pistas": [
+        "Distingue cantidades enteras, activación y capacidades disponibles.",
         "El indicador desactiva toda la capacidad de esa estación.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 9 × 0. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -4995,8 +5056,9 @@
       "enunciado": "Cada equipo cuesta cuatro unidades y solo hay diecinueve. ¿Cuál es el mayor número de equipos completos disponibles?",
       "intercalados": [],
       "pistas": [
+        "Distingue cantidades enteras, activación y capacidades disponibles.",
         "Busca el mayor múltiplo de cuatro que cabe en el presupuesto.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión (19 − 3) ÷ 4. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -5069,8 +5131,9 @@
         "O3"
       ],
       "pistas": [
+        "Distingue cantidades enteras, activación y capacidades disponibles.",
         "Evalúa la holgura tras fijar el plan entero, no en el punto relajado.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 9 − 4 × 2. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -5143,8 +5206,9 @@
         "O2"
       ],
       "pistas": [
+        "Distingue cantidades enteras, activación y capacidades disponibles.",
         "Resta la reserva a la suma de las capacidades activadas.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 5 + 7 − 3. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -5214,8 +5278,9 @@
       "enunciado": "Un problema de máximo tiene incumbente de 23 y su única rama abierta una cota de 28. ¿Cuánto podría mejorar como máximo la incumbente?",
       "intercalados": [],
       "pistas": [
+        "Separa la solución factible encontrada y las cotas de las ramas abiertas.",
         "Resta el valor del plan factible de la cota optimista.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 28 − 23. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -5285,8 +5350,9 @@
       "enunciado": "La menor cota de las ramas vivas es diez y la incumbente de minimización es dieciocho. ¿Cuánto separa ambas cifras?",
       "intercalados": [],
       "pistas": [
+        "Separa la solución factible encontrada y las cotas de las ramas abiertas.",
         "Calcula una brecha absoluta, sin dividir por el objetivo.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 18 − 10. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -5356,8 +5422,9 @@
       "enunciado": "Las cotas superiores vivas eran 30 y 27. Se cierra la rama con cota 30 y la incumbente alcanza 26. ¿Qué brecha absoluta queda?",
       "intercalados": [],
       "pistas": [
+        "Separa la solución factible encontrada y las cotas de las ramas abiertas.",
         "Tras la poda usa solo la rama viva.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 27 − 26. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -5430,8 +5497,9 @@
         "O4"
       ],
       "pistas": [
+        "Separa la solución factible encontrada y las cotas de las ramas abiertas.",
         "Audita el punto entero con la fila original, como en una tabla de holguras.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 11 − 4 × 2. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -5504,8 +5572,9 @@
         "O4"
       ],
       "pistas": [
+        "Separa la solución factible encontrada y las cotas de las ramas abiertas.",
         "La cota continua se compara con el valor entero sin redondearla.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 37.5 − 32. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -5575,8 +5644,9 @@
       "enunciado": "Una tarea dura cuatro bloques y comienza en el bloque tres. Otra solo puede empezar una vez que termine. ¿Cuál es su primer inicio posible?",
       "intercalados": [],
       "pistas": [
+        "Identifica los dominios permitidos y qué actividades no se pueden solapar.",
         "El primer instante permitido es el fin de la primera tarea.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 3 + 4. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -5646,8 +5716,9 @@
       "enunciado": "Tres mantenimientos de dos, cuatro y tres bloques se hacen consecutivamente desde cero en la misma máquina. ¿Cuándo termina el último?",
       "intercalados": [],
       "pistas": [
+        "Identifica los dominios permitidos y qué actividades no se pueden solapar.",
         "En una máquina no se superponen las duraciones.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 2 + 4 + 3. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -5717,8 +5788,9 @@
       "enunciado": "Una tarea comienza a las cinco y tarda tres bloques. Su sucesora requiere dos bloques libres adicionales antes de empezar. ¿Cuál es su inicio mínimo?",
       "intercalados": [],
       "pistas": [
+        "Identifica los dominios permitidos y qué actividades no se pueden solapar.",
         "Suma la duración y los bloques obligatorios de separación al inicio de la primera tarea.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 5 + 3 + 2. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -5791,8 +5863,9 @@
         "O4"
       ],
       "pistas": [
+        "Identifica los dominios permitidos y qué actividades no se pueden solapar.",
         "Ante dos reservas separadas, descuenta ambas de la disponibilidad.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 9 − 3 − 2. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -5865,8 +5938,9 @@
         "O4"
       ],
       "pistas": [
+        "Identifica los dominios permitidos y qué actividades no se pueden solapar.",
         "Separa disponibilidad de cobertura. La demanda no atendida es lo que queda tras ambos tramos.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 6 − 4 − 2. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -5936,8 +6010,9 @@
       "enunciado": "Una bodega envía seis cajas a tarifa dos y nueve a tarifa cuatro. ¿Cuál es el costo total de esos envíos?",
       "intercalados": [],
       "pistas": [
+        "Distingue oferta del origen, pedido del destino y capacidad de cada enlace.",
         "Aplica la tarifa de cada arco a las cajas que lo usan.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 6 × 2 + 9 × 4. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -6007,8 +6082,9 @@
       "enunciado": "Una tienda necesita doce cajas y solo puede recibir siete desde su primer origen. ¿Qué mínimo debe recibir desde el otro?",
       "intercalados": [],
       "pistas": [
+        "Distingue oferta del origen, pedido del destino y capacidad de cada enlace.",
         "Conserva la demanda y resta la parte que llega por el arco saturado.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 12 − 7. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -6078,8 +6154,9 @@
       "enunciado": "Dos almacenes ofertan quince y diez cajas. Las tiendas exigen doce y seis. ¿Cuántas cajas pueden quedar sin despachar?",
       "intercalados": [],
       "pistas": [
+        "Distingue oferta del origen, pedido del destino y capacidad de cada enlace.",
         "Resta la demanda total de la oferta total disponible.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 15 + 10 − 12 − 6. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -6152,8 +6229,9 @@
         "O2"
       ],
       "pistas": [
+        "Distingue oferta del origen, pedido del destino y capacidad de cada enlace.",
         "Primero reduce la capacidad por la reserva y luego aplica el balance de envíos.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 14 − 3 − 4. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -6226,8 +6304,9 @@
         "O4"
       ],
       "pistas": [
+        "Distingue oferta del origen, pedido del destino y capacidad de cada enlace.",
         "La ruta apagada no suma a la cota de entrada.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 13 − (5 + 5). Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -6297,8 +6376,9 @@
       "enunciado": "Un router recibe diez unidades de A y cuatro de B. Envía nueve por un arco y el resto por otro. ¿Cuál es el segundo envío?",
       "intercalados": [],
       "pistas": [
+        "Escribe qué nodos generan, almacenan o solo transfieren flujo.",
         "Iguala el total que entra con el total que sale.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 10 + 4 − 9. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -6368,8 +6448,9 @@
       "enunciado": "Una ruta indirecta cobra tres por su entrada y cuatro por su salida. ¿Cuánto cuesta llevar seis unidades por ambos arcos?",
       "intercalados": [],
       "pistas": [
+        "Escribe qué nodos generan, almacenan o solo transfieren flujo.",
         "Cada caja paga ambas tarifas, no solo una.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 6 × (3 + 4). Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -6439,8 +6520,9 @@
       "enunciado": "En el único corredor hacia un destino, las capacidades de entrada y salida son once y ocho. El destino exige diez. ¿Cuál es el déficit mínimo?",
       "intercalados": [],
       "pistas": [
+        "Escribe qué nodos generan, almacenan o solo transfieren flujo.",
         "La capacidad de un corredor en serie viene del tramo más estrecho.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 10 − 8. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -6513,8 +6595,9 @@
         "O7"
       ],
       "pistas": [
+        "Escribe qué nodos generan, almacenan o solo transfieren flujo.",
         "Si hay inventario, el saldo de entradas y salidas de arcos ya no es cero.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 12 − 3 − 4. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -6587,8 +6670,9 @@
         "O7"
       ],
       "pistas": [
+        "Escribe qué nodos generan, almacenan o solo transfieren flujo.",
         "Suma solo arcos activos que cruzan el corte hacia el destino.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 17 − 8 − 6. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -6658,8 +6742,9 @@
       "enunciado": "Una asignación usa los pares (A,1), (B,3) y (C,2), con costos 3, 4 y 8. Calcula el total.",
       "intercalados": [],
       "pistas": [
+        "Usa un par habilitado por tarea; revisa disponibilidad por persona.",
         "Suma cada par usado exactamente una vez.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 3 + 4 + 8. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -6729,8 +6814,9 @@
       "enunciado": "Dos técnicos tienen costos por fila (3,7) y (4,9). Si el primero hace la segunda tarea y el segundo la primera, ¿cuál es el costo?",
       "intercalados": [],
       "pistas": [
+        "Usa un par habilitado por tarea; revisa disponibilidad por persona.",
         "Lee la columna seleccionada de cada fila sin repetir una tarea.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 7 + 4. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -6800,8 +6886,9 @@
       "enunciado": "Un plan inicial cuesta dieciséis. Un intercambio elimina pares de costos cinco y cuatro y agrega pares de dos y tres. ¿Cuánto cuesta ahora?",
       "intercalados": [],
       "pistas": [
+        "Usa un par habilitado por tarea; revisa disponibilidad por persona.",
         "Resta los pares retirados y agrega los nuevos.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 16 − 5 − 4 + 2 + 3. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -6874,8 +6961,9 @@
         "O7"
       ],
       "pistas": [
+        "Usa un par habilitado por tarea; revisa disponibilidad por persona.",
         "Agrega las capacidades binarias de las personas y compáralas con la demanda.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 5 − 3. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -6948,8 +7036,9 @@
         "O7"
       ],
       "pistas": [
+        "Usa un par habilitado por tarea; revisa disponibilidad por persona.",
         "La suma de mínimos es una cota inferior, incluso si hay columnas que se repiten.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 12 − (2 + 3 + 4). Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -7019,8 +7108,9 @@
       "enunciado": "El recorrido dirigido usa cuatro arcos de costos dos, tres, seis y uno. ¿Cuánto cuesta incluyendo el regreso al origen?",
       "intercalados": [],
       "pistas": [
+        "Distingue una asignación de arcos de una vuelta que visita todos los nodos.",
         "Incluye el arco de regreso en la suma.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 2 + 3 + 6 + 1. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -7090,8 +7180,9 @@
       "enunciado": "Un subconjunto propio contiene cinco ciudades. ¿Cuántos arcos internos admite como máximo su corte DFJ?",
       "intercalados": [],
       "pistas": [
+        "Distingue una asignación de arcos de una vuelta que visita todos los nodos.",
         "Conserva una salida hacia el resto de la red.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 5 − 1. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -7161,8 +7252,9 @@
       "enunciado": "Dos pares internos aportan dos arcos con costo uno cada uno. Una vuelta completa exige dos cruces de costo cinco además de esos arcos. ¿Cuál es el costo de esa vuelta?",
       "intercalados": [],
       "pistas": [
+        "Distingue una asignación de arcos de una vuelta que visita todos los nodos.",
         "Distingue arcos internos de cruces y contabiliza ambos.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 2 × 1 + 2 × 5. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -7235,8 +7327,9 @@
         "O9"
       ],
       "pistas": [
+        "Distingue una asignación de arcos de una vuelta que visita todos los nodos.",
         "El costo de la asignación es una cota y el tour una incumbente factible.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 14 − 9. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -7309,8 +7402,9 @@
         "O9"
       ],
       "pistas": [
+        "Distingue una asignación de arcos de una vuelta que visita todos los nodos.",
         "Las salidas del grupo se reparten entre sus arcos internos y los que lo atraviesan.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 4 − 3. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -7380,8 +7474,9 @@
       "enunciado": "Un solver devuelve −74 al minimizar el negativo de la ganancia. ¿Cuál es la ganancia en unidades del modelo?",
       "intercalados": [],
       "pistas": [
+        "Separa la salida del solver de tu propia comprobación.",
         "Deshaz la negación aplicada al objetivo.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 0 − ( − 74). Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -7451,8 +7546,9 @@
       "enunciado": "El plan calculado usa tres unidades con consumo dos y cuatro unidades con consumo uno. La capacidad es once. ¿Qué holgura tiene?",
       "intercalados": [],
       "pistas": [
+        "Separa la salida del solver de tu propia comprobación.",
         "Reconstruye el producto fila por vector con los datos originales.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 11 − (3 × 2 + 4). Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -7522,8 +7618,9 @@
       "enunciado": "Tu auditoría reporta flujos de tres y seis con tarifas cinco y dos. ¿Qué valor objetivo esperas en el reporte del solver?",
       "intercalados": [],
       "pistas": [
+        "Separa la salida del solver de tu propia comprobación.",
         "Comprueba el producto punto por fuera del solver.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 3 × 5 + 6 × 2. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -7596,8 +7693,9 @@
         "O8"
       ],
       "pistas": [
+        "Separa la salida del solver de tu propia comprobación.",
         "Un costo bajo no es incumbente válido si el balance de demanda falla.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 10 − 8. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -7670,8 +7768,9 @@
         "O7"
       ],
       "pistas": [
+        "Separa la salida del solver de tu propia comprobación.",
         "Calcula el residuo como máximo disponible menos envíos de ese origen.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 14 − 5 − 6. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -7741,8 +7840,9 @@
       "enunciado": "Satisfechas las capacidades baratas, el pedido sube en cuatro. La siguiente unidad cuesta seis. Sin superar esa nueva capacidad, ¿cuánto aumenta el costo?",
       "intercalados": [],
       "pistas": [
+        "Fija un nivel de servicio común antes de comparar dos políticas.",
         "Multiplica la demanda adicional por la tarifa del recurso marginal.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 4 × 6. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -7812,8 +7912,9 @@
       "enunciado": "Una política obliga a reemplazar cinco unidades de tarifa dos por otras de tarifa cuatro. El resto no cambia. ¿Qué costo adicional debes reportar?",
       "intercalados": [],
       "pistas": [
+        "Fija un nivel de servicio común antes de comparar dos políticas.",
         "Compara la diferencia por unidad bajo la misma demanda.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 5 × (4 − 2). Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -7883,8 +7984,9 @@
       "enunciado": "Tu plan cuesta sesenta. La contingencia obliga a enviar tres cajas por otra ruta que cobra cinco en vez de dos. ¿Cuál es el nuevo costo?",
       "intercalados": [],
       "pistas": [
+        "Fija un nivel de servicio común antes de comparar dos políticas.",
         "El nuevo plan reemplaza un gasto que ya estaba incluido en el original.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 60 + 3 × (5 − 2). Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -7957,8 +8059,9 @@
         "O11"
       ],
       "pistas": [
+        "Fija un nivel de servicio común antes de comparar dos políticas.",
         "Usa el costo del plan válido y la mejor cota inferior; compara la misma unidad monetaria.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 42 − 40. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
@@ -8031,8 +8134,9 @@
         "O8"
       ],
       "pistas": [
+        "Fija un nivel de servicio común antes de comparar dos políticas.",
         "Compara el ahorro variable con la apertura fija.",
-        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+        "Evalúa la expresión 3 × (7 − 4) − 8. Resuelve primero productos, divisiones y paréntesis."
       ],
       "opciones": [
         {
