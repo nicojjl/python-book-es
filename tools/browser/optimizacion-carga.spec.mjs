@@ -10,6 +10,8 @@ test("Mide la carga visible de las 29 clases de Optimización", async ({ page, r
   for (const { id, code, title, teaches } of catalog.modules.flatMap(({ lessons }) => lessons)) {
     await page.evaluate((route) => { location.hash = route; }, id);
     await expect(page.locator("#chapter-article h1")).toHaveText(title);
+    // Lesson IDs identify navigation, so the O and number must stay in the same text node.
+    await expect(page.locator("#chapter-article h1 math"), code).toHaveCount(0);
     const size = await page.locator(".opt-sections-flow").evaluate((flow) => {
       const headings = [...flow.querySelectorAll("h2,h3,h4")]
         .filter((heading) => heading.getClientRects().length)

@@ -25,7 +25,12 @@ un anuncio cada segundo. Los avisos de cinco y un minuto usan la región viva
 del libro. Las pruebas confirman el foco, el aviso y la transición de entrega
 en Chromium.
 
-El entorno de automatización rechazó la apertura de Narrador de Windows.
-Las comprobaciones de MathML, el árbol accesible y las regiones vivas aportan
-evidencia automatizada. La pronunciación de fórmulas y matrices, el recorrido
-efectivo de tablas y los avisos hablados siguen pendientes en un lector real.
+Se abrió Narrador de Windows y se comprobó en Resumen de voz que anunció
+la apertura de O0-1 y el botón «Comprobar pivoteo» en Chrome. La inspección de
+la lección también mostró que el conversor convertía el prefijo O0 del título
+en una expresión matemática. Los identificadores O0–O12 se conservan como
+texto y el recorrido de las 29 clases verifica sus encabezados.
+
+La captura de sonido no estuvo disponible en esta sesión. Quedan pendientes
+la pronunciación de fórmulas y matrices, las celdas del tableau y la
+confirmación hablada de los avisos al cambiar de paso y vencer el tiempo.

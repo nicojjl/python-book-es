@@ -2,7 +2,7 @@
   "use strict";
 
   const namespace = "http://www.w3.org/1998/Math/MathML";
-  const indexed = String.raw`(?:[A-Za-zα-ωΑ-Ω]_)\w+|[A-Za-zα-ωΑ-Ω]_\{[^{}\n]+\}|[A-Zxyz]\d+|[A-Za-zα-ωΑ-Ω][₀-₉]+`;
+  const indexed = String.raw`(?:[A-Za-zα-ωΑ-Ω]_)\w+|[A-Za-zα-ωΑ-Ω]_\{[^{}\n]+\}|[A-NP-Zxyz]\d+|[A-Za-zα-ωΑ-Ω][₀-₉]+`;
   const variable = String.raw`(?:${indexed}|[A-Za-zα-ωΑ-Ω])(?:\*|\^[A-Za-z0-9]+)?`;
   const number = String.raw`\$?-?\d+(?:[.,]\d+)?`;
   const tuple = String.raw`\(\s*(?:${variable}|${number})(?:\s*,\s*(?:${variable}|${number}))+\s*\)`;
