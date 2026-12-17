@@ -1,0 +1,2711 @@
+{
+  "schema": 1,
+  "scale": "0 significa que la comprobación detectó ausencia. 3 significa evidencia parcial. 4 significa que se cumple el criterio observado. 5 requiere validación independiente o con usuarios. null significa que falta evidencia específica.",
+  "scope": "Auditoría reproducible de artefactos y comportamiento. No mide aprendizaje ni acredita notas.",
+  "lessons": [
+    {
+      "id": "opt-o0-1",
+      "code": "O0-1",
+      "title": "Sistemas lineales, matrices y pivoteo gaussiano",
+      "criteria": {
+        "objetivoMedible": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase28.mjs",
+            "O0-CAL-01"
+          ]
+        },
+        "prerrequisitos": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "algebra"
+          ]
+        },
+        "ejemploResuelto": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O0-1:full"
+          ]
+        },
+        "practicaGuiada": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O0-1:guided"
+          ]
+        },
+        "transferencia": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "Tres incógnitas y tres balances"
+          ]
+        },
+        "autoexplicacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "O0-1:contrast"
+          ]
+        },
+        "retroalimentacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase29.mjs",
+            "O0-CAL-01"
+          ]
+        },
+        "evaluacion": {
+          "score": 4,
+          "evidence": [
+            "js/optimizacion-o0.js",
+            "tools/test-optimizacion-fase28.mjs",
+            "diagnostico:sistemas"
+          ],
+          "limit": "Alineación estructural; la dificultad aún se estima."
+        },
+        "repasoEspaciado": {
+          "score": 3,
+          "evidence": [
+            "tools/test-optimizacion-fase30.mjs",
+            "js/optimizacion-repaso.js"
+          ],
+          "limit": "Las variantes y los intervalos están comprobados. Falta observar recuperación real."
+        },
+        "cargaLectura": {
+          "score": 4,
+          "evidence": [
+            "tools/browser/optimizacion-carga.spec.mjs",
+            "1563 palabras; 10 min estimados; 4 encabezados por 800 px"
+          ]
+        },
+        "accesibilidad": {
+          "score": 3,
+          "evidence": [
+            "tools/browser/optimizacion-accesibilidad.spec.mjs"
+          ],
+          "limit": "Teclado y árbol de accesibilidad comprobados; lectura hablada pendiente."
+        },
+        "notacionMatematica": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta una comprobación de consistencia del texto matemático de esta clase."
+        }
+      },
+      "optionalComputationalEvidence": []
+    },
+    {
+      "id": "opt-o0-2",
+      "code": "O0-2",
+      "title": "Semiplanos, convexidad básica y grafos en Python",
+      "criteria": {
+        "objetivoMedible": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase28.mjs",
+            "O0-FOR-01"
+          ]
+        },
+        "prerrequisitos": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "algebra",
+            "python"
+          ]
+        },
+        "ejemploResuelto": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O0-2:full"
+          ]
+        },
+        "practicaGuiada": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O0-2:guided"
+          ]
+        },
+        "transferencia": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "Intersección con un segundo semiplano"
+          ]
+        },
+        "autoexplicacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "O0-2:contrast"
+          ]
+        },
+        "retroalimentacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase29.mjs",
+            "O0-FOR-01"
+          ]
+        },
+        "evaluacion": {
+          "score": 4,
+          "evidence": [
+            "js/optimizacion-o0.js",
+            "tools/test-optimizacion-fase28.mjs",
+            "diagnostico:inecuaciones"
+          ],
+          "limit": "Alineación estructural; la dificultad aún se estima."
+        },
+        "repasoEspaciado": {
+          "score": 3,
+          "evidence": [
+            "tools/test-optimizacion-fase30.mjs",
+            "js/optimizacion-repaso.js"
+          ],
+          "limit": "Las variantes y los intervalos están comprobados. Falta observar recuperación real."
+        },
+        "cargaLectura": {
+          "score": 4,
+          "evidence": [
+            "tools/browser/optimizacion-carga.spec.mjs",
+            "1568 palabras; 10 min estimados; 4 encabezados por 800 px"
+          ]
+        },
+        "accesibilidad": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta un recorrido de accesibilidad específico para esta clase."
+        },
+        "notacionMatematica": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta una comprobación de consistencia del texto matemático de esta clase."
+        }
+      },
+      "optionalComputationalEvidence": []
+    },
+    {
+      "id": "opt-o1-1",
+      "code": "O1-1",
+      "title": "Del encargo al modelo",
+      "criteria": {
+        "objetivoMedible": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase28.mjs",
+            "O1-CON-01"
+          ]
+        },
+        "prerrequisitos": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "sumas",
+            "semiplanos"
+          ]
+        },
+        "ejemploResuelto": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O1-1:full"
+          ]
+        },
+        "practicaGuiada": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O1-1:guided"
+          ]
+        },
+        "transferencia": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "Segundo recurso con una cota independiente"
+          ]
+        },
+        "autoexplicacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "O1-1:contrast"
+          ]
+        },
+        "retroalimentacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase29.mjs",
+            "O1-CON-01"
+          ]
+        },
+        "evaluacion": {
+          "score": 4,
+          "evidence": [
+            "js/optimizacion-o1-1.js",
+            "tools/test-optimizacion-fase28.mjs",
+            "C1-A-1"
+          ],
+          "limit": "Alineación estructural; la dificultad aún se estima."
+        },
+        "repasoEspaciado": {
+          "score": 3,
+          "evidence": [
+            "tools/test-optimizacion-fase30.mjs",
+            "js/optimizacion-repaso.js"
+          ],
+          "limit": "Las variantes y los intervalos están comprobados. Falta observar recuperación real."
+        },
+        "cargaLectura": {
+          "score": 4,
+          "evidence": [
+            "tools/browser/optimizacion-carga.spec.mjs",
+            "2010 palabras; 12 min estimados; 3 encabezados por 800 px"
+          ]
+        },
+        "accesibilidad": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta un recorrido de accesibilidad específico para esta clase."
+        },
+        "notacionMatematica": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta una comprobación de consistencia del texto matemático de esta clase."
+        }
+      },
+      "optionalComputationalEvidence": []
+    },
+    {
+      "id": "opt-o1-2",
+      "code": "O1-2",
+      "title": "Problemas CSP vs. problemas COP",
+      "criteria": {
+        "objetivoMedible": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase28.mjs",
+            "O1-FOR-01"
+          ]
+        },
+        "prerrequisitos": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "formulacion"
+          ]
+        },
+        "ejemploResuelto": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O1-2:full"
+          ]
+        },
+        "practicaGuiada": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O1-2:guided"
+          ]
+        },
+        "transferencia": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "Restricción intertemporal: reserva válida al final y violada antes"
+          ]
+        },
+        "autoexplicacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "O1-2:contrast"
+          ]
+        },
+        "retroalimentacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase29.mjs",
+            "O1-FOR-01"
+          ]
+        },
+        "evaluacion": {
+          "score": 4,
+          "evidence": [
+            "js/optimizacion-o1-2-3.js",
+            "tools/test-optimizacion-fase28.mjs",
+            "C1-A-4"
+          ],
+          "limit": "Alineación estructural; la dificultad aún se estima."
+        },
+        "repasoEspaciado": {
+          "score": 3,
+          "evidence": [
+            "tools/test-optimizacion-fase30.mjs",
+            "js/optimizacion-repaso.js"
+          ],
+          "limit": "Las variantes y los intervalos están comprobados. Falta observar recuperación real."
+        },
+        "cargaLectura": {
+          "score": 4,
+          "evidence": [
+            "tools/browser/optimizacion-carga.spec.mjs",
+            "2175 palabras; 13 min estimados; 4 encabezados por 800 px"
+          ]
+        },
+        "accesibilidad": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta un recorrido de accesibilidad específico para esta clase."
+        },
+        "notacionMatematica": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta una comprobación de consistencia del texto matemático de esta clase."
+        }
+      },
+      "optionalComputationalEvidence": []
+    },
+    {
+      "id": "opt-o1-3",
+      "code": "O1-3",
+      "title": "Factibilidad, óptimo local y óptimo global",
+      "criteria": {
+        "objetivoMedible": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase28.mjs",
+            "O1-CAL-01"
+          ]
+        },
+        "prerrequisitos": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "formulacion"
+          ]
+        },
+        "ejemploResuelto": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O1-3:full"
+          ]
+        },
+        "practicaGuiada": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O1-3:guided"
+          ]
+        },
+        "transferencia": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "Capacidad máxima combinada con servicio mínimo"
+          ]
+        },
+        "autoexplicacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "O1-3:contrast"
+          ]
+        },
+        "retroalimentacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase29.mjs",
+            "O1-CAL-01"
+          ]
+        },
+        "evaluacion": {
+          "score": 4,
+          "evidence": [
+            "js/optimizacion-o1-2-3.js",
+            "tools/test-optimizacion-fase28.mjs",
+            "C1-A-2"
+          ],
+          "limit": "Alineación estructural; la dificultad aún se estima."
+        },
+        "repasoEspaciado": {
+          "score": 3,
+          "evidence": [
+            "tools/test-optimizacion-fase30.mjs",
+            "js/optimizacion-repaso.js"
+          ],
+          "limit": "Las variantes y los intervalos están comprobados. Falta observar recuperación real."
+        },
+        "cargaLectura": {
+          "score": 4,
+          "evidence": [
+            "tools/browser/optimizacion-carga.spec.mjs",
+            "2003 palabras; 12 min estimados; 3 encabezados por 800 px"
+          ]
+        },
+        "accesibilidad": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta un recorrido de accesibilidad específico para esta clase."
+        },
+        "notacionMatematica": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta una comprobación de consistencia del texto matemático de esta clase."
+        }
+      },
+      "optionalComputationalEvidence": []
+    },
+    {
+      "id": "opt-o2-1",
+      "code": "O2-1",
+      "title": "Construir la región factible y hallar el óptimo",
+      "criteria": {
+        "objetivoMedible": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase28.mjs",
+            "O2-CAL-01"
+          ]
+        },
+        "prerrequisitos": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "semiplanos",
+            "eliminacion",
+            "factibilidad"
+          ]
+        },
+        "ejemploResuelto": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O2-1:full"
+          ]
+        },
+        "practicaGuiada": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O2-1:guided"
+          ]
+        },
+        "transferencia": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "Igualdad de servicio y minimización"
+          ]
+        },
+        "autoexplicacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "O2-1:contrast"
+          ]
+        },
+        "retroalimentacion": {
+          "score": 3,
+          "evidence": [
+            "tools/test-optimizacion-fase29.mjs",
+            "O2-CAL-01"
+          ],
+          "limit": "El ejemplo de error de la plantilla piloto usa una explicación local."
+        },
+        "evaluacion": {
+          "score": 4,
+          "evidence": [
+            "js/optimizacion-o2.js",
+            "tools/test-optimizacion-fase28.mjs",
+            "C2-A-2"
+          ],
+          "limit": "Alineación estructural; la dificultad aún se estima."
+        },
+        "repasoEspaciado": {
+          "score": 3,
+          "evidence": [
+            "tools/test-optimizacion-fase30.mjs",
+            "js/optimizacion-repaso.js"
+          ],
+          "limit": "Las variantes y los intervalos están comprobados. Falta observar recuperación real."
+        },
+        "cargaLectura": {
+          "score": 4,
+          "evidence": [
+            "tools/browser/optimizacion-carga.spec.mjs",
+            "1811 palabras; 11 min estimados; 4 encabezados por 800 px"
+          ]
+        },
+        "accesibilidad": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta un recorrido de accesibilidad específico para esta clase."
+        },
+        "notacionMatematica": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta una comprobación de consistencia del texto matemático de esta clase."
+        }
+      },
+      "optionalComputationalEvidence": [
+        "optimizacion/data/mini-labs.json",
+        "tools/verify-optimizacion.py"
+      ]
+    },
+    {
+      "id": "opt-o2-2",
+      "code": "O2-2",
+      "title": "Distinguir los cuatro regímenes geométricos",
+      "criteria": {
+        "objetivoMedible": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase28.mjs",
+            "O2-FOR-01"
+          ]
+        },
+        "prerrequisitos": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "vertices"
+          ]
+        },
+        "ejemploResuelto": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O2-2:full"
+          ]
+        },
+        "practicaGuiada": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O2-2:guided"
+          ]
+        },
+        "transferencia": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "Región vacía por cotas incompatibles"
+          ]
+        },
+        "autoexplicacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "O2-2:contrast"
+          ]
+        },
+        "retroalimentacion": {
+          "score": 3,
+          "evidence": [
+            "tools/test-optimizacion-fase29.mjs",
+            "O2-FOR-01"
+          ],
+          "limit": "El ejemplo de error de la plantilla piloto usa una explicación local."
+        },
+        "evaluacion": {
+          "score": 4,
+          "evidence": [
+            "js/optimizacion-o2.js",
+            "tools/test-optimizacion-fase28.mjs",
+            "C2-A-3"
+          ],
+          "limit": "Alineación estructural; la dificultad aún se estima."
+        },
+        "repasoEspaciado": {
+          "score": 3,
+          "evidence": [
+            "tools/test-optimizacion-fase30.mjs",
+            "js/optimizacion-repaso.js"
+          ],
+          "limit": "Las variantes y los intervalos están comprobados. Falta observar recuperación real."
+        },
+        "cargaLectura": {
+          "score": 4,
+          "evidence": [
+            "tools/browser/optimizacion-carga.spec.mjs",
+            "1580 palabras; 10 min estimados; 4 encabezados por 800 px"
+          ]
+        },
+        "accesibilidad": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta un recorrido de accesibilidad específico para esta clase."
+        },
+        "notacionMatematica": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta una comprobación de consistencia del texto matemático de esta clase."
+        }
+      },
+      "optionalComputationalEvidence": []
+    },
+    {
+      "id": "opt-o2-3",
+      "code": "O2-3",
+      "title": "Comparar dos objetivos sobre una región no acotada",
+      "criteria": {
+        "objetivoMedible": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase28.mjs",
+            "O2-CON-01"
+          ]
+        },
+        "prerrequisitos": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "vertices",
+            "regiones",
+            "python"
+          ]
+        },
+        "ejemploResuelto": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O2-3:full"
+          ]
+        },
+        "practicaGuiada": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O2-3:guided"
+          ]
+        },
+        "transferencia": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "Cambio de sentido en una región no acotada"
+          ]
+        },
+        "autoexplicacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "O2-3:contrast"
+          ]
+        },
+        "retroalimentacion": {
+          "score": 3,
+          "evidence": [
+            "tools/test-optimizacion-fase29.mjs",
+            "O2-CON-01"
+          ],
+          "limit": "El ejemplo de error de la plantilla piloto usa una explicación local."
+        },
+        "evaluacion": {
+          "score": 4,
+          "evidence": [
+            "js/optimizacion-o2.js",
+            "tools/test-optimizacion-fase28.mjs",
+            "C2-A-4"
+          ],
+          "limit": "Alineación estructural; la dificultad aún se estima."
+        },
+        "repasoEspaciado": {
+          "score": 3,
+          "evidence": [
+            "tools/test-optimizacion-fase30.mjs",
+            "js/optimizacion-repaso.js"
+          ],
+          "limit": "Las variantes y los intervalos están comprobados. Falta observar recuperación real."
+        },
+        "cargaLectura": {
+          "score": 4,
+          "evidence": [
+            "tools/browser/optimizacion-carga.spec.mjs",
+            "1718 palabras; 11 min estimados; 4 encabezados por 800 px"
+          ]
+        },
+        "accesibilidad": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta un recorrido de accesibilidad específico para esta clase."
+        },
+        "notacionMatematica": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta una comprobación de consistencia del texto matemático de esta clase."
+        }
+      },
+      "optionalComputationalEvidence": []
+    },
+    {
+      "id": "opt-o3-1",
+      "code": "O3-1",
+      "title": "Relacionar pivotes simplex con vértices",
+      "criteria": {
+        "objetivoMedible": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase28.mjs",
+            "O3-CAL-01"
+          ]
+        },
+        "prerrequisitos": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "eliminacion",
+            "vertices"
+          ]
+        },
+        "ejemploResuelto": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O3-1:full"
+          ]
+        },
+        "practicaGuiada": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O3-1:guided"
+          ]
+        },
+        "transferencia": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "Empate de pivote y holguras simultáneas"
+          ]
+        },
+        "autoexplicacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "O3-1:contrast"
+          ]
+        },
+        "retroalimentacion": {
+          "score": 3,
+          "evidence": [
+            "tools/test-optimizacion-fase29.mjs",
+            "O3-CAL-01"
+          ],
+          "limit": "El ejemplo de error de la plantilla piloto usa una explicación local."
+        },
+        "evaluacion": {
+          "score": 4,
+          "evidence": [
+            "js/optimizacion-o3.js",
+            "tools/test-optimizacion-fase28.mjs",
+            "C3-A-2"
+          ],
+          "limit": "Alineación estructural; la dificultad aún se estima."
+        },
+        "repasoEspaciado": {
+          "score": 3,
+          "evidence": [
+            "tools/test-optimizacion-fase30.mjs",
+            "js/optimizacion-repaso.js"
+          ],
+          "limit": "Las variantes y los intervalos están comprobados. Falta observar recuperación real."
+        },
+        "cargaLectura": {
+          "score": 4,
+          "evidence": [
+            "tools/browser/optimizacion-carga.spec.mjs",
+            "1736 palabras; 11 min estimados; 4 encabezados por 800 px"
+          ]
+        },
+        "accesibilidad": {
+          "score": 3,
+          "evidence": [
+            "tools/browser/optimizacion-accesibilidad.spec.mjs"
+          ],
+          "limit": "Teclado y árbol de accesibilidad comprobados; lectura hablada pendiente."
+        },
+        "notacionMatematica": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase35.mjs",
+            "js/optimizacion-o3.js"
+          ]
+        }
+      },
+      "optionalComputationalEvidence": [
+        "optimizacion/data/mini-labs.json",
+        "tools/verify-optimizacion.py"
+      ]
+    },
+    {
+      "id": "opt-o3-2",
+      "code": "O3-2",
+      "title": "Resolver un modelo de tres variables e interpretar la parada",
+      "criteria": {
+        "objetivoMedible": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase28.mjs",
+            "O3-CON-01"
+          ]
+        },
+        "prerrequisitos": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "tableau",
+            "regiones"
+          ]
+        },
+        "ejemploResuelto": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O3-2:full"
+          ]
+        },
+        "practicaGuiada": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O3-2:guided"
+          ]
+        },
+        "transferencia": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "Igualdad que vuelve infactible la base inicial"
+          ]
+        },
+        "autoexplicacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "O3-2:contrast"
+          ]
+        },
+        "retroalimentacion": {
+          "score": 3,
+          "evidence": [
+            "tools/test-optimizacion-fase29.mjs",
+            "O3-CON-01"
+          ],
+          "limit": "El ejemplo de error de la plantilla piloto usa una explicación local."
+        },
+        "evaluacion": {
+          "score": 4,
+          "evidence": [
+            "js/optimizacion-o3.js",
+            "tools/test-optimizacion-fase28.mjs",
+            "C3-A-4"
+          ],
+          "limit": "Alineación estructural; la dificultad aún se estima."
+        },
+        "repasoEspaciado": {
+          "score": 3,
+          "evidence": [
+            "tools/test-optimizacion-fase30.mjs",
+            "js/optimizacion-repaso.js"
+          ],
+          "limit": "Las variantes y los intervalos están comprobados. Falta observar recuperación real."
+        },
+        "cargaLectura": {
+          "score": 4,
+          "evidence": [
+            "tools/browser/optimizacion-carga.spec.mjs",
+            "1907 palabras; 12 min estimados; 4 encabezados por 800 px"
+          ]
+        },
+        "accesibilidad": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta un recorrido de accesibilidad específico para esta clase."
+        },
+        "notacionMatematica": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase35.mjs",
+            "js/optimizacion-o3.js"
+          ]
+        }
+      },
+      "optionalComputationalEvidence": []
+    },
+    {
+      "id": "opt-o4-1",
+      "code": "O4-1",
+      "title": "Graficar puntos enteros y evaluar el redondeo",
+      "criteria": {
+        "objetivoMedible": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase28.mjs",
+            "O4-CAL-01"
+          ]
+        },
+        "prerrequisitos": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "factibilidad",
+            "vertices"
+          ]
+        },
+        "ejemploResuelto": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O4-1:full"
+          ]
+        },
+        "practicaGuiada": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O4-1:guided"
+          ]
+        },
+        "transferencia": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "Cantidad de equipos exacta"
+          ]
+        },
+        "autoexplicacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "O4-1:contrast"
+          ]
+        },
+        "retroalimentacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase29.mjs",
+            "O4-CAL-01"
+          ]
+        },
+        "evaluacion": {
+          "score": 4,
+          "evidence": [
+            "js/optimizacion-o4.js",
+            "tools/test-optimizacion-fase28.mjs",
+            "C4-A-2"
+          ],
+          "limit": "Alineación estructural; la dificultad aún se estima."
+        },
+        "repasoEspaciado": {
+          "score": 3,
+          "evidence": [
+            "tools/test-optimizacion-fase30.mjs",
+            "js/optimizacion-repaso.js"
+          ],
+          "limit": "Las variantes y los intervalos están comprobados. Falta observar recuperación real."
+        },
+        "cargaLectura": {
+          "score": 4,
+          "evidence": [
+            "tools/browser/optimizacion-carga.spec.mjs",
+            "1586 palabras; 10 min estimados; 4 encabezados por 800 px"
+          ]
+        },
+        "accesibilidad": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta un recorrido de accesibilidad específico para esta clase."
+        },
+        "notacionMatematica": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta una comprobación de consistencia del texto matemático de esta clase."
+        }
+      },
+      "optionalComputationalEvidence": [
+        "optimizacion/data/mini-labs.json",
+        "tools/verify-optimizacion.py"
+      ]
+    },
+    {
+      "id": "opt-o4-2",
+      "code": "O4-2",
+      "title": "Formular decisiones binarias y reglas lógicas",
+      "criteria": {
+        "objetivoMedible": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase28.mjs",
+            "O4-CON-01"
+          ]
+        },
+        "prerrequisitos": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "formulacion",
+            "dominio-entero"
+          ]
+        },
+        "ejemploResuelto": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O4-2:full"
+          ]
+        },
+        "practicaGuiada": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O4-2:guided"
+          ]
+        },
+        "transferencia": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "Activación entre sedes"
+          ]
+        },
+        "autoexplicacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "O4-2:contrast"
+          ]
+        },
+        "retroalimentacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase29.mjs",
+            "O4-CON-01"
+          ]
+        },
+        "evaluacion": {
+          "score": 4,
+          "evidence": [
+            "js/optimizacion-o4.js",
+            "tools/test-optimizacion-fase28.mjs",
+            "C4-A-1"
+          ],
+          "limit": "Alineación estructural; la dificultad aún se estima."
+        },
+        "repasoEspaciado": {
+          "score": 3,
+          "evidence": [
+            "tools/test-optimizacion-fase30.mjs",
+            "js/optimizacion-repaso.js"
+          ],
+          "limit": "Las variantes y los intervalos están comprobados. Falta observar recuperación real."
+        },
+        "cargaLectura": {
+          "score": 4,
+          "evidence": [
+            "tools/browser/optimizacion-carga.spec.mjs",
+            "1650 palabras; 10 min estimados; 4 encabezados por 800 px"
+          ]
+        },
+        "accesibilidad": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta un recorrido de accesibilidad específico para esta clase."
+        },
+        "notacionMatematica": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta una comprobación de consistencia del texto matemático de esta clase."
+        }
+      },
+      "optionalComputationalEvidence": []
+    },
+    {
+      "id": "opt-o4-3",
+      "code": "O4-3",
+      "title": "Verificar restricciones de selección y turnos",
+      "criteria": {
+        "objetivoMedible": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase28.mjs",
+            "O4-FOR-01"
+          ]
+        },
+        "prerrequisitos": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "activacion"
+          ]
+        },
+        "ejemploResuelto": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O4-3:full"
+          ]
+        },
+        "practicaGuiada": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O4-3:guided"
+          ]
+        },
+        "transferencia": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "Selección exacta que fuerza una dependencia"
+          ]
+        },
+        "autoexplicacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "O4-3:contrast"
+          ]
+        },
+        "retroalimentacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase29.mjs",
+            "O4-FOR-01"
+          ]
+        },
+        "evaluacion": {
+          "score": 4,
+          "evidence": [
+            "js/optimizacion-o4.js",
+            "tools/test-optimizacion-fase28.mjs",
+            "C4-B-1"
+          ],
+          "limit": "Alineación estructural; la dificultad aún se estima."
+        },
+        "repasoEspaciado": {
+          "score": 3,
+          "evidence": [
+            "tools/test-optimizacion-fase30.mjs",
+            "js/optimizacion-repaso.js"
+          ],
+          "limit": "Las variantes y los intervalos están comprobados. Falta observar recuperación real."
+        },
+        "cargaLectura": {
+          "score": 4,
+          "evidence": [
+            "tools/browser/optimizacion-carga.spec.mjs",
+            "1521 palabras; 9 min estimados; 3 encabezados por 800 px"
+          ]
+        },
+        "accesibilidad": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta un recorrido de accesibilidad específico para esta clase."
+        },
+        "notacionMatematica": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta una comprobación de consistencia del texto matemático de esta clase."
+        }
+      },
+      "optionalComputationalEvidence": []
+    },
+    {
+      "id": "opt-o5-1",
+      "code": "O5-1",
+      "title": "Construir un árbol y justificar las podas",
+      "criteria": {
+        "objetivoMedible": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase28.mjs",
+            "O5-FOR-01"
+          ]
+        },
+        "prerrequisitos": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "dominio-entero"
+          ]
+        },
+        "ejemploResuelto": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O5-1:full"
+          ]
+        },
+        "practicaGuiada": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O5-1:guided"
+          ]
+        },
+        "transferencia": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "Poda al cambiar a minimización"
+          ]
+        },
+        "autoexplicacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "O5-1:contrast"
+          ]
+        },
+        "retroalimentacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase29.mjs",
+            "O5-FOR-01"
+          ]
+        },
+        "evaluacion": {
+          "score": 4,
+          "evidence": [
+            "js/optimizacion-o5.js",
+            "tools/test-optimizacion-fase28.mjs",
+            "C4-A-3"
+          ],
+          "limit": "Alineación estructural; la dificultad aún se estima."
+        },
+        "repasoEspaciado": {
+          "score": 3,
+          "evidence": [
+            "tools/test-optimizacion-fase30.mjs",
+            "js/optimizacion-repaso.js"
+          ],
+          "limit": "Las variantes y los intervalos están comprobados. Falta observar recuperación real."
+        },
+        "cargaLectura": {
+          "score": 4,
+          "evidence": [
+            "tools/browser/optimizacion-carga.spec.mjs",
+            "1605 palabras; 10 min estimados; 4 encabezados por 800 px"
+          ]
+        },
+        "accesibilidad": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta un recorrido de accesibilidad específico para esta clase."
+        },
+        "notacionMatematica": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta una comprobación de consistencia del texto matemático de esta clase."
+        }
+      },
+      "optionalComputationalEvidence": []
+    },
+    {
+      "id": "opt-o5-2",
+      "code": "O5-2",
+      "title": "Certificar la optimalidad con cotas e incumbente",
+      "criteria": {
+        "objetivoMedible": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase28.mjs",
+            "O5-CAL-01"
+          ]
+        },
+        "prerrequisitos": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "ramificacion"
+          ]
+        },
+        "ejemploResuelto": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O5-2:full"
+          ]
+        },
+        "practicaGuiada": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O5-2:guided"
+          ]
+        },
+        "transferencia": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "Cambio de sentido y actualización de incumbente"
+          ]
+        },
+        "autoexplicacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "O5-2:contrast"
+          ]
+        },
+        "retroalimentacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase29.mjs",
+            "O5-CAL-01"
+          ]
+        },
+        "evaluacion": {
+          "score": 4,
+          "evidence": [
+            "js/optimizacion-o5.js",
+            "tools/test-optimizacion-fase28.mjs",
+            "C4-B-4"
+          ],
+          "limit": "Alineación estructural; la dificultad aún se estima."
+        },
+        "repasoEspaciado": {
+          "score": 3,
+          "evidence": [
+            "tools/test-optimizacion-fase30.mjs",
+            "js/optimizacion-repaso.js"
+          ],
+          "limit": "Las variantes y los intervalos están comprobados. Falta observar recuperación real."
+        },
+        "cargaLectura": {
+          "score": 4,
+          "evidence": [
+            "tools/browser/optimizacion-carga.spec.mjs",
+            "1520 palabras; 9 min estimados; 4 encabezados por 800 px"
+          ]
+        },
+        "accesibilidad": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta un recorrido de accesibilidad específico para esta clase."
+        },
+        "notacionMatematica": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta una comprobación de consistencia del texto matemático de esta clase."
+        }
+      },
+      "optionalComputationalEvidence": [
+        "optimizacion/data/mini-labs.json",
+        "tools/verify-optimizacion.py"
+      ]
+    },
+    {
+      "id": "opt-o6-1",
+      "code": "O6-1",
+      "title": "Propagar dominios y aplicar retroceso",
+      "criteria": {
+        "objetivoMedible": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase28.mjs",
+            "O6-CON-01"
+          ]
+        },
+        "prerrequisitos": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "formulacion"
+          ]
+        },
+        "ejemploResuelto": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O6-1:full"
+          ]
+        },
+        "practicaGuiada": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O6-1:guided"
+          ]
+        },
+        "transferencia": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "Precedencia que vacía dominios"
+          ]
+        },
+        "autoexplicacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "O6-1:contrast"
+          ]
+        },
+        "retroalimentacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase29.mjs",
+            "O6-CON-01"
+          ]
+        },
+        "evaluacion": {
+          "score": 4,
+          "evidence": [
+            "js/optimizacion-o6.js",
+            "tools/test-optimizacion-fase28.mjs",
+            "C5-A-1"
+          ],
+          "limit": "Alineación estructural; la dificultad aún se estima."
+        },
+        "repasoEspaciado": {
+          "score": 3,
+          "evidence": [
+            "tools/test-optimizacion-fase30.mjs",
+            "js/optimizacion-repaso.js"
+          ],
+          "limit": "Las variantes y los intervalos están comprobados. Falta observar recuperación real."
+        },
+        "cargaLectura": {
+          "score": 4,
+          "evidence": [
+            "tools/browser/optimizacion-carga.spec.mjs",
+            "1516 palabras; 9 min estimados; 4 encabezados por 800 px"
+          ]
+        },
+        "accesibilidad": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta un recorrido de accesibilidad específico para esta clase."
+        },
+        "notacionMatematica": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta una comprobación de consistencia del texto matemático de esta clase."
+        }
+      },
+      "optionalComputationalEvidence": [
+        "optimizacion/data/mini-labs.json",
+        "tools/verify-optimizacion.py"
+      ]
+    },
+    {
+      "id": "opt-o6-2",
+      "code": "O6-2",
+      "title": "Pasar de satisfacción a optimización con restricciones",
+      "criteria": {
+        "objetivoMedible": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase28.mjs",
+            "O6-CAL-01"
+          ]
+        },
+        "prerrequisitos": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "precedencia",
+            "turnos"
+          ]
+        },
+        "ejemploResuelto": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O6-2:full"
+          ]
+        },
+        "practicaGuiada": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O6-2:guided"
+          ]
+        },
+        "transferencia": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "Precedencia nueva que crea un ciclo"
+          ]
+        },
+        "autoexplicacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "O6-2:contrast"
+          ]
+        },
+        "retroalimentacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase29.mjs",
+            "O6-CAL-01"
+          ]
+        },
+        "evaluacion": {
+          "score": 4,
+          "evidence": [
+            "js/optimizacion-o6.js",
+            "tools/test-optimizacion-fase28.mjs",
+            "C5-REP-CP"
+          ],
+          "limit": "Alineación estructural; la dificultad aún se estima."
+        },
+        "repasoEspaciado": {
+          "score": 3,
+          "evidence": [
+            "tools/test-optimizacion-fase30.mjs",
+            "js/optimizacion-repaso.js"
+          ],
+          "limit": "Las variantes y los intervalos están comprobados. Falta observar recuperación real."
+        },
+        "cargaLectura": {
+          "score": 4,
+          "evidence": [
+            "tools/browser/optimizacion-carga.spec.mjs",
+            "1593 palabras; 10 min estimados; 4 encabezados por 800 px"
+          ]
+        },
+        "accesibilidad": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta un recorrido de accesibilidad específico para esta clase."
+        },
+        "notacionMatematica": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta una comprobación de consistencia del texto matemático de esta clase."
+        }
+      },
+      "optionalComputationalEvidence": []
+    },
+    {
+      "id": "opt-o7-1",
+      "code": "O7-1",
+      "title": "Formular y verificar una tabla de envíos",
+      "criteria": {
+        "objetivoMedible": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase28.mjs",
+            "O7-CAL-01"
+          ]
+        },
+        "prerrequisitos": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "formulacion",
+            "balance"
+          ]
+        },
+        "ejemploResuelto": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O7-1:full"
+          ]
+        },
+        "practicaGuiada": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O7-1:guided"
+          ]
+        },
+        "transferencia": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "Ruta prohibida altera la distribución"
+          ]
+        },
+        "autoexplicacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "O7-1:contrast"
+          ]
+        },
+        "retroalimentacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase29.mjs",
+            "O7-CAL-01"
+          ]
+        },
+        "evaluacion": {
+          "score": 4,
+          "evidence": [
+            "js/optimizacion-o7.js",
+            "tools/test-optimizacion-fase28.mjs",
+            "C5-A-3"
+          ],
+          "limit": "Alineación estructural; la dificultad aún se estima."
+        },
+        "repasoEspaciado": {
+          "score": 3,
+          "evidence": [
+            "tools/test-optimizacion-fase30.mjs",
+            "js/optimizacion-repaso.js"
+          ],
+          "limit": "Las variantes y los intervalos están comprobados. Falta observar recuperación real."
+        },
+        "cargaLectura": {
+          "score": 4,
+          "evidence": [
+            "tools/browser/optimizacion-carga.spec.mjs",
+            "1565 palabras; 10 min estimados; 4 encabezados por 800 px"
+          ]
+        },
+        "accesibilidad": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta un recorrido de accesibilidad específico para esta clase."
+        },
+        "notacionMatematica": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta una comprobación de consistencia del texto matemático de esta clase."
+        }
+      },
+      "optionalComputationalEvidence": []
+    },
+    {
+      "id": "opt-o7-2",
+      "code": "O7-2",
+      "title": "Analizar desbalance, capacidades y métodos de transporte",
+      "criteria": {
+        "objetivoMedible": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase28.mjs",
+            "O7-FOR-01"
+          ]
+        },
+        "prerrequisitos": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "transporte"
+          ]
+        },
+        "ejemploResuelto": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O7-2:full"
+          ]
+        },
+        "practicaGuiada": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O7-2:guided"
+          ]
+        },
+        "transferencia": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "Tercera tienda y un arco exclusivo"
+          ]
+        },
+        "autoexplicacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "O7-2:contrast"
+          ]
+        },
+        "retroalimentacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase29.mjs",
+            "O7-FOR-01"
+          ]
+        },
+        "evaluacion": {
+          "score": 4,
+          "evidence": [
+            "js/optimizacion-o7.js",
+            "tools/test-optimizacion-fase28.mjs",
+            "C5-B-2"
+          ],
+          "limit": "Alineación estructural; la dificultad aún se estima."
+        },
+        "repasoEspaciado": {
+          "score": 3,
+          "evidence": [
+            "tools/test-optimizacion-fase30.mjs",
+            "js/optimizacion-repaso.js"
+          ],
+          "limit": "Las variantes y los intervalos están comprobados. Falta observar recuperación real."
+        },
+        "cargaLectura": {
+          "score": 4,
+          "evidence": [
+            "tools/browser/optimizacion-carga.spec.mjs",
+            "1600 palabras; 10 min estimados; 3 encabezados por 800 px"
+          ]
+        },
+        "accesibilidad": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta un recorrido de accesibilidad específico para esta clase."
+        },
+        "notacionMatematica": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta una comprobación de consistencia del texto matemático de esta clase."
+        }
+      },
+      "optionalComputationalEvidence": [
+        "optimizacion/data/mini-labs.json",
+        "tools/verify-optimizacion.py"
+      ]
+    },
+    {
+      "id": "opt-o8-1",
+      "code": "O8-1",
+      "title": "Verificar la conservación de flujo por nodo",
+      "criteria": {
+        "objetivoMedible": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase28.mjs",
+            "O8-CON-01"
+          ]
+        },
+        "prerrequisitos": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "transporte",
+            "arcos"
+          ]
+        },
+        "ejemploResuelto": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O8-1:full"
+          ]
+        },
+        "practicaGuiada": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O8-1:guided"
+          ]
+        },
+        "transferencia": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "Tercera salida y demanda mínima"
+          ]
+        },
+        "autoexplicacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "O8-1:contrast"
+          ]
+        },
+        "retroalimentacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase29.mjs",
+            "O8-CON-01"
+          ]
+        },
+        "evaluacion": {
+          "score": 4,
+          "evidence": [
+            "js/optimizacion-o8.js",
+            "tools/test-optimizacion-fase28.mjs",
+            "C6-A-1"
+          ],
+          "limit": "Alineación estructural; la dificultad aún se estima."
+        },
+        "repasoEspaciado": {
+          "score": 3,
+          "evidence": [
+            "tools/test-optimizacion-fase30.mjs",
+            "js/optimizacion-repaso.js"
+          ],
+          "limit": "Las variantes y los intervalos están comprobados. Falta observar recuperación real."
+        },
+        "cargaLectura": {
+          "score": 4,
+          "evidence": [
+            "tools/browser/optimizacion-carga.spec.mjs",
+            "1541 palabras; 10 min estimados; 4 encabezados por 800 px"
+          ]
+        },
+        "accesibilidad": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta un recorrido de accesibilidad específico para esta clase."
+        },
+        "notacionMatematica": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta una comprobación de consistencia del texto matemático de esta clase."
+        }
+      },
+      "optionalComputationalEvidence": [
+        "optimizacion/data/mini-labs.json",
+        "tools/verify-optimizacion.py"
+      ]
+    },
+    {
+      "id": "opt-o8-2",
+      "code": "O8-2",
+      "title": "Modelar transbordo en una red telemática",
+      "criteria": {
+        "objetivoMedible": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase28.mjs",
+            "O8-CAL-01"
+          ]
+        },
+        "prerrequisitos": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "transbordo",
+            "arcos"
+          ]
+        },
+        "ejemploResuelto": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O8-2:full"
+          ]
+        },
+        "practicaGuiada": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O8-2:guided"
+          ]
+        },
+        "transferencia": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "Capacidad también en la ruta directa"
+          ]
+        },
+        "autoexplicacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "O8-2:contrast"
+          ]
+        },
+        "retroalimentacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase29.mjs",
+            "O8-CAL-01"
+          ]
+        },
+        "evaluacion": {
+          "score": 4,
+          "evidence": [
+            "js/optimizacion-o8.js",
+            "tools/test-optimizacion-fase28.mjs",
+            "C6-B-3"
+          ],
+          "limit": "Alineación estructural; la dificultad aún se estima."
+        },
+        "repasoEspaciado": {
+          "score": 3,
+          "evidence": [
+            "tools/test-optimizacion-fase30.mjs",
+            "js/optimizacion-repaso.js"
+          ],
+          "limit": "Las variantes y los intervalos están comprobados. Falta observar recuperación real."
+        },
+        "cargaLectura": {
+          "score": 4,
+          "evidence": [
+            "tools/browser/optimizacion-carga.spec.mjs",
+            "1465 palabras; 9 min estimados; 4 encabezados por 800 px"
+          ]
+        },
+        "accesibilidad": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta un recorrido de accesibilidad específico para esta clase."
+        },
+        "notacionMatematica": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta una comprobación de consistencia del texto matemático de esta clase."
+        }
+      },
+      "optionalComputationalEvidence": []
+    },
+    {
+      "id": "opt-o9-1",
+      "code": "O9-1",
+      "title": "Modelar la asignación uno a uno",
+      "criteria": {
+        "objetivoMedible": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase28.mjs",
+            "O9-FOR-01"
+          ]
+        },
+        "prerrequisitos": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "formulacion",
+            "dominio-entero"
+          ]
+        },
+        "ejemploResuelto": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O9-1:full"
+          ]
+        },
+        "practicaGuiada": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O9-1:guided"
+          ]
+        },
+        "transferencia": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "Una tarea sin técnico habilitado"
+          ]
+        },
+        "autoexplicacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "O9-1:contrast"
+          ]
+        },
+        "retroalimentacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase29.mjs",
+            "O9-FOR-01"
+          ]
+        },
+        "evaluacion": {
+          "score": 4,
+          "evidence": [
+            "js/optimizacion-o9.js",
+            "tools/test-optimizacion-fase28.mjs",
+            "C6-A-4"
+          ],
+          "limit": "Alineación estructural; la dificultad aún se estima."
+        },
+        "repasoEspaciado": {
+          "score": 3,
+          "evidence": [
+            "tools/test-optimizacion-fase30.mjs",
+            "js/optimizacion-repaso.js"
+          ],
+          "limit": "Las variantes y los intervalos están comprobados. Falta observar recuperación real."
+        },
+        "cargaLectura": {
+          "score": 4,
+          "evidence": [
+            "tools/browser/optimizacion-carga.spec.mjs",
+            "1462 palabras; 9 min estimados; 4 encabezados por 800 px"
+          ]
+        },
+        "accesibilidad": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta un recorrido de accesibilidad específico para esta clase."
+        },
+        "notacionMatematica": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta una comprobación de consistencia del texto matemático de esta clase."
+        }
+      },
+      "optionalComputationalEvidence": []
+    },
+    {
+      "id": "opt-o9-2",
+      "code": "O9-2",
+      "title": "Comparar la asignación óptima con una heurística",
+      "criteria": {
+        "objetivoMedible": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase28.mjs",
+            "O9-CAL-01"
+          ]
+        },
+        "prerrequisitos": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "asignacion",
+            "arcos"
+          ]
+        },
+        "ejemploResuelto": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O9-2:full"
+          ]
+        },
+        "practicaGuiada": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O9-2:guided"
+          ]
+        },
+        "transferencia": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "Asignación no cuadrada con una persona libre"
+          ]
+        },
+        "autoexplicacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "O9-2:contrast"
+          ]
+        },
+        "retroalimentacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase29.mjs",
+            "O9-CAL-01"
+          ]
+        },
+        "evaluacion": {
+          "score": 4,
+          "evidence": [
+            "js/optimizacion-o9.js",
+            "tools/test-optimizacion-fase28.mjs",
+            "C6-A-2"
+          ],
+          "limit": "Alineación estructural; la dificultad aún se estima."
+        },
+        "repasoEspaciado": {
+          "score": 3,
+          "evidence": [
+            "tools/test-optimizacion-fase30.mjs",
+            "js/optimizacion-repaso.js"
+          ],
+          "limit": "Las variantes y los intervalos están comprobados. Falta observar recuperación real."
+        },
+        "cargaLectura": {
+          "score": 4,
+          "evidence": [
+            "tools/browser/optimizacion-carga.spec.mjs",
+            "1630 palabras; 10 min estimados; 4 encabezados por 800 px"
+          ]
+        },
+        "accesibilidad": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta un recorrido de accesibilidad específico para esta clase."
+        },
+        "notacionMatematica": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta una comprobación de consistencia del texto matemático de esta clase."
+        }
+      },
+      "optionalComputationalEvidence": [
+        "optimizacion/data/mini-labs.json",
+        "tools/verify-optimizacion.py"
+      ]
+    },
+    {
+      "id": "opt-o10-1",
+      "code": "O10-1",
+      "title": "Detectar y eliminar subciclos",
+      "criteria": {
+        "objetivoMedible": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase28.mjs",
+            "O10-CON-01"
+          ]
+        },
+        "prerrequisitos": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "asignacion"
+          ]
+        },
+        "ejemploResuelto": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O10-1:full"
+          ]
+        },
+        "practicaGuiada": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O10-1:guided"
+          ]
+        },
+        "transferencia": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "Separar dos ciclos en la misma asignación"
+          ]
+        },
+        "autoexplicacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "O10-1:contrast"
+          ]
+        },
+        "retroalimentacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase29.mjs",
+            "O10-CON-01"
+          ]
+        },
+        "evaluacion": {
+          "score": 4,
+          "evidence": [
+            "js/optimizacion-o10.js",
+            "tools/test-optimizacion-fase28.mjs",
+            "C7-A-1"
+          ],
+          "limit": "Alineación estructural; la dificultad aún se estima."
+        },
+        "repasoEspaciado": {
+          "score": 3,
+          "evidence": [
+            "tools/test-optimizacion-fase30.mjs",
+            "js/optimizacion-repaso.js"
+          ],
+          "limit": "Las variantes y los intervalos están comprobados. Falta observar recuperación real."
+        },
+        "cargaLectura": {
+          "score": 4,
+          "evidence": [
+            "tools/browser/optimizacion-carga.spec.mjs",
+            "1457 palabras; 9 min estimados; 4 encabezados por 800 px"
+          ]
+        },
+        "accesibilidad": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta un recorrido de accesibilidad específico para esta clase."
+        },
+        "notacionMatematica": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta una comprobación de consistencia del texto matemático de esta clase."
+        }
+      },
+      "optionalComputationalEvidence": [
+        "optimizacion/data/mini-labs.json",
+        "tools/verify-optimizacion.py"
+      ]
+    },
+    {
+      "id": "opt-o10-2",
+      "code": "O10-2",
+      "title": "Distinguir factibilidad de optimalidad de una ruta",
+      "criteria": {
+        "objetivoMedible": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase28.mjs",
+            "O10-CAL-01"
+          ]
+        },
+        "prerrequisitos": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "ciclos"
+          ]
+        },
+        "ejemploResuelto": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O10-2:full"
+          ]
+        },
+        "practicaGuiada": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O10-2:guided"
+          ]
+        },
+        "transferencia": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "Matriz dirigida y simetría rota"
+          ]
+        },
+        "autoexplicacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "O10-2:contrast"
+          ]
+        },
+        "retroalimentacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase29.mjs",
+            "O10-CAL-01"
+          ]
+        },
+        "evaluacion": {
+          "score": 4,
+          "evidence": [
+            "js/optimizacion-o10.js",
+            "tools/test-optimizacion-fase28.mjs",
+            "C7-B-3"
+          ],
+          "limit": "Alineación estructural; la dificultad aún se estima."
+        },
+        "repasoEspaciado": {
+          "score": 3,
+          "evidence": [
+            "tools/test-optimizacion-fase30.mjs",
+            "js/optimizacion-repaso.js"
+          ],
+          "limit": "Las variantes y los intervalos están comprobados. Falta observar recuperación real."
+        },
+        "cargaLectura": {
+          "score": 4,
+          "evidence": [
+            "tools/browser/optimizacion-carga.spec.mjs",
+            "1541 palabras; 10 min estimados; 4 encabezados por 800 px"
+          ]
+        },
+        "accesibilidad": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta un recorrido de accesibilidad específico para esta clase."
+        },
+        "notacionMatematica": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta una comprobación de consistencia del texto matemático de esta clase."
+        }
+      },
+      "optionalComputationalEvidence": []
+    },
+    {
+      "id": "opt-o11-1",
+      "code": "O11-1",
+      "title": "Interpretar casos ilustrativos de un solucionador",
+      "criteria": {
+        "objetivoMedible": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase28.mjs",
+            "O11-FOR-01"
+          ]
+        },
+        "prerrequisitos": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "python",
+            "convencion-solver",
+            "dominio-entero"
+          ]
+        },
+        "ejemploResuelto": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O11-1:full"
+          ]
+        },
+        "practicaGuiada": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O11-1:guided"
+          ]
+        },
+        "transferencia": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "Integralidad que cambia la API y el óptimo"
+          ]
+        },
+        "autoexplicacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "O11-1:contrast"
+          ]
+        },
+        "retroalimentacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase29.mjs",
+            "O11-FOR-01"
+          ]
+        },
+        "evaluacion": {
+          "score": 4,
+          "evidence": [
+            "js/optimizacion-o11.js",
+            "tools/test-optimizacion-fase28.mjs",
+            "C7-REP-SOLVER"
+          ],
+          "limit": "Alineación estructural; la dificultad aún se estima."
+        },
+        "repasoEspaciado": {
+          "score": 3,
+          "evidence": [
+            "tools/test-optimizacion-fase30.mjs",
+            "js/optimizacion-repaso.js"
+          ],
+          "limit": "Las variantes y los intervalos están comprobados. Falta observar recuperación real."
+        },
+        "cargaLectura": {
+          "score": 4,
+          "evidence": [
+            "tools/browser/optimizacion-carga.spec.mjs",
+            "1861 palabras; 11 min estimados; 3 encabezados por 800 px"
+          ]
+        },
+        "accesibilidad": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta un recorrido de accesibilidad específico para esta clase."
+        },
+        "notacionMatematica": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta una comprobación de consistencia del texto matemático de esta clase."
+        }
+      },
+      "optionalComputationalEvidence": []
+    },
+    {
+      "id": "opt-o11-2",
+      "code": "O11-2",
+      "title": "Verificar independientemente una solución de redes",
+      "criteria": {
+        "objetivoMedible": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase28.mjs",
+            "O11-CAL-01"
+          ]
+        },
+        "prerrequisitos": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "solver",
+            "transbordo",
+            "python"
+          ]
+        },
+        "ejemploResuelto": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O11-2:full"
+          ]
+        },
+        "practicaGuiada": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O11-2:guided"
+          ]
+        },
+        "transferencia": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "Detectar violación de igualdad con capacidades satisfechas"
+          ]
+        },
+        "autoexplicacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "O11-2:contrast"
+          ]
+        },
+        "retroalimentacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase29.mjs",
+            "O11-CAL-01"
+          ]
+        },
+        "evaluacion": {
+          "score": 4,
+          "evidence": [
+            "js/optimizacion-o11.js",
+            "tools/test-optimizacion-fase28.mjs",
+            "C7-B-2"
+          ],
+          "limit": "Alineación estructural; la dificultad aún se estima."
+        },
+        "repasoEspaciado": {
+          "score": 3,
+          "evidence": [
+            "tools/test-optimizacion-fase30.mjs",
+            "js/optimizacion-repaso.js"
+          ],
+          "limit": "Las variantes y los intervalos están comprobados. Falta observar recuperación real."
+        },
+        "cargaLectura": {
+          "score": 4,
+          "evidence": [
+            "tools/browser/optimizacion-carga.spec.mjs",
+            "1297 palabras; 8 min estimados; 4 encabezados por 800 px"
+          ]
+        },
+        "accesibilidad": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta un recorrido de accesibilidad específico para esta clase."
+        },
+        "notacionMatematica": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta una comprobación de consistencia del texto matemático de esta clase."
+        }
+      },
+      "optionalComputationalEvidence": [
+        "optimizacion/data/mini-labs.json",
+        "tools/verify-optimizacion.py"
+      ]
+    },
+    {
+      "id": "opt-o12-1",
+      "code": "O12-1",
+      "title": "Comparar políticas y analizar cambios en los datos",
+      "criteria": {
+        "objetivoMedible": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase28.mjs",
+            "O12-CAL-01"
+          ]
+        },
+        "prerrequisitos": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "balance",
+            "solver"
+          ]
+        },
+        "ejemploResuelto": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O12-1:full"
+          ]
+        },
+        "practicaGuiada": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O12-1:guided"
+          ]
+        },
+        "transferencia": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "Sede adicional con nueva jerarquía de tarifas"
+          ]
+        },
+        "autoexplicacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "O12-1:contrast"
+          ]
+        },
+        "retroalimentacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase29.mjs",
+            "O12-CAL-01"
+          ]
+        },
+        "evaluacion": {
+          "score": 4,
+          "evidence": [
+            "js/optimizacion-o12.js",
+            "tools/test-optimizacion-fase28.mjs",
+            "C7-A-2"
+          ],
+          "limit": "Alineación estructural; la dificultad aún se estima."
+        },
+        "repasoEspaciado": {
+          "score": 3,
+          "evidence": [
+            "tools/test-optimizacion-fase30.mjs",
+            "js/optimizacion-repaso.js"
+          ],
+          "limit": "Las variantes y los intervalos están comprobados. Falta observar recuperación real."
+        },
+        "cargaLectura": {
+          "score": 4,
+          "evidence": [
+            "tools/browser/optimizacion-carga.spec.mjs",
+            "1539 palabras; 10 min estimados; 4 encabezados por 800 px"
+          ]
+        },
+        "accesibilidad": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta un recorrido de accesibilidad específico para esta clase."
+        },
+        "notacionMatematica": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta una comprobación de consistencia del texto matemático de esta clase."
+        }
+      },
+      "optionalComputationalEvidence": []
+    },
+    {
+      "id": "opt-o12-2",
+      "code": "O12-2",
+      "title": "Justificar el modelo y sus límites en una revisión",
+      "criteria": {
+        "objetivoMedible": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase28.mjs",
+            "O12-FOR-01"
+          ]
+        },
+        "prerrequisitos": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "auditoria",
+            "sensibilidad"
+          ]
+        },
+        "ejemploResuelto": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O12-2:full"
+          ]
+        },
+        "practicaGuiada": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "O12-2:guided"
+          ]
+        },
+        "transferencia": {
+          "score": 4,
+          "evidence": [
+            "tools/verify-optimizacion.py",
+            "Incorporar una obligación mínima sobre la ruta cara"
+          ]
+        },
+        "autoexplicacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase34.mjs",
+            "O12-2:contrast"
+          ]
+        },
+        "retroalimentacion": {
+          "score": 4,
+          "evidence": [
+            "tools/test-optimizacion-fase29.mjs",
+            "O12-FOR-01"
+          ]
+        },
+        "evaluacion": {
+          "score": 4,
+          "evidence": [
+            "js/optimizacion-o12.js",
+            "tools/test-optimizacion-fase28.mjs",
+            "C7-A-4"
+          ],
+          "limit": "Alineación estructural; la dificultad aún se estima."
+        },
+        "repasoEspaciado": {
+          "score": 3,
+          "evidence": [
+            "tools/test-optimizacion-fase30.mjs",
+            "js/optimizacion-repaso.js"
+          ],
+          "limit": "Las variantes y los intervalos están comprobados. Falta observar recuperación real."
+        },
+        "cargaLectura": {
+          "score": 4,
+          "evidence": [
+            "tools/browser/optimizacion-carga.spec.mjs",
+            "1352 palabras; 8 min estimados; 3 encabezados por 800 px"
+          ]
+        },
+        "accesibilidad": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta un recorrido de accesibilidad específico para esta clase."
+        },
+        "notacionMatematica": {
+          "score": null,
+          "evidence": [],
+          "limit": "Falta una comprobación de consistencia del texto matemático de esta clase."
+        }
+      },
+      "optionalComputationalEvidence": []
+    }
+  ]
+}

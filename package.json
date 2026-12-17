@@ -21,7 +21,7 @@
     "test:search": "node tools/test-search.mjs",
     "stamp": "node tools/stamp-assets.mjs",
     "test:stamp": "node tools/test-stamp.mjs",
-    "build": "npm run build:content && npm run build:manifest && npm run build:search && npm run build:css && npm run stamp && node tools/test-anim.mjs && npm run build:seo && node tools/build-speaking-lexicon.mjs && node tools/build-optimizacion-catalog.mjs && node tools/build-optimizacion-docs.mjs && node tools/build-optimizacion-carga.mjs && npm run build:sw",
+    "build": "npm run build:content && npm run build:manifest && npm run build:search && npm run build:css && npm run stamp && node tools/test-anim.mjs && npm run build:seo && node tools/build-speaking-lexicon.mjs && node tools/build-optimizacion-catalog.mjs && node tools/build-optimizacion-docs.mjs && node tools/build-optimizacion-carga.mjs && node tools/audit-optimizacion.mjs && npm run build:sw",
     "test:storage": "node tools/test-storage.mjs",
     "test:backup": "node tools/test-backup.mjs",
     "build:sw": "node tools/build-sw.mjs",
