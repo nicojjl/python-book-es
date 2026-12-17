@@ -55,6 +55,7 @@ const modules = (curriculum.units || []).map((unit) => {
         objetivoVerificable: `${cls.alignment.condition}, ${cls.alignment.action}. Para comprobarlo, ${cls.alignment.criterion}.`,
         alignment: cls.alignment,
         ...(cls.sequence ? { sequence: cls.sequence } : {}),
+        ...(cls.lessonPilot ? { lessonPilot: cls.lessonPilot } : {}),
         ...(cls.extension ? { extension: cls.extension } : {}),
         ...(miniLabs[cls.id] ? { miniLab: true } : {}),
         prerrequisitos: cls.prerrequisitos || [],

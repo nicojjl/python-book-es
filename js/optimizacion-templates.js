@@ -272,7 +272,7 @@
   function renderLesson(catalog, lesson, spec = {}) {
     const { html, raw } = PyBook._ctx;
     const layoutMode = spec.layoutMode || "estandar";
-    const pilot = spec.lessonPilot;
+    const pilot = lesson.lessonPilot || spec.lessonPilot;
     const sequence = lesson.sequence;
     const order = pilot ? DEFAULT_SECTION_ORDER : resolveSectionOrder(spec);
     const officialTags = (lesson.officialIds || []).length
@@ -461,7 +461,8 @@
           </section>` : ""}
         ${key === "ejerciciosAutonomos" && pilot ? html`
           <section class="opt-meta-card opt-block" data-opt-section="errorComun">
-            <h2>Error común</h2><p>${pilot.error}</p>
+            <h2>Error común</h2>
+            ${pilot.errorId ? renderRemediation(catalog, pilot) : html`<p>${pilot.error}</p>`}
           </section>` : ""}
         ${key === "resumen" && pilot ? html`
           <section class="opt-meta-card opt-block" data-opt-section="ticketSalida">

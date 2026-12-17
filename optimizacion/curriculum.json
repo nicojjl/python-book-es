@@ -193,6 +193,141 @@
             "action": "obtén el punto de intersección mediante eliminación",
             "criterion": "comprueba el par en ambas ecuaciones",
             "assessment": "diagnostico:sistemas"
+          },
+          "sequence": {
+            "full": {
+              "statement": "Dos mediciones del tráfico dan ⟦2x_1+x_2=10⟧ y ⟦x_1+2x_2=8⟧.",
+              "prompt": "Resta la mitad de la primera fila a la segunda y resuelve ⟦1,5x_2=3⟧.",
+              "answer": "Sustituye ⟦x_2=2⟧ en la primera fila. El reparto es ⟦(4,2)⟧.",
+              "verificacion": {
+                "metodo": "sistema",
+                "parametros": {
+                  "a": [
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      1,
+                      2
+                    ]
+                  ],
+                  "b": [
+                    10,
+                    8
+                  ],
+                  "c": [
+                    1,
+                    1
+                  ]
+                },
+                "resultado": {
+                  "x": [
+                    4,
+                    2
+                  ],
+                  "z": 6
+                }
+              }
+            },
+            "guided": {
+              "statement": "Mantén las filas y cambia los totales a 11 y 10.",
+              "prompt": "Completa el lado derecho de la segunda fila después de restar media primera fila.",
+              "answer": "Queda 4,5. Dividir por 1,5 da ⟦x_2=3⟧ y luego ⟦x_1=4⟧.",
+              "verificacion": {
+                "metodo": "sistema",
+                "parametros": {
+                  "a": [
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      1,
+                      2
+                    ]
+                  ],
+                  "b": [
+                    11,
+                    10
+                  ],
+                  "c": [
+                    1,
+                    1
+                  ]
+                },
+                "resultado": {
+                  "x": [
+                    4,
+                    3
+                  ],
+                  "z": 7
+                }
+              }
+            },
+            "new": {
+              "statement": "Dos medidores dan ⟦x_1+x_2=9⟧ y ⟦x_1-x_2=1⟧.",
+              "prompt": "Selecciona la operación de fila y verifica el reparto con los medidores originales.",
+              "answer": "Al sumar ambas filas se obtiene ⟦2x_1=10⟧. El reparto es ⟦(5,4)⟧.",
+              "verificacion": {
+                "metodo": "sistema",
+                "parametros": {
+                  "a": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      -1
+                    ]
+                  ],
+                  "b": [
+                    9,
+                    1
+                  ],
+                  "c": [
+                    1,
+                    1
+                  ]
+                },
+                "resultado": {
+                  "x": [
+                    5,
+                    4
+                  ],
+                  "z": 9
+                }
+              }
+            },
+            "explanation": {
+              "prompt": "¿Por qué conservas una de las filas originales?",
+              "answer": "Con ella puedes revertir la operación y recuperar la otra ecuación."
+            }
+          },
+          "lessonPilot": {
+            "errorId": "O0.interseccion-sustitucion",
+            "recap": [
+              "Cada fila representa un recurso.",
+              "Las dos igualdades comparten las incógnitas.",
+              "El pivote elimina un término.",
+              "El reemplazo de fila se puede revertir.",
+              "Sustituye en las filas originales."
+            ],
+            "ticket": [
+              [
+                "¿Qué incógnita desaparece al restar media primera fila?",
+                "La primera, porque 1 − 2/2 = 0."
+              ],
+              [
+                "¿Qué total queda en la segunda fila?",
+                "Tres, porque 8 − 10/2 = 3."
+              ],
+              [
+                "¿Qué consumos produce (4,2)?",
+                "Diez y ocho en el orden de las dos ecuaciones."
+              ]
+            ]
           }
         },
         {
@@ -214,6 +349,144 @@
             "action": "determina qué semiplano cumple la cota",
             "criterion": "justifica el sentido de la desigualdad y verifica el vector por sustitución",
             "assessment": "diagnostico:inecuaciones"
+          },
+          "sequence": {
+            "full": {
+              "statement": "Un enlace admite ⟦2x_1+x_2≤10⟧. Las tarifas son 5 y 2.",
+              "prompt": "Sustituye ⟦(3,4)⟧ y suma los costos unitarios.",
+              "answer": "Se usan las diez unidades y se pagan 23.",
+              "verificacion": {
+                "metodo": "comprobar_plan",
+                "parametros": {
+                  "a": [
+                    [
+                      2,
+                      1
+                    ]
+                  ],
+                  "b": [
+                    10
+                  ],
+                  "x": [
+                    3,
+                    4
+                  ],
+                  "c": [
+                    5,
+                    2
+                  ]
+                },
+                "resultado": {
+                  "holguras": [
+                    0
+                  ],
+                  "factible": true,
+                  "z": 23
+                }
+              }
+            },
+            "guided": {
+              "statement": "El límite baja a ocho y quieres usar ⟦(2,4)⟧.",
+              "prompt": "Calcula el consumo y completa el costo.",
+              "answer": "El consumo es ocho y el costo es 18.",
+              "verificacion": {
+                "metodo": "comprobar_plan",
+                "parametros": {
+                  "a": [
+                    [
+                      2,
+                      1
+                    ]
+                  ],
+                  "b": [
+                    8
+                  ],
+                  "x": [
+                    2,
+                    4
+                  ],
+                  "c": [
+                    5,
+                    2
+                  ]
+                },
+                "resultado": {
+                  "holguras": [
+                    0
+                  ],
+                  "factible": true,
+                  "z": 18
+                }
+              }
+            },
+            "new": {
+              "statement": "Agrega un segundo límite ⟦x_1+3x_2≤12⟧ y conserva el límite original de diez.",
+              "prompt": "Comprueba ⟦(3,4)⟧ en ambos enlaces antes de aceptar el costo.",
+              "answer": "Cuesta 23, pero no es factible. La segunda fila consume quince, tres por encima de su máximo.",
+              "verificacion": {
+                "metodo": "comprobar_plan",
+                "parametros": {
+                  "a": [
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      1,
+                      3
+                    ]
+                  ],
+                  "b": [
+                    10,
+                    12
+                  ],
+                  "x": [
+                    3,
+                    4
+                  ],
+                  "c": [
+                    5,
+                    2
+                  ]
+                },
+                "resultado": {
+                  "holguras": [
+                    0,
+                    -3
+                  ],
+                  "factible": false,
+                  "z": 23
+                }
+              }
+            },
+            "explanation": {
+              "prompt": "¿Para qué calcular holguras por separado?",
+              "answer": "La fila con holgura negativa localiza el enlace donde falla el plan."
+            }
+          },
+          "lessonPilot": {
+            "errorId": "O0.positividad-no-factibilidad",
+            "recap": [
+              "La ecuación dibuja la frontera.",
+              "La desigualdad conserva un lado.",
+              "No negatividad recorta al primer cuadrante.",
+              "Comprueba todas las filas del plan.",
+              "Calcula el costo con las tarifas unitarias."
+            ],
+            "ticket": [
+              [
+                "¿Qué consumo tiene (4,4)?",
+                "Doce, porque 2 × 4 + 4 = 12."
+              ],
+              [
+                "¿Cuánto cuesta (2,4)?",
+                "Dieciocho, porque 5 × 2 + 2 × 4 = 18."
+              ],
+              [
+                "¿Qué fila falla en (3,4) cuando se agrega la segunda cota?",
+                "La segunda. Consume quince de doce unidades."
+              ]
+            ]
           }
         }
       ]
