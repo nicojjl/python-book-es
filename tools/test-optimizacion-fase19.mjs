@@ -15,13 +15,23 @@ console.log("=== TESTS OPTIMIZACIÓN FASE 19 ===");
 assert.equal(bank.schemaVersion, "1.0.0", "schemaVersion debe ser 1.0.0");
 assert.ok(typeof bank.bankVersion === "string" && bank.bankVersion.length > 0);
 assert.equal(Object.keys(bank.modulesPrep || {}).length, 13, "Debe haber repaso breve para los 13 módulos O0-O12");
-assert.equal((bank.exercises || []).length, 39, "Debe haber 39 ejercicios (3 por módulo)");
+assert.ok(bank.exercises.length >= 104, "Debe haber al menos ocho ejercicios por módulo");
 
 for (const mod of catalog.modules) {
   const prep = bank.modulesPrep[mod.code];
   assert.ok(prep && Array.isArray(prep.repasoBreve) && prep.repasoBreve.length >= 3, `Falta repasoBreve en ${mod.code}`);
   const exs = bank.exercises.filter((e) => e.moduleCode === mod.code);
-  assert.equal(exs.length, 3, `${mod.code} debe tener 3 ejercicios`);
+  assert.ok(exs.length >= 8, `${mod.code} debe tener ocho ejercicios o más`);
+  assert.ok(exs.filter((exercise) => exercise.dificultad === "Avanzada").length / exs.length >= 0.25, mod.code);
+  assert.ok(exs.filter((exercise) => exercise.rolPrep === "problema_autonomo").length >= 3, mod.code);
+  assert.ok(exs.filter((exercise) => exercise.intercalados?.length).length >= 2, mod.code);
+  for (const exercise of exs) {
+    for (const prerequisite of exercise.intercalados || []) {
+      const previousIndex = catalog.modules.findIndex(({ code }) => code === prerequisite);
+      assert.ok(["MAT061", "INF129"].includes(prerequisite) ||
+        (previousIndex >= 0 && previousIndex < catalog.modules.indexOf(mod)), exercise.id);
+    }
+  }
   const tipos = new Set(exs.map((e) => e.tipo));
   assert.ok(tipos.has("conceptual") && tipos.has("calculo") && tipos.has("formulacion"), `${mod.code} debe distinguir conceptual, calculo y formulacion`);
   for (const ex of exs) {
@@ -32,7 +42,7 @@ for (const mod of catalog.modules) {
     assert.ok(ex.opciones.every((o) => ["supuesto", "ecuación", "paso"].includes(o.revisarTipo) && o.diagnostico));
   }
 }
-console.log("  ✅ Banco versionado verificado (13 módulos, 39 ejercicios: conceptual/calculo/formulacion)");
+console.log("  ✅ Banco versionado verificado (13 módulos con práctica avanzada, autónoma e intercalada)");
 
 // 2. Simular renderizado de #opt-o0-prep .. #opt-o12-prep
 function makeEl(id = "") {

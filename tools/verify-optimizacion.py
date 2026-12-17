@@ -242,7 +242,30 @@ def tsp(costs):
     return {"z": exact, "relajacion": relaxed["z"]}
 
 
+def arithmetic(expression):
+    import ast
+    import operator
+    from fractions import Fraction
+
+    operations = {
+        ast.Add: operator.add, ast.Sub: operator.sub,
+        ast.Mult: operator.mul, ast.Div: operator.truediv,
+    }
+
+    def evaluate(node):
+        if isinstance(node, ast.Constant) and type(node.value) in (int, float):
+            return Fraction(str(node.value))
+        if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
+            return -evaluate(node.operand)
+        if isinstance(node, ast.BinOp) and type(node.op) in operations:
+            return operations[type(node.op)](evaluate(node.left), evaluate(node.right))
+        raise ValueError("operación aritmética no admitida")
+
+    return {"valor": float(evaluate(ast.parse(expression, mode="eval").body))}
+
+
 METHODS = {
+    "aritmetica_exacta": arithmetic,
     "tsp": tsp,
     "no_solape": no_overlap,
     "particion": lambda value: {"inferior": math.floor(value), "superior": math.ceil(value)},

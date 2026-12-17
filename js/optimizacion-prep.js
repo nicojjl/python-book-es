@@ -154,6 +154,7 @@
             <span class="opt-badge opt-badge-prep">${tipoLabel(ex.tipo)}</span>
             <span class="opt-tag">${ex.dificultad}</span>
             <span class="opt-tag">~${ex.tiempoEstimadoMin} min</span>
+            ${ex.intercalados?.length ? html`<span class="opt-tag">Intercalado · ${ex.intercalados.join(" · ")}</span>` : ""}
             ${contextTag ? html`<span class="opt-tag">${contextTag}</span>` : ""}
           </div>
           <h3>${ex.id} · ${ex.objetivo}</h3>

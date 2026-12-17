@@ -2,7 +2,7 @@
 
 <!-- Generado por tools/build-optimizacion-docs.mjs -->
 
-13 módulos, 29 clases, 39 ítems de banco, 7 controles en dos formas, 3 proyectos y un simulacro de 90 minutos.
+13 módulos, 29 clases, 104 ítems de banco, 7 controles en dos formas, 3 proyectos y un simulacro de 90 minutos.
 
 ## Hallazgos de la auditoría didáctica
 
@@ -99,7 +99,7 @@ El banco y los controles mezclan sus alternativas por intento. El verificador nu
 - `#opt-o12-1` · Dado un despacho base y un aumento de demanda, compara el costo óptimo de ambos escenarios. Para comprobarlo, identifica la capacidad que se activa y cuantifica el aumento. Práctica `O12-CAL-01`. Evaluaciones del módulo C7.
 - `#opt-o12-2` · Dado un encargo logístico con activación y un gasto histórico, defiende la formulación y el método ante una revisión. Para comprobarlo, explicita dominios, restricciones, método y alcance de los supuestos. Práctica `O12-FOR-01`. Evaluaciones del módulo C7.
 
-## Banco 2026.12.2
+## Banco 2026.12.3
 
 ### O0-CON-01
 
@@ -623,6 +623,851 @@ Una clínica debe decidir entre Política A (minimizar costo eléctrico continuo
 **Solución** · Defensa en 4 pilares: (1) Dominio: x_i >= 0 continuos en A; x_i >= 0 e y_i in {0,1} en B. (2) Restricciones: demanda y x_i <= C_i y_i en B. (3) Método: PL (Simplex) para A, MILP (Branch & Bound) para B. (4) Límites: A minimiza gasto bajo operación normal; B cuantifica la prima por tolerar falla de 1 generador.
 
 **Verificación manual** · Compara dominios y requisitos de dos políticas sin una instancia numérica.
+
+### O0-EXT-01
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+En el equipo de redes sabes que dos veces el primer flujo más el segundo suman diez. Un medidor fija el segundo flujo en cuatro. ¿Cuál es el primer flujo?
+
+- A) Resultado 3 **[correcta]** Resta el segundo flujo antes de dividir por el coeficiente del primero.
+- B) Resultado de 8 **[sin crédito]** Resta el segundo flujo antes de dividir por el coeficiente del primero.
+- C) Valor calculado: 6 **[sin crédito]** Resta el segundo flujo antes de dividir por el coeficiente del primero.
+- D) Resultado 10 **[sin crédito]** Resta el segundo flujo antes de dividir por el coeficiente del primero.
+
+**Solución** · Resta el segundo flujo antes de dividir por el coeficiente del primero. El cálculo es (10 − 4) ÷ 2 = 3.
+
+### O0-EXT-02
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+El registro en Python es `filas = [[2, 4], [3, 7]]`. Calcula la suma de los dos elementos de la segunda fila.
+
+- A) Resultado 14 **[sin crédito]** El índice de la segunda fila es uno y deben sumarse sus dos componentes.
+- B) Resultado 10 **[correcta]** El índice de la segunda fila es uno y deben sumarse sus dos componentes.
+- C) Resultado de 11 **[sin crédito]** El índice de la segunda fila es uno y deben sumarse sus dos componentes.
+- D) Valor calculado: 13 **[sin crédito]** El índice de la segunda fila es uno y deben sumarse sus dos componentes.
+
+**Solución** · El índice de la segunda fila es uno y deben sumarse sus dos componentes. El cálculo es 3 + 7 = 10.
+
+### O0-EXT-03
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Un reparto (4,2) usa una red con capacidad doce y consumo 2x₁+x₂. ¿Cuánta capacidad queda?
+
+- A) Valor calculado: 10 **[sin crédito]** Primero pondera cada flujo y luego resta el consumo a la capacidad.
+- B) Resultado 12 **[sin crédito]** Primero pondera cada flujo y luego resta el consumo a la capacidad.
+- C) Resultado 2 **[correcta]** Primero pondera cada flujo y luego resta el consumo a la capacidad.
+- D) Resultado de 4 **[sin crédito]** Primero pondera cada flujo y luego resta el consumo a la capacidad.
+
+**Solución** · Primero pondera cada flujo y luego resta el consumo a la capacidad. El cálculo es 12 − (2 × 4 + 2) = 2.
+
+### O0-EXT-04
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Un script utiliza el primer dato de cada fila de `[[4, 1], [2, 7]]` como tarifa. Las cantidades son tres y cinco. Calcula el costo ponderado.
+
+- A) Resultado de 38 **[sin crédito]** Extrae la columna cero y multiplica cada tarifa por su cantidad.
+- B) Valor calculado: 29 **[sin crédito]** Extrae la columna cero y multiplica cada tarifa por su cantidad.
+- C) Resultado 40 **[sin crédito]** Extrae la columna cero y multiplica cada tarifa por su cantidad.
+- D) Resultado 22 **[correcta]** Extrae la columna cero y multiplica cada tarifa por su cantidad.
+
+**Solución** · Extrae la columna cero y multiplica cada tarifa por su cantidad. El cálculo es 4 × 3 + 2 × 5 = 22.
+
+### O0-EXT-05
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Una lista guarda los consumos por período [8, 10, 7]. Selecciona solo el segundo período y calcula su holgura respecto al máximo de doce.
+
+- A) Resultado 2 **[correcta]** El segundo período tiene índice uno. La holgura compara solo ese consumo con su máximo.
+- B) Resultado de 3 **[sin crédito]** El segundo período tiene índice uno. La holgura compara solo ese consumo con su máximo.
+- C) Valor calculado: 4 **[sin crédito]** El segundo período tiene índice uno. La holgura compara solo ese consumo con su máximo.
+- D) Resultado 12 **[sin crédito]** El segundo período tiene índice uno. La holgura compara solo ese consumo con su máximo.
+
+**Solución** · El segundo período tiene índice uno. La holgura compara solo ese consumo con su máximo. El cálculo es 12 − 10 = 2.
+
+### O1-EXT-01
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Una actividad consume dos litros por lote y otra tres. El plan usa cinco y dos lotes. ¿Cuántos litros debe poder suministrar el depósito?
+
+- A) Resultado 21 **[sin crédito]** Suma las cantidades ponderadas por los coeficientes de consumo.
+- B) Resultado 16 **[correcta]** Suma las cantidades ponderadas por los coeficientes de consumo.
+- C) Resultado de 14 **[sin crédito]** Suma las cantidades ponderadas por los coeficientes de consumo.
+- D) Valor calculado: 19 **[sin crédito]** Suma las cantidades ponderadas por los coeficientes de consumo.
+
+**Solución** · Suma las cantidades ponderadas por los coeficientes de consumo. El cálculo es 2 × 5 + 3 × 2 = 16.
+
+### O1-EXT-02
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Un depósito empieza con ocho unidades, recibe seis y entrega nueve. ¿Cuántas unidades quedan al cierre?
+
+- A) Valor calculado: 13 **[sin crédito]** Las entregas se restan del inventario y las entradas se agregan.
+- B) Resultado 23 **[sin crédito]** Las entregas se restan del inventario y las entradas se agregan.
+- C) Resultado 5 **[correcta]** Las entregas se restan del inventario y las entradas se agregan.
+- D) Resultado de 7 **[sin crédito]** Las entregas se restan del inventario y las entradas se agregan.
+
+**Solución** · Las entregas se restan del inventario y las entradas se agregan. El cálculo es 8 + 6 − 9 = 5.
+
+### O1-EXT-03
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Tienes veinticuatro unidades y conservas una reserva de seis. ¿Cuál es la entrega máxima admisible?
+
+- A) Resultado de 24 **[sin crédito]** Separa la reserva obligatoria del inventario que se puede usar.
+- B) Valor calculado: 28 **[sin crédito]** Separa la reserva obligatoria del inventario que se puede usar.
+- C) Resultado 30 **[sin crédito]** Separa la reserva obligatoria del inventario que se puede usar.
+- D) Resultado 18 **[correcta]** Separa la reserva obligatoria del inventario que se puede usar.
+
+**Solución** · Separa la reserva obligatoria del inventario que se puede usar. El cálculo es 24 − 6 = 18.
+
+### O1-EXT-04
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Si la restricción del turno es ⟦2x₁+x₂≤20⟧, calcula la entrega adicional máxima de tipo 2 en el plan (6,5), sin cambiar el tipo 1.
+
+- A) Resultado 3 **[correcta]** Usa la holgura de la desigualdad; cada unidad de tipo 2 consume una unidad.
+- B) Resultado de 5 **[sin crédito]** Usa la holgura de la desigualdad; cada unidad de tipo 2 consume una unidad.
+- C) Valor calculado: 15 **[sin crédito]** Usa la holgura de la desigualdad; cada unidad de tipo 2 consume una unidad.
+- D) Resultado 17 **[sin crédito]** Usa la holgura de la desigualdad; cada unidad de tipo 2 consume una unidad.
+
+**Solución** · Usa la holgura de la desigualdad; cada unidad de tipo 2 consume una unidad. El cálculo es 20 − (2 × 6 + 5) = 3.
+
+### O1-EXT-05
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+El costo es una suma ponderada: 4 por unidad y 3 por hora. Un plan usa seis unidades y ocho horas, con cargo fijo de diez. Calcula el total.
+
+- A) Resultado 62 **[sin crédito]** Multiplica por unidad antes de agregar el cargo fijo.
+- B) Resultado 58 **[correcta]** Multiplica por unidad antes de agregar el cargo fijo.
+- C) Resultado de 48 **[sin crédito]** Multiplica por unidad antes de agregar el cargo fijo.
+- D) Valor calculado: 52 **[sin crédito]** Multiplica por unidad antes de agregar el cargo fijo.
+
+**Solución** · Multiplica por unidad antes de agregar el cargo fijo. El cálculo es 4 × 6 + 3 × 8 + 10 = 58.
+
+### O2-EXT-01
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+En una región no negativa, las capacidades son x₁+x₂≤6 y x₁≤4. ¿Qué valor máximo toma 4x₁+2x₂?
+
+- A) Valor calculado: 22 **[sin crédito]** Conviene ocupar el límite de la decisión con aporte mayor y completar la capacidad restante.
+- B) Resultado 24 **[sin crédito]** Conviene ocupar el límite de la decisión con aporte mayor y completar la capacidad restante.
+- C) Resultado 20 **[correcta]** Conviene ocupar el límite de la decisión con aporte mayor y completar la capacidad restante.
+- D) Resultado de 16 **[sin crédito]** Conviene ocupar el límite de la decisión con aporte mayor y completar la capacidad restante.
+
+**Solución** · Conviene ocupar el límite de la decisión con aporte mayor y completar la capacidad restante. El cálculo es 4 × 4 + 2 × 2 = 20.
+
+### O2-EXT-02
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Minimiza ⟦3x_1+5x_2⟧ imponiendo ⟦x_1+x_2=9⟧ y ⟦x_1≤7⟧. ¿Cuál es el costo mínimo?
+
+- A) Resultado de 27 **[sin crédito]** La actividad más barata cubre hasta su tope; la otra cubre lo que falta.
+- B) Valor calculado: 33 **[sin crédito]** La actividad más barata cubre hasta su tope; la otra cubre lo que falta.
+- C) Resultado 45 **[sin crédito]** La actividad más barata cubre hasta su tope; la otra cubre lo que falta.
+- D) Resultado 31 **[correcta]** La actividad más barata cubre hasta su tope; la otra cubre lo que falta.
+
+**Solución** · La actividad más barata cubre hasta su tope; la otra cubre lo que falta. El cálculo es 3 × 7 + 5 × 2 = 31.
+
+### O2-EXT-03
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Maximiza ⟦3x_1+3x_2⟧ con ⟦x_1+x_2≤11⟧ y cantidades no negativas. ¿Qué valor comparten todos los óptimos?
+
+- A) Resultado 33 **[correcta]** Las rectas objetivo son paralelas a la frontera de capacidad.
+- B) Resultado de 22 **[sin crédito]** Las rectas objetivo son paralelas a la frontera de capacidad.
+- C) Valor calculado: 36 **[sin crédito]** Las rectas objetivo son paralelas a la frontera de capacidad.
+- D) Resultado 44 **[sin crédito]** Las rectas objetivo son paralelas a la frontera de capacidad.
+
+**Solución** · Las rectas objetivo son paralelas a la frontera de capacidad. El cálculo es 3 × 11 = 33.
+
+### O2-EXT-04
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+El punto que satisface ⟦x_1+x_2=7⟧ y ⟦x_1-x_2=3⟧ usa un recurso a ritmos dos y uno. ¿Cuánto consume ese punto?
+
+- A) Resultado 17 **[sin crédito]** Resuelve el cruce y después aplica la fila de consumo.
+- B) Resultado 12 **[correcta]** Resuelve el cruce y después aplica la fila de consumo.
+- C) Resultado de 10 **[sin crédito]** Resuelve el cruce y después aplica la fila de consumo.
+- D) Valor calculado: 13 **[sin crédito]** Resuelve el cruce y después aplica la fila de consumo.
+
+**Solución** · Resuelve el cruce y después aplica la fila de consumo. El cálculo es 2 × ((7 + 3) ÷ 2) + (7 − 3) ÷ 2 = 12.
+
+### O2-EXT-05
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+La solución gráfica (3,4) cumple el modelo original. Se añade una reserva de dos unidades a una capacidad de dieciséis. Con consumos tres y uno, ¿cuánta holgura permanece?
+
+- A) Valor calculado: 3 **[sin crédito]** La reserva cambia el máximo disponible antes de evaluar el vértice.
+- B) Resultado 13 **[sin crédito]** La reserva cambia el máximo disponible antes de evaluar el vértice.
+- C) Resultado 1 **[correcta]** La reserva cambia el máximo disponible antes de evaluar el vértice.
+- D) Resultado de 2 **[sin crédito]** La reserva cambia el máximo disponible antes de evaluar el vértice.
+
+**Solución** · La reserva cambia el máximo disponible antes de evaluar el vértice. El cálculo es 16 − 2 − (3 × 3 + 4) = 1.
+
+### O3-EXT-01
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Dos filas limitan una variable entrante: coeficientes dos y tres, y holguras ocho y quince. ¿Cuánto puede crecer antes del pivote?
+
+- A) Resultado de 5 **[sin crédito]** Compara las razones y usa la que se agota primero.
+- B) Valor calculado: 12 **[sin crédito]** Compara las razones y usa la que se agota primero.
+- C) Resultado 15 **[sin crédito]** Compara las razones y usa la que se agota primero.
+- D) Resultado 4 **[correcta]** Compara las razones y usa la que se agota primero.
+
+**Solución** · Compara las razones y usa la que se agota primero. El cálculo es 8 ÷ 2 = 4.
+
+### O3-EXT-02
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Las holguras iniciales son doce y diez. La columna que entra consume tres y dos. Tras el primer pivote, ¿cuánto queda en la segunda holgura?
+
+- A) Resultado 2 **[correcta]** La primera fila limita el avance a cuatro. Sustituye ese avance en la segunda.
+- B) Resultado de 4 **[sin crédito]** La primera fila limita el avance a cuatro. Sustituye ese avance en la segunda.
+- C) Valor calculado: 6 **[sin crédito]** La primera fila limita el avance a cuatro. Sustituye ese avance en la segunda.
+- D) Resultado 10 **[sin crédito]** La primera fila limita el avance a cuatro. Sustituye ese avance en la segunda.
+
+**Solución** · La primera fila limita el avance a cuatro. Sustituye ese avance en la segunda. El cálculo es 10 − 2 × (12 ÷ 3) = 2.
+
+### O3-EXT-03
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+En una tabla de maximización, haces crecer en tres unidades una variable con mejora de cuatro unidades de valor por unidad. Si partes de siete, ¿qué objetivo alcanzas?
+
+- A) Resultado 21 **[sin crédito]** Agrega la mejora marginal multiplicada por el avance al valor actual.
+- B) Resultado 19 **[correcta]** Agrega la mejora marginal multiplicada por el avance al valor actual.
+- C) Resultado de 13 **[sin crédito]** Agrega la mejora marginal multiplicada por el avance al valor actual.
+- D) Valor calculado: 16 **[sin crédito]** Agrega la mejora marginal multiplicada por el avance al valor actual.
+
+**Solución** · Agrega la mejora marginal multiplicada por el avance al valor actual. El cálculo es 7 + 3 × 4 = 19.
+
+### O3-EXT-04
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+El primer pivote lleva al vértice (4,0). Comprueba en la fila ⟦x₁+2x₂≤9⟧ cuánta holgura queda.
+
+- A) Valor calculado: 7 **[sin crédito]** Sustituye las coordenadas del nuevo vértice en la fila original.
+- B) Resultado 13 **[sin crédito]** Sustituye las coordenadas del nuevo vértice en la fila original.
+- C) Resultado 5 **[correcta]** Sustituye las coordenadas del nuevo vértice en la fila original.
+- D) Resultado de 4 **[sin crédito]** Sustituye las coordenadas del nuevo vértice en la fila original.
+
+**Solución** · Sustituye las coordenadas del nuevo vértice en la fila original. El cálculo es 9 − (4 + 2 × 0) = 5.
+
+### O3-EXT-05
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Dos filas activas son ⟦2x₁+x₂=10⟧ y ⟦x₁+x₂=7⟧. El beneficio unitario es cinco y dos. Evalúa el objetivo en el cruce de ese pivote.
+
+- A) Resultado de 17 **[sin crédito]** Elimina x₂ restando las filas. Usa ambas coordenadas para evaluar el objetivo.
+- B) Valor calculado: 21 **[sin crédito]** Elimina x₂ restando las filas. Usa ambas coordenadas para evaluar el objetivo.
+- C) Resultado 25 **[sin crédito]** Elimina x₂ restando las filas. Usa ambas coordenadas para evaluar el objetivo.
+- D) Resultado 23 **[correcta]** Elimina x₂ restando las filas. Usa ambas coordenadas para evaluar el objetivo.
+
+**Solución** · Elimina x₂ restando las filas. Usa ambas coordenadas para evaluar el objetivo. El cálculo es 5 × (10 − 7) + 2 × (7 − (10 − 7)) = 23.
+
+### O4-EXT-01
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Un modelo paga cinco por abrir una estación y tres por envío. Si procesa seis unidades y la sede es la única abierta, ¿cuánto cuesta?
+
+- A) Resultado 23 **[correcta]** Cobra la apertura una vez y el costo variable por cada unidad.
+- B) Resultado de 18 **[sin crédito]** Cobra la apertura una vez y el costo variable por cada unidad.
+- C) Valor calculado: 26 **[sin crédito]** Cobra la apertura una vez y el costo variable por cada unidad.
+- D) Resultado 48 **[sin crédito]** Cobra la apertura una vez y el costo variable por cada unidad.
+
+**Solución** · Cobra la apertura una vez y el costo variable por cada unidad. El cálculo es 5 + 3 × 6 = 23.
+
+### O4-EXT-02
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Una estación cerrada tiene capacidad nominal de nueve. Su flujo se rige por ⟦x≤9y⟧ con y=0. ¿Cuánto puede enviar?
+
+- A) Resultado 10 **[sin crédito]** El indicador desactiva toda la capacidad de esa estación.
+- B) Resultado 0 **[correcta]** El indicador desactiva toda la capacidad de esa estación.
+- C) Resultado de 4 **[sin crédito]** El indicador desactiva toda la capacidad de esa estación.
+- D) Valor calculado: 9 **[sin crédito]** El indicador desactiva toda la capacidad de esa estación.
+
+**Solución** · El indicador desactiva toda la capacidad de esa estación. El cálculo es 9 × 0 = 0.
+
+### O4-EXT-03
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Cada equipo cuesta cuatro unidades y solo hay diecinueve. ¿Cuál es el mayor número de equipos completos disponibles?
+
+- A) Valor calculado: 7 **[sin crédito]** Busca el mayor múltiplo de cuatro que cabe en el presupuesto.
+- B) Resultado 12 **[sin crédito]** Busca el mayor múltiplo de cuatro que cabe en el presupuesto.
+- C) Resultado 4 **[correcta]** Busca el mayor múltiplo de cuatro que cabe en el presupuesto.
+- D) Resultado de 5 **[sin crédito]** Busca el mayor múltiplo de cuatro que cabe en el presupuesto.
+
+**Solución** · Busca el mayor múltiplo de cuatro que cabe en el presupuesto. El cálculo es (19 − 3) ÷ 4 = 4.
+
+### O4-EXT-04
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+La relajación permite 4,5 equipos con costo unitario dos y presupuesto nueve. Si compras cuatro equipos, calcula la holgura del presupuesto en el plan entero.
+
+- A) Resultado de 0 **[sin crédito]** Evalúa la holgura tras fijar el plan entero, no en el punto relajado.
+- B) Valor calculado: 2 **[sin crédito]** Evalúa la holgura tras fijar el plan entero, no en el punto relajado.
+- C) Resultado 17 **[sin crédito]** Evalúa la holgura tras fijar el plan entero, no en el punto relajado.
+- D) Resultado 1 **[correcta]** Evalúa la holgura tras fijar el plan entero, no en el punto relajado.
+
+**Solución** · Evalúa la holgura tras fijar el plan entero, no en el punto relajado. El cálculo es 9 − 4 × 2 = 1.
+
+### O4-EXT-05
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Dos sedes abiertas aportan máximo cinco y siete unidades. Antes de minimizar el costo debes reservar tres unidades para contingencias. ¿Qué demanda máxima puedes comprometer?
+
+- A) Resultado 9 **[correcta]** Resta la reserva a la suma de las capacidades activadas.
+- B) Resultado de 7 **[sin crédito]** Resta la reserva a la suma de las capacidades activadas.
+- C) Valor calculado: 12 **[sin crédito]** Resta la reserva a la suma de las capacidades activadas.
+- D) Resultado 15 **[sin crédito]** Resta la reserva a la suma de las capacidades activadas.
+
+**Solución** · Resta la reserva a la suma de las capacidades activadas. El cálculo es 5 + 7 − 3 = 9.
+
+### O5-EXT-01
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Un problema de máximo tiene incumbente de 23 y su única rama abierta una cota de 28. ¿Cuánto podría mejorar como máximo la incumbente?
+
+- A) Resultado 28 **[sin crédito]** Resta el valor del plan factible de la cota optimista.
+- B) Resultado 5 **[correcta]** Resta el valor del plan factible de la cota optimista.
+- C) Resultado de 4 **[sin crédito]** Resta el valor del plan factible de la cota optimista.
+- D) Valor calculado: 23 **[sin crédito]** Resta el valor del plan factible de la cota optimista.
+
+**Solución** · Resta el valor del plan factible de la cota optimista. El cálculo es 28 − 23 = 5.
+
+### O5-EXT-02
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+La menor cota de las ramas vivas es diez y la incumbente de minimización es dieciocho. ¿Cuánto separa ambas cifras?
+
+- A) Valor calculado: 18 **[sin crédito]** Calcula una brecha absoluta, sin dividir por el objetivo.
+- B) Resultado 28 **[sin crédito]** Calcula una brecha absoluta, sin dividir por el objetivo.
+- C) Resultado 8 **[correcta]** Calcula una brecha absoluta, sin dividir por el objetivo.
+- D) Resultado de 10 **[sin crédito]** Calcula una brecha absoluta, sin dividir por el objetivo.
+
+**Solución** · Calcula una brecha absoluta, sin dividir por el objetivo. El cálculo es 18 − 10 = 8.
+
+### O5-EXT-03
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Las cotas superiores vivas eran 30 y 27. Se cierra la rama con cota 30 y la incumbente alcanza 26. ¿Qué brecha absoluta queda?
+
+- A) Resultado de 4 **[sin crédito]** Tras la poda usa solo la rama viva.
+- B) Valor calculado: 26 **[sin crédito]** Tras la poda usa solo la rama viva.
+- C) Resultado 27 **[sin crédito]** Tras la poda usa solo la rama viva.
+- D) Resultado 1 **[correcta]** Tras la poda usa solo la rama viva.
+
+**Solución** · Tras la poda usa solo la rama viva. El cálculo es 27 − 26 = 1.
+
+### O5-EXT-04
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Una rama fija cuatro unidades enteras y el presupuesto es once con costo unitario dos. Antes de considerar la poda, ¿qué holgura tiene el recurso?
+
+- A) Resultado 3 **[correcta]** Audita el punto entero con la fila original, como en una tabla de holguras.
+- B) Resultado de 7 **[sin crédito]** Audita el punto entero con la fila original, como en una tabla de holguras.
+- C) Valor calculado: 8 **[sin crédito]** Audita el punto entero con la fila original, como en una tabla de holguras.
+- D) Resultado 11 **[sin crédito]** Audita el punto entero con la fila original, como en una tabla de holguras.
+
+**Solución** · Audita el punto entero con la fila original, como en una tabla de holguras. El cálculo es 11 − 4 × 2 = 3.
+
+### O5-EXT-05
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+El mejor vértice continuo de una rama da 37,5. El mejor plan entero conocido vale 32. Calcula la brecha absoluta de esa rama.
+
+- A) Resultado 6.5 **[sin crédito]** La cota continua se compara con el valor entero sin redondearla.
+- B) Resultado 5.5 **[correcta]** La cota continua se compara con el valor entero sin redondearla.
+- C) Resultado de 3.5 **[sin crédito]** La cota continua se compara con el valor entero sin redondearla.
+- D) Valor calculado: 4.5 **[sin crédito]** La cota continua se compara con el valor entero sin redondearla.
+
+**Solución** · La cota continua se compara con el valor entero sin redondearla. El cálculo es 37.5 − 32 = 5.5.
+
+### O6-EXT-01
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Una tarea dura cuatro bloques y comienza en el bloque tres. Otra solo puede empezar una vez que termine. ¿Cuál es su primer inicio posible?
+
+- A) Valor calculado: 8 **[sin crédito]** El primer instante permitido es el fin de la primera tarea.
+- B) Resultado 11 **[sin crédito]** El primer instante permitido es el fin de la primera tarea.
+- C) Resultado 7 **[correcta]** El primer instante permitido es el fin de la primera tarea.
+- D) Resultado de 6 **[sin crédito]** El primer instante permitido es el fin de la primera tarea.
+
+**Solución** · El primer instante permitido es el fin de la primera tarea. El cálculo es 3 + 4 = 7.
+
+### O6-EXT-02
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Tres mantenimientos de dos, cuatro y tres bloques se hacen consecutivamente desde cero en la misma máquina. ¿Cuándo termina el último?
+
+- A) Resultado de 7 **[sin crédito]** En una máquina no se superponen las duraciones.
+- B) Valor calculado: 8 **[sin crédito]** En una máquina no se superponen las duraciones.
+- C) Resultado 12 **[sin crédito]** En una máquina no se superponen las duraciones.
+- D) Resultado 9 **[correcta]** En una máquina no se superponen las duraciones.
+
+**Solución** · En una máquina no se superponen las duraciones. El cálculo es 2 + 4 + 3 = 9.
+
+### O6-EXT-03
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Una tarea comienza a las cinco y tarda tres bloques. Su sucesora requiere dos bloques libres adicionales antes de empezar. ¿Cuál es su inicio mínimo?
+
+- A) Resultado 10 **[correcta]** Suma la duración y los bloques obligatorios de separación al inicio de la primera tarea.
+- B) Resultado de 8 **[sin crédito]** Suma la duración y los bloques obligatorios de separación al inicio de la primera tarea.
+- C) Valor calculado: 11 **[sin crédito]** Suma la duración y los bloques obligatorios de separación al inicio de la primera tarea.
+- D) Resultado 13 **[sin crédito]** Suma la duración y los bloques obligatorios de separación al inicio de la primera tarea.
+
+**Solución** · Suma la duración y los bloques obligatorios de separación al inicio de la primera tarea. El cálculo es 5 + 3 + 2 = 10.
+
+### O6-EXT-04
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Hay nueve turnos posibles. Se deben reservar tres para descanso y dos para contingencia, sin solaparlas. ¿Cuántos quedan para asignaciones?
+
+- A) Resultado 12 **[sin crédito]** Ante dos reservas separadas, descuenta ambas de la disponibilidad.
+- B) Resultado 4 **[correcta]** Ante dos reservas separadas, descuenta ambas de la disponibilidad.
+- C) Resultado de 6 **[sin crédito]** Ante dos reservas separadas, descuenta ambas de la disponibilidad.
+- D) Valor calculado: 7 **[sin crédito]** Ante dos reservas separadas, descuenta ambas de la disponibilidad.
+
+**Solución** · Ante dos reservas separadas, descuenta ambas de la disponibilidad. El cálculo es 9 − 3 − 2 = 4.
+
+### O6-EXT-05
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Dos técnicos cubren seis tareas consecutivas. Tras las cuatro primeras solo queda uno habilitado y puede atender dos más. ¿Cuántas tareas quedan sin cobertura?
+
+- A) Valor calculado: 4 **[sin crédito]** Separa disponibilidad de cobertura. La demanda no atendida es lo que queda tras ambos tramos.
+- B) Resultado 6 **[sin crédito]** Separa disponibilidad de cobertura. La demanda no atendida es lo que queda tras ambos tramos.
+- C) Resultado 0 **[correcta]** Separa disponibilidad de cobertura. La demanda no atendida es lo que queda tras ambos tramos.
+- D) Resultado de 2 **[sin crédito]** Separa disponibilidad de cobertura. La demanda no atendida es lo que queda tras ambos tramos.
+
+**Solución** · Separa disponibilidad de cobertura. La demanda no atendida es lo que queda tras ambos tramos. El cálculo es 6 − 4 − 2 = 0.
+
+### O7-EXT-01
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Una bodega envía seis cajas a tarifa dos y nueve a tarifa cuatro. ¿Cuál es el costo total de esos envíos?
+
+- A) Resultado de 36 **[sin crédito]** Aplica la tarifa de cada arco a las cajas que lo usan.
+- B) Valor calculado: 42 **[sin crédito]** Aplica la tarifa de cada arco a las cajas que lo usan.
+- C) Resultado 54 **[sin crédito]** Aplica la tarifa de cada arco a las cajas que lo usan.
+- D) Resultado 48 **[correcta]** Aplica la tarifa de cada arco a las cajas que lo usan.
+
+**Solución** · Aplica la tarifa de cada arco a las cajas que lo usan. El cálculo es 6 × 2 + 9 × 4 = 48.
+
+### O7-EXT-02
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Una tienda necesita doce cajas y solo puede recibir siete desde su primer origen. ¿Qué mínimo debe recibir desde el otro?
+
+- A) Resultado 5 **[correcta]** Conserva la demanda y resta la parte que llega por el arco saturado.
+- B) Resultado de 7 **[sin crédito]** Conserva la demanda y resta la parte que llega por el arco saturado.
+- C) Valor calculado: 12 **[sin crédito]** Conserva la demanda y resta la parte que llega por el arco saturado.
+- D) Resultado 19 **[sin crédito]** Conserva la demanda y resta la parte que llega por el arco saturado.
+
+**Solución** · Conserva la demanda y resta la parte que llega por el arco saturado. El cálculo es 12 − 7 = 5.
+
+### O7-EXT-03
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Dos almacenes ofertan quince y diez cajas. Las tiendas exigen doce y seis. ¿Cuántas cajas pueden quedar sin despachar?
+
+- A) Resultado 16 **[sin crédito]** Resta la demanda total de la oferta total disponible.
+- B) Resultado 7 **[correcta]** Resta la demanda total de la oferta total disponible.
+- C) Resultado de 9 **[sin crédito]** Resta la demanda total de la oferta total disponible.
+- D) Valor calculado: 14 **[sin crédito]** Resta la demanda total de la oferta total disponible.
+
+**Solución** · Resta la demanda total de la oferta total disponible. El cálculo es 15 + 10 − 12 − 6 = 7.
+
+### O7-EXT-04
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Se reservan tres de las catorce cajas de una bodega. Ese origen envía cuatro cajas a una tienda y el resto a otra. ¿Cuál es el envío máximo al segundo destino?
+
+- A) Valor calculado: 10 **[sin crédito]** Primero reduce la capacidad por la reserva y luego aplica el balance de envíos.
+- B) Resultado 11 **[sin crédito]** Primero reduce la capacidad por la reserva y luego aplica el balance de envíos.
+- C) Resultado 7 **[correcta]** Primero reduce la capacidad por la reserva y luego aplica el balance de envíos.
+- D) Resultado de 9 **[sin crédito]** Primero reduce la capacidad por la reserva y luego aplica el balance de envíos.
+
+**Solución** · Primero reduce la capacidad por la reserva y luego aplica el balance de envíos. El cálculo es 14 − 3 − 4 = 7.
+
+### O7-EXT-05
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Una ruta binaria cerrada aporta cero. Las otras dos rutas aportan cinco cajas por arco y la tienda necesita trece. ¿Cuál es el déficit?
+
+- A) Resultado de 5 **[sin crédito]** La ruta apagada no suma a la cota de entrada.
+- B) Valor calculado: 10 **[sin crédito]** La ruta apagada no suma a la cota de entrada.
+- C) Resultado 13 **[sin crédito]** La ruta apagada no suma a la cota de entrada.
+- D) Resultado 3 **[correcta]** La ruta apagada no suma a la cota de entrada.
+
+**Solución** · La ruta apagada no suma a la cota de entrada. El cálculo es 13 − (5 + 5) = 3.
+
+### O8-EXT-01
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Un router recibe diez unidades de A y cuatro de B. Envía nueve por un arco y el resto por otro. ¿Cuál es el segundo envío?
+
+- A) Resultado 5 **[correcta]** Iguala el total que entra con el total que sale.
+- B) Resultado de 4 **[sin crédito]** Iguala el total que entra con el total que sale.
+- C) Valor calculado: 9 **[sin crédito]** Iguala el total que entra con el total que sale.
+- D) Resultado 14 **[sin crédito]** Iguala el total que entra con el total que sale.
+
+**Solución** · Iguala el total que entra con el total que sale. El cálculo es 10 + 4 − 9 = 5.
+
+### O8-EXT-02
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Una ruta indirecta cobra tres por su entrada y cuatro por su salida. ¿Cuánto cuesta llevar seis unidades por ambos arcos?
+
+- A) Resultado 48 **[sin crédito]** Cada caja paga ambas tarifas, no solo una.
+- B) Resultado 42 **[correcta]** Cada caja paga ambas tarifas, no solo una.
+- C) Resultado de 18 **[sin crédito]** Cada caja paga ambas tarifas, no solo una.
+- D) Valor calculado: 24 **[sin crédito]** Cada caja paga ambas tarifas, no solo una.
+
+**Solución** · Cada caja paga ambas tarifas, no solo una. El cálculo es 6 × (3 + 4) = 42.
+
+### O8-EXT-03
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+En el único corredor hacia un destino, las capacidades de entrada y salida son once y ocho. El destino exige diez. ¿Cuál es el déficit mínimo?
+
+- A) Valor calculado: 8 **[sin crédito]** La capacidad de un corredor en serie viene del tramo más estrecho.
+- B) Resultado 11 **[sin crédito]** La capacidad de un corredor en serie viene del tramo más estrecho.
+- C) Resultado 2 **[correcta]** La capacidad de un corredor en serie viene del tramo más estrecho.
+- D) Resultado de 3 **[sin crédito]** La capacidad de un corredor en serie viene del tramo más estrecho.
+
+**Solución** · La capacidad de un corredor en serie viene del tramo más estrecho. El cálculo es 10 − 8 = 2.
+
+### O8-EXT-04
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Al hub llegan doce cajas. El hub conserva tres en stock, envía cuatro a A y el saldo a B. ¿Cuánto recibe B?
+
+- A) Resultado de 7 **[sin crédito]** Si hay inventario, el saldo de entradas y salidas de arcos ya no es cero.
+- B) Valor calculado: 8 **[sin crédito]** Si hay inventario, el saldo de entradas y salidas de arcos ya no es cero.
+- C) Resultado 12 **[sin crédito]** Si hay inventario, el saldo de entradas y salidas de arcos ya no es cero.
+- D) Resultado 5 **[correcta]** Si hay inventario, el saldo de entradas y salidas de arcos ya no es cero.
+
+**Solución** · Si hay inventario, el saldo de entradas y salidas de arcos ya no es cero. El cálculo es 12 − 3 − 4 = 5.
+
+### O8-EXT-05
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Una ruta directa está apagada. Dos corredores habilitados entregan como máximo ocho y seis unidades. Hay que entregar diecisiete. ¿Qué déficit prueba el corte?
+
+- A) Resultado 3 **[correcta]** Suma solo arcos activos que cruzan el corte hacia el destino.
+- B) Resultado de 6 **[sin crédito]** Suma solo arcos activos que cruzan el corte hacia el destino.
+- C) Valor calculado: 9 **[sin crédito]** Suma solo arcos activos que cruzan el corte hacia el destino.
+- D) Resultado 14 **[sin crédito]** Suma solo arcos activos que cruzan el corte hacia el destino.
+
+**Solución** · Suma solo arcos activos que cruzan el corte hacia el destino. El cálculo es 17 − 8 − 6 = 3.
+
+### O9-EXT-01
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Una asignación usa los pares (A,1), (B,3) y (C,2), con costos 3, 4 y 8. Calcula el total.
+
+- A) Resultado 19 **[sin crédito]** Suma cada par usado exactamente una vez.
+- B) Resultado 15 **[correcta]** Suma cada par usado exactamente una vez.
+- C) Resultado de 12 **[sin crédito]** Suma cada par usado exactamente una vez.
+- D) Valor calculado: 16 **[sin crédito]** Suma cada par usado exactamente una vez.
+
+**Solución** · Suma cada par usado exactamente una vez. El cálculo es 3 + 4 + 8 = 15.
+
+### O9-EXT-02
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Dos técnicos tienen costos por fila (3,7) y (4,9). Si el primero hace la segunda tarea y el segundo la primera, ¿cuál es el costo?
+
+- A) Valor calculado: 12 **[sin crédito]** Lee la columna seleccionada de cada fila sin repetir una tarea.
+- B) Resultado 16 **[sin crédito]** Lee la columna seleccionada de cada fila sin repetir una tarea.
+- C) Resultado 11 **[correcta]** Lee la columna seleccionada de cada fila sin repetir una tarea.
+- D) Resultado de 10 **[sin crédito]** Lee la columna seleccionada de cada fila sin repetir una tarea.
+
+**Solución** · Lee la columna seleccionada de cada fila sin repetir una tarea. El cálculo es 7 + 4 = 11.
+
+### O9-EXT-03
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Un plan inicial cuesta dieciséis. Un intercambio elimina pares de costos cinco y cuatro y agrega pares de dos y tres. ¿Cuánto cuesta ahora?
+
+- A) Resultado de 10 **[sin crédito]** Resta los pares retirados y agrega los nuevos.
+- B) Valor calculado: 14 **[sin crédito]** Resta los pares retirados y agrega los nuevos.
+- C) Resultado 20 **[sin crédito]** Resta los pares retirados y agrega los nuevos.
+- D) Resultado 12 **[correcta]** Resta los pares retirados y agrega los nuevos.
+
+**Solución** · Resta los pares retirados y agrega los nuevos. El cálculo es 16 − 5 − 4 + 2 + 3 = 12.
+
+### O9-EXT-04
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Tres personas pueden cubrir cinco trabajos, como máximo uno por persona. ¿Cuántos trabajos como mínimo deben derivarse a un proveedor?
+
+- A) Resultado 2 **[correcta]** Agrega las capacidades binarias de las personas y compáralas con la demanda.
+- B) Resultado de 3 **[sin crédito]** Agrega las capacidades binarias de las personas y compáralas con la demanda.
+- C) Valor calculado: 5 **[sin crédito]** Agrega las capacidades binarias de las personas y compáralas con la demanda.
+- D) Resultado 8 **[sin crédito]** Agrega las capacidades binarias de las personas y compáralas con la demanda.
+
+**Solución** · Agrega las capacidades binarias de las personas y compáralas con la demanda. El cálculo es 5 − 3 = 2.
+
+### O9-EXT-05
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Los mínimos por fila son dos, tres y cuatro. Una asignación factible cuesta doce. ¿Cuál es la brecha respecto de la suma de mínimos?
+
+- A) Resultado 12 **[sin crédito]** La suma de mínimos es una cota inferior, incluso si hay columnas que se repiten.
+- B) Resultado 3 **[correcta]** La suma de mínimos es una cota inferior, incluso si hay columnas que se repiten.
+- C) Resultado de 4 **[sin crédito]** La suma de mínimos es una cota inferior, incluso si hay columnas que se repiten.
+- D) Valor calculado: 9 **[sin crédito]** La suma de mínimos es una cota inferior, incluso si hay columnas que se repiten.
+
+**Solución** · La suma de mínimos es una cota inferior, incluso si hay columnas que se repiten. El cálculo es 12 − (2 + 3 + 4) = 3.
+
+### O10-EXT-01
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+El recorrido dirigido usa cuatro arcos de costos dos, tres, seis y uno. ¿Cuánto cuesta incluyendo el regreso al origen?
+
+- A) Valor calculado: 11 **[sin crédito]** Incluye el arco de regreso en la suma.
+- B) Resultado 13 **[sin crédito]** Incluye el arco de regreso en la suma.
+- C) Resultado 12 **[correcta]** Incluye el arco de regreso en la suma.
+- D) Resultado de 10 **[sin crédito]** Incluye el arco de regreso en la suma.
+
+**Solución** · Incluye el arco de regreso en la suma. El cálculo es 2 + 3 + 6 + 1 = 12.
+
+### O10-EXT-02
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Un subconjunto propio contiene cinco ciudades. ¿Cuántos arcos internos admite como máximo su corte DFJ?
+
+- A) Resultado de 5 **[sin crédito]** Conserva una salida hacia el resto de la red.
+- B) Valor calculado: 6 **[sin crédito]** Conserva una salida hacia el resto de la red.
+- C) Resultado 10 **[sin crédito]** Conserva una salida hacia el resto de la red.
+- D) Resultado 4 **[correcta]** Conserva una salida hacia el resto de la red.
+
+**Solución** · Conserva una salida hacia el resto de la red. El cálculo es 5 − 1 = 4.
+
+### O10-EXT-03
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Dos pares internos aportan dos arcos con costo uno cada uno. Una vuelta completa exige dos cruces de costo cinco además de esos arcos. ¿Cuál es el costo de esa vuelta?
+
+- A) Resultado 12 **[correcta]** Distingue arcos internos de cruces y contabiliza ambos.
+- B) Resultado de 10 **[sin crédito]** Distingue arcos internos de cruces y contabiliza ambos.
+- C) Valor calculado: 14 **[sin crédito]** Distingue arcos internos de cruces y contabiliza ambos.
+- D) Resultado 20 **[sin crédito]** Distingue arcos internos de cruces y contabiliza ambos.
+
+**Solución** · Distingue arcos internos de cruces y contabiliza ambos. El cálculo es 2 × 1 + 2 × 5 = 12.
+
+### O10-EXT-04
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Una relajación de asignación da nueve y ya verificaste un tour de catorce. ¿Cuál es la brecha absoluta de minimización?
+
+- A) Resultado 14 **[sin crédito]** El costo de la asignación es una cota y el tour una incumbente factible.
+- B) Resultado 5 **[correcta]** El costo de la asignación es una cota y el tour una incumbente factible.
+- C) Resultado de 4 **[sin crédito]** El costo de la asignación es una cota y el tour una incumbente factible.
+- D) Valor calculado: 9 **[sin crédito]** El costo de la asignación es una cota y el tour una incumbente factible.
+
+**Solución** · El costo de la asignación es una cota y el tour una incumbente factible. El cálculo es 14 − 9 = 5.
+
+### O10-EXT-05
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Un grupo de cuatro nodos tiene cuatro salidas, una por nodo. Si el corte deja como máximo tres arcos internos, ¿cuántas salidas al resto exige como mínimo?
+
+- A) Valor calculado: 3 **[sin crédito]** Las salidas del grupo se reparten entre sus arcos internos y los que lo atraviesan.
+- B) Resultado 4 **[sin crédito]** Las salidas del grupo se reparten entre sus arcos internos y los que lo atraviesan.
+- C) Resultado 1 **[correcta]** Las salidas del grupo se reparten entre sus arcos internos y los que lo atraviesan.
+- D) Resultado de 2 **[sin crédito]** Las salidas del grupo se reparten entre sus arcos internos y los que lo atraviesan.
+
+**Solución** · Las salidas del grupo se reparten entre sus arcos internos y los que lo atraviesan. El cálculo es 4 − 3 = 1.
+
+### O11-EXT-01
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Un solver devuelve −74 al minimizar el negativo de la ganancia. ¿Cuál es la ganancia en unidades del modelo?
+
+- A) Resultado de 47 **[sin crédito]** Deshaz la negación aplicada al objetivo.
+- B) Valor calculado: 73 **[sin crédito]** Deshaz la negación aplicada al objetivo.
+- C) Resultado 148 **[sin crédito]** Deshaz la negación aplicada al objetivo.
+- D) Resultado 74 **[correcta]** Deshaz la negación aplicada al objetivo.
+
+**Solución** · Deshaz la negación aplicada al objetivo. El cálculo es 0 − ( − 74) = 74.
+
+### O11-EXT-02
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+El plan calculado usa tres unidades con consumo dos y cuatro unidades con consumo uno. La capacidad es once. ¿Qué holgura tiene?
+
+- A) Resultado 1 **[correcta]** Reconstruye el producto fila por vector con los datos originales.
+- B) Resultado de 4 **[sin crédito]** Reconstruye el producto fila por vector con los datos originales.
+- C) Valor calculado: 10 **[sin crédito]** Reconstruye el producto fila por vector con los datos originales.
+- D) Resultado 21 **[sin crédito]** Reconstruye el producto fila por vector con los datos originales.
+
+**Solución** · Reconstruye el producto fila por vector con los datos originales. El cálculo es 11 − (3 × 2 + 4) = 1.
+
+### O11-EXT-03
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Tu auditoría reporta flujos de tres y seis con tarifas cinco y dos. ¿Qué valor objetivo esperas en el reporte del solver?
+
+- A) Resultado 33 **[sin crédito]** Comprueba el producto punto por fuera del solver.
+- B) Resultado 27 **[correcta]** Comprueba el producto punto por fuera del solver.
+- C) Resultado de 19 **[sin crédito]** Comprueba el producto punto por fuera del solver.
+- D) Valor calculado: 21 **[sin crédito]** Comprueba el producto punto por fuera del solver.
+
+**Solución** · Comprueba el producto punto por fuera del solver. El cálculo es 3 × 5 + 6 × 2 = 27.
+
+### O11-EXT-04
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+La red promete diez unidades en el destino y alcanza ocho. Un óptimo relajado da costo veinte, pero el candidato cuesta dieciocho. ¿Qué déficit demuestra que el candidato no es incumbente?
+
+- A) Valor calculado: 10 **[sin crédito]** Un costo bajo no es incumbente válido si el balance de demanda falla.
+- B) Resultado 18 **[sin crédito]** Un costo bajo no es incumbente válido si el balance de demanda falla.
+- C) Resultado 2 **[correcta]** Un costo bajo no es incumbente válido si el balance de demanda falla.
+- D) Resultado de 8 **[sin crédito]** Un costo bajo no es incumbente válido si el balance de demanda falla.
+
+**Solución** · Un costo bajo no es incumbente válido si el balance de demanda falla. El cálculo es 10 − 8 = 2.
+
+### O11-EXT-05
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Una capacidad local de transporte es catorce y los envíos del solver son cinco y seis. ¿Cuál es la holgura del balance de capacidad?
+
+- A) Resultado de 4 **[sin crédito]** Calcula el residuo como máximo disponible menos envíos de ese origen.
+- B) Valor calculado: 8 **[sin crédito]** Calcula el residuo como máximo disponible menos envíos de ese origen.
+- C) Resultado 11 **[sin crédito]** Calcula el residuo como máximo disponible menos envíos de ese origen.
+- D) Resultado 3 **[correcta]** Calcula el residuo como máximo disponible menos envíos de ese origen.
+
+**Solución** · Calcula el residuo como máximo disponible menos envíos de ese origen. El cálculo es 14 − 5 − 6 = 3.
+
+### O12-EXT-01
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Satisfechas las capacidades baratas, el pedido sube en cuatro. La siguiente unidad cuesta seis. Sin superar esa nueva capacidad, ¿cuánto aumenta el costo?
+
+- A) Resultado 24 **[correcta]** Multiplica la demanda adicional por la tarifa del recurso marginal.
+- B) Resultado de 10 **[sin crédito]** Multiplica la demanda adicional por la tarifa del recurso marginal.
+- C) Valor calculado: 20 **[sin crédito]** Multiplica la demanda adicional por la tarifa del recurso marginal.
+- D) Resultado 28 **[sin crédito]** Multiplica la demanda adicional por la tarifa del recurso marginal.
+
+**Solución** · Multiplica la demanda adicional por la tarifa del recurso marginal. El cálculo es 4 × 6 = 24.
+
+### O12-EXT-02
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Una política obliga a reemplazar cinco unidades de tarifa dos por otras de tarifa cuatro. El resto no cambia. ¿Qué costo adicional debes reportar?
+
+- A) Resultado 30 **[sin crédito]** Compara la diferencia por unidad bajo la misma demanda.
+- B) Resultado 10 **[correcta]** Compara la diferencia por unidad bajo la misma demanda.
+- C) Resultado de 15 **[sin crédito]** Compara la diferencia por unidad bajo la misma demanda.
+- D) Valor calculado: 20 **[sin crédito]** Compara la diferencia por unidad bajo la misma demanda.
+
+**Solución** · Compara la diferencia por unidad bajo la misma demanda. El cálculo es 5 × (4 − 2) = 10.
+
+### O12-EXT-03
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Tu plan cuesta sesenta. La contingencia obliga a enviar tres cajas por otra ruta que cobra cinco en vez de dos. ¿Cuál es el nuevo costo?
+
+- A) Valor calculado: 66 **[sin crédito]** El nuevo plan reemplaza un gasto que ya estaba incluido en el original.
+- B) Resultado 75 **[sin crédito]** El nuevo plan reemplaza un gasto que ya estaba incluido en el original.
+- C) Resultado 69 **[correcta]** El nuevo plan reemplaza un gasto que ya estaba incluido en el original.
+- D) Resultado de 63 **[sin crédito]** El nuevo plan reemplaza un gasto que ya estaba incluido en el original.
+
+**Solución** · El nuevo plan reemplaza un gasto que ya estaba incluido en el original. El cálculo es 60 + 3 × (5 − 2) = 69.
+
+### O12-EXT-04
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+El memo reporta un óptimo certificado entre cuarenta y cuarenta y tres, pero el plan auditado cuesta cuarenta y dos. ¿Cuánto podría mejorar como máximo frente a la cota inferior?
+
+- A) Resultado de 3 **[sin crédito]** Usa el costo del plan válido y la mejor cota inferior; compara la misma unidad monetaria.
+- B) Valor calculado: 40 **[sin crédito]** Usa el costo del plan válido y la mejor cota inferior; compara la misma unidad monetaria.
+- C) Resultado 42 **[sin crédito]** Usa el costo del plan válido y la mejor cota inferior; compara la misma unidad monetaria.
+- D) Resultado 2 **[correcta]** Usa el costo del plan válido y la mejor cota inferior; compara la misma unidad monetaria.
+
+**Solución** · Usa el costo del plan válido y la mejor cota inferior; compara la misma unidad monetaria. El cálculo es 42 − 40 = 2.
+
+### O12-EXT-05
+
+Justificar el cálculo y comprobar el resultado con los datos del caso.
+
+Abrir un enlace de respaldo cuesta ocho. Transfiere tres unidades de una tarifa siete a otra cuatro. ¿Qué ahorro neto deja el cambio?
+
+- A) Resultado 1 **[correcta]** Compara el ahorro variable con la apertura fija.
+- B) Resultado de 3 **[sin crédito]** Compara el ahorro variable con la apertura fija.
+- C) Valor calculado: 8 **[sin crédito]** Compara el ahorro variable con la apertura fija.
+- D) Resultado 9 **[sin crédito]** Compara el ahorro variable con la apertura fija.
+
+**Solución** · Compara el ahorro variable con la apertura fija. El cálculo es 3 × (7 − 4) − 8 = 1.
 
 ## Controles
 

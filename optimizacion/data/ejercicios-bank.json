@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "bankVersion": "2026.12.2",
-  "updatedAt": "2026-12-16",
+  "bankVersion": "2026.12.3",
+  "updatedAt": "2026-12-17",
   "courseCode": "INF30625",
   "modulesPrep": {
     "O0": {
@@ -3394,6 +3394,4701 @@
       "solucionDesarrollada": "Defensa en 4 pilares: (1) Dominio: x_i >= 0 continuos en A; x_i >= 0 e y_i in {0,1} en B. (2) Restricciones: demanda y x_i <= C_i y_i en B. (3) Método: PL (Simplex) para A, MILP (Branch & Bound) para B. (4) Límites: A minimiza gasto bajo operación normal; B cuantifica la prima por tolerar falla de 1 generador.",
       "verificacion": {
         "revisionManual": "Compara dominios y requisitos de dos políticas sin una instancia numérica."
+      }
+    },
+    {
+      "id": "O0-EXT-01",
+      "moduleCode": "O0",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 6,
+      "enunciado": "En el equipo de redes sabes que dos veces el primer flujo más el segundo suman diez. Un medidor fija el segundo flujo en cuatro. ¿Cuál es el primer flujo?",
+      "intercalados": [
+        "MAT061"
+      ],
+      "pistas": [
+        "Resta el segundo flujo antes de dividir por el coeficiente del primero.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado 3",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Resta el segundo flujo antes de dividir por el coeficiente del primero.",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado de 8",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Resta el segundo flujo antes de dividir por el coeficiente del primero.",
+          "errorId": "O0.pendiente-linealidad",
+          "id": "b"
+        },
+        {
+          "texto": "Valor calculado: 6",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Resta el segundo flujo antes de dividir por el coeficiente del primero.",
+          "errorId": "O0.pendiente-linealidad",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado 10",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Resta el segundo flujo antes de dividir por el coeficiente del primero.",
+          "errorId": "O0.pendiente-linealidad",
+          "id": "d"
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "Resta el segundo flujo antes de dividir por el coeficiente del primero. El cálculo es (10 − 4) ÷ 2 = 3.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "(10-4)/2"
+            },
+            "resultado": {
+              "valor": 3.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 3"
+          ],
+          "solucion": [
+            "= 3"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O0-EXT-02",
+      "moduleCode": "O0",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 6,
+      "enunciado": "El registro en Python es `filas = [[2, 4], [3, 7]]`. Calcula la suma de los dos elementos de la segunda fila.",
+      "intercalados": [
+        "INF129"
+      ],
+      "pistas": [
+        "El índice de la segunda fila es uno y deben sumarse sus dos componentes.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado 14",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "El índice de la segunda fila es uno y deben sumarse sus dos componentes.",
+          "errorId": "O0.sentido-semiplano",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado 10",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "El índice de la segunda fila es uno y deben sumarse sus dos componentes.",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado de 11",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "El índice de la segunda fila es uno y deben sumarse sus dos componentes.",
+          "errorId": "O0.sentido-semiplano",
+          "id": "c"
+        },
+        {
+          "texto": "Valor calculado: 13",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "El índice de la segunda fila es uno y deben sumarse sus dos componentes.",
+          "errorId": "O0.sentido-semiplano",
+          "id": "d"
+        }
+      ],
+      "respuesta": "b",
+      "solucionDesarrollada": "El índice de la segunda fila es uno y deben sumarse sus dos componentes. El cálculo es 3 + 7 = 10.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "3+7"
+            },
+            "resultado": {
+              "valor": 10.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 10"
+          ],
+          "solucion": [
+            "= 10"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O0-EXT-03",
+      "moduleCode": "O0",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Avanzada",
+      "tiempoEstimadoMin": 8,
+      "enunciado": "Un reparto (4,2) usa una red con capacidad doce y consumo 2x₁+x₂. ¿Cuánta capacidad queda?",
+      "intercalados": [],
+      "pistas": [
+        "Primero pondera cada flujo y luego resta el consumo a la capacidad.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Valor calculado: 10",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Primero pondera cada flujo y luego resta el consumo a la capacidad.",
+          "errorId": "O0.positividad-no-factibilidad",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado 12",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Primero pondera cada flujo y luego resta el consumo a la capacidad.",
+          "errorId": "O0.positividad-no-factibilidad",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado 2",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Primero pondera cada flujo y luego resta el consumo a la capacidad.",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado de 4",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Primero pondera cada flujo y luego resta el consumo a la capacidad.",
+          "errorId": "O0.positividad-no-factibilidad",
+          "id": "d"
+        }
+      ],
+      "respuesta": "c",
+      "solucionDesarrollada": "Primero pondera cada flujo y luego resta el consumo a la capacidad. El cálculo es 12 − (2 × 4 + 2) = 2.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "12-(2*4+2)"
+            },
+            "resultado": {
+              "valor": 2.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 2"
+          ],
+          "solucion": [
+            "= 2"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O0-EXT-04",
+      "moduleCode": "O0",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Avanzada",
+      "tiempoEstimadoMin": 8,
+      "enunciado": "Un script utiliza el primer dato de cada fila de `[[4, 1], [2, 7]]` como tarifa. Las cantidades son tres y cinco. Calcula el costo ponderado.",
+      "intercalados": [
+        "MAT061",
+        "INF129"
+      ],
+      "pistas": [
+        "Extrae la columna cero y multiplica cada tarifa por su cantidad.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado de 38",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Extrae la columna cero y multiplica cada tarifa por su cantidad.",
+          "errorId": "O0.interseccion-sustitucion",
+          "id": "a"
+        },
+        {
+          "texto": "Valor calculado: 29",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Extrae la columna cero y multiplica cada tarifa por su cantidad.",
+          "errorId": "O0.interseccion-sustitucion",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado 40",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Extrae la columna cero y multiplica cada tarifa por su cantidad.",
+          "errorId": "O0.interseccion-sustitucion",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado 22",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Extrae la columna cero y multiplica cada tarifa por su cantidad.",
+          "id": "d"
+        }
+      ],
+      "respuesta": "d",
+      "solucionDesarrollada": "Extrae la columna cero y multiplica cada tarifa por su cantidad. El cálculo es 4 × 3 + 2 × 5 = 22.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "4*3+2*5"
+            },
+            "resultado": {
+              "valor": 22.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 22"
+          ],
+          "solucion": [
+            "= 22"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O0-EXT-05",
+      "moduleCode": "O0",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Avanzada",
+      "tiempoEstimadoMin": 8,
+      "enunciado": "Una lista guarda los consumos por período [8, 10, 7]. Selecciona solo el segundo período y calcula su holgura respecto al máximo de doce.",
+      "intercalados": [
+        "MAT061",
+        "INF129"
+      ],
+      "pistas": [
+        "El segundo período tiene índice uno. La holgura compara solo ese consumo con su máximo.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado 2",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "El segundo período tiene índice uno. La holgura compara solo ese consumo con su máximo.",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado de 3",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "El segundo período tiene índice uno. La holgura compara solo ese consumo con su máximo.",
+          "errorId": "O0.proporcion-capacidad",
+          "id": "b"
+        },
+        {
+          "texto": "Valor calculado: 4",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "El segundo período tiene índice uno. La holgura compara solo ese consumo con su máximo.",
+          "errorId": "O0.proporcion-capacidad",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado 12",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "El segundo período tiene índice uno. La holgura compara solo ese consumo con su máximo.",
+          "errorId": "O0.proporcion-capacidad",
+          "id": "d"
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "El segundo período tiene índice uno. La holgura compara solo ese consumo con su máximo. El cálculo es 12 − 10 = 2.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "12-10"
+            },
+            "resultado": {
+              "valor": 2.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 2"
+          ],
+          "solucion": [
+            "= 2"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O1-EXT-01",
+      "moduleCode": "O1",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 6,
+      "enunciado": "Una actividad consume dos litros por lote y otra tres. El plan usa cinco y dos lotes. ¿Cuántos litros debe poder suministrar el depósito?",
+      "intercalados": [],
+      "pistas": [
+        "Suma las cantidades ponderadas por los coeficientes de consumo.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado 21",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Suma las cantidades ponderadas por los coeficientes de consumo.",
+          "errorId": "O1.signo-balance",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado 16",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Suma las cantidades ponderadas por los coeficientes de consumo.",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado de 14",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Suma las cantidades ponderadas por los coeficientes de consumo.",
+          "errorId": "O1.signo-balance",
+          "id": "c"
+        },
+        {
+          "texto": "Valor calculado: 19",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Suma las cantidades ponderadas por los coeficientes de consumo.",
+          "errorId": "O1.signo-balance",
+          "id": "d"
+        }
+      ],
+      "respuesta": "b",
+      "solucionDesarrollada": "Suma las cantidades ponderadas por los coeficientes de consumo. El cálculo es 2 × 5 + 3 × 2 = 16.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "2*5+3*2"
+            },
+            "resultado": {
+              "valor": 16.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 16"
+          ],
+          "solucion": [
+            "= 16"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O1-EXT-02",
+      "moduleCode": "O1",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 6,
+      "enunciado": "Un depósito empieza con ocho unidades, recibe seis y entrega nueve. ¿Cuántas unidades quedan al cierre?",
+      "intercalados": [],
+      "pistas": [
+        "Las entregas se restan del inventario y las entradas se agregan.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Valor calculado: 13",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Las entregas se restan del inventario y las entradas se agregan.",
+          "errorId": "O1.unidades-incompatibles",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado 23",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Las entregas se restan del inventario y las entradas se agregan.",
+          "errorId": "O1.unidades-incompatibles",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado 5",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Las entregas se restan del inventario y las entradas se agregan.",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado de 7",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Las entregas se restan del inventario y las entradas se agregan.",
+          "errorId": "O1.unidades-incompatibles",
+          "id": "d"
+        }
+      ],
+      "respuesta": "c",
+      "solucionDesarrollada": "Las entregas se restan del inventario y las entradas se agregan. El cálculo es 8 + 6 − 9 = 5.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "8+6-9"
+            },
+            "resultado": {
+              "valor": 5.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 5"
+          ],
+          "solucion": [
+            "= 5"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O1-EXT-03",
+      "moduleCode": "O1",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Avanzada",
+      "tiempoEstimadoMin": 8,
+      "enunciado": "Tienes veinticuatro unidades y conservas una reserva de seis. ¿Cuál es la entrega máxima admisible?",
+      "intercalados": [],
+      "pistas": [
+        "Separa la reserva obligatoria del inventario que se puede usar.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado de 24",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Separa la reserva obligatoria del inventario que se puede usar.",
+          "errorId": "O1.dominio-incorrecto",
+          "id": "a"
+        },
+        {
+          "texto": "Valor calculado: 28",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Separa la reserva obligatoria del inventario que se puede usar.",
+          "errorId": "O1.dominio-incorrecto",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado 30",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Separa la reserva obligatoria del inventario que se puede usar.",
+          "errorId": "O1.dominio-incorrecto",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado 18",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Separa la reserva obligatoria del inventario que se puede usar.",
+          "id": "d"
+        }
+      ],
+      "respuesta": "d",
+      "solucionDesarrollada": "Separa la reserva obligatoria del inventario que se puede usar. El cálculo es 24 − 6 = 18.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "24-6"
+            },
+            "resultado": {
+              "valor": 18.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 18"
+          ],
+          "solucion": [
+            "= 18"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O1-EXT-04",
+      "moduleCode": "O1",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Avanzada",
+      "tiempoEstimadoMin": 8,
+      "enunciado": "Si la restricción del turno es ⟦2x₁+x₂≤20⟧, calcula la entrega adicional máxima de tipo 2 en el plan (6,5), sin cambiar el tipo 1.",
+      "intercalados": [
+        "O0"
+      ],
+      "pistas": [
+        "Usa la holgura de la desigualdad; cada unidad de tipo 2 consume una unidad.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado 3",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Usa la holgura de la desigualdad; cada unidad de tipo 2 consume una unidad.",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado de 5",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Usa la holgura de la desigualdad; cada unidad de tipo 2 consume una unidad.",
+          "errorId": "O1.costo-incompleto",
+          "id": "b"
+        },
+        {
+          "texto": "Valor calculado: 15",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Usa la holgura de la desigualdad; cada unidad de tipo 2 consume una unidad.",
+          "errorId": "O1.costo-incompleto",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado 17",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Usa la holgura de la desigualdad; cada unidad de tipo 2 consume una unidad.",
+          "errorId": "O1.costo-incompleto",
+          "id": "d"
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "Usa la holgura de la desigualdad; cada unidad de tipo 2 consume una unidad. El cálculo es 20 − (2 × 6 + 5) = 3.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "20-(2*6+5)"
+            },
+            "resultado": {
+              "valor": 3.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 3"
+          ],
+          "solucion": [
+            "= 3"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O1-EXT-05",
+      "moduleCode": "O1",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Avanzada",
+      "tiempoEstimadoMin": 8,
+      "enunciado": "El costo es una suma ponderada: 4 por unidad y 3 por hora. Un plan usa seis unidades y ocho horas, con cargo fijo de diez. Calcula el total.",
+      "intercalados": [
+        "O0"
+      ],
+      "pistas": [
+        "Multiplica por unidad antes de agregar el cargo fijo.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado 62",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Multiplica por unidad antes de agregar el cargo fijo.",
+          "errorId": "O1.csp-optimiza",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado 58",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Multiplica por unidad antes de agregar el cargo fijo.",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado de 48",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Multiplica por unidad antes de agregar el cargo fijo.",
+          "errorId": "O1.csp-optimiza",
+          "id": "c"
+        },
+        {
+          "texto": "Valor calculado: 52",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Multiplica por unidad antes de agregar el cargo fijo.",
+          "errorId": "O1.csp-optimiza",
+          "id": "d"
+        }
+      ],
+      "respuesta": "b",
+      "solucionDesarrollada": "Multiplica por unidad antes de agregar el cargo fijo. El cálculo es 4 × 6 + 3 × 8 + 10 = 58.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "4*6+3*8+10"
+            },
+            "resultado": {
+              "valor": 58.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 58"
+          ],
+          "solucion": [
+            "= 58"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O2-EXT-01",
+      "moduleCode": "O2",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 6,
+      "enunciado": "En una región no negativa, las capacidades son x₁+x₂≤6 y x₁≤4. ¿Qué valor máximo toma 4x₁+2x₂?",
+      "intercalados": [],
+      "pistas": [
+        "Conviene ocupar el límite de la decisión con aporte mayor y completar la capacidad restante.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Valor calculado: 22",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Conviene ocupar el límite de la decisión con aporte mayor y completar la capacidad restante.",
+          "errorId": "O2.region-objetivo",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado 24",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Conviene ocupar el límite de la decisión con aporte mayor y completar la capacidad restante.",
+          "errorId": "O2.region-objetivo",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado 20",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Conviene ocupar el límite de la decisión con aporte mayor y completar la capacidad restante.",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado de 16",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Conviene ocupar el límite de la decisión con aporte mayor y completar la capacidad restante.",
+          "errorId": "O2.region-objetivo",
+          "id": "d"
+        }
+      ],
+      "respuesta": "c",
+      "solucionDesarrollada": "Conviene ocupar el límite de la decisión con aporte mayor y completar la capacidad restante. El cálculo es 4 × 4 + 2 × 2 = 20.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "4*4+2*2"
+            },
+            "resultado": {
+              "valor": 20.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 20"
+          ],
+          "solucion": [
+            "= 20"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O2-EXT-02",
+      "moduleCode": "O2",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 6,
+      "enunciado": "Minimiza ⟦3x_1+5x_2⟧ imponiendo ⟦x_1+x_2=9⟧ y ⟦x_1≤7⟧. ¿Cuál es el costo mínimo?",
+      "intercalados": [],
+      "pistas": [
+        "La actividad más barata cubre hasta su tope; la otra cubre lo que falta.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado de 27",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "La actividad más barata cubre hasta su tope; la otra cubre lo que falta.",
+          "errorId": "O2.vertice-infactible",
+          "id": "a"
+        },
+        {
+          "texto": "Valor calculado: 33",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "La actividad más barata cubre hasta su tope; la otra cubre lo que falta.",
+          "errorId": "O2.vertice-infactible",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado 45",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "La actividad más barata cubre hasta su tope; la otra cubre lo que falta.",
+          "errorId": "O2.vertice-infactible",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado 31",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "La actividad más barata cubre hasta su tope; la otra cubre lo que falta.",
+          "id": "d"
+        }
+      ],
+      "respuesta": "d",
+      "solucionDesarrollada": "La actividad más barata cubre hasta su tope; la otra cubre lo que falta. El cálculo es 3 × 7 + 5 × 2 = 31.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "3*7+5*2"
+            },
+            "resultado": {
+              "valor": 31.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 31"
+          ],
+          "solucion": [
+            "= 31"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O2-EXT-03",
+      "moduleCode": "O2",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Avanzada",
+      "tiempoEstimadoMin": 8,
+      "enunciado": "Maximiza ⟦3x_1+3x_2⟧ con ⟦x_1+x_2≤11⟧ y cantidades no negativas. ¿Qué valor comparten todos los óptimos?",
+      "intercalados": [],
+      "pistas": [
+        "Las rectas objetivo son paralelas a la frontera de capacidad.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado 33",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Las rectas objetivo son paralelas a la frontera de capacidad.",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado de 22",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Las rectas objetivo son paralelas a la frontera de capacidad.",
+          "errorId": "O2.vertice-suboptimo",
+          "id": "b"
+        },
+        {
+          "texto": "Valor calculado: 36",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Las rectas objetivo son paralelas a la frontera de capacidad.",
+          "errorId": "O2.vertice-suboptimo",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado 44",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Las rectas objetivo son paralelas a la frontera de capacidad.",
+          "errorId": "O2.vertice-suboptimo",
+          "id": "d"
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "Las rectas objetivo son paralelas a la frontera de capacidad. El cálculo es 3 × 11 = 33.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "3*11"
+            },
+            "resultado": {
+              "valor": 33.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 33"
+          ],
+          "solucion": [
+            "= 33"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O2-EXT-04",
+      "moduleCode": "O2",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Avanzada",
+      "tiempoEstimadoMin": 8,
+      "enunciado": "El punto que satisface ⟦x_1+x_2=7⟧ y ⟦x_1-x_2=3⟧ usa un recurso a ritmos dos y uno. ¿Cuánto consume ese punto?",
+      "intercalados": [
+        "O0",
+        "O1"
+      ],
+      "pistas": [
+        "Resuelve el cruce y después aplica la fila de consumo.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado 17",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Resuelve el cruce y después aplica la fila de consumo.",
+          "errorId": "O2.arista-equivocada",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado 12",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Resuelve el cruce y después aplica la fila de consumo.",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado de 10",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Resuelve el cruce y después aplica la fila de consumo.",
+          "errorId": "O2.arista-equivocada",
+          "id": "c"
+        },
+        {
+          "texto": "Valor calculado: 13",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Resuelve el cruce y después aplica la fila de consumo.",
+          "errorId": "O2.arista-equivocada",
+          "id": "d"
+        }
+      ],
+      "respuesta": "b",
+      "solucionDesarrollada": "Resuelve el cruce y después aplica la fila de consumo. El cálculo es 2 × ((7 + 3) ÷ 2) + (7 − 3) ÷ 2 = 12.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "2*((7+3)/2)+(7-3)/2"
+            },
+            "resultado": {
+              "valor": 12.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 12"
+          ],
+          "solucion": [
+            "= 12"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O2-EXT-05",
+      "moduleCode": "O2",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Avanzada",
+      "tiempoEstimadoMin": 8,
+      "enunciado": "La solución gráfica (3,4) cumple el modelo original. Se añade una reserva de dos unidades a una capacidad de dieciséis. Con consumos tres y uno, ¿cuánta holgura permanece?",
+      "intercalados": [
+        "O0",
+        "O1"
+      ],
+      "pistas": [
+        "La reserva cambia el máximo disponible antes de evaluar el vértice.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Valor calculado: 3",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "La reserva cambia el máximo disponible antes de evaluar el vértice.",
+          "errorId": "O2.empate-extremos",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado 13",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "La reserva cambia el máximo disponible antes de evaluar el vértice.",
+          "errorId": "O2.empate-extremos",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado 1",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "La reserva cambia el máximo disponible antes de evaluar el vértice.",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado de 2",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "La reserva cambia el máximo disponible antes de evaluar el vértice.",
+          "errorId": "O2.empate-extremos",
+          "id": "d"
+        }
+      ],
+      "respuesta": "c",
+      "solucionDesarrollada": "La reserva cambia el máximo disponible antes de evaluar el vértice. El cálculo es 16 − 2 − (3 × 3 + 4) = 1.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "16-2-(3*3+4)"
+            },
+            "resultado": {
+              "valor": 1.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 1"
+          ],
+          "solucion": [
+            "= 1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O3-EXT-01",
+      "moduleCode": "O3",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 6,
+      "enunciado": "Dos filas limitan una variable entrante: coeficientes dos y tres, y holguras ocho y quince. ¿Cuánto puede crecer antes del pivote?",
+      "intercalados": [],
+      "pistas": [
+        "Compara las razones y usa la que se agota primero.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado de 5",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Compara las razones y usa la que se agota primero.",
+          "errorId": "O3.razon-negativa",
+          "id": "a"
+        },
+        {
+          "texto": "Valor calculado: 12",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Compara las razones y usa la que se agota primero.",
+          "errorId": "O3.razon-negativa",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado 15",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Compara las razones y usa la que se agota primero.",
+          "errorId": "O3.razon-negativa",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado 4",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Compara las razones y usa la que se agota primero.",
+          "id": "d"
+        }
+      ],
+      "respuesta": "d",
+      "solucionDesarrollada": "Compara las razones y usa la que se agota primero. El cálculo es 8 ÷ 2 = 4.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "8/2"
+            },
+            "resultado": {
+              "valor": 4.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 4"
+          ],
+          "solucion": [
+            "= 4"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O3-EXT-02",
+      "moduleCode": "O3",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 6,
+      "enunciado": "Las holguras iniciales son doce y diez. La columna que entra consume tres y dos. Tras el primer pivote, ¿cuánto queda en la segunda holgura?",
+      "intercalados": [],
+      "pistas": [
+        "La primera fila limita el avance a cuatro. Sustituye ese avance en la segunda.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado 2",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "La primera fila limita el avance a cuatro. Sustituye ese avance en la segunda.",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado de 4",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "La primera fila limita el avance a cuatro. Sustituye ese avance en la segunda.",
+          "errorId": "O3.razon-no-minima",
+          "id": "b"
+        },
+        {
+          "texto": "Valor calculado: 6",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "La primera fila limita el avance a cuatro. Sustituye ese avance en la segunda.",
+          "errorId": "O3.razon-no-minima",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado 10",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "La primera fila limita el avance a cuatro. Sustituye ese avance en la segunda.",
+          "errorId": "O3.razon-no-minima",
+          "id": "d"
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "La primera fila limita el avance a cuatro. Sustituye ese avance en la segunda. El cálculo es 10 − 2 × (12 ÷ 3) = 2.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "10-2*(12/3)"
+            },
+            "resultado": {
+              "valor": 2.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 2"
+          ],
+          "solucion": [
+            "= 2"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O3-EXT-03",
+      "moduleCode": "O3",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Avanzada",
+      "tiempoEstimadoMin": 8,
+      "enunciado": "En una tabla de maximización, haces crecer en tres unidades una variable con mejora de cuatro unidades de valor por unidad. Si partes de siete, ¿qué objetivo alcanzas?",
+      "intercalados": [],
+      "pistas": [
+        "Agrega la mejora marginal multiplicada por el avance al valor actual.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado 21",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Agrega la mejora marginal multiplicada por el avance al valor actual.",
+          "errorId": "O3.holgura-exceso",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado 19",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Agrega la mejora marginal multiplicada por el avance al valor actual.",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado de 13",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Agrega la mejora marginal multiplicada por el avance al valor actual.",
+          "errorId": "O3.holgura-exceso",
+          "id": "c"
+        },
+        {
+          "texto": "Valor calculado: 16",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Agrega la mejora marginal multiplicada por el avance al valor actual.",
+          "errorId": "O3.holgura-exceso",
+          "id": "d"
+        }
+      ],
+      "respuesta": "b",
+      "solucionDesarrollada": "Agrega la mejora marginal multiplicada por el avance al valor actual. El cálculo es 7 + 3 × 4 = 19.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "7+3*4"
+            },
+            "resultado": {
+              "valor": 19.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 19"
+          ],
+          "solucion": [
+            "= 19"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O3-EXT-04",
+      "moduleCode": "O3",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Avanzada",
+      "tiempoEstimadoMin": 8,
+      "enunciado": "El primer pivote lleva al vértice (4,0). Comprueba en la fila ⟦x₁+2x₂≤9⟧ cuánta holgura queda.",
+      "intercalados": [
+        "O0",
+        "O2"
+      ],
+      "pistas": [
+        "Sustituye las coordenadas del nuevo vértice en la fila original.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Valor calculado: 7",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Sustituye las coordenadas del nuevo vértice en la fila original.",
+          "errorId": "O3.base-sin-recalcular",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado 13",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Sustituye las coordenadas del nuevo vértice en la fila original.",
+          "errorId": "O3.base-sin-recalcular",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado 5",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Sustituye las coordenadas del nuevo vértice en la fila original.",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado de 4",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Sustituye las coordenadas del nuevo vértice en la fila original.",
+          "errorId": "O3.base-sin-recalcular",
+          "id": "d"
+        }
+      ],
+      "respuesta": "c",
+      "solucionDesarrollada": "Sustituye las coordenadas del nuevo vértice en la fila original. El cálculo es 9 − (4 + 2 × 0) = 5.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "9-(4+2*0)"
+            },
+            "resultado": {
+              "valor": 5.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 5"
+          ],
+          "solucion": [
+            "= 5"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O3-EXT-05",
+      "moduleCode": "O3",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Avanzada",
+      "tiempoEstimadoMin": 8,
+      "enunciado": "Dos filas activas son ⟦2x₁+x₂=10⟧ y ⟦x₁+x₂=7⟧. El beneficio unitario es cinco y dos. Evalúa el objetivo en el cruce de ese pivote.",
+      "intercalados": [
+        "O0",
+        "O2"
+      ],
+      "pistas": [
+        "Elimina x₂ restando las filas. Usa ambas coordenadas para evaluar el objetivo.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado de 17",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Elimina x₂ restando las filas. Usa ambas coordenadas para evaluar el objetivo.",
+          "errorId": "O3.fase-inicial",
+          "id": "a"
+        },
+        {
+          "texto": "Valor calculado: 21",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Elimina x₂ restando las filas. Usa ambas coordenadas para evaluar el objetivo.",
+          "errorId": "O3.fase-inicial",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado 25",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Elimina x₂ restando las filas. Usa ambas coordenadas para evaluar el objetivo.",
+          "errorId": "O3.fase-inicial",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado 23",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Elimina x₂ restando las filas. Usa ambas coordenadas para evaluar el objetivo.",
+          "id": "d"
+        }
+      ],
+      "respuesta": "d",
+      "solucionDesarrollada": "Elimina x₂ restando las filas. Usa ambas coordenadas para evaluar el objetivo. El cálculo es 5 × (10 − 7) + 2 × (7 − (10 − 7)) = 23.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "5*(10-7)+2*(7-(10-7))"
+            },
+            "resultado": {
+              "valor": 23.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 23"
+          ],
+          "solucion": [
+            "= 23"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O4-EXT-01",
+      "moduleCode": "O4",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 6,
+      "enunciado": "Un modelo paga cinco por abrir una estación y tres por envío. Si procesa seis unidades y la sede es la única abierta, ¿cuánto cuesta?",
+      "intercalados": [],
+      "pistas": [
+        "Cobra la apertura una vez y el costo variable por cada unidad.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado 23",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Cobra la apertura una vez y el costo variable por cada unidad.",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado de 18",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Cobra la apertura una vez y el costo variable por cada unidad.",
+          "errorId": "O4.redondeo",
+          "id": "b"
+        },
+        {
+          "texto": "Valor calculado: 26",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Cobra la apertura una vez y el costo variable por cada unidad.",
+          "errorId": "O4.redondeo",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado 48",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Cobra la apertura una vez y el costo variable por cada unidad.",
+          "errorId": "O4.redondeo",
+          "id": "d"
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "Cobra la apertura una vez y el costo variable por cada unidad. El cálculo es 5 + 3 × 6 = 23.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "5+3*6"
+            },
+            "resultado": {
+              "valor": 23.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 23"
+          ],
+          "solucion": [
+            "= 23"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O4-EXT-02",
+      "moduleCode": "O4",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 6,
+      "enunciado": "Una estación cerrada tiene capacidad nominal de nueve. Su flujo se rige por ⟦x≤9y⟧ con y=0. ¿Cuánto puede enviar?",
+      "intercalados": [],
+      "pistas": [
+        "El indicador desactiva toda la capacidad de esa estación.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado 10",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "El indicador desactiva toda la capacidad de esa estación.",
+          "errorId": "O4.cota-activacion",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado 0",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "El indicador desactiva toda la capacidad de esa estación.",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado de 4",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "El indicador desactiva toda la capacidad de esa estación.",
+          "errorId": "O4.cota-activacion",
+          "id": "c"
+        },
+        {
+          "texto": "Valor calculado: 9",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "El indicador desactiva toda la capacidad de esa estación.",
+          "errorId": "O4.cota-activacion",
+          "id": "d"
+        }
+      ],
+      "respuesta": "b",
+      "solucionDesarrollada": "El indicador desactiva toda la capacidad de esa estación. El cálculo es 9 × 0 = 0.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "9*0"
+            },
+            "resultado": {
+              "valor": 0.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 0"
+          ],
+          "solucion": [
+            "= 0"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O4-EXT-03",
+      "moduleCode": "O4",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Avanzada",
+      "tiempoEstimadoMin": 8,
+      "enunciado": "Cada equipo cuesta cuatro unidades y solo hay diecinueve. ¿Cuál es el mayor número de equipos completos disponibles?",
+      "intercalados": [],
+      "pistas": [
+        "Busca el mayor múltiplo de cuatro que cabe en el presupuesto.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Valor calculado: 7",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Busca el mayor múltiplo de cuatro que cabe en el presupuesto.",
+          "errorId": "O4.implicacion-inversa",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado 12",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Busca el mayor múltiplo de cuatro que cabe en el presupuesto.",
+          "errorId": "O4.implicacion-inversa",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado 4",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Busca el mayor múltiplo de cuatro que cabe en el presupuesto.",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado de 5",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Busca el mayor múltiplo de cuatro que cabe en el presupuesto.",
+          "errorId": "O4.implicacion-inversa",
+          "id": "d"
+        }
+      ],
+      "respuesta": "c",
+      "solucionDesarrollada": "Busca el mayor múltiplo de cuatro que cabe en el presupuesto. El cálculo es (19 − 3) ÷ 4 = 4.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "(19-3)/4"
+            },
+            "resultado": {
+              "valor": 4.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 4"
+          ],
+          "solucion": [
+            "= 4"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O4-EXT-04",
+      "moduleCode": "O4",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Avanzada",
+      "tiempoEstimadoMin": 8,
+      "enunciado": "La relajación permite 4,5 equipos con costo unitario dos y presupuesto nueve. Si compras cuatro equipos, calcula la holgura del presupuesto en el plan entero.",
+      "intercalados": [
+        "O1",
+        "O3"
+      ],
+      "pistas": [
+        "Evalúa la holgura tras fijar el plan entero, no en el punto relajado.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado de 0",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Evalúa la holgura tras fijar el plan entero, no en el punto relajado.",
+          "errorId": "O4.exclusion-cantidad",
+          "id": "a"
+        },
+        {
+          "texto": "Valor calculado: 2",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Evalúa la holgura tras fijar el plan entero, no en el punto relajado.",
+          "errorId": "O4.exclusion-cantidad",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado 17",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Evalúa la holgura tras fijar el plan entero, no en el punto relajado.",
+          "errorId": "O4.exclusion-cantidad",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado 1",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Evalúa la holgura tras fijar el plan entero, no en el punto relajado.",
+          "id": "d"
+        }
+      ],
+      "respuesta": "d",
+      "solucionDesarrollada": "Evalúa la holgura tras fijar el plan entero, no en el punto relajado. El cálculo es 9 − 4 × 2 = 1.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "9-4*2"
+            },
+            "resultado": {
+              "valor": 1.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 1"
+          ],
+          "solucion": [
+            "= 1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O4-EXT-05",
+      "moduleCode": "O4",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Avanzada",
+      "tiempoEstimadoMin": 8,
+      "enunciado": "Dos sedes abiertas aportan máximo cinco y siete unidades. Antes de minimizar el costo debes reservar tres unidades para contingencias. ¿Qué demanda máxima puedes comprometer?",
+      "intercalados": [
+        "O1",
+        "O2"
+      ],
+      "pistas": [
+        "Resta la reserva a la suma de las capacidades activadas.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado 9",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Resta la reserva a la suma de las capacidades activadas.",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado de 7",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Resta la reserva a la suma de las capacidades activadas.",
+          "errorId": "O4.dominio-binariedad",
+          "id": "b"
+        },
+        {
+          "texto": "Valor calculado: 12",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Resta la reserva a la suma de las capacidades activadas.",
+          "errorId": "O4.dominio-binariedad",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado 15",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Resta la reserva a la suma de las capacidades activadas.",
+          "errorId": "O4.dominio-binariedad",
+          "id": "d"
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "Resta la reserva a la suma de las capacidades activadas. El cálculo es 5 + 7 − 3 = 9.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "5+7-3"
+            },
+            "resultado": {
+              "valor": 9.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 9"
+          ],
+          "solucion": [
+            "= 9"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O5-EXT-01",
+      "moduleCode": "O5",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 6,
+      "enunciado": "Un problema de máximo tiene incumbente de 23 y su única rama abierta una cota de 28. ¿Cuánto podría mejorar como máximo la incumbente?",
+      "intercalados": [],
+      "pistas": [
+        "Resta el valor del plan factible de la cota optimista.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado 28",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Resta el valor del plan factible de la cota optimista.",
+          "errorId": "O5.cota-incumbente",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado 5",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Resta el valor del plan factible de la cota optimista.",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado de 4",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Resta el valor del plan factible de la cota optimista.",
+          "errorId": "O5.cota-incumbente",
+          "id": "c"
+        },
+        {
+          "texto": "Valor calculado: 23",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Resta el valor del plan factible de la cota optimista.",
+          "errorId": "O5.cota-incumbente",
+          "id": "d"
+        }
+      ],
+      "respuesta": "b",
+      "solucionDesarrollada": "Resta el valor del plan factible de la cota optimista. El cálculo es 28 − 23 = 5.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "28-23"
+            },
+            "resultado": {
+              "valor": 5.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 5"
+          ],
+          "solucion": [
+            "= 5"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O5-EXT-02",
+      "moduleCode": "O5",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 6,
+      "enunciado": "La menor cota de las ramas vivas es diez y la incumbente de minimización es dieciocho. ¿Cuánto separa ambas cifras?",
+      "intercalados": [],
+      "pistas": [
+        "Calcula una brecha absoluta, sin dividir por el objetivo.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Valor calculado: 18",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Calcula una brecha absoluta, sin dividir por el objetivo.",
+          "errorId": "O5.fraccion-poda",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado 28",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Calcula una brecha absoluta, sin dividir por el objetivo.",
+          "errorId": "O5.fraccion-poda",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado 8",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Calcula una brecha absoluta, sin dividir por el objetivo.",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado de 10",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Calcula una brecha absoluta, sin dividir por el objetivo.",
+          "errorId": "O5.fraccion-poda",
+          "id": "d"
+        }
+      ],
+      "respuesta": "c",
+      "solucionDesarrollada": "Calcula una brecha absoluta, sin dividir por el objetivo. El cálculo es 18 − 10 = 8.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "18-10"
+            },
+            "resultado": {
+              "valor": 8.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 8"
+          ],
+          "solucion": [
+            "= 8"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O5-EXT-03",
+      "moduleCode": "O5",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Avanzada",
+      "tiempoEstimadoMin": 8,
+      "enunciado": "Las cotas superiores vivas eran 30 y 27. Se cierra la rama con cota 30 y la incumbente alcanza 26. ¿Qué brecha absoluta queda?",
+      "intercalados": [],
+      "pistas": [
+        "Tras la poda usa solo la rama viva.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado de 4",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Tras la poda usa solo la rama viva.",
+          "errorId": "O5.signo-poda",
+          "id": "a"
+        },
+        {
+          "texto": "Valor calculado: 26",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Tras la poda usa solo la rama viva.",
+          "errorId": "O5.signo-poda",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado 27",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Tras la poda usa solo la rama viva.",
+          "errorId": "O5.signo-poda",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado 1",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Tras la poda usa solo la rama viva.",
+          "id": "d"
+        }
+      ],
+      "respuesta": "d",
+      "solucionDesarrollada": "Tras la poda usa solo la rama viva. El cálculo es 27 − 26 = 1.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "27-26"
+            },
+            "resultado": {
+              "valor": 1.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 1"
+          ],
+          "solucion": [
+            "= 1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O5-EXT-04",
+      "moduleCode": "O5",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Avanzada",
+      "tiempoEstimadoMin": 8,
+      "enunciado": "Una rama fija cuatro unidades enteras y el presupuesto es once con costo unitario dos. Antes de considerar la poda, ¿qué holgura tiene el recurso?",
+      "intercalados": [
+        "O3",
+        "O4"
+      ],
+      "pistas": [
+        "Audita el punto entero con la fila original, como en una tabla de holguras.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado 3",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Audita el punto entero con la fila original, como en una tabla de holguras.",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado de 7",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Audita el punto entero con la fila original, como en una tabla de holguras.",
+          "errorId": "O5.particion-no-entera",
+          "id": "b"
+        },
+        {
+          "texto": "Valor calculado: 8",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Audita el punto entero con la fila original, como en una tabla de holguras.",
+          "errorId": "O5.particion-no-entera",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado 11",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Audita el punto entero con la fila original, como en una tabla de holguras.",
+          "errorId": "O5.particion-no-entera",
+          "id": "d"
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "Audita el punto entero con la fila original, como en una tabla de holguras. El cálculo es 11 − 4 × 2 = 3.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "11-4*2"
+            },
+            "resultado": {
+              "valor": 3.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 3"
+          ],
+          "solucion": [
+            "= 3"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O5-EXT-05",
+      "moduleCode": "O5",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Avanzada",
+      "tiempoEstimadoMin": 8,
+      "enunciado": "El mejor vértice continuo de una rama da 37,5. El mejor plan entero conocido vale 32. Calcula la brecha absoluta de esa rama.",
+      "intercalados": [
+        "O2",
+        "O4"
+      ],
+      "pistas": [
+        "La cota continua se compara con el valor entero sin redondearla.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado 6.5",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "La cota continua se compara con el valor entero sin redondearla.",
+          "errorId": "O5.variable-ramificacion",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado 5.5",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "La cota continua se compara con el valor entero sin redondearla.",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado de 3.5",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "La cota continua se compara con el valor entero sin redondearla.",
+          "errorId": "O5.variable-ramificacion",
+          "id": "c"
+        },
+        {
+          "texto": "Valor calculado: 4.5",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "La cota continua se compara con el valor entero sin redondearla.",
+          "errorId": "O5.variable-ramificacion",
+          "id": "d"
+        }
+      ],
+      "respuesta": "b",
+      "solucionDesarrollada": "La cota continua se compara con el valor entero sin redondearla. El cálculo es 37.5 − 32 = 5.5.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "37.5-32"
+            },
+            "resultado": {
+              "valor": 5.5
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 5.5"
+          ],
+          "solucion": [
+            "= 5.5"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O6-EXT-01",
+      "moduleCode": "O6",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 6,
+      "enunciado": "Una tarea dura cuatro bloques y comienza en el bloque tres. Otra solo puede empezar una vez que termine. ¿Cuál es su primer inicio posible?",
+      "intercalados": [],
+      "pistas": [
+        "El primer instante permitido es el fin de la primera tarea.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Valor calculado: 8",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "El primer instante permitido es el fin de la primera tarea.",
+          "errorId": "O6.dominio-compartido",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado 11",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "El primer instante permitido es el fin de la primera tarea.",
+          "errorId": "O6.dominio-compartido",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado 7",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "El primer instante permitido es el fin de la primera tarea.",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado de 6",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "El primer instante permitido es el fin de la primera tarea.",
+          "errorId": "O6.dominio-compartido",
+          "id": "d"
+        }
+      ],
+      "respuesta": "c",
+      "solucionDesarrollada": "El primer instante permitido es el fin de la primera tarea. El cálculo es 3 + 4 = 7.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "3+4"
+            },
+            "resultado": {
+              "valor": 7.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 7"
+          ],
+          "solucion": [
+            "= 7"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O6-EXT-02",
+      "moduleCode": "O6",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 6,
+      "enunciado": "Tres mantenimientos de dos, cuatro y tres bloques se hacen consecutivamente desde cero en la misma máquina. ¿Cuándo termina el último?",
+      "intercalados": [],
+      "pistas": [
+        "En una máquina no se superponen las duraciones.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado de 7",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "En una máquina no se superponen las duraciones.",
+          "errorId": "O6.propagacion-incompleta",
+          "id": "a"
+        },
+        {
+          "texto": "Valor calculado: 8",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "En una máquina no se superponen las duraciones.",
+          "errorId": "O6.propagacion-incompleta",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado 12",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "En una máquina no se superponen las duraciones.",
+          "errorId": "O6.propagacion-incompleta",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado 9",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "En una máquina no se superponen las duraciones.",
+          "id": "d"
+        }
+      ],
+      "respuesta": "d",
+      "solucionDesarrollada": "En una máquina no se superponen las duraciones. El cálculo es 2 + 4 + 3 = 9.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "2+4+3"
+            },
+            "resultado": {
+              "valor": 9.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 9"
+          ],
+          "solucion": [
+            "= 9"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O6-EXT-03",
+      "moduleCode": "O6",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Avanzada",
+      "tiempoEstimadoMin": 8,
+      "enunciado": "Una tarea comienza a las cinco y tarda tres bloques. Su sucesora requiere dos bloques libres adicionales antes de empezar. ¿Cuál es su inicio mínimo?",
+      "intercalados": [],
+      "pistas": [
+        "Suma la duración y los bloques obligatorios de separación al inicio de la primera tarea.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado 10",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Suma la duración y los bloques obligatorios de separación al inicio de la primera tarea.",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado de 8",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Suma la duración y los bloques obligatorios de separación al inicio de la primera tarea.",
+          "errorId": "O6.precedencia",
+          "id": "b"
+        },
+        {
+          "texto": "Valor calculado: 11",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Suma la duración y los bloques obligatorios de separación al inicio de la primera tarea.",
+          "errorId": "O6.precedencia",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado 13",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Suma la duración y los bloques obligatorios de separación al inicio de la primera tarea.",
+          "errorId": "O6.precedencia",
+          "id": "d"
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "Suma la duración y los bloques obligatorios de separación al inicio de la primera tarea. El cálculo es 5 + 3 + 2 = 10.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "5+3+2"
+            },
+            "resultado": {
+              "valor": 10.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 10"
+          ],
+          "solucion": [
+            "= 10"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O6-EXT-04",
+      "moduleCode": "O6",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Avanzada",
+      "tiempoEstimadoMin": 8,
+      "enunciado": "Hay nueve turnos posibles. Se deben reservar tres para descanso y dos para contingencia, sin solaparlas. ¿Cuántos quedan para asignaciones?",
+      "intercalados": [
+        "O1",
+        "O4"
+      ],
+      "pistas": [
+        "Ante dos reservas separadas, descuenta ambas de la disponibilidad.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado 12",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Ante dos reservas separadas, descuenta ambas de la disponibilidad.",
+          "errorId": "O6.fuera-dominio",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado 4",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Ante dos reservas separadas, descuenta ambas de la disponibilidad.",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado de 6",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Ante dos reservas separadas, descuenta ambas de la disponibilidad.",
+          "errorId": "O6.fuera-dominio",
+          "id": "c"
+        },
+        {
+          "texto": "Valor calculado: 7",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Ante dos reservas separadas, descuenta ambas de la disponibilidad.",
+          "errorId": "O6.fuera-dominio",
+          "id": "d"
+        }
+      ],
+      "respuesta": "b",
+      "solucionDesarrollada": "Ante dos reservas separadas, descuenta ambas de la disponibilidad. El cálculo es 9 − 3 − 2 = 4.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "9-3-2"
+            },
+            "resultado": {
+              "valor": 4.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 4"
+          ],
+          "solucion": [
+            "= 4"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O6-EXT-05",
+      "moduleCode": "O6",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Avanzada",
+      "tiempoEstimadoMin": 8,
+      "enunciado": "Dos técnicos cubren seis tareas consecutivas. Tras las cuatro primeras solo queda uno habilitado y puede atender dos más. ¿Cuántas tareas quedan sin cobertura?",
+      "intercalados": [
+        "O1",
+        "O4"
+      ],
+      "pistas": [
+        "Separa disponibilidad de cobertura. La demanda no atendida es lo que queda tras ambos tramos.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Valor calculado: 4",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Separa disponibilidad de cobertura. La demanda no atendida es lo que queda tras ambos tramos.",
+          "errorId": "O6.conjuncion-disyuncion",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado 6",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Separa disponibilidad de cobertura. La demanda no atendida es lo que queda tras ambos tramos.",
+          "errorId": "O6.conjuncion-disyuncion",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado 0",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Separa disponibilidad de cobertura. La demanda no atendida es lo que queda tras ambos tramos.",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado de 2",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Separa disponibilidad de cobertura. La demanda no atendida es lo que queda tras ambos tramos.",
+          "errorId": "O6.conjuncion-disyuncion",
+          "id": "d"
+        }
+      ],
+      "respuesta": "c",
+      "solucionDesarrollada": "Separa disponibilidad de cobertura. La demanda no atendida es lo que queda tras ambos tramos. El cálculo es 6 − 4 − 2 = 0.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "6-4-2"
+            },
+            "resultado": {
+              "valor": 0.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 0"
+          ],
+          "solucion": [
+            "= 0"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O7-EXT-01",
+      "moduleCode": "O7",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 6,
+      "enunciado": "Una bodega envía seis cajas a tarifa dos y nueve a tarifa cuatro. ¿Cuál es el costo total de esos envíos?",
+      "intercalados": [],
+      "pistas": [
+        "Aplica la tarifa de cada arco a las cajas que lo usan.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado de 36",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Aplica la tarifa de cada arco a las cajas que lo usan.",
+          "errorId": "O7.oferta-exacta",
+          "id": "a"
+        },
+        {
+          "texto": "Valor calculado: 42",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Aplica la tarifa de cada arco a las cajas que lo usan.",
+          "errorId": "O7.oferta-exacta",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado 54",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Aplica la tarifa de cada arco a las cajas que lo usan.",
+          "errorId": "O7.oferta-exacta",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado 48",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Aplica la tarifa de cada arco a las cajas que lo usan.",
+          "id": "d"
+        }
+      ],
+      "respuesta": "d",
+      "solucionDesarrollada": "Aplica la tarifa de cada arco a las cajas que lo usan. El cálculo es 6 × 2 + 9 × 4 = 48.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "6*2+9*4"
+            },
+            "resultado": {
+              "valor": 48.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 48"
+          ],
+          "solucion": [
+            "= 48"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O7-EXT-02",
+      "moduleCode": "O7",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 6,
+      "enunciado": "Una tienda necesita doce cajas y solo puede recibir siete desde su primer origen. ¿Qué mínimo debe recibir desde el otro?",
+      "intercalados": [],
+      "pistas": [
+        "Conserva la demanda y resta la parte que llega por el arco saturado.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado 5",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Conserva la demanda y resta la parte que llega por el arco saturado.",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado de 7",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Conserva la demanda y resta la parte que llega por el arco saturado.",
+          "errorId": "O7.arco-prohibido",
+          "id": "b"
+        },
+        {
+          "texto": "Valor calculado: 12",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Conserva la demanda y resta la parte que llega por el arco saturado.",
+          "errorId": "O7.arco-prohibido",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado 19",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Conserva la demanda y resta la parte que llega por el arco saturado.",
+          "errorId": "O7.arco-prohibido",
+          "id": "d"
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "Conserva la demanda y resta la parte que llega por el arco saturado. El cálculo es 12 − 7 = 5.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "12-7"
+            },
+            "resultado": {
+              "valor": 5.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 5"
+          ],
+          "solucion": [
+            "= 5"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O7-EXT-03",
+      "moduleCode": "O7",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Avanzada",
+      "tiempoEstimadoMin": 8,
+      "enunciado": "Dos almacenes ofertan quince y diez cajas. Las tiendas exigen doce y seis. ¿Cuántas cajas pueden quedar sin despachar?",
+      "intercalados": [],
+      "pistas": [
+        "Resta la demanda total de la oferta total disponible.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado 16",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Resta la demanda total de la oferta total disponible.",
+          "errorId": "O7.capacidad-arco",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado 7",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Resta la demanda total de la oferta total disponible.",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado de 9",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Resta la demanda total de la oferta total disponible.",
+          "errorId": "O7.capacidad-arco",
+          "id": "c"
+        },
+        {
+          "texto": "Valor calculado: 14",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Resta la demanda total de la oferta total disponible.",
+          "errorId": "O7.capacidad-arco",
+          "id": "d"
+        }
+      ],
+      "respuesta": "b",
+      "solucionDesarrollada": "Resta la demanda total de la oferta total disponible. El cálculo es 15 + 10 − 12 − 6 = 7.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "15+10-12-6"
+            },
+            "resultado": {
+              "valor": 7.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 7"
+          ],
+          "solucion": [
+            "= 7"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O7-EXT-04",
+      "moduleCode": "O7",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Avanzada",
+      "tiempoEstimadoMin": 8,
+      "enunciado": "Se reservan tres de las catorce cajas de una bodega. Ese origen envía cuatro cajas a una tienda y el resto a otra. ¿Cuál es el envío máximo al segundo destino?",
+      "intercalados": [
+        "O1",
+        "O2"
+      ],
+      "pistas": [
+        "Primero reduce la capacidad por la reserva y luego aplica el balance de envíos.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Valor calculado: 10",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Primero reduce la capacidad por la reserva y luego aplica el balance de envíos.",
+          "errorId": "O7.oferta-local",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado 11",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Primero reduce la capacidad por la reserva y luego aplica el balance de envíos.",
+          "errorId": "O7.oferta-local",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado 7",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Primero reduce la capacidad por la reserva y luego aplica el balance de envíos.",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado de 9",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Primero reduce la capacidad por la reserva y luego aplica el balance de envíos.",
+          "errorId": "O7.oferta-local",
+          "id": "d"
+        }
+      ],
+      "respuesta": "c",
+      "solucionDesarrollada": "Primero reduce la capacidad por la reserva y luego aplica el balance de envíos. El cálculo es 14 − 3 − 4 = 7.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "14-3-4"
+            },
+            "resultado": {
+              "valor": 7.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 7"
+          ],
+          "solucion": [
+            "= 7"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O7-EXT-05",
+      "moduleCode": "O7",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Avanzada",
+      "tiempoEstimadoMin": 8,
+      "enunciado": "Una ruta binaria cerrada aporta cero. Las otras dos rutas aportan cinco cajas por arco y la tienda necesita trece. ¿Cuál es el déficit?",
+      "intercalados": [
+        "O0",
+        "O4"
+      ],
+      "pistas": [
+        "La ruta apagada no suma a la cota de entrada.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado de 5",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "La ruta apagada no suma a la cota de entrada.",
+          "errorId": "O7.costo-holgura",
+          "id": "a"
+        },
+        {
+          "texto": "Valor calculado: 10",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "La ruta apagada no suma a la cota de entrada.",
+          "errorId": "O7.costo-holgura",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado 13",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "La ruta apagada no suma a la cota de entrada.",
+          "errorId": "O7.costo-holgura",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado 3",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "La ruta apagada no suma a la cota de entrada.",
+          "id": "d"
+        }
+      ],
+      "respuesta": "d",
+      "solucionDesarrollada": "La ruta apagada no suma a la cota de entrada. El cálculo es 13 − (5 + 5) = 3.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "13-(5+5)"
+            },
+            "resultado": {
+              "valor": 3.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 3"
+          ],
+          "solucion": [
+            "= 3"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O8-EXT-01",
+      "moduleCode": "O8",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 6,
+      "enunciado": "Un router recibe diez unidades de A y cuatro de B. Envía nueve por un arco y el resto por otro. ¿Cuál es el segundo envío?",
+      "intercalados": [],
+      "pistas": [
+        "Iguala el total que entra con el total que sale.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado 5",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Iguala el total que entra con el total que sale.",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado de 4",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Iguala el total que entra con el total que sale.",
+          "errorId": "O8.balance-signos",
+          "id": "b"
+        },
+        {
+          "texto": "Valor calculado: 9",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Iguala el total que entra con el total que sale.",
+          "errorId": "O8.balance-signos",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado 14",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Iguala el total que entra con el total que sale.",
+          "errorId": "O8.balance-signos",
+          "id": "d"
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "Iguala el total que entra con el total que sale. El cálculo es 10 + 4 − 9 = 5.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "10+4-9"
+            },
+            "resultado": {
+              "valor": 5.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 5"
+          ],
+          "solucion": [
+            "= 5"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O8-EXT-02",
+      "moduleCode": "O8",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 6,
+      "enunciado": "Una ruta indirecta cobra tres por su entrada y cuatro por su salida. ¿Cuánto cuesta llevar seis unidades por ambos arcos?",
+      "intercalados": [],
+      "pistas": [
+        "Cada caja paga ambas tarifas, no solo una.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado 48",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Cada caja paga ambas tarifas, no solo una.",
+          "errorId": "O8.balance-desigualdad",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado 42",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Cada caja paga ambas tarifas, no solo una.",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado de 18",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Cada caja paga ambas tarifas, no solo una.",
+          "errorId": "O8.balance-desigualdad",
+          "id": "c"
+        },
+        {
+          "texto": "Valor calculado: 24",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Cada caja paga ambas tarifas, no solo una.",
+          "errorId": "O8.balance-desigualdad",
+          "id": "d"
+        }
+      ],
+      "respuesta": "b",
+      "solucionDesarrollada": "Cada caja paga ambas tarifas, no solo una. El cálculo es 6 × (3 + 4) = 42.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "6*(3+4)"
+            },
+            "resultado": {
+              "valor": 42.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 42"
+          ],
+          "solucion": [
+            "= 42"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O8-EXT-03",
+      "moduleCode": "O8",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Avanzada",
+      "tiempoEstimadoMin": 8,
+      "enunciado": "En el único corredor hacia un destino, las capacidades de entrada y salida son once y ocho. El destino exige diez. ¿Cuál es el déficit mínimo?",
+      "intercalados": [],
+      "pistas": [
+        "La capacidad de un corredor en serie viene del tramo más estrecho.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Valor calculado: 8",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "La capacidad de un corredor en serie viene del tramo más estrecho.",
+          "errorId": "O8.balance-local",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado 11",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "La capacidad de un corredor en serie viene del tramo más estrecho.",
+          "errorId": "O8.balance-local",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado 2",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "La capacidad de un corredor en serie viene del tramo más estrecho.",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado de 3",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "La capacidad de un corredor en serie viene del tramo más estrecho.",
+          "errorId": "O8.balance-local",
+          "id": "d"
+        }
+      ],
+      "respuesta": "c",
+      "solucionDesarrollada": "La capacidad de un corredor en serie viene del tramo más estrecho. El cálculo es 10 − 8 = 2.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "10-8"
+            },
+            "resultado": {
+              "valor": 2.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 2"
+          ],
+          "solucion": [
+            "= 2"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O8-EXT-04",
+      "moduleCode": "O8",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Avanzada",
+      "tiempoEstimadoMin": 8,
+      "enunciado": "Al hub llegan doce cajas. El hub conserva tres en stock, envía cuatro a A y el saldo a B. ¿Cuánto recibe B?",
+      "intercalados": [
+        "O1",
+        "O7"
+      ],
+      "pistas": [
+        "Si hay inventario, el saldo de entradas y salidas de arcos ya no es cero.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado de 7",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Si hay inventario, el saldo de entradas y salidas de arcos ya no es cero.",
+          "errorId": "O8.ruta-directa",
+          "id": "a"
+        },
+        {
+          "texto": "Valor calculado: 8",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Si hay inventario, el saldo de entradas y salidas de arcos ya no es cero.",
+          "errorId": "O8.ruta-directa",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado 12",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Si hay inventario, el saldo de entradas y salidas de arcos ya no es cero.",
+          "errorId": "O8.ruta-directa",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado 5",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Si hay inventario, el saldo de entradas y salidas de arcos ya no es cero.",
+          "id": "d"
+        }
+      ],
+      "respuesta": "d",
+      "solucionDesarrollada": "Si hay inventario, el saldo de entradas y salidas de arcos ya no es cero. El cálculo es 12 − 3 − 4 = 5.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "12-3-4"
+            },
+            "resultado": {
+              "valor": 5.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 5"
+          ],
+          "solucion": [
+            "= 5"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O8-EXT-05",
+      "moduleCode": "O8",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Avanzada",
+      "tiempoEstimadoMin": 8,
+      "enunciado": "Una ruta directa está apagada. Dos corredores habilitados entregan como máximo ocho y seis unidades. Hay que entregar diecisiete. ¿Qué déficit prueba el corte?",
+      "intercalados": [
+        "O4",
+        "O7"
+      ],
+      "pistas": [
+        "Suma solo arcos activos que cruzan el corte hacia el destino.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado 3",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Suma solo arcos activos que cruzan el corte hacia el destino.",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado de 6",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Suma solo arcos activos que cruzan el corte hacia el destino.",
+          "errorId": "O8.costo-ruta",
+          "id": "b"
+        },
+        {
+          "texto": "Valor calculado: 9",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Suma solo arcos activos que cruzan el corte hacia el destino.",
+          "errorId": "O8.costo-ruta",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado 14",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Suma solo arcos activos que cruzan el corte hacia el destino.",
+          "errorId": "O8.costo-ruta",
+          "id": "d"
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "Suma solo arcos activos que cruzan el corte hacia el destino. El cálculo es 17 − 8 − 6 = 3.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "17-8-6"
+            },
+            "resultado": {
+              "valor": 3.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 3"
+          ],
+          "solucion": [
+            "= 3"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O9-EXT-01",
+      "moduleCode": "O9",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 6,
+      "enunciado": "Una asignación usa los pares (A,1), (B,3) y (C,2), con costos 3, 4 y 8. Calcula el total.",
+      "intercalados": [],
+      "pistas": [
+        "Suma cada par usado exactamente una vez.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado 19",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Suma cada par usado exactamente una vez.",
+          "errorId": "O9.minimo-fila",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado 15",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Suma cada par usado exactamente una vez.",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado de 12",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Suma cada par usado exactamente una vez.",
+          "errorId": "O9.minimo-fila",
+          "id": "c"
+        },
+        {
+          "texto": "Valor calculado: 16",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Suma cada par usado exactamente una vez.",
+          "errorId": "O9.minimo-fila",
+          "id": "d"
+        }
+      ],
+      "respuesta": "b",
+      "solucionDesarrollada": "Suma cada par usado exactamente una vez. El cálculo es 3 + 4 + 8 = 15.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "3+4+8"
+            },
+            "resultado": {
+              "valor": 15.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 15"
+          ],
+          "solucion": [
+            "= 15"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O9-EXT-02",
+      "moduleCode": "O9",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 6,
+      "enunciado": "Dos técnicos tienen costos por fila (3,7) y (4,9). Si el primero hace la segunda tarea y el segundo la primera, ¿cuál es el costo?",
+      "intercalados": [],
+      "pistas": [
+        "Lee la columna seleccionada de cada fila sin repetir una tarea.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Valor calculado: 12",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Lee la columna seleccionada de cada fila sin repetir una tarea.",
+          "errorId": "O9.miope-suboptima",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado 16",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Lee la columna seleccionada de cada fila sin repetir una tarea.",
+          "errorId": "O9.miope-suboptima",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado 11",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Lee la columna seleccionada de cada fila sin repetir una tarea.",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado de 10",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Lee la columna seleccionada de cada fila sin repetir una tarea.",
+          "errorId": "O9.miope-suboptima",
+          "id": "d"
+        }
+      ],
+      "respuesta": "c",
+      "solucionDesarrollada": "Lee la columna seleccionada de cada fila sin repetir una tarea. El cálculo es 7 + 4 = 11.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "7+4"
+            },
+            "resultado": {
+              "valor": 11.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 11"
+          ],
+          "solucion": [
+            "= 11"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O9-EXT-03",
+      "moduleCode": "O9",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Avanzada",
+      "tiempoEstimadoMin": 8,
+      "enunciado": "Un plan inicial cuesta dieciséis. Un intercambio elimina pares de costos cinco y cuatro y agrega pares de dos y tres. ¿Cuánto cuesta ahora?",
+      "intercalados": [],
+      "pistas": [
+        "Resta los pares retirados y agrega los nuevos.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado de 10",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Resta los pares retirados y agrega los nuevos.",
+          "errorId": "O9.incompatibilidad",
+          "id": "a"
+        },
+        {
+          "texto": "Valor calculado: 14",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Resta los pares retirados y agrega los nuevos.",
+          "errorId": "O9.incompatibilidad",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado 20",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Resta los pares retirados y agrega los nuevos.",
+          "errorId": "O9.incompatibilidad",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado 12",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Resta los pares retirados y agrega los nuevos.",
+          "id": "d"
+        }
+      ],
+      "respuesta": "d",
+      "solucionDesarrollada": "Resta los pares retirados y agrega los nuevos. El cálculo es 16 − 5 − 4 + 2 + 3 = 12.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "16-5-4+2+3"
+            },
+            "resultado": {
+              "valor": 12.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 12"
+          ],
+          "solucion": [
+            "= 12"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O9-EXT-04",
+      "moduleCode": "O9",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Avanzada",
+      "tiempoEstimadoMin": 8,
+      "enunciado": "Tres personas pueden cubrir cinco trabajos, como máximo uno por persona. ¿Cuántos trabajos como mínimo deben derivarse a un proveedor?",
+      "intercalados": [
+        "O4",
+        "O7"
+      ],
+      "pistas": [
+        "Agrega las capacidades binarias de las personas y compáralas con la demanda.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado 2",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Agrega las capacidades binarias de las personas y compáralas con la demanda.",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado de 3",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Agrega las capacidades binarias de las personas y compáralas con la demanda.",
+          "errorId": "O9.rectangular-inviable",
+          "id": "b"
+        },
+        {
+          "texto": "Valor calculado: 5",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Agrega las capacidades binarias de las personas y compáralas con la demanda.",
+          "errorId": "O9.rectangular-inviable",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado 8",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Agrega las capacidades binarias de las personas y compáralas con la demanda.",
+          "errorId": "O9.rectangular-inviable",
+          "id": "d"
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "Agrega las capacidades binarias de las personas y compáralas con la demanda. El cálculo es 5 − 3 = 2.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "5-3"
+            },
+            "resultado": {
+              "valor": 2.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 2"
+          ],
+          "solucion": [
+            "= 2"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O9-EXT-05",
+      "moduleCode": "O9",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Avanzada",
+      "tiempoEstimadoMin": 8,
+      "enunciado": "Los mínimos por fila son dos, tres y cuatro. Una asignación factible cuesta doce. ¿Cuál es la brecha respecto de la suma de mínimos?",
+      "intercalados": [
+        "O2",
+        "O7"
+      ],
+      "pistas": [
+        "La suma de mínimos es una cota inferior, incluso si hay columnas que se repiten.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado 12",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "La suma de mínimos es una cota inferior, incluso si hay columnas que se repiten.",
+          "errorId": "O9.tarea-opcional",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado 3",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "La suma de mínimos es una cota inferior, incluso si hay columnas que se repiten.",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado de 4",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "La suma de mínimos es una cota inferior, incluso si hay columnas que se repiten.",
+          "errorId": "O9.tarea-opcional",
+          "id": "c"
+        },
+        {
+          "texto": "Valor calculado: 9",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "La suma de mínimos es una cota inferior, incluso si hay columnas que se repiten.",
+          "errorId": "O9.tarea-opcional",
+          "id": "d"
+        }
+      ],
+      "respuesta": "b",
+      "solucionDesarrollada": "La suma de mínimos es una cota inferior, incluso si hay columnas que se repiten. El cálculo es 12 − (2 + 3 + 4) = 3.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "12-(2+3+4)"
+            },
+            "resultado": {
+              "valor": 3.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 3"
+          ],
+          "solucion": [
+            "= 3"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O10-EXT-01",
+      "moduleCode": "O10",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 6,
+      "enunciado": "El recorrido dirigido usa cuatro arcos de costos dos, tres, seis y uno. ¿Cuánto cuesta incluyendo el regreso al origen?",
+      "intercalados": [],
+      "pistas": [
+        "Incluye el arco de regreso en la suma.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Valor calculado: 11",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Incluye el arco de regreso en la suma.",
+          "errorId": "O10.grado-conectividad",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado 13",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Incluye el arco de regreso en la suma.",
+          "errorId": "O10.grado-conectividad",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado 12",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Incluye el arco de regreso en la suma.",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado de 10",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Incluye el arco de regreso en la suma.",
+          "errorId": "O10.grado-conectividad",
+          "id": "d"
+        }
+      ],
+      "respuesta": "c",
+      "solucionDesarrollada": "Incluye el arco de regreso en la suma. El cálculo es 2 + 3 + 6 + 1 = 12.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "2+3+6+1"
+            },
+            "resultado": {
+              "valor": 12.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 12"
+          ],
+          "solucion": [
+            "= 12"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O10-EXT-02",
+      "moduleCode": "O10",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 6,
+      "enunciado": "Un subconjunto propio contiene cinco ciudades. ¿Cuántos arcos internos admite como máximo su corte DFJ?",
+      "intercalados": [],
+      "pistas": [
+        "Conserva una salida hacia el resto de la red.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado de 5",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Conserva una salida hacia el resto de la red.",
+          "errorId": "O10.corte-debil",
+          "id": "a"
+        },
+        {
+          "texto": "Valor calculado: 6",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Conserva una salida hacia el resto de la red.",
+          "errorId": "O10.corte-debil",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado 10",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Conserva una salida hacia el resto de la red.",
+          "errorId": "O10.corte-debil",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado 4",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Conserva una salida hacia el resto de la red.",
+          "id": "d"
+        }
+      ],
+      "respuesta": "d",
+      "solucionDesarrollada": "Conserva una salida hacia el resto de la red. El cálculo es 5 − 1 = 4.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "5-1"
+            },
+            "resultado": {
+              "valor": 4.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 4"
+          ],
+          "solucion": [
+            "= 4"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O10-EXT-03",
+      "moduleCode": "O10",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Avanzada",
+      "tiempoEstimadoMin": 8,
+      "enunciado": "Dos pares internos aportan dos arcos con costo uno cada uno. Una vuelta completa exige dos cruces de costo cinco además de esos arcos. ¿Cuál es el costo de esa vuelta?",
+      "intercalados": [],
+      "pistas": [
+        "Distingue arcos internos de cruces y contabiliza ambos.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado 12",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Distingue arcos internos de cruces y contabiliza ambos.",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado de 10",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Distingue arcos internos de cruces y contabiliza ambos.",
+          "errorId": "O10.corte-excesivo",
+          "id": "b"
+        },
+        {
+          "texto": "Valor calculado: 14",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Distingue arcos internos de cruces y contabiliza ambos.",
+          "errorId": "O10.corte-excesivo",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado 20",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Distingue arcos internos de cruces y contabiliza ambos.",
+          "errorId": "O10.corte-excesivo",
+          "id": "d"
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "Distingue arcos internos de cruces y contabiliza ambos. El cálculo es 2 × 1 + 2 × 5 = 12.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "2*1+2*5"
+            },
+            "resultado": {
+              "valor": 12.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 12"
+          ],
+          "solucion": [
+            "= 12"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O10-EXT-04",
+      "moduleCode": "O10",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Avanzada",
+      "tiempoEstimadoMin": 8,
+      "enunciado": "Una relajación de asignación da nueve y ya verificaste un tour de catorce. ¿Cuál es la brecha absoluta de minimización?",
+      "intercalados": [
+        "O5",
+        "O9"
+      ],
+      "pistas": [
+        "El costo de la asignación es una cota y el tour una incumbente factible.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado 14",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "El costo de la asignación es una cota y el tour una incumbente factible.",
+          "errorId": "O10.relajacion-es-tour",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado 5",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "El costo de la asignación es una cota y el tour una incumbente factible.",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado de 4",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "El costo de la asignación es una cota y el tour una incumbente factible.",
+          "errorId": "O10.relajacion-es-tour",
+          "id": "c"
+        },
+        {
+          "texto": "Valor calculado: 9",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "El costo de la asignación es una cota y el tour una incumbente factible.",
+          "errorId": "O10.relajacion-es-tour",
+          "id": "d"
+        }
+      ],
+      "respuesta": "b",
+      "solucionDesarrollada": "El costo de la asignación es una cota y el tour una incumbente factible. El cálculo es 14 − 9 = 5.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "14-9"
+            },
+            "resultado": {
+              "valor": 5.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 5"
+          ],
+          "solucion": [
+            "= 5"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O10-EXT-05",
+      "moduleCode": "O10",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Avanzada",
+      "tiempoEstimadoMin": 8,
+      "enunciado": "Un grupo de cuatro nodos tiene cuatro salidas, una por nodo. Si el corte deja como máximo tres arcos internos, ¿cuántas salidas al resto exige como mínimo?",
+      "intercalados": [
+        "O7",
+        "O9"
+      ],
+      "pistas": [
+        "Las salidas del grupo se reparten entre sus arcos internos y los que lo atraviesan.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Valor calculado: 3",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Las salidas del grupo se reparten entre sus arcos internos y los que lo atraviesan.",
+          "errorId": "O10.cotas-invertidas",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado 4",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Las salidas del grupo se reparten entre sus arcos internos y los que lo atraviesan.",
+          "errorId": "O10.cotas-invertidas",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado 1",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Las salidas del grupo se reparten entre sus arcos internos y los que lo atraviesan.",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado de 2",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Las salidas del grupo se reparten entre sus arcos internos y los que lo atraviesan.",
+          "errorId": "O10.cotas-invertidas",
+          "id": "d"
+        }
+      ],
+      "respuesta": "c",
+      "solucionDesarrollada": "Las salidas del grupo se reparten entre sus arcos internos y los que lo atraviesan. El cálculo es 4 − 3 = 1.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "4-3"
+            },
+            "resultado": {
+              "valor": 1.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 1"
+          ],
+          "solucion": [
+            "= 1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O11-EXT-01",
+      "moduleCode": "O11",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 6,
+      "enunciado": "Un solver devuelve −74 al minimizar el negativo de la ganancia. ¿Cuál es la ganancia en unidades del modelo?",
+      "intercalados": [],
+      "pistas": [
+        "Deshaz la negación aplicada al objetivo.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado de 47",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Deshaz la negación aplicada al objetivo.",
+          "errorId": "O11.estado-solver",
+          "id": "a"
+        },
+        {
+          "texto": "Valor calculado: 73",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Deshaz la negación aplicada al objetivo.",
+          "errorId": "O11.estado-solver",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado 148",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Deshaz la negación aplicada al objetivo.",
+          "errorId": "O11.estado-solver",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado 74",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Deshaz la negación aplicada al objetivo.",
+          "id": "d"
+        }
+      ],
+      "respuesta": "d",
+      "solucionDesarrollada": "Deshaz la negación aplicada al objetivo. El cálculo es 0 − ( − 74) = 74.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "0-(-74)"
+            },
+            "resultado": {
+              "valor": 74.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 74"
+          ],
+          "solucion": [
+            "= 74"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O11-EXT-02",
+      "moduleCode": "O11",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 6,
+      "enunciado": "El plan calculado usa tres unidades con consumo dos y cuatro unidades con consumo uno. La capacidad es once. ¿Qué holgura tiene?",
+      "intercalados": [],
+      "pistas": [
+        "Reconstruye el producto fila por vector con los datos originales.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado 1",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Reconstruye el producto fila por vector con los datos originales.",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado de 4",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Reconstruye el producto fila por vector con los datos originales.",
+          "errorId": "O11.relajacion-entero",
+          "id": "b"
+        },
+        {
+          "texto": "Valor calculado: 10",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Reconstruye el producto fila por vector con los datos originales.",
+          "errorId": "O11.relajacion-entero",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado 21",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Reconstruye el producto fila por vector con los datos originales.",
+          "errorId": "O11.relajacion-entero",
+          "id": "d"
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "Reconstruye el producto fila por vector con los datos originales. El cálculo es 11 − (3 × 2 + 4) = 1.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "11-(3*2+4)"
+            },
+            "resultado": {
+              "valor": 1.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 1"
+          ],
+          "solucion": [
+            "= 1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O11-EXT-03",
+      "moduleCode": "O11",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Avanzada",
+      "tiempoEstimadoMin": 8,
+      "enunciado": "Tu auditoría reporta flujos de tres y seis con tarifas cinco y dos. ¿Qué valor objetivo esperas en el reporte del solver?",
+      "intercalados": [],
+      "pistas": [
+        "Comprueba el producto punto por fuera del solver.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado 33",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Comprueba el producto punto por fuera del solver.",
+          "errorId": "O11.verificacion-incompleta",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado 27",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Comprueba el producto punto por fuera del solver.",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado de 19",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Comprueba el producto punto por fuera del solver.",
+          "errorId": "O11.verificacion-incompleta",
+          "id": "c"
+        },
+        {
+          "texto": "Valor calculado: 21",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Comprueba el producto punto por fuera del solver.",
+          "errorId": "O11.verificacion-incompleta",
+          "id": "d"
+        }
+      ],
+      "respuesta": "b",
+      "solucionDesarrollada": "Comprueba el producto punto por fuera del solver. El cálculo es 3 × 5 + 6 × 2 = 27.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "3*5+6*2"
+            },
+            "resultado": {
+              "valor": 27.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 27"
+          ],
+          "solucion": [
+            "= 27"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O11-EXT-04",
+      "moduleCode": "O11",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Avanzada",
+      "tiempoEstimadoMin": 8,
+      "enunciado": "La red promete diez unidades en el destino y alcanza ocho. Un óptimo relajado da costo veinte, pero el candidato cuesta dieciocho. ¿Qué déficit demuestra que el candidato no es incumbente?",
+      "intercalados": [
+        "O5",
+        "O8"
+      ],
+      "pistas": [
+        "Un costo bajo no es incumbente válido si el balance de demanda falla.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Valor calculado: 10",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Un costo bajo no es incumbente válido si el balance de demanda falla.",
+          "errorId": "O11.signo-cotas",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado 18",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Un costo bajo no es incumbente válido si el balance de demanda falla.",
+          "errorId": "O11.signo-cotas",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado 2",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Un costo bajo no es incumbente válido si el balance de demanda falla.",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado de 8",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Un costo bajo no es incumbente válido si el balance de demanda falla.",
+          "errorId": "O11.signo-cotas",
+          "id": "d"
+        }
+      ],
+      "respuesta": "c",
+      "solucionDesarrollada": "Un costo bajo no es incumbente válido si el balance de demanda falla. El cálculo es 10 − 8 = 2.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "10-8"
+            },
+            "resultado": {
+              "valor": 2.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 2"
+          ],
+          "solucion": [
+            "= 2"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O11-EXT-05",
+      "moduleCode": "O11",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Avanzada",
+      "tiempoEstimadoMin": 8,
+      "enunciado": "Una capacidad local de transporte es catorce y los envíos del solver son cinco y seis. ¿Cuál es la holgura del balance de capacidad?",
+      "intercalados": [
+        "O3",
+        "O7"
+      ],
+      "pistas": [
+        "Calcula el residuo como máximo disponible menos envíos de ese origen.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado de 4",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Calcula el residuo como máximo disponible menos envíos de ese origen.",
+          "errorId": "O11.signo-objetivo",
+          "id": "a"
+        },
+        {
+          "texto": "Valor calculado: 8",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Calcula el residuo como máximo disponible menos envíos de ese origen.",
+          "errorId": "O11.signo-objetivo",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado 11",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Calcula el residuo como máximo disponible menos envíos de ese origen.",
+          "errorId": "O11.signo-objetivo",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado 3",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Calcula el residuo como máximo disponible menos envíos de ese origen.",
+          "id": "d"
+        }
+      ],
+      "respuesta": "d",
+      "solucionDesarrollada": "Calcula el residuo como máximo disponible menos envíos de ese origen. El cálculo es 14 − 5 − 6 = 3.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "14-5-6"
+            },
+            "resultado": {
+              "valor": 3.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 3"
+          ],
+          "solucion": [
+            "= 3"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O12-EXT-01",
+      "moduleCode": "O12",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 6,
+      "enunciado": "Satisfechas las capacidades baratas, el pedido sube en cuatro. La siguiente unidad cuesta seis. Sin superar esa nueva capacidad, ¿cuánto aumenta el costo?",
+      "intercalados": [],
+      "pistas": [
+        "Multiplica la demanda adicional por la tarifa del recurso marginal.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado 24",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Multiplica la demanda adicional por la tarifa del recurso marginal.",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado de 10",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Multiplica la demanda adicional por la tarifa del recurso marginal.",
+          "errorId": "O12.gasto-hundido",
+          "id": "b"
+        },
+        {
+          "texto": "Valor calculado: 20",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Multiplica la demanda adicional por la tarifa del recurso marginal.",
+          "errorId": "O12.gasto-hundido",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado 28",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Multiplica la demanda adicional por la tarifa del recurso marginal.",
+          "errorId": "O12.gasto-hundido",
+          "id": "d"
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "Multiplica la demanda adicional por la tarifa del recurso marginal. El cálculo es 4 × 6 = 24.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "4*6"
+            },
+            "resultado": {
+              "valor": 24.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 24"
+          ],
+          "solucion": [
+            "= 24"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O12-EXT-02",
+      "moduleCode": "O12",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Intermedia",
+      "tiempoEstimadoMin": 6,
+      "enunciado": "Una política obliga a reemplazar cinco unidades de tarifa dos por otras de tarifa cuatro. El resto no cambia. ¿Qué costo adicional debes reportar?",
+      "intercalados": [],
+      "pistas": [
+        "Compara la diferencia por unidad bajo la misma demanda.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado 30",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Compara la diferencia por unidad bajo la misma demanda.",
+          "errorId": "O12.costo-politica",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado 10",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Compara la diferencia por unidad bajo la misma demanda.",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado de 15",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Compara la diferencia por unidad bajo la misma demanda.",
+          "errorId": "O12.costo-politica",
+          "id": "c"
+        },
+        {
+          "texto": "Valor calculado: 20",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Compara la diferencia por unidad bajo la misma demanda.",
+          "errorId": "O12.costo-politica",
+          "id": "d"
+        }
+      ],
+      "respuesta": "b",
+      "solucionDesarrollada": "Compara la diferencia por unidad bajo la misma demanda. El cálculo es 5 × (4 − 2) = 10.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "5*(4-2)"
+            },
+            "resultado": {
+              "valor": 10.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 10"
+          ],
+          "solucion": [
+            "= 10"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O12-EXT-03",
+      "moduleCode": "O12",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Avanzada",
+      "tiempoEstimadoMin": 8,
+      "enunciado": "Tu plan cuesta sesenta. La contingencia obliga a enviar tres cajas por otra ruta que cobra cinco en vez de dos. ¿Cuál es el nuevo costo?",
+      "intercalados": [],
+      "pistas": [
+        "El nuevo plan reemplaza un gasto que ya estaba incluido en el original.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Valor calculado: 66",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "El nuevo plan reemplaza un gasto que ya estaba incluido en el original.",
+          "errorId": "O12.capacidad-individual",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado 75",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "El nuevo plan reemplaza un gasto que ya estaba incluido en el original.",
+          "errorId": "O12.capacidad-individual",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado 69",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "El nuevo plan reemplaza un gasto que ya estaba incluido en el original.",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado de 63",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "El nuevo plan reemplaza un gasto que ya estaba incluido en el original.",
+          "errorId": "O12.capacidad-individual",
+          "id": "d"
+        }
+      ],
+      "respuesta": "c",
+      "solucionDesarrollada": "El nuevo plan reemplaza un gasto que ya estaba incluido en el original. El cálculo es 60 + 3 × (5 − 2) = 69.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "60+3*(5-2)"
+            },
+            "resultado": {
+              "valor": 69.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 69"
+          ],
+          "solucion": [
+            "= 69"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O12-EXT-04",
+      "moduleCode": "O12",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Avanzada",
+      "tiempoEstimadoMin": 8,
+      "enunciado": "El memo reporta un óptimo certificado entre cuarenta y cuarenta y tres, pero el plan auditado cuesta cuarenta y dos. ¿Cuánto podría mejorar como máximo frente a la cota inferior?",
+      "intercalados": [
+        "O5",
+        "O11"
+      ],
+      "pistas": [
+        "Usa el costo del plan válido y la mejor cota inferior; compara la misma unidad monetaria.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado de 3",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Usa el costo del plan válido y la mejor cota inferior; compara la misma unidad monetaria.",
+          "errorId": "O12.orden-despacho",
+          "id": "a"
+        },
+        {
+          "texto": "Valor calculado: 40",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Usa el costo del plan válido y la mejor cota inferior; compara la misma unidad monetaria.",
+          "errorId": "O12.orden-despacho",
+          "id": "b"
+        },
+        {
+          "texto": "Resultado 42",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Usa el costo del plan válido y la mejor cota inferior; compara la misma unidad monetaria.",
+          "errorId": "O12.orden-despacho",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado 2",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Usa el costo del plan válido y la mejor cota inferior; compara la misma unidad monetaria.",
+          "id": "d"
+        }
+      ],
+      "respuesta": "d",
+      "solucionDesarrollada": "Usa el costo del plan válido y la mejor cota inferior; compara la misma unidad monetaria. El cálculo es 42 − 40 = 2.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "42-40"
+            },
+            "resultado": {
+              "valor": 2.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 2"
+          ],
+          "solucion": [
+            "= 2"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O12-EXT-05",
+      "moduleCode": "O12",
+      "tipo": "calculo",
+      "rolPrep": "problema_autonomo",
+      "objetivo": "Justificar el cálculo y comprobar el resultado con los datos del caso.",
+      "dificultad": "Avanzada",
+      "tiempoEstimadoMin": 8,
+      "enunciado": "Abrir un enlace de respaldo cuesta ocho. Transfiere tres unidades de una tarifa siete a otra cuatro. ¿Qué ahorro neto deja el cambio?",
+      "intercalados": [
+        "O4",
+        "O8"
+      ],
+      "pistas": [
+        "Compara el ahorro variable con la apertura fija.",
+        "Escribe por separado los términos que suman, restan o limitan el resultado antes de hacer la operación."
+      ],
+      "opciones": [
+        {
+          "texto": "Resultado 1",
+          "esCorrecta": true,
+          "revisarTipo": "paso",
+          "diagnostico": "Compara el ahorro variable con la apertura fija.",
+          "id": "a"
+        },
+        {
+          "texto": "Resultado de 3",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Compara el ahorro variable con la apertura fija.",
+          "errorId": "O12.metodo-dominio",
+          "id": "b"
+        },
+        {
+          "texto": "Valor calculado: 8",
+          "esCorrecta": false,
+          "revisarTipo": "ecuación",
+          "diagnostico": "Compara el ahorro variable con la apertura fija.",
+          "errorId": "O12.metodo-dominio",
+          "id": "c"
+        },
+        {
+          "texto": "Resultado 9",
+          "esCorrecta": false,
+          "revisarTipo": "paso",
+          "diagnostico": "Compara el ahorro variable con la apertura fija.",
+          "errorId": "O12.metodo-dominio",
+          "id": "d"
+        }
+      ],
+      "respuesta": "a",
+      "solucionDesarrollada": "Compara el ahorro variable con la apertura fija. El cálculo es 3 × (7 − 4) − 8 = 1.",
+      "verificacion": {
+        "casos": [
+          {
+            "metodo": "aritmetica_exacta",
+            "parametros": {
+              "expression": "3*(7-4)-8"
+            },
+            "resultado": {
+              "valor": 1.0
+            }
+          }
+        ],
+        "evidencia": {
+          "opcion": [
+            "Resultado 1"
+          ],
+          "solucion": [
+            "= 1"
+          ]
+        }
       }
     }
   ]
