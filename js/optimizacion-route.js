@@ -418,6 +418,21 @@
           ],
         })
       );
+      if (target?.retrievalChecks?.length) {
+        const section = document.createElement("section");
+        section.className = "opt-meta-card opt-block";
+        PyBook.setSafeHtml(section, html`
+          <h2>Recuperación programada</h2>
+          ${target.retrievalChecks.map((check) => html`
+            <article>
+              <h3>${check.lesson} · Semana ${check.week} · ${check.minutes} min</h3>
+              <p>${check.prompt}</p>
+              <details><summary>Revisar la pauta</summary><p>${check.answer}</p></details>
+              <a href="#opt-${check.lesson.toLowerCase()}">Volver a la clase</a>
+            </article>`)}
+        `);
+        els.article.querySelector(".opt-template-prep")?.append(section);
+      }
       if (target?.type === "control" && PyBook.optReview) {
         const review = document.createElement("section");
         review.className = "opt-meta-card opt-block";

@@ -56,3 +56,14 @@ for (const task of cases) {
   assert.ok(verifyCreation(task, "reducida", [0.5]).error, task.id);
 }
 console.log("Los 12 encargos aceptan ambos formatos y rechazan cantidades inválidas.");
+
+for (const control of catalog.controls) {
+  for (const check of control.retrievalChecks) {
+    const lesson = lessons.find(({ id }) => id === check.lesson);
+    assert.ok(lesson.week < check.week && check.week < control.week, check.id);
+    assert.ok(check.verificacion, check.id);
+  }
+}
+assert.equal(lessons.find(({ id }) => id === "O6-2").alignment.assessment, "C5-REP-CP");
+assert.notEqual(lessons.find(({ id }) => id === "O11-1").alignment.assessment,
+  lessons.find(({ id }) => id === "O12-1").alignment.assessment);

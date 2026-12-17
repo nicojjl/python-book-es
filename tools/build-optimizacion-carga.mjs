@@ -40,6 +40,10 @@ for (const control of controls) {
   const time = Math.max(...Object.values(control.versions).map((questions) =>
     sum(questions.map((question) => plan.controlMinutes[question.tipoPregunta]))));
   assert.ok(Number.isFinite(time) && time > 0, control.code);
+  for (const check of catalog.controls.find(({ code }) => code === control.code).retrievalChecks) {
+    at(check.week).activities += check.minutes;
+    at(check.week).tasks.push(`Recuperación ${check.lesson} · ${check.minutes} min en la preparación de ${control.code}.`);
+  }
   at(control.week).controls += time;
   at(control.week).tasks.push(`Rendir ${control.code}${control.afterLessons?.length ? " después de " + control.afterLessons.join(", ") : ""}.`);
 }

@@ -82,6 +82,7 @@ const controls = [...controlBank.values()].map((ctrl) => ({
   officialIds: ctrl.officialIds || [],
   focus: ctrl.title.split(" · ").slice(1).join(" · "),
   afterLessons: ctrl.afterLessons || [],
+  retrievalChecks: curriculum.retrievalChecks.filter((check) => check.control === ctrl.code),
   extensionChecks: modules.flatMap((module) => module.lessons.filter((lesson) => lesson.extension?.control === ctrl.code)
     .map((lesson) => ({ ...lesson.extension.check, lesson: lesson.code }))),
   type: "control",

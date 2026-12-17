@@ -8,6 +8,9 @@ const bank = new Set(load("ejercicios-bank").exercises.map((exercise) => exercis
 const controls = load("controles").controls;
 const questions = new Map(controls.flatMap((control) =>
   Object.values(control.versions).flat().map((question) => [question.id, control])));
+for (const control of catalog.controls) {
+  for (const check of control.retrievalChecks) questions.set(check.id, check);
+}
 const diagnostic = read("js/optimizacion-o0.js");
 const activities = new Set();
 

@@ -2866,7 +2866,7 @@
             "condition": "Dadas tareas con recursos que no se pueden compartir simultáneamente",
             "action": "justifica cómo modelar los horarios con CP",
             "criterion": "distingue dominios, precedencias y no solapamiento, y explicita el supuesto de duraciones conocidas",
-            "assessment": "C7-B-4"
+            "assessment": "C5-REP-CP"
           },
           "sequence": {
             "full": {
@@ -4551,7 +4551,7 @@
             "condition": "Dados capacidades, costos y un cambio de demanda",
             "action": "reconstruye y verifica el óptimo computacional de un despacho",
             "criterion": "comprueba demanda, capacidades y objetivo en los dos escenarios",
-            "assessment": "C7-A-2"
+            "assessment": "C7-REP-SOLVER"
           },
           "lessonPilot": {
             "errorId": "O11.estado-solver",
@@ -5806,5 +5806,132 @@
       "source": "O12-1",
       "skill": "Contrastar políticas ante datos y restricciones alternativas"
     }
-  }
+  },
+  "retrievalChecks": [
+    {
+      "id": "C3-REP-PIVOTE",
+      "control": "C3",
+      "lesson": "O3-1",
+      "week": 6,
+      "minutes": 8,
+      "prompt": "Sin tabla resuelta, compara dos holguras de ocho y nueve con consumos de dos y tres para la entrante. ¿Cuál se agota primero y qué holgura queda en la otra fila?",
+      "answer": "La segunda se agota al avanzar tres. En la primera quedan dos unidades.",
+      "verificacion": {
+        "metodo": "pivote",
+        "parametros": {
+          "a": [
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ],
+          "b": [
+            8,
+            9
+          ],
+          "c": [
+            1
+          ]
+        },
+        "resultado": {
+          "sale": 2,
+          "x": [
+            3
+          ],
+          "holguras": [
+            2,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "C5-REP-CP",
+      "control": "C5",
+      "lesson": "O6-2",
+      "week": 10,
+      "minutes": 20,
+      "prompt": "Mini proyecto de programación con restricciones. Un rack admite un mantenimiento a la vez. A dura dos bloques y puede empezar entre 0 y 3; B dura tres y puede empezar entre 1 y 4. Modela los dos órdenes, compara sus horas de término y comunica qué pasa si A solo puede partir en 4.",
+      "answer": "A en 0 y B en 2 termina en 5. Si B va primero, su inicio mínimo es 1 y A empieza en 4, fuera de su ventana original. Con A fijo en 4, solo sirve B en 1 y A en 4; terminan en 6. Revisa dominios, precedencia, no solapamiento y último término.",
+      "verificacion": {
+        "metodo": "horarios",
+        "parametros": {
+          "domains": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              3,
+              4
+            ]
+          ],
+          "precedences": [
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          "duration": [
+            2,
+            3
+          ]
+        },
+        "resultado": {
+          "z": 5
+        }
+      }
+    },
+    {
+      "id": "C7-REP-SOLVER",
+      "control": "C7",
+      "lesson": "O11-1",
+      "week": 16,
+      "minutes": 10,
+      "prompt": "La salida anuncia una ganancia de 560 para (6,4). Reconstruye las dos filas de consumo (2,1) y (1,2), con topes 16 y 14. Contrasta el costo del mismo plan al reducir el primer tope a 14.",
+      "answer": "El punto utiliza 16 y 14 y alcanza 560 en el caso original. Al bajar el primer tope a 14, el mismo plan incumple el primer recurso por dos unidades; el solver debe recalcular.",
+      "verificacion": {
+        "metodo": "comprobar_plan",
+        "parametros": {
+          "a": [
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "b": [
+            14,
+            14
+          ],
+          "x": [
+            6,
+            4
+          ],
+          "c": [
+            60,
+            50
+          ]
+        },
+        "resultado": {
+          "holguras": [
+            -2,
+            0
+          ],
+          "factible": false,
+          "z": 560
+        }
+      }
+    }
+  ]
 }

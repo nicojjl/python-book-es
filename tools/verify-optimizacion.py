@@ -405,6 +405,12 @@ def main():
                     sequences += 1
                 except (KeyError, TypeError, ValueError) as error:
                     errors.append(f"{lesson['code']}/{stage}: {error}")
+    for control in load("catalog")["controls"]:
+        for check in control["retrievalChecks"]:
+            try:
+                verify_case(check["verificacion"])
+            except (KeyError, TypeError, ValueError) as error:
+                errors.append(f"{check['id']}: {error}")
     for task in load("encargos")["cases"]:
         total = task["total"]
         ca, cb = task["costs"]
