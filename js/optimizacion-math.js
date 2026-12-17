@@ -5,6 +5,9 @@
   const indexed = String.raw`(?:[A-Za-zα-ωΑ-Ω]_)\w+|[A-Za-zα-ωΑ-Ω]_\{[^{}\n]+\}|[A-NP-Zxyz]\d+|[A-Za-zα-ωΑ-Ω][₀-₉]+`;
   const variable = String.raw`(?:${indexed}|[A-Za-zα-ωΑ-Ω])(?:\*|\^[A-Za-z0-9]+)?`;
   const number = String.raw`\$?-?\d+(?:[.,]\d+)?`;
+  const fractionPart = String.raw`(?:∂(?:${indexed}|[A-Za-z])|${indexed}|${number})`;
+  const fraction = String.raw`${fractionPart}\s*/\s*${fractionPart}`;
+  const simpleFraction = new RegExp(String.raw`^(${fractionPart})\s*/\s*(${fractionPart})$`, "u");
   const tuple = String.raw`\(\s*(?:${variable}|${number})(?:\s*,\s*(?:${variable}|${number}))+\s*\)`;
   const group = String.raw`\((?:[\d\s.,+−*/|^-]|${indexed})+\)`;
   const collection = String.raw`(?:\{\s*${number}(?:\s*,\s*${number})*\s*\}|\[\s*${number}(?:\s*,\s*${number})*\s*\])`;
@@ -28,10 +31,7 @@
     const row = element("mrow");
     source = source.replace(/[₀-₉]+/gu, (digits) => "_" + [...digits].map((digit) => "₀₁₂₃₄₅₆₇₈₉".indexOf(digit)).join(""));
     source = source.replace(/\bsum(?=_|\s)/g, "∑").replace(/\bnot in\b/g, "∉").replace(/\bin\b/g, "∈");
-    const fraction = String.raw`(?:\d+(?:[.,]\d+)?|${indexed})`;
-    const simpleFraction = new RegExp(String.raw`^(${fraction})\s*/\s*(${fraction})$`, "u");
-    const fractions = String.raw`${fraction}\s*/\s*${fraction}`;
-    const tokens = new RegExp(fractions + "|" + /\[\s*\[[^\]]+\](?:\s*,\s*\[[^\]]+\])*\s*\]|\[[\d, .;−-]+\]|[\p{L}∑]+(?:_(?:\{[^}]+\}|[A-Za-z0-9]+)|\d+)?(?:\^[A-Za-z0-9]+|\*(?![\p{L}\d(]))?|\d+(?:[.,]\d+)?|<=>|<=|>=|!=|<-|->|[^\s]/u.source, "gu");
+    const tokens = new RegExp(fraction + "|" + /\[\s*\[[^\]]+\](?:\s*,\s*\[[^\]]+\])*\s*\]|\[[\d, .;−-]+\]|[\p{L}∑]+(?:_(?:\{[^}]+\}|[A-Za-z0-9]+)|\d+)?(?:\^[A-Za-z0-9]+|\*(?![\p{L}\d(]))?|\d+(?:[.,]\d+)?|<=>|<=|>=|!=|<-|->|[^\s]/u.source, "gu");
     for (const [token] of source.matchAll(tokens)) {
       const divided = simpleFraction.exec(token);
       if (divided) {

@@ -71,3 +71,26 @@ test("El simulacro conserva el foco de teclado y anuncia solo los hitos del relo
   await page.locator("#opt-cf-submit-btn").press("Enter");
   await expect(page.locator("[data-opt-certamen-final] h1")).toBeFocused();
 });
+
+test("Los repasos de Optimización muestran sus fórmulas y las derivadas parciales", async ({ page, request }) => {
+  const bank = await (await request.get("/optimizacion/data/ejercicios-bank.json")).json();
+  await page.goto("/#opt-o0-prep");
+  for (const [code, module] of Object.entries(bank.modulesPrep)) {
+    await page.evaluate((route) => { location.hash = route; }, `opt-${code.toLowerCase()}-prep`);
+    const review = page.locator(`section[aria-labelledby="prep-repaso-${code}"]`);
+    await expect(review).toBeVisible();
+    await expect(review.getByRole("listitem")).toHaveCount(module.repasoBreve.length);
+    for (const [index, paragraph] of module.repasoBreve.entries()) {
+      const marked = [...paragraph.matchAll(/⟦([^⟧]+)⟧/g)];
+      const item = review.getByRole("listitem").nth(index);
+      if (marked.length) await expect(item.locator("math")).not.toHaveCount(0);
+      await expect(item).not.toContainText(/[⟦⟧]/);
+    }
+    if (code === "O0") {
+      const gradient = review.getByRole("listitem").filter({ hasText: "El gradiente" });
+      await expect(gradient.locator("math")).toHaveCount(1);
+      await expect(gradient.locator("math mfrac")).toHaveCount(2);
+      await expect(gradient.locator("mfrac msub")).toHaveText(["x1", "x2"]);
+    }
+  }
+});

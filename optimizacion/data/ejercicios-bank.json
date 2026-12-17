@@ -9,7 +9,7 @@
       "repasoBreve": [
         "Una desigualdad lineal a_1 x_1 + a_2 x_2 <= b define un semiplano cerrado en R^2 cuya frontera es la recta a_1 x_1 + a_2 x_2 = b.",
         "Un conjunto convexo contiene todo segmento rectilíneo entre dos cualesquiera de sus puntos; la intersección de semiplanos siempre es convexa.",
-        "El gradiente grad f(x) = (df/dx_1, df/dx_2) apunta en la dirección de máximo crecimiento lineal local."
+        "El gradiente ⟦∇ f(x) = (∂f/∂x_1, ∂f/∂x_2)⟧, cuando no es nulo, apunta en la dirección de máximo crecimiento lineal local."
       ]
     },
     "O1": {
@@ -17,7 +17,7 @@
       "repasoBreve": [
         "Todo modelo de optimización declara cuatro bloques: conjuntos e índices, parámetros (datos), variables de decisión, función objetivo y restricciones.",
         "Un problema de satisfacción (CSP) busca cualquier punto factible; uno de optimización (COP) maximiza o minimiza Z sobre el conjunto factible.",
-        "En modelos multiperíodo, el balance de inventario exige I_t = I_{t-1} + producción_t - demanda_t con consistencia dimensional."
+        "En modelos multiperíodo, el balance de inventario exige ⟦I_t = I_{t-1} + p_t - d_t⟧, donde ⟦p_t⟧ es la producción y ⟦d_t⟧ la demanda del período, con consistencia dimensional."
       ]
     },
     "O2": {
@@ -32,7 +32,7 @@
       "title": "Método Simplex",
       "repasoBreve": [
         "El Simplex convierte desigualdades a forma estándar con variables de holgura s_i >= 0 y recorre vértices adyacentes sin empeorar Z.",
-        "Criterio de entrada (maximización): variable no básica con costo reducido más negativo en la fila Z (o positivo según convención de signo). Criterio de salida: razón mínima b_i / a_ir para a_ir > 0.",
+        "Criterio de entrada (maximización): variable no básica con costo reducido más negativo en la fila Z (o positivo según convención de signo). Criterio de salida: razón mínima ⟦b_i/a_{ir}⟧ para ⟦a_{ir} > 0⟧.",
         "Si el origen no es factible (restricciones >= o =), se requiere inicialización (Fase I) antes de optimizar Z."
       ]
     },
@@ -41,7 +41,7 @@
       "repasoBreve": [
         "Las variables enteras (Z_+) modelan unidades indivisibles; las binarias ({0,1}) modelan decisiones sí/no (selección, apertura, turnos).",
         "Redondear el óptimo continuo de la relajación lineal puede violar restricciones o producir soluciones subóptimas.",
-        "Restricciones lógicas clave: a lo más k (sum y_j <= k), implicación (y_A <= y_B) y activación con cota superior (x_j <= M_j y_j)."
+        "Restricciones lógicas clave: a lo más k (⟦∑_j y_j ≤ k⟧), implicación (y_A <= y_B) y activación con cota superior (x_j <= M_j y_j)."
       ]
     },
     "O5": {
@@ -55,7 +55,7 @@
     "O6": {
       "title": "Programación con restricciones (CP)",
       "repasoBreve": [
-        "CP trabaja con variables discretas sobre dominios finitos D(x_i), restricciones globales (AllDifferent, NoOverlap) y propagación.",
+        "CP trabaja con variables discretas sobre dominios finitos ⟦D(x_i)⟧, restricciones globales (AllDifferent, NoOverlap) y propagación.",
         "La propagación elimina valores inconsistentes de los dominios antes o durante la búsqueda con retroceso (backtracking).",
         "Una instancia CP puede buscar solo factibilidad o minimizar/maximizar una función objetivo sobre soluciones factibles."
       ]
@@ -63,8 +63,8 @@
     "O7": {
       "title": "Problema de transporte",
       "repasoBreve": [
-        "Modela envíos x_ij >= 0 desde orígenes i (oferta S_i) hacia destinos j (demanda D_j) minimizando sum c_ij x_ij.",
-        "Si sum S_i = sum D_j el modelo está balanceado; si sum S_i > sum D_j, la oferta lleva <= y la demanda >= o = según política.",
+        "Modela envíos x_ij >= 0 desde orígenes i (oferta S_i) hacia destinos j (demanda D_j) minimizando ⟦∑_{i,j} c_ij x_ij⟧.",
+        "Si ⟦∑_i S_i = ∑_j D_j⟧, el modelo está balanceado. Si ⟦∑_i S_i > ∑_j D_j⟧, la oferta lleva ⟦≤⟧ y la demanda ⟦≥⟧ o ⟦=⟧ según la política.",
         "Las rutas prohibidas se excluyen fijando x_ij = 0 (o eliminando el arco) y las capacidades de arco imponen x_ij <= u_ij."
       ]
     },
@@ -72,7 +72,7 @@
       "title": "Problema de transbordo y flujo en redes",
       "repasoBreve": [
         "Agrega nodos intermedios (hubs o routers) donde se cumple conservación de flujo: flujo entrante - flujo saliente = 0 (si b_k = 0).",
-        "Para cualquier nodo k: sum_{(i,k) in A} x_ik - sum_{(k,j) in A} x_kj = oferta/demanda neta.",
+        "Con la convención de entrada menos salida, ⟦∑_{(i,k) ∈ A} x_ik - ∑_{(k,j) ∈ A} x_kj = b_k⟧, donde ⟦b_k⟧ es la demanda neta del nodo.",
         "Consolidar flujo por un intermediario conviene cuando la suma de costos por los tramos con hub es menor que el arco directo o cuando este está saturado."
       ]
     },
