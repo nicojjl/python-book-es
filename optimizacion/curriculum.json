@@ -3908,6 +3908,30 @@
               "prompt": "¿Por qué se agregan todos los arcos internos y no solo los del ciclo observado?",
               "answer": "El límite también bloquea un ciclo que use otros arcos dentro del mismo conjunto de nodos."
             }
+          },
+          "lessonPilot": {
+            "errorId": "O10.grado-conectividad",
+            "recap": [
+              "Construye arcos dirigidos",
+              "Exige grados uno",
+              "Recorre los sucesores",
+              "Identifica ciclos separados",
+              "Añade una restricción de conectividad"
+            ],
+            "ticket": [
+              [
+                "¿Basta un arco de salida por ciudad?",
+                "No. Incluso con una entrada por ciudad pueden quedar varios ciclos."
+              ],
+              [
+                "¿Qué demuestra volver pronto al depósito?",
+                "Que ese recorrido omite las ciudades aún no visitadas."
+              ],
+              [
+                "¿Qué debe tener un subconjunto propio visitado?",
+                "Al menos una salida hacia el resto del tour."
+              ]
+            ]
           }
         },
         {
@@ -4056,6 +4080,30 @@
               "prompt": "¿Es factible como tour el valor de la relajación?",
               "answer": "Solo si la solución resultante tiene un ciclo que visita todas las ciudades. Cubrirlas con dos ciclos separados no satisface el TSP."
             }
+          },
+          "lessonPilot": {
+            "errorId": "O10.relajacion-es-tour",
+            "recap": [
+              "Parte de un tour válido",
+              "Calcula su costo",
+              "Construye una cota inferior",
+              "Separa subciclos",
+              "Compara la brecha"
+            ],
+            "ticket": [
+              [
+                "¿Qué tipo de cota da un tour factible en minimización?",
+                "Una cota superior."
+              ],
+              [
+                "¿Puede la relajación valer menos que el tour?",
+                "Sí, pues puede aceptar repartos de arcos que el modelo completo prohíbe."
+              ],
+              [
+                "¿Cuándo certifican optimalidad ambas cotas?",
+                "Cuando coinciden y el tour fue verificado."
+              ]
+            ]
           }
         }
       ]
