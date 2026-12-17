@@ -613,14 +613,14 @@ En el caso de 2 nodos eléctricos (Nodo 1: $20/kW, cap=30 kW; Nodo 2: $35/kW, ca
 
 Elegir el método adecuado y defender los límites de la conclusión ante dos políticas.
 
-Una clínica debe decidir entre Política A (minimizar costo eléctrico continuo en 2 generadores) y Política B (exigir redundancia N+1 encendiendo ambos generadores con costo fijo de arranque). ¿Cómo justificas el cambio de método en la revisión técnica?
+Una clínica debe decidir entre Política A (minimizar costo eléctrico continuo en 2 generadores) y Política B (elegir cuáles de tres generadores arrancar, pagando cargos fijos, con capacidad suficiente tras perder cualquier generador activo). ¿Cómo justificas el cambio de método en la revisión técnica?
 
 - A) Ambas son PL porque los flujos son continuos; basta redondear las decisiones de arranque después de optimizar. **[sin crédito]** Revisa la elección del método: el costo fijo de encendido es discontinuo en 0 y requiere variables binarias en MILP.
 - B) B se descarta al costar más que A, pues el costo basta para comparar políticas con requisitos de continuidad distintos. **[sin crédito]** Revisa los límites de la conclusión: un Z* mayor refleja el precio de la redundancia N+1, no un error del modelo.
 - C) Ambas son MILP: toda cota de capacidad obliga a tomar una decisión binaria de encendido. **[sin crédito]** Para A basta una cota continua como x_i <= capacidad_i, sin variable de encendido.
 - D) A es PL continua. B es MILP por las variables de arranque y sus costos fijos. **[correcta]** Correcto: justificas dominio de variables (continuas vs. binarias), método y compromiso costo-resiliencia.
 
-**Solución** · Defensa en 4 pilares: (1) Dominio: x_i >= 0 continuos en A; x_i >= 0 e y_i in {0,1} en B. (2) Restricciones: demanda y x_i <= C_i y_i en B. (3) Método: PL (Simplex) para A, MILP (Branch & Bound) para B. (4) Límites: A minimiza gasto bajo operación normal; B cuantifica la prima por tolerar falla de 1 generador.
+**Solución** · Defensa en 4 pilares: (1) Dominio: x_i >= 0 continuos en A; x_i >= 0 e y_i in {0,1} en B. (2) Restricciones: demanda y x_i <= C_i y_i en B. Bajo cada falla, la capacidad activa restante debe poder cubrir la demanda. (3) Método: PL (Simplex) para A, MILP (Branch & Bound) para B. (4) Límites: A minimiza gasto bajo operación normal; B cuantifica la prima por tolerar falla de 1 generador.
 
 **Verificación manual** · Compara dominios y requisitos de dos políticas sin una instancia numérica.
 

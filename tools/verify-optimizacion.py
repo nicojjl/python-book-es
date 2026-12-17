@@ -450,6 +450,9 @@ def main():
     items += [q for ctrl in load("controles")["controls"] for group in ctrl["versions"].values() for q in group]
     items += [q for version in load("certamen-final")["versions"].values() for q in version["problemas"]]
     items += load("proyectos")["projects"]
+    from optimizacion_revision import verify_qualitative_items
+    witnessed = verify_qualitative_items(items, lambda item: texts(item)["opcion"])
+    print(f"Revisión cualitativa: {witnessed} testigos exactos y respuestas publicadas contrastadas.")
     automated, errors = 0, []
     for item in items:
         try:

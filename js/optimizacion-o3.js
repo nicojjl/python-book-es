@@ -6,41 +6,41 @@
 
   const O31_TABLEAUS = [
     {
-      stepTitle: "Iteración 0 · Base inicial {s1, s2} ↔ Vértice (0, 0)",
-      vertex: "(x1, x2) = (0, 0), s1 = 16, s2 = 14, Z = 0",
-      decision: "x1 tiene el costo reducido más negativo (-60). Entra x1; razones: 16/2 = 8 y 14/1 = 14 -> sale s1 (pivote = 2).",
-      headers: ["Base", "x1", "x2", "s1", "s2", "LD", "Razón"],
+      stepTitle: "Iteración 0 · Base inicial {s_1, s_2} ↔ Vértice (0, 0)",
+      vertex: "(x_1, x_2) = (0, 0), s_1 = 16, s_2 = 14, Z = 0",
+      decision: "x_1 tiene el costo reducido más negativo (-60). Entra x_1; razones: 16/2 = 8 y 14/1 = 14 -> sale s_1 (pivote = 2).",
+      headers: ["Base", "x_1", "x_2", "s_1", "s_2", "LD", "Razón"],
       pivotRow: 0,
       pivotCol: 1,
       rows: [
-        ["s1", "2", "1", "1", "0", "16", "16/2 = 8 (sale)"],
-        ["s2", "1", "2", "0", "1", "14", "14/1 = 14"],
+        ["s_1", "2", "1", "1", "0", "16", "16/2 = 8 (sale)"],
+        ["s_2", "1", "2", "0", "1", "14", "14/1 = 14"],
         ["Z", "-60", "-50", "0", "0", "0", "—"],
       ],
     },
     {
-      stepTitle: "Iteración 1 · Base {x1, s2} ↔ Vértice (8, 0)",
-      vertex: "(x1, x2) = (8, 0), s1 = 0, s2 = 6, Z = 480",
-      decision: "x2 aún tiene coeficiente negativo (-20) en fila Z. Entra x2; razones: 8/0.5 = 16 y 6/1.5 = 4 -> sale s2 (pivote = 1.5).",
-      headers: ["Base", "x1", "x2", "s1", "s2", "LD", "Razón"],
+      stepTitle: "Iteración 1 · Base {x_1, s_2} ↔ Vértice (8, 0)",
+      vertex: "(x_1, x_2) = (8, 0), s_1 = 0, s_2 = 6, Z = 480",
+      decision: "x_2 aún tiene coeficiente negativo (-20) en fila Z. Entra x_2; razones: 8/0.5 = 16 y 6/1.5 = 4 -> sale s_2 (pivote = 1.5).",
+      headers: ["Base", "x_1", "x_2", "s_1", "s_2", "LD", "Razón"],
       pivotRow: 1,
       pivotCol: 2,
       rows: [
-        ["x1", "1", "0.5", "0.5", "0", "8", "8/0.5 = 16"],
-        ["s2", "0", "1.5", "-0.5", "1", "6", "6/1.5 = 4 (sale)"],
+        ["x_1", "1", "0.5", "0.5", "0", "8", "8/0.5 = 16"],
+        ["s_2", "0", "1.5", "-0.5", "1", "6", "6/1.5 = 4 (sale)"],
         ["Z", "0", "-20", "30", "0", "480", "—"],
       ],
     },
     {
-      stepTitle: "Iteración 2 (Tabla final) · Base {x1, x2} ↔ Vértice óptimo (6, 4)",
-      vertex: "(x1, x2) = (6, 4), s1 = 0, s2 = 0, Z* = 560",
+      stepTitle: "Iteración 2 (Tabla final) · Base {x_1, x_2} ↔ Vértice óptimo (6, 4)",
+      vertex: "(x_1, x_2) = (6, 4), s_1 = 0, s_2 = 0, Z* = 560",
       decision: "Todos los coeficientes de la fila Z son >= 0 (0, 0, 70/3, 40/3). Criterio de parada alcanzado: óptimo único.",
-      headers: ["Base", "x1", "x2", "s1", "s2", "LD", "Razón"],
+      headers: ["Base", "x_1", "x_2", "s_1", "s_2", "LD", "Razón"],
       pivotRow: -1,
       pivotCol: -1,
       rows: [
-        ["x1", "1", "0", "2/3", "-1/3", "6", "—"],
-        ["x2", "0", "1", "-1/3", "2/3", "4", "—"],
+        ["x_1", "1", "0", "2/3", "-1/3", "6", "—"],
+        ["x_2", "0", "1", "-1/3", "2/3", "4", "—"],
         ["Z", "0", "0", "70/3", "40/3", "560", "Óptimo"],
       ],
     },
@@ -128,31 +128,31 @@
     kind: "compare",
     steps: [
       {
-        say: "De la forma canónica de O2 pasamos a forma estándar sumando holguras s1, s2 >= 0.",
+        say: "De la forma canónica de O2 pasamos a forma estándar sumando holguras s_1, s_2 >= 0.",
         items: [
-          { label: "Decisión matemática", detail: "Convertir 2x1+x2<=16 y x1+2x2<=14 en igualdades con s1, s2 >= 0.", active: true },
-          { label: "Estado del algoritmo", detail: "Base inicial {s1, s2} => x1 = 0, x2 = 0, s1 = 16, s2 = 14, Z = 0." },
+          { label: "Decisión matemática", detail: "Convertir 2x_1+x_2<=16 y x_1+2x_2<=14 en igualdades con s_1, s_2 >= 0.", active: true },
+          { label: "Estado del algoritmo", detail: "Base inicial {s_1, s_2} => x_1 = 0, x_2 = 0, s_1 = 16, s_2 = 14, Z = 0." },
           { label: "Por qué cambia el estado", detail: "Esta SBF inicial coincide exactamente con el vértice (0, 0) de O2." },
         ],
-        textAlternative: "Paso 1: Al sumar variables de holgura s1 y s2, el origen (0, 0) queda representado por la base inicial {s1, s2} con Z = 0.",
+        textAlternative: "Paso 1: Al sumar variables de holgura s_1 y s_2, el origen (0, 0) queda representado por la base inicial {s_1, s_2} con Z = 0.",
       },
       {
-        say: "Primer pivote: entra x1 y la razón mínima expulsa a s1.",
+        say: "Primer pivote: entra x_1 y la razón mínima expulsa a s_1.",
         items: [
-          { label: "Decisión matemática", detail: "Elegir x1 (coeficiente -60) y calcular min(16/2, 14/1) = 8.", active: true },
-          { label: "Estado del algoritmo", detail: "Base {x1, s2} => (x1, x2) = (8, 0), s2 = 6, Z = 480." },
-          { label: "Por qué cambia el estado", detail: "Al llevar s1 a 0, el punto avanza por el eje x1 hasta chocar con R1 en el vértice (8, 0)." },
+          { label: "Decisión matemática", detail: "Elegir x_1 (coeficiente -60) y calcular min(16/2, 14/1) = 8.", active: true },
+          { label: "Estado del algoritmo", detail: "Base {x_1, s_2} => (x_1, x_2) = (8, 0), s_2 = 6, Z = 480." },
+          { label: "Por qué cambia el estado", detail: "Al llevar s_1 a 0, el punto avanza por el eje x_1 hasta chocar con R1 en el vértice (8, 0)." },
         ],
-        textAlternative: "Paso 2: El primer pivote mueve la solución desde (0, 0) hasta el vértice adyacente (8, 0) donde R1 se vuelve activa (s1 = 0) y Z sube a 480.",
+        textAlternative: "Paso 2: El primer pivote mueve la solución desde (0, 0) hasta el vértice adyacente (8, 0) donde R1 se vuelve activa (s_1 = 0) y Z sube a 480.",
       },
       {
-        say: "Segundo pivote: entra x2 y la razón mínima expulsa a s2.",
+        say: "Segundo pivote: entra x_2 y la razón mínima expulsa a s_2.",
         items: [
-          { label: "Decisión matemática", detail: "Elegir x2 (coeficiente -20) y calcular min(8/0.5, 6/1.5) = 4.", active: true },
-          { label: "Estado del algoritmo", detail: "Base {x1, x2} => (x1, x2) = (6, 4), s1 = 0, s2 = 0, Z* = 560." },
-          { label: "Por qué cambia el estado", detail: "Al hacer s2 = 0, recorremos la arista de R1 hasta la intersección con R2 en (6, 4)." },
+          { label: "Decisión matemática", detail: "Elegir x_2 (coeficiente -20) y calcular min(8/0.5, 6/1.5) = 4.", active: true },
+          { label: "Estado del algoritmo", detail: "Base {x_1, x_2} => (x_1, x_2) = (6, 4), s_1 = 0, s_2 = 0, Z* = 560." },
+          { label: "Por qué cambia el estado", detail: "Al hacer s_2 = 0, recorremos la arista de R1 hasta la intersección con R2 en (6, 4)." },
         ],
-        textAlternative: "Paso 3: El segundo pivote camina por la arista 2x1 + x2 = 16 desde (8, 0) hasta el vértice óptimo (6, 4) con Z* = 560.",
+        textAlternative: "Paso 3: El segundo pivote camina por la arista 2x_1 + x_2 = 16 desde (8, 0) hasta el vértice óptimo (6, 4) con Z* = 560.",
       },
     ],
   };
@@ -164,10 +164,10 @@
       root,
       html`
         <div class="opt-guided-check">
-          <p><strong>Comprueba antes de seguir:</strong> En la Iteración 0, la columna de <code>x1</code> tiene coeficientes <code>2</code> (fila <code>s1 = 16</code>) y <code>1</code> (fila <code>s2 = 14</code>). ¿Qué variable sale de la base y por qué?</p>
+          <p><strong>Comprueba antes de seguir:</strong> En la Iteración 0, la columna de <code>x_1</code> tiene coeficientes <code>2</code> (fila <code>s_1 = 16</code>) y <code>1</code> (fila <code>s_2 = 14</code>). ¿Qué variable sale de la base y por qué?</p>
           <div class="opt-guided-actions">
-            <button type="button" class="code-btn" data-g-ans="ok">Sale s1 porque 16/2 = 8 &lt; 14/1 = 14</button>
-            <button type="button" class="code-btn" data-g-ans="max">Sale s2 porque 14/1 = 14 es mayor</button>
+            <button type="button" class="code-btn" data-g-ans="ok">Sale s_1 porque 16/2 = 8 &lt; 14/1 = 14</button>
+            <button type="button" class="code-btn" data-g-ans="max">Sale s_2 porque 14/1 = 14 es mayor</button>
             <button type="button" class="code-btn" data-g-ans="neg">No sale ninguna</button>
           </div>
           <p class="opt-feedback" aria-live="polite"></p>
@@ -179,10 +179,10 @@
       btn.addEventListener("click", () => {
         const k = btn.dataset.gAns;
         if (k === "ok") {
-          fb.textContent = "Correcto: la razón mínima (8) evita que otra variable básica se vuelva negativa al aumentar x1.";
+          fb.textContent = "Correcto: la razón mínima (8) evita que otra variable básica se vuelva negativa al aumentar x_1.";
           fb.dataset.state = "ok";
         } else {
-          fb.textContent = "Error: si dejáramos crecer x1 hasta 14, entonces s1 = 16 - 2(14) = -12 < 0 (infactible). Siempre manda la razón mínima positiva.";
+          fb.textContent = "Error: si dejáramos crecer x_1 hasta 14, entonces s_1 = 16 - 2(14) = -12 < 0 (infactible). Siempre manda la razón mínima positiva.";
           fb.dataset.state = "err";
         }
       });
@@ -198,11 +198,11 @@
         <div class="opt-ex-stack">
           <section class="opt-ex-card" data-ex="1">
             <h3>Ejercicio 1 · Forma estándar con holguras y excesos</h3>
-            <p>¿Cómo se convierte la restricción <code>3x1 + x2 &gt;= 12</code> a forma estándar con variables no negativas?</p>
+            <p>¿Cómo se convierte la restricción <code>3x_1 + x_2 &gt;= 12</code> a forma estándar con variables no negativas?</p>
             <div class="opt-ex-options">
-              <label><input type="radio" name="o31-ex1" value="slack" /> 3x1 + x2 + s1 = 12, con s1 &gt;= 0</label>
-              <label><input type="radio" name="o31-ex1" value="ok" /> 3x1 + x2 - e1 = 12, con e1 &gt;= 0 (variable de exceso)</label>
-              <label><input type="radio" name="o31-ex1" value="none" /> 3x1 + x2 = 12</label>
+              <label><input type="radio" name="o31-ex1" value="slack" /> 3x_1 + x_2 + s_1 = 12, con s_1 &gt;= 0</label>
+              <label><input type="radio" name="o31-ex1" value="ok" /> 3x_1 + x_2 - e1 = 12, con e1 &gt;= 0 (variable de exceso)</label>
+              <label><input type="radio" name="o31-ex1" value="none" /> 3x_1 + x_2 = 12</label>
             </div>
             <button type="button" class="code-btn" data-check-ex1>Verificar Ejercicio 1</button>
             <p class="opt-feedback" data-fb-ex1 aria-live="polite"></p>
@@ -210,10 +210,10 @@
 
           <section class="opt-ex-card" data-ex="2">
             <h3>Ejercicio 2 · Interpretación de la tabla final</h3>
-            <p>En la tabla final de O2, la fila <code>Z</code> muestra <code>Z + (70/3) s1 + (40/3) s2 = 560</code>. ¿Qué significan <code>70/3</code> y <code>40/3</code>?</p>
+            <p>En la tabla final de O2, la fila <code>Z</code> muestra <code>Z + (70/3) s_1 + (40/3) s_2 = 560</code>. ¿Qué significan <code>70/3</code> y <code>40/3</code>?</p>
             <div class="opt-ex-options">
               <label><input type="radio" name="o31-ex2" value="ok" /> Los precios sombra (valor marginal por unidad adicional de recurso R1 y R2)</label>
-              <label><input type="radio" name="o31-ex2" value="bad" /> Las holguras restantes de s1 y s2</label>
+              <label><input type="radio" name="o31-ex2" value="bad" /> Las holguras restantes de s_1 y s_2</label>
             </div>
             <button type="button" class="code-btn" data-check-ex2>Verificar Ejercicio 2</button>
             <p class="opt-feedback" data-fb-ex2 aria-live="polite"></p>
@@ -227,7 +227,7 @@
       const val = root.querySelector('input[name="o31-ex1"]:checked')?.value;
       fb1.textContent = val === "ok"
         ? "Correcto: como el lado izquierdo es mayor o igual a 12, se resta un exceso e1 >= 0 para alcanzar la igualdad."
-        : "Revisa el signo: sumar s1 >= 0 impondría 3x1 + x2 <= 12, invirtiendo la desigualdad.";
+        : "Revisa el signo: sumar s_1 >= 0 impondría 3x_1 + x_2 <= 12, invirtiendo la desigualdad.";
       fb1.dataset.state = val === "ok" ? "ok" : "err";
     });
 
@@ -235,8 +235,8 @@
     root.querySelector("[data-check-ex2]")?.addEventListener("click", () => {
       const val = root.querySelector('input[name="o31-ex2"]:checked')?.value;
       fb2.textContent = val === "ok"
-        ? "Correcto: los coeficientes de s1 y s2 en la fila Z final indican cuánto crece Z* por cada unidad extra de cada restricción."
-        : "En el óptimo s1 = 0 y s2 = 0 (ambas no básicas); 70/3 y 40/3 son sus precios sombra en la fila Z.";
+        ? "Correcto: los coeficientes de s_1 y s_2 en la fila Z final indican cuánto crece Z* por cada unidad extra de cada restricción."
+        : "En el óptimo s_1 = 0 y s_2 = 0 (ambas no básicas); 70/3 y 40/3 son sus precios sombra en la fila Z.";
       fb2.dataset.state = val === "ok" ? "ok" : "err";
     });
   }
@@ -273,13 +273,13 @@
     layoutMode: "simplex",
     preguntaInicial: {
       prompt: "¿Cómo traduce el método Simplex cada vértice y arista de O2 en operaciones algebraicas sobre una tabla?",
-      context: "Tomamos el mismo problema de centro de datos de O2 (max Z = 60x1 + 50x2 sujeto a 2x1 + x2 <= 16, x1 + 2x2 <= 14, x1, x2 >= 0) y seguimos su recorrido desde (0, 0) hasta (6, 4).",
+      context: "Tomamos el mismo problema de centro de datos de O2 (max Z = 60x_1 + 50x_2 sujeto a 2x_1 + x_2 <= 16, x_1 + 2x_2 <= 14, x_1, x_2 >= 0) y seguimos su recorrido desde (0, 0) hasta (6, 4).",
     },
     ejemploResuelto: {
-      statement: "Convertimos a forma estándar (2x1 + x2 + s1 = 16, x1 + 2x2 + s2 = 14) y ejecutamos 2 pivotes:",
+      statement: "Convertimos a forma estándar (2x_1 + x_2 + s_1 = 16, x_1 + 2x_2 + s_2 = 14) y ejecutamos 2 pivotes:",
       steps: [
-        "Base {s1, s2} en (0, 0): entra x1 (-60), sale s1 (razón min(16/2, 14/1) = 8) -> vértice (8, 0), Z = 480.",
-        "Base {x1, s2} en (8, 0): entra x2 (-20), sale s2 (razón min(8/0.5, 6/1.5) = 4) -> vértice (6, 4), Z* = 560.",
+        "Base {s_1, s_2} en (0, 0): entra x_1 (-60), sale s_1 (razón min(16/2, 14/1) = 8) -> vértice (8, 0), Z = 480.",
+        "Base {x_1, s_2} en (8, 0): entra x_2 (-20), sale s_2 (razón min(8/0.5, 6/1.5) = 4) -> vértice (6, 4), Z* = 560.",
       ],
       conclusion: "Cada pivote intercambia 1 variable básica por 1 no básica, moviendo la SBF de un vértice a otro adyacente hasta la tabla final.",
     },
@@ -321,22 +321,22 @@
     kind: "compare",
     steps: [
       {
-        say: "Problema nuevo de 3 variables (enlaces de fibra x1, x2, x3): partimos en base {s1, s2}.",
+        say: "Problema nuevo de 3 variables (enlaces de fibra x_1, x_2, x_3): partimos en base {s_1, s_2}.",
         items: [
-          { label: "Decisión matemática", detail: "max Z = 30x1 + 40x2 + 20x3 sujeto a x1+2x2+x3<=12, 2x1+x2+x3<=10.", active: true },
-          { label: "Estado de la tabla", detail: "Fila Z: (-30, -40, -20, 0, 0 | 0). Entra x2, sale s1 (12/2 = 6 < 10/1)." },
-          { label: "Por qué cambia el estado", detail: "x2 aporta la mayor tasa de mejora por unidad (40)." },
+          { label: "Decisión matemática", detail: "max Z = 30x_1 + 40x_2 + 20x_3 sujeto a x_1+2x_2+x_3<=12, 2x_1+x_2+x_3<=10.", active: true },
+          { label: "Estado de la tabla", detail: "Fila Z: (-30, -40, -20, 0, 0 | 0). Entra x_2, sale s_1 (12/2 = 6 < 10/1)." },
+          { label: "Por qué cambia el estado", detail: "x_2 aporta la mayor tasa de mejora por unidad (40)." },
         ],
-        textAlternative: "Paso 1: En el nuevo modelo de 3 variables, la tabla inicial elige x2 como entrante (-40) y s1 como saliente (razón 6).",
+        textAlternative: "Paso 1: En el nuevo modelo de 3 variables, la tabla inicial elige x_2 como entrante (-40) y s_1 como saliente (razón 6).",
       },
       {
-        say: "Segundo pivote: entra x1 (-10) y sale s2 (razón 4 / 1.5 = 8/3).",
+        say: "Segundo pivote: entra x_1 (-10) y sale s_2 (razón 4 / 1.5 = 8/3).",
         items: [
-          { label: "Decisión matemática", detail: "Pivotear en fila 2 columna x1 (1.5) para eliminar -10 de fila Z.", active: true },
-          { label: "Estado de la tabla", detail: "x1 = 8/3, x2 = 14/3, x3 = 0, Z* = 800/3 (~266.67)." },
+          { label: "Decisión matemática", detail: "Pivotear en fila 2 columna x_1 (1.5) para eliminar -10 de fila Z.", active: true },
+          { label: "Estado de la tabla", detail: "x_1 = 8/3, x_2 = 14/3, x_3 = 0, Z* = 800/3 (~266.67)." },
           { label: "Por qué cambia el estado", detail: "Fila Z final: (0, 0, 10/3, 50/3, 20/3 | 800/3), todos >= 0 -> parada por optimalidad." },
         ],
-        textAlternative: "Paso 2: Tras pivotear en x1, todos los costos reducidos en la fila Z quedan >= 0 (10/3, 50/3, 20/3), alcanzando el óptimo único Z* = 800/3.",
+        textAlternative: "Paso 2: Tras pivotear en x_1, todos los costos reducidos en la fila Z quedan >= 0 (10/3, 50/3, 20/3), alcanzando el óptimo único Z* = 800/3.",
       },
       {
         say: "Criterios de parada y necesidad de inicialización cuando el origen es infactible.",
@@ -359,7 +359,7 @@
         <div class="opt-ex-stack">
           <section class="opt-ex-card" data-ex="1">
             <h3>Ejercicio 1 · Diagnóstico de criterio de parada</h3>
-            <p>En una tabla Simplex (maximización), la variable <code>x3</code> tiene coeficiente <code>-5</code> en la fila <code>Z</code>, pero toda su columna en las restricciones es <code>&lt;= 0</code> (<code>-2</code> y <code>0</code>). ¿Qué concluyes?</p>
+            <p>En una tabla Simplex (maximización), la variable <code>x_3</code> tiene coeficiente <code>-5</code> en la fila <code>Z</code>, pero toda su columna en las restricciones es <code>&lt;= 0</code> (<code>-2</code> y <code>0</code>). ¿Qué concluyes?</p>
             <div class="opt-ex-options">
               <label><input type="radio" name="o32-ex1" value="opt" /> Se alcanzó el óptimo</label>
               <label><input type="radio" name="o32-ex1" value="ok" /> El problema es no acotado (no hay pivote positivo para razón mínima)</label>
@@ -373,8 +373,8 @@
             <h3>Ejercicio 2 · ¿Cuándo falta inicialización?</h3>
             <p>¿Cuál de estos modelos NO puede arrancar directamente con el origen <code>x = 0</code> como SBF inicial?</p>
             <div class="opt-ex-options">
-              <label><input type="radio" name="o32-ex2" value="a" /> max Z = 5x1 + 4x2 sujeto a x1 + x2 &lt;= 10, 2x1 + x2 &lt;= 16, x &gt;= 0</label>
-              <label><input type="radio" name="o32-ex2" value="ok" /> min Z = 5x1 + 4x2 sujeto a x1 + x2 &gt;= 8, 2x1 + x2 &lt;= 16, x &gt;= 0</label>
+              <label><input type="radio" name="o32-ex2" value="a" /> max Z = 5x_1 + 4x_2 sujeto a x_1 + x_2 &lt;= 10, 2x_1 + x_2 &lt;= 16, x &gt;= 0</label>
+              <label><input type="radio" name="o32-ex2" value="ok" /> min Z = 5x_1 + 4x_2 sujeto a x_1 + x_2 &gt;= 8, 2x_1 + x_2 &lt;= 16, x &gt;= 0</label>
             </div>
             <button type="button" class="code-btn" data-check-ex2>Verificar Ejercicio 2</button>
             <p class="opt-feedback" data-fb-ex2 aria-live="polite"></p>
@@ -387,8 +387,8 @@
     root.querySelector("[data-check-ex1]")?.addEventListener("click", () => {
       const val = root.querySelector('input[name="o32-ex1"]:checked')?.value;
       fb1.textContent = val === "ok"
-        ? "Correcto: x3 puede crecer indefinidamente mejorando Z sin volver negativa ninguna variable básica."
-        : "Si no existen entradas positivas a_ik > 0 en la columna entrante, no hay tope para x3: el objetivo es no acotado.";
+        ? "Correcto: x_3 puede crecer indefinidamente mejorando Z sin volver negativa ninguna variable básica."
+        : "Si no existen entradas positivas a_ik > 0 en la columna entrante, no hay tope para x_3: el objetivo es no acotado.";
       fb1.dataset.state = val === "ok" ? "ok" : "err";
     });
 
@@ -396,7 +396,7 @@
     root.querySelector("[data-check-ex2]")?.addEventListener("click", () => {
       const val = root.querySelector('input[name="o32-ex2"]:checked')?.value;
       fb2.textContent = val === "ok"
-        ? "Correcto: x1 + x2 >= 8 deja e1 = -8 < 0 en x = 0, por lo que el origen es infactible y requiere inicialización."
+        ? "Correcto: x_1 + x_2 >= 8 deja e1 = -8 < 0 en x = 0, por lo que el origen es infactible y requiere inicialización."
         : "En el primer modelo todas las restricciones son <= con lado derecho positivo, así que el origen sí es SBF.";
       fb2.dataset.state = val === "ok" ? "ok" : "err";
     });
@@ -460,13 +460,13 @@
     layoutMode: "simplex",
     preguntaInicial: {
       prompt: "¿Cómo escala el Simplex a 3 o más variables, cuándo se detiene exactamente y qué pasa si el origen no es factible?",
-      context: "Resolvemos un problema nuevo de ruteo de fibra (3 variables: x1, x2, x3) y analizamos criterios de parada, inicialización y la extensión de Fase I.",
+      context: "Resolvemos un problema nuevo de ruteo de fibra (3 variables: x_1, x_2, x_3) y analizamos criterios de parada, inicialización y la extensión de Fase I.",
     },
     ejemploResuelto: {
-      statement: "Problema nuevo: max Z = 30x1 + 40x2 + 20x3 sujeto a x1 + 2x2 + x3 <= 12, 2x1 + x2 + x3 <= 10, x >= 0:",
+      statement: "Problema nuevo: max Z = 30x_1 + 40x_2 + 20x_3 sujeto a x_1 + 2x_2 + x_3 <= 12, 2x_1 + x_2 + x_3 <= 10, x >= 0:",
       steps: [
-        "Tabla inicial {s1, s2}: entra x2 (-40), sale s1 (razón 6) -> x2 = 6, s2 = 4, Z = 240.",
-        "Segundo pivote: entra x1 (-10), sale s2 (razón 4/1.5 = 8/3) -> x1 = 8/3, x2 = 14/3, x3 = 0, Z* = 800/3.",
+        "Tabla inicial {s_1, s_2}: entra x_2 (-40), sale s_1 (razón 6) -> x_2 = 6, s_2 = 4, Z = 240.",
+        "Segundo pivote: entra x_1 (-10), sale s_2 (razón 4/1.5 = 8/3) -> x_1 = 8/3, x_2 = 14/3, x_3 = 0, Z* = 800/3.",
         "Tabla final: fila Z tiene (0, 0, 10/3, 50/3, 20/3 | 800/3); todos los coeficientes >= 0 y las no básicas tienen > 0 (óptimo único).",
       ],
       conclusion: "El óptimo único es (8/3, 14/3, 0) con Z* = 800/3.",

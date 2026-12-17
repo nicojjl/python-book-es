@@ -23,6 +23,10 @@ else console.log("Doce corridas B&B con cotas monotónicas y cierre comprobado."
 
 
 if (!process.argv.includes("--fixtures")) {
+  const simplexSource = readFileSync(new URL("../js/optimizacion-o3.js", import.meta.url), "utf8");
+  assert.doesNotMatch(simplexSource, /(?<![A-Za-z_])[xs][1-9](?![\d\w])/u,
+    "En el explorador simplex usa x_1 y s_1 como notación de fuente.");
+
   vm.runInNewContext(readFileSync(new URL("../js/optimizacion-repaso.js", import.meta.url), "utf8"), sandbox);
   const { addCalibration } = sandbox.window.PyBook.optReview;
   const empty = {};

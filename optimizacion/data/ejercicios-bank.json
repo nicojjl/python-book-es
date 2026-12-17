@@ -3390,7 +3390,7 @@
       "objetivo": "Elegir el método adecuado y defender los límites de la conclusión ante dos políticas.",
       "dificultad": "Avanzada",
       "tiempoEstimadoMin": 15,
-      "enunciado": "Una clínica debe decidir entre Política A (minimizar costo eléctrico continuo en 2 generadores) y Política B (exigir redundancia N+1 encendiendo ambos generadores con costo fijo de arranque). ¿Cómo justificas el cambio de método en la revisión técnica?",
+      "enunciado": "Una clínica debe decidir entre Política A (minimizar costo eléctrico continuo en 2 generadores) y Política B (elegir cuáles de tres generadores arrancar, pagando cargos fijos, con capacidad suficiente tras perder cualquier generador activo). ¿Cómo justificas el cambio de método en la revisión técnica?",
       "pistas": [
         "Fija un nivel de servicio común antes de comparar dos políticas.",
         "Identifica quién absorbe el cambio y revisa si se activa un costo fijo.",
@@ -3430,7 +3430,7 @@
         }
       ],
       "respuesta": "d",
-      "solucionDesarrollada": "Defensa en 4 pilares: (1) Dominio: x_i >= 0 continuos en A; x_i >= 0 e y_i in {0,1} en B. (2) Restricciones: demanda y x_i <= C_i y_i en B. (3) Método: PL (Simplex) para A, MILP (Branch & Bound) para B. (4) Límites: A minimiza gasto bajo operación normal; B cuantifica la prima por tolerar falla de 1 generador.",
+      "solucionDesarrollada": "Defensa en 4 pilares: (1) Dominio: x_i >= 0 continuos en A; x_i >= 0 e y_i in {0,1} en B. (2) Restricciones: demanda y x_i <= C_i y_i en B. Bajo cada falla, la capacidad activa restante debe poder cubrir la demanda. (3) Método: PL (Simplex) para A, MILP (Branch & Bound) para B. (4) Límites: A minimiza gasto bajo operación normal; B cuantifica la prima por tolerar falla de 1 generador.",
       "verificacion": {
         "revisionManual": "Compara dominios y requisitos de dos políticas sin una instancia numérica."
       }
