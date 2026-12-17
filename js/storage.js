@@ -41,21 +41,20 @@
     BACKUP_META: { key: "pybook_backup_meta_v1", group: "misc", exportable: false },
   };
 
-  // Claves legadas que pudieron haberse guardado como string plano sin JSON.stringify
+  // Claves legadas en texto plano.
   const LEGACY_PLAIN_KEYS = new Set(["pybook_theme", "pybook_m10_tdd_v1"]);
 
-  // Lista ordenada de migraciones futuras (la v1 inicial es no-op)
+  // Migraciones por versión.
   const MIGRATIONS = [
     {
       version: 1,
       up: function () {
-        // Migración inicial vacía: preserva los datos existentes sin alterarlos
       },
     },
     {
       version: 2,
       up(storage) {
-        // La clave es opcional hasta el primer intento. No se reescriben datos previos.
+        // Clave opcional hasta el primer intento.
         storage.get(KEYS.CERTAMEN_ATTEMPTS.key);
       },
     },
@@ -70,7 +69,6 @@
       try {
         cb(payload);
       } catch {
-        // Ignorar errores en listeners
       }
     });
   }
@@ -180,7 +178,6 @@
           return raw;
         }
       }
-      // Conservar el valor original si está corrupto.
       corruptedRaw.set(key, raw);
       notifyError({ type: "corrupt", key, raw, error: err });
       return cloneFallback(fallback);
