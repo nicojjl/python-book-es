@@ -273,7 +273,7 @@
                       )}
                     </fieldset>`}
                     <details class="opt-ctrl-rubric">
-                      <summary>Rúbrica con crédito parcial (${q.puntaje} pts)</summary>
+                      <summary>Pauta de selección (${q.puntaje} pts)</summary>
                       <ul>
                         ${(q.rubrica || []).map(
                           (r) => html`<li><strong>${r.nivel} (${r.porcentaje}% · ${r.puntos} pts):</strong> ${r.criterio}</li>`

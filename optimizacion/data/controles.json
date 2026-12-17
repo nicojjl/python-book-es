@@ -30,8 +30,9 @@
                 "id": "b",
                 "texto": "max Z=15x_1+22x_2; 2x_1+x_2<=60, 3x_1+2x_2<=35; x>=0.",
                 "credito": 0.5,
-                "feedback": "Crédito parcial (15/30): La función objetivo es correcta. Intercambiaste las filas y las columnas de la matriz tecnológica A.",
-                "errorId": "O1.modelo-recursos"
+                "feedback": "Evidencia parcial. La función objetivo es correcta. Intercambiaste las filas y las columnas de la matriz tecnológica A.",
+                "errorId": "O1.modelo-recursos",
+                "criterioRubrica": "parcial"
               },
               {
                 "id": "c",
@@ -59,7 +60,8 @@
                 "nivel": "Crédito parcial",
                 "porcentaje": 50,
                 "puntos": 15,
-                "criterio": "Objetivo correcto pero transpone coeficientes o omite no negatividad."
+                "criterio": "Escribe el objetivo de maximización con sus dos utilidades unitarias correctas, aunque la formulación de los recursos esté incompleta.",
+                "id": "parcial"
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -149,8 +151,8 @@
               {
                 "id": "c",
                 "texto": "Factible; sobran 0 h de montaje y 0 h de prueba; Z=$446.",
-                "credito": 0.5,
-                "feedback": "Crédito parcial (12/25): verificaste factibilidad y Z, pero en prueba queda 35 - 34 = 1h de holgura.",
+                "credito": 0,
+                "feedback": "Verificaste factibilidad y Z, pero en prueba queda 35 - 34 = 1h de holgura.",
                 "errorId": "O1.holgura-intercambiada"
               },
               {
@@ -167,12 +169,6 @@
                 "porcentaje": 100,
                 "puntos": 25,
                 "criterio": "Evalúa ambas desigualdades, calcula holguras exactas y Z."
-              },
-              {
-                "nivel": "Crédito parcial",
-                "porcentaje": 50,
-                "puntos": 12,
-                "criterio": "Determina factibilidad correcta pero falla una holgura o Z."
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -273,8 +269,8 @@
               {
                 "id": "d",
                 "texto": "Es la producción neta de 15 unidades; con demanda 55 se agotan las existencias sin déficit.",
-                "credito": 0.5,
-                "feedback": "Crédito parcial (12/25): reconoces que hay falta de stock, pero I_1 es inventario final, no producción, y 20+30-55 = -5 < 0.",
+                "credito": 0,
+                "feedback": "Reconoces que hay falta de stock, pero I_1 es inventario final, no producción, y 20+30-55 = -5 < 0.",
                 "errorId": "O1.saldo-automatico"
               }
             ],
@@ -284,12 +280,6 @@
                 "porcentaje": 100,
                 "puntos": 25,
                 "criterio": "Interpreta unidades físicas de I_1 e identifica infactibilidad ante demanda excedente."
-              },
-              {
-                "nivel": "Crédito parcial",
-                "porcentaje": 50,
-                "puntos": 12,
-                "criterio": "Interpreta I_1 pero no cuantifica la violación de I_1 >= 0."
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -366,8 +356,8 @@
               {
                 "id": "a",
                 "texto": "CSP: verifica capacidad y demanda y escoge automáticamente el plan de menor costo eléctrico.",
-                "credito": 0.5,
-                "feedback": "Crédito parcial (10/20): clasificas bien como CSP, pero un CSP no optimiza costo.",
+                "credito": 0,
+                "feedback": "Clasificas bien como CSP, pero un CSP no optimiza costo.",
                 "errorId": "O1.csp-optimiza"
               },
               {
@@ -397,12 +387,6 @@
                 "porcentaje": 100,
                 "puntos": 20,
                 "criterio": "Clasifica como CSP y justifica la ausencia de criterio de optimización."
-              },
-              {
-                "nivel": "Crédito parcial",
-                "porcentaje": 50,
-                "puntos": 10,
-                "criterio": "Clasifica correctamente pero no justifica el impacto práctico."
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -435,8 +419,9 @@
                 "id": "a",
                 "texto": "max Z=18x_1+25x_2; 3x_1+x_2<=72, 2x_1+2x_2<=40; x>=0.",
                 "credito": 0.5,
-                "feedback": "Crédito parcial (15/30): objetivo correcto, pero invertiste filas y columnas en las restricciones.",
-                "errorId": "O1.modelo-recursos"
+                "feedback": "Evidencia parcial. Objetivo correcto, pero invertiste filas y columnas en las restricciones.",
+                "errorId": "O1.modelo-recursos",
+                "criterioRubrica": "parcial"
               },
               {
                 "id": "b",
@@ -470,7 +455,8 @@
                 "nivel": "Crédito parcial",
                 "porcentaje": 50,
                 "puntos": 15,
-                "criterio": "Objetivo correcto con error de transposición o signos."
+                "criterio": "Escribe el objetivo de maximización con sus dos utilidades unitarias correctas, aunque la formulación de los recursos esté incompleta.",
+                "id": "parcial"
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -553,8 +539,8 @@
               {
                 "id": "b",
                 "texto": "Factible; sobran 0 kg de harina y 2 h de horno; Z=$588.",
-                "credito": 0.5,
-                "feedback": "Crédito parcial (12/25): Z es $588 y es factible, pero 16 + 2(12) = 40 -> holgura 0h.",
+                "credito": 0,
+                "feedback": "Z es $588 y es factible, pero 16 + 2(12) = 40 -> holgura 0h.",
                 "errorId": "O1.holgura-intercambiada"
               },
               {
@@ -578,12 +564,6 @@
                 "porcentaje": 100,
                 "puntos": 25,
                 "criterio": "Evalúa ambas desigualdades, calcula holguras exactas y Z."
-              },
-              {
-                "nivel": "Crédito parcial",
-                "porcentaje": 50,
-                "puntos": 12,
-                "criterio": "Determina factibilidad correcta pero falla una holgura o Z."
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -677,8 +657,8 @@
               {
                 "id": "c",
                 "texto": "Es un déficit de 10 unidades; con demanda 45 se agotan las existencias sin faltantes.",
-                "credito": 0.5,
-                "feedback": "Crédito parcial (12/25): notas que d_1=45 excede la disponibilidad, pero I_1=10 es excedente positivo, no déficit.",
+                "credito": 0,
+                "feedback": "Notas que d_1=45 excede la disponibilidad, pero I_1=10 es excedente positivo, no déficit.",
                 "errorId": "O1.saldo-automatico"
               },
               {
@@ -695,12 +675,6 @@
                 "porcentaje": 100,
                 "puntos": 25,
                 "criterio": "Interpreta I_1 e identifica la violación de I_1 >= 0."
-              },
-              {
-                "nivel": "Crédito parcial",
-                "porcentaje": 50,
-                "puntos": 12,
-                "criterio": "Identifica el exceso de demanda sin cuantificar -5 < 0."
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -797,8 +771,8 @@
               {
                 "id": "d",
                 "texto": "CSP: verifica demanda y flota y selecciona automáticamente la ruta de distancia mínima.",
-                "credito": 0.5,
-                "feedback": "Crédito parcial (10/20): es CSP, pero sin función objetivo no prioriza distancia ni costo.",
+                "credito": 0,
+                "feedback": "Es CSP, pero sin función objetivo no prioriza distancia ni costo.",
                 "errorId": "O1.csp-optimiza"
               }
             ],
@@ -808,12 +782,6 @@
                 "porcentaje": 100,
                 "puntos": 20,
                 "criterio": "Clasifica como CSP y justifica la ausencia de optimización."
-              },
-              {
-                "nivel": "Crédito parcial",
-                "porcentaje": 50,
-                "puntos": 10,
-                "criterio": "Clasifica bien pero omite la limitación práctica."
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -951,8 +919,9 @@
                 "id": "d",
                 "texto": "max Z=40x_1+30x_2; 2x_1+x_2<=10, x_1+2x_2<=8; x libres.",
                 "credito": 0.5,
-                "feedback": "Crédito parcial (12/25): ecuaciones correctas, pero omitiste la no negatividad x_1, x_2 >= 0.",
-                "errorId": "O2.dominio-pl"
+                "feedback": "Evidencia parcial. Ecuaciones correctas, pero omitiste la no negatividad x_1, x_2 >= 0.",
+                "errorId": "O2.dominio-pl",
+                "criterioRubrica": "parcial"
               }
             ],
             "rubrica": [
@@ -965,8 +934,9 @@
               {
                 "nivel": "Crédito parcial",
                 "porcentaje": 50,
-                "puntos": 12,
-                "criterio": "Falta no negatividad o un coeficiente menor."
+                "puntos": 13,
+                "criterio": "Escribe el objetivo y ambas cotas correctas; todavía falta declarar el dominio no negativo.",
+                "id": "parcial"
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -1047,8 +1017,8 @@
               {
                 "id": "a",
                 "texto": "(5, 0), Z=$200; se usa todo el recurso de placa.",
-                "credito": 0.5,
-                "feedback": "Crédito parcial (15/30): evaluaste un vértice factible pero omitiste la intersección interior (4, 2) que da $220.",
+                "credito": 0,
+                "feedback": "Evaluaste un vértice factible pero omitiste la intersección interior (4, 2) que da $220.",
                 "errorId": "O2.vertice-suboptimo"
               },
               {
@@ -1078,12 +1048,6 @@
                 "porcentaje": 100,
                 "puntos": 30,
                 "criterio": "Identifica todos los vértices, resuelve intersección (4,2) y Z*=220."
-              },
-              {
-                "nivel": "Crédito parcial",
-                "porcentaje": 50,
-                "puntos": 15,
-                "criterio": "Resuelve vértices de ejes pero falla la intersección."
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -1168,8 +1132,9 @@
                 "id": "b",
                 "texto": "Ambos vértices dan $300, pero solo (5, 0) puede ser óptimo por estar sobre un eje.",
                 "credito": 0.5,
-                "feedback": "Crédito parcial (12/25): calculaste Z = 300 en ambos, pero toda combinación convexa entre ellos también es óptima.",
-                "errorId": "O2.empate-extremos"
+                "feedback": "Evidencia parcial. Calculaste Z = 300 en ambos, pero toda combinación convexa entre ellos también es óptima.",
+                "errorId": "O2.empate-extremos",
+                "criterioRubrica": "parcial"
               },
               {
                 "id": "c",
@@ -1196,8 +1161,9 @@
               {
                 "nivel": "Crédito parcial",
                 "porcentaje": 50,
-                "puntos": 12,
-                "criterio": "Calcula Z=300 pero no reconoce infinitas soluciones."
+                "puntos": 13,
+                "criterio": "Calcula el mismo valor de objetivo en los dos extremos; aún no justifica todo el conjunto de óptimos.",
+                "id": "parcial"
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -1289,8 +1255,8 @@
               {
                 "id": "c",
                 "texto": "El mínimo es finito, pero sin una cota superior para x_1 no se puede calcular su valor.",
-                "credito": 0.5,
-                "feedback": "Crédito parcial (10/20): aciertas que es finito, pero sí se calcula evaluando los vértices (6,0)->24 y (0,6)->30.",
+                "credito": 0,
+                "feedback": "Aciertas que es finito, pero sí se calcula evaluando los vértices (6,0)->24 y (0,6)->30.",
                 "errorId": "O2.region-objetivo"
               },
               {
@@ -1307,12 +1273,6 @@
                 "porcentaje": 100,
                 "puntos": 20,
                 "criterio": "Justifica dirección de mejora vs. región y entrega Z*=24."
-              },
-              {
-                "nivel": "Crédito parcial",
-                "porcentaje": 50,
-                "puntos": 10,
-                "criterio": "Acierta que es finito sin evaluar vértices."
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -1396,8 +1356,9 @@
                 "id": "c",
                 "texto": "max Z=50x_1+40x_2; 2x_1+x_2<=12, x_1+2x_2<=9; x libres.",
                 "credito": 0.5,
-                "feedback": "Crédito parcial (12/25): faltó declarar x_1, x_2 >= 0.",
-                "errorId": "O2.dominio-pl"
+                "feedback": "Evidencia parcial. Faltó declarar x_1, x_2 >= 0.",
+                "errorId": "O2.dominio-pl",
+                "criterioRubrica": "parcial"
               },
               {
                 "id": "d",
@@ -1417,8 +1378,9 @@
               {
                 "nivel": "Crédito parcial",
                 "porcentaje": 50,
-                "puntos": 12,
-                "criterio": "Falta no negatividad o un coeficiente menor."
+                "puntos": 13,
+                "criterio": "Escribe el objetivo y ambas cotas correctas; todavía falta declarar el dominio no negativo.",
+                "id": "parcial"
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -1519,8 +1481,8 @@
               {
                 "id": "d",
                 "texto": "(6, 0), Z=$300; se usan las doce horas de calibración.",
-                "credito": 0.5,
-                "feedback": "Crédito parcial (15/30): faltó evaluar la intersección (5, 2) que da $330.",
+                "credito": 0,
+                "feedback": "Faltó evaluar la intersección (5, 2) que da $330.",
                 "errorId": "O2.vertice-suboptimo"
               }
             ],
@@ -1530,12 +1492,6 @@
                 "porcentaje": 100,
                 "puntos": 30,
                 "criterio": "Identifica vértices, intersección (5,2) y Z*=330."
-              },
-              {
-                "nivel": "Crédito parcial",
-                "porcentaje": 50,
-                "puntos": 15,
-                "criterio": "Evalúa ejes pero omite vértice interior."
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -1614,8 +1570,9 @@
                 "id": "a",
                 "texto": "Ambos extremos dan $480, pero el interior del segmento no puede ser óptimo porque no es un vértice.",
                 "credito": 0.5,
-                "feedback": "Crédito parcial (12/25): Z=480 es correcto, pero por convexidad todo el segmento es óptimo.",
-                "errorId": "O2.empate-extremos"
+                "feedback": "Evidencia parcial. Z=480 es correcto, pero por convexidad todo el segmento es óptimo.",
+                "errorId": "O2.empate-extremos",
+                "criterioRubrica": "parcial"
               },
               {
                 "id": "b",
@@ -1648,8 +1605,9 @@
               {
                 "nivel": "Crédito parcial",
                 "porcentaje": 50,
-                "puntos": 12,
-                "criterio": "Calcula Z=480 sin reconocer el segmento completo."
+                "puntos": 13,
+                "criterio": "Calcula el mismo valor de objetivo en los dos extremos; aún no justifica todo el conjunto de óptimos.",
+                "id": "parcial"
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -1734,8 +1692,8 @@
               {
                 "id": "b",
                 "texto": "Mínimo 30 en (0, 5); cubrir toda la cota con x_2 minimiza el costo.",
-                "credito": 0.5,
-                "feedback": "Crédito parcial (10/20): Z(0,5)=30 > Z(5,0)=15; aciertas que es finito pero elegiste el vértice más caro.",
+                "credito": 0,
+                "feedback": "Z(0,5)=30 > Z(5,0)=15; aciertas que es finito pero elegiste el vértice más caro.",
                 "errorId": "O2.vertice-suboptimo"
               },
               {
@@ -1759,12 +1717,6 @@
                 "porcentaje": 100,
                 "puntos": 20,
                 "criterio": "Justifica dirección de mejora vs. región y entrega Z*=15."
-              },
-              {
-                "nivel": "Crédito parcial",
-                "porcentaje": 50,
-                "puntos": 10,
-                "criterio": "Acierta que es finito con error en el vértice mínimo."
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -1925,8 +1877,8 @@
               {
                 "id": "b",
                 "texto": "2x_1+x_2+s_1=10, x_1+x_2-s_2=7; x,s>=0.",
-                "credito": 0.5,
-                "feedback": "Crédito parcial (12/25): s_1 está bien, pero <= 7 suma +s_2, no -s_2.",
+                "credito": 0,
+                "feedback": "S_1 está bien, pero <= 7 suma +s_2, no -s_2.",
                 "errorId": "O3.holgura-exceso"
               },
               {
@@ -1950,12 +1902,6 @@
                 "porcentaje": 100,
                 "puntos": 25,
                 "criterio": "Agrega +s_1, +s_2 >= 0 en ambas desigualdades."
-              },
-              {
-                "nivel": "Crédito parcial",
-                "porcentaje": 50,
-                "puntos": 12,
-                "criterio": "Error de signo en una holgura u omite s_i >= 0."
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -2055,8 +2001,8 @@
               {
                 "id": "c",
                 "texto": "Entra x_1, sale s_2 por razón 7; x_1=7, s_1=-4, Z=28.",
-                "credito": 0.5,
-                "feedback": "Crédito parcial (15/30): elegiste bien x_1, pero 7 > 5 viola la primera restricción (14 > 10).",
+                "credito": 0,
+                "feedback": "Elegiste bien x_1, pero 7 > 5 viola la primera restricción (14 > 10).",
                 "errorId": "O3.razon-no-minima"
               },
               {
@@ -2073,12 +2019,6 @@
                 "porcentaje": 100,
                 "puntos": 30,
                 "criterio": "Identifica columna pivote, razón mínima y actualiza base/Z."
-              },
-              {
-                "nivel": "Crédito parcial",
-                "porcentaje": 50,
-                "puntos": 15,
-                "criterio": "Elige variable entrante correcta pero falla razón mínima."
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -2181,8 +2121,8 @@
               {
                 "id": "d",
                 "texto": "(5, 2); ambas restricciones quedan saturadas y las dos variables de decisión son positivas.",
-                "credito": 0.5,
-                "feedback": "Crédito parcial (12/25): confundiste x_2 (no básica = 0) con s_2 = 2.",
+                "credito": 0,
+                "feedback": "Confundiste x_2 (no básica = 0) con s_2 = 2.",
                 "errorId": "O3.base-sin-recalcular"
               }
             ],
@@ -2192,12 +2132,6 @@
                 "porcentaje": 100,
                 "puntos": 25,
                 "criterio": "Asocia (x_1,x_2)=(5,0) con vértice e interpreta holgura s_2=2."
-              },
-              {
-                "nivel": "Crédito parcial",
-                "porcentaje": 50,
-                "puntos": 12,
-                "criterio": "Identifica el vértice pero interpreta mal s_2."
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -2268,8 +2202,8 @@
               {
                 "id": "a",
                 "texto": "Para si Z>=0; el origen falla porque la primera fila no deja disponibilidad sobrante.",
-                "credito": 0.5,
-                "feedback": "Crédito parcial (10/20): entiendes que el origen es infactible, pero la parada depende de los costos reducidos en la fila Z, no del signo de Z.",
+                "credito": 0,
+                "feedback": "Entiendes que el origen es infactible, pero la parada depende de los costos reducidos en la fila Z, no del signo de Z.",
                 "errorId": "O3.parada-prematura"
               },
               {
@@ -2299,12 +2233,6 @@
                 "porcentaje": 100,
                 "puntos": 20,
                 "criterio": "Explica costos reducidos de parada y violación e_1 < 0 en (0,0)."
-              },
-              {
-                "nivel": "Crédito parcial",
-                "porcentaje": 50,
-                "puntos": 10,
-                "criterio": "Explica solo uno de los dos criterios."
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -2369,8 +2297,8 @@
               {
                 "id": "a",
                 "texto": "3x_1+x_2+s_1=12, x_1+x_2-s_2=6; x,s>=0.",
-                "credito": 0.5,
-                "feedback": "Crédito parcial (12/25): signo incorrecto en s_2.",
+                "credito": 0,
+                "feedback": "Signo incorrecto en s_2.",
                 "errorId": "O3.holgura-exceso"
               },
               {
@@ -2400,12 +2328,6 @@
                 "porcentaje": 100,
                 "puntos": 25,
                 "criterio": "Agrega +s_1, +s_2 >= 0 en ambas desigualdades."
-              },
-              {
-                "nivel": "Crédito parcial",
-                "porcentaje": 50,
-                "puntos": 12,
-                "criterio": "Error de signo o falta no negatividad."
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -2498,8 +2420,8 @@
               {
                 "id": "b",
                 "texto": "Entra x_1, sale s_2 por razón 6; x_1=6, s_1=-6, Z=30.",
-                "credito": 0.5,
-                "feedback": "Crédito parcial (15/30): x_1=6 viola 3(6)<=12.",
+                "credito": 0,
+                "feedback": "X_1=6 viola 3(6)<=12.",
                 "errorId": "O3.razon-no-minima"
               },
               {
@@ -2523,12 +2445,6 @@
                 "porcentaje": 100,
                 "puntos": 30,
                 "criterio": "Identifica columna pivote, razón mínima y actualiza base/Z."
-              },
-              {
-                "nivel": "Crédito parcial",
-                "porcentaje": 50,
-                "puntos": 15,
-                "criterio": "Elige variable entrante correcta pero falla razón mínima."
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -2624,8 +2540,8 @@
               {
                 "id": "c",
                 "texto": "(4, 2); la segunda holgura se interpreta como cantidad positiva de x_2 en el vértice.",
-                "credito": 0.5,
-                "feedback": "Crédito parcial (12/25): x_2 vale 0, no 2.",
+                "credito": 0,
+                "feedback": "X_2 vale 0, no 2.",
                 "errorId": "O3.base-sin-recalcular"
               },
               {
@@ -2642,12 +2558,6 @@
                 "porcentaje": 100,
                 "puntos": 25,
                 "criterio": "Asocia (4,0) con vértice e interpreta holgura s_2=2."
-              },
-              {
-                "nivel": "Crédito parcial",
-                "porcentaje": 50,
-                "puntos": 12,
-                "criterio": "Identifica el vértice pero interpreta mal s_2."
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -2738,8 +2648,8 @@
               {
                 "id": "d",
                 "texto": "Para cuando todas las holguras se agotan; para esta igualdad basta agregar una holgura positiva.",
-                "credito": 0.5,
-                "feedback": "Crédito parcial (10/20): la igualdad no tiene base identidad natural, pero el criterio de parada son los costos reducidos, no holguras nulas.",
+                "credito": 0,
+                "feedback": "La igualdad no tiene base identidad natural, pero el criterio de parada son los costos reducidos, no holguras nulas.",
                 "errorId": "O3.holgura-exceso"
               }
             ],
@@ -2749,12 +2659,6 @@
                 "porcentaje": 100,
                 "puntos": 20,
                 "criterio": "Explica costos reducidos de parada e infactibilidad del origen en =8."
-              },
-              {
-                "nivel": "Crédito parcial",
-                "porcentaje": 50,
-                "puntos": 10,
-                "criterio": "Explica solo uno de los dos criterios."
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -2933,8 +2837,9 @@
                 "id": "d",
                 "texto": "x_i<=M_i y_i para i=1,2; y_1<=y_2.",
                 "credito": 0.5,
-                "feedback": "Crédito parcial (12/25): activación correcta, pero y_1 <= y_2 invierte la implicación.",
-                "errorId": "O4.implicacion-inversa"
+                "feedback": "Evidencia parcial. Activación correcta, pero y_1 <= y_2 invierte la implicación.",
+                "errorId": "O4.implicacion-inversa",
+                "criterioRubrica": "parcial"
               }
             ],
             "rubrica": [
@@ -2947,8 +2852,9 @@
               {
                 "nivel": "Crédito parcial",
                 "porcentaje": 50,
-                "puntos": 12,
-                "criterio": "Acierta activación pero invierte implicación."
+                "puntos": 13,
+                "criterio": "Escribe la vinculación entre capacidad y apertura de cada instalación; todavía falta orientar la implicación.",
+                "id": "parcial"
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -2985,8 +2891,8 @@
               {
                 "id": "a",
                 "texto": "(2,2) respeta ambas cotas, lleva 10 unidades y da 18.",
-                "credito": 0.5,
-                "feedback": "Crédito parcial (12/25): evaluaste Z=18, pero olvidaste verificar 2x_1 + 3x_2 <= 9.",
+                "credito": 0,
+                "feedback": "Evaluaste Z=18, pero olvidaste verificar 2x_1 + 3x_2 <= 9.",
                 "errorId": "O4.redondeo"
               },
               {
@@ -3016,12 +2922,6 @@
                 "porcentaje": 100,
                 "puntos": 25,
                 "criterio": "Verifica restricciones en los puntos enteros y selecciona Z*=15."
-              },
-              {
-                "nivel": "Crédito parcial",
-                "porcentaje": 50,
-                "puntos": 12,
-                "criterio": "Calcula Z sin verificar factibilidad en todas las restricciones."
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -3106,8 +3006,8 @@
               {
                 "id": "b",
                 "texto": "Se poda N4 por su coordenada fraccionaria y se mantiene 39 como óptimo.",
-                "credito": 0.5,
-                "feedback": "Crédito parcial (15/30): recuerdas Z_inc=39, pero un nodo fraccionario con cota > Z_inc se ramifica, no se poda.",
+                "credito": 0,
+                "feedback": "Recuerdas Z_inc=39, pero un nodo fraccionario con cota > Z_inc se ramifica, no se poda.",
                 "errorId": "O5.fraccion-poda"
               },
               {
@@ -3131,12 +3031,6 @@
                 "porcentaje": 100,
                 "puntos": 30,
                 "criterio": "Justifica ramificar N4, podar N5 y actualizar Z_inc=40 en N6."
-              },
-              {
-                "nivel": "Crédito parcial",
-                "porcentaje": 50,
-                "puntos": 15,
-                "criterio": "Reconoce poda de N5 pero falla en N4 o Z_inc."
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -3205,8 +3099,8 @@
               {
                 "id": "c",
                 "texto": "N7 se poda porque un valor fraccionario en la relajación impide que sus hijos tengan soluciones enteras.",
-                "credito": 0.5,
-                "feedback": "Crédito parcial (10/20): aciertas la poda, pero el motivo es 18.4 >= Z_inc (cota), no que sea fraccionario.",
+                "credito": 0,
+                "feedback": "Aciertas la poda, pero el motivo es 18.4 >= Z_inc (cota), no que sea fraccionario.",
                 "errorId": "O5.fraccion-poda"
               },
               {
@@ -3223,12 +3117,6 @@
                 "porcentaje": 100,
                 "puntos": 20,
                 "criterio": "Explica que Z_RL es cota inferior >= Z_inc en minimización."
-              },
-              {
-                "nivel": "Crédito parcial",
-                "porcentaje": 50,
-                "puntos": 10,
-                "criterio": "Concluye poda sin mencionar cota inferior."
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -3301,8 +3189,9 @@
                 "id": "c",
                 "texto": "x_j<=K_j y_j para j=1,2; y_2<=y_1.",
                 "credito": 0.5,
-                "feedback": "Crédito parcial (12/25): activación bien, implicación invertida.",
-                "errorId": "O4.implicacion-inversa"
+                "feedback": "Evidencia parcial. Activación bien, implicación invertida.",
+                "errorId": "O4.implicacion-inversa",
+                "criterioRubrica": "parcial"
               },
               {
                 "id": "d",
@@ -3322,8 +3211,9 @@
               {
                 "nivel": "Crédito parcial",
                 "porcentaje": 50,
-                "puntos": 12,
-                "criterio": "Acierta activación pero invierte implicación."
+                "puntos": 13,
+                "criterio": "Escribe la vinculación entre capacidad y apertura de cada instalación; todavía falta orientar la implicación.",
+                "id": "parcial"
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -3380,8 +3270,8 @@
               {
                 "id": "d",
                 "texto": "(2,2) respeta ambas cotas, lleva ocho unidades y da 22.",
-                "credito": 0.5,
-                "feedback": "Crédito parcial (12/25): Z=22 bien evaluado, pero 2(2)+2(2)=8 > 7.",
+                "credito": 0,
+                "feedback": "Z=22 bien evaluado, pero 2(2)+2(2)=8 > 7.",
                 "errorId": "O4.redondeo"
               }
             ],
@@ -3391,12 +3281,6 @@
                 "porcentaje": 100,
                 "puntos": 25,
                 "criterio": "Verifica restricciones en puntos enteros y halla Z*=17."
-              },
-              {
-                "nivel": "Crédito parcial",
-                "porcentaje": 50,
-                "puntos": 12,
-                "criterio": "Calcula Z sin verificar factibilidad."
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -3475,8 +3359,8 @@
               {
                 "id": "a",
                 "texto": "N4 sube la incumbente a 30; N5 sigue abierto hasta encontrar una solución entera.",
-                "credito": 0.5,
-                "feedback": "Crédito parcial (15/30): actualizaste Z_inc=30, pero N5 con cota 27.5 <= 30 se poda por cota.",
+                "credito": 0,
+                "feedback": "Actualizaste Z_inc=30, pero N5 con cota 27.5 <= 30 se poda por cota.",
                 "errorId": "O5.signo-poda"
               },
               {
@@ -3506,12 +3390,6 @@
                 "porcentaje": 100,
                 "puntos": 30,
                 "criterio": "Actualiza Z_inc=30 en N4 y poda N5 por cota 27.5<=30."
-              },
-              {
-                "nivel": "Crédito parcial",
-                "porcentaje": 50,
-                "puntos": 15,
-                "criterio": "Actualiza Z_inc pero no poda N5."
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -3576,8 +3454,8 @@
               {
                 "id": "b",
                 "texto": "N8 se poda solo porque una cota decimal demuestra que ningún descendiente satisface integralidad.",
-                "credito": 0.5,
-                "feedback": "Crédito parcial (10/20): la razón es que 49.8 <= Z_inc, no ser decimal.",
+                "credito": 0,
+                "feedback": "La razón es que 49.8 <= Z_inc, no ser decimal.",
                 "errorId": "O5.fraccion-poda"
               },
               {
@@ -3601,12 +3479,6 @@
                 "porcentaje": 100,
                 "puntos": 20,
                 "criterio": "Explica que Z_RL es cota superior <= Z_inc en maximización."
-              },
-              {
-                "nivel": "Crédito parcial",
-                "porcentaje": 50,
-                "puntos": 10,
-                "criterio": "Concluye poda sin mencionar cota superior."
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -3757,8 +3629,8 @@
               {
                 "id": "b",
                 "texto": "t_1=2 y ambos dominios restantes son {1,3}; la propagación termina al retirar el 2.",
-                "credito": 0.5,
-                "feedback": "Crédito parcial (12/25): propagaste AllDifferent tras t_1=2, pero faltó aplicar t_2 != 3 y luego t_3 > t_2.",
+                "credito": 0,
+                "feedback": "Propagaste AllDifferent tras t_1=2, pero faltó aplicar t_2 != 3 y luego t_3 > t_2.",
                 "errorId": "O6.propagacion-incompleta"
               },
               {
@@ -3782,12 +3654,6 @@
                 "porcentaje": 100,
                 "puntos": 25,
                 "criterio": "Propaga singleton, exclusión y desigualdad llegando a (2,1,3)."
-              },
-              {
-                "nivel": "Crédito parcial",
-                "porcentaje": 50,
-                "puntos": 12,
-                "criterio": "Propaga parcialmente AllDifferent sin completar cascada."
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -3886,8 +3752,9 @@
                 "id": "c",
                 "texto": "Oferta = S_i; demanda = D_j; x_{12}=0; 0<=x_{21}<=20.",
                 "credito": 0.5,
-                "feedback": "Crédito parcial (12/25): arco prohibido y capacidad bien, pero Oferta = 110 != Demanda = 90 vuelve infactible el modelo.",
-                "errorId": "O7.oferta-exacta"
+                "feedback": "Evidencia parcial. Arco prohibido y capacidad bien, pero Oferta = 110 != Demanda = 90 vuelve infactible el modelo.",
+                "errorId": "O7.oferta-exacta",
+                "criterioRubrica": "parcial"
               },
               {
                 "id": "d",
@@ -3907,8 +3774,9 @@
               {
                 "nivel": "Crédito parcial",
                 "porcentaje": 50,
-                "puntos": 12,
-                "criterio": "Acierta cotas de arco pero deja oferta con =."
+                "puntos": 13,
+                "criterio": "Elimina la ruta prohibida y aplica el tope al arco restante; todavía falta distinguir disponibilidad y consumo obligatorio.",
+                "id": "parcial"
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -4013,8 +3881,8 @@
               {
                 "id": "d",
                 "texto": "$360; no sobra oferta ni en P1 ni en P2.",
-                "credito": 0.5,
-                "feedback": "Crédito parcial (12/25): costo $360 correcto, pero 110 - 90 = 20 unidades quedan en plantas.",
+                "credito": 0,
+                "feedback": "Costo $360 correcto, pero 110 - 90 = 20 unidades quedan en plantas.",
                 "errorId": "O7.costo-holgura"
               }
             ],
@@ -4024,12 +3892,6 @@
                 "porcentaje": 100,
                 "puntos": 25,
                 "criterio": "Calcula $360 e identifica holguras 15 en P1 y 5 en P2."
-              },
-              {
-                "nivel": "Crédito parcial",
-                "porcentaje": 50,
-                "puntos": 12,
-                "criterio": "Calcula $360 sin interpretar holguras."
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -4112,8 +3974,8 @@
               {
                 "id": "a",
                 "texto": "PL porque el flujo x_{22} sigue siendo continuo; basta calcular el costo fijo después de resolver.",
-                "credito": 0.5,
-                "feedback": "Crédito parcial (12/25): x_{22} es continuo, pero basta una variable binaria y_{22} para convertirlo en MILP.",
+                "credito": 0,
+                "feedback": "X_{22} es continuo, pero basta una variable binaria y_{22} para convertirlo en MILP.",
                 "errorId": "O4.dominio-binariedad"
               },
               {
@@ -4145,12 +4007,6 @@
                 "criterio": "Justifica paso a MILP por y_{22} y rol de cota inferior en minimización."
               },
               {
-                "nivel": "Crédito parcial",
-                "porcentaje": 50,
-                "puntos": 12,
-                "criterio": "Reconoce MILP pero invierte el sentido de la cota."
-              },
-              {
                 "nivel": "Sin evidencia / error grave",
                 "porcentaje": 0,
                 "puntos": 0,
@@ -4180,8 +4036,8 @@
               {
                 "id": "a",
                 "texto": "s_2=1 y los dominios restantes son {2,3}; la propagación termina al retirar el 1.",
-                "credito": 0.5,
-                "feedback": "Crédito parcial (12/25): faltó aplicar s_1 != 3.",
+                "credito": 0,
+                "feedback": "Faltó aplicar s_1 != 3.",
                 "errorId": "O6.propagacion-incompleta"
               },
               {
@@ -4211,12 +4067,6 @@
                 "porcentaje": 100,
                 "puntos": 25,
                 "criterio": "Propaga singleton, exclusión y desigualdad llegando a (2,1,3)."
-              },
-              {
-                "nivel": "Crédito parcial",
-                "porcentaje": 50,
-                "puntos": 12,
-                "criterio": "Propaga parcialmente sin aplicar s_1!=3."
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -4308,8 +4158,9 @@
                 "id": "b",
                 "texto": "Oferta = S_i; demanda = D_j; x_{21}=0; 0<=x_{12}<=25.",
                 "credito": 0.5,
-                "feedback": "Crédito parcial (12/25): ofertas con = son infactibles (110 != 90).",
-                "errorId": "O7.oferta-exacta"
+                "feedback": "Evidencia parcial. Ofertas con = son infactibles (110 != 90).",
+                "errorId": "O7.oferta-exacta",
+                "criterioRubrica": "parcial"
               },
               {
                 "id": "c",
@@ -4336,8 +4187,9 @@
               {
                 "nivel": "Crédito parcial",
                 "porcentaje": 50,
-                "puntos": 12,
-                "criterio": "Acierta cotas pero deja oferta con =."
+                "puntos": 13,
+                "criterio": "Elimina la ruta prohibida y aplica el tope al arco restante; todavía falta distinguir disponibilidad y consumo obligatorio.",
+                "id": "parcial"
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -4435,8 +4287,8 @@
               {
                 "id": "c",
                 "texto": "$320; no sobra oferta en ninguna de las dos bodegas.",
-                "credito": 0.5,
-                "feedback": "Crédito parcial (12/25): faltó reportar la holgura de 20 en B1.",
+                "credito": 0,
+                "feedback": "Faltó reportar la holgura de 20 en B1.",
                 "errorId": "O7.costo-holgura"
               },
               {
@@ -4453,12 +4305,6 @@
                 "porcentaje": 100,
                 "puntos": 25,
                 "criterio": "Calcula $320 e identifica holgura 20 en B1 y 0 en B2."
-              },
-              {
-                "nivel": "Crédito parcial",
-                "porcentaje": 50,
-                "puntos": 12,
-                "criterio": "Calcula $320 sin holguras."
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -4561,8 +4407,8 @@
               {
                 "id": "d",
                 "texto": "PL porque x_{11} es real; la activación solo corrige el costo al finalizar el cálculo.",
-                "credito": 0.5,
-                "feedback": "Crédito parcial (12/25): y_{11} binaria obliga a MILP.",
+                "credito": 0,
+                "feedback": "Y_{11} binaria obliga a MILP.",
                 "errorId": "O4.dominio-binariedad"
               }
             ],
@@ -4572,12 +4418,6 @@
                 "porcentaje": 100,
                 "puntos": 25,
                 "criterio": "Justifica MILP por y_{11} y cota inferior en minimización."
-              },
-              {
-                "nivel": "Crédito parcial",
-                "porcentaje": 50,
-                "puntos": 12,
-                "criterio": "Reconoce MILP pero invierte sentido de cota."
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -4715,8 +4555,9 @@
                 "id": "d",
                 "texto": "(x_{O1,H}+x_{O2,H})-(x_{H,D1}+x_{H,D2})<=0.",
                 "credito": 0.5,
-                "feedback": "Crédito parcial (12/25): <= 0 permitiría crear flujo de la nada en H; debe ser igualdad = 0.",
-                "errorId": "O8.balance-desigualdad"
+                "feedback": "Evidencia parcial. <= 0 permitiría crear flujo de la nada en H; debe ser igualdad = 0.",
+                "errorId": "O8.balance-desigualdad",
+                "criterioRubrica": "parcial"
               }
             ],
             "rubrica": [
@@ -4729,8 +4570,9 @@
               {
                 "nivel": "Crédito parcial",
                 "porcentaje": 50,
-                "puntos": 12,
-                "criterio": "Usa desigualdad en vez de igualdad."
+                "puntos": 13,
+                "criterio": "Agrupa todas las entradas y salidas con los signos correctos; falta exigir que el balance del nodo puro sea exactamente cero.",
+                "id": "parcial"
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -4767,8 +4609,8 @@
               {
                 "id": "a",
                 "texto": "El mínimo por fila repite A; 1→A, 2→A, 3→B suman 23 y son admisibles.",
-                "credito": 0.5,
-                "feedback": "Crédito parcial (15/30): elegiste los mínimos por fila pero asignaste A dos veces (viola 1 a 1).",
+                "credito": 0,
+                "feedback": "Elegiste los mínimos por fila pero asignaste A dos veces (viola 1 a 1).",
                 "errorId": "O9.minimo-fila"
               },
               {
@@ -4798,12 +4640,6 @@
                 "porcentaje": 100,
                 "puntos": 30,
                 "criterio": "Detecta conflicto miope y halla asignación óptima global = 26."
-              },
-              {
-                "nivel": "Crédito parcial",
-                "porcentaje": 50,
-                "puntos": 15,
-                "criterio": "Identifica mínimos por fila sin resolver conflicto 1 a 1."
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -4887,8 +4723,8 @@
               {
                 "id": "b",
                 "texto": "Usar 30 TB directos y 20 por H es óptimo y cuesta $540.",
-                "credito": 0.5,
-                "feedback": "Crédito parcial (12/25): calculaste $540, pero H tiene capacidad 60 >= 50 y es más barato.",
+                "credito": 0,
+                "feedback": "Calculaste $540, pero H tiene capacidad 60 >= 50 y es más barato.",
                 "errorId": "O8.ruta-directa"
               },
               {
@@ -4912,12 +4748,6 @@
                 "porcentaje": 100,
                 "puntos": 25,
                 "criterio": "Justifica costo $9<$12, capacidad 60>=50 y ahorro $90."
-              },
-              {
-                "nivel": "Crédito parcial",
-                "porcentaje": 50,
-                "puntos": 12,
-                "criterio": "Elige H pero no cuantifica el ahorro."
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -5033,8 +4863,8 @@
               {
                 "id": "c",
                 "texto": "Asignación 1 a 1; con 5 técnicos y 3 tareas, tanto filas como columnas siguen obligadas a sumar uno.",
-                "credito": 0.5,
-                "feedback": "Crédito parcial (10/20): aciertas la relación con S_i=D_j=1, pero con m=5 > n=3 las igualdades serían infactibles.",
+                "credito": 0,
+                "feedback": "Aciertas la relación con S_i=D_j=1, pero con m=5 > n=3 las igualdades serían infactibles.",
                 "errorId": "O9.rectangular-inviable"
               },
               {
@@ -5051,12 +4881,6 @@
                 "porcentaje": 100,
                 "puntos": 20,
                 "criterio": "Explica S_i=D_j=1 y ajuste <= 1 en asignación rectangular."
-              },
-              {
-                "nivel": "Crédito parcial",
-                "porcentaje": 50,
-                "puntos": 10,
-                "criterio": "Explica el caso cuadrado pero falla el rectangular."
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -5102,8 +4926,9 @@
                 "id": "c",
                 "texto": "(x_{N1,R}+x_{N2,R})-(x_{R,S1}+x_{R,S2})>=0.",
                 "credito": 0.5,
-                "feedback": "Crédito parcial (12/25): un router puro no retiene tráfico; debe ser = 0.",
-                "errorId": "O8.balance-desigualdad"
+                "feedback": "Evidencia parcial. Un router puro no retiene tráfico; debe ser = 0.",
+                "errorId": "O8.balance-desigualdad",
+                "criterioRubrica": "parcial"
               },
               {
                 "id": "d",
@@ -5123,8 +4948,9 @@
               {
                 "nivel": "Crédito parcial",
                 "porcentaje": 50,
-                "puntos": 12,
-                "criterio": "Usa desigualdad en vez de igualdad."
+                "puntos": 13,
+                "criterio": "Agrupa todas las entradas y salidas con los signos correctos; falta exigir que el balance del nodo puro sea exactamente cero.",
+                "id": "parcial"
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -5181,8 +5007,8 @@
               {
                 "id": "d",
                 "texto": "P1→A, P2→A, P3→B; el costo mínimo suma $20.",
-                "credito": 0.5,
-                "feedback": "Crédito parcial (15/30): asignaste A dos veces violando 1 a 1.",
+                "credito": 0,
+                "feedback": "Asignaste A dos veces violando 1 a 1.",
                 "errorId": "O9.minimo-fila"
               }
             ],
@@ -5192,12 +5018,6 @@
                 "porcentaje": 100,
                 "puntos": 30,
                 "criterio": "Evita colisión miope y halla óptimo global = $23."
-              },
-              {
-                "nivel": "Crédito parcial",
-                "porcentaje": 50,
-                "puntos": 15,
-                "criterio": "Elige mínimos por fila con colisión."
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -5277,8 +5097,8 @@
               {
                 "id": "a",
                 "texto": "La opción óptima envía 20 Gbps directos y 20 por H, a un costo de $500.",
-                "credito": 0.5,
-                "feedback": "Crédito parcial (12/25): el directo es más caro, no conviene usarlo.",
+                "credito": 0,
+                "feedback": "El directo es más caro, no conviene usarlo.",
                 "errorId": "O8.ruta-directa"
               },
               {
@@ -5308,12 +5128,6 @@
                 "porcentaje": 100,
                 "puntos": 25,
                 "criterio": "Justifica $11<$14, cap 50>=40 y ahorro $60."
-              },
-              {
-                "nivel": "Crédito parcial",
-                "porcentaje": 50,
-                "puntos": 12,
-                "criterio": "Elige H pero no calcula ahorro."
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -5422,8 +5236,8 @@
               {
                 "id": "b",
                 "texto": "Transporte unitario; en el caso rectangular todas las filas y columnas deben sumar exactamente uno.",
-                "credito": 0.5,
-                "feedback": "Crédito parcial (10/20): con 3 personas y 4 tareas, tareas = 1 sería infactible.",
+                "credito": 0,
+                "feedback": "Con 3 personas y 4 tareas, tareas = 1 sería infactible.",
                 "errorId": "O9.rectangular-inviable"
               },
               {
@@ -5447,12 +5261,6 @@
                 "porcentaje": 100,
                 "puntos": 20,
                 "criterio": "Explica S_i=D_j=1 y ajuste <= 1 en tareas sobrantes."
-              },
-              {
-                "nivel": "Crédito parcial",
-                "porcentaje": 50,
-                "puntos": 10,
-                "criterio": "Explica el caso cuadrado pero falla el rectangular."
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -5580,8 +5388,8 @@
               {
                 "id": "b",
                 "texto": "x_{12}+x_{21}<=2; se permite a lo más un arco interno por ciudad.",
-                "credito": 0.5,
-                "feedback": "Crédito parcial (12/25): <= |S| sigue permitiendo ambos arcos del subciclo; debe ser <= |S| - 1 = 1.",
+                "credito": 0,
+                "feedback": "<= |S| sigue permitiendo ambos arcos del subciclo; debe ser <= |S| - 1 = 1.",
                 "errorId": "O10.corte-debil"
               },
               {
@@ -5605,12 +5413,6 @@
                 "porcentaje": 100,
                 "puntos": 25,
                 "criterio": "Formula x_{12} + x_{21} <= 1."
-              },
-              {
-                "nivel": "Crédito parcial",
-                "porcentaje": 50,
-                "puntos": 12,
-                "criterio": "Usa <= 2 o prohíbe un arco individual."
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -5680,8 +5482,8 @@
               {
                 "id": "c",
                 "texto": "G1=40 y G2=0; $800 (+$300); G1 cubre las 40 unidades.",
-                "credito": 0.5,
-                "feedback": "Crédito parcial (12/25): calculaste bien $20/kW, pero G1 satura en 30 kW (violaste capacidad).",
+                "credito": 0,
+                "feedback": "Calculaste bien $20/kW, pero G1 satura en 30 kW (violaste capacidad).",
                 "errorId": "O12.capacidad-individual"
               },
               {
@@ -5698,12 +5500,6 @@
                 "porcentaje": 100,
                 "puntos": 25,
                 "criterio": "Calcula Z*=950, delta=$450 y verifica capacidades."
-              },
-              {
-                "nivel": "Crédito parcial",
-                "porcentaje": 50,
-                "puntos": 12,
-                "criterio": "Calcula sin respetar cap=30 de G1."
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -5796,8 +5592,8 @@
               {
                 "id": "d",
                 "texto": "Z*=44; la relajación tiene menor costo que cualquier recorrido evaluado.",
-                "credito": 0.5,
-                "feedback": "Crédito parcial (12/25): 44 viene de la relajación (puede tener subciclos), solo es cota inferior.",
+                "credito": 0,
+                "feedback": "44 viene de la relajación (puede tener subciclos), solo es cota inferior.",
                 "errorId": "O10.relajacion-es-tour"
               }
             ],
@@ -5807,12 +5603,6 @@
                 "porcentaje": 100,
                 "puntos": 25,
                 "criterio": "Establece 44 <= Z* <= 48 y necesidad de cerrar brecha."
-              },
-              {
-                "nivel": "Crédito parcial",
-                "porcentaje": 50,
-                "puntos": 12,
-                "criterio": "Identifica 48 como válido sin mencionar cota inferior."
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -5863,8 +5653,8 @@
               {
                 "id": "a",
                 "texto": "Flujo continuo y arranque binario; capacidad y demanda; MILP; basta el valor objetivo sin verificar supuestos ni factibilidad.",
-                "credito": 0.5,
-                "feedback": "Crédito parcial: identificas dominio, restricciones y método; falta explicar qué supuestos limitan la validez del resultado.",
+                "credito": 0,
+                "feedback": "Identificas dominio, restricciones y método; falta explicar qué supuestos limitan la validez del resultado.",
                 "errorId": "O12.defensa-supuestos"
               },
               {
@@ -5896,12 +5686,6 @@
                 "criterio": "Cubre los 4 pilares (dominio, restricciones, método, límites)."
               },
               {
-                "nivel": "Crédito parcial",
-                "porcentaje": 50,
-                "puntos": 12,
-                "criterio": "Cubre solo 2 pilares."
-              },
-              {
                 "nivel": "Sin evidencia / error grave",
                 "porcentaje": 0,
                 "puntos": 0,
@@ -5931,8 +5715,8 @@
               {
                 "id": "a",
                 "texto": "sum_{i,j in S, i!=j} x_{ij}<=3; S={2,3,4}.",
-                "credito": 0.5,
-                "feedback": "Crédito parcial (12/25): <= 3 permite los 3 arcos del subciclo; debe ser <= 2.",
+                "credito": 0,
+                "feedback": "<= 3 permite los 3 arcos del subciclo; debe ser <= 2.",
                 "errorId": "O10.corte-debil"
               },
               {
@@ -5962,12 +5746,6 @@
                 "porcentaje": 100,
                 "puntos": 25,
                 "criterio": "Formula sum x_{ij} <= 2 sobre S={2,3,4}."
-              },
-              {
-                "nivel": "Crédito parcial",
-                "porcentaje": 50,
-                "puntos": 12,
-                "criterio": "Usa <= 3 o prohíbe un arco individual."
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -6028,8 +5806,8 @@
               {
                 "id": "b",
                 "texto": "L1=55 y L2=0; $825 (+$300); el primero cubre las 55 unidades.",
-                "credito": 0.5,
-                "feedback": "Crédito parcial (12/25): violaste la capacidad de 40 Gbps de L1.",
+                "credito": 0,
+                "feedback": "Violaste la capacidad de 40 Gbps de L1.",
                 "errorId": "O12.capacidad-individual"
               },
               {
@@ -6053,12 +5831,6 @@
                 "porcentaje": 100,
                 "puntos": 25,
                 "criterio": "Calcula Z*=1050, delta=$525 y verifica capacidades."
-              },
-              {
-                "nivel": "Crédito parcial",
-                "porcentaje": 50,
-                "puntos": 12,
-                "criterio": "Calcula sin respetar cap=40."
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -6144,8 +5916,8 @@
               {
                 "id": "c",
                 "texto": "Z*=57; el valor relajado es menor y por eso ya certifica el recorrido óptimo.",
-                "credito": 0.5,
-                "feedback": "Crédito parcial (12/25): 57 tiene subciclos, no es tour válido.",
+                "credito": 0,
+                "feedback": "57 tiene subciclos, no es tour válido.",
                 "errorId": "O10.relajacion-es-tour"
               },
               {
@@ -6162,12 +5934,6 @@
                 "porcentaje": 100,
                 "puntos": 25,
                 "criterio": "Establece 57 <= Z* <= 62 y necesidad de cerrar brecha."
-              },
-              {
-                "nivel": "Crédito parcial",
-                "porcentaje": 50,
-                "puntos": 12,
-                "criterio": "Solo identifica cota superior."
               },
               {
                 "nivel": "Sin evidencia / error grave",
@@ -6238,8 +6004,8 @@
               {
                 "id": "d",
                 "texto": "Inicios discretos; precedencias y NoOverlap; CP por ser siempre más rápido; omitir los supuestos sobre duraciones.",
-                "credito": 0.5,
-                "feedback": "Crédito parcial (12/25): falta justificar dominio, restricciones globales y límites.",
+                "credito": 0,
+                "feedback": "Falta justificar dominio, restricciones globales y límites.",
                 "errorId": "O12.defensa-supuestos"
               }
             ],
@@ -6249,12 +6015,6 @@
                 "porcentaje": 100,
                 "puntos": 25,
                 "criterio": "Cubre los 4 pilares (dominio, restricciones, método, límites)."
-              },
-              {
-                "nivel": "Crédito parcial",
-                "porcentaje": 50,
-                "puntos": 12,
-                "criterio": "Cubre solo 2 pilares."
               },
               {
                 "nivel": "Sin evidencia / error grave",

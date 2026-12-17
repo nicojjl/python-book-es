@@ -36,7 +36,15 @@ controles.controls.forEach((ctrl, idx) => {
       assert.ok(qs.some((q) => q.habilidadPrevia === true), `${ctrl.code} Forma ${ver} debe incorporar al menos una habilidad previa`);
     }
     for (const q of qs) {
-      assert.ok(Array.isArray(q.rubrica) && q.rubrica.some((r) => r.porcentaje > 0 && r.porcentaje < 100), `${q.id} debe incluir crédito parcial en su rúbrica`);
+      assert.ok(q.rubrica.some((row) => row.porcentaje === 100) &&
+        q.rubrica.some((row) => row.porcentaje === 0), q.id);
+      for (const option of q.opciones.filter(({ credito }) => credito > 0 && credito < 1)) {
+        assert.notEqual(q.desarrollo.tipo, "numerica", q.id);
+        const row = q.rubrica.find((entry) => entry.id === option.criterioRubrica);
+        assert.ok(row?.criterio, q.id);
+        assert.equal(row.porcentaje, option.credito * 100, q.id);
+        assert.equal(row.puntos, Math.round(q.puntaje * option.credito), q.id);
+      }
     }
   }
 });
@@ -169,7 +177,7 @@ for (const ctrlSpec of controles.controls) {
   const out = els.article.innerHTML;
   assert.ok(out.includes(ctrlSpec.title), `Falta título en ${ctrlSpec.id}`);
   assert.ok(out.includes("Matriz de equivalencia (Forma A vs. Forma B)"), `Falta matriz de equivalencia en ${ctrlSpec.id}`);
-  assert.ok(out.includes("Rúbrica con crédito parcial"), `Falta rúbrica en ${ctrlSpec.id}`);
+  assert.ok(out.includes("Pauta de selección"), `Falta rúbrica en ${ctrlSpec.id}`);
   const sols = out.match(/data-ctrl-q-sol[^>]*>/g) || [];
   assert.equal(sols.length, 4, `Deben haber 4 soluciones ocultas inicialmente en ${ctrlSpec.id}`);
   assert.ok(sols.every((s) => s.includes("hidden")), `Soluciones deben iniciar ocultas en ${ctrlSpec.id}`);

@@ -91,3 +91,9 @@ La precisión numérica se comprueba con tolerancia. Cuando se solicita análisi
 complementario, el sistema conserva la explicación para revisión y el puntaje
 automático corresponde al resultado numérico. La equivalencia A/B se revisa
 por estructura, con calibración empírica pendiente.
+
+En las formas rápidas, un resultado numérico incorrecto obtiene cero. El
+crédito parcial se mantiene para evidencias concretas, como conservar el
+objetivo, las cotas correctas o los términos de balance. Cada alternativa que
+conserva ese crédito enlaza un criterio de la pauta. El banco sigue evaluando
+las cuatro alternativas como correctas o incorrectas.
