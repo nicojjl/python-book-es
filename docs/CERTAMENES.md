@@ -97,3 +97,9 @@ crédito parcial se mantiene para evidencias concretas, como conservar el
 objetivo, las cotas correctas o los términos de balance. Cada alternativa que
 conserva ese crédito enlaza un criterio de la pauta. El banco sigue evaluando
 las cuatro alternativas como correctas o incorrectas.
+
+El modo de desarrollo genera una instancia numérica nueva por semilla en cada
+control, incluido C7. La verificación reproduce al menos cuatro semillas por
+control y comprueba los resultados con HiGHS. Las dos formas rápidas siguen
+teniendo sus preguntas de referencia. Se vigilan las medias de primera
+alternativa, alternativa más larga y azar en cuatro familias de semillas.

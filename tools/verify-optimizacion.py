@@ -361,6 +361,24 @@ def verify_variants():
             value = case["remaining"] - len(value)
         if not equal(value, case["answer"]):
             raise ValueError(f"{case['skill']}: {case['prompt']} · calculado {value}, publicado {case['answer']}")
+        params = case["check"]
+        if case["skill"] == "slack":
+            point = params["x"]
+            solution = linear(params["c"], params["a"], params["b"], bounds=[(x, x) for x in point])
+            value = solution["z"]
+        if case["skill"] == "pivot":
+            direction = [[row[0]] for row in params["a"]]
+            value = linear([1], direction, params["b"], sense="max")["z"]
+        if case["skill"] == "assignment":
+            matrix = params["costs"]
+            n = len(matrix)
+            rows = [[int(k == i) for i in range(n) for _ in range(n)] for k in range(n)]
+            cols = [[int(k == j) for _ in range(n) for j in range(n)] for k in range(n)]
+            value = linear(sum(matrix, []), eq=rows + cols, rhs=[1] * (2 * n),
+                           integer=[1] * (n * n), bounds=[(0, 1)] * (n * n))["z"]
+        if not equal(value, case["answer"]):
+            raise ValueError(f"{case['skill']}: HiGHS discrepa de la respuesta publicada")
+
     return len(fixtures)
 
 

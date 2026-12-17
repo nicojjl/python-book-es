@@ -25,10 +25,17 @@ for (const control of controls) {
       expected.mastery += .7 * question.puntaje + .3 * average(question.opciones
         .filter((option) => option.credito < 1).map((option) => points(question, option)));
     }
+    const firstByFamily = [0, 0, 0, 0];
     for (let i = 1; i <= sampledSeeds; i++) {
       const seed = Math.imul(i, 0x9e3779b9) >>> 0;
       const shown = ordered(questions, seed, (option) => option.credito === 1);
-      expected.first += questions.reduce((sum, question) => sum + points(question, shown.get(question.id)[0]), 0) / sampledSeeds;
+      const score = questions.reduce((sum, question) => sum + points(question, shown.get(question.id)[0]), 0);
+      expected.first += score / sampledSeeds;
+      firstByFamily[i % 4] += score / (sampledSeeds / 4);
+    }
+    for (const [index, score] of firstByFamily.entries()) {
+      assert.ok(Math.max(score, expected.longest, expected.random) < 45,
+        `${control.code}-${label}, familia ${index + 1}: una estrategia supera el umbral`);
     }
     rows.push({ control: control.code, forma: label, ...expected });
   }

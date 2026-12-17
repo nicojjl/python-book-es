@@ -85,8 +85,21 @@
       check: { size: count }, method: "dfj", resultPath: ["limite"] };
   }
 
-  const generators = { formulation, slack, pivot, integer, branch, transport, assignment, subtour };
-  const numeric = { C1: "slack", C2: "formulation", C3: "pivot", C4: "integer", C5: "transport", C6: "assignment" };
+  function sensitivity(seed) {
+    const cap = num(seed, 12, 37), demand = cap + num(seed >>> 6, 2, 13);
+    const low = num(seed >>> 12, 3, 11), high = low + num(seed >>> 17, 2, 9);
+    const answer = low * cap + high * (demand - cap);
+    return {
+      prompt: `Un enlace admite ${cap} unidades a tarifa ${low} y otro puede cubrir el resto a tarifa ${high}. La demanda sube a ${demand}. Ingresa el costo total mínimo.`,
+      answer,
+      solution: `El primer enlace queda saturado en ${cap}. El segundo cubre ${demand - cap}. El costo total es ${answer}.`,
+      method: "pl",
+      check: { c: [low, high], eq: [[1, 1]], rhs: [demand], bounds: [[0, cap], [0, null]] },
+    };
+  }
+
+  const generators = { formulation, slack, pivot, integer, branch, transport, assignment, subtour, sensitivity };
+  const numeric = { C1: "slack", C2: "formulation", C3: "pivot", C4: "integer", C5: "transport", C6: "assignment", C7: "sensitivity" };
 
   function apply(control, question, seed) {
     const key = question.desarrollo?.tipo === "numerica" ? numeric[control]
@@ -100,5 +113,5 @@
     };
   }
 
-  PyBook.optVariants = { generators, apply };
+  PyBook.optVariants = { generators, apply, numeric };
 })();

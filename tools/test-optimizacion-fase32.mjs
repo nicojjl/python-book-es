@@ -4,7 +4,7 @@ import vm from "node:vm";
 
 const sandbox = { window: {} };
 vm.runInNewContext(readFileSync(new URL("../js/optimizacion-variantes.js", import.meta.url), "utf8"), sandbox);
-const { generators } = sandbox.window.PyBook.optVariants;
+const { generators, numeric } = sandbox.window.PyBook.optVariants;
 const cases = [];
 for (const [skill, generate] of Object.entries(generators)) {
   const prompts = new Set();
@@ -20,5 +20,12 @@ for (const [skill, generate] of Object.entries(generators)) {
   }
   assert.ok(prompts.size > 8, skill);
 }
+const controls = JSON.parse(readFileSync(new URL("../optimizacion/data/controles.json", import.meta.url))).controls;
+for (const control of controls) {
+  const generator = generators[numeric[control.code]];
+  assert.ok(generator, control.code);
+  const four = [0, 1, 2, 3].map((index) => generator(Math.imul(index, 0x9e3779b9) >>> 0));
+  assert.equal(new Set(four.map(({ prompt }) => prompt)).size, 4, control.code);
+}
 if (process.argv.includes("--fixtures")) console.log(JSON.stringify(cases));
-else console.log(`${cases.length} variantes deterministas de ocho habilidades.`);
+else console.log(`${cases.length} variantes deterministas de nueve habilidades.`);
