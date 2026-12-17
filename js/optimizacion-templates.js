@@ -503,9 +503,34 @@
           </section>` : ""}
           ${spec.introduccion ? html`
             <section class="opt-introduction" aria-label="Introducción">
+              <p class="opt-review-kicker">Clase ${lesson.code} · Introducción</p>
               <h2>Introducción</h2>
-              ${(Array.isArray(spec.introduccion) ? spec.introduccion : [spec.introduccion]).map((paragraph) =>
-                html`<p>${paragraph}</p>`)}
+              <p class="opt-intro-lead">${spec.introduccion.lead}</p>
+              <div class="opt-intro-layout">
+                <div class="opt-intro-reading">
+                  ${spec.introduccion.sections.map(({ title, paragraphs }) => html`
+                    <section>
+                      <h3>${title}</h3>
+                      ${paragraphs.map((paragraph) => html`<p>${paragraph}</p>`)}
+                    </section>
+                  `)}
+                </div>
+                <aside class="opt-intro-aside" aria-label="Apoyo visual">
+                  ${lesson.id === "opt-o0-2" ? html`
+                    <figure class="opt-intro-figure">
+                      <img src="optimizacion/semiplano.svg" width="270" height="290"
+                        alt="Región factible triangular con vértices (0,0), (5,0) y (0,10). El punto (3,4) está en la frontera y (4,4) queda fuera.">
+                      <figcaption>El límite de capacidad en el primer cuadrante.</figcaption>
+                    </figure>` : ""}
+                  <div class="opt-intro-map">
+                    <h3>Claves del ejemplo</h3>
+                    <dl>${spec.introduccion.summary.map((item) => {
+                      const colon = item.indexOf(": ");
+                      return html`<div><dt>${item.slice(0, colon)}</dt><dd>${item.slice(colon + 2)}</dd></div>`;
+                    })}</dl>
+                  </div>
+                </aside>
+              </div>
             </section>
           ` : ""}
           ${renderedSections}

@@ -130,20 +130,33 @@
   }
 
   PyBook.optLessonSpecs["opt-o10-1"] = {
-    introduccion: [
-      "Exigir una entrada y una salida por ciudad permite que aparezcan varios ciclos separados. Dibuja el recorrido que producen los arcos elegidos y comprueba si puedes visitar todas las ciudades en una vuelta.",
-      "Si cuatro puntos forman parejas cercanas, elegir arcos baratos puede producir dos recorridos cortos. Cada punto tendrá una entrada y una salida, pero el conductor no podrá visitar todos los puntos en una sola salida. Seguir los arcos desde una ciudad hasta volver al inicio permite contar cuántas ciudades cubre el recorrido.",
-      "Un vehículo visita cuatro nodos que forman dos parejas cercanas. Conectar los miembros de una pareja cuesta uno y cruzar de una pareja a otra cuesta ocho. El objetivo es visitar todos los nodos en una sola vuelta y regresar al origen.",
-      "Para cada conexión dirigida crea un indicador ⟦x_{ij}⟧. Vale uno si el arco desde i hasta j está en la ruta. Excluye arcos de un nodo a sí mismo. Agrega al objetivo cada costo multiplicado por su indicador para cobrar solo arcos elegidos.",
-      "Cada nodo debe tener una salida. Para comprobarla, fija el origen i y suma sobre destinos distintos. Cada nodo también debe tener una entrada. Fija el destino y suma sobre orígenes distintos. Las dos familias de ecuaciones valen uno en cada nodo.",
-      "Si eliges A hacia B, B hacia A, C hacia D y D hacia C, cada nodo aporta una entrada y una salida. El costo total es cuatro. Prueba seguir desde A: vuelves a A sin visitar C ni D. Por eso las restricciones de grado todavía permiten dos subciclos.",
-      "Una vuelta válida es A hacia B, luego C, luego D y vuelta a A. Paga uno más ocho más uno más ocho, total dieciocho. Es factible porque visita los cuatro nodos una vez y vuelve a donde comenzó. Seguir los arcos permite comprobar algo que las sumas de grado no garantizan.",
-      "Para romper el ciclo de A y B, limita su número de arcos internos a uno. Si seleccionas ambos arcos entre ellos, se aíslan. Para un subconjunto propio con más nodos, generaliza: un ciclo cerrado usaría tantos arcos internos como nodos, de modo que exige como máximo uno menos.",
-      "Cualquier recorrido completo debe cruzar entre las parejas al menos dos veces, una en cada sentido si empieza en una pareja. Eso cuesta al menos dieciséis. Los otros dos arcos cuestan al menos uno cada uno. La ruta de dieciocho alcanza esta cota y por eso es óptima.",
-      "Si el costo entre parejas bajara a uno, ambos diseños costarían cuatro. Un costo igual al óptimo no vuelve válido un conjunto de subciclos. Primero comprueba la conectividad del recorrido y después compara el objetivo.",
-      "Ahora dibuja un grafo con cinco puntos y establece que el vehículo parte del punto uno y debe regresar al mismo lugar. Si todo arco seleccionado hace que cada nodo tenga una entrada y una salida, sigue las salidas desde el punto uno con el dedo. Mientras no repitas nodos, vas consumiendo vértices distintos. La primera repetición tiene que ser el origen de ese recorrido. Volver antes a otro nodo le daría dos entradas. Así compruebas que las condiciones de grado producen ciclos y explicas por qué todavía necesitas una regla que los enlace.",
-      "Elimina la obligación de regresar y pide terminar en el punto cinco. Ahora el origen debe tener una salida y ninguna entrada. El destino necesita una entrada y ninguna salida. Los otros puntos mantienen ambas condiciones. Puede existir una cadena correcta entre origen y destino y, aparte, un ciclo entre dos puntos omitidos. Para detectar ese error cuenta los nodos alcanzados siguiendo el camino. La prueba de conectividad sigue siendo necesaria aunque el objeto final sea una ruta abierta."
-    ],
+    introduccion: {
+      lead: "Contar una entrada y una salida por ciudad garantiza grados correctos. Para asegurar una única vuelta, también hay que comprobar que las ciudades queden conectadas.",
+      sections: [
+        { title: "Ciudades, arcos y variables binarias", paragraphs: [
+          "Si cuatro puntos forman parejas cercanas, elegir arcos baratos puede producir dos recorridos cortos. Cada punto tendrá una entrada y una salida, pero el conductor no podrá visitar todos los puntos en una sola salida. Seguir los arcos desde una ciudad hasta volver al inicio permite contar cuántas ciudades cubre el recorrido.",
+          "Un vehículo visita cuatro nodos que forman dos parejas cercanas. Conectar los miembros de una pareja cuesta uno y cruzar de una pareja a otra cuesta ocho. El objetivo es visitar todos los nodos en una sola vuelta y regresar al origen.",
+          "Para cada conexión dirigida crea un indicador ⟦x_{ij}⟧. Vale uno si el arco desde i hasta j está en la ruta. Excluye arcos de un nodo a sí mismo. Agrega al objetivo cada costo multiplicado por su indicador para cobrar solo arcos elegidos.",
+          "Cada nodo debe tener una salida. Para comprobarla, fija el origen i y suma sobre destinos distintos. Cada nodo también debe tener una entrada. Fija el destino y suma sobre orígenes distintos. Las dos familias de ecuaciones valen uno en cada nodo.",
+        ] },
+        { title: "Grado local frente a conectividad", paragraphs: [
+          "Si eliges A hacia B, B hacia A, C hacia D y D hacia C, cada nodo aporta una entrada y una salida. El costo total es cuatro. Prueba seguir desde A: vuelves a A sin visitar C ni D. Por eso las restricciones de grado todavía permiten dos subciclos.",
+          "Una vuelta válida es A hacia B, luego C, luego D y vuelta a A. Paga uno más ocho más uno más ocho, total dieciocho. Es factible porque visita los cuatro nodos una vez y vuelve a donde comenzó. Seguir los arcos permite comprobar algo que las sumas de grado no garantizan.",
+          "Para romper el ciclo de A y B, limita su número de arcos internos a uno. Si seleccionas ambos arcos entre ellos, se aíslan. Para un subconjunto propio con más nodos, generaliza: un ciclo cerrado usaría tantos arcos internos como nodos, de modo que exige como máximo uno menos.",
+          "Cualquier recorrido completo debe cruzar entre las parejas al menos dos veces, una en cada sentido si empieza en una pareja. Eso cuesta al menos dieciséis. Los otros dos arcos cuestan al menos uno cada uno. La ruta de dieciocho alcanza esta cota y por eso es óptima.",
+        ] },
+        { title: "Excluir un ciclo aislado", paragraphs: [
+          "Si el costo entre parejas bajara a uno, ambos diseños costarían cuatro. Un costo igual al óptimo no vuelve válido un conjunto de subciclos. Primero comprueba la conectividad del recorrido y después compara el objetivo.",
+          "Ahora dibuja un grafo con cinco puntos y establece que el vehículo parte del punto uno y debe regresar al mismo lugar. Si todo arco seleccionado hace que cada nodo tenga una entrada y una salida, sigue las salidas desde el punto uno con el dedo. Mientras no repitas nodos, vas consumiendo vértices distintos. La primera repetición tiene que ser el origen de ese recorrido. Volver antes a otro nodo le daría dos entradas. Así compruebas que las condiciones de grado producen ciclos y explicas por qué todavía necesitas una regla que los enlace.",
+          "Elimina la obligación de regresar y pide terminar en el punto cinco. Ahora el origen debe tener una salida y ninguna entrada. El destino necesita una entrada y ninguna salida. Los otros puntos mantienen ambas condiciones. Puede existir una cadena correcta entre origen y destino y, aparte, un ciclo entre dos puntos omitidos. Para detectar ese error cuenta los nodos alcanzados siguiendo el camino. La prueba de conectividad sigue siendo necesaria aunque el objeto final sea una ruta abierta.",
+        ] },
+      ],
+      summary: [
+        "Grado: una entrada y una salida",
+        "Contraejemplo: dos parejas cerradas en ciclos separados",
+        "Control: sigue los sucesores hasta volver al depósito",
+      ],
+    },
     layoutMode: "grafico",
     preguntaInicial: {
       prompt: "¿Por qué exigir exactamente una entrada y una salida por nodo no basta para garantizar un recorrido cerrado único en el Problema del Vendedor Viajero (TSP)?",
@@ -253,20 +266,33 @@
   }
 
   PyBook.optLessonSpecs["opt-o10-2"] = {
-    introduccion: [
-      "Una ruta válida te da un costo que puedes comparar. Para certificar que es óptima, estudia las cotas y las rutas que quedan por considerar. Las restricciones de subciclos ayudan a exigir un recorrido único.",
-      "Si encuentras una ruta de costo cuarenta, ya tienes una referencia para comparar. Para afirmar que es la mejor, necesitas demostrar que ningún recorrido válido da menos. Una cota obtenida al relajar condiciones puede orientar la búsqueda, siempre que distingas el recorrido válido del resultado relajado.",
-      "Un planificador obtiene una ruta de costo dieciocho para cuatro puntos, pero una versión relajada del modelo devuelve cuatro. La diferencia aparece porque la relajación permite grupos desconectados. El objetivo de esta clase es convertir esa observación en una condición verificable.",
-      "Empieza por identificar el subconjunto aislado. Si los nodos B y C se envían mutuamente el vehículo y no tienen otras entradas ni salidas, forman un ciclo de dos. La suma de los arcos internos de ese subconjunto vale dos. Sin cambiar la definición de las variables, puedes limitar esa suma a uno.",
-      "En general, para un conjunto propio S de tres nodos, un ciclo interno usa tres arcos. Permite como máximo dos. Conservas así recorridos que pasan por el subconjunto y luego salen. De ahí proviene el lado derecho de DFJ, el tamaño del subconjunto menos uno.",
-      "Otra forma usa un orden de visita. Fija un depósito y asigna un número de orden a los otros nodos. Si hay un arco activo de i a j entre nodos que no son el depósito, exige que j quede al menos una posición después de i. Así el orden no puede aumentar y volver al mismo punto dentro de un subciclo.",
-      "Con cuatro nodos, los órdenes de los tres no depósitos pueden estar entre uno y tres. Escribe ⟦u_i-u_j+4x_{ij}≤3⟧. Si el arco se usa, queda ⟦u_i-u_j≤-1⟧. Si no se usa, la desigualdad permite cualquier diferencia de esos órdenes.",
-      "Para verificar una propuesta, sigue los arcos desde el depósito. Cuenta cuántos nodos visitas antes del regreso y confirma que no repites ninguno en medio. Calcula el costo con la misma matriz usada para construir el modelo. Así obtienes una cota superior para el problema de mínimo.",
-      "Una cota inferior de cuatro indica que todavía podrías mejorar dieciocho, aunque la solución que generó cuatro sea inválida. Si fortaleces el modelo hasta obtener una cota inferior de dieciocho, la ruta factible de ese costo queda certificada como óptima.",
-      "Practica con un ciclo aislado B hacia C hacia D hacia B. Escribe las tres desigualdades de orden activas y súmalas. Los términos de orden se cancelan y queda cero menor o igual a menos tres, imposible. Esa suma explica el mecanismo de la formulación.",
-      "Piensa en cómo comprobar una restricción de eliminación de subciclos para un grupo concreto de tres puntos, ninguno de ellos el depósito. Una selección que produce un ciclo interno usa tres arcos dentro del grupo, uno por salida. Puedes prohibirlo permitiendo como máximo dos arcos internos. Si los tres puntos aparecen consecutivamente en una vuelta válida, los conectan dos arcos internos. El tercero debe salir del grupo para seguir la vuelta, así que esta cota permite la visita legítima.",
-      "Este argumento se generaliza. Suma las salidas exigidas a todos los puntos del grupo. Si hay una salida por punto, el total es igual al tamaño del grupo. Restar los arcos internos deja el número de salidas hacia fuera. Pedir al menos una hacia fuera equivale a permitir como máximo el tamaño del grupo menos uno dentro. Prueba tu implementación con dos grupos distintos de una solución defectuosa y vuelve a seguir la ruta desde el depósito después de agregar la restricción."
-    ],
+    introduccion: {
+      lead: "El costo de una ruta válida limita lo que pagarías. Para defender que es óptima, compáralo con una cota y verifica que ninguna parte quede aislada.",
+      sections: [
+        { title: "Una ruta factible y su certificado", paragraphs: [
+          "Si encuentras una ruta de costo cuarenta, ya tienes una referencia para comparar. Para afirmar que es la mejor, necesitas demostrar que ningún recorrido válido da menos. Una cota obtenida al relajar condiciones puede orientar la búsqueda, siempre que distingas el recorrido válido del resultado relajado.",
+          "Un planificador obtiene una ruta de costo dieciocho para cuatro puntos, pero una versión relajada del modelo devuelve cuatro. La diferencia aparece porque la relajación permite grupos desconectados. El objetivo de esta clase es convertir esa observación en una condición verificable.",
+          "Empieza por identificar el subconjunto aislado. Si los nodos B y C se envían mutuamente el vehículo y no tienen otras entradas ni salidas, forman un ciclo de dos. La suma de los arcos internos de ese subconjunto vale dos. Sin cambiar la definición de las variables, puedes limitar esa suma a uno.",
+          "En general, para un conjunto propio S de tres nodos, un ciclo interno usa tres arcos. Permite como máximo dos. Conservas así recorridos que pasan por el subconjunto y luego salen. De ahí proviene el lado derecho de DFJ, el tamaño del subconjunto menos uno.",
+        ] },
+        { title: "Cortes de subconjuntos y orden de visita", paragraphs: [
+          "Otra forma usa un orden de visita. Fija un depósito y asigna un número de orden a los otros nodos. Si hay un arco activo de i a j entre nodos que no son el depósito, exige que j quede al menos una posición después de i. Así el orden no puede aumentar y volver al mismo punto dentro de un subciclo.",
+          "Con cuatro nodos, los órdenes de los tres no depósitos pueden estar entre uno y tres. Escribe ⟦u_i-u_j+4x_{ij}≤3⟧. Si el arco se usa, queda ⟦u_i-u_j≤-1⟧. Si no se usa, la desigualdad permite cualquier diferencia de esos órdenes.",
+          "Para verificar una propuesta, sigue los arcos desde el depósito. Cuenta cuántos nodos visitas antes del regreso y confirma que no repites ninguno en medio. Calcula el costo con la misma matriz usada para construir el modelo. Así obtienes una cota superior para el problema de mínimo.",
+          "Una cota inferior de cuatro indica que todavía podrías mejorar dieciocho, aunque la solución que generó cuatro sea inválida. Si fortaleces el modelo hasta obtener una cota inferior de dieciocho, la ruta factible de ese costo queda certificada como óptima.",
+        ] },
+        { title: "Verificación de recorridos", paragraphs: [
+          "Practica con un ciclo aislado B hacia C hacia D hacia B. Escribe las tres desigualdades de orden activas y súmalas. Los términos de orden se cancelan y queda cero menor o igual a menos tres, imposible. Esa suma explica el mecanismo de la formulación.",
+          "Piensa en cómo comprobar una restricción de eliminación de subciclos para un grupo concreto de tres puntos, ninguno de ellos el depósito. Una selección que produce un ciclo interno usa tres arcos dentro del grupo, uno por salida. Puedes prohibirlo permitiendo como máximo dos arcos internos. Si los tres puntos aparecen consecutivamente en una vuelta válida, los conectan dos arcos internos. El tercero debe salir del grupo para seguir la vuelta, así que esta cota permite la visita legítima.",
+          "Este argumento se generaliza. Suma las salidas exigidas a todos los puntos del grupo. Si hay una salida por punto, el total es igual al tamaño del grupo. Restar los arcos internos deja el número de salidas hacia fuera. Pedir al menos una hacia fuera equivale a permitir como máximo el tamaño del grupo menos uno dentro. Prueba tu implementación con dos grupos distintos de una solución defectuosa y vuelve a seguir la ruta desde el depósito después de agregar la restricción.",
+        ] },
+      ],
+      summary: [
+        "Ruta factible: da una cota superior",
+        "Subconjunto propio: exige una salida al resto",
+        "Verificación: visita todos los nodos antes de cerrar",
+      ],
+    },
     layoutMode: "modelamiento",
     preguntaInicial: {
       prompt: "¿Cómo formulamos la eliminación de subciclos y qué separa encontrar una ruta válida de demostrar que es óptima?",

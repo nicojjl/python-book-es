@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 290" width="270" height="290">
+  <rect width="270" height="290" rx="12" fill="#fbf7ee"/>
+  <path d="M44 205H240M44 165H240M44 125H240M44 85H240M44 45H240M82 245V32M120 245V32M158 245V32M196 245V32" fill="none" stroke="#e6dac9"/>
+  <path d="M44 245V45L234 245Z" fill="#ead1c0"/>
+  <path d="M44 45L234 245" fill="none" stroke="#99472e" stroke-width="2"/>
+  <path d="M44 29V245H250m-6-4 6 4-6 4M40 35l4-6 4 6" fill="none" stroke="#574b40" stroke-width="1.5"/>
+  <g fill="#99472e">
+    <circle cx="44" cy="45" r="4"/><circle cx="44" cy="245" r="4"/>
+    <circle cx="158" cy="165" r="4"/><circle cx="234" cy="245" r="4"/>
+  </g>
+  <circle cx="196" cy="165" r="4" fill="#fbf7ee" stroke="#574b40" stroke-width="2"/>
+  <g fill="#30261e" font-family="Georgia, serif" font-size="13">
+    <text x="54" y="40">(0, 10)</text><text x="52" y="265">(0, 0)</text>
+    <text x="132" y="151">(3, 4)</text><text x="205" y="163">(4, 4)</text>
+    <text x="224" y="265">(5, 0)</text><text x="131" y="278" font-style="italic">x₁</text>
+    <text x="26" y="135" font-style="italic">x₂</text>
+    <text x="56" y="216" fill="#76351f">Zona factible</text>
+    <text x="56" y="232" fill="#76351f" font-style="italic">2x₁ + x₂ ≤ 10</text>
+  </g>
+</svg>

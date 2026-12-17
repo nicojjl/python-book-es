@@ -273,15 +273,29 @@
   };
 
   PyBook.optLessonSpecs["opt-o0-1"] = {
-    introduccion: [
-      "Piensa en dos flujos de datos que deben usar exactamente dos recursos compartidos. Cada límite aporta una información distinta. Sabes cuánta capacidad debe ocuparse en total, pero todavía debes determinar cuánto corresponde a cada flujo. Una ecuación lineal representa una de esas condiciones. Con una sola puedes construir varios repartos posibles cambiando un flujo y ajustando el otro. Añadir la segunda condición obliga a que el reparto satisfaga ambas a la vez. En el plano, cada ecuación es una recta. Su intersección representa un reparto que cumple las dos condiciones.",
-      "Para ver el problema desde los datos, imagina que el primer flujo pesa dos unidades en el primer recurso y una en el segundo. El segundo flujo contribuye una unidad al primero y dos al segundo. Si los recursos deben alcanzar respectivamente diez y ocho unidades, obtienes las ecuaciones ⟦2x1 + x2 = 10⟧ y ⟦x1 + 2x2 = 8⟧. En la primera ecuación el diez representa un total conocido y los dos flujos son desconocidos. En la segunda cambian los coeficientes porque los recursos se consumen de otra forma. Leer así cada fila ayuda a saber por qué están allí los números.",
-      "Puedes resolverlo sustituyendo, pero la eliminación organiza los cálculos cuando hay más ecuaciones. Busca transformar el sistema para que una de las filas ya no dependa del primer flujo. Una fila vale como condición matemática aunque la multipliques por un número distinto de cero. También puedes restar a una fila un múltiplo de otra. El sentido es que si ambas igualdades se cumplen, también se cumple la igualdad que obtienes al combinarlas. La operación se puede deshacer sumando el mismo múltiplo, así que puedes recuperar la condición anterior junto con la fila que conservaste.",
-      "En este ejemplo conserva la primera ecuación y réstale a la segunda la mitad de la primera. La mitad de la primera tiene un coeficiente uno delante del primer flujo, igual que la segunda. La resta elimina ese término. Del lado izquierdo quedan una vez y media el segundo flujo y del lado derecho queda tres. Dividir por una vez y media da ⟦x2 = 2⟧. Ya puedes regresar a la primera ecuación y obtener ⟦x1 = 4⟧. Comprueba ambos resultados en las filas originales. Esa sustitución permite detectar errores de signo o de cálculo antes de interpretar el reparto.",
-      "La notación matricial conserva exactamente esa información. La matriz guarda los coeficientes en el mismo orden que las incógnitas. El vector de incógnitas reúne los dos flujos y el vector del lado derecho reúne los totales conocidos. Multiplicar una fila de la matriz por el vector de incógnitas produce el consumo de un recurso. Cuando ves ⟦Ax = b⟧, puedes leerlo como «cada fila aplicará sus coeficientes al mismo reparto y deberá producir su propio total». La tabla de coeficientes ahorra escritura y te deja practicar las operaciones de fila directamente sobre los números.",
-      "Hay otros resultados posibles cuando haces la eliminación. Si dos condiciones expresan la misma recta, combinar las filas puede producir una igualdad que siempre se cumple. En ese caso puede quedar una incógnita libre. Si la combinación produce una igualdad imposible como ⟦0 = 3⟧, no hay reparto común. Ver esto en las filas te permite interpretar qué salió mal sin buscar a ciegas números que satisfagan ambas condiciones. Practica separando primero filas dependientes de filas contradictorias y luego comprueba tu interpretación con el gráfico o sustituyendo en las ecuaciones.",
-      "Antes de mirar la animación, elige qué incógnita intentarías eliminar y anota qué fila conservarías. Luego compara tu decisión con el paso mostrado. Si escogiste eliminar el segundo flujo en vez del primero, tu procedimiento puede ser igual de válido. Verifica que llegas al mismo par y que las dos ecuaciones originales se cumplen."
-    ],
+    introduccion: {
+      lead: "Dos balances sobre los mismos flujos determinan un reparto exacto. La eliminación revela el cruce sin cambiar qué pareja resuelve el sistema.",
+      sections: [
+        { title: "Dos recursos, un reparto", paragraphs: [
+          "Piensa en dos flujos de datos que deben usar exactamente dos recursos compartidos. Cada límite aporta una información distinta. Sabes cuánta capacidad debe ocuparse en total, pero todavía debes determinar cuánto corresponde a cada flujo. Una ecuación lineal representa una de esas condiciones. Con una sola puedes construir varios repartos posibles cambiando un flujo y ajustando el otro. Añadir la segunda condición obliga a que el reparto satisfaga ambas a la vez. En el plano, cada ecuación es una recta. Su intersección representa un reparto que cumple las dos condiciones.",
+          "Para ver el problema desde los datos, imagina que el primer flujo pesa dos unidades en el primer recurso y una en el segundo. El segundo flujo contribuye una unidad al primero y dos al segundo. Si los recursos deben alcanzar respectivamente diez y ocho unidades, obtienes las ecuaciones ⟦2x1 + x2 = 10⟧ y ⟦x1 + 2x2 = 8⟧. En la primera ecuación el diez representa un total conocido y los dos flujos son desconocidos. En la segunda cambian los coeficientes porque los recursos se consumen de otra forma. Leer así cada fila ayuda a saber por qué están allí los números.",
+        ] },
+        { title: "Eliminar una incógnita", paragraphs: [
+          "Puedes resolverlo sustituyendo, pero la eliminación organiza los cálculos cuando hay más ecuaciones. Busca transformar el sistema para que una de las filas ya no dependa del primer flujo. Una fila vale como condición matemática aunque la multipliques por un número distinto de cero. También puedes restar a una fila un múltiplo de otra. El sentido es que si ambas igualdades se cumplen, también se cumple la igualdad que obtienes al combinarlas. La operación se puede deshacer sumando el mismo múltiplo, así que puedes recuperar la condición anterior junto con la fila que conservaste.",
+          "En este ejemplo conserva la primera ecuación y réstale a la segunda la mitad de la primera. La mitad de la primera tiene un coeficiente uno delante del primer flujo, igual que la segunda. La resta elimina ese término. Del lado izquierdo quedan una vez y media el segundo flujo y del lado derecho queda tres. Dividir por una vez y media da ⟦x2 = 2⟧. Ya puedes regresar a la primera ecuación y obtener ⟦x1 = 4⟧. Comprueba ambos resultados en las filas originales. Esa sustitución permite detectar errores de signo o de cálculo antes de interpretar el reparto.",
+        ] },
+        { title: "Leer la matriz y comprobar", paragraphs: [
+          "La notación matricial conserva exactamente esa información. La matriz guarda los coeficientes en el mismo orden que las incógnitas. El vector de incógnitas reúne los dos flujos y el vector del lado derecho reúne los totales conocidos. Multiplicar una fila de la matriz por el vector de incógnitas produce el consumo de un recurso. Cuando ves ⟦Ax = b⟧, puedes leerlo como «cada fila aplicará sus coeficientes al mismo reparto y deberá producir su propio total». La tabla de coeficientes ahorra escritura y te deja practicar las operaciones de fila directamente sobre los números.",
+          "Hay otros resultados posibles cuando haces la eliminación. Si dos condiciones expresan la misma recta, combinar las filas puede producir una igualdad que siempre se cumple. En ese caso puede quedar una incógnita libre. Si la combinación produce una igualdad imposible como ⟦0 = 3⟧, no hay reparto común. Ver esto en las filas te permite interpretar qué salió mal sin buscar a ciegas números que satisfagan ambas condiciones. Practica separando primero filas dependientes de filas contradictorias y luego comprueba tu interpretación con el gráfico o sustituyendo en las ecuaciones.",
+          "Antes de mirar la animación, elige qué incógnita intentarías eliminar y anota qué fila conservarías. Luego compara tu decisión con el paso mostrado. Si escogiste eliminar el segundo flujo en vez del primero, tu procedimiento puede ser igual de válido. Verifica que llegas al mismo par y que las dos ecuaciones originales se cumplen.",
+        ] },
+      ],
+      summary: [
+        "Condiciones: dos igualdades sobre el mismo reparto",
+        "Pivote: resta media primera fila a la segunda",
+        "Comprobación: ⟦(4,2)⟧ satisface ambas ecuaciones",
+      ],
+    },
     layoutMode: "estandar",
     preguntaInicial: {
       prompt: "En una red de enlaces de campus con dos rutas troncales (flujos x1 y x2 en Gbps), ¿cómo hallamos el reparto exacto que satura dos restricciones de tráfico y cómo lo escribimos en forma matricial Ax = b?",
@@ -361,20 +375,37 @@
   };
 
   PyBook.optLessonSpecs["opt-o0-2"] = {
-    introduccion: [
-      "Un límite de capacidad permite muchos repartos. Dibuja primero la recta donde se agota el recurso y prueba un punto para identificar el lado permitido. Con esa misma idea puedes verificar un reparto en Python y calcular su costo.",
-      "Para decidir qué lado conserva una inecuación, prueba el origen cuando no esté sobre la recta. Si la capacidad es diez y ambos flujos son cero, el consumo también es cero, así que el origen queda del lado factible. Para calcular el costo necesitas otra operación: multiplicar el flujo de cada enlace por su costo por unidad y sumar esos productos. En Python, esos dos pasos se pueden separar, de modo que el costo calculado tenga sentido después de validar el reparto.",
-      "Dos flujos continuos comparten un enlace. Cada unidad del primero consume dos unidades de capacidad y cada unidad del segundo consume una. Hay diez disponibles. En el modelo auxiliar, cada unidad de esos flujos cuesta cinco y dos, respectivamente.",
-      "Llama ⟦x_1⟧ y ⟦x_2⟧ a los flujos durante el mismo intervalo. Pueden ser cero y no pueden ser negativos. El diez es un dato de capacidad, aunque cambiemos el reparto.",
-      "Al sumar lo que consumen los dos flujos aparece ⟦2x_1+x_2≤10⟧. El coeficiente dos proviene del consumo unitario del primer flujo. Para trazar el borde, agota la capacidad y resuelve ⟦2x_1+x_2=10⟧.",
-      "Si el primer flujo es cero, el segundo llega como máximo a diez. Si el segundo es cero, el primero llega hasta cinco. Marca ⟦(0,10)⟧ y ⟦(5,0)⟧, y une esos puntos para obtener la recta.",
-      "Prueba ⟦(0,0)⟧ y obtendrás ⟦0≤10⟧. Conserva el semiplano que lo contiene. El punto ⟦(3,4)⟧ queda exactamente sobre el borde porque consume diez. El punto ⟦(4,4)⟧ consume doce y queda fuera.",
-      "El costo de tres unidades del primero es quince y el de cuatro unidades del segundo es ocho. La suma da veintitrés. La fórmula ⟦5x_1+2x_2⟧ sale de multiplicar tarifas por cantidades y agregar ambos productos.",
-      "En Python, separa la comprobación del límite y el cálculo del costo. Para varias restricciones, `all(...)` devuelve falso si alguna falla. Para la suma ponderada, `sum(c[i] * x[i] for i in range(n))` toma pares de tarifa y flujo.",
-      "Cambia el límite de diez a ocho sin cambiar las tarifas. Los nuevos cortes con los ejes son cuatro y ocho. El plan de costo veintitrés deja de ser factible. Predice qué ocurre con ⟦(2,4)⟧ y comprueba su consumo: exactamente ocho.",
-      "Ahora agrega un enlace independiente. En él se consume una unidad por cada unidad del primer flujo y tres por cada unidad del segundo, con capacidad doce. Deben cumplirse las dos condiciones a la vez. Para dibujar la nueva frontera, fija primero en cero el segundo flujo. Todo el recurso se dedica al primero y el corte horizontal queda en doce. Fija luego en cero el primero. Las doce unidades de recurso costean cuatro del segundo, así que el corte vertical queda en cuatro. El origen respeta ambos límites, porque en ese punto ningún enlace tiene consumo. Sombrea del lado del origen en cada recta. La intersección de las dos zonas expresa exactamente la palabra «ambos» del enunciado.",
-      "Para encontrar dónde se cruzan las fronteras, despeja el segundo flujo en la primera ecuación. Queda como diez menos dos veces el primero. Reemplaza esa expresión en la igualdad del nuevo enlace. La suma queda como el primer flujo más treinta menos seis veces el primero. Al igualarla a doce, el primer flujo resulta igual a tres coma seis. El segundo queda en dos coma ocho. Sustituye ambos valores y comprueba que los dos consumos calzan. Junto al origen y los cortes factibles de los ejes, ese cruce delimita la región. Un plan de cuatro y tres consume once en el enlace original y trece en el nuevo. Queda fuera por dos motivos distintos. Un programa que evalúe solo una frontera puede desperdiciar ese diagnóstico."
-    ],
+    introduccion: {
+      lead: "Dibuja la frontera de la capacidad y prueba un punto para saber qué lado se conserva. Después calcula cuánto cuesta un reparto que cumple las restricciones.",
+      sections: [
+        { title: "El problema de capacidad", paragraphs: [
+          "Dos flujos continuos comparten un enlace. Cada unidad del primero consume dos unidades de capacidad y cada unidad del segundo consume una. Hay diez disponibles. En el modelo auxiliar, cada unidad de esos flujos cuesta cinco y dos, respectivamente.",
+          "Llama ⟦x_1⟧ y ⟦x_2⟧ a los flujos durante el mismo intervalo. Pueden ser cero y no pueden ser negativos. El diez es un dato de capacidad, aunque cambiemos el reparto.",
+          "Al sumar lo que consumen los dos flujos aparece ⟦2x_1+x_2≤10⟧. El coeficiente dos proviene del consumo unitario del primer flujo. Para trazar el borde, agota la capacidad y resuelve ⟦2x_1+x_2=10⟧.",
+        ] },
+        { title: "Evaluación geométrica y factibilidad", paragraphs: [
+          "Si el primer flujo es cero, el segundo llega como máximo a diez. Si el segundo es cero, el primero llega hasta cinco. Marca ⟦(0,10)⟧ y ⟦(5,0)⟧, y une esos puntos para obtener la recta.",
+          "Prueba ⟦(0,0)⟧ y obtendrás ⟦0≤10⟧. Conserva el semiplano que lo contiene. El punto ⟦(3,4)⟧ queda exactamente sobre el borde porque consume diez. El punto ⟦(4,4)⟧ consume doce y queda fuera.",
+        ] },
+        { title: "Cálculo del costo", paragraphs: [
+          "El costo de tres unidades del primero es quince y el de cuatro unidades del segundo es ocho. La suma da veintitrés. La fórmula ⟦5x_1+2x_2⟧ sale de multiplicar tarifas por cantidades y agregar ambos productos.",
+          "En Python, separa la comprobación del límite y el cálculo del costo. Para varias restricciones, `all(...)` devuelve falso si alguna falla. Para la suma ponderada, `sum(c[i] * x[i] for i in range(n))` toma pares de tarifa y flujo.",
+          "Cambia el límite de diez a ocho sin cambiar las tarifas. Los nuevos cortes con los ejes son cuatro y ocho. El plan de costo veintitrés deja de ser factible. Predice qué ocurre con ⟦(2,4)⟧ y comprueba su consumo: exactamente ocho.",
+        ] },
+        { title: "Qué ocurre entre dos repartos posibles", paragraphs: [
+          "Une el origen con el punto ⟦(5,0)⟧. El punto medio ⟦(2,5;0)⟧ usa cinco unidades de capacidad, así que queda dentro. En cambio, al unir ⟦(5,0)⟧ con ⟦(0,10)⟧, el punto medio ⟦(2,5;5)⟧ vuelve a usar las diez. La razón es que el consumo de un reparto intermedio es el promedio de los consumos de los extremos. Este argumento explica por qué el triángulo del gráfico es convexo.",
+        ] },
+        { title: "Una segunda condición de capacidad", paragraphs: [
+          "Ahora agrega un enlace independiente. En él se consume una unidad por cada unidad del primer flujo y tres por cada unidad del segundo, con capacidad doce. Deben cumplirse las dos condiciones a la vez. Para dibujar la nueva frontera, fija primero en cero el segundo flujo. Todo el recurso se dedica al primero y el corte horizontal queda en doce. Fija luego en cero el primero. Las doce unidades de recurso costean cuatro del segundo, así que el corte vertical queda en cuatro. El origen respeta ambos límites, porque en ese punto ningún enlace tiene consumo. Sombrea del lado del origen en cada recta. La intersección de las dos zonas expresa exactamente la palabra «ambos» del enunciado.",
+          "Para encontrar dónde se cruzan las fronteras, despeja el segundo flujo en la primera ecuación. Queda como diez menos dos veces el primero. Reemplaza esa expresión en la igualdad del nuevo enlace. La suma queda como el primer flujo más treinta menos seis veces el primero. Al igualarla a doce, el primer flujo resulta igual a tres coma seis. El segundo queda en dos coma ocho. Sustituye ambos valores y comprueba que los dos consumos calzan. Junto al origen y los cortes factibles de los ejes, ese cruce delimita la región. Un plan de cuatro y tres consume once en el enlace original y trece en el nuevo. Queda fuera por dos motivos distintos. Un programa que evalúe solo una frontera puede desperdiciar ese diagnóstico.",
+        ] },
+      ],
+      summary: [
+        "Restricción: ⟦2x_1+x_2≤10⟧",
+        "Costo: ⟦Z=5x_1+2x_2⟧",
+        "Ejemplo: ⟦(3,4)⟧ cuesta 23",
+      ],
+    },
     layoutMode: "estandar",
     preguntaInicial: {
       prompt: "En la misma red de campus, ¿cómo verificamos geométricamente y en Python si un vector de tráfico x = (x1, x2) respeta un límite de capacidad 2x1 + x2 <= 10 y calculamos su costo acumulado ⟦∑_i c_i x_i⟧?",

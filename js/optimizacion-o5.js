@@ -214,20 +214,33 @@
   }
 
   PyBook.optLessonSpecs["opt-o5-1"] = {
-    introduccion: [
-      "Relajar la integridad permite calcular una cota para un problema entero. Si la solución es fraccionaria, divide el problema en dos regiones que sí cubran todas las decisiones enteras. Usa las cotas para decidir qué ramas merecen explorarse.",
-      "Si una relajación devuelve 2,4 equipos, separa las decisiones de hasta dos equipos de las de tres o más. Ninguna solución entera queda entre ambas ramas. Resuelve la relajación de cada una y compárala con la mejor decisión entera hallada. Así puedes dejar de explorar una rama que, incluso bajo condiciones más permisivas, no ofrece mejora.",
-      "Un depósito puede instalar módulos completos. Cada módulo aporta cuatro unidades de beneficio y el presupuesto permite hasta dos unidades de un recurso por módulo. Hay cinco unidades del recurso. Vamos a usar una relajación para distinguir una cota de una compra realizable.",
-      "Escribe ⟦max Z=4x⟧ con ⟦2x≤5⟧ y ⟦x⟧ entero no negativo. El valor cuatro es beneficio por módulo; el coeficiente dos refleja consumo por módulo. La restricción da una capacidad máxima y por eso se escribe con menor o igual.",
-      "Elimina temporalmente el requisito entero. Con ⟦x=2.5⟧ la relajación agota el recurso y da diez. Es una cota superior porque todos los planes enteros pertenecen al problema relajado, aunque el plan fraccionario mismo no sea una compra válida.",
-      "Ramifica en ⟦x≤2⟧ y ⟦x≥3⟧. Entre dos y tres no existe un entero. La primera rama tiene óptimo relajado dos y proporciona una compra válida de beneficio ocho. Esta compra es la incumbente, el mejor plan entero conocido.",
-      "En la segunda rama, instalar al menos tres consume como mínimo seis, que supera cinco. Esa rama es infactible y se poda. En la primera ya alcanzaste su cota con un entero. Con ambas ramas resueltas, queda certificado el óptimo ocho.",
-      "Con dos variables, obtener una solución entera en una rama solo termina esa rama. Otra puede tener una cota superior mayor que ocho y aún ser prometedora. Por eso se guarda la incumbente y se explora cualquier nodo cuya cota no permita descartarlo.",
-      "Dibuja un árbol con el nodo raíz arriba. En cada nodo anota sus restricciones nuevas y, separadamente, el resultado relajado. Etiqueta la razón de poda: contradicción, solución entera que alcanza la cota, o una cota que no mejora la incumbente.",
-      "Sube el presupuesto a siete. La relajación da tres y medio con valor catorce. Las ramas se separan en hasta tres y desde cuatro. Predice el resultado antes de resolver: tres módulos consumen seis y aportan doce, mientras cuatro necesitan ocho y quedan fuera.",
-      "Supón que necesitas elegir artículos enteros con un presupuesto de nueve. El primero cuesta cuatro y aporta seis. El segundo cuesta tres y aporta cuatro. La relajación favorece al primero por su mejor aporte unitario y usa dos y cuarto, con valor trece y medio. Si ramificas en esa cantidad, un hijo exige al menos tres primeros artículos. Eso cuesta doce y la rama es inviable aun antes de mirar el segundo artículo. El otro permite como máximo dos. En su relajación eliges dos primeros y con la unidad de presupuesto sobrante compras un tercio del segundo. La cota mejora, pero aún contiene una fracción.",
-      "Si fijas el segundo en cero, la mejor solución de ese subcaso alcanza doce. En el otro hijo obliga a comprar al menos un segundo artículo. Eso deja como máximo seis de presupuesto para el primero. Ningún plan en ese hijo puede comprar dos primeros, porque dos primeros más un segundo cuestan once. Con uno del primero hay espacio para un segundo y sobra presupuesto insuficiente para otro. Con cero primeros caben tres segundos. La mejor de estas compras aporta doce y empata el incumbente. Observa que ramas distintas pueden alcanzar el mismo valor. La intención de encontrar una sola solución óptima permite cerrar el empate. Si necesitas enumerar todas las compras óptimas, conserva las ramas que puedan empatar."
-    ],
+    introduccion: {
+      lead: "Una relajación puede dar una fracción imposible de instalar. Divide el modelo en dos ramas que cubran todas las alternativas enteras.",
+      sections: [
+        { title: "Del modelo entero a un problema continuo", paragraphs: [
+          "Si una relajación devuelve 2,4 equipos, separa las decisiones de hasta dos equipos de las de tres o más. Ninguna solución entera queda entre ambas ramas. Resuelve la relajación de cada una y compárala con la mejor decisión entera hallada. Así puedes dejar de explorar una rama que, incluso bajo condiciones más permisivas, no ofrece mejora.",
+          "Un depósito puede instalar módulos completos. Cada módulo aporta cuatro unidades de beneficio y el presupuesto permite hasta dos unidades de un recurso por módulo. Hay cinco unidades del recurso. Vamos a usar una relajación para distinguir una cota de una compra realizable.",
+          "Escribe ⟦max Z=4x⟧ con ⟦2x≤5⟧ y ⟦x⟧ entero no negativo. El valor cuatro es beneficio por módulo; el coeficiente dos refleja consumo por módulo. La restricción da una capacidad máxima y por eso se escribe con menor o igual.",
+          "Elimina temporalmente el requisito entero. Con ⟦x=2.5⟧ la relajación agota el recurso y da diez. Es una cota superior porque todos los planes enteros pertenecen al problema relajado, aunque el plan fraccionario mismo no sea una compra válida.",
+        ] },
+        { title: "Construir y resolver las ramas", paragraphs: [
+          "Ramifica en ⟦x≤2⟧ y ⟦x≥3⟧. Entre dos y tres no existe un entero. La primera rama tiene óptimo relajado dos y proporciona una compra válida de beneficio ocho. Esta compra es la incumbente, el mejor plan entero conocido.",
+          "En la segunda rama, instalar al menos tres consume como mínimo seis, que supera cinco. Esa rama es infactible y se poda. En la primera ya alcanzaste su cota con un entero. Con ambas ramas resueltas, queda certificado el óptimo ocho.",
+          "Con dos variables, obtener una solución entera en una rama solo termina esa rama. Otra puede tener una cota superior mayor que ocho y aún ser prometedora. Por eso se guarda la incumbente y se explora cualquier nodo cuya cota no permita descartarlo.",
+          "Dibuja un árbol con el nodo raíz arriba. En cada nodo anota sus restricciones nuevas y, separadamente, el resultado relajado. Etiqueta la razón de poda: contradicción, solución entera que alcanza la cota, o una cota que no mejora la incumbente.",
+        ] },
+        { title: "Comparar cotas en el árbol", paragraphs: [
+          "Sube el presupuesto a siete. La relajación da tres y medio con valor catorce. Las ramas se separan en hasta tres y desde cuatro. Predice el resultado antes de resolver: tres módulos consumen seis y aportan doce, mientras cuatro necesitan ocho y quedan fuera.",
+          "Supón que necesitas elegir artículos enteros con un presupuesto de nueve. El primero cuesta cuatro y aporta seis. El segundo cuesta tres y aporta cuatro. La relajación favorece al primero por su mejor aporte unitario y usa dos y cuarto, con valor trece y medio. Si ramificas en esa cantidad, un hijo exige al menos tres primeros artículos. Eso cuesta doce y la rama es inviable aun antes de mirar el segundo artículo. El otro permite como máximo dos. En su relajación eliges dos primeros y con la unidad de presupuesto sobrante compras un tercio del segundo. La cota mejora, pero aún contiene una fracción.",
+          "Si fijas el segundo en cero, la mejor solución de ese subcaso alcanza doce. En el otro hijo obliga a comprar al menos un segundo artículo. Eso deja como máximo seis de presupuesto para el primero. Ningún plan en ese hijo puede comprar dos primeros, porque dos primeros más un segundo cuestan once. Con uno del primero hay espacio para un segundo y sobra presupuesto insuficiente para otro. Con cero primeros caben tres segundos. La mejor de estas compras aporta doce y empata el incumbente. Observa que ramas distintas pueden alcanzar el mismo valor. La intención de encontrar una sola solución óptima permite cerrar el empate. Si necesitas enumerar todas las compras óptimas, conserva las ramas que puedan empatar.",
+        ] },
+      ],
+      summary: [
+        "Raíz: ⟦x=2,5⟧ en la relajación",
+        "Ramas: ⟦x≤2⟧ o ⟦x≥3⟧",
+        "Resultado entero: dos módulos, con ⟦Z=8⟧",
+      ],
+    },
     layoutMode: "grafico",
     preguntaInicial: {
       prompt: "¿Cómo garantiza el método de Ramificación y Acotamiento (Branch & Bound) el óptimo entero exacto sin enumerar todas las combinaciones?",
@@ -319,20 +332,33 @@
   }
 
   PyBook.optLessonSpecs["opt-o5-2"] = {
-    introduccion: [
-      "Encontrar una solución entera permite comparar, pero aún queda justificar por qué ninguna rama puede mejorarla. Recorre las cotas pendientes y compara cada una con la mejor solución factible conocida.",
-      "En minimización, una relajación puede subestimar el costo de una rama. Si aun esa estimación resulta más cara que un plan entero que ya tienes, puedes descartar la rama. En maximización inviertes la comparación. Anota qué cota pertenece a cada nodo y qué costo corresponde al plan real.",
-      "Un responsable ya encontró una configuración entera que cuesta cincuenta. Quedan tres ramas por revisar. Sus relajaciones dan cotas inferiores de cuarenta y cinco, cincuenta y cinco y cincuenta. La pregunta es qué trabajo falta para certificar una decisión óptima.",
-      "La incumbente es el plan entero conocido de cincuenta. Cada cota inferior proviene de resolver un problema con reglas más permisivas que las del nodo entero. El costo real de cualquier plan entero de ese nodo es al menos el valor de la relajación.",
-      "Poda la rama con cota cincuenta y cinco: todos sus planes cuestan al menos ese valor, que ya supera cincuenta. También puedes podar la rama con cota igual a cincuenta si solo necesitas un óptimo. Si buscas enumerar empates, esa rama merece atención.",
-      "La cota cuarenta y cinco no demuestra que exista un plan entero de ese costo. Solo indica que la relajación todavía admite una posible mejora. Ramifica o refuerza el modelo. Supón que los hijos entregan uno infactible y otro con un óptimo entero de cuarenta y ocho.",
-      "Actualiza la incumbente a cuarenta y ocho. El hijo infactible se elimina y el hijo entero queda resuelto si ese mismo valor alcanzó la cota de su relajación. Las ramas que ya podaste siguen sin poder mejorar: sus cotas eran al menos cincuenta.",
-      "En maximización inviertes el sentido. La relajación sobreestima el mejor beneficio de una rama. Si la incumbente vale cincuenta, puedes podar una rama cuya cota superior es cuarenta y cinco. Una cota superior de cincuenta y cinco obliga a seguir si quieres demostrar optimalidad.",
-      "Antes de detenerte, registra qué estados quedan abiertos. Para minimización, el menor límite inferior entre las ramas abiertas caracteriza cuán baja podría ser una solución aún desconocida. La diferencia con la incumbente permite informar una brecha incluso si te quedas sin tiempo.",
-      "Con incumbente de cuarenta y ocho y única rama abierta con límite cuarenta y seis, la mejora posible es como máximo dos. Si un informe dice «encontramos el óptimo» en ese estado, corrígelo: encontró un plan factible y tiene una garantía de cercanía, pero aún no probó el óptimo.",
-      "Para ver el efecto de un límite de tiempo, cambia a un problema de maximización. Hay un plan entero de valor ochenta y quedan dos ramas cuyas relajaciones producen noventa y ochenta y cuatro. El plan entero constituye una cota inferior global porque demuestra que se puede alcanzar ochenta. Cada relajación amplía el conjunto de su rama y devuelve, en cambio, una cota superior para ese subconjunto. Para anunciar la mejor cota superior global debes tomar el máximo de las ramas vivas y del incumbente. En este momento es noventa. Si paras, lo más que podrías ganar continuando la búsqueda son diez unidades.",
-      "Supón que al abrir la primera rama encuentras un nuevo plan entero de ochenta y seis y cierras sus hijos. La segunda rama queda inmediatamente descartada porque su cota de ochenta y cuatro es inferior a un valor ya alcanzado. Las dos cotas globales coinciden en ochenta y seis. Explica esta actualización con el árbol delante. Un plan nuevo puede volver irrelevante una rama que todavía no visitaste, aunque ninguno de sus datos haya cambiado. Antes de declarar óptimo un plan devuelto por tiempo agotado, guarda el sentido del objetivo, ambas cotas y la diferencia entre ellas."
-    ],
+    introduccion: {
+      lead: "Distingue el costo de un plan que ya puedes usar del costo que una rama todavía podría alcanzar. Esa comparación justifica la poda.",
+      sections: [
+        { title: "Incumbente y cotas en minimización", paragraphs: [
+          "En minimización, una relajación puede subestimar el costo de una rama. Si aun esa estimación resulta más cara que un plan entero que ya tienes, puedes descartar la rama. En maximización inviertes la comparación. Anota qué cota pertenece a cada nodo y qué costo corresponde al plan real.",
+          "Un responsable ya encontró una configuración entera que cuesta cincuenta. Quedan tres ramas por revisar. Sus relajaciones dan cotas inferiores de cuarenta y cinco, cincuenta y cinco y cincuenta. La pregunta es qué trabajo falta para certificar una decisión óptima.",
+          "La incumbente es el plan entero conocido de cincuenta. Cada cota inferior proviene de resolver un problema con reglas más permisivas que las del nodo entero. El costo real de cualquier plan entero de ese nodo es al menos el valor de la relajación.",
+          "Poda la rama con cota cincuenta y cinco: todos sus planes cuestan al menos ese valor, que ya supera cincuenta. También puedes podar la rama con cota igual a cincuenta si solo necesitas un óptimo. Si buscas enumerar empates, esa rama merece atención.",
+        ] },
+        { title: "Cuándo se puede cerrar una rama", paragraphs: [
+          "La cota cuarenta y cinco no demuestra que exista un plan entero de ese costo. Solo indica que la relajación todavía admite una posible mejora. Ramifica o refuerza el modelo. Supón que los hijos entregan uno infactible y otro con un óptimo entero de cuarenta y ocho.",
+          "Actualiza la incumbente a cuarenta y ocho. El hijo infactible se elimina y el hijo entero queda resuelto si ese mismo valor alcanzó la cota de su relajación. Las ramas que ya podaste siguen sin poder mejorar: sus cotas eran al menos cincuenta.",
+          "En maximización inviertes el sentido. La relajación sobreestima el mejor beneficio de una rama. Si la incumbente vale cincuenta, puedes podar una rama cuya cota superior es cuarenta y cinco. Una cota superior de cincuenta y cinco obliga a seguir si quieres demostrar optimalidad.",
+          "Antes de detenerte, registra qué estados quedan abiertos. Para minimización, el menor límite inferior entre las ramas abiertas caracteriza cuán baja podría ser una solución aún desconocida. La diferencia con la incumbente permite informar una brecha incluso si te quedas sin tiempo.",
+        ] },
+        { title: "Brecha y regla de parada", paragraphs: [
+          "Con incumbente de cuarenta y ocho y única rama abierta con límite cuarenta y seis, la mejora posible es como máximo dos. Si un informe dice «encontramos el óptimo» en ese estado, corrígelo: encontró un plan factible y tiene una garantía de cercanía, pero aún no probó el óptimo.",
+          "Para ver el efecto de un límite de tiempo, cambia a un problema de maximización. Hay un plan entero de valor ochenta y quedan dos ramas cuyas relajaciones producen noventa y ochenta y cuatro. El plan entero constituye una cota inferior global porque demuestra que se puede alcanzar ochenta. Cada relajación amplía el conjunto de su rama y devuelve, en cambio, una cota superior para ese subconjunto. Para anunciar la mejor cota superior global debes tomar el máximo de las ramas vivas y del incumbente. En este momento es noventa. Si paras, lo más que podrías ganar continuando la búsqueda son diez unidades.",
+          "Supón que al abrir la primera rama encuentras un nuevo plan entero de ochenta y seis y cierras sus hijos. La segunda rama queda inmediatamente descartada porque su cota de ochenta y cuatro es inferior a un valor ya alcanzado. Las dos cotas globales coinciden en ochenta y seis. Explica esta actualización con el árbol delante. Un plan nuevo puede volver irrelevante una rama que todavía no visitaste, aunque ninguno de sus datos haya cambiado. Antes de declarar óptimo un plan devuelto por tiempo agotado, guarda el sentido del objetivo, ambas cotas y la diferencia entre ellas.",
+        ] },
+      ],
+      summary: [
+        "Incumbente inicial: costo 50",
+        "Cota 55: la rama no ofrece mejora",
+        "Cota 45: aún puede contener un plan mejor",
+      ],
+    },
     layoutMode: "estandar",
     preguntaInicial: {
       prompt: "¿Cómo justificamos matemáticamente que podar por cota no descarta nunca el óptimo global?",

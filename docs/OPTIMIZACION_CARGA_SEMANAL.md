@@ -2,21 +2,21 @@
 
 <!-- Generado por tools/build-optimizacion-carga.mjs -->
 
-El programa INF30625 declara **129,36 h en 17 semanas**. El promedio de referencia es **7,61 h por semana**. Incluye docencia y trabajo autónomo. La programación de abajo estima el trabajo dentro del libro y sus proyectos, con un total de **66,67 h**. La diferencia de **62,69 h** corresponde a tiempo del programa que estas actividades no presupuestan ni pretenden acreditar.
+El programa INF30625 declara **129,36 h en 17 semanas**. El promedio de referencia es **7,61 h por semana**. Incluye docencia y trabajo autónomo. La programación de abajo estima el trabajo dentro del libro y sus proyectos, con un total de **66,60 h**. La diferencia de **62,76 h** corresponde a tiempo del programa que estas actividades no presupuestan ni pretenden acreditar.
 
 La lectura usa palabras visibles medidas en Chromium y 170 palabras por minuto. La actividad suma dos sesiones por clase para cálculos, visualizaciones y problemas, una sesión para cada introducción a SciPy y una para el diagnóstico. El banco usa los minutos publicados por ítem. Los controles presupuestan una sola forma y la duración se estima por tipo de pregunta. Los proyectos usan los presupuestos de sus hitos. Estos tiempos permiten planificar, pero aún faltan tiempos observados de estudiantes.
 
-Sin anticipar proyectos se sobrecargan las semanas **7 (10,63 h), 11 (10,63 h), 17 (12,90 h)**. Con la distribución propuesta, ninguna semana supera el promedio oficial.
+Sin anticipar proyectos se sobrecargan las semanas **7 (10,62 h), 11 (10,63 h), 17 (12,88 h)**. Con la distribución propuesta, ninguna semana supera el promedio oficial.
 
 | Semana | Clases | Lectura (min) | Actividad (min) | Banco (min) | Control (min) | Proyecto (min) | Todo al vencimiento (h) | Distribuido (h) | Sesiones de 25 min |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | O0-1, O0-2 | 18 | 125 | 20 | 0 | 0 | 2,72 | 2,72 | 7 |
+| 1 | O0-1, O0-2 | 16 | 125 | 20 | 0 | 0 | 2,68 | 2,68 | 7 |
 | 2 | O1-1, O1-2, O1-3 | 34 | 150 | 26 | 0 | 0 | 3,50 | 3,50 | 9 |
 | 3 | O2-1, O2-2, O2-3 | 31 | 175 | 28 | 45 | 0 | 4,65 | 4,65 | 12 |
-| 4 | O3-1, O3-2 | 22 | 100 | 26 | 0 | 75 | 2,47 | 3,72 | 9 |
-| 5 | O4-1, O4-2 | 19 | 100 | 16 | 45 | 125 | 3,00 | 5,08 | 13 |
+| 4 | O3-1, O3-2 | 21 | 100 | 26 | 0 | 75 | 2,45 | 3,70 | 9 |
+| 5 | O4-1, O4-2 | 18 | 100 | 16 | 45 | 125 | 2,98 | 5,07 | 13 |
 | 6 | O4-3 | 9 | 50 | 12 | 0 | 150 | 1,18 | 3,68 | 9 |
-| 7 | O5-1, O5-2 | 19 | 100 | 24 | 45 | 100 | 10,63 | 4,80 | 12 |
+| 7 | O5-1, O5-2 | 18 | 100 | 24 | 45 | 100 | 10,62 | 4,78 | 12 |
 | 8 | O6-1, O6-2 | 18 | 100 | 27 | 0 | 0 | 2,42 | 2,42 | 6 |
 | 9 | O7-1 | 9 | 50 | 8 | 0 | 75 | 1,12 | 2,37 | 6 |
 | 10 | O7-2 | 9 | 50 | 16 | 45 | 125 | 2,00 | 4,08 | 10 |
@@ -24,9 +24,9 @@ Sin anticipar proyectos se sobrecargan las semanas **7 (10,63 h), 11 (10,63 h), 
 | 12 | O9-1 | 8 | 50 | 12 | 0 | 0 | 1,17 | 1,17 | 3 |
 | 13 | O9-2 | 9 | 50 | 16 | 45 | 0 | 2,00 | 2,00 | 5 |
 | 14 | O10-1, O10-2 | 17 | 100 | 26 | 0 | 150 | 2,38 | 4,88 | 12 |
-| 15 | O11-1, O11-2 | 15 | 125 | 24 | 0 | 175 | 2,73 | 5,65 | 14 |
+| 15 | O11-1, O11-2 | 17 | 125 | 24 | 0 | 175 | 2,77 | 5,68 | 14 |
 | 16 | O12-1 | 8 | 50 | 12 | 0 | 175 | 1,17 | 4,08 | 10 |
-| 17 | O12-2 | 8 | 50 | 21 | 45 | 150 | 12,90 | 4,57 | 11 |
+| 17 | O12-2 | 7 | 50 | 21 | 45 | 150 | 12,88 | 4,55 | 11 |
 
 ## Orden de las sesiones
 

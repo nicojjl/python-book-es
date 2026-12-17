@@ -137,20 +137,33 @@
   }
 
   PyBook.optLessonSpecs["opt-o4-1"] = {
-    introduccion: [
-      "Una solución continua puede recomendar una fracción de un equipo. Cuando la decisión debe ser entera, revisa los puntos de la cuadrícula dentro de la región. Redondear puede mover el resultado fuera de ella.",
-      "Si un modelo continuo recomienda dos equipos y medio, prueba las decisiones enteras vecinas contra todas las restricciones. Dos equipos podrían quedar por debajo de la cobertura y tres podrían superar el presupuesto. El gráfico ayuda a ver que una solución entera debe cumplir ambos requisitos antes de comparar costos.",
-      "Un taller compra unidades completas de dos equipos. Considera maximizar el valor del conjunto sin sobrepasar dos límites de capacidad. La diferencia con el problema continuo aparece cuando el gráfico propone una cantidad que no puede comprarse físicamente.",
-      "Llama ⟦x_1,x_2⟧ a los conteos enteros no negativos. El presupuesto de espacio deja ⟦2x_1+4x_2≤11⟧ y una condición de compatibilidad deja ⟦2x_1-2x_2≤1⟧. Cada punto de la cuadrícula representa una compra concreta.",
-      "En la segunda regla, el lado izquierdo siempre es par para variables enteras. Un número par menor o igual a uno también es menor o igual a cero. Por eso, en el modelo entero, esa condición equivale a ⟦x_1≤x_2⟧.",
-      "Fija el segundo conteo y examina primero cero, luego uno y dos. Tres ya consume doce unidades de espacio por sí solo. Para cero solo cabe el origen; para uno cabe comprar como máximo un primer equipo; para dos cabe comprar como máximo uno por espacio.",
-      "Con objetivo ⟦Z=2x_1+5x_2⟧, los mejores valores en esos tres grupos son cero, siete y doce. En cada grupo aumenta el primer conteo hasta su máximo permitido, porque su aporte es positivo. Así certificas que ⟦(1,2)⟧ es óptimo entero.",
-      "En la relajación puedes elegir conteos fraccionarios. Sobre el eje vertical, el segundo equipo llega a 2,75 y aporta 13,75. Comprar tres violaría capacidad, mientras que bajar a dos da un plan válido de valor diez, inferior a doce.",
-      "Aquí la mejor solución continua queda en ese eje porque cada unidad de espacio invertida en el segundo equipo aporta más. En un modelo con otros coeficientes el óptimo relajado puede quedar en un cruce, pero sigue siendo una cota superior cuando maximizas.",
-      "Prueba qué cambia si el primer equipo aporta seis. Repite las comparaciones por grupo y obtendrás cero, once y dieciséis. Antes de aceptar una solución calcula ambos lados de cada desigualdad usando enteros. Ese paso distingue un punto candidato de una compra realizable.",
-      "Prueba una variante con un solo presupuesto de diez. Un equipo A ocupa cuatro unidades y aporta siete, mientras que B ocupa tres y aporta cinco. Divide el aporte de cada equipo por su consumo para comparar qué pasaría si pudieras fraccionarlos. A produce siete cuartos por unidad de presupuesto y B cinco tercios. La primera razón es mayor. La solución continua compra dos equipos A y medio y promete diecisiete y medio. Al redondear hacia abajo obtienes dos equipos A, valor catorce y dos unidades de capacidad libres. Al redondear hacia arriba consumes doce y violas el presupuesto.",
-      "Para resolver la versión entera, enumera primero las cantidades de A que caben. Con cero A puedes comprar tres B y obtener quince. Con un A quedan seis unidades, justo para dos B, y la combinación aporta diecisiete. Con dos A quedan dos unidades, insuficientes para B, y el valor se queda en catorce. Elegir siempre el artículo de mejor razón falla porque no considera el hueco que queda al final. La mejor compra entera es, por tanto, un A y dos B. Puedes justificar que acabaste al señalar los tres casos disjuntos para A y el hecho de que, para una cantidad fija de A, agregar un B que cabe siempre mejora el valor. Así la enumeración examina todo el dominio sin listar compras dominadas."
-    ],
+    introduccion: {
+      lead: "Cuando compras equipos completos, un punto continuo sirve como referencia. El plan final debe respetar los límites y contener solo cantidades enteras.",
+      sections: [
+        { title: "Unidades enteras y capacidad", paragraphs: [
+          "Si un modelo continuo recomienda dos equipos y medio, prueba las decisiones enteras vecinas contra todas las restricciones. Dos equipos podrían quedar por debajo de la cobertura y tres podrían superar el presupuesto. El gráfico ayuda a ver que una solución entera debe cumplir ambos requisitos antes de comparar costos.",
+          "Un taller compra unidades completas de dos equipos. Considera maximizar el valor del conjunto sin sobrepasar dos límites de capacidad. La diferencia con el problema continuo aparece cuando el gráfico propone una cantidad que no puede comprarse físicamente.",
+          "Llama ⟦x_1,x_2⟧ a los conteos enteros no negativos. El presupuesto de espacio deja ⟦2x_1+4x_2≤11⟧ y una condición de compatibilidad deja ⟦2x_1-2x_2≤1⟧. Cada punto de la cuadrícula representa una compra concreta.",
+          "En la segunda regla, el lado izquierdo siempre es par para variables enteras. Un número par menor o igual a uno también es menor o igual a cero. Por eso, en el modelo entero, esa condición equivale a ⟦x_1≤x_2⟧.",
+        ] },
+        { title: "Conteos posibles y valor objetivo", paragraphs: [
+          "Fija el segundo conteo y examina primero cero, luego uno y dos. Tres ya consume doce unidades de espacio por sí solo. Para cero solo cabe el origen; para uno cabe comprar como máximo un primer equipo; para dos cabe comprar como máximo uno por espacio.",
+          "Con objetivo ⟦Z=2x_1+5x_2⟧, los mejores valores en esos tres grupos son cero, siete y doce. En cada grupo aumenta el primer conteo hasta su máximo permitido, porque su aporte es positivo. Así certificas que ⟦(1,2)⟧ es óptimo entero.",
+          "En la relajación puedes elegir conteos fraccionarios. Sobre el eje vertical, el segundo equipo llega a 2,75 y aporta 13,75. Comprar tres violaría capacidad, mientras que bajar a dos da un plan válido de valor diez, inferior a doce.",
+          "Aquí la mejor solución continua queda en ese eje porque cada unidad de espacio invertida en el segundo equipo aporta más. En un modelo con otros coeficientes el óptimo relajado puede quedar en un cruce, pero sigue siendo una cota superior cuando maximizas.",
+        ] },
+        { title: "Qué aporta la relajación continua", paragraphs: [
+          "Prueba qué cambia si el primer equipo aporta seis. Repite las comparaciones por grupo y obtendrás cero, once y dieciséis. Antes de aceptar una solución calcula ambos lados de cada desigualdad usando enteros. Ese paso distingue un punto candidato de una compra realizable.",
+          "Prueba una variante con un solo presupuesto de diez. Un equipo A ocupa cuatro unidades y aporta siete, mientras que B ocupa tres y aporta cinco. Divide el aporte de cada equipo por su consumo para comparar qué pasaría si pudieras fraccionarlos. A produce siete cuartos por unidad de presupuesto y B cinco tercios. La primera razón es mayor. La solución continua compra dos equipos A y medio y promete diecisiete y medio. Al redondear hacia abajo obtienes dos equipos A, valor catorce y dos unidades de capacidad libres. Al redondear hacia arriba consumes doce y violas el presupuesto.",
+          "Para resolver la versión entera, enumera primero las cantidades de A que caben. Con cero A puedes comprar tres B y obtener quince. Con un A quedan seis unidades, justo para dos B, y la combinación aporta diecisiete. Con dos A quedan dos unidades, insuficientes para B, y el valor se queda en catorce. Elegir siempre el artículo de mejor razón falla porque no considera el hueco que queda al final. La mejor compra entera es, por tanto, un A y dos B. Puedes justificar que acabaste al señalar los tres casos disjuntos para A y el hecho de que, para una cantidad fija de A, agregar un B que cabe siempre mejora el valor. Así la enumeración examina todo el dominio sin listar compras dominadas.",
+        ] },
+      ],
+      summary: [
+        "Dominio: conteos enteros no negativos",
+        "Relajación: permite estudiar una cota",
+        "Decisión: comprueba cada candidato entero",
+      ],
+    },
     layoutMode: "grafico",
     preguntaInicial: {
       prompt: "¿Cuándo debemos exigir variables continuas, enteras o binarias, y por qué no basta redondear la solución del Simplex?",
@@ -284,20 +297,33 @@
   }
 
   PyBook.optLessonSpecs["opt-o4-2"] = {
-    introduccion: [
-      "Una variable binaria representa una decisión como abrir o cerrar. Usa su valor para conectar la decisión con lo que puede operar, por ejemplo fijando el flujo máximo en cero cuando una sede está cerrada.",
-      "Una restricción de activación vincula decisiones de tipos distintos. Si una estación tiene capacidad 30 y la variable de apertura vale cero, el flujo debe ser cero. Si vale uno, el flujo puede llegar hasta 30. Usar una cota que represente esa capacidad mantiene la relación interpretable.",
-      "Una empresa decide qué sedes abrir y cuánto tráfico atender en cada una. Abrir es una decisión de sí o no; el tráfico se puede repartir de forma continua. El objetivo es relacionar ambos tipos de decisión sin permitir que una sede cerrada procese datos.",
-      "Define ⟦y_A,y_B,y_C⟧ como binarias. Un uno indica sede abierta. Define ⟦x_A,x_B,x_C⟧ como cantidades no negativas de tráfico. Las capacidades físicas de las tres sedes son treinta, veinte y quince, respectivamente.",
-      "Si se permite abrir como máximo dos sedes, suma los indicadores y exige ⟦y_A+y_B+y_C≤2⟧. El lado izquierdo cuenta aperturas. Si exactamente dos deben abrir, cambia a igualdad, porque entonces los casos con una o cero ya no sirven.",
-      "Si A y B son excluyentes, exige ⟦y_A+y_B≤1⟧. La única combinación de esas dos variables que se elimina es abrir ambas. Si C necesita a A, formula ⟦y_C≤y_A⟧: al activar C el otro indicador debe valer uno.",
-      "Para que una sede cerrada no procese, escribe ⟦x_C≤15y_C⟧. Si C está cerrada, el máximo es cero y la no negatividad fija el tráfico en cero. Si está abierta, quince sigue siendo su límite físico. Repite el razonamiento para las otras sedes.",
-      "Si hay que cubrir cuarenta unidades, con A y C abiertas puedes enviar treinta y diez. Abrir solo A permite treinta. El par B y C no cumple la implicación y tampoco cubre cuarenta con sus capacidades. Puedes descartar planes usando reglas y capacidades antes de comparar costos.",
-      "Si abrir C cuesta ocho y atender cada unidad allí cuesta dos, su aporte al costo es ⟦8y_C+2x_C⟧. El costo fijo aparece si la sede se abre, incluso con tráfico cero. El costo variable crece con el servicio que efectivamente procesa.",
-      "Si la capacidad de C baja a nueve, el par A y C solo puede cubrir treinta y nueve. No uses una constante arbitraria como cien para esconder esta limitación: en esta formulación la constante representa una capacidad real, y el modelo debe reflejar su cambio.",
-      "Supón que puedes abrir una estación con capacidad nominal sesenta, pero que la demanda de la jornada nunca supera veintidós. Usar sesenta en la cota de activación respeta la física. Usar veintidós respeta tanto la física como el máximo que toda la red puede despachar. La segunda cota es válida y describe mejor el problema. Con un costo fijo de ciento veinte y veintidós unidades servidas, ensaya una apertura fraccionaria en la relajación. Con la primera cota basta pagar veintidós sesentavos del cargo fijo. Con la segunda debes activarla por completo para enviar las veintidós unidades por ella.",
-      "La diferencia importa al buscar soluciones difíciles. Una buena cota reduce lo optimista que resulta permitir aperturas parciales. Tampoco conviene inventar una cota de veinte solo para acelerar. Eso borraría el plan legítimo en que la estación cubre toda la jornada. Considera ahora un requerimiento de cinco unidades de tráfico mínimo cuando se abre. Escribe otra desigualdad donde el mismo indicador multiplica cinco, esta vez como límite inferior. Si el indicador es cero, ambas cotas obligan a flujo cero. Si vale uno, el flujo puede ir de cinco a veintidós. Las dos desigualdades implementan una condición de negocio precisa. Comprueba con los valores cero, cuatro, cinco y veintidós los bordes de cada estado antes de entregar el modelo."
-    ],
+    introduccion: {
+      lead: "Abrir una sede y decidir cuánto procesa son decisiones distintas. La capacidad debe quedar disponible solo cuando la sede abre.",
+      sections: [
+        { title: "Apertura y capacidad de sedes", paragraphs: [
+          "Una restricción de activación vincula decisiones de tipos distintos. Si una estación tiene capacidad 30 y la variable de apertura vale cero, el flujo debe ser cero. Si vale uno, el flujo puede llegar hasta 30. Usar una cota que represente esa capacidad mantiene la relación interpretable.",
+          "Una empresa decide qué sedes abrir y cuánto tráfico atender en cada una. Abrir es una decisión de sí o no; el tráfico se puede repartir de forma continua. El objetivo es relacionar ambos tipos de decisión sin permitir que una sede cerrada procese datos.",
+          "Define ⟦y_A,y_B,y_C⟧ como binarias. Un uno indica sede abierta. Define ⟦x_A,x_B,x_C⟧ como cantidades no negativas de tráfico. Las capacidades físicas de las tres sedes son treinta, veinte y quince, respectivamente.",
+          "Si se permite abrir como máximo dos sedes, suma los indicadores y exige ⟦y_A+y_B+y_C≤2⟧. El lado izquierdo cuenta aperturas. Si exactamente dos deben abrir, cambia a igualdad, porque entonces los casos con una o cero ya no sirven.",
+        ] },
+        { title: "Vincular el flujo a la apertura", paragraphs: [
+          "Si A y B son excluyentes, exige ⟦y_A+y_B≤1⟧. La única combinación de esas dos variables que se elimina es abrir ambas. Si C necesita a A, formula ⟦y_C≤y_A⟧: al activar C el otro indicador debe valer uno.",
+          "Para que una sede cerrada no procese, escribe ⟦x_C≤15y_C⟧. Si C está cerrada, el máximo es cero y la no negatividad fija el tráfico en cero. Si está abierta, quince sigue siendo su límite físico. Repite el razonamiento para las otras sedes.",
+          "Si hay que cubrir cuarenta unidades, con A y C abiertas puedes enviar treinta y diez. Abrir solo A permite treinta. El par B y C no cumple la implicación y tampoco cubre cuarenta con sus capacidades. Puedes descartar planes usando reglas y capacidades antes de comparar costos.",
+          "Si abrir C cuesta ocho y atender cada unidad allí cuesta dos, su aporte al costo es ⟦8y_C+2x_C⟧. El costo fijo aparece si la sede se abre, incluso con tráfico cero. El costo variable crece con el servicio que efectivamente procesa.",
+        ] },
+        { title: "Costos fijos y cambios de demanda", paragraphs: [
+          "Si la capacidad de C baja a nueve, el par A y C solo puede cubrir treinta y nueve. No uses una constante arbitraria como cien para esconder esta limitación: en esta formulación la constante representa una capacidad real, y el modelo debe reflejar su cambio.",
+          "Supón que puedes abrir una estación con capacidad nominal sesenta, pero que la demanda de la jornada nunca supera veintidós. Usar sesenta en la cota de activación respeta la física. Usar veintidós respeta tanto la física como el máximo que toda la red puede despachar. La segunda cota es válida y describe mejor el problema. Con un costo fijo de ciento veinte y veintidós unidades servidas, ensaya una apertura fraccionaria en la relajación. Con la primera cota basta pagar veintidós sesentavos del cargo fijo. Con la segunda debes activarla por completo para enviar las veintidós unidades por ella.",
+          "La diferencia importa al buscar soluciones difíciles. Una buena cota reduce lo optimista que resulta permitir aperturas parciales. Tampoco conviene inventar una cota de veinte solo para acelerar. Eso borraría el plan legítimo en que la estación cubre toda la jornada. Considera ahora un requerimiento de cinco unidades de tráfico mínimo cuando se abre. Escribe otra desigualdad donde el mismo indicador multiplica cinco, esta vez como límite inferior. Si el indicador es cero, ambas cotas obligan a flujo cero. Si vale uno, el flujo puede ir de cinco a veintidós. Las dos desigualdades implementan una condición de negocio precisa. Comprueba con los valores cero, cuatro, cinco y veintidós los bordes de cada estado antes de entregar el modelo.",
+        ] },
+      ],
+      summary: [
+        "Indicador: ⟦y_C∈{0,1}⟧",
+        "Activación: ⟦0≤x_C≤My_C⟧",
+        "Costo: suma cargo fijo y gasto por unidad",
+      ],
+    },
     layoutMode: "modelamiento",
     preguntaInicial: {
       prompt: "¿Cómo expresamos decisiones de selección, exclusión, implicación, activación y capacidad al abrir instalaciones?",
@@ -404,20 +430,33 @@
   }
 
   PyBook.optLessonSpecs["opt-o4-3"] = {
-    introduccion: [
-      "En un calendario debes comprobar cobertura y descanso al mismo tiempo. Define una variable por persona y turno, y formula cada regla sobre el conjunto de decisiones que afecta. Así podrás explicar por qué un turno concreto es válido.",
-      "En una planificación de turnos, la cobertura se comprueba sumando personas para un turno fijo. El descanso se comprueba siguiendo a una persona a través de varios turnos. Dibuja ambas lecturas en una tabla para saber qué índice se suma y cuál debe mantenerse fijo.",
-      "Un servicio debe asignar técnicos a tres turnos. Cada turno necesita cierta cantidad de personas, y nadie puede cubrir dos turnos consecutivos. Además, un técnico en formación solo trabaja durante un turno si hay un supervisor presente en ese mismo bloque.",
-      "Usa una variable binaria ⟦y_{i,t}⟧ por técnico y turno. Vale uno si se asigna esa persona. La demanda del turno es ⟦R_t⟧. Si permites refuerzo externo, define horas no negativas y aclara cómo se convierten en unidades de cobertura.",
-      "Para comprobar un turno, fija su índice y suma sobre las personas. Si se requieren dos técnicos, la suma de asignaciones debe ser al menos dos. Una igualdad prohibiría cobertura adicional; una desigualdad permite exceder la demanda cuando otras reglas lo justifican.",
-      "Para imponer descanso, fija a una persona y suma sus dos asignaciones consecutivas. La condición ⟦y_{i,t}+y_{i,t+1}≤1⟧ prohíbe trabajar ambos turnos. Aplícala a cada par consecutivo. No la uses entre primero y tercero si el turno intermedio ofrece descanso suficiente.",
-      "Para exigir supervisión, compara las dos variables con el mismo turno fijo. Escribe ⟦y_{jr,t}≤y_{sr,t}⟧. Cuando el técnico en formación trabaja, el supervisor también. La desigualdad deja al supervisor trabajar aunque el técnico en formación esté ausente.",
-      "Supón que Ana supervisa, Bruno está en formación y Carla trabaja autónomamente. Un plan de dos turnos que pone a Ana y Bruno en el primero y a Carla en el segundo cumple supervisión y descanso. Si el segundo necesita dos técnicos, falla cobertura.",
-      "Mover a Bruno al segundo no resuelve todo, porque Ana no puede repetir turno y Bruno se quedaría sin supervisor. Esto muestra por qué debes validar las restricciones juntas. Puedes introducir un cuarto técnico habilitado o habilitar un refuerzo que cuente según el contrato.",
-      "Si el refuerzo se cobra por hora, suma las horas multiplicadas por su tarifa junto con los costos de asignación. Antes de sumar personas y horas en una misma restricción, convierte a una unidad común, por ejemplo equivalentes de turno de una duración definida.",
-      "Construye una variante con dos personas y tres turnos. Cada turno necesita una persona. Si Ana toma el primero, la regla de descanso impide asignarle el segundo. Bruno debe cubrir el segundo, y por ese mismo motivo no puede tomar el tercero. La rotación obliga a devolver el tercero a Ana. Cambiar quién empieza produce la única otra rotación. Para reproducir ese argumento con variables binarias, suma las dos asignaciones por turno y exige que den uno. Por cada persona, suma sus asignaciones de cada pareja consecutiva y fija un máximo de uno. Si un término ya vale uno, la desigualdad empuja el otro a cero.",
-      "Agrega una regla contractual según la cual cada persona puede cubrir como máximo un turno durante el día. Las dos rotaciones dejan de servir. Al sumar los límites individuales descubres que como máximo se cubren dos turnos, y al sumar las tres coberturas encuentras que deben hacerse tres. Esto certifica la inviabilidad sin importar el orden de búsqueda. Al incorporar una tercera persona, vuelve a existir un plan al asignar una persona distinta por turno. Si el tercer turno exige una acreditación, deja en cero las variables de quienes carecen de ella. Anota por separado qué condición responde al descanso, cuál al contrato y cuál a la acreditación. Una corrección operativa puede modificar una sola de esas reglas."
-    ],
+    introduccion: {
+      lead: "La misma tabla se lee por columnas para revisar cobertura y por filas para revisar el descanso de cada técnico.",
+      sections: [
+        { title: "Técnicos, turnos y cobertura", paragraphs: [
+          "En una planificación de turnos, la cobertura se comprueba sumando personas para un turno fijo. El descanso se comprueba siguiendo a una persona a través de varios turnos. Dibuja ambas lecturas en una tabla para saber qué índice se suma y cuál debe mantenerse fijo.",
+          "Un servicio debe asignar técnicos a tres turnos. Cada turno necesita cierta cantidad de personas, y nadie puede cubrir dos turnos consecutivos. Además, un técnico en formación solo trabaja durante un turno si hay un supervisor presente en ese mismo bloque.",
+          "Usa una variable binaria ⟦y_{i,t}⟧ por técnico y turno. Vale uno si se asigna esa persona. La demanda del turno es ⟦R_t⟧. Si permites refuerzo externo, define horas no negativas y aclara cómo se convierten en unidades de cobertura.",
+          "Para comprobar un turno, fija su índice y suma sobre las personas. Si se requieren dos técnicos, la suma de asignaciones debe ser al menos dos. Una igualdad prohibiría cobertura adicional; una desigualdad permite exceder la demanda cuando otras reglas lo justifican.",
+        ] },
+        { title: "Descanso y supervisión", paragraphs: [
+          "Para imponer descanso, fija a una persona y suma sus dos asignaciones consecutivas. La condición ⟦y_{i,t}+y_{i,t+1}≤1⟧ prohíbe trabajar ambos turnos. Aplícala a cada par consecutivo. No la uses entre primero y tercero si el turno intermedio ofrece descanso suficiente.",
+          "Para exigir supervisión, compara las dos variables con el mismo turno fijo. Escribe ⟦y_{jr,t}≤y_{sr,t}⟧. Cuando el técnico en formación trabaja, el supervisor también. La desigualdad deja al supervisor trabajar aunque el técnico en formación esté ausente.",
+          "Supón que Ana supervisa, Bruno está en formación y Carla trabaja autónomamente. Un plan de dos turnos que pone a Ana y Bruno en el primero y a Carla en el segundo cumple supervisión y descanso. Si el segundo necesita dos técnicos, falla cobertura.",
+          "Mover a Bruno al segundo no resuelve todo, porque Ana no puede repetir turno y Bruno se quedaría sin supervisor. Esto muestra por qué debes validar las restricciones juntas. Puedes introducir un cuarto técnico habilitado o habilitar un refuerzo que cuente según el contrato.",
+        ] },
+        { title: "Cambios de horario y costo", paragraphs: [
+          "Si el refuerzo se cobra por hora, suma las horas multiplicadas por su tarifa junto con los costos de asignación. Antes de sumar personas y horas en una misma restricción, convierte a una unidad común, por ejemplo equivalentes de turno de una duración definida.",
+          "Construye una variante con dos personas y tres turnos. Cada turno necesita una persona. Si Ana toma el primero, la regla de descanso impide asignarle el segundo. Bruno debe cubrir el segundo, y por ese mismo motivo no puede tomar el tercero. La rotación obliga a devolver el tercero a Ana. Cambiar quién empieza produce la única otra rotación. Para reproducir ese argumento con variables binarias, suma las dos asignaciones por turno y exige que den uno. Por cada persona, suma sus asignaciones de cada pareja consecutiva y fija un máximo de uno. Si un término ya vale uno, la desigualdad empuja el otro a cero.",
+          "Agrega una regla contractual según la cual cada persona puede cubrir como máximo un turno durante el día. Las dos rotaciones dejan de servir. Al sumar los límites individuales descubres que como máximo se cubren dos turnos, y al sumar las tres coberturas encuentras que deben hacerse tres. Esto certifica la inviabilidad sin importar el orden de búsqueda. Al incorporar una tercera persona, vuelve a existir un plan al asignar una persona distinta por turno. Si el tercer turno exige una acreditación, deja en cero las variables de quienes carecen de ella. Anota por separado qué condición responde al descanso, cuál al contrato y cuál a la acreditación. Una corrección operativa puede modificar una sola de esas reglas.",
+        ] },
+      ],
+      summary: [
+        "Columna: personas asignadas al turno",
+        "Fila: turnos de cada persona",
+        "Enlace: un técnico en formación requiere supervisión",
+      ],
+    },
     layoutMode: "modelamiento",
     preguntaInicial: {
       prompt: "¿Cómo combinamos variables binarias de turno y horas extra continuas en un modelo de asignación de personal?",

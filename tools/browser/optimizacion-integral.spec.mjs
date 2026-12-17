@@ -206,6 +206,8 @@ test("Cada clase de Optimización incluye una introducción desarrollada y un ci
       await expect(page.getByRole("heading", { name: "Problema nuevo sin pistas" })).toBeVisible();
       await expect(page.locator('[data-opt-section="problemaTransferencia"] details[open]')).toHaveCount(0);
     }
+    await expect(introduction.locator(".opt-intro-reading h3").first()).toBeVisible();
+    await expect(introduction.locator(".opt-intro-map dd")).toHaveCount(3);
     const paragraphs = await introduction.locator("p").allInnerTexts();
     expect(paragraphs.join(" ").trim().split(/\s+/).length, id).toBeGreaterThanOrEqual(600);
     const summary = page.locator(".opt-block-resumen");
@@ -453,4 +455,26 @@ test("El glosario se abre desde una clase y distingue Python de MathML", async (
   await expect(page.locator("code[data-opt-python] math")).toHaveCount(0);
   await page.getByRole("link", { name: "Ver en O10-1" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toContainText("O10-1");
+});
+
+
+test("El esquema de semiplano se lee completo y el widget se alinea a ambos anchos", async ({ page }) => {
+  await page.goto("/#opt-o0-2");
+  const intro = page.getByRole("region", { name: "Introducción" });
+  const diagram = intro.getByRole("img", { name: /Región factible triangular/ });
+  await expect.poll(() => diagram.evaluate((image) => image.naturalWidth)).toBe(270);
+  const gate = page.locator('[data-opt-prediction="opt-o0-2-anim"]');
+  await gate.getByRole("textbox", { name: "Mi predicción" }).fill("El origen es factible.");
+  await gate.getByRole("button", { name: "Observar" }).click();
+  const mount = gate.locator("#opt-o0-2-anim");
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 850 });
+    await expect(mount).toBeVisible();
+    const [gateBox, mountBox, introBox] = await Promise.all([
+      gate.boundingBox(), mount.boundingBox(), intro.boundingBox(),
+    ]);
+    expect(Math.abs(gateBox.width - mountBox.width)).toBeLessThan(2);
+    expect(introBox.x + introBox.width).toBeLessThanOrEqual(width);
+    await expect(diagram).toBeVisible();
+  }
 });

@@ -403,20 +403,33 @@
 
   PyBook.optLessonSpecs["opt-o2-1"] = {
     lessonPilot: {"motivation": "Enlace compartido: dos flujos generan 4 y 3 unidades de valor por Mbps. ¿Qué mezcla conviene dentro de dos límites de capacidad?", "error": "El modelo no obliga a consumir cada recurso; una igualdad impuesta sin justificación descartaría planes factibles.", "recap": ["Escribe las dos fronteras", "Selecciona el lado factible con un punto de prueba", "Comprueba cada intersección en todas las cotas", "Evalúa Z en los vértices", "Interpreta las holguras del ganador"], "ticket": [["¿Cuál es el cruce de las dos fronteras?", "(3,2)."], ["¿Qué consumo debe calcularse antes de aceptar (4,1)?", "2(4)+1=9, superior a 8."], ["¿Cuál es la holgura de la segunda fila en (4,0)?", "Una unidad."]]},
-    introduccion: [
-      "Cada restricción dibuja una frontera y conserva un lado del plano. Superponer las restricciones deja la región factible. Al mover una recta que representa un valor constante del objetivo verás qué vértices pueden ser óptimos.",
-      "Si una máquina puede atender hasta ocho trabajos y otra hasta diez, cada capacidad corta las opciones posibles. Halla los puntos donde dos límites se vuelven exactos al mismo tiempo y sustituye esos puntos en las demás restricciones. Así descartas intersecciones que quedan fuera de la región antes de comparar la función objetivo.",
-      "Un taller vende dos productos con aportes de sesenta y cincuenta por unidad. La energía disponible es dieciséis y la refrigeración, catorce. Cada producto consume ambos recursos a ritmos distintos. Vamos a encontrar un plan continuo que maximice el aporte.",
-      "Llama ⟦x_1⟧ y ⟦x_2⟧ a las cantidades. El primero necesita dos unidades de energía y una de refrigeración; el segundo, una de energía y dos de refrigeración. Cada fila debe sumar el consumo del mismo recurso en ambos productos.",
-      "Salen las restricciones ⟦2x_1+x_2≤16⟧ y ⟦x_1+2x_2≤14⟧. El símbolo de menor o igual sale de que podemos dejar capacidad sin usar. Agrega no negatividad y trata cada igualdad asociada como una frontera.",
-      "Los cortes sobre el eje horizontal están en ocho y catorce. El primero restringe más, así que el vértice sobre ese eje es ⟦(8,0)⟧. En el eje vertical los cortes están en dieciséis y siete. Conserva ⟦(0,7)⟧.",
-      "En el cruce de las dos fronteras, usa ⟦x_2=16-2x_1⟧ en la segunda. Obtienes ⟦32-3x_1=14⟧, es decir seis para el primer producto y cuatro para el segundo. Sustituye y comprueba que los dos consumos coinciden con las capacidades.",
-      "La función objetivo sale de sumar los aportes por producto: ⟦Z=60x_1+50x_2⟧. Evalúa origen, vértices sobre los ejes y cruce: cero, cuatrocientos ochenta, trescientos cincuenta y quinientos sesenta. El mejor es el cruce.",
-      "Si trazas rectas de nivel con distintos valores de Z, son paralelas. Moverlas hacia aportes mayores hasta el último contacto con la región reproduce la comparación de vértices. En un polígono acotado, una función lineal alcanza algún óptimo en un vértice.",
-      "Si agregas ⟦x_1≤10⟧, no cambia el polígono porque la primera restricción y la no negatividad ya implican ⟦x_1≤8⟧. En cambio, un tope de cinco corta el cruce y crea vértices nuevos. Recalcula las intersecciones antes de evaluar el objetivo.",
-      "Imagina que surge un pedido mínimo de tres unidades del segundo producto. Conserva el consumo y cambia solo el dominio. Dibuja una recta horizontal a la altura de tres. Te quedas arriba de esa línea porque fabricar cuatro satisface el pedido y fabricar dos no. En el borde del pedido, sustituye tres en la restricción energética y resuelve para el primer producto. La energía que queda es trece, suficiente para seis unidades y media. Haz lo mismo con refrigeración. Quedan ocho unidades de ese recurso, suficientes para ocho productos del primer tipo. De las dos cotas manda seis y media. Eso te da un vértice nuevo, que aparece por el cruce con la energía.",
-      "Calcula su aporte como sesenta por seis y media, más cincuenta por tres. Obtienes quinientos cuarenta, inferior al aporte de quinientos sesenta en el cruce original. Ese plan original fabrica cuatro del segundo y cumple el mínimo, así que sigue siendo óptimo. Si el pedido mínimo sube a cinco, el cruce original queda fuera. Con cinco del segundo, refrigeración deja cuatro para el primero, mientras que energía deja cinco unidades y media. Queda el plan de cuatro y cinco, con aporte cuatrocientos noventa. Al subir todavía más en el borde de refrigeración, cada unidad adicional del segundo obliga a quitar dos del primero, perdiendo ciento veinte para ganar cincuenta. Ese intercambio explica por qué conviene detenerse justo en el nuevo mínimo."
-    ],
+    introduccion: {
+      lead: "Cada disponibilidad recorta el conjunto de planes. Las rectas de nivel permiten ver en qué vértice la ganancia llega más lejos.",
+      sections: [
+        { title: "Consumos y restricciones", paragraphs: [
+          "Si una máquina puede atender hasta ocho trabajos y otra hasta diez, cada capacidad corta las opciones posibles. Halla los puntos donde dos límites se vuelven exactos al mismo tiempo y sustituye esos puntos en las demás restricciones. Así descartas intersecciones que quedan fuera de la región antes de comparar la función objetivo.",
+          "Un taller vende dos productos con aportes de sesenta y cincuenta por unidad. La energía disponible es dieciséis y la refrigeración, catorce. Cada producto consume ambos recursos a ritmos distintos. Vamos a encontrar un plan continuo que maximice el aporte.",
+          "Llama ⟦x_1⟧ y ⟦x_2⟧ a las cantidades. El primero necesita dos unidades de energía y una de refrigeración; el segundo, una de energía y dos de refrigeración. Cada fila debe sumar el consumo del mismo recurso en ambos productos.",
+          "Salen las restricciones ⟦2x_1+x_2≤16⟧ y ⟦x_1+2x_2≤14⟧. El símbolo de menor o igual sale de que podemos dejar capacidad sin usar. Agrega no negatividad y trata cada igualdad asociada como una frontera.",
+        ] },
+        { title: "Los vértices del polígono", paragraphs: [
+          "Los cortes sobre el eje horizontal están en ocho y catorce. El primero restringe más, así que el vértice sobre ese eje es ⟦(8,0)⟧. En el eje vertical los cortes están en dieciséis y siete. Conserva ⟦(0,7)⟧.",
+          "En el cruce de las dos fronteras, usa ⟦x_2=16-2x_1⟧ en la segunda. Obtienes ⟦32-3x_1=14⟧, es decir seis para el primer producto y cuatro para el segundo. Sustituye y comprueba que los dos consumos coinciden con las capacidades.",
+          "La función objetivo sale de sumar los aportes por producto: ⟦Z=60x_1+50x_2⟧. Evalúa origen, vértices sobre los ejes y cruce: cero, cuatrocientos ochenta, trescientos cincuenta y quinientos sesenta. El mejor es el cruce.",
+          "Si trazas rectas de nivel con distintos valores de Z, son paralelas. Moverlas hacia aportes mayores hasta el último contacto con la región reproduce la comparación de vértices. En un polígono acotado, una función lineal alcanza algún óptimo en un vértice.",
+        ] },
+        { title: "Rectas de nivel y ganancia", paragraphs: [
+          "Si agregas ⟦x_1≤10⟧, no cambia el polígono porque la primera restricción y la no negatividad ya implican ⟦x_1≤8⟧. En cambio, un tope de cinco corta el cruce y crea vértices nuevos. Recalcula las intersecciones antes de evaluar el objetivo.",
+          "Imagina que surge un pedido mínimo de tres unidades del segundo producto. Conserva el consumo y cambia solo el dominio. Dibuja una recta horizontal a la altura de tres. Te quedas arriba de esa línea porque fabricar cuatro satisface el pedido y fabricar dos no. En el borde del pedido, sustituye tres en la restricción energética y resuelve para el primer producto. La energía que queda es trece, suficiente para seis unidades y media. Haz lo mismo con refrigeración. Quedan ocho unidades de ese recurso, suficientes para ocho productos del primer tipo. De las dos cotas manda seis y media. Eso te da un vértice nuevo, que aparece por el cruce con la energía.",
+          "Calcula su aporte como sesenta por seis y media, más cincuenta por tres. Obtienes quinientos cuarenta, inferior al aporte de quinientos sesenta en el cruce original. Ese plan original fabrica cuatro del segundo y cumple el mínimo, así que sigue siendo óptimo. Si el pedido mínimo sube a cinco, el cruce original queda fuera. Con cinco del segundo, refrigeración deja cuatro para el primero, mientras que energía deja cinco unidades y media. Queda el plan de cuatro y cinco, con aporte cuatrocientos noventa. Al subir todavía más en el borde de refrigeración, cada unidad adicional del segundo obliga a quitar dos del primero, perdiendo ciento veinte para ganar cincuenta. Ese intercambio explica por qué conviene detenerse justo en el nuevo mínimo.",
+        ] },
+      ],
+      summary: [
+        "Capacidades: energía 16 y refrigeración 14",
+        "Vértice común: ⟦(6,4)⟧",
+        "Ganancia máxima: ⟦Z=560⟧",
+      ],
+    },
     layoutMode: "grafico",
     preguntaInicial: {
       prompt: "¿Cómo encontramos gráficamente el plan óptimo de servidores de inferencia (x1) y entrenamiento (x2) y qué nos dice la holgura de cada restricción?",
@@ -626,20 +639,33 @@
 
   PyBook.optLessonSpecs["opt-o2-2"] = {
     lessonPilot: {"motivation": "En una red de emergencia, dos combinaciones de tráfico alcanzan el mismo rendimiento. ¿Cuándo es válido cualquier reparto entre ellas?", "error": "Tener dos puntos factibles con mismo objetivo no basta para declarar óptimos múltiples; ese valor tiene que ser el mejor.", "recap": ["Distingue región y objetivo", "Comprueba factibilidad antes de optimizar", "Ubica el último nivel objetivo", "Si coinciden nivel y arista, hay empate", "Una cota mal orientada cambia el problema"], "ticket": [["¿Puede una región no acotada tener mínimo finito?", "Sí, si el costo está acotado inferiormente y se alcanza."], ["¿Podemos conservar x_1+x_2<=6 y exigir x_1+x_2>=7?", "No, ambas cotas son incompatibles."], ["¿El origen es óptimo en max Z=2x_1+x_2 del ejemplo?", "No. (4,2) da 10."]]},
-    introduccion: [
-      "Un gráfico puede mostrar una esquina óptima, una arista completa de óptimos o una región vacía. Si la región se prolonga, sigue la dirección en la que el objetivo mejora para saber si existe un valor óptimo finito.",
-      "Si el objetivo es constante a lo largo de una arista que toca la última recta de nivel factible, los dos extremos y todo punto intermedio tienen el mismo valor. En cambio, si las restricciones se contradicen, no queda ningún punto que puedas evaluar. Dibujar las fronteras te permite distinguir esas situaciones a partir de lo que ves.",
-      "Un equipo recibe solicitudes de dos tipos. La capacidad permite resolver como máximo cuatro en total. Ambos tipos cuentan como una solicitud completada, así que una primera meta es maximizar el número total. Usa el mismo dibujo para estudiar cuatro diagnósticos diferentes.",
-      "Llama ⟦x_1,x_2⟧ a las cantidades no negativas, tratadas como continuas para analizar el gráfico. La capacidad es ⟦x_1+x_2≤4⟧. Si quisieras contar expedientes indivisibles en una aplicación real, tendrías que añadir el requisito entero.",
-      "Traza la frontera con cortes en cuatro sobre ambos ejes. El origen cumple, de manera que conservas un triángulo cuyos vértices son origen, ⟦(4,0)⟧ y ⟦(0,4)⟧. Todos los puntos interiores representan capacidad sobrante.",
-      "Maximiza ⟦Z=x_1+x_2⟧. La propia restricción dice que el valor no puede superar cuatro. Ambos extremos de la arista lo alcanzan y cualquier mezcla sobre esa arista mantiene la suma. Tenemos infinitos óptimos en el modelo continuo.",
-      "Si las solicitudes del primero valen el doble, usa ⟦Z=2x_1+x_2⟧. Los tres vértices dan cero, ocho y cuatro. En la arista, sustituir ⟦x_2=4-x_1⟧ deja ⟦Z=4+x_1⟧. El valor crece hasta el extremo horizontal, que ahora es óptimo único.",
-      "Si añades una obligación de resolver al menos cinco, ninguna decisión satisface ambas reglas. El sistema queda infactible: requerir que la misma suma sea menor o igual a cuatro y mayor o igual a cinco es contradictorio.",
-      "Si eliminas el tope, el origen vuelve a ser factible. Al elegir ⟦(t,0)⟧ para cualquier ⟦t≥0⟧, el objetivo crece sin límite. El diagnóstico de no acotación exige mostrar tanto una sucesión de soluciones factibles como una mejora indefinida.",
-      "Practica con ⟦x_1+x_2≤4⟧ y la meta de minimizar esa suma. La misma recta de nivel sigue paralela a la arista, pero el único óptimo es el origen. Por eso debes comprobar cuál frontera toca el objetivo en la dirección correcta.",
-      "También puedes diagnosticar un pedido imposible sin dibujar. Si se exigen tres solicitudes de cada tipo, al sumar los dos mínimos obtienes que la cantidad total debe ser al menos seis. A la vez, el límite exige como máximo cuatro. Ningún par de números satisface ambas afirmaciones. Haz explícita esa contradicción antes de intentar maximizar. Si el mínimo es dos de cada tipo, toda la capacidad queda comprometida. La suma de ambos mínimos coincide con el tope y cualquier aumento de una de las cantidades obligaría a romper otra condición. La región se reduce a un único punto.",
-      "Considera ahora una capacidad de cuatro con los mismos dos tipos y un nuevo requisito de calidad. Al menos la mitad de lo atendido debe ser del primero. Habla de la mitad del total efectivamente completado, así que duplica la cantidad del primero y compárala con la suma de las dos. Al restar una copia del primero a ambos lados, queda que el primero debe ser al menos tan grande como el segundo. Sobre el segmento óptimo del caso original, los extremos permitidos son dos de cada tipo y cuatro del primero con cero del segundo. Si las cantidades cuentan casos completos, también cabe tres y uno. Una política de desempate podría privilegiar a la cola del segundo tipo y escoger dos y dos. La puntuación sigue siendo cuatro porque el objetivo cuenta ambos tipos del mismo modo."
-    ],
+    introduccion: {
+      lead: "La forma de la región y la dirección del objetivo determinan si hay una única solución, varias o ninguna que pueda llamarse óptima.",
+      sections: [
+        { title: "Una misma región, distintos objetivos", paragraphs: [
+          "Si el objetivo es constante a lo largo de una arista que toca la última recta de nivel factible, los dos extremos y todo punto intermedio tienen el mismo valor. En cambio, si las restricciones se contradicen, no queda ningún punto que puedas evaluar. Dibujar las fronteras te permite distinguir esas situaciones a partir de lo que ves.",
+          "Un equipo recibe solicitudes de dos tipos. La capacidad permite resolver como máximo cuatro en total. Ambos tipos cuentan como una solicitud completada, así que una primera meta es maximizar el número total. Usa el mismo dibujo para estudiar cuatro diagnósticos diferentes.",
+          "Llama ⟦x_1,x_2⟧ a las cantidades no negativas, tratadas como continuas para analizar el gráfico. La capacidad es ⟦x_1+x_2≤4⟧. Si quisieras contar expedientes indivisibles en una aplicación real, tendrías que añadir el requisito entero.",
+          "Traza la frontera con cortes en cuatro sobre ambos ejes. El origen cumple, de manera que conservas un triángulo cuyos vértices son origen, ⟦(4,0)⟧ y ⟦(0,4)⟧. Todos los puntos interiores representan capacidad sobrante.",
+        ] },
+        { title: "Aristas y esquinas óptimas", paragraphs: [
+          "Maximiza ⟦Z=x_1+x_2⟧. La propia restricción dice que el valor no puede superar cuatro. Ambos extremos de la arista lo alcanzan y cualquier mezcla sobre esa arista mantiene la suma. Tenemos infinitos óptimos en el modelo continuo.",
+          "Si las solicitudes del primero valen el doble, usa ⟦Z=2x_1+x_2⟧. Los tres vértices dan cero, ocho y cuatro. En la arista, sustituir ⟦x_2=4-x_1⟧ deja ⟦Z=4+x_1⟧. El valor crece hasta el extremo horizontal, que ahora es óptimo único.",
+          "Si añades una obligación de resolver al menos cinco, ninguna decisión satisface ambas reglas. El sistema queda infactible: requerir que la misma suma sea menor o igual a cuatro y mayor o igual a cinco es contradictorio.",
+          "Si eliminas el tope, el origen vuelve a ser factible. Al elegir ⟦(t,0)⟧ para cualquier ⟦t≥0⟧, el objetivo crece sin límite. El diagnóstico de no acotación exige mostrar tanto una sucesión de soluciones factibles como una mejora indefinida.",
+        ] },
+        { title: "Modelos inviables y no acotados", paragraphs: [
+          "Practica con ⟦x_1+x_2≤4⟧ y la meta de minimizar esa suma. La misma recta de nivel sigue paralela a la arista, pero el único óptimo es el origen. Por eso debes comprobar cuál frontera toca el objetivo en la dirección correcta.",
+          "También puedes diagnosticar un pedido imposible sin dibujar. Si se exigen tres solicitudes de cada tipo, al sumar los dos mínimos obtienes que la cantidad total debe ser al menos seis. A la vez, el límite exige como máximo cuatro. Ningún par de números satisface ambas afirmaciones. Haz explícita esa contradicción antes de intentar maximizar. Si el mínimo es dos de cada tipo, toda la capacidad queda comprometida. La suma de ambos mínimos coincide con el tope y cualquier aumento de una de las cantidades obligaría a romper otra condición. La región se reduce a un único punto.",
+          "Considera ahora una capacidad de cuatro con los mismos dos tipos y un nuevo requisito de calidad. Al menos la mitad de lo atendido debe ser del primero. Habla de la mitad del total efectivamente completado, así que duplica la cantidad del primero y compárala con la suma de las dos. Al restar una copia del primero a ambos lados, queda que el primero debe ser al menos tan grande como el segundo. Sobre el segmento óptimo del caso original, los extremos permitidos son dos de cada tipo y cuatro del primero con cero del segundo. Si las cantidades cuentan casos completos, también cabe tres y uno. Una política de desempate podría privilegiar a la cola del segundo tipo y escoger dos y dos. La puntuación sigue siendo cuatro porque el objetivo cuenta ambos tipos del mismo modo.",
+        ] },
+      ],
+      summary: [
+        "Arista óptima: empate en el último nivel",
+        "Reglas incompatibles: región vacía",
+        "Mejora ilimitada: falta un óptimo finito",
+      ],
+    },
     layoutMode: "grafico",
     preguntaInicial: {
       prompt: "¿Qué ocurre geométricamente cuando un modelo PL no tiene un único vértice óptimo?",
@@ -783,20 +809,33 @@
 
   PyBook.optLessonSpecs["opt-o2-3"] = {
     lessonPilot: {"motivation": "Dos enlaces deben entregar al menos 5 Mbps en conjunto. Sin tope de capacidad en el modelo, ¿puede certificarse el plan más barato?", "error": "La región es no acotada. Para decidir sobre el óptimo hay que observar si el objetivo mejora al recorrer una dirección factible.", "recap": ["Escribe la cobertura como cota inferior", "Separa el costo mínimo por unidad", "Prueba una cota para todos los planes", "Exhibe un punto que la alcance", "Verifica el sentido si cambias a maximización"], "ticket": [["¿Qué vale el mínimo si la demanda sube a seis?", "18 en (0,6)."], ["¿Maximizar el mismo objetivo tiene óptimo?", "No. Aumentar x_2 conserva factibilidad y mejora sin límite."], ["¿Qué fila recibe linprog para la cobertura?", "-x_1-x_2<=-5."]]},
-    introduccion: [
-      "Dos funciones objetivo sobre el mismo conjunto de puntos pueden tener comportamientos distintos. Compara lo que pasa al avanzar por una dirección que permanece factible y observa cuándo alejarte deja de ser conveniente.",
-      "Piensa en una exigencia de producción mínima sin cota superior. Es posible producir indefinidamente. Si cada unidad aumenta el costo y tu objetivo es minimizarlo, producir más de lo necesario puede empeorar la decisión. Repite el razonamiento si el objetivo fuera maximizar ingresos y pregunta si existe una dirección en la que puedes aumentar el valor sin límites.",
-      "Un servicio debe cubrir requisitos mínimos con dos recursos intercambiables. El primero cuesta treinta por unidad y el segundo cincuenta. Se puede adquirir más de lo mínimo, así que la región se extiende, pero debemos averiguar si existe un costo menor alcanzable.",
-      "Sean ⟦x_1,x_2⟧ cantidades no negativas. El primer requisito cuenta ambas por igual y exige seis unidades. El segundo cuenta una vez la primera y tres veces la segunda, con un mínimo de doce.",
-      "Escribe ⟦x_1+x_2≥6⟧ y ⟦x_1+3x_2≥12⟧. El origen viola ambas. Conserva el lado de cada frontera que mira hacia cantidades mayores. Incrementar simultáneamente las cantidades mantiene la factibilidad una vez que partiste de un punto factible.",
-      "Calcula los vértices del borde inferior. Sobre el eje horizontal debes llegar a doce; sobre el vertical debes llegar a seis. En el cruce, resta las igualdades: ⟦2x_2=6⟧. Quedan tres unidades de cada recurso.",
-      "Evalúa ⟦Z=30x_1+50x_2⟧ en ⟦(12,0)⟧, ⟦(0,6)⟧ y ⟦(3,3)⟧. Obtienes trescientos sesenta, trescientos y doscientos cuarenta. Reducir un recurso hasta alcanzar un borde nunca aumenta el costo, porque ambas tarifas son positivas.",
-      "También puedes certificar el mínimo directamente. Multiplica el primer requisito por veinte y el segundo por diez. Al sumarlos recuperas exactamente los coeficientes del objetivo, treinta y cincuenta. El lado derecho da ⟦20·6+10·12=240⟧ para todo plan factible.",
-      "La misma región con objetivo de maximizar el costo sería no acotada: parte de ⟦(12,0)⟧ y sigue aumentando el primer recurso. Las dos restricciones continúan cumpliéndose y el objetivo crece treinta por cada unidad adicional.",
-      "Cambia la tarifa del segundo recurso a noventa. El plan del cruce y el del eje horizontal cuestan ambos trescientos sesenta. Como el objetivo es treinta veces el segundo requisito, el segmento factible que agota ese requisito ahora contiene óptimos alternativos.",
-      "Para comprobar qué significa un precio marginal, modifica los requisitos sin cambiar las tarifas. Sube de seis a siete el primero y deja en doce el segundo. Resta ambas igualdades para calcular el cruce. El segundo recurso queda en dos unidades y media y el primero en cuatro y media. Su costo es ciento treinta y cinco más ciento veinticinco, que suman doscientos sesenta. La diferencia de veinte coincide exactamente con el multiplicador de la primera fila. Ese número aparece porque la combinación de ambos requisitos sigue reproduciendo la función de costo. Como el nuevo plan satisface las igualdades y alcanza la cota, certifica el resultado completo.",
-      "Lleva ahora el primer requisito a trece. Cumplirlo con trece unidades del primer recurso cuesta trescientos noventa y también cubre el segundo requisito. Si intentas que ambos límites sean igualdades, al restar las ecuaciones resulta una cantidad negativa del segundo recurso. El cruce ya no es factible. Puedes obtener una nueva cota multiplicando solo la primera fila por treinta. Cada unidad del primer recurso tiene exactamente ese costo y cada unidad del segundo cuesta más. Todo plan cuesta por lo menos treinta veces trece, que es lo que alcanza el candidato. Desde ese punto, un aumento pequeño del primer requisito cuesta treinta por unidad adicional. El precio marginal cambió porque cambió la condición que determina lo óptimo. Anota expresamente qué límites están activos cada vez que compares escenarios de demanda."
-    ],
+    introduccion: {
+      lead: "Una región que se extiende indefinidamente puede tener costo mínimo. Busca el borde que satisface los requisitos con el menor gasto.",
+      sections: [
+        { title: "Requisitos mínimos y tarifas", paragraphs: [
+          "Piensa en una exigencia de producción mínima sin cota superior. Es posible producir indefinidamente. Si cada unidad aumenta el costo y tu objetivo es minimizarlo, producir más de lo necesario puede empeorar la decisión. Repite el razonamiento si el objetivo fuera maximizar ingresos y pregunta si existe una dirección en la que puedes aumentar el valor sin límites.",
+          "Un servicio debe cubrir requisitos mínimos con dos recursos intercambiables. El primero cuesta treinta por unidad y el segundo cincuenta. Se puede adquirir más de lo mínimo, así que la región se extiende, pero debemos averiguar si existe un costo menor alcanzable.",
+          "Sean ⟦x_1,x_2⟧ cantidades no negativas. El primer requisito cuenta ambas por igual y exige seis unidades. El segundo cuenta una vez la primera y tres veces la segunda, con un mínimo de doce.",
+          "Escribe ⟦x_1+x_2≥6⟧ y ⟦x_1+3x_2≥12⟧. El origen viola ambas. Conserva el lado de cada frontera que mira hacia cantidades mayores. Incrementar simultáneamente las cantidades mantiene la factibilidad una vez que partiste de un punto factible.",
+        ] },
+        { title: "El borde donde cuesta menos", paragraphs: [
+          "Calcula los vértices del borde inferior. Sobre el eje horizontal debes llegar a doce; sobre el vertical debes llegar a seis. En el cruce, resta las igualdades: ⟦2x_2=6⟧. Quedan tres unidades de cada recurso.",
+          "Evalúa ⟦Z=30x_1+50x_2⟧ en ⟦(12,0)⟧, ⟦(0,6)⟧ y ⟦(3,3)⟧. Obtienes trescientos sesenta, trescientos y doscientos cuarenta. Reducir un recurso hasta alcanzar un borde nunca aumenta el costo, porque ambas tarifas son positivas.",
+          "También puedes certificar el mínimo directamente. Multiplica el primer requisito por veinte y el segundo por diez. Al sumarlos recuperas exactamente los coeficientes del objetivo, treinta y cincuenta. El lado derecho da ⟦20·6+10·12=240⟧ para todo plan factible.",
+          "La misma región con objetivo de maximizar el costo sería no acotada: parte de ⟦(12,0)⟧ y sigue aumentando el primer recurso. Las dos restricciones continúan cumpliéndose y el objetivo crece treinta por cada unidad adicional.",
+        ] },
+        { title: "Certificados y cambios de tarifa", paragraphs: [
+          "Cambia la tarifa del segundo recurso a noventa. El plan del cruce y el del eje horizontal cuestan ambos trescientos sesenta. Como el objetivo es treinta veces el segundo requisito, el segmento factible que agota ese requisito ahora contiene óptimos alternativos.",
+          "Para comprobar qué significa un precio marginal, modifica los requisitos sin cambiar las tarifas. Sube de seis a siete el primero y deja en doce el segundo. Resta ambas igualdades para calcular el cruce. El segundo recurso queda en dos unidades y media y el primero en cuatro y media. Su costo es ciento treinta y cinco más ciento veinticinco, que suman doscientos sesenta. La diferencia de veinte coincide exactamente con el multiplicador de la primera fila. Ese número aparece porque la combinación de ambos requisitos sigue reproduciendo la función de costo. Como el nuevo plan satisface las igualdades y alcanza la cota, certifica el resultado completo.",
+          "Lleva ahora el primer requisito a trece. Cumplirlo con trece unidades del primer recurso cuesta trescientos noventa y también cubre el segundo requisito. Si intentas que ambos límites sean igualdades, al restar las ecuaciones resulta una cantidad negativa del segundo recurso. El cruce ya no es factible. Puedes obtener una nueva cota multiplicando solo la primera fila por treinta. Cada unidad del primer recurso tiene exactamente ese costo y cada unidad del segundo cuesta más. Todo plan cuesta por lo menos treinta veces trece, que es lo que alcanza el candidato. Desde ese punto, un aumento pequeño del primer requisito cuesta treinta por unidad adicional. El precio marginal cambió porque cambió la condición que determina lo óptimo. Anota expresamente qué límites están activos cada vez que compares escenarios de demanda.",
+        ] },
+      ],
+      summary: [
+        "Coberturas: ⟦x_1+x_2≥6⟧ y ⟦x_1+3x_2≥12⟧",
+        "Cruce: ⟦(3,3)⟧",
+        "Costo en el cruce: ⟦Z=240⟧",
+      ],
+    },
     layoutMode: "grafico",
     preguntaInicial: {
       prompt: "¿Si una región factible es no acotada, significa automáticamente que la función objetivo es no acotada?",

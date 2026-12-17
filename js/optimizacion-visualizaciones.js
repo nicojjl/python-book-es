@@ -75,17 +75,24 @@
     return html`
       <div data-opt-prediction="${id}" class="opt-prediction">
         <form>
-          <label>Predice · ${prompt}
-            <input name="prediction" aria-label="Mi predicción" required autocomplete="off">
-          </label>
-          <button type="submit" class="code-btn">Observar</button>
+          <div class="opt-prediction-heading">
+            <p class="opt-review-kicker">Predicción</p>
+            <label for="${id}-prediction">${prompt}</label>
+          </div>
+          <div class="opt-prediction-controls">
+            <input id="${id}-prediction" name="prediction" aria-label="Mi predicción"
+              placeholder="Escribe qué esperas que ocurra…" required autocomplete="off">
+            <button type="submit" class="code-btn opt-primary-btn">Observar <span aria-hidden="true">→</span></button>
+          </div>
         </form>
         <div data-opt-observation tabindex="-1" aria-label="Observación" role="region" hidden>
           <div id="${id}" class="opt-interactive-mount"></div>
           <details><summary>Leer la observación sin animación</summary><p>${alternative}</p></details>
-          <label class="opt-solver-editor-label">Explica · ${explanation}
-            <textarea class="opt-solver-textarea" aria-label="Mi explicación" rows="2"></textarea>
-          </label>
+          <div class="opt-explanation">
+            <p class="opt-review-kicker">Explicación</p>
+            <label for="${id}-explanation">${explanation}</label>
+            <textarea id="${id}-explanation" aria-label="Mi explicación" rows="2"></textarea>
+          </div>
         </div>
       </div>`;
   }
