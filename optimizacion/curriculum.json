@@ -2308,6 +2308,30 @@
               "prompt": "¿Se puede sustituir la incumbente por la cota relajada?",
               "answer": "Solo un plan entero factible puede ser incumbente; la cota describe lo que aún podría lograrse."
             }
+          },
+          "lessonPilot": {
+            "errorId": "O5.fraccion-poda",
+            "recap": [
+              "Relaja la integralidad",
+              "Identifica la variable fraccionaria",
+              "Construye las dos ramas",
+              "Actualiza incumbente con enteros",
+              "Cierra solo por un motivo válido"
+            ],
+            "ticket": [
+              [
+                "¿Qué rama captura enteros menores que 2,5?",
+                "x ≤ 2."
+              ],
+              [
+                "¿Qué rama captura los mayores?",
+                "x ≥ 3."
+              ],
+              [
+                "¿La solución fraccionaria es incumbente?",
+                "No. La incumbente debe ser entera y factible."
+              ]
+            ]
           }
         },
         {
@@ -2419,6 +2443,30 @@
               "answer": "Abre la cota 26 y poda la de 32. La rama de 29 sigue viva."
             },
             "control": "C4"
+          },
+          "lessonPilot": {
+            "errorId": "O5.cota-incumbente",
+            "recap": [
+              "Distingue cotas e incumbente",
+              "Identifica el sentido del objetivo",
+              "Compara por rama",
+              "Actualiza con un plan factible",
+              "Registra la brecha al detenerte"
+            ],
+            "ticket": [
+              [
+                "En minimización, ¿qué significa una cota inferior de 55 con incumbente 50?",
+                "La rama no puede mejorar la incumbente."
+              ],
+              [
+                "¿Podas una rama con cota inferior 45 e incumbente 50?",
+                "No por cota. Aún podría mejorar."
+              ],
+              [
+                "¿Qué evidencia deja un cierre por tiempo?",
+                "La incumbente y las cotas de las ramas abiertas, con su brecha."
+              ]
+            ]
           }
         }
       ]
