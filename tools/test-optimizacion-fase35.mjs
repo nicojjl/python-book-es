@@ -20,3 +20,16 @@ assert.notEqual(compareTree(6.5, "fifo", "first").firstVariable,
   compareTree(6.5, "fifo", "fractional").firstVariable);
 if (process.argv.includes("--fixtures")) console.log(JSON.stringify(fixtures));
 else console.log("Doce corridas B&B con cotas monotónicas y cierre comprobado.");
+
+
+if (!process.argv.includes("--fixtures")) {
+  vm.runInNewContext(readFileSync(new URL("../js/optimizacion-repaso.js", import.meta.url), "utf8"), sandbox);
+  const { addCalibration } = sandbox.window.PyBook.optReview;
+  const empty = {};
+  assert.equal(addCalibration(empty, "O1", "", false), empty);
+  assert.equal(addCalibration(empty, "O1", 101, false), empty);
+  const metric = addCalibration(addCalibration(empty, "O1", 80, false), "O1", 100, true).O1;
+  assert.equal(metric.count, 2);
+  assert.equal(metric.highWrong, 1);
+  assert.ok(Math.abs(metric.errorSum / metric.count - 0.32) < 1e-8);
+}

@@ -49,6 +49,7 @@
       let hintsShown = PyBook.optReview?.bankAttempt(ex.id, seed).level || 0;
       const hintBtn = card.querySelector("[data-hint-btn]");
       const hintsBox = card.querySelector("[data-hints-box]");
+      const confidence = card.querySelector("[data-opt-confidence]");
       const submitBtn = card.querySelector("[data-submit-btn]");
       const revealBtn = card.querySelector("[data-reveal-sol-btn]");
       const feedbackBox = card.querySelector("[data-feedback-box]");
@@ -121,7 +122,8 @@
                 ? "Ecuación a revisar"
                 : "Paso a revisar";
 
-          const attempt = PyBook.optReview?.bankAttempt(ex.id, seed, { correct: choice.esCorrecta });
+          const attempt = PyBook.optReview?.bankAttempt(ex.id, seed, { correct: choice.esCorrecta, confidence: confidence?.value });
+          if (confidence) confidence.disabled = true;
           feedbackBox.className = `opt-prep-feedback ${choice.esCorrecta ? "is-ok" : "is-error"}`;
           PyBook.setSafeHtml(
             feedbackBox,
@@ -169,6 +171,9 @@
           <h3>${ex.id} · ${ex.objetivo}</h3>
         </header>
         <p class="opt-prep-statement">${ex.enunciado}</p>
+        <label class="opt-solver-editor-label">Confianza antes de responder (0–100)
+          <input type="number" min="0" max="100" step="1" data-opt-confidence>
+        </label>
         <fieldset class="opt-prep-fieldset">
           <legend class="sr-only">Alternativas para ${ex.id}</legend>
           ${options.map(

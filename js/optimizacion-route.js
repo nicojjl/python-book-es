@@ -267,6 +267,7 @@
     });
     if (typeof spec.mount === "function") spec.mount(els.article);
     PyBook.optVisualizations?.mount(els.article);
+    PyBook.optReview?.mountLessonCalibration(els.article, lesson);
     const miniLab = els.article.querySelector("[data-opt-mini-lab]");
     const open = miniLab?.querySelector("[data-opt-mini-lab-open]");
     if (open && PyBook.optMiniLabs) open.addEventListener("click", () => {

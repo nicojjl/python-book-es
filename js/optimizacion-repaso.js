@@ -68,6 +68,51 @@
     return { leitner: globalThis.PyBookEval.createLeitnerState([]), due: {}, last: {}, metrics: {} };
   }
 
+  function addCalibration(calibration, unit, confidence, correct) {
+    const raw = String(confidence ?? "").trim();
+    const value = Number(raw);
+    if (!raw || !Number.isInteger(value) || value < 0 || value > 100) return calibration;
+    const previous = calibration[unit] || { count: 0, errorSum: 0, high: 0, highWrong: 0 };
+    const high = value >= 80;
+    return { ...calibration, [unit]: {
+      count: previous.count + 1,
+      errorSum: previous.errorSum + (value / 100 - Number(correct)) ** 2,
+      high: previous.high + Number(high),
+      highWrong: previous.highWrong + Number(high && !correct),
+    } };
+  }
+
+  function mountLessonCalibration(article, lesson) {
+    const storage = PyBook.storage;
+    const key = storage.KEYS.OPT_REVIEW.key;
+    for (const [index, card] of [...article.querySelectorAll("[data-opt-activity] .opt-ex-card")].entries()) {
+      const feedback = card.querySelector(".opt-feedback");
+      if (!feedback) continue;
+      const id = `${lesson.code}:${index}`;
+      const label = document.createElement("label");
+      const input = document.createElement("input");
+      input.type = "number";
+      input.min = "0";
+      input.max = "100";
+      input.step = "1";
+      label.append("Confianza antes de responder (0–100) ", input);
+      card.querySelector("h3")?.after(label);
+      card.addEventListener("click", (event) => {
+        if (input.disabled || !event.target.closest("button")) return;
+        const before = feedback.dataset.state;
+        queueMicrotask(() => {
+          const outcome = feedback.dataset.state;
+          if (before || !["ok", "err"].includes(outcome)) return;
+          input.disabled = true;
+          const saved = storage.get(key) || emptyState();
+          if (saved.lessonCalibration?.[id]) return;
+          storage.set(key, { ...saved, lessonCalibration: { ...saved.lessonCalibration, [id]: true },
+            calibration: addCalibration(saved.calibration || {}, lesson.moduleCode, input.value, outcome === "ok") });
+        });
+      }, true);
+    }
+  }
+
   function bankAttempt(id, seed, update = {}) {
     const storage = PyBook.storage;
     const key = storage.KEYS.OPT_REVIEW.key;
@@ -84,6 +129,7 @@
       const mastery = update.correct && next.level < 3;
       const leitner = globalThis.PyBookEval.recordLeitnerAnswer(state.leitner, unit, mastery);
       result = { ...state, leitner,
+        calibration: addCalibration(state.calibration || {}, unit, next.level === 0 ? update.confidence : null, update.correct),
         due: { ...state.due, [unit]: Date.now() + INTERVALS[leitner.boxes[unit].box - 1] * DAY } };
     }
     storage.set(key, { ...result, bank: { ...state.bank, [id]: next } });
@@ -109,6 +155,19 @@
       PyBook.setSafeHtml(root, html`
         <h2>Repaso espaciado por habilidad</h2>
         <p>Retención local · ${progress.join(" · ")}</p>
+        <details>
+          <summary>Calibración de confianza por módulo</summary>
+          <p>El puntaje Brier es el promedio del error cuadrático entre tu confianza y el resultado. Cero indica coincidencia perfecta en la muestra.</p>
+          <ul>${control.units.map((code) => {
+            const metric = state.calibration?.[code];
+            return html`<li><strong>${code}</strong> · ${metric?.count
+              ? html`Brier ${(metric.errorSum / metric.count).toFixed(2)} · ${metric.count} respuestas sin pistas
+                ${metric.high >= 2 && metric.highWrong * 2 >= metric.high ? html`<p>
+                  Repasa dos errores que respondiste con confianza alta. Escribe el criterio que usarás antes de resolver otros dos
+                  <a href="#opt-${code.toLowerCase()}-prep">problemas del módulo</a>.</p>` : ""}`
+              : "Sin estimaciones registradas"}</li>`;
+          })}</ul>
+        </details>
         ${card ? html`
           <p>${index + 1}/${session.length} · ${card.name}</p>
           <form>
@@ -152,5 +211,5 @@
     draw();
   }
 
-  PyBook.optReview = { mount, chooseUnits, record, variant, bankAttempt };
+  PyBook.optReview = { mount, chooseUnits, record, variant, bankAttempt, addCalibration, mountLessonCalibration };
 })();
