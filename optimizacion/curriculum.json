@@ -2962,6 +2962,30 @@
               "prompt": "¿Por qué basta mover una celda para describir todos los planes?",
               "answer": "Cuando las filas y las columnas se fijan por balance, las otras tres celdas quedan determinadas por la primera."
             }
+          },
+          "lessonPilot": {
+            "errorId": "O7.oferta-local",
+            "recap": [
+              "Representa envíos en celdas",
+              "Conserva las ofertas por fila",
+              "Conserva demandas por columna",
+              "Comprueba no negatividad",
+              "Compara costos de los repartos"
+            ],
+            "ticket": [
+              [
+                "¿Qué pasa si aumentas una sola celda?",
+                "Cambian el total de su fila y de su columna."
+              ],
+              [
+                "¿Cuándo sirve un ciclo de cuatro ajustes?",
+                "Cuando debes cambiar el reparto sin alterar los balances."
+              ],
+              [
+                "¿El ciclo puede dejar una celda negativa?",
+                "No. El ajuste está limitado por el menor envío que disminuye."
+              ]
+            ]
           }
         },
         {
@@ -3113,6 +3137,30 @@
               "prompt": "¿Por qué una oferta total mayor que la demanda es insuficiente para concluir factibilidad?",
               "answer": "El flujo debe llegar a cada destino y puede quedar bloqueado por arcos ausentes o saturados."
             }
+          },
+          "lessonPilot": {
+            "errorId": "O7.oferta-exacta",
+            "recap": [
+              "Separa oferta de demanda",
+              "Anota arcos prohibidos",
+              "Comprueba capacidades locales",
+              "Ubica excedentes",
+              "Justifica inviabilidad con una cota"
+            ],
+            "ticket": [
+              [
+                "¿La oferta sobrante debe salir de la bodega?",
+                "No cuando la oferta solo fija un máximo."
+              ],
+              [
+                "¿Qué valor asignas a una ruta cerrada?",
+                "Cero."
+              ],
+              [
+                "¿Puede fallar una tienda aunque sobre oferta total?",
+                "Sí, si sus arcos de entrada no permiten cubrir el pedido."
+              ]
+            ]
           }
         }
       ]
