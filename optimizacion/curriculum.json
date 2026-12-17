@@ -2600,6 +2600,30 @@
               "prompt": "¿Qué diferencia hay entre quitar un valor y fijar una variable?",
               "answer": "Fijar deja un dominio de un solo valor. Quitar un valor puede dejar varias opciones y no autoriza elegir una por conveniencia."
             }
+          },
+          "lessonPilot": {
+            "errorId": "O6.dominio-compartido",
+            "recap": [
+              "Declara dominios",
+              "Propaga precedencias",
+              "Elimina valores incompatibles",
+              "Prueba una decisión",
+              "Retrocede ante una contradicción"
+            ],
+            "ticket": [
+              [
+                "Si A precede a B, ¿puede A ocupar el último bloque?",
+                "No si B debe quedar dentro del mismo horizonte."
+              ],
+              [
+                "¿Qué significa un dominio vacío?",
+                "Las decisiones actuales son incompatibles."
+              ],
+              [
+                "¿Cuándo basta con propagar?",
+                "Cuando quedan valores únicos compatibles en todas las variables."
+              ]
+            ]
           }
         },
         {
@@ -2755,6 +2779,30 @@
               "prompt": "¿Por qué elegir un inicio distinto no asegura que las tareas no se solapen?",
               "answer": "Sus intervalos pueden compartir tiempo aunque comiencen en instantes diferentes."
             }
+          },
+          "lessonPilot": {
+            "errorId": "O6.precedencia",
+            "recap": [
+              "Anota las duraciones",
+              "Impide el solapamiento",
+              "Respeta disponibilidades",
+              "Calcula el último término",
+              "Compara calendarios"
+            ],
+            "ticket": [
+              [
+                "¿Qué exige A antes de B?",
+                "Que el inicio de B sea al menos el término de A."
+              ],
+              [
+                "¿Dos tareas que se tocan en un instante se solapan?",
+                "No, si una termina justo cuando empieza la otra."
+              ],
+              [
+                "¿Por qué M debe acotar ambos términos?",
+                "Para representar el último término del calendario."
+              ]
+            ]
           }
         }
       ]
