@@ -1477,10 +1477,10 @@ Abrir un enlace de respaldo cuesta ocho. Transfiere tres unidades de una tarifa 
 
 | Objetivo | Nivel cognitivo | Formato | Puntos |
 | --- | --- | --- | --- |
-| Formulación lineal indexada | Aplicar | formulacion | 30 |
+| Formulación lineal indexada | Crear | formulacion | 30 |
 | Verificación de factibilidad y holgura | Aplicar | numerica | 25 |
 | Consistencia dimensional y balance | Analizar | seleccion | 25 |
-| Distinción CSP vs. COP | Evaluar | seleccion | 20 |
+| Distinción CSP vs. COP | Entender | seleccion | 20 |
 
 ### C1-A-1
 
@@ -1556,10 +1556,10 @@ Un equipo formula un horario de servidores verificando solo capacidad y demanda 
 
 | Objetivo | Nivel cognitivo | Formato | Puntos |
 | --- | --- | --- | --- |
-| Formulación lineal indexada | Aplicar | formulacion | 30 |
+| Formulación lineal indexada | Crear | formulacion | 30 |
 | Verificación de factibilidad y holgura | Aplicar | numerica | 25 |
 | Consistencia dimensional y balance | Analizar | seleccion | 25 |
-| Distinción CSP vs. COP | Evaluar | seleccion | 20 |
+| Distinción CSP vs. COP | Entender | seleccion | 20 |
 
 ### C1-B-1
 
@@ -1637,9 +1637,9 @@ Un analista modela el despacho de camiones imponiendo que toda tienda reciba su 
 
 | Objetivo | Nivel cognitivo | Formato | Puntos |
 | --- | --- | --- | --- |
-| Formulación lineal (habilidad previa O1) | Aplicar | formulacion | 25 |
+| Formulación lineal (habilidad previa O1) | Crear | formulacion | 25 |
 | Evaluación de vértices y óptimo gráfico | Aplicar | numerica | 30 |
-| Lectura de rectas de nivel y óptimos múltiples | Analizar | seleccion | 25 |
+| Lectura de rectas de nivel y óptimos múltiples | Entender | seleccion | 25 |
 | Región no acotada con óptimo finito | Evaluar | seleccion | 20 |
 
 ### C2-A-1
@@ -1714,9 +1714,9 @@ En min Z = 4x_1 + 5x_2 sujeto a x_1 + x_2 >= 6, x_1, x_2 >= 0, la región factib
 
 | Objetivo | Nivel cognitivo | Formato | Puntos |
 | --- | --- | --- | --- |
-| Formulación lineal (habilidad previa O1) | Aplicar | formulacion | 25 |
+| Formulación lineal (habilidad previa O1) | Crear | formulacion | 25 |
 | Evaluación de vértices y óptimo gráfico | Aplicar | numerica | 30 |
-| Lectura de rectas de nivel y óptimos múltiples | Analizar | seleccion | 25 |
+| Lectura de rectas de nivel y óptimos múltiples | Entender | seleccion | 25 |
 | Región no acotada con óptimo finito | Evaluar | seleccion | 20 |
 
 ### C2-B-1
@@ -1793,9 +1793,9 @@ En min Z = 3x_1 + 6x_2 sujeto a x_1 + x_2 >= 5, x_1, x_2 >= 0, la región es no 
 
 | Objetivo | Nivel cognitivo | Formato | Puntos |
 | --- | --- | --- | --- |
-| Forma estándar con holguras | Aplicar | formulacion | 25 |
+| Forma estándar con holguras | Crear | formulacion | 25 |
 | Criterios de entrada, salida y pivoteo | Aplicar | numerica | 30 |
-| Lectura geométrica del vértice Simplex (habilidad previa O2) | Analizar | seleccion | 25 |
+| Lectura geométrica del vértice Simplex (habilidad previa O2) | Entender | seleccion | 25 |
 | Criterio de parada y necesidad de Fase I | Evaluar | seleccion | 20 |
 
 ### C3-A-1
@@ -1870,9 +1870,9 @@ Para el modelo anterior, parte de s_1=10, s_2=7, con fila Z: -4x_1 - 3x_2 = 0. A
 
 | Objetivo | Nivel cognitivo | Formato | Puntos |
 | --- | --- | --- | --- |
-| Forma estándar con holguras | Aplicar | formulacion | 25 |
+| Forma estándar con holguras | Crear | formulacion | 25 |
 | Criterios de entrada, salida y pivoteo | Aplicar | numerica | 30 |
-| Lectura geométrica del vértice Simplex (habilidad previa O2) | Analizar | seleccion | 25 |
+| Lectura geométrica del vértice Simplex (habilidad previa O2) | Entender | seleccion | 25 |
 | Criterio de parada y necesidad de Fase I | Evaluar | seleccion | 20 |
 
 ### C3-B-1
@@ -1949,10 +1949,10 @@ Justifica cuándo termina el Simplex con óptimo certificado y por qué una igua
 
 | Objetivo | Nivel cognitivo | Formato | Puntos |
 | --- | --- | --- | --- |
-| Activación Big-M e implicación binaria | Aplicar | formulacion | 25 |
+| Activación Big-M e implicación binaria | Crear | formulacion | 25 |
 | Fallo del redondeo vs. óptimo entero | Aplicar | numerica | 25 |
 | Árbol Branch & Bound y cota de relajación (habilidad previa O3) | Analizar | seleccion | 30 |
-| Cierre de árbol sin mejorar incumbente | Evaluar | seleccion | 20 |
+| Cierre de árbol sin mejorar incumbente | Entender | seleccion | 20 |
 
 ### C4-A-1
 
@@ -2028,10 +2028,10 @@ En minimización entera con Z_inc = 18, solo queda el nodo activo N7 cuya relaja
 
 | Objetivo | Nivel cognitivo | Formato | Puntos |
 | --- | --- | --- | --- |
-| Activación Big-M e implicación binaria | Aplicar | formulacion | 25 |
+| Activación Big-M e implicación binaria | Crear | formulacion | 25 |
 | Fallo del redondeo vs. óptimo entero | Aplicar | numerica | 25 |
 | Árbol Branch & Bound y cota de relajación (habilidad previa O3) | Analizar | seleccion | 30 |
-| Cierre de árbol sin mejorar incumbente | Evaluar | seleccion | 20 |
+| Cierre de árbol sin mejorar incumbente | Entender | seleccion | 20 |
 
 ### C4-B-1
 
@@ -2109,8 +2109,8 @@ En maximización entera, Z_inc = 50 y el único nodo pendiente N8 tiene cota rel
 
 | Objetivo | Nivel cognitivo | Formato | Puntos |
 | --- | --- | --- | --- |
-| Propagación CP sobre dominios discretos | Aplicar | seleccion | 25 |
-| Transporte desbalanceado con ruta prohibida | Aplicar | formulacion | 25 |
+| Propagación CP sobre dominios discretos | Entender | seleccion | 25 |
+| Transporte desbalanceado con ruta prohibida | Crear | formulacion | 25 |
 | Costo óptimo de transporte y holgura | Analizar | numerica | 25 |
 | Cotas y variables enteras en decisiones logísticas (habilidad previa O4/O5) | Evaluar | seleccion | 25 |
 
@@ -2188,8 +2188,8 @@ En el problema anterior con costos c_{11}=3, c_{21}=4, c_{22}=5, el óptimo env�
 
 | Objetivo | Nivel cognitivo | Formato | Puntos |
 | --- | --- | --- | --- |
-| Propagación CP sobre dominios discretos | Aplicar | seleccion | 25 |
-| Transporte desbalanceado con ruta prohibida | Aplicar | formulacion | 25 |
+| Propagación CP sobre dominios discretos | Entender | seleccion | 25 |
+| Transporte desbalanceado con ruta prohibida | Crear | formulacion | 25 |
 | Costo óptimo de transporte y holgura | Analizar | numerica | 25 |
 | Cotas y variables enteras en decisiones logísticas (habilidad previa O4/O5) | Evaluar | seleccion | 25 |
 
@@ -2269,10 +2269,10 @@ Con c_{11}=4, c_{12}=6, c_{22}=3, el envío óptimo es x_{11}=50, x_{12}=0, x_{2
 
 | Objetivo | Nivel cognitivo | Formato | Puntos |
 | --- | --- | --- | --- |
-| Conservación de flujo en transbordo | Aplicar | formulacion | 25 |
+| Conservación de flujo en transbordo | Crear | formulacion | 25 |
 | Óptimo global vs. heurística miope en asignación | Aplicar | numerica | 30 |
 | Conveniencia del hub en transbordo | Analizar | seleccion | 25 |
-| Asignación como caso especial de transporte (habilidad previa O7) | Evaluar | seleccion | 20 |
+| Asignación como caso especial de transporte (habilidad previa O7) | Entender | seleccion | 20 |
 
 ### C6-A-1
 
@@ -2350,10 +2350,10 @@ Enviar 50 TB directo O->D cuesta $12/TB (cap 30 TB). Vía hub H cuesta $5 + $4 =
 
 | Objetivo | Nivel cognitivo | Formato | Puntos |
 | --- | --- | --- | --- |
-| Conservación de flujo en transbordo | Aplicar | formulacion | 25 |
+| Conservación de flujo en transbordo | Crear | formulacion | 25 |
 | Óptimo global vs. heurística miope en asignación | Aplicar | numerica | 30 |
 | Conveniencia del hub en transbordo | Analizar | seleccion | 25 |
-| Asignación como caso especial de transporte (habilidad previa O7) | Evaluar | seleccion | 20 |
+| Asignación como caso especial de transporte (habilidad previa O7) | Entender | seleccion | 20 |
 
 ### C6-B-1
 
@@ -2433,9 +2433,9 @@ Enviar 40 Gbps directo cuesta $14/Gbps (cap 20). Por el hub H cuesta $6 + $5 = $
 
 | Objetivo | Nivel cognitivo | Formato | Puntos |
 | --- | --- | --- | --- |
-| Eliminación de subciclos DFJ en TSP | Aplicar | formulacion | 25 |
+| Eliminación de subciclos DFJ en TSP | Crear | formulacion | 25 |
 | Sensibilidad a demanda/capacidad y verificación (habilidad previa O11) | Aplicar | numerica | 25 |
-| Ruta válida vs. demostración de optimalidad en TSP | Analizar | seleccion | 25 |
+| Ruta válida vs. demostración de optimalidad en TSP | Entender | seleccion | 25 |
 | Defensa técnica en 4 pilares | Evaluar | seleccion | 25 |
 
 ### C7-A-1
@@ -2512,9 +2512,9 @@ En una revisión técnica presentas un modelo MILP de logística con redundancia
 
 | Objetivo | Nivel cognitivo | Formato | Puntos |
 | --- | --- | --- | --- |
-| Eliminación de subciclos DFJ en TSP | Aplicar | formulacion | 25 |
+| Eliminación de subciclos DFJ en TSP | Crear | formulacion | 25 |
 | Sensibilidad a demanda/capacidad y verificación (habilidad previa O11) | Aplicar | numerica | 25 |
-| Ruta válida vs. demostración de optimalidad en TSP | Analizar | seleccion | 25 |
+| Ruta válida vs. demostración de optimalidad en TSP | Entender | seleccion | 25 |
 | Defensa técnica en 4 pilares | Evaluar | seleccion | 25 |
 
 ### C7-B-1

@@ -83,7 +83,7 @@
       const text = raw.replace(",", ".");
       const valid = /^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(text);
       const correct = valid && Math.abs(Number(text) - spec.respuesta) <= spec.tolerancia;
-      return { raw, earned: correct ? question.puntaje : 0, feedback: correct
+      return { raw, analysis: card.querySelector("[data-ctrl-analysis]")?.value.trim() || "", earned: correct ? question.puntaje : 0, feedback: correct
         ? "Resultado dentro de la tolerancia."
         : `Resultado esperado ${spec.respuesta} · tolerancia ${spec.tolerancia}.` };
     }
@@ -220,7 +220,7 @@
                 <div class="opt-table-wrap"><table class="opt-table">
                   <thead><tr><th>Objetivo</th><th>Nivel</th><th>Tipo</th><th>Puntos</th></tr></thead>
                   <tbody>${ctrlSpec.tablaEspecificaciones.filter((entry) => entry.forma === activeVersion).map((entry) => html`
-                    <tr><td>${entry.objetivo}</td><td>${entry.nivelCognitivo}</td><td>${entry.tipo}</td><td>${entry.puntaje}</td></tr>
+                    <tr><td>${entry.objetivo}</td><td>${entry.nivelCognitivo} · ${entry.dificultad}</td><td>${entry.tipo}</td><td>${entry.puntaje}</td></tr>
                   `)}</tbody>
                 </table></div>
               </details>` : ""}
@@ -242,13 +242,18 @@
                     <p class="opt-prep-statement">${q.enunciado}</p>
                     ${developmentType(q) === "numerica" ? html`
                       <label>${q.desarrollo.consigna}<input data-ctrl-open inputmode="decimal" aria-label="Respuesta numérica"></label>
+                      ${q.desarrollo.analisisComplementario ? html`<label>${q.desarrollo.analisisComplementario}
+                        <textarea class="opt-solver-textarea" data-ctrl-analysis rows="2"></textarea>
+                      </label>` : ""}
                     ` : developmentType(q) === "formulacion" ? html`
+                      ${q.desarrollo.extension ? html`<p>${q.desarrollo.extension}</p>` : ""}
                       <label>Escribe el modelo y justifica las condiciones pedidas.
                         <textarea class="opt-solver-textarea" data-ctrl-open rows="6" aria-label="Formulación escrita"></textarea>
                       </label>
                       <details>
                         <summary>Comparar mi formulación con la pauta</summary>
                         <p>${q.solucion}</p>
+                        ${q.desarrollo.referenciaExtension ? html`<p>${q.desarrollo.referenciaExtension}</p>` : ""}
                         <fieldset>
                           <legend>Marca los criterios que cumple tu propia respuesta</legend>
                           ${q.desarrollo.criterios.map((criterion, index) => html`
@@ -345,7 +350,7 @@
           const type = developmentType(q);
           const development = type === "seleccion" ? null : gradeDevelopment(card, q);
           answers.push(development
-            ? { questionId: q.id, type, response: development.raw, criteria: development.applied,
+            ? { questionId: q.id, type, response: development.raw, analysis: development.analysis, criteria: development.applied,
                 statement: q.enunciado, solution: q.solucion }
             : { questionId: q.id, selectedId: op?.id ?? null, optionOrder: options.map((o) => o.id) });
           const earned = development?.earned ?? (op ? Math.round(q.puntaje * Number(op.credito || 0)) : 0);

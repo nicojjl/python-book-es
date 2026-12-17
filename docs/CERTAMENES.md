@@ -77,3 +77,17 @@ El Service Worker incluye el motor y el contenido local. Las pruebas offline com
 | C8+ | Módulos restantes, uno por commit tras aprobar el piloto. |
 
 Cada fase se valida con `npm run build && npm test` y se publica con un commit `certamen-Cn: descripción` en `mejoras-ia`.
+
+## Controles de Optimización
+
+C1–C7 mantienen los 45 minutos previstos y dos formas con los mismos puntajes,
+tipos de respuesta y niveles de dificultad. Cada forma incluye un ítem de
+comprensión, un encargo de creación con rúbrica y al menos dos ítems avanzados
+de cuatro. Los encargos piden formular una variante, por ejemplo agregar una
+reserva, admitir déficit penalizado o justificar una comprobación de
+conectividad diferente. La respuesta escrita se contrasta con la pauta.
+
+La precisión numérica se comprueba con tolerancia. Cuando se solicita análisis
+complementario, el sistema conserva la explicación para revisión y el puntaje
+automático corresponde al resultado numérico. La equivalencia A/B se revisa
+por estructura, con calibración empírica pendiente.
