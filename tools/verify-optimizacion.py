@@ -416,6 +416,8 @@ def verify_duality():
 
 
 def main():
+    from optimizacion_experimentos import experiments
+    experiments()
     verify_duality()
     verify_proof_examples()
     items = load("ejercicios-bank")["exercises"]

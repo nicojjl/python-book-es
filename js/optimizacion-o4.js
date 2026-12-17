@@ -297,6 +297,15 @@
   }
 
   PyBook.optLessonSpecs["opt-o4-2"] = {
+    advancedNote: {
+      title: "Big-M holgado y ajustado bajo las mismas capacidades",
+      paragraphs: [
+        "Tres sedes tienen capacidades físicas 8, 6 y 5, y cargos de apertura 15, 12 y 10. Deben despachar diez unidades. Conserva esas capacidades físicas en el modelo y compara el vínculo de apertura con M=100 frente a M igual a cada capacidad.",
+        "El óptimo entero cuesta 22 en ambos modelos. La relajación holgada da 1,1 y la ajustada 19. La brecha raíz respecto del óptimo es 95% frente a 13,64%. Al relajar y, una M grande permite pagar una fracción demasiado pequeña del cargo fijo.",
+        "En la ejecución local de HiGHS con presolve desactivado se exploró un nodo en ambas formulaciones y las brechas finales fueron cero. Esta instancia demuestra una mejor cota inicial; el recuento de nodos depende de la estrategia y de la instancia.",
+      ],
+      link: { id: "opt-o5-1", label: "Relacionar la cota con la poda en O5-1" },
+    },
     introduccion: {
       lead: "Abrir una sede y decidir cuánto procesa son decisiones distintas. La capacidad debe quedar disponible solo cuando la sede abre.",
       sections: [

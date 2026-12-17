@@ -389,6 +389,16 @@
   }
 
   PyBook.optLessonSpecs["opt-o3-2"] = {
+    advancedNote: {
+      title: "Empate y ciclaje en una tabla real",
+      paragraphs: [
+        "En ⟦2x_1+x_2≤8⟧ y ⟦x_1+x_2≤4⟧, entrar con x₁ produce razones 8/2 y 4/1. Ambas valen cuatro. Las dos holguras se anulan al llegar a (4,0); el desempate decide qué variable básica sale.",
+        "El ejemplo de Beale maximiza ⟦10x_1-57x_2-9x_3-24x_4⟧ con variables no negativas. Sus límites son ⟦0,5x_1-5,5x_2-2,5x_3+9x_4≤0⟧, ⟦0,5x_1-1,5x_2-0,5x_3+x_4≤0⟧ y ⟦x_1≤1⟧.",
+        "Con la regla de mayor costo reducido favorable y desempate por menor índice de la variable saliente, se repite la base inicial tras seis pivotes de razón cero. Bland cambia el orden de entradas y alcanza valor uno sin repetir la base.",
+      ],
+      prompt: "¿Por qué comparar únicamente el valor objetivo no permite detectar el ciclo?",
+      answer: "El valor cero se mantiene en varios pivotes legítimos por degeneración. Para detectar una repetición hay que comparar las variables de la base.",
+    },
     guidedProof: {
       title: "Por qué simplex termina con una regla anticiclo",
       claim: "Una ejecución de simplex sobre una base factible termina si sus pivotes no repiten bases. La regla de Bland garantiza esa condición también cuando hay degeneración.",
