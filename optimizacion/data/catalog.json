@@ -5635,6 +5635,153 @@
             "criterion": "identifica la capacidad que se activa y cuantifica el aumento",
             "assessment": "C7-A-2"
           },
+          "sequence": {
+            "full": {
+              "statement": "Dos sedes atienden treinta unidades. A cuesta dos por unidad y B tres. A admite hasta 30.",
+              "prompt": "Resuelve sin exigir actividad en B.",
+              "answer": "A atiende treinta y se pagan sesenta.",
+              "verificacion": {
+                "metodo": "pl",
+                "parametros": {
+                  "c": [
+                    2,
+                    3
+                  ],
+                  "a": [],
+                  "b": [],
+                  "eq": [
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "rhs": [
+                    30
+                  ],
+                  "bounds": [
+                    [
+                      0,
+                      30
+                    ],
+                    [
+                      0,
+                      null
+                    ]
+                  ],
+                  "sense": "min"
+                },
+                "resultado": {
+                  "z": 60
+                }
+              }
+            },
+            "guided": {
+              "statement": "Ahora la política exige cinco unidades en B.",
+              "prompt": "Calcula el costo adicional respecto a la política original.",
+              "answer": "A atiende veinticinco y B cinco. El costo sube a 65.",
+              "verificacion": {
+                "metodo": "pl",
+                "parametros": {
+                  "c": [
+                    2,
+                    3
+                  ],
+                  "a": [],
+                  "b": [],
+                  "eq": [
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "rhs": [
+                    30
+                  ],
+                  "bounds": [
+                    [
+                      0,
+                      30
+                    ],
+                    [
+                      5,
+                      null
+                    ]
+                  ],
+                  "sense": "min"
+                },
+                "resultado": {
+                  "z": 65
+                }
+              }
+            },
+            "new": {
+              "statement": "A admite solo 24 y se conserva la actividad mínima de cinco en B.",
+              "prompt": "Explica cuál es la nueva restricción efectiva sobre la carga de B.",
+              "answer": "La capacidad de A obliga a enviar seis a B. El costo mínimo es 66.",
+              "verificacion": {
+                "metodo": "pl",
+                "parametros": {
+                  "c": [
+                    2,
+                    3
+                  ],
+                  "a": [],
+                  "b": [],
+                  "eq": [
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "rhs": [
+                    30
+                  ],
+                  "bounds": [
+                    [
+                      0,
+                      24
+                    ],
+                    [
+                      5,
+                      null
+                    ]
+                  ],
+                  "sense": "min"
+                },
+                "resultado": {
+                  "z": 66
+                }
+              }
+            },
+            "explanation": {
+              "prompt": "¿Qué supuesto mueve la tarifa marginal?",
+              "answer": "La disponibilidad de la sede económica para atender la siguiente unidad."
+            }
+          },
+          "lessonPilot": {
+            "errorId": "O12.costo-politica",
+            "recap": [
+              "Distingue políticas y tarifas",
+              "Escribe la demanda común",
+              "Identifica restricciones adicionales",
+              "Compara al mismo nivel de servicio",
+              "Mide cambios de costo marginal"
+            ],
+            "ticket": [
+              [
+                "¿Qué cambia al exigir cinco unidades en la sede cara?",
+                "La política añade una reserva de actividad, aunque exista capacidad barata."
+              ],
+              [
+                "¿Cuánto cuesta esa política en el ejemplo?",
+                "65, frente a 60 sin el requisito."
+              ],
+              [
+                "¿Qué tarifa importa tras saturar la capacidad barata?",
+                "La tarifa de la sede que atiende la siguiente unidad."
+              ]
+            ]
+          },
           "prerrequisitos": [
             "O11-2"
           ],
@@ -5670,6 +5817,153 @@
             "action": "defiende la formulación y el método ante una revisión",
             "criterion": "explicita dominios, restricciones, método y alcance de los supuestos",
             "assessment": "C7-A-4"
+          },
+          "sequence": {
+            "full": {
+              "statement": "El despacho exige 24 cajas. La ruta barata cobra dos y admite dieciocho; la otra cobra cuatro.",
+              "prompt": "Formula el balance, resuelve y recomienda un reparto.",
+              "answer": "Envía dieciocho por la barata y seis por la otra. El costo es 60.",
+              "verificacion": {
+                "metodo": "pl",
+                "parametros": {
+                  "c": [
+                    2,
+                    4
+                  ],
+                  "a": [],
+                  "b": [],
+                  "eq": [
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "rhs": [
+                    24
+                  ],
+                  "bounds": [
+                    [
+                      0,
+                      18
+                    ],
+                    [
+                      0,
+                      null
+                    ]
+                  ],
+                  "sense": "min"
+                },
+                "resultado": {
+                  "z": 60
+                }
+              }
+            },
+            "guided": {
+              "statement": "El máximo de la ruta barata cae a quince.",
+              "prompt": "Completa el reparto y cuantifica el impacto.",
+              "answer": "Envía quince y nueve. El costo es 66.",
+              "verificacion": {
+                "metodo": "pl",
+                "parametros": {
+                  "c": [
+                    2,
+                    4
+                  ],
+                  "a": [],
+                  "b": [],
+                  "eq": [
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "rhs": [
+                    24
+                  ],
+                  "bounds": [
+                    [
+                      0,
+                      15
+                    ],
+                    [
+                      0,
+                      null
+                    ]
+                  ],
+                  "sense": "min"
+                },
+                "resultado": {
+                  "z": 66
+                }
+              }
+            },
+            "new": {
+              "statement": "La contingencia exige 26 cajas y por protocolo deben enviarse al menos doce por la ruta cara.",
+              "prompt": "Revisa si el máximo de quince en la barata sigue siendo la restricción activa.",
+              "answer": "La reserva de la ruta cara limita la barata a catorce. El costo es 76.",
+              "verificacion": {
+                "metodo": "pl",
+                "parametros": {
+                  "c": [
+                    2,
+                    4
+                  ],
+                  "a": [],
+                  "b": [],
+                  "eq": [
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "rhs": [
+                    26
+                  ],
+                  "bounds": [
+                    [
+                      0,
+                      15
+                    ],
+                    [
+                      12,
+                      null
+                    ]
+                  ],
+                  "sense": "min"
+                },
+                "resultado": {
+                  "z": 76
+                }
+              }
+            },
+            "explanation": {
+              "prompt": "¿Qué cambió la decisión en el último escenario?",
+              "answer": "El mínimo de uso de la ruta cara, que resultó más restrictivo que el máximo de la barata."
+            }
+          },
+          "lessonPilot": {
+            "errorId": "O12.gasto-hundido",
+            "recap": [
+              "Presenta el encargo",
+              "Declara capacidades y tarifas",
+              "Comprueba el plan propuesto",
+              "Mide la contingencia",
+              "Vincula evidencia y recomendación"
+            ],
+            "ticket": [
+              [
+                "¿Cuánto se envía por la ruta barata con capacidad 18?",
+                "Dieciocho cajas."
+              ],
+              [
+                "¿Cuánto cuesta el plan con esa capacidad?",
+                "Sesenta unidades monetarias."
+              ],
+              [
+                "¿Qué cambia si la capacidad barata cae a 15?",
+                "Tres cajas adicionales usan la ruta cara. El costo sube a 66."
+              ]
+            ]
           },
           "prerrequisitos": [
             "O12-1"
