@@ -103,3 +103,9 @@ control, incluido C7. La verificación reproduce al menos cuatro semillas por
 control y comprueba los resultados con HiGHS. Las dos formas rápidas siguen
 teniendo sus preguntas de referencia. Se vigilan las medias de primera
 alternativa, alternativa más larga y azar en cuatro familias de semillas.
+
+Para la revisión del simulacro, cada apartado tiene anclas de 0 %, 50 % y
+100 %. Antes de marcar dos evidencias binarias, el estudiante confirma que
+comparó su texto con las tres respuestas ancla. El informe conserva los
+criterios elegidos. Esta autoevaluación orienta el repaso y requiere
+corrección independiente si se usa para acreditar dominio.

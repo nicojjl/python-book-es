@@ -67,3 +67,14 @@ for (const control of catalog.controls) {
 assert.equal(lessons.find(({ id }) => id === "O6-2").alignment.assessment, "C5-REP-CP");
 assert.notEqual(lessons.find(({ id }) => id === "O11-1").alignment.assessment,
   lessons.find(({ id }) => id === "O12-1").alignment.assessment);
+
+const exam = read("../optimizacion/data/certamen-final.json");
+for (const { problemas } of Object.values(exam.versions)) {
+  for (const problem of problemas) {
+    for (const criterion of problem.rubricaApartados) {
+      assert.equal(criterion.criteriosBinarios.length, 2, problem.id);
+      assert.deepEqual(criterion.anclas.map(({ porcentaje }) => porcentaje), [0, 50, 100], problem.id);
+      assert.ok(criterion.anclas.every(({ respuesta }) => respuesta.length > 25), problem.id);
+    }
+  }
+}

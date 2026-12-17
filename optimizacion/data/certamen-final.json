@@ -61,21 +61,75 @@
               "puntos": 15,
               "criterio": "Define y_i in {0,1} y acota generación por capacidad activa.",
               "habilidad": "Modelar decisiones",
-              "repaso": "O4-2"
+              "repaso": "O4-2",
+              "criteriosBinarios": [
+                "Defino ambos flujos no negativos y ambas aperturas binarias.",
+                "Escribo las dos capacidades vinculadas a la apertura."
+              ],
+              "anclas": [
+                {
+                  "porcentaje": 0,
+                  "respuesta": "Usaría solo dos cantidades sin variables de apertura. Falta representar el encendido."
+                },
+                {
+                  "porcentaje": 50,
+                  "respuesta": "Uso dos flujos no negativos y dos binarias. Falta escribir qué límite activa cada binaria."
+                },
+                {
+                  "porcentaje": 100,
+                  "respuesta": "Uso x₁, x₂ no negativos y y₁, y₂ binarias. Escribo x₁≤40y₁ y x₂≤30y₂. Las cotas bloquean el flujo de una instalación apagada."
+                }
+              ]
             },
             {
               "nombre": "Implicación lógica y demanda",
               "puntos": 10,
               "criterio": "Escribe y_2 <= y_1 y x_1 + x_2 >= 50.",
               "habilidad": "Formular restricciones",
-              "repaso": "O1-1"
+              "repaso": "O1-1",
+              "criteriosBinarios": [
+                "Exijo que la suma de flujos sea al menos 50.",
+                "Escribo y₂≤y₁ en la dirección exigida."
+              ],
+              "anclas": [
+                {
+                  "porcentaje": 0,
+                  "respuesta": "Limito la demanda como máximo y exijo que la primera instalación dependa de la segunda. Ambas condiciones cambian la política."
+                },
+                {
+                  "porcentaje": 50,
+                  "respuesta": "Escribo x₁+x₂≥50. Todavía no vinculo las aperturas."
+                },
+                {
+                  "porcentaje": 100,
+                  "respuesta": "Exijo x₁+x₂≥50 y y₂≤y₁. Encender la segunda obliga a tener la primera encendida."
+                }
+              ]
             },
             {
               "nombre": "Justificación escrita del porqué",
               "puntos": 10,
               "criterio": "Explica que el costo fijo es discontinuo en 0 e interpreta el encendido.",
               "habilidad": "Justificar el método",
-              "repaso": "O5-2"
+              "repaso": "O5-2",
+              "criteriosBinarios": [
+                "Explico que el cargo fijo se activa al encender, independientemente del volumen.",
+                "Distingo el cargo de apertura del costo variable por unidad."
+              ],
+              "anclas": [
+                {
+                  "porcentaje": 0,
+                  "respuesta": "Toda instalación paga el mismo cargo por cada unidad. Confunde costo fijo y tarifa."
+                },
+                {
+                  "porcentaje": 50,
+                  "respuesta": "La apertura activa un cargo una vez. Todavía no represento el costo por unidad."
+                },
+                {
+                  "porcentaje": 100,
+                  "respuesta": "El cargo fijo multiplica la binaria de la instalación y la tarifa variable multiplica su flujo. El primer término desaparece al apagar la instalación."
+                }
+              ]
             }
           ],
           "solucionDesarrollada": "Conjuntos: {1,2}. Variables: x_1, x_2 >= 0 (kW), y_1, y_2 in {0,1}. Objetivo: min 150y_1 + 90y_2 + 18x_1 + 25x_2. Restricciones: x_1 <= 40y_1, x_2 <= 30y_2, x_1 + x_2 >= 50, y_2 <= y_1. Sin binarias no es posible apagar G2 sin pagar $90.",
@@ -175,21 +229,75 @@
               "puntos": 15,
               "criterio": "Determina x_1=40, x_2=10 y Z*=$1.210.",
               "habilidad": "Calcular el plan",
-              "repaso": "O11-1"
+              "repaso": "O11-1",
+              "criteriosBinarios": [
+                "Obtengo las dos cantidades óptimas.",
+                "Obtengo el costo total e incluyo los dos cargos fijos."
+              ],
+              "anclas": [
+                {
+                  "porcentaje": 0,
+                  "respuesta": "Asigno toda la demanda a la instalación más barata. El plan excede su capacidad."
+                },
+                {
+                  "porcentaje": 50,
+                  "respuesta": "Asigno 40 y 10. Todavía no incluyo los cargos fijos en mi costo."
+                },
+                {
+                  "porcentaje": 100,
+                  "respuesta": "La instalación más barata se satura en 40 y la otra cubre 10. Con ambas aperturas y ambos costos variables el costo es 1210."
+                }
+              ]
             },
             {
               "nombre": "Elección e idoneidad del método (MILP / B&B)",
               "puntos": 10,
               "criterio": "Justifica B&B frente a PL puro.",
               "habilidad": "Comprobar restricciones y costos",
-              "repaso": "O11-2"
+              "repaso": "O11-2",
+              "criteriosBinarios": [
+                "Identifico que las decisiones de apertura son binarias.",
+                "Explico cómo ramificar y acotar certifica el óptimo entero."
+              ],
+              "anclas": [
+                {
+                  "porcentaje": 0,
+                  "respuesta": "Resolvería un PL con aperturas de cualquier valor. La condición binaria queda fuera."
+                },
+                {
+                  "porcentaje": 50,
+                  "respuesta": "Necesito binarias para encender las instalaciones. Falta justificar el método de solución."
+                },
+                {
+                  "porcentaje": 100,
+                  "respuesta": "Uso MILP porque las aperturas son binarias. Ramificar separa alternativas de apertura y la relajación acota cuánto puede mejorar cada rama."
+                }
+              ]
             },
             {
               "nombre": "Explicación de brecha en relajación lineal",
               "puntos": 10,
               "criterio": "Muestra que la relajación permite y_2 fraccionario y subestima el costo fijo.",
               "habilidad": "Justificar el método",
-              "repaso": "O5-2"
+              "repaso": "O5-2",
+              "criteriosBinarios": [
+                "Calculo la activación fraccionaria 10/30.",
+                "Comparo el cargo relajado con el cargo fijo completo."
+              ],
+              "anclas": [
+                {
+                  "porcentaje": 0,
+                  "respuesta": "La relajación cobra el mismo costo de apertura. Ignora que la variable ya puede tomar fracciones."
+                },
+                {
+                  "porcentaje": 50,
+                  "respuesta": "La activación relajada es 10/30. Aún no cuantifico el efecto."
+                },
+                {
+                  "porcentaje": 100,
+                  "respuesta": "En la relajación, y₂=10/30, de modo que aporta 30 de costo fijo en lugar de 90. Por eso el valor relajado puede subestimar el costo real."
+                }
+              ]
             }
           ],
           "solucionDesarrollada": "Como G1 máx es 40 kW < 50 kW, es obligatorio encender G2 (y_2=1) y por y_2<=y_1 también G1 (y_1=1). Al ser G1 más barato por kW ($18 < $25), se satura x_1=40 y se cubre el resto con x_2=10: Z* = 150+90+40(18)+10(25) = $1.210. La relajación lineal pondría y_2=10/30=0.333 ($30 en vez de $90), exigiendo Branch & Bound.",
@@ -319,21 +427,75 @@
               "puntos": 12,
               "criterio": "Incorpora b, x_b <= 20b y actualiza x_1+x_2+x_b >= 60.",
               "habilidad": "Adaptar el modelo",
-              "repaso": "O12-1"
+              "repaso": "O12-1",
+              "criteriosBinarios": [
+                "Introduzco una binaria y vinculo la capacidad del recurso nuevo.",
+                "Incluyo su flujo en la nueva demanda."
+              ],
+              "anclas": [
+                {
+                  "porcentaje": 0,
+                  "respuesta": "Agrego un flujo sin tope y mantengo la demanda anterior. La alternativa queda mal definida."
+                },
+                {
+                  "porcentaje": 50,
+                  "respuesta": "Agrego una binaria b y un flujo acotado por 20b. Falta actualizar la demanda."
+                },
+                {
+                  "porcentaje": 100,
+                  "respuesta": "Uso una binaria b y un flujo no negativo acotado por 20b. La suma de los tres flujos debe alcanzar al menos 60."
+                }
+              ]
             },
             {
               "nombre": "Comparación cuantitativa de alternativas",
               "puntos": 10,
               "criterio": "Compara G1+Batería ($1.270) vs G1+G2 ($1.460).",
               "habilidad": "Comparar escenarios",
-              "repaso": "O12-1"
+              "repaso": "O12-1",
+              "criteriosBinarios": [
+                "Calculo el costo 1460 de la alternativa original con la nueva demanda.",
+                "Calculo 1270 para la alternativa nueva usando costos variables y fijos."
+              ],
+              "anclas": [
+                {
+                  "porcentaje": 0,
+                  "respuesta": "Comparo solo las tarifas unitarias. Los costos fijos podrían cambiar la decisión."
+                },
+                {
+                  "porcentaje": 50,
+                  "respuesta": "Obtengo 1460 para la alternativa original. Falta valorar el recurso nuevo."
+                },
+                {
+                  "porcentaje": 100,
+                  "respuesta": "Comparo 1460 con 1270 incluyendo el cargo fijo y el uso de cada recurso. La alternativa nueva ahorra 190."
+                }
+              ]
             },
             {
               "nombre": "Justificación de la decisión final",
               "puntos": 8,
               "criterio": "Explica el intercambio entre costo fijo y costo marginal.",
               "habilidad": "Verificar y defender",
-              "repaso": "O12-2"
+              "repaso": "O12-2",
+              "criteriosBinarios": [
+                "Identifico qué alternativa es viable y de menor costo.",
+                "Explico que el ahorro variable compensa el cambio de costos fijos."
+              ],
+              "anclas": [
+                {
+                  "porcentaje": 0,
+                  "respuesta": "Elijo la apertura de precio más bajo sin mirar el despacho. Falta comparar alternativas completas."
+                },
+                {
+                  "porcentaje": 50,
+                  "respuesta": "Elijo el recurso nuevo por el resultado total, pero aún no explico por qué cambia el costo."
+                },
+                {
+                  "porcentaje": 100,
+                  "respuesta": "Elijo la alternativa nueva: cubre la misma demanda y ahorra 190. La menor tarifa de las unidades transferidas compensa el cambio de cargo fijo."
+                }
+              ]
             }
           ],
           "solucionDesarrollada": "Opción 1 (G1+G2): 150+90+40(18)+20(25) = $1.460. Opción 2 (G1+Batería): 150+200+40(18)+20(10) = $1.270 (ahorro $190, y_2=0 cumple y_2<=y_1). Se debe agregar b, x_b<=20b y ampliar la suma de demanda.",
@@ -442,21 +604,75 @@
               "puntos": 15,
               "criterio": "Define y_i in {0,1} y cotas de capacidad.",
               "habilidad": "Modelar decisiones",
-              "repaso": "O4-2"
+              "repaso": "O4-2",
+              "criteriosBinarios": [
+                "Defino ambos flujos no negativos y ambas aperturas binarias.",
+                "Escribo las dos capacidades vinculadas a la apertura."
+              ],
+              "anclas": [
+                {
+                  "porcentaje": 0,
+                  "respuesta": "Usaría solo dos cantidades sin variables de apertura. Falta representar el encendido."
+                },
+                {
+                  "porcentaje": 50,
+                  "respuesta": "Uso dos flujos no negativos y dos binarias. Falta escribir qué límite activa cada binaria."
+                },
+                {
+                  "porcentaje": 100,
+                  "respuesta": "Uso x₁, x₂ no negativos y y₁, y₂ binarias. Escribo x₁≤50y₁ y x₂≤40y₂. Las cotas bloquean el flujo de una instalación apagada."
+                }
+              ]
             },
             {
               "nombre": "Implicación lógica y demanda",
               "puntos": 10,
               "criterio": "Escribe y_2 <= y_1 y x_1 + x_2 >= 65.",
               "habilidad": "Formular restricciones",
-              "repaso": "O1-1"
+              "repaso": "O1-1",
+              "criteriosBinarios": [
+                "Exijo que la suma de flujos sea al menos 65.",
+                "Escribo y₂≤y₁ en la dirección exigida."
+              ],
+              "anclas": [
+                {
+                  "porcentaje": 0,
+                  "respuesta": "Limito la demanda como máximo y exijo que la primera instalación dependa de la segunda. Ambas condiciones cambian la política."
+                },
+                {
+                  "porcentaje": 50,
+                  "respuesta": "Escribo x₁+x₂≥65. Todavía no vinculo las aperturas."
+                },
+                {
+                  "porcentaje": 100,
+                  "respuesta": "Exijo x₁+x₂≥65 y y₂≤y₁. Encender la segunda obliga a tener la primera encendida."
+                }
+              ]
             },
             {
               "nombre": "Justificación escrita del porqué",
               "puntos": 10,
               "criterio": "Explica discontinuidad del costo fijo.",
               "habilidad": "Justificar el método",
-              "repaso": "O5-2"
+              "repaso": "O5-2",
+              "criteriosBinarios": [
+                "Explico que el cargo fijo se activa al encender, independientemente del volumen.",
+                "Distingo el cargo de apertura del costo variable por unidad."
+              ],
+              "anclas": [
+                {
+                  "porcentaje": 0,
+                  "respuesta": "Toda instalación paga el mismo cargo por cada unidad. Confunde costo fijo y tarifa."
+                },
+                {
+                  "porcentaje": 50,
+                  "respuesta": "La apertura activa un cargo una vez. Todavía no represento el costo por unidad."
+                },
+                {
+                  "porcentaje": 100,
+                  "respuesta": "El cargo fijo multiplica la binaria de la instalación y la tarifa variable multiplica su flujo. El primer término desaparece al apagar la instalación."
+                }
+              ]
             }
           ],
           "solucionDesarrollada": "min 180y_1 + 100y_2 + 14x_1 + 22x_2 sujeto a x_1 <= 50y_1, x_2 <= 40y_2, x_1 + x_2 >= 65, y_2 <= y_1, x >= 0, y in {0,1}.",
@@ -556,21 +772,75 @@
               "puntos": 15,
               "criterio": "Determina x_1=50, x_2=15 y Z*=$1.310.",
               "habilidad": "Calcular el plan",
-              "repaso": "O11-1"
+              "repaso": "O11-1",
+              "criteriosBinarios": [
+                "Obtengo las dos cantidades óptimas.",
+                "Obtengo el costo total e incluyo los dos cargos fijos."
+              ],
+              "anclas": [
+                {
+                  "porcentaje": 0,
+                  "respuesta": "Asigno toda la demanda a la instalación más barata. El plan excede su capacidad."
+                },
+                {
+                  "porcentaje": 50,
+                  "respuesta": "Asigno 50 y 15. Todavía no incluyo los cargos fijos en mi costo."
+                },
+                {
+                  "porcentaje": 100,
+                  "respuesta": "La instalación más barata se satura en 50 y la otra cubre 15. Con ambas aperturas y ambos costos variables el costo es 1310."
+                }
+              ]
             },
             {
               "nombre": "Elección del método MILP / B&B",
               "puntos": 10,
               "criterio": "Justifica B&B frente a PL.",
               "habilidad": "Comprobar restricciones y costos",
-              "repaso": "O11-2"
+              "repaso": "O11-2",
+              "criteriosBinarios": [
+                "Identifico que las decisiones de apertura son binarias.",
+                "Explico cómo ramificar y acotar certifica el óptimo entero."
+              ],
+              "anclas": [
+                {
+                  "porcentaje": 0,
+                  "respuesta": "Resolvería un PL con aperturas de cualquier valor. La condición binaria queda fuera."
+                },
+                {
+                  "porcentaje": 50,
+                  "respuesta": "Necesito binarias para encender las instalaciones. Falta justificar el método de solución."
+                },
+                {
+                  "porcentaje": 100,
+                  "respuesta": "Uso MILP porque las aperturas son binarias. Ramificar separa alternativas de apertura y la relajación acota cuánto puede mejorar cada rama."
+                }
+              ]
             },
             {
               "nombre": "Explicación de brecha relajada",
               "puntos": 10,
               "criterio": "Señala y_2 = 0.375 en relajación lineal.",
               "habilidad": "Justificar el método",
-              "repaso": "O5-2"
+              "repaso": "O5-2",
+              "criteriosBinarios": [
+                "Calculo la activación fraccionaria 15/40.",
+                "Comparo el cargo relajado con el cargo fijo completo."
+              ],
+              "anclas": [
+                {
+                  "porcentaje": 0,
+                  "respuesta": "La relajación cobra el mismo costo de apertura. Ignora que la variable ya puede tomar fracciones."
+                },
+                {
+                  "porcentaje": 50,
+                  "respuesta": "La activación relajada es 15/40. Aún no cuantifico el efecto."
+                },
+                {
+                  "porcentaje": 100,
+                  "respuesta": "En la relajación, y₂=15/40, de modo que aporta 37.5 de costo fijo en lugar de 100. Por eso el valor relajado puede subestimar el costo real."
+                }
+              ]
             }
           ],
           "solucionDesarrollada": "C1 se satura en 50 TB ($14<$22) y C2 cubre 15 TB: Z* = 180+100+50(14)+15(22) = $1.310. En relajación lineal y_2=15/40=0.375, subestimando el costo fijo a $37.50.",
@@ -700,21 +970,75 @@
               "puntos": 12,
               "criterio": "Agrega c, x_3 <= 25c y actualiza demanda >= 75.",
               "habilidad": "Adaptar el modelo",
-              "repaso": "O12-1"
+              "repaso": "O12-1",
+              "criteriosBinarios": [
+                "Introduzco una binaria y vinculo la capacidad del recurso nuevo.",
+                "Incluyo su flujo en la nueva demanda."
+              ],
+              "anclas": [
+                {
+                  "porcentaje": 0,
+                  "respuesta": "Agrego un flujo sin tope y mantengo la demanda anterior. La alternativa queda mal definida."
+                },
+                {
+                  "porcentaje": 50,
+                  "respuesta": "Agrego una binaria b y un flujo acotado por 25b. Falta actualizar la demanda."
+                },
+                {
+                  "porcentaje": 100,
+                  "respuesta": "Uso una binaria b y un flujo no negativo acotado por 25b. La suma de los tres flujos debe alcanzar al menos 75."
+                }
+              ]
             },
             {
               "nombre": "Comparación cuantitativa de alternativas",
               "puntos": 10,
               "criterio": "Compara C1+C3 ($1.300) vs C1+C2 ($1.530).",
               "habilidad": "Comparar escenarios",
-              "repaso": "O12-1"
+              "repaso": "O12-1",
+              "criteriosBinarios": [
+                "Calculo el costo 1530 de la alternativa original con la nueva demanda.",
+                "Calculo 1300 para la alternativa nueva usando costos variables y fijos."
+              ],
+              "anclas": [
+                {
+                  "porcentaje": 0,
+                  "respuesta": "Comparo solo las tarifas unitarias. Los costos fijos podrían cambiar la decisión."
+                },
+                {
+                  "porcentaje": 50,
+                  "respuesta": "Obtengo 1530 para la alternativa original. Falta valorar el recurso nuevo."
+                },
+                {
+                  "porcentaje": 100,
+                  "respuesta": "Comparo 1530 con 1300 incluyendo el cargo fijo y el uso de cada recurso. La alternativa nueva ahorra 230."
+                }
+              ]
             },
             {
               "nombre": "Justificación de la decisión final",
               "puntos": 8,
               "criterio": "Explica el ahorro neto de $230.",
               "habilidad": "Verificar y defender",
-              "repaso": "O12-2"
+              "repaso": "O12-2",
+              "criteriosBinarios": [
+                "Identifico qué alternativa es viable y de menor costo.",
+                "Explico que el ahorro variable compensa el cambio de costos fijos."
+              ],
+              "anclas": [
+                {
+                  "porcentaje": 0,
+                  "respuesta": "Elijo la apertura de precio más bajo sin mirar el despacho. Falta comparar alternativas completas."
+                },
+                {
+                  "porcentaje": 50,
+                  "respuesta": "Elijo el recurso nuevo por el resultado total, pero aún no explico por qué cambia el costo."
+                },
+                {
+                  "porcentaje": 100,
+                  "respuesta": "Elijo la alternativa nueva: cubre la misma demanda y ahorra 230. La menor tarifa de las unidades transferidas compensa el cambio de cargo fijo."
+                }
+              ]
             }
           ],
           "solucionDesarrollada": "C1+C2 para 75 TB: 180+100+50(14)+25(22) = $1.530. C1+C3 para 75 TB: 180+220+50(14)+25(8) = $1.300 (ahorro $230).",

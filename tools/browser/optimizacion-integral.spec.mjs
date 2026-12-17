@@ -421,13 +421,18 @@ test("El simulacro guarda los apartados, entrega al vencer y registra el puntaje
   });
   await page.reload();
   await expect(first.locator("[data-cf-part]").first()).toHaveValue("Defino flujos x y binarias y para encender los generadores.");
-  const scoring = first.locator("[data-cf-score]").first();
-  await expect(scoring).toBeVisible();
-  await scoring.selectOption("15");
+  const scoring = first.locator("[data-cf-calibration]").first();
+  await scoring.locator("summary").click();
+  await expect(scoring.locator("[data-cf-criterion]").first()).toBeDisabled();
+  await scoring.locator("[data-cf-compare]").check();
+  await scoring.locator("[data-cf-criterion]").first().check();
+  await expect(page.locator("[data-cf-report]")).toContainText("7/100 pts autoevaluados");
+  await scoring.locator("[data-cf-criterion]").last().check();
   await expect(page.locator("[data-cf-report]")).toContainText("15/100 pts autoevaluados");
   await expect(page.locator("[data-cf-report] a")).toBeVisible();
   await page.reload();
-  await expect(scoring).toHaveValue("15");
+  await scoring.locator("summary").click();
+  await expect(scoring.locator("[data-cf-criterion]").last()).toBeChecked();
 
   await page.getByRole("button", { name: "Práctica rápida" }).click();
   await page.locator("#opt-cf-start-btn").click();

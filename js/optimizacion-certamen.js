@@ -261,16 +261,25 @@
                                   ${mode === "desarrollo" ? html`<fieldset>
                                     <legend>Autoevaluación por apartado</legend>
                                     ${(p.rubricaApartados || []).map((criterion, part) => {
-                                      const saved = review[`puntos:${p.id}`]?.[part] ?? "";
                                       const available = (part === p.rubricaApartados.length - 1 ? draft.why : draft.parts?.[part])?.trim();
-                                      return html`<label class="opt-solver-editor-label">${criterion.nombre} · ${criterion.criterio}
-                                        <select data-cf-score="${p.id}:${part}" ${available ? "" : "disabled"}>
-                                          <option value="" ${saved === "" ? "selected" : ""}>${available ? "Pendiente" : "Sin respuesta"}</option>
-                                          ${[0, Math.floor(criterion.puntos / 2), criterion.puntos].map((points) => html`
-                                            <option value="${points}" ${saved === points ? "selected" : ""}>${points} de ${criterion.puntos} pts</option>
-                                          `)}
-                                        </select>
-                                      </label>`;
+                                      const saved = review[`calibracion:${p.id}`]?.[part];
+                                      return html`<details data-cf-calibration="${p.id}:${part}">
+                                        <summary>${criterion.nombre} · ${criterion.puntos} puntos</summary>
+                                        <p>Tu respuesta · ${available || "Sin respuesta"}</p>
+                                        <dl>${criterion.anclas.map(({ porcentaje, respuesta }) => html`
+                                          <dt>${porcentaje}%</dt><dd>${respuesta}</dd>`)}</dl>
+                                        <label class="opt-prep-option">
+                                          <input type="checkbox" data-cf-compare ${saved?.compared ? "checked" : ""} ${available ? "" : "disabled"}>
+                                          Comparé mi respuesta con las tres anclas.
+                                        </label>
+                                        <fieldset data-cf-checklist ${saved?.compared && available ? "" : "disabled"}>
+                                          <legend>Marca la evidencia que aparece en tu respuesta</legend>
+                                          ${criterion.criteriosBinarios.map((criterion, index) => html`<label class="opt-prep-option">
+                                            <input type="checkbox" data-cf-criterion value="${index}" ${saved?.criteria?.includes(index) ? "checked" : ""}>
+                                            ${criterion}
+                                          </label>`)}
+                                        </fieldset>
+                                      </details>`;
                                     })}
                                   </fieldset>` : ""}
                                   <p>${graded.validation?.reason || "Compara tu justificación con la pauta."}</p>
@@ -394,7 +403,8 @@
             const draft = parseDraft(shownAttempt.codigos?.[index]);
             for (const [i, criterion] of (problem.rubricaApartados || []).entries()) {
               const item = skills.get(criterion.habilidad) || { earned: 0, max: 0, target: criterion.repaso };
-              const value = scores[`puntos:${problem.id}`]?.[i];
+              const entry = scores[`calibracion:${problem.id}`]?.[i];
+              const value = entry?.compared ? Math.floor(criterion.puntos * entry.criteria.length / 2) : undefined;
               const answer = i === problem.rubricaApartados.length - 1 ? draft.why : draft.parts?.[i];
               if (answer?.trim() && value === undefined) pending++;
               if (value !== undefined) marked++;
@@ -414,16 +424,21 @@
           `);
         }
         showReport(review);
-        els.article.querySelectorAll("[data-cf-score]").forEach((select) => {
-          select.addEventListener("change", () => {
-            const [problem, part] = select.dataset.cfScore.split(":");
+        els.article.querySelectorAll("[data-cf-calibration]").forEach((unit) => {
+          unit.addEventListener("change", () => {
+            const [problem, part] = unit.dataset.cfCalibration.split(":");
+            const compared = unit.querySelector("[data-cf-compare]").checked;
+            const fieldset = unit.querySelector("[data-cf-checklist]");
+            fieldset.disabled = !compared;
+            const criteria = [];
+            for (const item of fieldset.querySelectorAll("[data-cf-criterion]")) {
+              if (!compared) item.checked = false;
+              if (item.checked) criteria.push(Number(item.value));
+            }
             const saved = PyBook.storage.get(reviewKey, {});
             const previous = saved[shownAttempt.id] || {};
-            const key = `puntos:${problem}`;
-            const scores = { ...previous[key] };
-            if (select.value === "") delete scores[part];
-            else scores[part] = Number(select.value);
-            const next = { ...previous, [key]: scores };
+            const key = `calibracion:${problem}`;
+            const next = { ...previous, [key]: { ...previous[key], [part]: { compared, criteria } } };
             PyBook.storage.set(reviewKey, { ...saved, [shownAttempt.id]: next });
             showReport(next);
           });
