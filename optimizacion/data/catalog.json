@@ -4263,6 +4263,30 @@
               "answer": "Que no crea ni consume unidades. El total que entra es igual al que sale."
             }
           },
+          "lessonPilot": {
+            "errorId": "O8.balance-signos",
+            "recap": [
+              "Etiqueta origen y destino",
+              "Cuenta entradas y salidas",
+              "Iguala ambos flujos en el hub",
+              "Aplica capacidades por arco",
+              "Suma los costos del corredor"
+            ],
+            "ticket": [
+              [
+                "¿Qué saldo neto tiene el hub puro?",
+                "Cero."
+              ],
+              [
+                "¿Puede salir más de lo que entra en el hub puro?",
+                "No. No hay producción propia ni inventario."
+              ],
+              [
+                "¿Cómo calculas la tarifa del corredor indirecto?",
+                "Sumas las tarifas unitarias de sus arcos."
+              ]
+            ]
+          },
           "miniLab": true,
           "prerrequisitos": [
             "O7-2"
@@ -4424,6 +4448,30 @@
               "prompt": "¿Por qué el costo unitario de H suma dos tarifas y su capacidad toma el mínimo de los tramos?",
               "answer": "Cada unidad atraviesa los dos arcos, paga ambos y debe caber en cada uno."
             }
+          },
+          "lessonPilot": {
+            "errorId": "O8.ruta-directa",
+            "recap": [
+              "Ubica fuentes y demandas",
+              "Sigue el sentido de los arcos",
+              "Escribe balances por router",
+              "Prueba capacidad de corte",
+              "Evalúa un refuerzo"
+            ],
+            "ticket": [
+              [
+                "¿Qué demuestra un corte con capacidad menor a la demanda?",
+                "Que ninguna distribución puede abastecer ese conjunto."
+              ],
+              [
+                "¿Qué pasa si amplías un arco fuera del corte?",
+                "Ese aumento por sí solo no elimina el cuello de botella del corte."
+              ],
+              [
+                "¿Puede un router desviar flujo a otro?",
+                "Sí, dentro del sentido y capacidad del enlace y conservando el balance."
+              ]
+            ]
           },
           "prerrequisitos": [
             "O8-1"
