@@ -82,7 +82,7 @@ export function computeSwPayload({ extraHashSalt = "" } = {}) {
     .createHash("sha256")
     .update(JSON.stringify({ shellList, englishList, dataList, extraHashSalt }))
     .update(indexHtml)
-    .update(JSON.stringify(mathAssets.map((asset) => fs.readFileSync(path.join(ROOT, asset), "utf8"))))
+    .update(JSON.stringify(mathAssets.map((asset) => fs.readFileSync(path.join(ROOT, asset), "utf8").replace(/\r\n/g, "\n"))))
     .update(fs.readFileSync(path.join(ROOT, "assets/sidebar-icons.svg")))
     .update(JSON.stringify((manifest.certamenModules || []).map(id =>
       fs.readFileSync(path.join(ROOT, "data/certamenes", `${id}.js`), "utf8"))))
