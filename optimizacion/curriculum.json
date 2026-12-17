@@ -183,7 +183,7 @@
           "title": "Sistemas lineales, matrices y pivoteo gaussiano",
           "officialIds": [],
           "prerrequisitos": [
-            "MAT061: matrices y sistemas lineales"
+            "MAT061"
           ],
           "ejercicioComprobacion": "ej-opt-o0-1",
           "practiceId": "O0-CAL-01",
@@ -328,15 +328,18 @@
                 "Diez y ocho en el orden de las dos ecuaciones."
               ]
             ]
-          }
+          },
+          "prerequisiteSkills": [
+            "algebra"
+          ]
         },
         {
           "id": "O0-2",
           "title": "Semiplanos, convexidad básica y grafos en Python",
           "officialIds": [],
           "prerrequisitos": [
-            "INF129: colecciones y funciones",
-            "O0-1"
+            "MAT061",
+            "INF129"
           ],
           "ejercicioComprobacion": "ej-opt-o0-2",
           "practiceId": "O0-FOR-01",
@@ -487,7 +490,11 @@
                 "La segunda. Consume quince de doce unidades."
               ]
             ]
-          }
+          },
+          "prerequisiteSkills": [
+            "algebra",
+            "python"
+          ]
         }
       ]
     },
@@ -504,7 +511,6 @@
             "INF-O-02"
           ],
           "prerrequisitos": [
-            "O0-1",
             "O0-2"
           ],
           "ejercicioComprobacion": "ej-opt-o1-1",
@@ -653,7 +659,11 @@
                 "Incumple montaje y prueba a la vez."
               ]
             ]
-          }
+          },
+          "prerequisiteSkills": [
+            "sumas",
+            "semiplanos"
+          ]
         },
         {
           "id": "O1-2",
@@ -829,7 +839,10 @@
                 "Con la misma carga, ambos saldos bajan a cuatro."
               ]
             ]
-          }
+          },
+          "prerequisiteSkills": [
+            "formulacion"
+          ]
         },
         {
           "id": "O1-3",
@@ -989,7 +1002,10 @@
                 "Entrega cuatro y se necesitan cinco."
               ]
             ]
-          }
+          },
+          "prerequisiteSkills": [
+            "formulacion"
+          ]
         }
       ]
     },
@@ -1006,6 +1022,8 @@
             "INF-O-05"
           ],
           "prerrequisitos": [
+            "O0-2",
+            "O0-1",
             "O1-3"
           ],
           "ejercicioComprobacion": "ej-opt-o2-1",
@@ -1121,7 +1139,12 @@
               "prompt": "¿Por qué el cruce de dos fronteras puede descartarse?",
               "answer": "Porque una tercera restricción puede violarse aunque ambas fronteras se cumplan."
             }
-          }
+          },
+          "prerequisiteSkills": [
+            "semiplanos",
+            "eliminacion",
+            "factibilidad"
+          ]
         },
         {
           "id": "O2-2",
@@ -1281,7 +1304,10 @@
               "prompt": "¿Por qué un punto interior de la arista empata con los extremos?",
               "answer": "La función objetivo es lineal y una combinación convexa de valores iguales conserva el valor."
             }
-          }
+          },
+          "prerequisiteSkills": [
+            "vertices"
+          ]
         },
         {
           "id": "O2-3",
@@ -1290,7 +1316,9 @@
             "INF-O-05"
           ],
           "prerrequisitos": [
-            "O2-2"
+            "O2-1",
+            "O2-2",
+            "INF129"
           ],
           "ejercicioComprobacion": "ej-opt-o2-3",
           "practiceId": "O2-CON-01",
@@ -1400,7 +1428,12 @@
               "prompt": "¿Por qué la región no acotada no impide un mínimo?",
               "answer": "Alejarse en cualquier dirección no negativa aumenta el costo y el punto propuesto alcanza la cota inferior."
             }
-          }
+          },
+          "prerequisiteSkills": [
+            "vertices",
+            "regiones",
+            "python"
+          ]
         }
       ]
     },
@@ -1417,7 +1450,8 @@
             "INF-O-06"
           ],
           "prerrequisitos": [
-            "O2-3"
+            "O0-1",
+            "O2-1"
           ],
           "ejercicioComprobacion": "ej-opt-o3-1",
           "practiceId": "O3-CAL-01",
@@ -1556,7 +1590,11 @@
               "prompt": "¿Por qué se elige la menor razón positiva de este caso?",
               "answer": "Aumentar más x_1 haría negativa la primera holgura, aunque la segunda todavía admitiera aumento."
             }
-          }
+          },
+          "prerequisiteSkills": [
+            "eliminacion",
+            "vertices"
+          ]
         },
         {
           "id": "O3-2",
@@ -1565,7 +1603,8 @@
             "INF-O-06"
           ],
           "prerrequisitos": [
-            "O3-1"
+            "O3-1",
+            "O2-2"
           ],
           "ejercicioComprobacion": "ej-opt-o3-2",
           "practiceId": "O3-CON-01",
@@ -1705,7 +1744,11 @@
               "answer": "El objetivo puede quedarse igual por degeneración. La regla de Bland fija las dos decisiones de desempate y evita el ciclaje."
             },
             "control": "C3"
-          }
+          },
+          "prerequisiteSkills": [
+            "tableau",
+            "regiones"
+          ]
         }
       ]
     },
@@ -1725,7 +1768,8 @@
             "INF-O-07"
           ],
           "prerrequisitos": [
-            "O3-2"
+            "O1-3",
+            "O2-1"
           ],
           "ejercicioComprobacion": "ej-opt-o4-1",
           "practiceId": "O4-CAL-01",
@@ -1858,7 +1902,11 @@
                 "No. Contiene todas las soluciones enteras."
               ]
             ]
-          }
+          },
+          "prerequisiteSkills": [
+            "factibilidad",
+            "vertices"
+          ]
         },
         {
           "id": "O4-2",
@@ -1867,6 +1915,7 @@
             "INF-O-07"
           ],
           "prerrequisitos": [
+            "O1-1",
             "O4-1"
           ],
           "ejercicioComprobacion": "ej-opt-o4-2",
@@ -1985,7 +2034,11 @@
                 "No. El flujo cero sigue permitido."
               ]
             ]
-          }
+          },
+          "prerequisiteSkills": [
+            "formulacion",
+            "dominio-entero"
+          ]
         },
         {
           "id": "O4-3",
@@ -2199,7 +2252,10 @@
                 "Cobertura, supervisión y descanso en los turnos afectados."
               ]
             ]
-          }
+          },
+          "prerequisiteSkills": [
+            "activacion"
+          ]
         }
       ]
     },
@@ -2216,7 +2272,7 @@
             "INF-O-08"
           ],
           "prerrequisitos": [
-            "O4-3"
+            "O4-1"
           ],
           "ejercicioComprobacion": "ej-opt-o5-1",
           "practiceId": "O5-FOR-01",
@@ -2332,7 +2388,10 @@
                 "No. La incumbente debe ser entera y factible."
               ]
             ]
-          }
+          },
+          "prerequisiteSkills": [
+            "dominio-entero"
+          ]
         },
         {
           "id": "O5-2",
@@ -2467,7 +2526,10 @@
                 "La incumbente y las cotas de las ramas abiertas, con su brecha."
               ]
             ]
-          }
+          },
+          "prerequisiteSkills": [
+            "ramificacion"
+          ]
         }
       ]
     },
@@ -2484,7 +2546,7 @@
             "INF-O-09"
           ],
           "prerrequisitos": [
-            "O5-2"
+            "O1-1"
           ],
           "ejercicioComprobacion": "ej-opt-o6-1",
           "practiceId": "O6-CON-01",
@@ -2624,7 +2686,10 @@
                 "Cuando quedan valores únicos compatibles en todas las variables."
               ]
             ]
-          }
+          },
+          "prerequisiteSkills": [
+            "formulacion"
+          ]
         },
         {
           "id": "O6-2",
@@ -2633,7 +2698,8 @@
             "INF-O-09"
           ],
           "prerrequisitos": [
-            "O6-1"
+            "O6-1",
+            "O4-3"
           ],
           "ejercicioComprobacion": "ej-opt-o6-2",
           "practiceId": "O6-CAL-01",
@@ -2803,7 +2869,11 @@
                 "Para representar el último término del calendario."
               ]
             ]
-          }
+          },
+          "prerequisiteSkills": [
+            "precedencia",
+            "turnos"
+          ]
         }
       ]
     },
@@ -2823,7 +2893,8 @@
             "INF-O-10"
           ],
           "prerrequisitos": [
-            "O6-2"
+            "O1-1",
+            "O1-2"
           ],
           "ejercicioComprobacion": "ej-opt-o7-1",
           "practiceId": "O7-CAL-01",
@@ -2986,7 +3057,11 @@
                 "No. El ajuste está limitado por el menor envío que disminuye."
               ]
             ]
-          }
+          },
+          "prerequisiteSkills": [
+            "formulacion",
+            "balance"
+          ]
         },
         {
           "id": "O7-2",
@@ -3161,7 +3236,10 @@
                 "Sí, si sus arcos de entrada no permiten cubrir el pedido."
               ]
             ]
-          }
+          },
+          "prerequisiteSkills": [
+            "transporte"
+          ]
         }
       ]
     },
@@ -3178,6 +3256,7 @@
             "INF-O-11"
           ],
           "prerrequisitos": [
+            "O7-1",
             "O7-2"
           ],
           "ejercicioComprobacion": "ej-opt-o8-1",
@@ -3323,7 +3402,11 @@
                 "Sumas las tarifas unitarias de sus arcos."
               ]
             ]
-          }
+          },
+          "prerequisiteSkills": [
+            "transporte",
+            "arcos"
+          ]
         },
         {
           "id": "O8-2",
@@ -3332,7 +3415,8 @@
             "INF-O-11"
           ],
           "prerrequisitos": [
-            "O8-1"
+            "O8-1",
+            "O7-2"
           ],
           "ejercicioComprobacion": "ej-opt-o8-2",
           "practiceId": "O8-CAL-01",
@@ -3492,7 +3576,11 @@
                 "Sí, dentro del sentido y capacidad del enlace y conservando el balance."
               ]
             ]
-          }
+          },
+          "prerequisiteSkills": [
+            "transbordo",
+            "arcos"
+          ]
         }
       ]
     },
@@ -3512,7 +3600,8 @@
             "INF-O-12"
           ],
           "prerrequisitos": [
-            "O8-2"
+            "O1-1",
+            "O4-1"
           ],
           "ejercicioComprobacion": "ej-opt-o9-1",
           "practiceId": "O9-FOR-01",
@@ -3660,7 +3749,11 @@
                 "Se excluye del modelo o se fija su decisión en cero."
               ]
             ]
-          }
+          },
+          "prerequisiteSkills": [
+            "formulacion",
+            "dominio-entero"
+          ]
         },
         {
           "id": "O9-2",
@@ -3669,7 +3762,8 @@
             "INF-O-12"
           ],
           "prerrequisitos": [
-            "O9-1"
+            "O9-1",
+            "O7-2"
           ],
           "ejercicioComprobacion": "ej-opt-o9-2",
           "practiceId": "O9-CAL-01",
@@ -3833,7 +3927,11 @@
                 "No, si representa inactividad y su costo se declara cero."
               ]
             ]
-          }
+          },
+          "prerequisiteSkills": [
+            "asignacion",
+            "arcos"
+          ]
         }
       ]
     },
@@ -3850,7 +3948,7 @@
             "INF-O-13"
           ],
           "prerrequisitos": [
-            "O9-2"
+            "O9-1"
           ],
           "ejercicioComprobacion": "ej-opt-o10-1",
           "practiceId": "O10-CON-01",
@@ -3932,7 +4030,10 @@
                 "Al menos una salida hacia el resto del tour."
               ]
             ]
-          }
+          },
+          "prerequisiteSkills": [
+            "asignacion"
+          ]
         },
         {
           "id": "O10-2",
@@ -4104,7 +4205,10 @@
                 "Cuando coinciden y el tour fue verificado."
               ]
             ]
-          }
+          },
+          "prerequisiteSkills": [
+            "ciclos"
+          ]
         }
       ]
     },
@@ -4121,7 +4225,9 @@
             "INF-O-14"
           ],
           "prerrequisitos": [
-            "O10-2"
+            "INF129",
+            "O2-3",
+            "O4-1"
           ],
           "ejercicioComprobacion": "ej-opt-o11-1",
           "practiceId": "O11-FOR-01",
@@ -4274,7 +4380,12 @@
               "prompt": "¿Por qué comprobar el objetivo con el signo original?",
               "answer": "Porque el solver minimiza el negativo de la ganancia y el informe usa la ganancia."
             }
-          }
+          },
+          "prerequisiteSkills": [
+            "python",
+            "convencion-solver",
+            "dominio-entero"
+          ]
         },
         {
           "id": "O11-2",
@@ -4283,7 +4394,9 @@
             "INF-O-14"
           ],
           "prerrequisitos": [
-            "O11-1"
+            "O11-1",
+            "O8-1",
+            "INF129"
           ],
           "ejercicioComprobacion": "ej-opt-o11-2",
           "practiceId": "O11-CAL-01",
@@ -4500,7 +4613,12 @@
               "prompt": "¿Por qué dar holguras separadas?",
               "answer": "Una salida válida para su arco puede violar la conservación del nodo."
             }
-          }
+          },
+          "prerequisiteSkills": [
+            "solver",
+            "transbordo",
+            "python"
+          ]
         }
       ]
     },
@@ -4518,7 +4636,8 @@
           "title": "Comparar políticas y analizar cambios en los datos",
           "officialIds": [],
           "prerrequisitos": [
-            "O11-2"
+            "O1-2",
+            "O11-1"
           ],
           "ejercicioComprobacion": "ej-opt-o12-1",
           "practiceId": "O12-CAL-01",
@@ -4675,13 +4794,18 @@
               "prompt": "¿Qué supuesto mueve la tarifa marginal?",
               "answer": "La disponibilidad de la sede económica para atender la siguiente unidad."
             }
-          }
+          },
+          "prerequisiteSkills": [
+            "balance",
+            "solver"
+          ]
         },
         {
           "id": "O12-2",
           "title": "Justificar el modelo y sus límites en una revisión",
           "officialIds": [],
           "prerrequisitos": [
+            "O11-2",
             "O12-1"
           ],
           "ejercicioComprobacion": "ej-opt-o12-2",
@@ -4842,7 +4966,11 @@
               "prompt": "¿Qué cambió la decisión en el último escenario?",
               "answer": "El mínimo de uso de la ruta cara, que resultó más restrictivo que el máximo de la barata."
             }
-          }
+          },
+          "prerequisiteSkills": [
+            "auditoria",
+            "sensibilidad"
+          ]
         }
       ]
     }
@@ -5232,6 +5360,108 @@
       "title": "Confundir el consumo con la holgura o asignar el sobrante a otro recurso",
       "lesson": "O1-3",
       "practice": "O1-CAL-01"
+    }
+  },
+  "skillGlossary": {
+    "algebra": {
+      "source": "MAT061",
+      "skill": "Resolver ecuaciones sencillas y leer coeficientes de una matriz"
+    },
+    "python": {
+      "source": "INF129",
+      "skill": "Leer listas, índices, funciones y comparaciones en Python"
+    },
+    "eliminacion": {
+      "source": "O0-1",
+      "skill": "Resolver sistemas mediante sustitución y operaciones de fila"
+    },
+    "semiplanos": {
+      "source": "O0-2",
+      "skill": "Identificar el lado factible de una desigualdad lineal"
+    },
+    "sumas": {
+      "source": "O0-2",
+      "skill": "Calcular consumos y costos mediante una suma ponderada"
+    },
+    "formulacion": {
+      "source": "O1-1",
+      "skill": "Traducir datos y decisiones a restricciones con unidades compatibles"
+    },
+    "balance": {
+      "source": "O1-2",
+      "skill": "Escribir la conservación de inventario entre dos períodos"
+    },
+    "factibilidad": {
+      "source": "O1-3",
+      "skill": "Comprobar cada regla antes de comparar el objetivo de dos planes"
+    },
+    "vertices": {
+      "source": "O2-1",
+      "skill": "Construir vértices factibles y evaluar una función objetivo lineal"
+    },
+    "regiones": {
+      "source": "O2-2",
+      "skill": "Distinguir infactibilidad, óptimos múltiples y ausencia de cota"
+    },
+    "convencion-solver": {
+      "source": "O2-3",
+      "skill": "Traducir objetivos de maximización a una API que minimiza"
+    },
+    "tableau": {
+      "source": "O3-1",
+      "skill": "Leer holguras, elegir una variable entrante y ejecutar un pivote"
+    },
+    "dominio-entero": {
+      "source": "O4-1",
+      "skill": "Distinguir una solución entera de la cota de su relajación"
+    },
+    "activacion": {
+      "source": "O4-2",
+      "skill": "Vincular variables binarias con capacidades y decisiones operativas"
+    },
+    "turnos": {
+      "source": "O4-3",
+      "skill": "Leer cobertura y disponibilidad en asignaciones de personas a turnos"
+    },
+    "ramificacion": {
+      "source": "O5-1",
+      "skill": "Separar enteros por ramas y distinguir cota de incumbente"
+    },
+    "precedencia": {
+      "source": "O6-1",
+      "skill": "Reducir dominios mediante precedencia y propagar sus efectos"
+    },
+    "transporte": {
+      "source": "O7-1",
+      "skill": "Construir una matriz de envíos y sus balances por origen y destino"
+    },
+    "arcos": {
+      "source": "O7-2",
+      "skill": "Representar arcos prohibidos, excedentes y límites locales"
+    },
+    "transbordo": {
+      "source": "O8-1",
+      "skill": "Conservar flujo en un nodo intermedio"
+    },
+    "asignacion": {
+      "source": "O9-1",
+      "skill": "Representar asignaciones uno a uno con variables binarias"
+    },
+    "ciclos": {
+      "source": "O10-1",
+      "skill": "Detectar subciclos siguiendo los sucesores de una asignación"
+    },
+    "solver": {
+      "source": "O11-1",
+      "skill": "Declarar un modelo en SciPy y verificar su estado y solución"
+    },
+    "auditoria": {
+      "source": "O11-2",
+      "skill": "Reconstruir balances, costos y residuos desde los datos"
+    },
+    "sensibilidad": {
+      "source": "O12-1",
+      "skill": "Contrastar políticas ante datos y restricciones alternativas"
     }
   }
 }

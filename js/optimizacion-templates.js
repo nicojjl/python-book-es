@@ -498,9 +498,10 @@
         <div class="opt-sections-flow" ${pilot ? html`data-opt-pilot="v2"` : ""}>
           ${pilot ? html`<section class="opt-meta-card opt-block" data-opt-section="mapaPrerrequisitos">
             <h2>Mapa de prerrequisitos</h2>
-            <ol>${(lesson.prerrequisitos || []).map((topic) => html`<li>${topic}</li>`)}
-              <li>Meta · ${lesson.objetivoVerificable}</li>
-            </ol>
+            <ul>${lesson.prerequisiteMap.map(({ source, skill }) => html`<li>
+              ${source.startsWith("O") ? html`<a href="#opt-${source.toLowerCase()}">${source}</a>` : html`<strong>${source}</strong>`}
+              <span> · ${skill}</span>
+            </li>`)}</ul>
           </section>` : ""}
           ${spec.introduccion ? html`
             <section class="opt-introduction" aria-label="Introducción">

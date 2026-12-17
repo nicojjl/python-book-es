@@ -59,6 +59,7 @@ const modules = (curriculum.units || []).map((unit) => {
         ...(cls.extension ? { extension: cls.extension } : {}),
         ...(miniLabs[cls.id] ? { miniLab: true } : {}),
         prerrequisitos: cls.prerrequisitos || [],
+        prerequisiteMap: cls.prerequisiteSkills.map((id) => ({ id, ...curriculum.skillGlossary[id] })),
         ejercicioComprobacion: cls.ejercicioComprobacion,
         practica: `${practice.id} · ${practice.objetivo}`,
         practiceId: practice.id,

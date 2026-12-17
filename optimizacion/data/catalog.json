@@ -937,7 +937,14 @@
             ]
           },
           "prerrequisitos": [
-            "MAT061: matrices y sistemas lineales"
+            "MAT061"
+          ],
+          "prerequisiteMap": [
+            {
+              "id": "algebra",
+              "source": "MAT061",
+              "skill": "Resolver ecuaciones sencillas y leer coeficientes de una matriz"
+            }
           ],
           "ejercicioComprobacion": "ej-opt-o0-1",
           "practica": "O0-CAL-01 · Calcular la intersección de dos rectas frontera y evaluar una función lineal.",
@@ -1109,8 +1116,20 @@
             ]
           },
           "prerrequisitos": [
-            "INF129: colecciones y funciones",
-            "O0-1"
+            "MAT061",
+            "INF129"
+          ],
+          "prerequisiteMap": [
+            {
+              "id": "algebra",
+              "source": "MAT061",
+              "skill": "Resolver ecuaciones sencillas y leer coeficientes de una matriz"
+            },
+            {
+              "id": "python",
+              "source": "INF129",
+              "skill": "Leer listas, índices, funciones y comparaciones en Python"
+            }
           ],
           "ejercicioComprobacion": "ej-opt-o0-2",
           "practica": "O0-FOR-01 · Expresar geométricamente una restricción de ancho de banda compartido.",
@@ -1294,8 +1313,19 @@
             ]
           },
           "prerrequisitos": [
-            "O0-1",
             "O0-2"
+          ],
+          "prerequisiteMap": [
+            {
+              "id": "sumas",
+              "source": "O0-2",
+              "skill": "Calcular consumos y costos mediante una suma ponderada"
+            },
+            {
+              "id": "semiplanos",
+              "source": "O0-2",
+              "skill": "Identificar el lado factible de una desigualdad lineal"
+            }
           ],
           "ejercicioComprobacion": "ej-opt-o1-1",
           "practica": "O1-CON-01 · Identificar errores de consistencia dimensional y balance multiperíodo.",
@@ -1491,6 +1521,13 @@
           "prerrequisitos": [
             "O1-1"
           ],
+          "prerequisiteMap": [
+            {
+              "id": "formulacion",
+              "source": "O1-1",
+              "skill": "Traducir datos y decisiones a restricciones con unidades compatibles"
+            }
+          ],
           "ejercicioComprobacion": "ej-opt-o1-2",
           "practica": "O1-FOR-01 · Distinguir entre CSP y COP y formular un modelo indexado de servidores.",
           "practiceId": "O1-FOR-01",
@@ -1668,6 +1705,13 @@
           "prerrequisitos": [
             "O1-1"
           ],
+          "prerequisiteMap": [
+            {
+              "id": "formulacion",
+              "source": "O1-1",
+              "skill": "Traducir datos y decisiones a restricciones con unidades compatibles"
+            }
+          ],
           "ejercicioComprobacion": "ej-opt-o1-3",
           "practica": "O1-CAL-01 · Verificar el inventario final y costo total de un plan de 2 períodos.",
           "practiceId": "O1-CAL-01",
@@ -1821,7 +1865,26 @@
           },
           "miniLab": true,
           "prerrequisitos": [
+            "O0-2",
+            "O0-1",
             "O1-3"
+          ],
+          "prerequisiteMap": [
+            {
+              "id": "semiplanos",
+              "source": "O0-2",
+              "skill": "Identificar el lado factible de una desigualdad lineal"
+            },
+            {
+              "id": "eliminacion",
+              "source": "O0-1",
+              "skill": "Resolver sistemas mediante sustitución y operaciones de fila"
+            },
+            {
+              "id": "factibilidad",
+              "source": "O1-3",
+              "skill": "Comprobar cada regla antes de comparar el objetivo de dos planes"
+            }
           ],
           "ejercicioComprobacion": "ej-opt-o2-1",
           "practica": "O2-CAL-01 · Encontrar el óptimo gráfico evaluando vértices y detectando restricciones activas.",
@@ -2001,6 +2064,13 @@
           "prerrequisitos": [
             "O2-1"
           ],
+          "prerequisiteMap": [
+            {
+              "id": "vertices",
+              "source": "O2-1",
+              "skill": "Construir vértices factibles y evaluar una función objetivo lineal"
+            }
+          ],
           "ejercicioComprobacion": "ej-opt-o2-2",
           "practica": "O2-FOR-01 · Identificar óptimos múltiples al comparar la pendiente de la función objetivo.",
           "practiceId": "O2-FOR-01",
@@ -2135,7 +2205,26 @@
             }
           },
           "prerrequisitos": [
-            "O2-2"
+            "O2-1",
+            "O2-2",
+            "INF129"
+          ],
+          "prerequisiteMap": [
+            {
+              "id": "vertices",
+              "source": "O2-1",
+              "skill": "Construir vértices factibles y evaluar una función objetivo lineal"
+            },
+            {
+              "id": "regiones",
+              "source": "O2-2",
+              "skill": "Distinguir infactibilidad, óptimos múltiples y ausencia de cota"
+            },
+            {
+              "id": "python",
+              "source": "INF129",
+              "skill": "Leer listas, índices, funciones y comparaciones en Python"
+            }
           ],
           "ejercicioComprobacion": "ej-opt-o2-3",
           "practica": "O2-CON-01 · Detectar el error de asumir que toda región no acotada implica óptimo infinito.",
@@ -2314,7 +2403,20 @@
           },
           "miniLab": true,
           "prerrequisitos": [
-            "O2-3"
+            "O0-1",
+            "O2-1"
+          ],
+          "prerequisiteMap": [
+            {
+              "id": "eliminacion",
+              "source": "O0-1",
+              "skill": "Resolver sistemas mediante sustitución y operaciones de fila"
+            },
+            {
+              "id": "vertices",
+              "source": "O2-1",
+              "skill": "Construir vértices factibles y evaluar una función objetivo lineal"
+            }
           ],
           "ejercicioComprobacion": "ej-opt-o3-1",
           "practica": "O3-CAL-01 · Ejecutar un pivoteo Simplex y leer la nueva solución básica factible.",
@@ -2479,7 +2581,20 @@
             "control": "C3"
           },
           "prerrequisitos": [
-            "O3-1"
+            "O3-1",
+            "O2-2"
+          ],
+          "prerequisiteMap": [
+            {
+              "id": "tableau",
+              "source": "O3-1",
+              "skill": "Leer holguras, elegir una variable entrante y ejecutar un pivote"
+            },
+            {
+              "id": "regiones",
+              "source": "O2-2",
+              "skill": "Distinguir infactibilidad, óptimos múltiples y ausencia de cota"
+            }
           ],
           "ejercicioComprobacion": "ej-opt-o3-2",
           "practica": "O3-CON-01 · Detectar un error en la prueba de razón mínima del Simplex.",
@@ -2652,7 +2767,20 @@
           },
           "miniLab": true,
           "prerrequisitos": [
-            "O3-2"
+            "O1-3",
+            "O2-1"
+          ],
+          "prerequisiteMap": [
+            {
+              "id": "factibilidad",
+              "source": "O1-3",
+              "skill": "Comprobar cada regla antes de comparar el objetivo de dos planes"
+            },
+            {
+              "id": "vertices",
+              "source": "O2-1",
+              "skill": "Construir vértices factibles y evaluar una función objetivo lineal"
+            }
           ],
           "ejercicioComprobacion": "ej-opt-o4-1",
           "practica": "O4-CAL-01 · Verificar por qué redondear el óptimo continuo falla frente al óptimo entero.",
@@ -2797,7 +2925,20 @@
             ]
           },
           "prerrequisitos": [
+            "O1-1",
             "O4-1"
+          ],
+          "prerequisiteMap": [
+            {
+              "id": "formulacion",
+              "source": "O1-1",
+              "skill": "Traducir datos y decisiones a restricciones con unidades compatibles"
+            },
+            {
+              "id": "dominio-entero",
+              "source": "O4-1",
+              "skill": "Distinguir una solución entera de la cota de su relajación"
+            }
           ],
           "ejercicioComprobacion": "ej-opt-o4-2",
           "practica": "O4-CON-01 · Detectar el error de redondear el óptimo continuo en PLE y de omitir activación Big-M.",
@@ -3030,6 +3171,13 @@
           "prerrequisitos": [
             "O4-2"
           ],
+          "prerequisiteMap": [
+            {
+              "id": "activacion",
+              "source": "O4-2",
+              "skill": "Vincular variables binarias con capacidades y decisiones operativas"
+            }
+          ],
           "ejercicioComprobacion": "ej-opt-o4-3",
           "practica": "O4-FOR-01 · Formular restricciones lógicas de selección, exclusión e implicación con binarias.",
           "practiceId": "O4-FOR-01",
@@ -3183,7 +3331,14 @@
             ]
           },
           "prerrequisitos": [
-            "O4-3"
+            "O4-1"
+          ],
+          "prerequisiteMap": [
+            {
+              "id": "dominio-entero",
+              "source": "O4-1",
+              "skill": "Distinguir una solución entera de la cota de su relajación"
+            }
           ],
           "ejercicioComprobacion": "ej-opt-o5-1",
           "practica": "O5-FOR-01 · Especificar las restricciones de ramificación sobre una variable fraccionaria.",
@@ -3336,6 +3491,13 @@
           "miniLab": true,
           "prerrequisitos": [
             "O5-1"
+          ],
+          "prerequisiteMap": [
+            {
+              "id": "ramificacion",
+              "source": "O5-1",
+              "skill": "Separar enteros por ramas y distinguir cota de incumbente"
+            }
           ],
           "ejercicioComprobacion": "ej-opt-o5-2",
           "practica": "O5-CAL-01 · Determinar la cota de ramificación y justificar la poda final en un árbol.",
@@ -3514,7 +3676,14 @@
           },
           "miniLab": true,
           "prerrequisitos": [
-            "O5-2"
+            "O1-1"
+          ],
+          "prerequisiteMap": [
+            {
+              "id": "formulacion",
+              "source": "O1-1",
+              "skill": "Traducir datos y decisiones a restricciones con unidades compatibles"
+            }
           ],
           "ejercicioComprobacion": "ej-opt-o6-1",
           "practica": "O6-CON-01 · Identificar qué valores elimina la propagación ante una restricción AllDifferent.",
@@ -3709,7 +3878,20 @@
             ]
           },
           "prerrequisitos": [
-            "O6-1"
+            "O6-1",
+            "O4-3"
+          ],
+          "prerequisiteMap": [
+            {
+              "id": "precedencia",
+              "source": "O6-1",
+              "skill": "Reducir dominios mediante precedencia y propagar sus efectos"
+            },
+            {
+              "id": "turnos",
+              "source": "O4-3",
+              "skill": "Leer cobertura y disponibilidad en asignaciones de personas a turnos"
+            }
           ],
           "ejercicioComprobacion": "ej-opt-o6-2",
           "practica": "O6-CAL-01 · Encontrar todas las soluciones factibles y optimizar un criterio de tiempo total.",
@@ -3911,7 +4093,20 @@
             ]
           },
           "prerrequisitos": [
-            "O6-2"
+            "O1-1",
+            "O1-2"
+          ],
+          "prerequisiteMap": [
+            {
+              "id": "formulacion",
+              "source": "O1-1",
+              "skill": "Traducir datos y decisiones a restricciones con unidades compatibles"
+            },
+            {
+              "id": "balance",
+              "source": "O1-2",
+              "skill": "Escribir la conservación de inventario entre dos períodos"
+            }
           ],
           "ejercicioComprobacion": "ej-opt-o7-1",
           "practica": "O7-CAL-01 · Calcular el costo total de una asignación de transporte con ruta prohibida.",
@@ -4106,6 +4301,13 @@
           "prerrequisitos": [
             "O7-1"
           ],
+          "prerequisiteMap": [
+            {
+              "id": "transporte",
+              "source": "O7-1",
+              "skill": "Construir una matriz de envíos y sus balances por origen y destino"
+            }
+          ],
           "ejercicioComprobacion": "ej-opt-o7-2",
           "practica": "O7-FOR-01 · Formular transporte con capacidad máxima por arco y ruta prohibida.",
           "practiceId": "O7-FOR-01",
@@ -4289,7 +4491,20 @@
           },
           "miniLab": true,
           "prerrequisitos": [
+            "O7-1",
             "O7-2"
+          ],
+          "prerequisiteMap": [
+            {
+              "id": "transporte",
+              "source": "O7-1",
+              "skill": "Construir una matriz de envíos y sus balances por origen y destino"
+            },
+            {
+              "id": "arcos",
+              "source": "O7-2",
+              "skill": "Representar arcos prohibidos, excedentes y límites locales"
+            }
           ],
           "ejercicioComprobacion": "ej-opt-o8-1",
           "practica": "O8-CON-01 · Detectar un error en la ecuación de conservación de flujo en un nodo de transbordo.",
@@ -4474,7 +4689,20 @@
             ]
           },
           "prerrequisitos": [
-            "O8-1"
+            "O8-1",
+            "O7-2"
+          ],
+          "prerequisiteMap": [
+            {
+              "id": "transbordo",
+              "source": "O8-1",
+              "skill": "Conservar flujo en un nodo intermedio"
+            },
+            {
+              "id": "arcos",
+              "source": "O7-2",
+              "skill": "Representar arcos prohibidos, excedentes y límites locales"
+            }
           ],
           "ejercicioComprobacion": "ej-opt-o8-2",
           "practica": "O8-CAL-01 · Decidir si conviene usar un hub de transbordo frente al enlace directo.",
@@ -4661,7 +4889,20 @@
             ]
           },
           "prerrequisitos": [
-            "O8-2"
+            "O1-1",
+            "O4-1"
+          ],
+          "prerequisiteMap": [
+            {
+              "id": "formulacion",
+              "source": "O1-1",
+              "skill": "Traducir datos y decisiones a restricciones con unidades compatibles"
+            },
+            {
+              "id": "dominio-entero",
+              "source": "O4-1",
+              "skill": "Distinguir una solución entera de la cota de su relajación"
+            }
           ],
           "ejercicioComprobacion": "ej-opt-o9-1",
           "practica": "O9-FOR-01 · Formular un problema de asignación rectangular (4 técnicos, 3 tareas).",
@@ -4851,7 +5092,20 @@
           },
           "miniLab": true,
           "prerrequisitos": [
-            "O9-1"
+            "O9-1",
+            "O7-2"
+          ],
+          "prerequisiteMap": [
+            {
+              "id": "asignacion",
+              "source": "O9-1",
+              "skill": "Representar asignaciones uno a uno con variables binarias"
+            },
+            {
+              "id": "arcos",
+              "source": "O7-2",
+              "skill": "Representar arcos prohibidos, excedentes y límites locales"
+            }
           ],
           "ejercicioComprobacion": "ej-opt-o9-2",
           "practica": "O9-CAL-01 · Resolver una asignación 3x3 con una tarea incompatible.",
@@ -4972,7 +5226,14 @@
           },
           "miniLab": true,
           "prerrequisitos": [
-            "O9-2"
+            "O9-1"
+          ],
+          "prerequisiteMap": [
+            {
+              "id": "asignacion",
+              "source": "O9-1",
+              "skill": "Representar asignaciones uno a uno con variables binarias"
+            }
           ],
           "ejercicioComprobacion": "ej-opt-o10-1",
           "practica": "O10-CON-01 · Explicar por qué las restricciones de grado no bastan en el TSP.",
@@ -5162,6 +5423,13 @@
           "prerrequisitos": [
             "O10-1"
           ],
+          "prerequisiteMap": [
+            {
+              "id": "ciclos",
+              "source": "O10-1",
+              "skill": "Detectar subciclos siguiendo los sucesores de una asignación"
+            }
+          ],
           "ejercicioComprobacion": "ej-opt-o10-2",
           "practica": "O10-CAL-01 · Distinguir entre un recorrido válido (cota superior) y la demostración de optimalidad.",
           "practiceId": "O10-CAL-01",
@@ -5350,7 +5618,26 @@
             ]
           },
           "prerrequisitos": [
-            "O10-2"
+            "INF129",
+            "O2-3",
+            "O4-1"
+          ],
+          "prerequisiteMap": [
+            {
+              "id": "python",
+              "source": "INF129",
+              "skill": "Leer listas, índices, funciones y comparaciones en Python"
+            },
+            {
+              "id": "convencion-solver",
+              "source": "O2-3",
+              "skill": "Traducir objetivos de maximización a una API que minimiza"
+            },
+            {
+              "id": "dominio-entero",
+              "source": "O4-1",
+              "skill": "Distinguir una solución entera de la cota de su relajación"
+            }
           ],
           "ejercicioComprobacion": "ej-opt-o11-1",
           "practica": "O11-FOR-01 · Convertir una restricción >= al formato matricial A_ub x <= b_ub de scipy.optimize.",
@@ -5591,7 +5878,26 @@
           },
           "miniLab": true,
           "prerrequisitos": [
-            "O11-1"
+            "O11-1",
+            "O8-1",
+            "INF129"
+          ],
+          "prerequisiteMap": [
+            {
+              "id": "solver",
+              "source": "O11-1",
+              "skill": "Declarar un modelo en SciPy y verificar su estado y solución"
+            },
+            {
+              "id": "transbordo",
+              "source": "O8-1",
+              "skill": "Conservar flujo en un nodo intermedio"
+            },
+            {
+              "id": "python",
+              "source": "INF129",
+              "skill": "Leer listas, índices, funciones y comparaciones en Python"
+            }
           ],
           "ejercicioComprobacion": "ej-opt-o11-2",
           "practica": "O11-CAL-01 · Verificar independientemente la solución devuelta por un solver contra el modelo original.",
@@ -5783,7 +6089,20 @@
             ]
           },
           "prerrequisitos": [
-            "O11-2"
+            "O1-2",
+            "O11-1"
+          ],
+          "prerequisiteMap": [
+            {
+              "id": "balance",
+              "source": "O1-2",
+              "skill": "Escribir la conservación de inventario entre dos períodos"
+            },
+            {
+              "id": "solver",
+              "source": "O11-1",
+              "skill": "Declarar un modelo en SciPy y verificar su estado y solución"
+            }
           ],
           "ejercicioComprobacion": "ej-opt-o12-1",
           "practica": "O12-CAL-01 · Evaluar el impacto de variar demanda y capacidad sobre el óptimo y las holguras.",
@@ -5966,7 +6285,20 @@
             ]
           },
           "prerrequisitos": [
+            "O11-2",
             "O12-1"
+          ],
+          "prerequisiteMap": [
+            {
+              "id": "auditoria",
+              "source": "O11-2",
+              "skill": "Reconstruir balances, costos y residuos desde los datos"
+            },
+            {
+              "id": "sensibilidad",
+              "source": "O12-1",
+              "skill": "Contrastar políticas ante datos y restricciones alternativas"
+            }
           ],
           "ejercicioComprobacion": "ej-opt-o12-2",
           "practica": "O12-FOR-01 · Elegir el método adecuado y defender los límites de la conclusión ante dos políticas.",
