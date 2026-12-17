@@ -50,6 +50,12 @@
     if (!root) return;
     const { html, raw } = PyBook._ctx;
     let idx = 0;
+    const stage = document.createElement("div");
+    const live = document.createElement("p");
+    live.className = "opt-lp-status";
+    live.setAttribute("role", "status");
+    live.setAttribute("aria-atomic", "true");
+    root.replaceChildren(stage, live);
 
     function draw() {
       const t = O31_TABLEAUS[idx];
@@ -63,13 +69,14 @@
             : isPivotRow || isPivotCol
               ? "opt-pivot-cross"
               : "";
-          return html`<td class="${cls}">${cell}</td>`;
+          if (cIdx === 0) return html`<th scope="row" class="${cls}">${cell}</th>`;
+          return html`<td class="${cls}">${cell}${isPivot ? html`<span class="sr-only"> · Pivote</span>` : ""}</td>`;
         });
         return html`<tr class="${rIdx === t.rows.length - 1 ? "opt-z-row" : ""}">${cells}</tr>`;
       });
 
       PyBook.setSafeHtml(
-        root,
+        stage,
         html`
           <div class="opt-simplex-explorer">
             <div class="opt-guided-actions">
@@ -79,28 +86,35 @@
             </div>
             <p class="opt-sx-title"><strong>${t.stepTitle}</strong></p>
             <p class="opt-sx-vertex">Vértice asociado en O2: <code>${t.vertex}</code></p>
-            <div class="opt-table-wrap">
+            <div class="opt-table-wrap" tabindex="0" role="region" aria-label="Tabla de simplex desplazable">
               <table class="opt-table opt-simplex-table">
+                <caption>Tabla de simplex · Paso ${idx + 1} de ${O31_TABLEAUS.length}</caption>
                 <thead>
                   <tr>${t.headers.map((h) => html`<th scope="col">${h}</th>`)}</tr>
                 </thead>
                 <tbody>${rowsHtml}</tbody>
               </table>
             </div>
-            <p class="opt-lp-status" aria-live="polite">${t.decision}</p>
           </div>
         `
       );
-      root.querySelector("[data-sx-prev]")?.addEventListener("click", () => {
+      live.textContent = `Paso ${idx + 1}. ${t.decision}`;
+      function restoreFocus(selector, fallback) {
+        const control = stage.querySelector(selector);
+        (control.disabled ? stage.querySelector(fallback) : control).focus();
+      }
+      stage.querySelector("[data-sx-prev]")?.addEventListener("click", () => {
         if (idx > 0) {
           idx -= 1;
           draw();
+          restoreFocus("[data-sx-prev]", "[data-sx-next]");
         }
       });
-      root.querySelector("[data-sx-next]")?.addEventListener("click", () => {
+      stage.querySelector("[data-sx-next]")?.addEventListener("click", () => {
         if (idx < O31_TABLEAUS.length - 1) {
           idx += 1;
           draw();
+          restoreFocus("[data-sx-next]", "[data-sx-prev]");
         }
       });
     }

@@ -88,11 +88,13 @@ assert.match(html31, /exceso/i, "O3-1 debe incluir holguras y excesos");
 assert.match(html31, /\(8, 0\).*\(6, 4\)/, "O3-1 debe vincular pivotes con vértices de O2");
 
 const tabRoot = makeFakeElement("div");
+let tableau;
+tabRoot.replaceChildren = (stage) => { tableau = stage; };
 spec31.mount({
   querySelector: (s) => (s === "#opt-o3-1-tableau" ? tabRoot : null),
 });
-assert.match(tabRoot.innerHTML, /opt-simplex-table/, "O3-1 debe montar tabla Simplex interactiva");
-assert.match(tabRoot.innerHTML, /opt-pivot-cell/, "O3-1 debe resaltar el pivote");
+assert.match(tableau.innerHTML, /opt-simplex-table/, "O3-1 debe montar tabla Simplex interactiva");
+assert.match(tableau.innerHTML, /opt-pivot-cell/, "O3-1 debe resaltar el pivote");
 
 const html32 = ctx.PyBook.optTemplates.renderLesson(catalog, o32, spec32);
 assert.match(html32, /opt-layout-simplex/, "O3-2 debe usar layout simplex");

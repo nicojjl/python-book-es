@@ -1,0 +1,40 @@
+import { test, expect } from "@playwright/test";
+
+test("La tabla conserva el anuncio del pivote y el foco al avanzar con el teclado", async ({ page }, info) => {
+  await page.goto("/#opt-o3-1");
+  const activity = page.locator('[data-opt-prediction="opt-o3-1-tableau"]');
+  await activity.getByRole("textbox", { name: "Mi predicción" }).fill("El pivote conserva holguras factibles.");
+  await activity.getByRole("button", { name: "Observar", exact: true }).press("Enter");
+  await expect(activity.getByRole("region", { name: "Observación" })).toBeFocused();
+  const mount = activity.locator("#opt-o3-1-tableau");
+  const table = mount.getByRole("table");
+  const status = mount.getByRole("status");
+  const live = await status.elementHandle();
+  await expect(table.getByRole("rowheader")).toHaveCount(3);
+  await expect(table.getByRole("cell", { name: /pivote/i })).toHaveCount(1);
+  await mount.getByRole("button", { name: /Siguiente pivote/ }).press("Enter");
+  await expect(status).toContainText("Paso 2");
+  expect(await live.evaluate((element) => element.isConnected)).toBe(true);
+  await expect(mount.getByRole("button", { name: /Siguiente pivote/ })).toBeFocused();
+  await info.attach("tabla-simplex-aria.txt", { body: await mount.ariaSnapshot(), contentType: "text/plain" });
+});
+
+test("Matrices, alternativa textual y feedback funcionan en móvil y con movimiento reducido", async ({ page }, info) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/#opt-o0-1");
+  await expect(page.locator(".opt-system math mtable")).toBeVisible();
+  await info.attach("matrices-aria.txt", { body: await page.locator(".opt-block-notacion").ariaSnapshot(), contentType: "text/plain" });
+  await page.evaluate(() => { document.documentElement.style.zoom = "2"; });
+  await expect(page.locator(".opt-system math mtable")).toBeVisible();
+  const gate = page.locator('[data-opt-prediction="opt-o0-1-anim"]');
+  await gate.getByRole("textbox", { name: "Mi predicción" }).fill("El pivote elimina la primera incógnita.");
+  await gate.getByRole("button", { name: "Observar", exact: true }).press("Enter");
+  await gate.getByText("Leer la observación sin animación").press("Enter");
+  await expect(gate.locator("[data-opt-observation] > details > p")).toBeVisible();
+  const exercise = page.locator("#opt-o0-1-ej");
+  await exercise.locator("#o01-x2-input").fill("3");
+  await exercise.getByRole("button").press("Enter");
+  await expect(exercise.locator("#o01-fb")).toHaveAttribute("aria-live", "polite");
+  await expect(exercise.locator("#o01-fb")).toHaveAttribute("data-state", "ok");
+});
