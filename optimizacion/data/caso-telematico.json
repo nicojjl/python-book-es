@@ -1,0 +1,22 @@
+{
+  "title": "Continuidad de red para tres sedes",
+  "statement": "Una red de campus debe entregar doce unidades de servicio durante la franja crítica. Puede usar enlace directo, hub A y hub B. Las capacidades declaradas son seis, nueve y ocho; el operador solo confirma cinco para B mientras revisa la ficha. Las tarifas unitarias son ocho, cuatro y cinco. Abrir A cuesta doce y abrir B cuesta seis. El enlace directo no tiene cargo de apertura.",
+  "stakeholders": [
+    {"name": "Finanzas", "request": "Minimizar el costo total y separar aperturas de tráfico."},
+    {"name": "Operaciones", "request": "Probar que el plan sigue siendo factible si el hub A queda fuera."},
+    {"name": "Continuidad académica", "request": "Enviar al menos cinco unidades por B para mantener en uso una alternativa de respaldo."}
+  ],
+  "memo": "Redacta un memo de una página. Distingue la capacidad declarada de la confirmada, plantea los modelos de referencia y de continuidad, compara costos y di qué decisión depende de confirmar la ficha de B.",
+  "rubric": [
+    {"criterion": "Formulación", "evidence": "Variables de flujo, activación de cada hub, balance exacto, cotas por ruta y política adicional de uso de B."},
+    {"criterion": "Verificación", "evidence": "Demanda, límites por enlace y costo recalculados para cada propuesta. Un escenario infactible tiene un certificado por capacidad."},
+    {"criterion": "Sensibilidad", "evidence": "Compara qué ocurre al caer A y al cambiar el supuesto de capacidad en B."},
+    {"criterion": "Comunicación", "evidence": "Memo con recomendación, costo incremental, supuesto pendiente y destinatario de la consulta."}
+  ],
+  "scenarios": [
+    {"label": "Referencia", "caps": [6,9,5], "minimumB": 0, "answer": "Envía 0, 9 y 3. El costo mínimo es 69.", "cost": 69},
+    {"label": "Política de continuidad", "caps": [6,9,5], "minimumB": 5, "answer": "Envía 0, 7 y 5. Cuesta 71, una diferencia de dos respecto a la referencia.", "cost": 71},
+    {"label": "Caída de A, B confirmado en 8", "caps": [6,0,8], "minimumB": 5, "answer": "Envía 4 por el directo y 8 por B. El costo mínimo es 78.", "cost": 78},
+    {"label": "Caída de A, solo 5 confirmados en B", "caps": [6,0,5], "minimumB": 5, "answer": "Es infactible: directo y B suman capacidad 11 para una demanda de 12.", "cost": null}
+  ]
+}

@@ -397,6 +397,19 @@ def verify_proof_examples():
     print("Demostraciones: contraejemplos de convexidad, vértices y degeneración verificados.")
 
 
+def verify_telematics_case():
+    costs = [8, 4, 5, 12, 6]
+    for scenario in load("caso-telematico")["scenarios"]:
+        direct, cap_a, cap_b = scenario["caps"]
+        actual = linear(costs, [[0, 1, 0, -cap_a, 0], [0, 0, 1, 0, -cap_b]], [0, 0],
+                        [[1, 1, 1, 0, 0]], [12], bounds=[
+                            (0, direct), (0, cap_a), (scenario["minimumB"], cap_b), (0, 1), (0, 1),
+                        ], integer=[0, 0, 0, 1, 1])
+        if actual.get("z") != scenario["cost"]:
+            raise ValueError(f"El escenario telemático {scenario['label']} no coincide con HiGHS")
+    print("Caso telemático: cuatro decisiones contrastadas con HiGHS.")
+
+
 def verify_branch_comparison():
     script = Path(__file__).with_name("test-optimizacion-fase35.mjs")
     fixtures = json.loads(subprocess.check_output(["node", str(script), "--fixtures"], encoding="utf-8"))
@@ -432,6 +445,7 @@ def main():
     verify_duality()
     verify_proof_examples()
     verify_branch_comparison()
+    verify_telematics_case()
     items = load("ejercicios-bank")["exercises"]
     items += [q for ctrl in load("controles")["controls"] for group in ctrl["versions"].values() for q in group]
     items += [q for version in load("certamen-final")["versions"].values() for q in version["problemas"]]

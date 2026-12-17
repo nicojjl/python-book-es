@@ -101,6 +101,32 @@
     draw();
   }
 
+  async function renderTelematics(catalog) {
+    const ctx = PyBook._ctx;
+    const { activeRenderToken, els, html } = ctx;
+    const response = await fetch("optimizacion/data/caso-telematico.json").catch(() => null);
+    const data = response?.ok ? await response.json() : null;
+    if (activeRenderToken !== ctx.activeRenderToken) return;
+    PyBook.setSafeHtml(els.article, html`
+      <article class="opt-lesson-shell">
+        <header class="opt-lesson-header">
+          <h1>${data?.title || "Caso integrador telemático"}</h1>
+          <a href="#${catalog.welcomeId}">Volver al temario</a>
+        </header>
+        ${data ? html`
+          <section class="opt-meta-card opt-block">
+            <h2>Encargo</h2><p>${data.statement}</p>
+            <ul>${data.stakeholders.map(({ name, request }) => html`<li><strong>${name}</strong> · ${request}</li>`)}</ul>
+            <h2>Memo operativo</h2><p>${data.memo}</p>
+            <ul>${data.rubric.map(({ criterion, evidence }) => html`<li><strong>${criterion}</strong> · ${evidence}</li>`)}</ul>
+            <details><summary>Compara con los escenarios verificados</summary>
+              <dl>${data.scenarios.map(({ label, answer }) => html`<dt><strong>${label}</strong></dt><dd>${answer}</dd>`)}</dl>
+            </details>
+          </section>` : html`<p role="alert">No se pudo cargar el caso.</p>`}
+      </article>
+    `);
+  }
+
   function ensureProjects() {
     const ctx = PyBook._ctx;
     if (!ctx) return Promise.resolve(null);
@@ -307,7 +333,7 @@
     });
   }
 
-  PyBook.optProyectos = { renderCreation, verifyCreation,
+  PyBook.optProyectos = { renderCreation, verifyCreation, renderTelematics,
     ensureProjects,
     render: renderProjectPage,
   };

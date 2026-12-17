@@ -311,6 +311,7 @@
                     : html`
                         <div class="opt-prep-feedback is-ok">
                           <p><strong>Resultado de revisión (${verData.label})</strong> · Compara tu justificación con cada pauta.</p>
+                          <p><a href="#opt-caso-telematico">Practicar el memo del caso integrador telemático</a></p>
                           ${mode === "desarrollo" ? html`<div data-cf-report aria-live="polite"></div>` : ""}
                         </div>
                       `}

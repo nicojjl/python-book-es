@@ -277,6 +277,11 @@
   }
 
   PyBook.optLessonSpecs["opt-o12-2"] = {
+    advancedNote: {
+      title: "Memo de continuidad para una red de campus",
+      paragraphs: ["Compara las necesidades de Finanzas, Operaciones y Continuidad académica. Distingue la capacidad confirmada de la capacidad pendiente y defiende qué decisión se puede tomar con los datos actuales."],
+      link: { id: "opt-caso-telematico", label: "Abrir el caso integrador telemático" },
+    },
     introduccion: {
       lead: "Una buena defensa permite reconstruir la decisión y entender cuándo dejaría de ser válida. Empieza por el encargo y termina con una recomendación verificable.",
       sections: [

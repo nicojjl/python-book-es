@@ -330,6 +330,11 @@
       expandedNodes.add("opt-o0");
       setPrevNext({ id: welcomeId, title: "Bienvenida y temario" }, classChain[1] || null);
       PyBook.optO0Diagnostic.render(catalog);
+    } else if (routeId === "opt-caso-telematico" && catalog) {
+      pageTitle = "Caso integrador telemático";
+      setPrevNext({ id: "opt-o12-2", title: "O12-2 · Defensa técnica" }, null);
+      await PyBook.optProyectos.renderTelematics(catalog);
+      if (token !== ctx.activeRenderToken) return true;
     } else if (routeId === "opt-encargos" && catalog) {
       pageTitle = "Modelado desde cero";
       setPrevNext({ id: welcomeId, title: "Bienvenida y temario" }, null);
