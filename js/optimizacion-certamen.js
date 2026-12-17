@@ -49,11 +49,13 @@
   }
 
   async function renderCertamenFinal(catalog) {
-    const { els, html } = PyBook._ctx;
+    const ctx = PyBook._ctx;
+    const { els, html, activeRenderToken } = ctx;
     if (typeof PyBook.ensureCertamen === "function" && !PyBook.certamenSession) {
       await PyBook.ensureCertamen();
     }
     const data = await ensureCertamenData();
+    if (activeRenderToken !== ctx.activeRenderToken) return;
     let activeVersion = "A";
     let selectedMode = "desarrollo";
     let reviewAttemptId = null;

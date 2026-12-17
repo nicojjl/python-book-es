@@ -46,3 +46,4 @@ El cierre exige todas las dimensiones en 4 o más y las pruebas aprobadas. Las p
 - El simulador de respuestas rápidas, con 2048 semillas por forma, obtiene máximos de 38,18 % para la primera opción, 35 % para la más larga y 38 % para azar uniforme. Son puntuaciones medias por forma, no máximos de un intento individual.
 - El verificador reproduce 256 respuestas paramétricas, 60 ejemplos y 30 casos en mini-labs. El comprobador de proyectos resuelve nueve instancias con HiGHS y detecta tres entradas inválidas.
 - La auditoría encontró que en O0-2 la observación textual empleaba una cota distinta de la animación. Ahora usa el mismo límite y ejemplos de un punto interior, un punto exterior y un punto en la frontera.
+- El recorrido también reprodujo una carga tardía que podía tapar la clase siguiente. La navegación descarta el render de preparaciones, controles, proyectos y simulacros cuando el usuario ya abrió otra página.

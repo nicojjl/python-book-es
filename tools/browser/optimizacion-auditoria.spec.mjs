@@ -25,7 +25,8 @@ test("Rutas semanales de diagnóstico, clases, práctica, controles y proyectos"
       }
       for (const control of catalog.controls.filter((entry) => entry.week === week)) {
         await visit(`opt-prep-${control.code.toLowerCase()}`, /Preparación/i);
-        await visit(control.id, new RegExp(control.code));
+        await visit(control.id, control.title);
+        await expect(page.locator(`[data-opt-control="${control.code}"]`)).toBeVisible();
       }
       for (const project of catalog.projects.filter((entry) => entry.week === week)) {
         await visit(project.id, new RegExp(project.code));
@@ -46,4 +47,25 @@ test("La observación del semiplano coincide con los datos de la animación", as
   await activity.locator("#opt-o0-2-anim").getByRole("button", { name: /Siguiente/ }).click();
   await activity.locator("#opt-o0-2-anim").getByRole("button", { name: /Siguiente/ }).click();
   await expect(activity.locator("#opt-o0-2-anim .stepper-panel").filter({ hasText: "Estado geométrico" })).toContainText(/12\s*>\s*10/);
+});
+
+test("Un control que termina de cargar tarde no tapa la clase abierta", async ({ page }) => {
+  await page.addInitScript(() => {
+    const fetchOriginal = window.fetch.bind(window);
+    window.fetch = (resource, ...options) => {
+      if (typeof resource !== "string" || !resource.endsWith("/controles.json")) return fetchOriginal(resource, ...options);
+      const response = fetchOriginal(resource, ...options);
+      return new Promise((resolve) => { window.releaseControl = () => resolve(response); });
+    };
+  });
+  await page.goto("/#opt-c1");
+  await expect.poll(() => page.evaluate(() => typeof window.releaseControl)).toBe("function");
+  await page.evaluate(() => { location.hash = "opt-o3-1"; });
+  const heading = page.locator("#chapter-article h1");
+  await expect(heading).toContainText("O3-1");
+  await page.evaluate(async () => {
+    window.releaseControl();
+    await window.PyBook._ctx.optControlsPromise;
+  });
+  await expect(heading).toContainText("O3-1");
 });

@@ -19,8 +19,10 @@
   }
 
   async function renderProjectPage(catalog, proj) {
-    const { els, html } = PyBook._ctx;
+    const ctx = PyBook._ctx;
+    const { els, html, activeRenderToken } = ctx;
     const data = await ensureProjects();
+    if (activeRenderToken !== ctx.activeRenderToken) return;
     const spec = (data?.projects || []).find((p) => p.code === proj.code);
 
     if (!spec) {

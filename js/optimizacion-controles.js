@@ -95,8 +95,10 @@
   }
 
   async function renderControlPage(catalog, ctrl) {
-    const { els, html } = PyBook._ctx;
+    const ctx = PyBook._ctx;
+    const { els, html, activeRenderToken } = ctx;
     const data = await ensureControls();
+    if (activeRenderToken !== ctx.activeRenderToken) return;
     const ctrlSpec = (data?.controls || []).find((c) => c.code === ctrl.code);
 
     if (!ctrlSpec) {

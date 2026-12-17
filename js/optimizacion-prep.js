@@ -188,8 +188,10 @@
   }
 
   async function renderModulePrep(catalog, mod) {
-    const { els, html } = PyBook._ctx;
+    const ctx = PyBook._ctx;
+    const { els, html, activeRenderToken } = ctx;
     const bank = await ensureBank();
+    if (activeRenderToken !== ctx.activeRenderToken) return;
     const prepInfo = (bank?.modulesPrep || {})[mod.code] || {};
     const modExercises = (bank?.exercises || []).filter((e) => e.moduleCode === mod.code);
 
