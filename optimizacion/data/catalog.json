@@ -4636,6 +4636,30 @@
               "answer": "Es una cota inferior. Se convierte en valor óptimo cuando puede elegirse un conjunto de mínimos en columnas distintas."
             }
           },
+          "lessonPilot": {
+            "errorId": "O9.incompatibilidad",
+            "recap": [
+              "Define una decisión por par",
+              "Exige cobertura",
+              "Limita la asignación por técnico",
+              "Descarta incompatibilidades",
+              "Evalúa el costo total"
+            ],
+            "ticket": [
+              [
+                "¿Por qué los mínimos por fila pueden chocar?",
+                "Dos técnicos pueden elegir la misma tarea."
+              ],
+              [
+                "¿Cuándo certifica el óptimo la suma de mínimos?",
+                "Cuando existe una asignación factible que alcanza simultáneamente todos esos mínimos."
+              ],
+              [
+                "¿Qué se hace con un par incompatible?",
+                "Se excluye del modelo o se fija su decisión en cero."
+              ]
+            ]
+          },
           "prerrequisitos": [
             "O8-2"
           ],
@@ -4787,6 +4811,30 @@
               "prompt": "¿Por qué reservar siempre A al técnico 1 dejó de funcionar?",
               "answer": "El costo de oportunidad cambió al abaratar A para el segundo técnico. Hay que volver a comparar el conjunto completo."
             }
+          },
+          "lessonPilot": {
+            "errorId": "O9.minimo-fila",
+            "recap": [
+              "Identifica tareas obligatorias",
+              "Permite personas sin tarea",
+              "Filtra pares habilitados",
+              "Comprueba cobertura antes del costo",
+              "Prueba ausencias"
+            ],
+            "ticket": [
+              [
+                "¿Puede quedar libre una persona?",
+                "Sí, si hay más personas disponibles que tareas obligatorias."
+              ],
+              [
+                "¿Puede quedar una tarea obligatoria sin cubrir?",
+                "No."
+              ],
+              [
+                "¿Una tarea ficticia cambia el costo real por defecto?",
+                "No, si representa inactividad y su costo se declara cero."
+              ]
+            ]
           },
           "extension": {
             "title": "Integralidad de transporte y asignación",
