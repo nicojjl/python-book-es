@@ -1834,6 +1834,30 @@
               "prompt": "¿Por qué la razón unitaria más alta puede conducir a un plan peor?",
               "answer": "Las fracciones sobrantes de presupuesto no compran fracciones de equipo. Otra mezcla puede usar mejor la capacidad total."
             }
+          },
+          "lessonPilot": {
+            "errorId": "O4.redondeo",
+            "recap": [
+              "Define el dominio entero",
+              "Resuelve la relajación",
+              "Comprueba los candidatos enteros",
+              "Compara sus objetivos",
+              "Conserva la cota continua como referencia"
+            ],
+            "ticket": [
+              [
+                "¿Puede redondearse hacia arriba sin comprobar?",
+                "No. El nuevo valor puede exceder una capacidad."
+              ],
+              [
+                "¿Qué demuestra un punto entero factible?",
+                "Que existe un plan admisible y que su valor sirve como cota."
+              ],
+              [
+                "¿La relajación puede empeorar un máximo?",
+                "No. Contiene todas las soluciones enteras."
+              ]
+            ]
           }
         },
         {
@@ -1937,6 +1961,30 @@
               "prompt": "¿Qué valor de x permite x<=5y cuando la sede está cerrada?",
               "answer": "Solo x=0, porque y=0 y x también es no negativo."
             }
+          },
+          "lessonPilot": {
+            "errorId": "O4.cota-activacion",
+            "recap": [
+              "Distingue apertura y flujo",
+              "Limita el número de sedes",
+              "Vincula flujo y apertura",
+              "Incluye el costo fijo",
+              "Valida el límite activado"
+            ],
+            "ticket": [
+              [
+                "¿Qué pasa con el flujo si la binaria vale cero?",
+                "El flujo queda en cero."
+              ],
+              [
+                "¿Qué nivel toma el límite al abrir?",
+                "La capacidad válida M de esa sede."
+              ],
+              [
+                "¿La cota de capacidad obliga a producir al abrir?",
+                "No. El flujo cero sigue permitido."
+              ]
+            ]
           }
         },
         {
@@ -2127,6 +2175,30 @@
               "prompt": "¿Se puede tomar A sin C?",
               "answer": "Sí. La implicación se activa cuando se elige C, no cuando se elige A."
             }
+          },
+          "lessonPilot": {
+            "errorId": "O4.exclusion-cantidad",
+            "recap": [
+              "Indexa personas y turnos",
+              "Suma columnas para cobertura",
+              "Revisa filas para descanso",
+              "Enlaza aprendiz y supervisión",
+              "Contrasta costo y factibilidad"
+            ],
+            "ticket": [
+              [
+                "¿Qué representa una fila?",
+                "Las decisiones de asignación de una persona."
+              ],
+              [
+                "¿Cómo expresas que un aprendiz necesita supervisor?",
+                "Su indicador no puede superar la suma de supervisores disponibles en el turno."
+              ],
+              [
+                "¿Qué compruebas después de mover a alguien?",
+                "Cobertura, supervisión y descanso en los turnos afectados."
+              ]
+            ]
           }
         }
       ]
