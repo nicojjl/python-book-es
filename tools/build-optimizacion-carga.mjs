@@ -66,6 +66,19 @@ const planned = (row) => regular(row) + row.projects;
 const hours = (minutes) => (minutes / 60).toFixed(2).replace(".", ",");
 const overloaded = (getTotal) => weeks.filter((row) => getTotal(row) > limit).map((row) => `${row.number} (${hours(getTotal(row))} h)`);
 const total = sum(weeks.map(planned));
+const supplementary = weeks.map((row, index) => {
+  const target = Math.floor((index + 1) * limit) - Math.floor(index * limit);
+  return Math.max(0, target - planned(row));
+});
+const supplementTable = weeks.map(({ number }, index) => {
+  const extra = supplementary[index];
+  const reading = Math.floor(extra * .3);
+  const practice = Math.floor(extra * .4);
+  return `| ${number} | ${reading} | ${practice} | ${extra - reading - practice} | ${extra} |`;
+});
+const measurements = Object.entries(plan.viewportMeasurement.lessons).map(([code, values]) =>
+  `| ${code} | ${plan.visibleWords[code]} | ${Math.ceil(plan.visibleWords[code] / plan.readingWordsPerMinute)} | ${values.headings} | ${values.introducedSkills} |`);
+
 const table = weeks.map((row) =>
   `| ${row.number} | ${row.lessons.join(", ")} | ${row.reading} | ${row.activities} | ${row.bank} | ${row.controls} | ${row.projects} | ${hours(concentrated(row))} | ${hours(planned(row))} | ${Math.ceil(planned(row) / 25)} |`);
 
@@ -88,6 +101,22 @@ ${table.join("\n")}
 Combina lectura y práctica corta en el primer bloque. Usa las siguientes sesiones para resolver en papel y comprobar con el libro. El último bloque puede ser más corto. Reserva un bloque corrido para cada control, según los minutos de la tabla.
 
 ${weeks.map((row) => `- **Semana ${row.number}**. Estudia ${row.lessons.join(", ")}. Banco ${row.practice.join(", ") || "según los objetivos de la clase"}. ${row.tasks.join(" ")}`.trimEnd()).join("\n")}
+
+## Propuesta para las horas de trabajo complementario
+
+Las 62,76 h de la estimación anterior son una referencia histórica. La ampliación del banco y la recuperación programada cambian el saldo. La propuesta distribuye **${hours(sum(supplementary))} h** complementarias según el margen de cada semana y redondea al minuto inferior. Puedes usar las lecturas para derivar modelos, la práctica para resolver variantes a mano y el proyecto para documentar decisiones o comparar escenarios. Las tres columnas son estimaciones, no tiempos observados ni una equivalencia acreditada con las horas de docencia.
+
+| Semana | Lectura complementaria (min) | Ejercicios (min) | Proyecto o revisión (min) | Total extra (min) |
+| --- | ---: | ---: | ---: | ---: |
+${supplementTable.join("\n")}
+
+## Densidad de las clases
+
+Medición en Chromium a ${plan.viewportMeasurement.width} × ${plan.viewportMeasurement.height} píxeles con los recursos desplegables cerrados. Se observan palabras visibles y el máximo de encabezados dentro de una ventana vertical de 800 píxeles. Las habilidades introducidas son los conceptos declarados en el glosario de prerrequisitos y el catálogo; sirven como aproximación de ideas nuevas. Los minutos a ${plan.readingWordsPerMinute} palabras por minuto son estimaciones.
+
+| Clase | Palabras medidas | Minutos estimados | Encabezados máximos | Habilidades declaradas |
+| --- | ---: | ---: | ---: | ---: |
+${measurements.join("\n")}
 
 El simulacro de ${final.duracionMin} minutos es opcional y queda fuera de la tabla. Hazlo en un bloque continuo de 90 minutos o en tres bloques de 30, según quieras ensayar el ritmo completo o repasar por problema. Si la semana 17 ya está ocupada, toma la modalidad completa después de entregar P3.
 

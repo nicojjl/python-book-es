@@ -337,7 +337,7 @@
               <p><strong>Resultado</strong> ${sequence.full.answer}</p>
               ${sequence.contrast ? html`
                 <div class="opt-ex-card" data-opt-self-explain>
-                  <h3>Explica y compara</h3>
+                  <p class="opt-review-kicker">Explica y compara</p>
                   <p>${sequence.explanation.prompt}</p>
                   <details><summary>Ver justificación</summary><p>${sequence.explanation.answer}</p></details>
                   <p><strong>Caso de contraste</strong> ${sequence[sequence.contrast.stage].statement}</p>
@@ -377,7 +377,7 @@
         };
         return html`
           <section class="opt-meta-card opt-block opt-block-practica" data-opt-section="practicaGuiada">
-            <h2>Práctica guiada</h2>
+            <p class="opt-review-kicker">Práctica guiada</p>
             <p>${g.prompt}</p>
             ${g.interactiveMountId ? (PyBook.optVisualizations?.render(html, g.interactiveMountId) ?? html`<div id="${g.interactiveMountId}" class="opt-interactive-mount"></div>`) : ""}
             ${g.hint ? html`<details class="opt-hint-details"><summary>Ver pista</summary><p>${g.hint}</p></details>` : ""}
@@ -461,7 +461,7 @@
             <h2>${lesson.extension.title}</h2>
             <p>${lesson.extension.example}</p>
             <p>${lesson.extension.rule}</p>
-            <h3>Práctica de aplicación</h3><p>${lesson.extension.practice}</p>
+            <p class="opt-review-kicker">Práctica de aplicación</p><p>${lesson.extension.practice}</p>
             <details><summary>Ver solución</summary><p>${lesson.extension.answer}</p></details>
           </section>` : ""}
         ${key === "ejerciciosAutonomos" && sequence ? html`
@@ -473,8 +473,8 @@
             <details><summary>Verificar después de resolver</summary><p>${sequence.new.answer}</p></details>
           </section>` : ""}
         ${key === "ejerciciosAutonomos" && pilot ? html`
-          <section class="opt-meta-card opt-block" data-opt-section="errorComun">
-            <h2>Error común</h2>
+          <section class="opt-meta-card opt-block" data-opt-section="errorComun" aria-label="Error común">
+            ${spec.lessonPilot ? html`<h2>Error común</h2>` : html`<p class="opt-review-kicker">Error común</p>`}
             ${pilot.errorId ? renderRemediation(catalog, pilot) : html`<p>${pilot.error}</p>`}
           </section>` : ""}
         ${key === "resumen" && pilot ? html`
@@ -558,7 +558,7 @@
                       <figcaption>El límite de capacidad en el primer cuadrante.</figcaption>
                     </figure>` : ""}
                   <div class="opt-intro-map">
-                    <h3>Claves del ejemplo</h3>
+                    <p class="opt-review-kicker">Claves del ejemplo</p>
                     <dl>${spec.introduccion.summary.map((item) => {
                       const colon = item.indexOf(": ");
                       return html`<div><dt>${item.slice(0, colon)}</dt><dd>${item.slice(colon + 2)}</dd></div>`;
