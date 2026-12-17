@@ -3,7 +3,7 @@
 
   const PyBook = (window.PyBook = window.PyBook || {});
   const DAY = 86_400_000;
-  const INTERVALS = [1, 7, 14];
+  const INTERVALS = [1, 7, 21];
   const skillCards = {
     O0: ["Evaluar una desigualdad", (n) => [`Evalúa 2x_1+x_2 en (${n}, 3).`, 2 * n + 3]],
     O1: ["Calcular el inventario final", (n) => [`El inventario inicial es ${n}, produces 18 y entregas 12. ¿Cuál es el saldo final?`, n + 6]],
@@ -20,9 +20,58 @@
     O12: ["Calcular el incremento de costo", (n) => [`Satisfecho el tope del generador barato, la demanda aumenta en ${n} kW. El otro cobra $7/kW y dispone de capacidad suficiente. ¿Cuánto sube el costo?`, 7 * n]],
   };
 
+  const objectiveCards = {
+    "O0-1": ["Resolver dos balances", (n) => [`Con x₁+x₂=${n + 4} y x₁−x₂=${n - 4}, ¿cuánto vale x₁?`, n]],
+    "O0-2": skillCards.O0,
+    "O1-1": ["Formular una capacidad restante", (n) => [`El primer lote usa dos horas, el segundo tres. Se fabrican ${n} del primero y dos del segundo. ¿Cuántas horas exige el plan?`, 2 * n + 6]],
+    "O1-2": skillCards.O1,
+    "O1-3": ["Comprobar factibilidad", (n) => [`Un plan usa ${2 * n} unidades y el máximo es ${n}. Ingresa la holgura con su signo.`, -n]],
+    "O2-1": ["Evaluar una intersección", (n) => [`Desde x₁+x₂=${n + 4} y 2x₁+x₂=${2 * n + 4}, calcula Z=4x₁+3x₂ en el cruce.`, 4 * n + 12]],
+    "O2-2": skillCards.O2,
+    "O2-3": ["Minimizar sobre un borde", (n) => [`Minimiza 2x₁+4x₂ con demanda x₁+x₂≥${n}, x₁≤2 y variables no negativas. Ingresa el costo mínimo.`, 4 * n - 4]],
+    "O3-1": skillCards.O3,
+    "O3-2": ["Detectar un pivote degenerado", (n) => [`Las dos holguras son 0 y ${n}, con consumos 1 y 2 de la entrante. ¿Cuánto puede aumentar la entrante?`, 0]],
+    "O4-1": ["Distinguir integralidad y relajación", (n) => [`Cada equipo consume tres horas y dispones de ${3 * n + 2}. ¿Cuántos equipos completos puedes operar?`, n]],
+    "O4-2": skillCards.O4,
+    "O4-3": ["Decidir cobertura de turnos", (n) => [`Se necesitan ${n} técnicos en un turno y hay dos habilitados. ¿Cuántos faltan?`, n - 2]],
+    "O5-1": ["Ramificar una variable entera", (n) => [`La relajación da x₁=${n},4. ¿Cuál es el límite inferior entero de la rama derecha?`, n + 1]],
+    "O5-2": skillCards.O5,
+    "O6-1": ["Propagar dominios", (n) => [`El dominio de B es {${n}, ${n + 1}, ${n + 2}}. A ocupa el bloque ${n} y B debe comenzar dos o más bloques después. ¿Qué valor queda?`, n + 2]],
+    "O6-2": skillCards.O6,
+    "O7-1": ["Evaluar el costo de transporte", (n) => [`Envía ${n} cajas a tarifa dos y cuatro a tarifa cinco. ¿Cuánto cuesta el plan?`, 2 * n + 20]],
+    "O7-2": skillCards.O7,
+    "O8-1": skillCards.O8,
+    "O8-2": ["Certificar un corte", (n) => [`La demanda es ${2 * n} y el único corte a los clientes admite ${n}. ¿Cuántas unidades no pueden llegar?`, n]],
+    "O9-1": skillCards.O9,
+    "O9-2": ["Asignar sin repetir persona", (n) => [`Hay ${2 * n} tareas obligatorias y ${n} técnicos habilitados para a lo sumo una tarea cada uno. ¿Cuántos encargos debe cubrir otro proveedor?`, n]],
+    "O10-1": skillCards.O10,
+    "O10-2": ["Comparar un tour y una cota", (n) => [`La mejor vuelta cuesta ${2 * n + 5} y la relajación da ${n + 5}. ¿Qué brecha absoluta queda?`, n]],
+    "O11-1": ["Recuperar el signo del objetivo", (n) => [`HiGHS minimizó el negativo de la ganancia y entregó −${n + 10}. Ingresa la ganancia original.`, n + 10]],
+    "O11-2": skillCards.O11,
+    "O12-1": skillCards.O12,
+    "O12-2": ["Cuantificar la contingencia del memo", (n) => [`Tu plan cuesta ${n + 40}. Se deben mover cuatro cajas desde una ruta de tarifa dos a otra de tarifa cinco. ¿Cuál es el nuevo costo?`, n + 52]],
+  };
+
+  function scheduledSkills(module) {
+    return module.lessons?.map(({ code }) => code).filter((code) => objectiveCards[code]) || [module.code];
+  }
+
+  function legacyReview(state, catalog) {
+    const next = { ...state, due: { ...state.due }, last: { ...state.last },
+      leitner: { ...state.leitner, boxes: { ...state.leitner.boxes } } };
+    for (const module of catalog.modules) {
+      const first = scheduledSkills(module)[0];
+      if (!first || !state.leitner.boxes[module.code] || next.leitner.boxes[first]) continue;
+      next.leitner.boxes[first] = state.leitner.boxes[module.code];
+      if (state.due[module.code] !== undefined) next.due[first] = state.due[module.code];
+      if (state.last[module.code] !== undefined) next.last[first] = state.last[module.code];
+    }
+    return next;
+  }
+
   function variant(unit, seed) {
     const n = 3 + seed % 15;
-    const [name, generate] = skillCards[unit];
+    const [name, generate] = objectiveCards[unit] || skillCards[unit];
     const [prompt, answer] = generate(n);
     return { unit, name, prompt, answer };
   }
@@ -30,26 +79,31 @@
   function chooseUnits(catalog, control, state, now, limit = 6) {
     const eligible = catalog.modules.filter((module) => skillCards[module.code] &&
       (Math.max(...module.weeks) < control.week || control.units.includes(module.code)));
-    const due = eligible.filter(({ code }) => (state.due[code] || 0) <= now).map(({ code }) => code);
     const leitner = globalThis.PyBookEval;
-    const scheduled = [];
-    for (const group of [due.filter((code) => control.units.includes(code)), due.filter((code) => !control.units.includes(code))]) {
-      const boxes = Object.fromEntries(group.map((code) => [code, state.leitner.boxes[code] || { box: 1 }]));
-      scheduled.push(leitner.pickNextLeitnerBatch({ boxes }, limit));
+    const current = [];
+    const prior = [];
+    for (const module of eligible) {
+      const due = scheduledSkills(module).filter((code) => (state.due[code] || 0) <= now);
+      const boxes = Object.fromEntries(due.map((code) => [code, state.leitner.boxes[code] || { box: 1 }]));
+      const queue = leitner.pickNextLeitnerBatch({ boxes }, due.length);
+      queue.sort((a, b) => Number(state.due[b] !== undefined) - Number(state.due[a] !== undefined));
+      if (queue.length) (control.units.includes(module.code) ? current : prior).push(queue);
     }
-    const [current, prior] = scheduled;
+    const interleave = (queues) => Array.from({ length: limit }, (_, index) =>
+      queues.map((queue) => queue[index]).filter(Boolean)).flat();
+    const urgent = interleave(current), background = interleave(prior);
     const session = [];
-    for (let i = 0; session.length < limit && (i < current.length || i < prior.length); i++) {
-      if (current[i]) session.push(current[i]);
-      if (prior[i] && session.length < limit) session.push(prior[i]);
+    for (let i = 0; session.length < limit && (i < urgent.length || i < background.length); i++) {
+      if (urgent[i]) session.push(urgent[i]);
+      if (background[i] && session.length < limit) session.push(background[i]);
     }
     return session;
   }
 
-  function record(state, unit, correct, now) {
+  function record(state, unit, correct, now, seed) {
     const leitner = globalThis.PyBookEval.recordLeitnerAnswer(state.leitner, unit, correct);
     const age = (now - (state.last[unit] ?? now)) / DAY;
-    const cohort = age >= 14 ? "d14" : age >= 7 ? "d7" : null;
+    const cohort = age >= 21 ? "d21" : age >= 7 ? "d7" : null;
     const metrics = { ...state.metrics };
     if (cohort) {
       const prev = metrics[cohort] || { correct: 0, total: 0 };
@@ -60,6 +114,8 @@
       leitner,
       due: { ...state.due, [unit]: now + INTERVALS[leitner.boxes[unit].box - 1] * DAY },
       last: { ...state.last, [unit]: now },
+      lastSeed: seed === undefined ? state.lastSeed : { ...state.lastSeed, [unit]: seed },
+      retained: cohort ? { ...state.retained, [unit]: { ...state.retained?.[unit], [cohort]: correct } } : state.retained,
       metrics,
     };
   }
@@ -125,11 +181,11 @@
     let result = state;
     if (update.correct !== undefined && !previous.graded) {
       next.graded = true;
-      const unit = id.split("-")[0];
+      const unit = update.skill || id.split("-")[0];
       const mastery = update.correct && next.level < 3;
       const leitner = globalThis.PyBookEval.recordLeitnerAnswer(state.leitner, unit, mastery);
       result = { ...state, leitner,
-        calibration: addCalibration(state.calibration || {}, unit, next.level === 0 ? update.confidence : null, update.correct),
+        calibration: addCalibration(state.calibration || {}, id.split("-")[0], next.level === 0 ? update.confidence : null, update.correct),
         due: { ...state.due, [unit]: Date.now() + INTERVALS[leitner.boxes[unit].box - 1] * DAY } };
     }
     storage.set(key, { ...result, bank: { ...state.bank, [id]: next } });
@@ -141,20 +197,27 @@
     const { html } = PyBook._ctx;
     const storage = PyBook.storage;
     const key = storage.KEYS.OPT_REVIEW.key;
-    let state = storage.get(key) || emptyState();
+    const loadState = () => legacyReview(storage.get(key) || emptyState(), catalog);
+    let state = loadState();
     const session = chooseUnits(catalog, control, state, Date.now());
     let index = 0;
 
     function draw() {
       const unit = session[index];
-      const progress = ["d7", "d14"].map((cohort, i) => {
+      const objectives = catalog.modules.flatMap(scheduledSkills);
+      const covered = objectives.filter((objective) => state.last[objective] !== undefined).length;
+      const seed = unit && (Number.isInteger(state.lastSeed?.[unit])
+        ? (state.lastSeed[unit] % 15 + 1) % 15
+        : window.crypto.getRandomValues(new Uint32Array(1))[0] % 15);
+      const progress = ["d7", "d21"].map((cohort, i) => {
         const sample = state.metrics[cohort];
-        return `${i === 0 ? "7–13" : "14+"} días · ${sample ? `${sample.correct}/${sample.total}` : "sin mediciones"}`;
+        const coverage = objectives.filter((objective) => state.retained?.[objective]?.[cohort] !== undefined).length;
+        return `${i === 0 ? "7–20" : "21+"} días · ${sample ? `${sample.correct}/${sample.total}` : "sin mediciones"} · ${coverage}/${objectives.length} objetivos comprobados`;
       });
-      const card = unit && variant(unit, window.crypto.getRandomValues(new Uint32Array(1))[0]);
+      const card = unit && variant(unit, seed);
       PyBook.setSafeHtml(root, html`
         <h2>Repaso espaciado por habilidad</h2>
-        <p>Retención local · ${progress.join(" · ")}</p>
+        <p>Retención local · ${covered}/${objectives.length} objetivos practicados · ${progress.join(" · ")}</p>
         <details>
           <summary>Calibración de confianza por módulo</summary>
           <p>El puntaje Brier es el promedio del error cuadrático entre tu confianza y el resultado. Cero indica coincidencia perfecta en la muestra.</p>
@@ -193,7 +256,7 @@
           return;
         }
         const correct = Math.abs(Number(raw) - card.answer) < 1e-8;
-        state = record(storage.get(key) || state, unit, correct, Date.now());
+        state = record(loadState(), unit, correct, Date.now(), seed);
         storage.set(key, state);
         root.querySelector("[data-opt-review-feedback]").textContent = correct
           ? "Respuesta correcta." : `Resultado para revisar · ${card.answer}.`;
@@ -211,5 +274,5 @@
     draw();
   }
 
-  PyBook.optReview = { mount, chooseUnits, record, variant, bankAttempt, addCalibration, mountLessonCalibration };
+  PyBook.optReview = { mount, chooseUnits, record, variant, bankAttempt, addCalibration, mountLessonCalibration, objectiveCards };
 })();

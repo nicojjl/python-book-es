@@ -14,20 +14,25 @@ const initial = { leitner: sandbox.PyBookEval.createLeitnerState([]), due: {}, l
 const day = 86_400_000;
 
 const mixed = [...chooseUnits(catalog, control, initial, 0)];
-assert.ok(mixed.includes("O3") && mixed.includes("O1"), "Intercala módulos previos y actuales");
-assert.ok(!mixed.includes("O5"), "Excluye habilidades de módulos que aún no se enseñan");
+assert.ok(mixed.some((code) => code.startsWith("O3-")) && mixed.some((code) => code.startsWith("O1-")), "Intercala módulos previos y actuales");
+assert.ok(!mixed.some((code) => code.startsWith("O5-")), "Excluye habilidades de módulos que aún no se enseñan");
 assert.notEqual(variant("O1", 1).answer, variant("O1", 2).answer);
 
-let state = record(initial, "O3", true, 0);
-assert.equal(state.due.O3, 7 * day);
-assert.equal(chooseUnits(catalog, control, state, 6 * day).includes("O3"), false);
-assert.equal(chooseUnits(catalog, control, state, 7 * day).includes("O3"), true);
-state = record(state, "O3", true, 7 * day);
-assert.equal(state.due.O3, 21 * day);
+let state = record(initial, "O3-1", true, 0, 4);
+assert.equal(state.due["O3-1"], 7 * day);
+assert.equal(chooseUnits(catalog, control, state, 6 * day).includes("O3-1"), false);
+assert.equal(chooseUnits(catalog, control, state, 7 * day).includes("O3-1"), true);
+state = record(state, "O3-1", true, 7 * day, 5);
+assert.equal(state.due["O3-1"], 28 * day);
 assert.equal(state.metrics.d7.correct, 1);
-state = record(state, "O3", false, 21 * day);
-assert.equal(state.due.O3, 22 * day);
-assert.equal(state.leitner.boxes.O3.box, 1);
-assert.equal(state.metrics.d14.correct, 0);
-assert.equal(state.metrics.d14.total, 1);
+state = record(state, "O3-1", false, 28 * day, 6);
+assert.equal(state.due["O3-1"], 29 * day);
+assert.equal(state.leitner.boxes["O3-1"].box, 1);
+assert.equal(state.metrics.d21.correct, 0);
+assert.equal(state.metrics.d21.total, 1);
+for (const { code } of catalog.modules.flatMap(({ lessons }) => lessons)) {
+  assert.notEqual(variant(code, 4).prompt, variant(code, 5).prompt, code);
+}
+assert.equal(state.lastSeed["O3-1"], 6);
+assert.equal(state.retained["O3-1"].d21, false);
 console.log("Leitner de Optimización: intervalos, variación y retención local verificados.");

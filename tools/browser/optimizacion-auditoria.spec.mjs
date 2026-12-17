@@ -99,5 +99,5 @@ test("Una respuesta correcta con tres pistas conserva la penalización Leitner",
   await expect(card.locator("[data-feedback-box]")).toContainText("Respuesta asistida");
   const review = await page.evaluate(() => JSON.parse(localStorage.getItem("pybook_opt_review_v1")));
   expect(review.bank["O0-EXT-01"].level).toBe(3);
-  expect(review.leitner.boxes.O0.box).toBe(1);
+  expect(review.leitner.boxes["O0-1"].box).toBe(1);
 });

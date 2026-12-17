@@ -122,7 +122,10 @@
                 ? "Ecuación a revisar"
                 : "Paso a revisar";
 
-          const attempt = PyBook.optReview?.bankAttempt(ex.id, seed, { correct: choice.esCorrecta, confidence: confidence?.value });
+          const lessons = catalog.modules.find(({ code }) => code === ex.moduleCode)?.lessons || [];
+          const skill = lessons.find(({ practiceId }) => practiceId === ex.id)?.code || lessons[0]?.code;
+          const attempt = PyBook.optReview?.bankAttempt(ex.id, seed,
+            { correct: choice.esCorrecta, confidence: confidence?.value, skill });
           if (confidence) confidence.disabled = true;
           feedbackBox.className = `opt-prep-feedback ${choice.esCorrecta ? "is-ok" : "is-error"}`;
           PyBook.setSafeHtml(
