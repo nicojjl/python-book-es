@@ -548,9 +548,96 @@
             <button type="button" class="code-btn" id="o02-check-btn">Verificar respuesta</button>
             <p class="opt-feedback" id="o02-fb" aria-live="polite"></p>
           </div>
+          <section class="opt-ex-card" id="o02-flow-lab" aria-label="Laboratorio interactivo de dos flujos">
+            <p><strong>Práctica manipulable (O0-2 · enlace <code>2x₁ + x₂ ≤ 10</code>):</strong> ajusta los dos flujos o elige un caso, <strong>predice primero</strong> si queda en el interior, la frontera o el exterior, y luego calcula consumo y holgura.</p>
+            <div class="opt-o02-controls" style="display:flex;flex-wrap:wrap;gap:0.85rem;align-items:center;margin:0.6rem 0;">
+              <label>x₁ (usa 2 c/u): <input type="range" id="o02-x1" min="0" max="6" step="1" value="2" /> <strong id="o02-x1-val">2</strong></label>
+              <label>x₂ (usa 1 c/u): <input type="range" id="o02-x2" min="0" max="10" step="1" value="3" /> <strong id="o02-x2-val">3</strong></label>
+            </div>
+            <div class="opt-o02-presets" style="display:flex;flex-wrap:wrap;gap:0.5rem;margin:0.5rem 0;">
+              <button type="button" class="code-btn" data-o02-preset="2,3" aria-label="Caso: flujo uno 2, flujo dos 3">Caso (2, 3)</button>
+              <button type="button" class="code-btn" data-o02-preset="3,4" aria-label="Caso: flujo uno 3, flujo dos 4">Caso (3, 4)</button>
+              <button type="button" class="code-btn" data-o02-preset="4,3" aria-label="Caso: flujo uno 4, flujo dos 3">Caso (4, 3)</button>
+            </div>
+            <div class="opt-ex-options" role="radiogroup" aria-label="Predicción de ubicación respecto al cupo 10">
+              <label><input type="radio" name="o02-pred" value="interior" aria-label="Interior" /> Interior (&lt; 10)</label>
+              <label><input type="radio" name="o02-pred" value="frontera" aria-label="Frontera" /> Frontera (= 10)</label>
+              <label><input type="radio" name="o02-pred" value="exterior" aria-label="Exterior" /> Exterior (&gt; 10)</label>
+            </div>
+            <button type="button" class="code-btn" id="o02-pred-btn">Comprobar predicción y calcular</button>
+            <p class="opt-feedback" id="o02-pred-fb" aria-live="polite"></p>
+            <p id="o02-result" hidden aria-live="polite"></p>
+            <details class="opt-o02-alt" style="margin-top:0.65rem;">
+              <summary>Alternativa textual (casos verificados del enlace 2x₁ + x₂ ≤ 10)</summary>
+              <table>
+                <thead><tr><th>Punto (x₁, x₂)</th><th>Consumo</th><th>Holgura (10 − uso)</th><th>Clasificación</th></tr></thead>
+                <tbody>
+                  <tr><td>(2, 3)</td><td>7</td><td>+3</td><td>Interior (factible)</td></tr>
+                  <tr><td>(3, 4)</td><td>10</td><td>0</td><td>Frontera (factible)</td></tr>
+                  <tr><td>(4, 3)</td><td>11</td><td>−1</td><td>Exterior (infactible)</td></tr>
+                </tbody>
+              </table>
+            </details>
+          </section>
         `
       );
       const fb = host.querySelector("#o02-fb");
+      const x1Input = host.querySelector("#o02-x1");
+      const x2Input = host.querySelector("#o02-x2");
+      const x1Val = host.querySelector("#o02-x1-val");
+      const x2Val = host.querySelector("#o02-x2-val");
+      const predFb = host.querySelector("#o02-pred-fb");
+      const resBox = host.querySelector("#o02-result");
+      const predictionSelector = 'input[name="o02-pred"]:checked';
+      const resetLabResult = () => {
+        const previousPrediction = host.querySelector(predictionSelector);
+        if (previousPrediction) previousPrediction.checked = false;
+        if (x1Val && x1Input) x1Val.textContent = x1Input.value;
+        if (x2Val && x2Input) x2Val.textContent = x2Input.value;
+        if (resBox) {
+          resBox.hidden = true;
+          resBox.textContent = "";
+        }
+        if (predFb) {
+          predFb.textContent = "";
+          delete predFb.dataset.state;
+        }
+      };
+      x1Input?.addEventListener("input", resetLabResult);
+      x2Input?.addEventListener("input", resetLabResult);
+      host.querySelectorAll("[data-o02-preset]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const [px1, px2] = btn.dataset.o02Preset.split(",");
+          if (x1Input) x1Input.value = px1;
+          if (x2Input) x2Input.value = px2;
+          resetLabResult();
+        });
+      });
+      host.querySelector("#o02-pred-btn")?.addEventListener("click", () => {
+        const pred = host.querySelector(predictionSelector)?.value;
+        if (!pred) {
+          predFb.textContent = "Elige primero tu predicción (interior, frontera o exterior).";
+          predFb.dataset.state = "warn";
+          if (resBox) resBox.hidden = true;
+          return;
+        }
+        const x1 = Number(x1Input?.value || 0);
+        const x2 = Number(x2Input?.value || 0);
+        const uso = 2 * x1 + x2;
+        const holgura = 10 - uso;
+        const real = uso < 10 ? "interior" : uso === 10 ? "frontera" : "exterior";
+        if (resBox) {
+          resBox.hidden = false;
+          resBox.textContent = `Consumo: 2(${x1}) + ${x2} = ${uso} · Holgura: ${holgura} · Estado: ${real}.`;
+        }
+        if (pred === real) {
+          predFb.textContent = `Correcto: (${x1}, ${x2}) queda en ${real} (uso ${uso} / 10).`;
+          predFb.dataset.state = "ok";
+        } else {
+          predFb.textContent = `Tu predicción fue "${pred}", pero (${x1}, ${x2}) queda en ${real} (uso ${uso} / 10).`;
+          predFb.dataset.state = "err";
+        }
+      });
       host.querySelector("#o02-check-btn")?.addEventListener("click", () => {
         const val = host.querySelector('input[name="o02-ex"]:checked')?.value;
         if (val === "ok") {
