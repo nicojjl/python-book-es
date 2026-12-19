@@ -60,7 +60,14 @@
       </section>
 
       <h2>1. Qué es una lista y cómo la guarda Python</h2>
-      <figure class="pasos-idea__visual m2l1-diagram">
+      <nav aria-label="Atajos de lectura e interacción">
+        <ol class="pasos-idea__nav m2l1-jump-nav">
+          <li><a href="#m2l1-explicacion">1. Ir a la explicación</a></li>
+          <li><a href="#m2l1-interaccion">2. Probar la interacción</a></li>
+          <li><a href="#m2l1-lectura">3. Volver a la lectura</a></li>
+        </ol>
+      </nav>
+      <figure class="pasos-idea__visual m2l1-diagram" id="m2l1-explicacion" tabindex="-1">
         <svg viewBox="0 0 560 170" role="img" aria-labelledby="m2l1-svg-title m2l1-svg-desc">
           <title id="m2l1-svg-title">Lista pedidos como arreglo dinámico de referencias</title>
           <desc id="m2l1-svg-desc">La variable pedidos apunta a cuatro casillas numeradas del 0 al 3. Cada casilla guarda una referencia hacia su texto en memoria: cafe cortado, te verde, medialuna y jugo natural, permitiendo acceso directo en tiempo constante O(1).</desc>
@@ -90,7 +97,7 @@
         <figcaption>En lugar de 40 variables sueltas, una lista ordena referencias bajo un solo nombre y permite saltar a cualquier casilla <code>lista[i]</code> en tiempo constante <code>O(1)</code>.</figcaption>
       </figure>
 
-      <div class="m2l1-quickcheck" data-m2l1-quickcheck>
+      <div class="m2l1-quickcheck" id="m2l1-interaccion" data-m2l1-quickcheck tabindex="-1">
         <p class="pasos-idea__prompt"><strong>Acción rápida:</strong> según el diagrama, ¿qué texto devuelve <code>pedidos[2]</code>?</p>
         <div class="pasos-idea__options" role="radiogroup" aria-label="Predicción sobre pedidos[2]">
           <label class="pasos-idea__option"><input type="radio" name="m2l1-qc" value="te verde"> <span><code>"te verde"</code></span></label>
@@ -99,9 +106,10 @@
         </div>
         <button type="button" class="pasos-idea__btn" id="m2l1-qc-btn">Comprobar</button>
         <p class="pasos-idea__feedback" id="m2l1-qc-fb" aria-live="polite"></p>
+        <p class="m2l1-return-wrap"><a class="pasos-idea__btn pasos-idea__btn--ghost" href="#m2l1-lectura" data-open-lectura>← Volver a la lectura</a></p>
       </div>
 
-      <details class="m2l1-full-derivation">
+      <details class="m2l1-full-derivation" id="m2l1-lectura">
         <summary>Ver derivación y explicación completa (cafetería, referencias y O(1))</summary>
         <p class="lesson-hook">
         Imagina que atiendes una cafetería de barrio en hora punta. Si solo llega un pedido, alcanza con una variable <code>pedido = "café cortado"</code>. Pero cuando entran cuarenta clientes en quince minutos, crear cuarenta variables sueltas (<code>pedido_1</code>, <code>pedido_2</code>, ..., <code>pedido_40</code>) vuelve el programa inmanejable. Para agrupar muchos valores ordenados bajo un mismo nombre, Python ofrece las <strong>listas</strong>.
@@ -283,5 +291,58 @@ print(estaciones[3])</textarea>
       <div class="exercise-judge" data-exercise-id="ej-m2-p3"></div>
     
   </main>
+<script>
+(function () {
+  var btn = document.getElementById('m2l1-qc-btn');
+  if (btn) {
+    btn.addEventListener('click', function () {
+      var sel = document.querySelector('input[name="m2l1-qc"]:checked');
+      var fb = document.getElementById('m2l1-qc-fb');
+      if (!sel) {
+        fb.textContent = 'Elige una opción antes de comprobar.';
+        return;
+      }
+      if (sel.value === 'medialuna') {
+        fb.textContent = 'Correcto: los índices empiezan en 0, así que pedidos[2] salta directo a la tercera casilla ("medialuna").';
+      } else {
+        fb.textContent = 'Revisa el índice en el diagrama: [0] es "cafe cortado", [1] es "te verde" y [2] es "medialuna".';
+      }
+    });
+  }
+
+  var jumpLinks = Array.prototype.slice.call(
+    document.querySelectorAll('.m2l1-jump-nav a[href^="#"], [data-open-lectura]')
+  );
+  function goToAnchor(id) {
+    var target = document.getElementById(id);
+    if (!target) return false;
+    jumpLinks.forEach(function (a) {
+      if (a.closest && a.closest('.m2l1-jump-nav')) {
+        if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'step');
+        else a.removeAttribute('aria-current');
+      }
+    });
+    if (id === 'm2l1-lectura' && target.tagName === 'DETAILS') {
+      target.open = true;
+      var summary = target.querySelector('summary');
+      if (summary) { summary.focus(); return true; }
+    }
+    target.focus();
+    return true;
+  }
+  jumpLinks.forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      var id = (a.getAttribute('href') || '').replace(/^#/, '');
+      if (document.getElementById(id)) {
+        ev.preventDefault();
+        goToAnchor(id);
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', '#' + id);
+        }
+      }
+    });
+  });
+})();
+</script>
 </body>
 </html>
