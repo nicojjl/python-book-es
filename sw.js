@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "9fcc06508b";
+const CACHE_VERSION = "9b48e96b34";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -30,6 +30,8 @@ const PRECACHE_SHELL = [
   "assets/icon-512.png",
   "assets/python-logo.png",
   "assets/sidebar-icons.svg",
+  "css/lenguajes.css",
+  "css/pasos-idea.css",
   "data/certamenes/m1.js",
   "data/certamenes/m10.js",
   "data/certamenes/m11.js",
@@ -64,7 +66,9 @@ const PRECACHE_SHELL = [
   "js/app/search.js?v=48432bcd",
   "js/app/theme.js?v=ce82f99a",
   "js/app/toast.js?v=220d1015",
+  "js/lenguajes.js",
   "js/loader.js?v=df62eb49",
+  "js/m2-l1-pilot.js",
   "js/seo-redirect.js",
   "js/storage.js?v=1323247a",
   "manifest.webmanifest?v=062ac110",

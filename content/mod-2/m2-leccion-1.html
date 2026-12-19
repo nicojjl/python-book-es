@@ -22,17 +22,91 @@
         </div>
       </section>
 
-      <p class="lesson-hook">
+      <h2>1. Qué es una lista y cómo la guarda Python</h2>
+      <nav aria-label="Atajos de lectura e interacción">
+        <ol class="pasos-idea__nav m2l1-jump-nav">
+          <li><a href="#m2l1-explicacion">1. Ir a la explicación</a></li>
+          <li><a href="#m2l1-interaccion">2. Probar la interacción</a></li>
+          <li><a href="#m2l1-lectura">3. Volver a la lectura</a></li>
+        </ol>
+      </nav>
+      <figure class="pasos-idea__visual m2l1-diagram" id="m2l1-explicacion" tabindex="-1">
+        <svg viewBox="0 0 560 170" role="img" aria-labelledby="m2l1-svg-title m2l1-svg-desc">
+          <title id="m2l1-svg-title">Lista pedidos como arreglo dinámico de referencias</title>
+          <desc id="m2l1-svg-desc">La variable pedidos apunta a cuatro casillas numeradas del 0 al 3. Cada casilla guarda una referencia hacia su texto en memoria: cafe cortado, te verde, medialuna y jugo natural, permitiendo acceso directo en tiempo constante O(1).</desc>
+          <text x="16" y="24" fill="currentColor" font-size="13" font-weight="700">pedidos (list · acceso directo O(1))</text>
+          <rect x="16" y="38" width="120" height="36" rx="6" fill="none" stroke="#963f0e" stroke-width="2"></rect>
+          <rect x="148" y="38" width="120" height="36" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.5"></rect>
+          <rect x="280" y="38" width="120" height="36" rx="6" fill="none" stroke="#963f0e" stroke-width="2"></rect>
+          <rect x="412" y="38" width="120" height="36" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.5"></rect>
+          <text x="76" y="61" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">[0] ref →</text>
+          <text x="208" y="61" text-anchor="middle" fill="currentColor" font-size="13">[1] ref →</text>
+          <text x="340" y="61" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">[2] ref →</text>
+          <text x="472" y="61" text-anchor="middle" fill="currentColor" font-size="13">[3] ref →</text>
+          <line x1="76" y1="74" x2="76" y2="104" stroke="#963f0e" stroke-width="2"></line>
+          <line x1="208" y1="74" x2="208" y2="104" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.5"></line>
+          <line x1="340" y1="74" x2="340" y2="104" stroke="#963f0e" stroke-width="2"></line>
+          <line x1="472" y1="74" x2="472" y2="104" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.5"></line>
+          <rect x="16" y="106" width="120" height="34" rx="17" fill="#963f0e"></rect>
+          <rect x="148" y="106" width="120" height="34" rx="17" fill="#5f5b56"></rect>
+          <rect x="280" y="106" width="120" height="34" rx="17" fill="#963f0e"></rect>
+          <rect x="412" y="106" width="120" height="34" rx="17" fill="#5f5b56"></rect>
+          <text x="76" y="128" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="600">"cafe cortado"</text>
+          <text x="208" y="128" text-anchor="middle" fill="#ffffff" font-size="12">"te verde"</text>
+          <text x="340" y="128" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="600">"medialuna"</text>
+          <text x="472" y="128" text-anchor="middle" fill="#ffffff" font-size="12">"jugo natural"</text>
+          <text x="16" y="160" fill="currentColor" font-size="11.5" opacity="0.8">Una sola variable en plural (snake_case) · cada casilla apunta al objeto real en memoria.</text>
+        </svg>
+        <figcaption><strong>Pregunta que responde:</strong> ¿Qué valor guarda cada casilla de <code>pedidos</code> sin recorrer toda la lista? Cada índice apunta en <code>O(1)</code> al objeto real en memoria.</figcaption>
+        <details class="visual-text-alt">
+          <summary>Alternativa textual en tabla (mapa de índices)</summary>
+          <table>
+            <thead><tr><th>Índice positivo</th><th>Índice negativo</th><th>Referencia / valor</th></tr></thead>
+            <tbody>
+              <tr><td><code>pedidos[0]</code></td><td><code>pedidos[-4]</code></td><td><code>"cafe cortado"</code></td></tr>
+              <tr><td><code>pedidos[1]</code></td><td><code>pedidos[-3]</code></td><td><code>"te verde"</code></td></tr>
+              <tr><td><code>pedidos[2]</code></td><td><code>pedidos[-2]</code></td><td><code>"medialuna"</code></td></tr>
+              <tr><td><code>pedidos[3]</code></td><td><code>pedidos[-1]</code></td><td><code>"jugo natural"</code></td></tr>
+            </tbody>
+          </table>
+        </details>
+      </figure>
+
+      <div class="m2l1-quickcheck" id="m2l1-interaccion" data-m2l1-quickcheck tabindex="-1" data-pilot-card data-pilot-mode="radio" data-expected="b" data-ok-msg="Correcto: los índices empiezan en 0, así que pedidos[2] salta directo a la tercera casilla (&quot;medialuna&quot;)." data-err-msg="Revisa el índice en el diagrama: [0] es &quot;cafe cortado&quot;, [1] es &quot;te verde&quot; y [2] es &quot;medialuna&quot;.">
+        <p class="pasos-idea__prompt"><strong>Acción rápida:</strong> según el diagrama, ¿qué texto devuelve <code>pedidos[2]</code>?</p>
+        <div class="pasos-idea__options" role="radiogroup" aria-label="Predicción sobre pedidos[2]">
+          <label class="pasos-idea__option"><input type="radio" name="m2l1-qc" value="a"> <span><code>"te verde"</code></span></label>
+          <label class="pasos-idea__option"><input type="radio" name="m2l1-qc" value="b"> <span><code>"medialuna"</code></span></label>
+          <label class="pasos-idea__option"><input type="radio" name="m2l1-qc" value="c"> <span><code>"jugo natural"</code></span></label>
+        </div>
+        <button type="button" class="pasos-idea__btn" data-pilot-check>Comprobar</button>
+        <p class="pasos-idea__feedback" data-pilot-feedback aria-live="polite"></p>
+        <p class="m2l1-return-wrap"><a class="pasos-idea__btn pasos-idea__btn--ghost" href="#m2l1-lectura" data-open-lectura>← Volver a la lectura</a></p>
+      </div>
+
+      <details class="m2l1-full-derivation" id="m2l1-lectura">
+        <summary>Ver derivación y explicación completa (cafetería, referencias y O(1))</summary>
+        <p class="lesson-hook">
         Imagina que atiendes una cafetería de barrio en hora punta. Si solo llega un pedido, alcanza con una variable <code>pedido = "café cortado"</code>. Pero cuando entran cuarenta clientes en quince minutos, crear cuarenta variables sueltas (<code>pedido_1</code>, <code>pedido_2</code>, ..., <code>pedido_40</code>) vuelve el programa inmanejable. Para agrupar muchos valores ordenados bajo un mismo nombre, Python ofrece las <strong>listas</strong>.
       </p>
 
-      <h2>1. Qué es una lista y cómo la guarda Python</h2>
+
       <p>
         Una <strong>lista</strong> (<code>list</code>) es una colección ordenada y modificable de elementos encerrados entre corchetes <code>[...]</code> y separados por comas. Por convención, como una lista agrupa varios datos, elegimos siempre <strong>nombres en plural</strong> en <code>snake_case</code>: <code>pedidos</code>, <code>estaciones</code>, <code>precios</code> o <code>puntajes</code>.
       </p>
       <p>
         Por dentro, una lista de Python funciona como un arreglo dinámico de referencias: cada casilla guarda una dirección hacia el objeto real en memoria, no una copia pesada del valor. Esa arquitectura produce dos ventajas inmediatas. Primero, acceder a la posición <code>lista[i]</code> tarda exactamente el mismo tiempo —<strong>tiempo constante <code>O(1)</code></strong>— tenga la lista cuatro elementos o cuatro millones. Segundo, una lista puede mezclar distintos tipos (textos, números, booleanos o incluso otras listas), aunque en programas reales conviene guardar datos del mismo tipo para mantener el código claro.
       </p>
+      </details>
+
+      <div class="lang-grid" data-lang-grid>
+        <div class="lang-slot lang-slot--frase"><div class="lang-slot__head"><span class="lang-slot__label">Frase</span></div><p>Extraer el tercer pedido de la lista usando su posición en base cero.</p></div>
+        <div class="lang-slot lang-slot--formula"><div class="lang-slot__head"><span class="lang-slot__label">Fórmula</span></div><math display="block" aria-label="pedidos en índice dos igual a medialuna, donde i igual a n menos uno"><mrow><mi>pedidos</mi><mo>[</mo><mi>i</mi><mo>]</mo><mo>,</mo><mspace width="0.4em"/><mi>i</mi><mo>=</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>=</mo><mn>2</mn></mrow></math></div>
+        <div class="lang-slot lang-slot--codigo"><div class="lang-slot__head"><span class="lang-slot__label">Código</span><span><button type="button" class="lang-copy-btn" data-lang-copy>Copiar código</button><span class="lang-copy-status" aria-live="polite"></span></span></div><pre><code>pedidos = ["cafe cortado", "te verde", "medialuna", "jugo natural"]
+tercero = pedidos[2]
+print(tercero)</code></pre></div>
+        <div class="lang-slot lang-slot--resultado"><div class="lang-slot__head"><span class="lang-slot__label">Resultado</span></div><pre>medialuna</pre></div>
+      </div>
 
       <div class="code-playground" data-filename="pedidos_cafeteria.py">
         <textarea class="code-editor" spellcheck="false">pedidos = ["cafe cortado", "te verde", "medialuna", "jugo natural"]
