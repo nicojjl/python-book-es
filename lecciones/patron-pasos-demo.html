@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patrón opcional de pasos por idea · LibroInteractivo</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../css/pasos-idea.css">
+</head>
+<body>
+  <main class="pasos-idea" data-pasos-idea>
+    <header class="pasos-idea__header">
+      <p class="pasos-idea__eyebrow">Patrón opcional · Referencia reutilizable</p>
+      <h1 class="pasos-idea__title">Un enlace, dos flujos</h1>
+      <p class="pasos-idea__lead">Cada pantalla corresponde a una idea con enlace directo. Puedes recorrerlas con Tab, Enter o elegir cualquier paso sin bloqueo obligatorio.</p>
+    </header>
+
+    <nav aria-label="Pasos de la lección">
+      <ol class="pasos-idea__nav">
+        <li><a href="#paso-prediccion">1. ¿Caben tres y cuatro?</a></li>
+        <li><a href="#paso-visualizacion">2. Del consumo a la desigualdad</a></li>
+        <li><a href="#paso-tarea">3. Ahora cambia el cupo</a></li>
+      </ol>
+    </nav>
+
+    <section class="pasos-idea__screen" id="paso-prediccion" data-paso-screen data-expected="si">
+      <span class="pasos-idea__badge">Predicción</span>
+      <h2>¿Caben tres y cuatro?</h2>
+      <p class="pasos-idea__prompt">Un enlace admite hasta 10 unidades. Cada unidad de <code>x₁</code> ocupa 2 unidades y cada unidad de <code>x₂</code> ocupa 1. ¿El reparto <code>(3, 4)</code> respeta el cupo?</p>
+      <div class="pasos-idea__options" role="radiogroup" aria-label="Predicción de factibilidad">
+        <label class="pasos-idea__option">
+          <input type="radio" name="pred-o02" value="si">
+          <span>Sí, cabe dentro del cupo de 10</span>
+        </label>
+        <label class="pasos-idea__option">
+          <input type="radio" name="pred-o02" value="no">
+          <span>No, excede el cupo de 10</span>
+        </label>
+      </div>
+      <div class="pasos-idea__actions">
+        <button type="button" class="pasos-idea__btn" data-paso-check="predict">Comprobar predicción</button>
+        <button type="button" class="pasos-idea__btn pasos-idea__btn--ghost" data-paso-go="paso-visualizacion">Ir a la visualización</button>
+      </div>
+      <p class="pasos-idea__feedback" data-paso-feedback aria-live="polite"></p>
+    </section>
+
+    <section class="pasos-idea__screen" id="paso-visualizacion" data-paso-screen>
+      <span class="pasos-idea__badge">Visualización explicada</span>
+      <h2>Del consumo a la desigualdad</h2>
+      <p class="pasos-idea__prompt">El consumo total combina dos aportes en el mismo enlace: <code>2x₁ + x₂ ≤ 10</code>.</p>
+      <figure class="pasos-idea__visual">
+        <svg viewBox="0 0 420 90" role="img" aria-labelledby="pi-svg-title pi-svg-desc">
+          <title id="pi-svg-title">Barra de ocupación del enlace para (3, 4)</title>
+          <desc id="pi-svg-desc">Seis unidades corresponden a 2 por x₁ (en terracota) y cuatro unidades a x₂ (en ocre), completando el cupo exacto de diez unidades.</desc>
+          <rect x="10" y="18" width="400" height="32" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5"></rect>
+          <rect x="10" y="18" width="240" height="32" rx="6" fill="#963f0e"></rect>
+          <rect x="250" y="18" width="160" height="32" rx="4" fill="#c77d3b"></rect>
+          <text x="130" y="39" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">2x₁ = 6</text>
+          <text x="330" y="39" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">x₂ = 4</text>
+          <text x="10" y="72" fill="currentColor" font-size="12">0</text>
+          <text x="250" y="72" text-anchor="middle" fill="currentColor" font-size="12">6</text>
+          <text x="410" y="72" text-anchor="end" fill="currentColor" font-size="12">10 (cupo)</text>
+        </svg>
+        <figcaption>En <code>(3, 4)</code>, la primera variable consume 6 unidades y la segunda 4. La holgura es <code>10 − 10 = 0</code>: el punto queda justo en la frontera.</figcaption>
+      </figure>
+      <div class="pasos-idea__actions">
+        <button type="button" class="pasos-idea__btn pasos-idea__btn--ghost" data-paso-back>← Volver al paso anterior</button>
+        <button type="button" class="pasos-idea__btn" data-paso-go="paso-tarea">Ir a la tarea</button>
+      </div>
+    </section>
+
+    <section class="pasos-idea__screen" id="paso-tarea" data-paso-screen data-cap="12">
+      <span class="pasos-idea__badge">Tarea</span>
+      <h2>Ahora cambia el cupo</h2>
+      <p class="pasos-idea__prompt">El enlace se amplía a <strong>12 unidades</strong> (<code>2x₁ + x₂ ≤ 12</code>). Prueba un reparto con <code>x₁ ≥ 0</code> y <code>x₂ ≥ 0</code> para comprobar si es factible.</p>
+      <div class="pasos-idea__inputs">
+        <label class="pasos-idea__field">
+          <span>x₁ (ocupa 2 c/u)</span>
+          <input type="number" min="0" step="1" value="4" data-paso-x1>
+        </label>
+        <label class="pasos-idea__field">
+          <span>x₂ (ocupa 1 c/u)</span>
+          <input type="number" min="0" step="1" value="4" data-paso-x2>
+        </label>
+      </div>
+      <div class="pasos-idea__actions">
+        <button type="button" class="pasos-idea__btn" data-paso-check="task">Verificar reparto</button>
+        <button type="button" class="pasos-idea__btn pasos-idea__btn--ghost" data-paso-back>← Volver al paso anterior</button>
+      </div>
+      <p class="pasos-idea__feedback" data-paso-feedback aria-live="polite"></p>
+    </section>
+  </main>
+  <script src="../js/pasos-idea.js"></script>
+</body>
+</html>
