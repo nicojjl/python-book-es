@@ -26,6 +26,7 @@
   <meta name="pybook-redirect" content="../index.html#m2-leccion-1" />
   <script defer src="../js/seo-redirect.js"></script>
   <link rel="stylesheet" href="../css/pasos-idea.css">
+  <link rel="stylesheet" href="../css/lenguajes.css">
 </head>
 <body>
   <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
@@ -123,6 +124,30 @@
         Por dentro, una lista de Python funciona como un arreglo dinámico de referencias: cada casilla guarda una dirección hacia el objeto real en memoria, no una copia pesada del valor. Esa arquitectura produce dos ventajas inmediatas. Primero, acceder a la posición <code>lista[i]</code> tarda exactamente el mismo tiempo —<strong>tiempo constante <code>O(1)</code></strong>— tenga la lista cuatro elementos o cuatro millones. Segundo, una lista puede mezclar distintos tipos (textos, números, booleanos o incluso otras listas), aunque en programas reales conviene guardar datos del mismo tipo para mantener el código claro.
       </p>
       </details>
+
+      <div class="lang-grid" data-lang-grid>
+        <div class="lang-slot lang-slot--frase">
+          <div class="lang-slot__head"><span class="lang-slot__label">Frase</span></div>
+          <p>Extraer el tercer pedido de la lista usando su posición en base cero.</p>
+        </div>
+        <div class="lang-slot lang-slot--formula">
+          <div class="lang-slot__head"><span class="lang-slot__label">Fórmula</span></div>
+          <math display="block" aria-label="pedidos en índice dos igual a medialuna, donde i igual a n menos uno"><mrow><mi>pedidos</mi><mo>[</mo><mi>i</mi><mo>]</mo><mo>,</mo><mspace width="0.4em"/><mi>i</mi><mo>=</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>=</mo><mn>2</mn></mrow></math>
+        </div>
+        <div class="lang-slot lang-slot--codigo">
+          <div class="lang-slot__head">
+            <span class="lang-slot__label">Código</span>
+            <span><button type="button" class="lang-copy-btn" data-lang-copy>Copiar código</button><span class="lang-copy-status" aria-live="polite"></span></span>
+          </div>
+          <pre><code>pedidos = ["cafe cortado", "te verde", "medialuna", "jugo natural"]
+tercero = pedidos[2]
+print(tercero)</code></pre>
+        </div>
+        <div class="lang-slot lang-slot--resultado">
+          <div class="lang-slot__head"><span class="lang-slot__label">Resultado</span></div>
+          <pre>medialuna</pre>
+        </div>
+      </div>
 
       <div class="code-playground" data-filename="pedidos_cafeteria.py">
         <textarea class="code-editor" spellcheck="false">pedidos = ["cafe cortado", "te verde", "medialuna", "jugo natural"]
@@ -344,5 +369,6 @@ print(estaciones[3])</textarea>
   });
 })();
 </script>
+  <script src="../js/lenguajes.js"></script>
 </body>
 </html>

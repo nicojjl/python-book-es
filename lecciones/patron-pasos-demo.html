@@ -6,6 +6,7 @@
   <title>Patrón opcional de pasos por idea · LibroInteractivo</title>
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../css/pasos-idea.css">
+  <link rel="stylesheet" href="../css/lenguajes.css">
 </head>
 <body>
   <main class="pasos-idea" data-pasos-idea>
@@ -63,6 +64,31 @@
         </svg>
         <figcaption>En <code>(3, 4)</code>, la primera variable consume 6 unidades y la segunda 4. La holgura es <code>10 − 10 = 0</code>: el punto queda justo en la frontera.</figcaption>
       </figure>
+      <div class="lang-grid" data-lang-grid>
+        <div class="lang-slot lang-slot--frase">
+          <div class="lang-slot__head"><span class="lang-slot__label">Frase</span></div>
+          <p>Un enlace admite hasta 10 unidades. Cada unidad de x₁ ocupa 2 y cada unidad de x₂ ocupa 1; tarifas 5 y 2.</p>
+        </div>
+        <div class="lang-slot lang-slot--formula">
+          <div class="lang-slot__head"><span class="lang-slot__label">Fórmula</span></div>
+          <math display="block" aria-label="dos x sub uno más x sub dos menor o igual que diez"><mrow><mn>2</mn><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>x</mi><mn>2</mn></msub><mo>≤</mo><mn>10</mn></mrow></math>
+        </div>
+        <div class="lang-slot lang-slot--codigo">
+          <div class="lang-slot__head">
+            <span class="lang-slot__label">Código</span>
+            <span><button type="button" class="lang-copy-btn" data-lang-copy>Copiar código</button><span class="lang-copy-status" aria-live="polite"></span></span>
+          </div>
+          <pre><code>x1, x2 = 3, 4
+uso = 2 * x1 + x2
+holgura = 10 - uso
+z = 5 * x1 + 2 * x2
+print(uso, holgura, z)</code></pre>
+        </div>
+        <div class="lang-slot lang-slot--resultado">
+          <div class="lang-slot__head"><span class="lang-slot__label">Resultado</span></div>
+          <pre>10 0 23</pre>
+        </div>
+      </div>
       <div class="pasos-idea__actions">
         <button type="button" class="pasos-idea__btn pasos-idea__btn--ghost" data-paso-back>← Volver al paso anterior</button>
         <button type="button" class="pasos-idea__btn" data-paso-go="paso-tarea">Ir a la tarea</button>
@@ -91,5 +117,6 @@
     </section>
   </main>
   <script src="../js/pasos-idea.js"></script>
+  <script src="../js/lenguajes.js"></script>
 </body>
 </html>

@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="../css/themes.css" />
   <link rel="stylesheet" href="../css/base.css" />
   <link rel="stylesheet" href="../css/lectura.css" />
+  <link rel="stylesheet" href="../../css/lenguajes.css">
 </head>
 <body data-lesson-id="a1-u1-l2">
   <div id="a11y-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
@@ -222,6 +223,32 @@
         <span id="readbook-backup-status" class="status-bar ing-u-10" aria-live="polite"></span>
       </footer>
     </article>
+  <section class="lang-ref-section" aria-label="Comparación de frase, fórmula, código y resultado">
+      <h2>De la frase al resultado</h2>
+      <div class="lang-grid" data-lang-grid>
+        <div class="lang-slot lang-slot--frase">
+          <div class="lang-slot__head"><span class="lang-slot__label">Frase</span></div>
+          <p>From a building directory row, read the floor and room label to locate the office.</p>
+        </div>
+        <div class="lang-slot lang-slot--formula">
+          <div class="lang-slot__head"><span class="lang-slot__label">Fórmula</span></div>
+          <math display="block" aria-label="ubicación igual a piso seguido de número de sala"><mrow><mi>location</mi><mo>=</mo><mi>floor</mi><mo>+</mo><mi>room</mi></mrow></math>
+        </div>
+        <div class="lang-slot lang-slot--codigo">
+          <div class="lang-slot__head">
+            <span class="lang-slot__label">Código</span>
+            <span><button type="button" class="lang-copy-btn" data-lang-copy>Copiar código</button><span class="lang-copy-status" aria-live="polite"></span></span>
+          </div>
+          <pre><code>directory = {"Help Desk": (1, 102), "Billing": (2, 204)}
+floor, room = directory["Billing"]
+print(f"Floor {floor}, Room {room}")</code></pre>
+        </div>
+        <div class="lang-slot lang-slot--resultado">
+          <div class="lang-slot__head"><span class="lang-slot__label">Resultado</span></div>
+          <pre>Floor 2, Room 204</pre>
+        </div>
+      </div>
+    </section>
   </main>
 
   <div id="gloss-popover" class="gloss-popover hidden" role="dialog" aria-modal="false" aria-label="Glosa de vocabulario"></div>
@@ -229,5 +256,6 @@
   <script src="../js/storage.js"></script>
   <script src="../js/eval.js"></script>
   <script src="../js/lectura-glosas.js"></script>
+  <script src="../../js/lenguajes.js"></script>
 </body>
 </html>
