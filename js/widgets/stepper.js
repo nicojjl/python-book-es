@@ -222,7 +222,7 @@
     const decisions = new Map();
     const locked = (i) => Boolean(animation.steps[i].predict && !decisions.has(i));
     const motionOff = () => reducedMotion.matches || document.documentElement.hasAttribute("data-motion-off");
-    const playbackBlocked = () => motionOff();
+    const playbackBlocked = () => motionOff() && !animation.allowStepPlayback;
     const button = (label, action) => {
       const node = text("button", label, "code-btn");
       node.type = "button";

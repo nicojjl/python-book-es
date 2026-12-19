@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "576964fd74";
+const CACHE_VERSION = "301871eda5";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -30,8 +30,8 @@ const PRECACHE_SHELL = [
   "assets/icon-512.png",
   "assets/python-logo.png",
   "assets/sidebar-icons.svg",
-  "css/lenguajes.css",
-  "css/pasos-idea.css",
+  "css/lenguajes.css?v=67dd423f",
+  "css/pasos-idea.css?v=1ff09ce1",
   "data/certamenes/m1.js",
   "data/certamenes/m10.js",
   "data/certamenes/m11.js",
@@ -56,7 +56,7 @@ const PRECACHE_SHELL = [
   "data/certamenes/mportafolio.js",
   "data/certamenes/mweb.js",
   "data/glossary.json",
-  "data/manifest.js?v=5e07afd6",
+  "data/manifest.js?v=a7bdb887",
   "index.html",
   "js/app/certamen.js?v=6f159c1d",
   "js/app/html.js?v=0f1fdb13",
@@ -66,9 +66,9 @@ const PRECACHE_SHELL = [
   "js/app/search.js?v=48432bcd",
   "js/app/theme.js?v=ce82f99a",
   "js/app/toast.js?v=220d1015",
-  "js/lenguajes.js",
+  "js/lenguajes.js?v=2cc33c56",
   "js/loader.js?v=df62eb49",
-  "js/m2-l1-pilot.js",
+  "js/m2-l1-pilot.js?v=6126cb40",
   "js/seo-redirect.js",
   "js/storage.js?v=1323247a",
   "manifest.webmanifest?v=062ac110",
@@ -573,7 +573,7 @@ const OFFLINE_DATA_ASSETS = [
   "data/mod18.js?v=8aa6988c",
   "data/mod1_part1.js?v=e9d59553",
   "data/mod1_part2.js?v=436dd7e0",
-  "data/mod2_part1.js?v=489e197e",
+  "data/mod2_part1.js?v=5d40e8fe",
   "data/mod2_part2.js?v=19207c18",
   "data/mod3_part1.js?v=203de84f",
   "data/mod3_part2.js?v=c663a2bc",
@@ -658,7 +658,7 @@ const OFFLINE_DATA_ASSETS = [
   "js/widgets/mod7.js?v=b39bc701",
   "js/widgets/mod8.js?v=2b0a6814",
   "js/widgets/mod9.js?v=41b021e0",
-  "js/widgets/stepper.js?v=cc925f93"
+  "js/widgets/stepper.js?v=e5bd434a"
 ];
 
 async function safeCachePut(cache, req, res) {

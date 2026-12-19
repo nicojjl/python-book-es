@@ -8346,7 +8346,7 @@ window.BOOK_MANIFEST = {
     "data/mod18.js": "8aa6988c",
     "data/mod1_part1.js": "e9d59553",
     "data/mod1_part2.js": "436dd7e0",
-    "data/mod2_part1.js": "489e197e",
+    "data/mod2_part1.js": "5d40e8fe",
     "data/mod2_part2.js": "19207c18",
     "data/mod3_part1.js": "203de84f",
     "data/mod3_part2.js": "c663a2bc",
@@ -8431,6 +8431,6 @@ window.BOOK_MANIFEST = {
     "js/widgets/mod7.js": "b39bc701",
     "js/widgets/mod8.js": "2b0a6814",
     "js/widgets/mod9.js": "41b021e0",
-    "js/widgets/stepper.js": "cc925f93"
+    "js/widgets/stepper.js": "e5bd434a"
   }
 };
