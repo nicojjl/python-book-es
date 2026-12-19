@@ -25,6 +25,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 1. ¿Qué es una lista?","description":"Módulo 2 · Lección 1: ¿Qué es una lista? ⚡ En 30 segundos En esta lección verás 1. Qué es una lista y cómo la guarda Python, 2. Por qué los índices...","url":"https://nicojjl.github.io/python-book-es/lecciones/m2-leccion-1.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <meta name="pybook-redirect" content="../index.html#m2-leccion-1" />
   <script defer src="../js/seo-redirect.js"></script>
+  <link rel="stylesheet" href="../css/pasos-idea.css">
 </head>
 <body>
   <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
@@ -58,17 +59,62 @@
         </div>
       </section>
 
-      <p class="lesson-hook">
+      <h2>1. Qué es una lista y cómo la guarda Python</h2>
+      <figure class="pasos-idea__visual m2l1-diagram">
+        <svg viewBox="0 0 560 170" role="img" aria-labelledby="m2l1-svg-title m2l1-svg-desc">
+          <title id="m2l1-svg-title">Lista pedidos como arreglo dinámico de referencias</title>
+          <desc id="m2l1-svg-desc">La variable pedidos apunta a cuatro casillas numeradas del 0 al 3. Cada casilla guarda una referencia hacia su texto en memoria: cafe cortado, te verde, medialuna y jugo natural, permitiendo acceso directo en tiempo constante O(1).</desc>
+          <text x="16" y="24" fill="currentColor" font-size="13" font-weight="700">pedidos (list · acceso directo O(1))</text>
+          <rect x="16" y="38" width="120" height="36" rx="6" fill="none" stroke="#963f0e" stroke-width="2"></rect>
+          <rect x="148" y="38" width="120" height="36" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.5"></rect>
+          <rect x="280" y="38" width="120" height="36" rx="6" fill="none" stroke="#963f0e" stroke-width="2"></rect>
+          <rect x="412" y="38" width="120" height="36" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.5"></rect>
+          <text x="76" y="61" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">[0] ref →</text>
+          <text x="208" y="61" text-anchor="middle" fill="currentColor" font-size="13">[1] ref →</text>
+          <text x="340" y="61" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">[2] ref →</text>
+          <text x="472" y="61" text-anchor="middle" fill="currentColor" font-size="13">[3] ref →</text>
+          <line x1="76" y1="74" x2="76" y2="104" stroke="#963f0e" stroke-width="2"></line>
+          <line x1="208" y1="74" x2="208" y2="104" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.5"></line>
+          <line x1="340" y1="74" x2="340" y2="104" stroke="#963f0e" stroke-width="2"></line>
+          <line x1="472" y1="74" x2="472" y2="104" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.5"></line>
+          <rect x="16" y="106" width="120" height="34" rx="17" fill="#963f0e"></rect>
+          <rect x="148" y="106" width="120" height="34" rx="17" fill="#5f5b56"></rect>
+          <rect x="280" y="106" width="120" height="34" rx="17" fill="#963f0e"></rect>
+          <rect x="412" y="106" width="120" height="34" rx="17" fill="#5f5b56"></rect>
+          <text x="76" y="128" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="600">"cafe cortado"</text>
+          <text x="208" y="128" text-anchor="middle" fill="#ffffff" font-size="12">"te verde"</text>
+          <text x="340" y="128" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="600">"medialuna"</text>
+          <text x="472" y="128" text-anchor="middle" fill="#ffffff" font-size="12">"jugo natural"</text>
+          <text x="16" y="160" fill="currentColor" font-size="11.5" opacity="0.8">Una sola variable en plural (snake_case) · cada casilla apunta al objeto real en memoria.</text>
+        </svg>
+        <figcaption>En lugar de 40 variables sueltas, una lista ordena referencias bajo un solo nombre y permite saltar a cualquier casilla <code>lista[i]</code> en tiempo constante <code>O(1)</code>.</figcaption>
+      </figure>
+
+      <div class="m2l1-quickcheck" data-m2l1-quickcheck>
+        <p class="pasos-idea__prompt"><strong>Acción rápida:</strong> según el diagrama, ¿qué texto devuelve <code>pedidos[2]</code>?</p>
+        <div class="pasos-idea__options" role="radiogroup" aria-label="Predicción sobre pedidos[2]">
+          <label class="pasos-idea__option"><input type="radio" name="m2l1-qc" value="te verde"> <span><code>"te verde"</code></span></label>
+          <label class="pasos-idea__option"><input type="radio" name="m2l1-qc" value="medialuna"> <span><code>"medialuna"</code></span></label>
+          <label class="pasos-idea__option"><input type="radio" name="m2l1-qc" value="jugo natural"> <span><code>"jugo natural"</code></span></label>
+        </div>
+        <button type="button" class="pasos-idea__btn" id="m2l1-qc-btn">Comprobar</button>
+        <p class="pasos-idea__feedback" id="m2l1-qc-fb" aria-live="polite"></p>
+      </div>
+
+      <details class="m2l1-full-derivation">
+        <summary>Ver derivación y explicación completa (cafetería, referencias y O(1))</summary>
+        <p class="lesson-hook">
         Imagina que atiendes una cafetería de barrio en hora punta. Si solo llega un pedido, alcanza con una variable <code>pedido = "café cortado"</code>. Pero cuando entran cuarenta clientes en quince minutos, crear cuarenta variables sueltas (<code>pedido_1</code>, <code>pedido_2</code>, ..., <code>pedido_40</code>) vuelve el programa inmanejable. Para agrupar muchos valores ordenados bajo un mismo nombre, Python ofrece las <strong>listas</strong>.
       </p>
 
-      <h2>1. Qué es una lista y cómo la guarda Python</h2>
+
       <p>
         Una <strong>lista</strong> (<code>list</code>) es una colección ordenada y modificable de elementos encerrados entre corchetes <code>[...]</code> y separados por comas. Por convención, como una lista agrupa varios datos, elegimos siempre <strong>nombres en plural</strong> en <code>snake_case</code>: <code>pedidos</code>, <code>estaciones</code>, <code>precios</code> o <code>puntajes</code>.
       </p>
       <p>
         Por dentro, una lista de Python funciona como un arreglo dinámico de referencias: cada casilla guarda una dirección hacia el objeto real en memoria, no una copia pesada del valor. Esa arquitectura produce dos ventajas inmediatas. Primero, acceder a la posición <code>lista[i]</code> tarda exactamente el mismo tiempo —<strong>tiempo constante <code>O(1)</code></strong>— tenga la lista cuatro elementos o cuatro millones. Segundo, una lista puede mezclar distintos tipos (textos, números, booleanos o incluso otras listas), aunque en programas reales conviene guardar datos del mismo tipo para mantener el código claro.
       </p>
+      </details>
 
       <div class="code-playground" data-filename="pedidos_cafeteria.py">
         <textarea class="code-editor" spellcheck="false">pedidos = ["cafe cortado", "te verde", "medialuna", "jugo natural"]
