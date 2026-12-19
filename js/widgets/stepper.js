@@ -207,14 +207,22 @@
     announcement.setAttribute("aria-atomic", "true");
     const feedback = text("p", "");
     feedback.setAttribute("role", "status");
-    root.append(text("p", animation.eyebrow || "Python · Animación didáctica", "stepper-eyebrow"), text("h3", animation.title), controls, progress, view, announcement, question, feedback);
+    const transcript = text("details", "", "stepper-alternative stepper-transcript");
+    const transcriptList = document.createElement("ol");
+    const transcriptItems = animation.steps.map((step, i) => {
+      const item = text("li", "Paso " + (i + 1) + ": " + (step.textAlternative || step.say));
+      transcriptList.append(item);
+      return item;
+    });
+    transcript.append(text("summary", "Versión textual completa (paso a paso)"), transcriptList);
+    root.append(text("p", animation.eyebrow || "Python · Animación didáctica", "stepper-eyebrow"), text("h3", animation.title), controls, progress, view, announcement, question, feedback, transcript);
 
     let index = 0;
     let timer;
     const decisions = new Map();
     const locked = (i) => Boolean(animation.steps[i].predict && !decisions.has(i));
     const motionOff = () => reducedMotion.matches || document.documentElement.hasAttribute("data-motion-off");
-    const playbackBlocked = () => motionOff() && !animation.allowStepPlayback;
+    const playbackBlocked = () => motionOff();
     const button = (label, action) => {
       const node = text("button", label, "code-btn");
       node.type = "button";
@@ -224,13 +232,14 @@
     const prev = button("Anterior", () => go(index - 1));
     const next = button("Siguiente", () => go(index + 1));
     const play = button("Reproducir", togglePlayback);
-    const restart = button("Reiniciar", () => { decisions.clear(); go(0); });
+    const restart = button("Reiniciar", () => { pause(); speed.value = "1"; decisions.clear(); go(0); });
     const speed = document.createElement("select");
     for (const rate of [0.5, 1, 2]) speed.append(new Option(rate + "×", rate));
     speed.value = "1";
     prev.classList.add("stepper-prev");
     next.classList.add("stepper-next");
     play.classList.add("stepper-play");
+    play.setAttribute("aria-pressed", "false");
     restart.classList.add("stepper-restart");
     const speedLabel = text("label", "Velocidad ", "stepper-speed");
     speedLabel.append(speed);
@@ -248,6 +257,7 @@
       timer = undefined;
       play.textContent = "Reproducir";
       play.classList.remove("stepper-playing");
+      play.setAttribute("aria-pressed", "false");
     }
 
     function togglePlayback() {
@@ -259,6 +269,7 @@
       }
       play.textContent = "Pausar";
       play.classList.add("stepper-playing");
+      play.setAttribute("aria-pressed", "true");
       timer = setInterval(() => {
         if (!root.isConnected || playbackBlocked()) {
           pause();
@@ -306,6 +317,10 @@
       markers.forEach((marker, i) => {
         if (i === index) marker.setAttribute("aria-current", "step");
         else marker.removeAttribute("aria-current");
+      });
+      transcriptItems.forEach((item, i) => {
+        if (i === index) item.setAttribute("aria-current", "step");
+        else item.removeAttribute("aria-current");
       });
       syncControls();
       question.replaceChildren();
