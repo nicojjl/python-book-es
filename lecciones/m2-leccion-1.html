@@ -95,7 +95,19 @@
           <text x="472" y="128" text-anchor="middle" fill="#ffffff" font-size="12">"jugo natural"</text>
           <text x="16" y="160" fill="currentColor" font-size="11.5" opacity="0.8">Una sola variable en plural (snake_case) · cada casilla apunta al objeto real en memoria.</text>
         </svg>
-        <figcaption>En lugar de 40 variables sueltas, una lista ordena referencias bajo un solo nombre y permite saltar a cualquier casilla <code>lista[i]</code> en tiempo constante <code>O(1)</code>.</figcaption>
+        <figcaption><strong>Pregunta que responde:</strong> ¿Qué valor guarda cada casilla de <code>pedidos</code> sin recorrer toda la lista? Cada índice apunta en <code>O(1)</code> al objeto real en memoria.</figcaption>
+        <details class="visual-text-alt">
+          <summary>Alternativa textual en tabla (mapa de índices)</summary>
+          <table>
+            <thead><tr><th>Índice positivo</th><th>Índice negativo</th><th>Referencia / valor</th></tr></thead>
+            <tbody>
+              <tr><td><code>pedidos[0]</code></td><td><code>pedidos[-4]</code></td><td><code>"cafe cortado"</code></td></tr>
+              <tr><td><code>pedidos[1]</code></td><td><code>pedidos[-3]</code></td><td><code>"te verde"</code></td></tr>
+              <tr><td><code>pedidos[2]</code></td><td><code>pedidos[-2]</code></td><td><code>"medialuna"</code></td></tr>
+              <tr><td><code>pedidos[3]</code></td><td><code>pedidos[-1]</code></td><td><code>"jugo natural"</code></td></tr>
+            </tbody>
+          </table>
+        </details>
       </figure>
 
       <div class="m2l1-quickcheck" id="m2l1-interaccion" data-m2l1-quickcheck tabindex="-1">

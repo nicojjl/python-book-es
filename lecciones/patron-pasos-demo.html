@@ -62,7 +62,18 @@
           <text x="250" y="72" text-anchor="middle" fill="currentColor" font-size="12">6</text>
           <text x="410" y="72" text-anchor="end" fill="currentColor" font-size="12">10 (cupo)</text>
         </svg>
-        <figcaption>En <code>(3, 4)</code>, la primera variable consume 6 unidades y la segunda 4. La holgura es <code>10 − 10 = 0</code>: el punto queda justo en la frontera.</figcaption>
+        <figcaption><strong>Pregunta que responde:</strong> ¿Cuánto cupo del enlace ocupa cada variable en <code>(3, 4)</code>? La primera consume 6 y la segunda 4; la holgura es <code>10 − 10 = 0</code> (frontera exacta).</figcaption>
+        <details class="visual-text-alt">
+          <summary>Alternativa textual en tabla (desglose de ocupación)</summary>
+          <table>
+            <thead><tr><th>Componente</th><th>Cálculo</th><th>Unidades</th><th>% del cupo (10)</th></tr></thead>
+            <tbody>
+              <tr><td><code>x₁</code></td><td>2 × 3</td><td>6</td><td>60%</td></tr>
+              <tr><td><code>x₂</code></td><td>1 × 4</td><td>4</td><td>40%</td></tr>
+              <tr><td><strong>Total / Holgura</strong></td><td>6 + 4 / 10 − 10</td><td><strong>10 / 0</strong></td><td><strong>100%</strong></td></tr>
+            </tbody>
+          </table>
+        </details>
       </figure>
       <div class="lang-grid" data-lang-grid>
         <div class="lang-slot lang-slot--frase">
