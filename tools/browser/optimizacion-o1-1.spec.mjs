@@ -20,7 +20,8 @@ test("O1-1 Del encargo al modelo: stepper adaptado, 3 ejercicios, cierre y móvi
   await expect(stepper.getByRole("button", { name: "Reiniciar" })).toBeVisible();
   await expect(stepper.getByLabel("Velocidad").locator("option")).toHaveText(["0.5×", "1×", "2×"]);
   await expect(stepper.locator(":scope > .stepper-status")).toContainText("Paso 1 de 4");
-  await expect(stepper.locator("summary")).toContainText("Explicación textual equivalente");
+  await expect(stepper.locator("summary").filter({ hasText: "Explicación textual equivalente" })).toBeVisible();
+  await expect(stepper.locator("summary").filter({ hasText: "Versión textual completa" })).toBeVisible();
 
   // Navegación por teclado y botón Reiniciar
   await stepper.focus();

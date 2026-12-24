@@ -21,9 +21,10 @@ validIds.add(optimization.welcomeId);
 const broken = [];
 
 for (const ch of chapters) {
-  const links = [...ch.html.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]);
-  for (const target of links) {
-    if (!validIds.has(target)) {
+  const localIds = new Set([...ch.html.matchAll(/<[A-Za-z][^>]*\sid="([^"]+)"[^>]*>/g)].map(match => match[1]));
+  for (const [link, target] of ch.html.matchAll(/<a\b[^>]*\bhref="#([^"]+)"[^>]*>/g)) {
+    const validLocalAnchor = /\sdata-lesson-anchor(?:\s|=|>)/.test(link) && localIds.has(target);
+    if (!validIds.has(target) && !validLocalAnchor) {
       broken.push(`${ch.id} -> #${target}`);
     }
   }

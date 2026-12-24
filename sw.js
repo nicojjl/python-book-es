@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "fbb7382f79";
+const CACHE_VERSION = "97121f0599";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -58,7 +58,7 @@ const PRECACHE_SHELL = [
   "data/certamenes/mportafolio.js",
   "data/certamenes/mweb.js",
   "data/glossary.json",
-  "data/manifest.js?v=a7bdb887",
+  "data/manifest.js?v=3f0cfe0b",
   "index.html",
   "js/app/certamen.js?v=6f159c1d",
   "js/app/html.js?v=0f1fdb13",
@@ -579,7 +579,7 @@ const OFFLINE_DATA_ASSETS = [
   "data/mod18.js?v=8aa6988c",
   "data/mod1_part1.js?v=e9d59553",
   "data/mod1_part2.js?v=436dd7e0",
-  "data/mod2_part1.js?v=5d40e8fe",
+  "data/mod2_part1.js?v=b7b50b20",
   "data/mod2_part2.js?v=19207c18",
   "data/mod3_part1.js?v=203de84f",
   "data/mod3_part2.js?v=c663a2bc",
@@ -601,7 +601,7 @@ const OFFLINE_DATA_ASSETS = [
   "data/mod_evaluacion.js?v=3b0cfb46",
   "data/mod_portafolio.js?v=4ff98032",
   "data/mod_web.js?v=b01fa03f",
-  "data/search-index.json?v=81cb570d",
+  "data/search-index.json?v=314d3b87",
   "data/solutions/mauto.js?v=fbfe1094",
   "data/solutions/mdatos.js?v=0f583876",
   "data/solutions/mdb.js?v=db6491f0",

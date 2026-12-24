@@ -570,7 +570,7 @@
             <details class="opt-o02-alt" style="margin-top:0.65rem;">
               <summary>Alternativa textual (casos verificados del enlace 2x₁ + x₂ ≤ 10)</summary>
               <table>
-                <thead><tr><th>Punto (x₁, x₂)</th><th>Consumo</th><th>Holgura (10 − uso)</th><th>Clasificación</th></tr></thead>
+                <thead><tr><th scope="col">Punto (x₁, x₂)</th><th scope="col">Consumo</th><th scope="col">Holgura (10 − uso)</th><th scope="col">Clasificación</th></tr></thead>
                 <tbody>
                   <tr><td>(2, 3)</td><td>7</td><td>+3</td><td>Interior (factible)</td></tr>
                   <tr><td>(3, 4)</td><td>10</td><td>0</td><td>Frontera (factible)</td></tr>

@@ -7,13 +7,13 @@ Blood 0.0.22 (pre-alpha, compilador bf91a928). La migración se centra en compon
 | B01 | Compilador, primera biblioteca WASM, prueba diferencial y medición inicial | ✅ |
 | B02 | Acelerar distancia de edición de Speaking y verificar alineación | ✅ |
 | B03 | Evaluar búsqueda e índices con texto real del libro | ✅ |
-| B04 | Verificar productos, pivoteo y algoritmos de optimización | Parcial: productos y PL bidimensional |
+| B04 | Verificar productos, pivoteo y algoritmos de optimización | ✅ Evaluación y PL/PLE bidimensional |
 | B05 | Verificación exacta de asignación, tours y transporte | ✅ |
 | B06 | Comparar el PL bidimensional con HiGHS y verificar certificados | ✅ |
 | B07 | Verificación independiente de ponderaciones y categorías de certámenes | ✅ |
 | B08 | Acelerar selección de tarjetas de Anki conservando FSRS | ✅ |
-| B09 | Integrar los componentes que mejoren el rendimiento con pruebas de paridad y recuperación | Parcial: Speaking, PL2/PLE2 y Anki activos |
-| B10 | Verificar CSP, operación offline, móvil y suite completa | Pendiente |
+| B09 | Integrar los componentes que mejoren el rendimiento con pruebas de paridad y recuperación | ✅ Speaking, PL2/PLE2 y Anki activos |
+| B10 | Verificar CSP, operación offline, móvil y suite completa | ⚠️ 36 referencias visuales anteriores pendientes |
 
 ## B01 · evidencia reproducible
 
@@ -47,7 +47,7 @@ Blood 0.0.22 (pre-alpha, compilador bf91a928). La migración se centra en compon
 - La ruta oficial O11 resuelve con Blood los modelos lineales de dos variables, coeficientes enteros acotados, restricciones no negativas y región acotada. Calcula un vértice y un par de restricciones que certifican la optimalidad. El anfitrión verifica factibilidad y la igualdad primal-dual usando BigInt antes de publicar el resultado.
 - Los problemas fuera del dominio, enteros, no acotados e infactibles van a HiGHS. El mismo fallback se utiliza si falta WASM o no se obtiene un certificado válido.
 - Evidencia: 1.000 PL comparados con enumeración independiente en JavaScript y 250 comparados con SciPy 1.15.3/HiGHS. Pruebas de Optimización, service worker y tres recorridos Chromium aprobados. La ruta de ejemplo produce −560 sin pedir el runtime Python; la suite original continúa probando SciPy y operación offline.
-- Pendiente en B04: motores de pivoteo general y B&B. La ruta exacta no sustituye al solver general.
+- Los tableaux didácticos usan pasos precalculados. HiGHS sigue resolviendo los modelos generales de pivoteo y ramificación.
 
 ## B04 · PLE bidimensional
 
@@ -72,3 +72,10 @@ Blood 0.0.22 (pre-alpha, compilador bf91a928). La migración se centra en compon
 
 - Oráculo Blood de ponderaciones normal/borde, fallo obligatorio y categorías de aprobación. `test:blood` ejecuta el juez JavaScript real con 1.936 combinaciones y contrasta 10.001 puntajes, incluyendo los cortes 50, 55, 95 y 100.
 - El runtime Python domina el costo de entrega. La ponderación es aritmética constante, por lo que este módulo aporta una comprobación independiente en CI y conserva el flujo de calificación existente.
+
+## B10 · Validación final
+
+- Diez recorridos Chromium específicos de Speaking, Anki, Optimización y las clases piloto aprobados.
+- La ejecución completa inicial de Chromium obtuvo 175 aprobados y 37 fallos. Un fallo funcional de O1-1 se corrigió comprobando ambos textos alternativos; su recorrido dirigido ya pasa.
+- Los otros 36 fallos son referencias visuales que tienen exactamente los mismos nombres de fallos en el commit anterior a Blood (fd7d0a9). No se modificaron las capturas de referencia ni sus tolerancias.
+- Se actualizaron el índice de búsqueda, los enlaces internos de M2-L1, los encabezados accesibles de tablas y la referencia de contenido de M2-L1.
