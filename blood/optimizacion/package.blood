@@ -1,0 +1,5 @@
+Package {
+    name: "libro_optimizacion"
+    version: "0.1.0"
+    ffi: Ffi { symbols: ["matrix_products"] }
+}

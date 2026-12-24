@@ -1,0 +1,15 @@
+@export("matrix_products")
+pub fn matrix_products(rows: [f64], point: [f64], mut output: [f64]) -> i32 {
+    let width = point.len()
+    if width == 0 || rows.len() % width != 0 || rows.len() / width != output.len() {
+        return 0
+    }
+    for i in 0..output.len() {
+        let sum: f64 = 0.0
+        for j in 0..width {
+            sum += rows[i * width + j] * point[j]
+        }
+        output[i] = sum
+    }
+    1
+}

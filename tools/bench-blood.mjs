@@ -1,0 +1,26 @@
+import { performance } from "node:perf_hooks";
+import fs from "node:fs";
+import { createOptimizationKernels } from "../blood/optimizacion/kernels.mjs";
+
+const binary = fs.readFileSync(new URL("../assets/optimizacion-blood.wasm", import.meta.url));
+const { instance } = await WebAssembly.instantiate(binary);
+const kernels = createOptimizationKernels(instance);
+const width = 20, height = 100, iterations = 10000;
+const rows = Array.from({ length: height }, (_, i) => Array.from({ length: width }, (_, j) => i - j));
+const point = Array.from({ length: width }, (_, j) => j);
+const implementations = {
+  JavaScript: () => rows.map(row => row.reduce((sum, value, j) => sum + value * point[j], 0)),
+  Blood: () => kernels.matrixProducts(rows, point),
+};
+for (const [name, run] of Object.entries(implementations)) {
+  for (let i = 0; i < 1000; i++) run();
+  const times = [];
+  for (let trial = 0; trial < 5; trial++) {
+    const start = performance.now();
+    for (let i = 0; i < iterations; i++) run();
+    times.push(performance.now() - start);
+  }
+  times.sort((a, b) => a - b);
+  console.log(name, times[2].toFixed(2), "ms (mediana; incluye copia de datos)");
+}
+console.log("WASM:", binary.byteLength, "bytes");
