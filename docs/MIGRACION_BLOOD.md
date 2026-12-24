@@ -48,3 +48,8 @@ Blood 0.0.22 (pre-alpha, compilador bf91a928). La migración se centra en compon
 - Los problemas fuera del dominio, enteros, no acotados e infactibles van a HiGHS. El mismo fallback se utiliza si falta WASM o no se obtiene un certificado válido.
 - Evidencia: 1.000 PL comparados con enumeración independiente en JavaScript y 250 comparados con SciPy 1.15.3/HiGHS. Pruebas de Optimización, service worker y tres recorridos Chromium aprobados. La ruta de ejemplo produce −560 sin pedir el runtime Python; la suite original continúa probando SciPy y operación offline.
 - Pendiente en B04: motores de pivoteo general y B&B. La ruta exacta no sustituye al solver general.
+
+## B04 · PLE bidimensional
+
+- Extensión de la ruta O11 a variables ambas enteras con las mismas restricciones de tamaño y acotación. Blood enumera una variable y calcula el extremo factible de la segunda. JavaScript comprueba la factibilidad y la cota de todas las alternativas de la primera variable. Los modelos mixtos o fuera del dominio usan HiGHS.
+- 500 instancias contrastadas con búsqueda exhaustiva y 150 con SciPy/HiGHS MILP; los cuatro recorridos de Chromium pasaron. El ejemplo entero del laboratorio obtiene −11 con Blood.

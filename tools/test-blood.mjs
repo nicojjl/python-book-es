@@ -109,3 +109,18 @@ for (let i = 0; i < 1000; i++) {
   assert.ok(Math.abs(solved.value - enumerate(model)) < 1e-7, JSON.stringify(model));
 }
 console.log("Blood/PL2: 1000 instancias comparadas, y casos reservados para HiGHS.");
+
+const integerExample = { c: [-4, -3], A: [[2, 3], [3, 1]], b: [9, 8], integralidad: [1, 1] };
+assert.deepEqual(kernels.solveInteger2(integerExample).x, [2, 1]);
+assert.equal(kernels.solveInteger2({ ...integerExample, integralidad: [0, 1] }), null);
+for (let i = 0; i < 500; i++) {
+  const random = () => Math.abs(next() * 8) % 15;
+  const A = [[1, 0], [0, 1], ...Array.from({ length: i % 6 }, () => [random(), random()])];
+  const model = { c: [random() - 7, random() - 7], A, b: A.map(() => random()), integralidad: [1, 1] };
+  let expected = Infinity;
+  for (let x = 0; x <= model.b[0]; x++) for (let y = 0; y <= model.b[1]; y++) {
+    if (A.every(([a, b], j) => a * x + b * y <= model.b[j])) expected = Math.min(expected, model.c[0] * x + model.c[1] * y);
+  }
+  assert.equal(kernels.solveInteger2(model)?.value, expected, JSON.stringify(model));
+}
+console.log("Blood/PLE2: 500 instancias comparadas con búsqueda exhaustiva.");

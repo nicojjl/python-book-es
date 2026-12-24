@@ -78,3 +78,44 @@ pub fn solve_lp2(c1: i64, c2: i64, rows: [i64], mut result: [i64]) -> i32 {
     result[4] = best_j.to_i64()
     1
 }
+
+@export("solve_integer2")
+pub fn solve_integer2(c1: i64, c2: i64, rows: [i64], max_x: i64, mut result: [i64]) -> i32 {
+    if rows.len() == 0 || rows.len() % 3 != 0 || result.len() != 2 || max_x < 0 || max_x > 10000 {
+        return 0
+    }
+    let best_x: i64 = 0
+    let best_y: i64 = 0
+    let best_value: i64 = 0
+    let found = false
+    for xi in 0..=max_x.to_u64() {
+        let x = xi.to_i64()
+        let y: i64 = 10001
+        let feasible = true
+        for i in 0..rows.len() / 3 {
+            let remaining = rows[3 * i + 2] - rows[3 * i] * x
+            if remaining < 0 {
+                feasible = false
+                break
+            }
+            let coefficient = rows[3 * i + 1]
+            if coefficient > 0 {
+                let bound = remaining / coefficient
+                if bound < y { y = bound }
+            }
+        }
+        if !feasible || y > 10000 { continue }
+        if c2 >= 0 { y = 0 }
+        let value = c1 * x + c2 * y
+        if !found || value < best_value {
+            found = true
+            best_x = x
+            best_y = y
+            best_value = value
+        }
+    }
+    if !found { return 0 }
+    result[0] = best_x
+    result[1] = best_y
+    1
+}

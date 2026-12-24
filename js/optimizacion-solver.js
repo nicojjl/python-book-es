@@ -65,7 +65,7 @@ print(json.dumps({
   const source = document.currentScript?.src;
 
   async function tryBloodSolver(model) {
-    if (!source || model.c.length !== 2 || model.integralidad.some(Boolean)) return null;
+    if (!source || model.c.length !== 2 || model.integralidad[0] !== model.integralidad[1]) return null;
     bloodSolverPromise ||= (async () => {
       const { createOptimizationKernels } = await import(new URL("../blood/optimizacion/kernels.mjs", source));
       const response = await fetch(new URL("../assets/optimizacion-blood.wasm", source));
@@ -74,7 +74,8 @@ print(json.dumps({
       return createOptimizationKernels(instance);
     })().catch(() => null);
     try {
-      return (await bloodSolverPromise)?.solveLinear2(model) ?? null;
+      const kernels = await bloodSolverPromise;
+      return (model.integralidad[0] ? kernels?.solveInteger2(model) : kernels?.solveLinear2(model)) ?? null;
     } catch {
       return null;
     }
@@ -93,7 +94,7 @@ print(json.dumps({
       <section class="opt-meta-card opt-block">
         <h3>Resolver un modelo de optimización</h3>
         <p>Minimiza c·x con Ax &lt;= b y x &gt;= 0. Edita los vectores en formato JSON. Usa 1 para variables enteras y 0 para continuas.</p>
-        <p>Los modelos lineales acotados de dos variables y coeficientes enteros compatibles pueden resolverse con Blood. Los demás usan HiGHS; la primera ejecución carga SciPy y sus dependencias.</p>
+        <p>Los modelos lineales o enteros acotados de dos variables y coeficientes compatibles pueden resolverse con Blood. Los demás usan HiGHS; la primera ejecución carga SciPy y sus dependencias.</p>
         <label>Modelo de ejemplo
           <select data-solver-preset>${Object.keys(cases).map((name) => html`<option>${name}</option>`)}</select>
         </label>
@@ -147,7 +148,7 @@ print(json.dumps({
         const comparison = manual && checkPlan(model, manual);
         PyBook.setSafeHtml(result, html`
           <p><strong>${status[solved.status] || "Estado desconocido"}</strong></p>
-          <p>Motor: ${solved.engine || "HiGHS"}${solved.engine === "Blood" ? " · Certificado exacto primal-dual" : ""}</p>
+          <p>Motor: ${solved.engine || "HiGHS"}${solved.engine === "Blood" ? " · " + solved.message : ""}</p>
           ${solved.x ? html`<p>Solución ${format(solved.x)} · Valor ${number(solved.value ?? actual.value)} · Holguras ${format(actual.slack)}.</p>
              <p>Comprobación independiente ${actual.valid ? "factible" : "fuera de tolerancia"}.</p>`
             : html`<p>${solved.message}</p>`}

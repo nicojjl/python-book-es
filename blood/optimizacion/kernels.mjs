@@ -1,17 +1,21 @@
+function supportsModel(model, integralidad) {
+  if (model.c?.length !== 2 || model.integralidad?.length !== 2 ||
+      model.integralidad.some(value => value !== integralidad) ||
+      !model.c.every(value => Number.isInteger(value) && Math.abs(value) <= 1000) ||
+      !Array.isArray(model.A) || model.A.length > 100 ||
+      model.b?.length !== model.A.length ||
+      !model.A.every(row => row.length === 2 && row.every(value => Number.isInteger(value) && value >= 0 && value <= 1000)) ||
+      !model.b.every(value => Number.isInteger(value) && value >= 0 && value <= 10000) ||
+      ![0, 1].every(col => model.A.some(row => row[col] > 0))) return false;
+  return true;
+}
+
 export function createOptimizationKernels(instance) {
-  const { memory, blood_alloc, blood_free, matrix_products, solve_lp2 } = instance.exports;
+  const { memory, blood_alloc, blood_free, matrix_products, solve_lp2, solve_integer2 } = instance.exports;
   instance.exports.__wasm_call_ctors?.();
   return {
     solveLinear2(model) {
-      // La familia acotada permite certificados exactos y productos i64 sin desbordamiento.
-      if (model.c?.length !== 2 || model.integralidad?.length !== 2 ||
-          model.integralidad.some(value => value !== 0) ||
-          !model.c.every(value => Number.isInteger(value) && Math.abs(value) <= 1000) ||
-          !Array.isArray(model.A) || model.A.length > 100 ||
-          model.b?.length !== model.A.length ||
-          !model.A.every(row => row.length === 2 && row.every(value => Number.isInteger(value) && value >= 0 && value <= 1000)) ||
-          !model.b.every(value => Number.isInteger(value) && value >= 0 && value <= 10000) ||
-          ![0, 1].every(col => model.A.some(row => row[col] > 0))) return null;
+      if (!supportsModel(model, 0)) return null;
 
       const rows = model.A.map((row, i) => [...row, model.b[i]].map(BigInt));
       rows.push([-1n, 0n, 0n], [0n, -1n, 0n]);
@@ -44,6 +48,36 @@ export function createOptimizationKernels(instance) {
         return { status: 0, x: [Number(x) / Number(denominator), Number(y) / Number(denominator)],
           value: Number(c1 * x + c2 * y) / Number(denominator), gap: null,
           message: "Certificado exacto primal-dual", engine: "Blood" };
+      } finally {
+        blood_free(base, bytes);
+      }
+    },
+    solveInteger2(model) {
+      if (!supportsModel(model, 1)) return null;
+      const maxX = Math.min(...model.A.map(([a], i) => a ? Math.floor(model.b[i] / a) : Infinity));
+      const rows = model.A.flatMap((row, i) => [...row, model.b[i]].map(BigInt));
+      const bytes = (rows.length + 2) * 8;
+      const base = blood_alloc(bytes, 16) >>> 0;
+      if (!base) return null;
+      try {
+        new BigInt64Array(memory.buffer, base, rows.length).set(rows);
+        const output = base + rows.length * 8;
+        const [c1, c2] = model.c;
+        if (solve_integer2(BigInt(c1), BigInt(c2), base, rows.length, BigInt(maxX), output, 2) !== 1) return null;
+        const [x, y] = Array.from(new BigInt64Array(memory.buffer, output, 2), Number);
+        if (x < 0 || y < 0 || model.A.some(([a, b], i) => a * x + b * y > model.b[i])) return null;
+        const value = c1 * x + c2 * y;
+        // Para cada x entero, el extremo de su intervalo de y da una cota exacta.
+        for (let candidate = 0; candidate <= maxX; candidate++) {
+          let upper = Infinity;
+          for (const [i, [a, b]] of model.A.entries()) {
+            const remaining = model.b[i] - a * candidate;
+            if (remaining < 0) { upper = -1; break; }
+            if (b > 0) upper = Math.min(upper, Math.floor(remaining / b));
+          }
+          if (upper >= 0 && c1 * candidate + c2 * (c2 < 0 ? upper : 0) < value) return null;
+        }
+        return { status: 0, x: [x, y], value, gap: 0, message: "Certificado por enumeración entera acotada", engine: "Blood" };
       } finally {
         blood_free(base, bytes);
       }
