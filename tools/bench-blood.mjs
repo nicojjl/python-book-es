@@ -24,3 +24,25 @@ for (const [name, run] of Object.entries(implementations)) {
   console.log(name, times[2].toFixed(2), "ms (mediana; incluye copia de datos)");
 }
 console.log("WASM:", binary.byteLength, "bytes");
+
+const { createSpeakingKernel } = await import("../ingles/js/speaking-blood.mjs");
+const { default: speaking } = await import("../ingles/js/speaking-score.js");
+const speakingBinary = fs.readFileSync(new URL("../ingles/assets/speaking-blood.wasm", import.meta.url));
+const { instance: speakingInstance } = await WebAssembly.instantiate(speakingBinary);
+const distance = createSpeakingKernel(speakingInstance);
+const words = ["although", "thought", "thoughtful", "through", "throughout", "international", "interpretation", "interpreter"];
+for (const [name, run] of [["JavaScript Speaking", speaking.editDistance], ["Blood Speaking", distance]]) {
+  const batch = () => {
+    for (const a of words) for (const b of words) run(a, b);
+  };
+  for (let i = 0; i < 100; i++) batch();
+  const times = [];
+  for (let trial = 0; trial < 5; trial++) {
+    const start = performance.now();
+    for (let i = 0; i < 1000; i++) batch();
+    times.push(performance.now() - start);
+  }
+  times.sort((a, b) => a - b);
+  console.log(name, times[2].toFixed(2), "ms (64.000 comparaciones, mediana)");
+}
+console.log("WASM Speaking:", speakingBinary.length, "bytes");

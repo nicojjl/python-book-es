@@ -30,7 +30,7 @@ export function computeSwPayload({ extraHashSalt = "" } = {}) {
 
   const englishSet = new Set();
   const inglesDir = path.join(ROOT, "ingles");
-  const INGLES_EXTS = new Set([".html", ".css", ".js", ".json", ".woff2", ".wasm", ".mp3", ".ogg", ".wav", ".svg"]);
+  const INGLES_EXTS = new Set([".html", ".css", ".js", ".mjs", ".json", ".woff2", ".wasm", ".mp3", ".ogg", ".wav", ".svg"]);
   function walkIngles(dir) {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
       if (entry.name.startsWith(".") || entry.name === "tools" || entry.name === "node_modules" || entry.name === "audio") continue;
@@ -90,6 +90,9 @@ export function computeSwPayload({ extraHashSalt = "" } = {}) {
       fs.readFileSync(path.join(ROOT, "data/certamenes", `${id}.js`), "utf8"))))
     .update(fs.readFileSync(path.join(ROOT, "js/pyodide.worker.js")))
     .update(fs.readFileSync(path.join(ROOT, "ingles/js/speaking-engine.js")))
+    .update(fs.readFileSync(path.join(ROOT, "ingles/js/speaking-score.js")))
+    .update(fs.readFileSync(path.join(ROOT, "ingles/js/speaking-blood.mjs")))
+    .update(fs.readFileSync(path.join(ROOT, "ingles/assets/speaking-blood.wasm")))
     .update(fs.readFileSync(path.join(ROOT, "ingles/data/speaking-dictionary.json")))
     .update(fs.readFileSync(path.join(ROOT, "ingles/css/speaking.css")))
     .update(fs.readFileSync(path.join(ROOT, "ingles/css/anki.css")))

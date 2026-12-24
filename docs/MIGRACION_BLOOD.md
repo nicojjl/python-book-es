@@ -5,14 +5,14 @@ Blood 0.0.22 (pre-alpha, compilador bf91a928). La migración se centra en compon
 | Misión | Objetivo | Estado |
 | --- | --- | --- |
 | B01 | Compilador, primera biblioteca WASM, prueba diferencial y medición inicial | ✅ |
-| B02 | Evaluar distancia de edición y alineación de Speaking | Pendiente |
+| B02 | Acelerar distancia de edición de Speaking y verificar alineación | ✅ |
 | B03 | Evaluar búsqueda e índices con texto real del libro | Pendiente |
 | B04 | Verificar productos, pivoteo y algoritmos de optimización | Parcial: productos comprobados |
 | B05 | Evaluar grafos, transporte y asignación | Pendiente |
 | B06 | Comparar con HiGHS y verificar certificados | Pendiente |
 | B07 | Evaluar validación de certámenes y datos | Pendiente |
 | B08 | Evaluar cálculo de repaso de Anki | Pendiente |
-| B09 | Integrar los componentes que mejoren el rendimiento con pruebas de paridad y recuperación | Pendiente |
+| B09 | Integrar los componentes que mejoren el rendimiento con pruebas de paridad y recuperación | Parcial: Speaking activo |
 | B10 | Verificar CSP, operación offline, móvil y suite completa | Pendiente |
 
 ## B01 · evidencia reproducible
@@ -23,3 +23,12 @@ Blood 0.0.22 (pre-alpha, compilador bf91a928). La migración se centra en compon
 - `npm run bench:blood`: cinco mediciones, mediana de 10.000 productos para 100 filas y 20 variables. Windows/Node local: JavaScript 20,46 ms; Blood 74,00 ms, incluyendo copia de datos; módulo 3.195 bytes. El núcleo funciona, pero el producto matricial actual tiene mejor rendimiento en JavaScript para esta carga.
 - El compilador nativo de Windows requiere bibliotecas del SDK/MSVC que no están disponibles en esta máquina. El compilador cruzado WASM funciona con LLVM instalado. La prueba diferencial ejecuta el binario compilado directamente en Node.
 - La biblioteca se conserva como experimento reproducible y aún no se carga desde la página. Las siguientes misiones deben identificar una mejora real antes de cambiar una ruta activa.
+
+
+## B02 · Speaking
+
+- Núcleo de distancia de edición UTF-16, con memoria reutilizada y límite de 256 unidades por entrada.
+- En el libro, la puntuación usa Blood después de cargarlo en segundo plano. Entradas fuera del límite, fallo de carga o excepción usan el cálculo anterior. Páginas independientes conservan la política actual de seguridad.
+- Bench local Node de 64.000 comparaciones (mediana de cinco): JavaScript 152,15 ms, Blood 15,54 ms. Incluye copias de cadenas. Aceleración del núcleo ≈9,8×, sin medición equivalente de latencia total de reconocimiento de voz.
+- Módulo 3.332 bytes; se incluye con su adaptador en la lista de recursos offline de Inglés.
+- 2.064 pares diferenciales, puntuación completa de ejemplo, entrada larga y recuperación. Suite Speaking (64 pruebas unitarias más simulaciones A1–C2) y dos pruebas Chromium de carga y fallo, aprobadas.

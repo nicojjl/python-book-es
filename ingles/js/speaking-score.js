@@ -12,7 +12,20 @@
   } else if (typeof define === "function" && define.amd) {
     define([], factory);
   } else {
-    root.ReadBookSpeakingScore = factory();
+    const scoring = factory();
+    root.ReadBookSpeakingScore = scoring;
+    const source = root.document?.currentScript?.src;
+    if (root.PyBook && source && root.WebAssembly) {
+      scoring.bloodReady = import(new URL("./speaking-blood.mjs", source).href)
+        .then(async ({ createSpeakingKernel }) => {
+          const response = await fetch(new URL("../assets/speaking-blood.wasm", source));
+          if (!response.ok) throw new Error("No se pudo cargar Blood");
+          const { instance } = await WebAssembly.instantiate(await response.arrayBuffer());
+          scoring.setDistanceKernel(createSpeakingKernel(instance));
+          return true;
+        })
+        .catch(() => false);
+    }
   }
 })(typeof window !== "undefined" ? window : globalThis, function () {
   "use strict";
@@ -361,7 +374,20 @@
     return normalizeTokensDetailed(text);
   }
 
+  let distanceKernel;
+  function setDistanceKernel(kernel) {
+    distanceKernel = kernel;
+  }
+
   function editDistance(a, b) {
+    if (distanceKernel) {
+      try {
+        const value = distanceKernel(a, b);
+        if (value !== null) return value;
+      } catch {
+        distanceKernel = undefined;
+      }
+    }
     const m = a.length;
     const n = b.length;
     const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
@@ -793,6 +819,7 @@
     normalizeText,
     tokenize,
     editDistance,
+    setDistanceKernel,
     simplePhonetic,
     phoneticSimilarity,
     scoreUtterance,

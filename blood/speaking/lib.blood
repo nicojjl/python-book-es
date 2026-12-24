@@ -1,0 +1,22 @@
+@export("edit_distance")
+pub fn edit_distance(a: [u16], b: [u16], mut row: [u32]) -> u32 {
+    if row.len() != b.len() + 1 { return 4294967295 }
+    for j in 0..row.len() {
+        row[j] = j.to_u32()
+    }
+    for i in 0..a.len() {
+        let diagonal = row[0]
+        row[0] = (i + 1).to_u32()
+        for j in 0..b.len() {
+            let old = row[j + 1]
+            let cost: u32 = if a[i] == b[j] { 0 } else { 1 }
+            let deletion = old + 1
+            let insertion = row[j] + 1
+            let substitution = diagonal + cost
+            let smallest = if deletion < insertion { deletion } else { insertion }
+            row[j + 1] = if smallest < substitution { smallest } else { substitution }
+            diagonal = old
+        }
+    }
+    row[b.len()]
+}

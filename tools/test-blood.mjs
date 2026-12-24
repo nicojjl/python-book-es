@@ -24,3 +24,26 @@ for (let count = 0; count < 1000; count++) {
   assert.deepEqual(kernels.matrixProducts(rows, point), reference(rows, point));
 }
 console.log("Blood/WASM: 1000 matrices verificadas contra JavaScript.");
+
+const { createSpeakingKernel } = await import("../ingles/js/speaking-blood.mjs");
+const { default: speaking } = await import("../ingles/js/speaking-score.js");
+const speakingModule = new WebAssembly.Module(fs.readFileSync(new URL("../ingles/assets/speaking-blood.wasm", import.meta.url)));
+assert.deepEqual(WebAssembly.Module.imports(speakingModule), []);
+const distance = createSpeakingKernel(new WebAssembly.Instance(speakingModule));
+const samples = ["", "kitten", "sitting", "hello", "café", "😀", "a\u0301", "a".repeat(256)];
+for (const a of samples) {
+  for (const b of samples) assert.equal(distance(a, b), speaking.editDistance(a, b));
+}
+for (let i = 0; i < 2000; i++) {
+  const word = (length) => Array.from({ length }, () => String.fromCharCode(97 + Math.abs(next() * 8) % 26)).join("");
+  const a = word(i % 45);
+  const b = word(i % 32);
+  assert.equal(distance(a, b), speaking.editDistance(a, b));
+}
+const before = speaking.scoreUtterance("I am going to the shop", { transcript: "I am goin to the shop", confidence: 0.8 });
+speaking.setDistanceKernel(distance);
+assert.deepEqual(speaking.scoreUtterance("I am going to the shop", { transcript: "I am goin to the shop", confidence: 0.8 }), before);
+assert.equal(speaking.editDistance("a".repeat(257), "a"), 256);
+speaking.setDistanceKernel(() => { throw Error("fallo de WASM"); });
+assert.equal(speaking.editDistance("kitten", "sitting"), 3);
+console.log("Blood/Speaking: 2064 pares, paridad de la evaluación y recuperación.");
