@@ -1,0 +1,5 @@
+Package {
+    name: "libro_buscador"
+    version: "0.1.0"
+    ffi: Ffi { symbols: ["rank_matches"] }
+}

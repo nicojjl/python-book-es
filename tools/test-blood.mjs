@@ -47,3 +47,29 @@ assert.equal(speaking.editDistance("a".repeat(257), "a"), 256);
 speaking.setDistanceKernel(() => { throw Error("fallo de WASM"); });
 assert.equal(speaking.editDistance("kitten", "sitting"), 3);
 console.log("Blood/Speaking: 2064 pares, paridad de la evaluación y recuperación.");
+
+const { gunzipSync } = await import("node:zlib");
+const { normalizeSearchText, prepareSearchIndex } = await import("../js/search.worker.mjs");
+const { createSearchKernel } = await import("../blood/buscador/kernels.mjs");
+const searchModule = new WebAssembly.Module(fs.readFileSync(new URL("../assets/search-blood.wasm", import.meta.url)));
+assert.deepEqual(WebAssembly.Module.imports(searchModule), []);
+const packedIndex = JSON.parse(fs.readFileSync(new URL("../data/search-index.json", import.meta.url)));
+const index = prepareSearchIndex(JSON.parse(gunzipSync(Buffer.from(packedIndex.gzip, "base64"))));
+const rank = createSearchKernel(new WebAssembly.Instance(searchModule), index);
+const queries = ["python", "lista", "optimización", "the", "gramática", "simplex", "xxxxxxx", "matriz", "error", "transporte", "a", "é", "😀"];
+for (let i = 0; i < 100; i++) {
+  const text = index[i % index.length].bodyKey;
+  const start = Math.floor(text.length / 2);
+  queries.push(text.slice(start, start + 4));
+}
+for (const raw of queries) {
+  const query = normalizeSearchText(raw);
+  if (!query) continue;
+  const expected = index.map(row => row.titleKey.includes(query) ? 0
+    : row.headingKeys.some(heading => heading.includes(query)) ? 1
+    : row.bodyKey.includes(query) ? 2 : 3);
+  assert.deepEqual(Array.from(rank(query)), expected);
+}
+assert.equal(rank(""), null);
+assert.equal(rank("x".repeat(257)), null);
+console.log("Blood/buscador: paridad de ranking en 113 consultas sobre el catálogo.");

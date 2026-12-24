@@ -46,3 +46,30 @@ for (const [name, run] of [["JavaScript Speaking", speaking.editDistance], ["Blo
   console.log(name, times[2].toFixed(2), "ms (64.000 comparaciones, mediana)");
 }
 console.log("WASM Speaking:", speakingBinary.length, "bytes");
+
+const { gunzipSync } = await import("node:zlib");
+const { normalizeSearchText, prepareSearchIndex } = await import("../js/search.worker.mjs");
+const { createSearchKernel } = await import("../blood/buscador/kernels.mjs");
+const searchBinary = fs.readFileSync(new URL("../assets/search-blood.wasm", import.meta.url));
+const { instance: searchInstance } = await WebAssembly.instantiate(searchBinary);
+const packedIndex = JSON.parse(fs.readFileSync(new URL("../data/search-index.json", import.meta.url)));
+const index = prepareSearchIndex(JSON.parse(gunzipSync(Buffer.from(packedIndex.gzip, "base64"))));
+const prepareStart = performance.now();
+const search = createSearchKernel(searchInstance, index);
+console.log("Blood buscador preparación:", (performance.now() - prepareStart).toFixed(2), "ms");
+const queries = ["python", "lista", "optimización", "the", "gramática", "simplex", "xxxxxxx", "matriz", "error", "transporte", "a", "é", "😀"].map(normalizeSearchText);
+const baseline = q => index.map(row => row.titleKey.includes(q) ? 0
+  : row.headingKeys.some(heading => heading.includes(q)) ? 1
+  : row.bodyKey.includes(q) ? 2 : 3);
+for (const [name, run] of [["JavaScript buscador", baseline], ["Blood buscador", search]]) {
+  for (let i = 0; i < 50; i++) run(queries[i % queries.length]);
+  const times = [];
+  for (let trial = 0; trial < 5; trial++) {
+    const start = performance.now();
+    for (let i = 0; i < 130; i++) run(queries[i % queries.length]);
+    times.push((performance.now() - start) / 130);
+  }
+  times.sort((a, b) => a - b);
+  console.log(name, times[2].toFixed(3), "ms por consulta de ranking");
+}
+console.log("WASM buscador:", searchBinary.length, "bytes");

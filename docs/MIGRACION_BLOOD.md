@@ -6,7 +6,7 @@ Blood 0.0.22 (pre-alpha, compilador bf91a928). La migración se centra en compon
 | --- | --- | --- |
 | B01 | Compilador, primera biblioteca WASM, prueba diferencial y medición inicial | ✅ |
 | B02 | Acelerar distancia de edición de Speaking y verificar alineación | ✅ |
-| B03 | Evaluar búsqueda e índices con texto real del libro | Pendiente |
+| B03 | Evaluar búsqueda e índices con texto real del libro | ✅ |
 | B04 | Verificar productos, pivoteo y algoritmos de optimización | Parcial: productos comprobados |
 | B05 | Evaluar grafos, transporte y asignación | Pendiente |
 | B06 | Comparar con HiGHS y verificar certificados | Pendiente |
@@ -32,3 +32,11 @@ Blood 0.0.22 (pre-alpha, compilador bf91a928). La migración se centra en compon
 - Bench local Node de 64.000 comparaciones (mediana de cinco): JavaScript 152,15 ms, Blood 15,54 ms. Incluye copias de cadenas. Aceleración del núcleo ≈9,8×, sin medición equivalente de latencia total de reconocimiento de voz.
 - Módulo 3.332 bytes; se incluye con su adaptador en la lista de recursos offline de Inglés.
 - 2.064 pares diferenciales, puntuación completa de ejemplo, entrada larga y recuperación. Suite Speaking (64 pruebas unitarias más simulaciones A1–C2) y dos pruebas Chromium de carga y fallo, aprobadas.
+
+
+## B03 · Buscador
+
+- Se implementó ranking de título, encabezado y contenido en Blood con búsqueda de subcadenas UTF-16 y tabla de saltos.
+- Paridad con JavaScript en 113 consultas al índice real, de 531 entradas. El binario no requiere importaciones del host.
+- Mediana por consulta (ranking, sin construir fragmentos): JavaScript 1,188 ms y Blood 1,540 ms. Preparación Blood 8,17 ms y 4.869 bytes de binario, más una copia del índice de aproximadamente 5,7 MB en memoria.
+- No se activa esta alternativa en el worker: aumentaría tanto la latencia como la memoria medida. Se documenta el resultado para futuras versiones del compilador.

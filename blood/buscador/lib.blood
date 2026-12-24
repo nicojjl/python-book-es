@@ -1,0 +1,40 @@
+priv fn contains(text: [u16], needle: [u16], shifts: [u32]) -> bool {
+    let width = needle.len()
+    if width > text.len() { return false }
+    let end = text.len() - width
+    let start: u64 = 0
+    while start <= end {
+        let j = width
+        while j > 0 && text[start + j - 1] == needle[j - 1] {
+            j -= 1
+        }
+        if j == 0 { return true }
+        let bucket = (text[start + width - 1].to_u64()) % 256
+        start += shifts[bucket].to_u64()
+    }
+    false
+}
+
+@export("rank_matches")
+pub fn rank_matches(text: [u16], fields: [u32], needle: [u16], mut ranks: [u32], mut shifts: [u32]) -> i32 {
+    if needle.len() == 0 || fields.len() % 4 != 0 || shifts.len() != 256 { return 0 }
+    let width = needle.len()
+    for i in 0..shifts.len() { shifts[i] = width.to_u32() }
+    for i in 0..width - 1 {
+        let bucket = needle[i].to_u64() % 256
+        shifts[bucket] = (width - i - 1).to_u32()
+    }
+    for i in 0..ranks.len() { ranks[i] = 3 }
+    for i in 0..fields.len() / 4 {
+        let offset = i * 4
+        let entry = fields[offset].to_u64()
+        let rank = fields[offset + 1]
+        let first = fields[offset + 2].to_u64()
+        let last = fields[offset + 3].to_u64()
+        if entry >= ranks.len() || rank > 2 || first > last || last > text.len() { return 0 }
+        if rank < ranks[entry] && contains(text[first..last], needle, shifts) {
+            ranks[entry] = rank
+        }
+    }
+    1
+}

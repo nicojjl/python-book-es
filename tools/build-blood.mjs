@@ -10,6 +10,7 @@ if (version.status !== 0 || !/^blood 0\.0\.22\b/.test(version.stdout)) {
 for (const [name, entry, output] of [
   ["optimizacion", "matrix_products", "../../assets/optimizacion-blood.wasm"],
   ["speaking", "edit_distance", "../../ingles/assets/speaking-blood.wasm"],
+  ["buscador", "rank_matches", "../../assets/search-blood.wasm"],
 ]) {
   const project = fileURLToPath(new URL(`../blood/${name}/`, import.meta.url));
   for (const args of [
