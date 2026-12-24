@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "def54d4697";
+const CACHE_VERSION = "bf697ae600";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -28,8 +28,10 @@ const PRECACHE_SHELL = [
   "assets/icon-192.png",
   "assets/icon-512-maskable.png",
   "assets/icon-512.png",
+  "assets/optimizacion-blood.wasm",
   "assets/python-logo.png",
   "assets/sidebar-icons.svg",
+  "blood/optimizacion/kernels.mjs",
   "css/lenguajes.css?v=67dd423f",
   "css/pasos-idea.css?v=1ff09ce1",
   "data/certamenes/m1.js",

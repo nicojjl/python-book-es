@@ -73,3 +73,39 @@ for (const raw of queries) {
 assert.equal(rank(""), null);
 assert.equal(rank("x".repeat(257)), null);
 console.log("Blood/buscador: paridad de ranking en 113 consultas sobre el catálogo.");
+
+function enumerate(model) {
+  const constraints = model.A.map((row, i) => [...row, model.b[i]]);
+  constraints.push([-1, 0, 0], [0, -1, 0]);
+  let best = Infinity;
+  for (let i = 0; i < constraints.length; i++) {
+    const [a, b, r] = constraints[i];
+    for (const [d, e, s] of constraints.slice(i + 1)) {
+      const det = a * e - d * b;
+      if (!det) continue;
+      const x = (r * e - b * s) / det;
+      const y = (a * s - r * d) / det;
+      if (constraints.every(([p, q, t]) => p * x + q * y <= t + 1e-7)) {
+        best = Math.min(best, model.c[0] * x + model.c[1] * y);
+      }
+    }
+  }
+  return best;
+}
+const smallLP = { c: [-60, -50], A: [[2, 1], [1, 2]], b: [16, 14], integralidad: [0, 0] };
+assert.deepEqual(kernels.solveLinear2(smallLP).x, [6, 4]);
+for (const model of [
+  { ...smallLP, integralidad: [1, 0] },
+  { ...smallLP, b: [-1, 14] },
+  { ...smallLP, A: [[1, 0], [2, 0]] },
+  { ...smallLP, c: [-0.5, 1] },
+]) assert.equal(kernels.solveLinear2(model), null);
+for (let i = 0; i < 1000; i++) {
+  const positive = () => Math.abs(next() * 8) % 31;
+  const A = [[1, 0], [0, 1], ...Array.from({ length: i % 8 }, () => [positive(), positive()])];
+  const model = { c: [positive() - 15, positive() - 15], A, b: A.map(() => positive()), integralidad: [0, 0] };
+  const solved = kernels.solveLinear2(model);
+  assert.ok(solved, JSON.stringify(model));
+  assert.ok(Math.abs(solved.value - enumerate(model)) < 1e-7, JSON.stringify(model));
+}
+console.log("Blood/PL2: 1000 instancias comparadas, y casos reservados para HiGHS.");

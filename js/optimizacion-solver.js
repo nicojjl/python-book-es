@@ -61,6 +61,25 @@ print(json.dumps({
     return { slack, valid, value: dot(model.c) };
   }
 
+  let bloodSolverPromise;
+  const source = document.currentScript?.src;
+
+  async function tryBloodSolver(model) {
+    if (!source || model.c.length !== 2 || model.integralidad.some(Boolean)) return null;
+    bloodSolverPromise ||= (async () => {
+      const { createOptimizationKernels } = await import(new URL("../blood/optimizacion/kernels.mjs", source));
+      const response = await fetch(new URL("../assets/optimizacion-blood.wasm", source));
+      if (!response.ok) throw new Error("No se pudo cargar Blood");
+      const { instance } = await WebAssembly.instantiate(await response.arrayBuffer());
+      return createOptimizationKernels(instance);
+    })().catch(() => null);
+    try {
+      return (await bloodSolverPromise)?.solveLinear2(model) ?? null;
+    } catch {
+      return null;
+    }
+  }
+
   function mount(root) {
     if (!root) return;
     const { html } = PyBook._ctx;
@@ -72,9 +91,9 @@ print(json.dumps({
     ];
     PyBook.setSafeHtml(root, html`
       <section class="opt-meta-card opt-block">
-        <h3>Resolver un modelo con HiGHS</h3>
+        <h3>Resolver un modelo de optimización</h3>
         <p>Minimiza c·x con Ax &lt;= b y x &gt;= 0. Edita los vectores en formato JSON. Usa 1 para variables enteras y 0 para continuas.</p>
-        <p>La primera ejecución carga SciPy y sus dependencias. Después puedes trabajar con los paquetes disponibles en la caché o con una instalación local preparada.</p>
+        <p>Los modelos lineales acotados de dos variables y coeficientes enteros compatibles pueden resolverse con Blood. Los demás usan HiGHS; la primera ejecución carga SciPy y sus dependencias.</p>
         <label>Modelo de ejemplo
           <select data-solver-preset>${Object.keys(cases).map((name) => html`<option>${name}</option>`)}</select>
         </label>
@@ -114,16 +133,21 @@ print(json.dumps({
         const { model, manual } = parseModel(form);
         button.disabled = true;
         selector.disabled = true;
-        result.textContent = "Cargando SciPy y resolviendo el modelo…";
-        await PyBook.ensurePyodideRuntime();
-        const reply = await PyBook.runPythonCode(pythonSource(model), [], { packages: ["scipy"], timeoutMs: 120000 });
-        if (!reply.ok) throw new Error(reply.rawOutput || reply.output || "SciPy no se pudo ejecutar.");
-        const solved = JSON.parse((reply.rawOutput || reply.output).trim());
+        result.textContent = "Resolviendo el modelo…";
+        let solved = await tryBloodSolver(model);
+        if (!solved) {
+          result.textContent = "Cargando SciPy y resolviendo el modelo…";
+          await PyBook.ensurePyodideRuntime();
+          const reply = await PyBook.runPythonCode(pythonSource(model), [], { packages: ["scipy"], timeoutMs: 120000 });
+          if (!reply.ok) throw new Error(reply.rawOutput || reply.output || "SciPy no se pudo ejecutar.");
+          solved = JSON.parse((reply.rawOutput || reply.output).trim());
+        }
         const status = ["Óptimo certificado", "Límite alcanzado", "Infactible", "No acotado", "Sin certificado"];
         const actual = solved.x && checkPlan(model, solved.x);
         const comparison = manual && checkPlan(model, manual);
         PyBook.setSafeHtml(result, html`
           <p><strong>${status[solved.status] || "Estado desconocido"}</strong></p>
+          <p>Motor: ${solved.engine || "HiGHS"}${solved.engine === "Blood" ? " · Certificado exacto primal-dual" : ""}</p>
           ${solved.x ? html`<p>Solución ${format(solved.x)} · Valor ${number(solved.value ?? actual.value)} · Holguras ${format(actual.slack)}.</p>
              <p>Comprobación independiente ${actual.valid ? "factible" : "fuera de tolerancia"}.</p>`
             : html`<p>${solved.message}</p>`}

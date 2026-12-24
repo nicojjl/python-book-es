@@ -62,6 +62,8 @@ export function computeSwPayload({ extraHashSalt = "" } = {}) {
     .sort()
     .map((file) => `js/${file}`);
 
+  shellSet.add("blood/optimizacion/kernels.mjs");
+  shellSet.add("assets/optimizacion-blood.wasm");
   shellSet.add("optimizacion/semiplano.svg");
   shellSet.add("optimizacion/data/encargos.json");
   shellSet.add("optimizacion/data/caso-telematico.json");
@@ -86,6 +88,8 @@ export function computeSwPayload({ extraHashSalt = "" } = {}) {
     .update(indexHtml)
     .update(JSON.stringify(mathAssets.map((asset) => fs.readFileSync(path.join(ROOT, asset), "utf8").replace(/\r\n/g, "\n"))))
     .update(fs.readFileSync(path.join(ROOT, "assets/sidebar-icons.svg")))
+    .update(fs.readFileSync(path.join(ROOT, "blood/optimizacion/kernels.mjs")))
+    .update(fs.readFileSync(path.join(ROOT, "assets/optimizacion-blood.wasm")))
     .update(JSON.stringify((manifest.certamenModules || []).map(id =>
       fs.readFileSync(path.join(ROOT, "data/certamenes", `${id}.js`), "utf8"))))
     .update(fs.readFileSync(path.join(ROOT, "js/pyodide.worker.js")))

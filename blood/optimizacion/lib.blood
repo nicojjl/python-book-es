@@ -13,3 +13,68 @@ pub fn matrix_products(rows: [f64], point: [f64], mut output: [f64]) -> i32 {
     }
     1
 }
+
+// Resuelve exactamente un PL acotado de dos variables y datos enteros.
+@export("solve_lp2")
+pub fn solve_lp2(c1: i64, c2: i64, rows: [i64], mut result: [i64]) -> i32 {
+    if rows.len() < 6 || rows.len() % 3 != 0 || rows.len() > 306 || result.len() != 5 {
+        return 0
+    }
+    let count = rows.len() / 3
+    let found = false
+    let best_x: i64 = 0
+    let best_y: i64 = 0
+    let best_d: i64 = 1
+    let best_value: i64 = 0
+    let best_i: u64 = 0
+    let best_j: u64 = 0
+    for i in 0..count {
+        let a = rows[3 * i]
+        let b = rows[3 * i + 1]
+        let r = rows[3 * i + 2]
+        for j in i + 1..count {
+            let d = rows[3 * j]
+            let e = rows[3 * j + 1]
+            let s = rows[3 * j + 2]
+            let det = a * e - b * d
+            if det == 0 { continue }
+            let x = r * e - b * s
+            let y = a * s - r * d
+            let alpha = -c1 * e + c2 * d
+            let beta = -a * c2 + b * c1
+            if det < 0 {
+                det = -det
+                x = -x
+                y = -y
+                alpha = -alpha
+                beta = -beta
+            }
+            if x < 0 || y < 0 || alpha < 0 || beta < 0 { continue }
+            let value = c1 * x + c2 * y
+            if found && value * best_d >= best_value * det { continue }
+            let feasible = true
+            for k in 0..count {
+                if rows[3 * k] * x + rows[3 * k + 1] * y > rows[3 * k + 2] * det {
+                    feasible = false
+                    break
+                }
+            }
+            if feasible {
+                found = true
+                best_x = x
+                best_y = y
+                best_d = det
+                best_value = value
+                best_i = i
+                best_j = j
+            }
+        }
+    }
+    if !found { return 0 }
+    result[0] = best_x
+    result[1] = best_y
+    result[2] = best_d
+    result[3] = best_i.to_i64()
+    result[4] = best_j.to_i64()
+    1
+}

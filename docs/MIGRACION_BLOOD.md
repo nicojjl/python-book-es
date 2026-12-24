@@ -7,12 +7,12 @@ Blood 0.0.22 (pre-alpha, compilador bf91a928). La migración se centra en compon
 | B01 | Compilador, primera biblioteca WASM, prueba diferencial y medición inicial | ✅ |
 | B02 | Acelerar distancia de edición de Speaking y verificar alineación | ✅ |
 | B03 | Evaluar búsqueda e índices con texto real del libro | ✅ |
-| B04 | Verificar productos, pivoteo y algoritmos de optimización | Parcial: productos comprobados |
+| B04 | Verificar productos, pivoteo y algoritmos de optimización | Parcial: productos y PL bidimensional |
 | B05 | Evaluar grafos, transporte y asignación | Pendiente |
-| B06 | Comparar con HiGHS y verificar certificados | Pendiente |
+| B06 | Comparar el PL bidimensional con HiGHS y verificar certificados | ✅ |
 | B07 | Evaluar validación de certámenes y datos | Pendiente |
 | B08 | Evaluar cálculo de repaso de Anki | Pendiente |
-| B09 | Integrar los componentes que mejoren el rendimiento con pruebas de paridad y recuperación | Parcial: Speaking activo |
+| B09 | Integrar los componentes que mejoren el rendimiento con pruebas de paridad y recuperación | Parcial: Speaking y PL2 activos |
 | B10 | Verificar CSP, operación offline, móvil y suite completa | Pendiente |
 
 ## B01 · evidencia reproducible
@@ -40,3 +40,11 @@ Blood 0.0.22 (pre-alpha, compilador bf91a928). La migración se centra en compon
 - Paridad con JavaScript en 113 consultas al índice real, de 531 entradas. El binario no requiere importaciones del host.
 - Mediana por consulta (ranking, sin construir fragmentos): JavaScript 1,188 ms y Blood 1,540 ms. Preparación Blood 8,17 ms y 4.869 bytes de binario, más una copia del índice de aproximadamente 5,7 MB en memoria.
 - No se activa esta alternativa en el worker: aumentaría tanto la latencia como la memoria medida. Se documenta el resultado para futuras versiones del compilador.
+
+
+## B04/B06 · PL exacto de dos variables
+
+- La ruta oficial O11 resuelve con Blood los modelos lineales de dos variables, coeficientes enteros acotados, restricciones no negativas y región acotada. Calcula un vértice y un par de restricciones que certifican la optimalidad. El anfitrión verifica factibilidad y la igualdad primal-dual usando BigInt antes de publicar el resultado.
+- Los problemas fuera del dominio, enteros, no acotados e infactibles van a HiGHS. El mismo fallback se utiliza si falta WASM o no se obtiene un certificado válido.
+- Evidencia: 1.000 PL comparados con enumeración independiente en JavaScript y 250 comparados con SciPy 1.15.3/HiGHS. Pruebas de Optimización, service worker y tres recorridos Chromium aprobados. La ruta de ejemplo produce −560 sin pedir el runtime Python; la suite original continúa probando SciPy y operación offline.
+- Pendiente en B04: motores de pivoteo general y B&B. La ruta exacta no sustituye al solver general.
