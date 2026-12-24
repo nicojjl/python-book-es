@@ -8,9 +8,9 @@ Blood 0.0.22 (pre-alpha, compilador bf91a928). La migración se centra en compon
 | B02 | Acelerar distancia de edición de Speaking y verificar alineación | ✅ |
 | B03 | Evaluar búsqueda e índices con texto real del libro | ✅ |
 | B04 | Verificar productos, pivoteo y algoritmos de optimización | Parcial: productos y PL bidimensional |
-| B05 | Evaluar grafos, transporte y asignación | Pendiente |
+| B05 | Verificación exacta de asignación, tours y transporte | ✅ |
 | B06 | Comparar el PL bidimensional con HiGHS y verificar certificados | ✅ |
-| B07 | Evaluar validación de certámenes y datos | Pendiente |
+| B07 | Verificación independiente de ponderaciones y categorías de certámenes | ✅ |
 | B08 | Acelerar selección de tarjetas de Anki conservando FSRS | ✅ |
 | B09 | Integrar los componentes que mejoren el rendimiento con pruebas de paridad y recuperación | Parcial: Speaking, PL2/PLE2 y Anki activos |
 | B10 | Verificar CSP, operación offline, móvil y suite completa | Pendiente |
@@ -60,3 +60,15 @@ Blood 0.0.22 (pre-alpha, compilador bf91a928). La migración se centra en compon
 - La selección de tarjeta compara vencimientos y prioridad de aprendizaje, repaso y nuevas en una pasada en Blood. Mantiene el orden original en empates, límites diarios, estado almacenado y el algoritmo FSRS existente. Cuando el módulo no está disponible o un dato requiere el comportamiento anterior, se usa JavaScript.
 - 500 mazos simulados contrastados con el planificador previo. Suite Anki y cuatro recorridos Chromium aprobados.
 - Mediana de cinco rondas de 1.000 selecciones, incluyendo preparación de estados: con 100 tarjetas, JavaScript 5,42 ms y Blood 1,96 ms; con 850, 52,93 ms y 16,77 ms. Son tiempos del selector, sin incluir almacenamiento ni audio.
+
+
+## B05 · Grafos y transporte
+
+- Blood calcula una asignación rectangular o cuadrada pequeña, admite arcos prohibidos y comprueba conectividad de tours mediante sucesores. El transporte 2×2 se verifica con ofertas máximas, demanda exacta y capacidades de arco.
+- 250 asignaciones simuladas y cuatro matrices de banco/controles, tres casos de tour, 250 transportes simulados y seis modelos de banco/controles contrastados con métodos exhaustivos independientes.
+- Las visualizaciones actuales operan sobre ejemplos pequeños y no necesitan descargar otro motor. Estas funciones refuerzan la verificación reproducible; HiGHS sigue resolviendo las instancias generales.
+
+## B07 · Certámenes
+
+- Oráculo Blood de ponderaciones normal/borde, fallo obligatorio y categorías de aprobación. `test:blood` ejecuta el juez JavaScript real con 1.936 combinaciones y contrasta 10.001 puntajes, incluyendo los cortes 50, 55, 95 y 100.
+- El runtime Python domina el costo de entrega. La ponderación es aritmética constante, por lo que este módulo aporta una comprobación independiente en CI y conserva el flujo de calificación existente.

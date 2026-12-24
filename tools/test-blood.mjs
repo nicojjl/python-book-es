@@ -147,3 +147,106 @@ for (let trial = 0; trial < 500; trial++) {
 }
 scheduler.setPickKernel(undefined);
 console.log("Blood/Anki: 500 mazos, prioridades, empates y límites comprobados.");
+
+const { default: grade } = await import("../js/certamen-grade.js");
+const { default: access } = await import("../js/certamen-access.js");
+const certModule = new WebAssembly.Module(fs.readFileSync(new URL("../assets/certamen-blood.wasm", import.meta.url)));
+assert.deepEqual(WebAssembly.Module.imports(certModule), []);
+const certificate = new WebAssembly.Instance(certModule).exports;
+certificate.__wasm_call_ctors?.();
+let checked = 0;
+for (let normal = 1; normal <= 8; normal++) for (let edge = 1; edge <= 8; edge++) {
+  for (let passNormal = 0; passNormal <= normal; passNormal++) for (let passEdge = 0; passEdge <= edge; passEdge++) {
+    const testsOcultos = [
+      ...Array.from({ length: normal }, (_, i) => ({ tipo: "normal", inputs: [i < passNormal ? "yes" : "no"], expectedOutput: "yes" })),
+      ...Array.from({ length: edge }, (_, i) => ({ tipo: "borde", inputs: [i < passEdge ? "yes" : "no"], expectedOutput: "yes" })),
+    ];
+    const score = await grade.gradeProblem({ testsOcultos }, "", async (_, [answer]) => ({ ok: true, output: answer }));
+    assert.equal(certificate.grade_counts(normal, passNormal, edge, passEdge, 0), score);
+    if (passNormal < normal || passEdge < edge) {
+      testsOcultos.find(item => item.inputs[0] === "no").obligatorio = true;
+      const mandatory = await grade.gradeProblem({ testsOcultos }, "", async (_, [answer]) => ({ ok: true, output: answer }));
+      assert.equal(certificate.grade_counts(normal, passNormal, edge, passEdge, 1), mandatory);
+    }
+    checked++;
+  }
+}
+const labels = ["No aprobado", "Repechaje", "Aprobado", "Excelente", "Puntaje perfecto"];
+for (const score of Array.from({ length: 10001 }, (_, i) => i / 100)) {
+  assert.equal(labels[certificate.score_category(score)], access.scoreLabel(score));
+}
+console.log(`Blood/certámenes: ${checked} combinaciones de pruebas y 10.001 puntajes de acceso contrastados.`);
+
+function assignmentReference(costs, row = 0, used = new Set()) {
+  if (row === costs.length) return 0;
+  let best = Infinity;
+  for (const [col, cost] of costs[row].entries()) {
+    if (used.has(col) || cost === null) continue;
+    used.add(col);
+    best = Math.min(best, cost + assignmentReference(costs, row + 1, used));
+    used.delete(col);
+  }
+  return best;
+}
+assert.equal(kernels.assignmentMinimum([[10, 15, 20], [12, 18, 25], [14, 22, 30]]), 52);
+assert.equal(kernels.assignmentMinimum([[null, 2], [null, 3]]), null);
+for (let i = 0; i < 250; i++) {
+  const width = i % 7 + 1;
+  const costs = Array.from({ length: i % width + 1 }, () =>
+    Array.from({ length: width }, () => {
+      const value = Math.abs(next() * 8);
+      return value % 7 === 0 ? null : value % 100;
+    }));
+  const expected = assignmentReference(costs);
+  assert.equal(kernels.assignmentMinimum(costs), Number.isFinite(expected) ? expected : null);
+}
+const graph = [[0, 2, 5, 4], [2, 0, 3, 4], [5, 3, 0, 2], [4, 4, 2, 0]];
+assert.equal(kernels.tourCost(graph, [1, 2, 3, 0]), 11);
+assert.equal(kernels.tourCost(graph, [1, 0, 3, 2]), null);
+assert.equal(kernels.tourCost(graph, [1, 2, 3, 1]), null);
+const bank = JSON.parse(fs.readFileSync(new URL("../optimizacion/data/ejercicios-bank.json", import.meta.url)));
+const controls = JSON.parse(fs.readFileSync(new URL("../optimizacion/data/controles.json", import.meta.url)));
+let realMatrices = 0;
+function visit(data) {
+  if (!data || typeof data !== "object") return;
+  if (Array.isArray(data.costs) && !data.supply && data.costs.every(row => Array.isArray(row))) {
+    const expected = assignmentReference(data.costs);
+    assert.equal(kernels.assignmentMinimum(data.costs), Number.isFinite(expected) ? expected : null);
+    realMatrices++;
+  }
+  Object.values(data).forEach(visit);
+}
+visit(bank);
+visit(controls);
+assert.ok(realMatrices >= 4);
+console.log(`Blood/grafos: 250 asignaciones, ${realMatrices} matrices reales y detección de subciclos.`);
+
+function transportReference({ supply, demand, costs, caps }) {
+  let best = Infinity;
+  for (let x = 0; x <= demand[0]; x++) for (let y = 0; y <= demand[1]; y++) {
+    const second = [demand[0] - x, demand[1] - y];
+    const plan = [[x, y], second];
+    if (plan.some((row, i) => row[0] + row[1] > supply[i] || row.some((value, j) => value > (caps[i][j] ?? Infinity)))) continue;
+    best = Math.min(best, plan.reduce((sum, row, i) => sum + row[0] * costs[i][0] + row[1] * costs[i][1], 0));
+  }
+  return Number.isFinite(best) ? best : null;
+}
+for (let i = 0; i < 250; i++) {
+  const random = () => Math.abs(next() * 8) % 12;
+  const model = { supply: [random(), random()], demand: [random(), random()],
+    costs: [[random(), random()], [random(), random()]], caps: [[random(), null], [null, random()]] };
+  assert.equal(kernels.transportMinimum(model), transportReference(model), JSON.stringify(model));
+}
+let realTransport = 0;
+function visitTransport(data) {
+  if (!data || typeof data !== "object") return;
+  if (Array.isArray(data.supply) && Array.isArray(data.demand) && data.supply.length === 2 && data.demand.length === 2) {
+    assert.equal(kernels.transportMinimum(data), transportReference(data));
+    realTransport++;
+  }
+  Object.values(data).forEach(visitTransport);
+}
+visitTransport(bank);
+visitTransport(controls);
+assert.ok(realTransport >= 6);
+console.log(`Blood/transporte: 250 instancias y ${realTransport} problemas del banco y controles contrastados.`);

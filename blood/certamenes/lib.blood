@@ -1,0 +1,15 @@
+@export("grade_counts")
+pub fn grade_counts(normal: u32, passed_normal: u32, edge: u32, passed_edge: u32, mandatory_failed: u32) -> f64 {
+    if normal == 0 || edge == 0 || passed_normal > normal || passed_edge > edge { return -1.0 }
+    if mandatory_failed != 0 { return 0.0 }
+    35.0 * passed_normal.to_f64() / normal.to_f64() + 15.0 * passed_edge.to_f64() / edge.to_f64()
+}
+
+@export("score_category")
+pub fn score_category(score: f64) -> i32 {
+    if score == 100.0 { return 4 }
+    if score >= 95.0 { return 3 }
+    if score > 55.0 { return 2 }
+    if score >= 50.0 { return 1 }
+    0
+}

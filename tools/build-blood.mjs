@@ -12,6 +12,7 @@ for (const [name, entry, output] of [
   ["speaking", "edit_distance", "../../ingles/assets/speaking-blood.wasm"],
   ["buscador", "rank_matches", "../../assets/search-blood.wasm"],
   ["anki", "pick_next", "../../ingles/assets/anki-blood.wasm"],
+  ["certamenes", "grade_counts", "../../assets/certamen-blood.wasm"],
 ]) {
   const project = fileURLToPath(new URL(`../blood/${name}/`, import.meta.url));
   for (const args of [

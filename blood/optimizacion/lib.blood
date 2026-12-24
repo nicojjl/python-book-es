@@ -119,3 +119,82 @@ pub fn solve_integer2(c1: i64, c2: i64, rows: [i64], max_x: i64, mut result: [i6
     result[1] = best_y
     1
 }
+
+@export("assignment_min")
+pub fn assignment_min(costs: [i64], width: u32, mut dp: [i64]) -> i64 {
+    if width == 0 || width > 12 { return -1 }
+    let cols = width.to_u64()
+    if costs.len() % cols != 0 || dp.len() != (1u64 << cols) { return -1 }
+    let rows = costs.len() / cols
+    if rows > cols { return -1 }
+    let infinity: i64 = 1000000000000
+    for i in 0..dp.len() { dp[i] = infinity }
+    dp[0] = 0
+    let best = infinity
+    for mask in 0..dp.len() {
+        if dp[mask] == infinity { continue }
+        let count: u64 = 0
+        let remaining = mask
+        while remaining > 0 {
+            count += remaining & 1
+            remaining = remaining >> 1
+        }
+        if count == rows {
+            if dp[mask] < best { best = dp[mask] }
+            continue
+        }
+        for col in 0..cols {
+            let bit = 1u64 << col
+            let cost = costs[count * cols + col]
+            if (mask & bit) != 0 || cost < 0 { continue }
+            let target = mask | bit
+            let candidate = dp[mask] + cost
+            if candidate < dp[target] { dp[target] = candidate }
+        }
+    }
+    if best == infinity { -1 } else { best }
+}
+
+@export("tour_cost")
+pub fn tour_cost(costs: [i64], successors: [u32]) -> i64 {
+    let count = successors.len()
+    if count == 0 || count > 20 || costs.len() != count * count { return -1 }
+    let visited: u64 = 0
+    let node: u64 = 0
+    let total: i64 = 0
+    for _ in 0..count {
+        let bit = 1u64 << node
+        if (visited & bit) != 0 { return -1 }
+        visited = visited | bit
+        let next = successors[node].to_u64()
+        if next >= count || costs[node * count + next] < 0 { return -1 }
+        total += costs[node * count + next]
+        node = next
+    }
+    if node == 0 { total } else { -1 }
+}
+
+@export("transport_min")
+pub fn transport_min(supply: [i64], demand: [i64], costs: [i64], caps: [i64]) -> i64 {
+    if supply.len() != 2 || demand.len() != 2 || costs.len() != 4 || caps.len() != 4 {
+        return -1
+    }
+    let best: i64 = -1
+    let lower_x = if demand[0] > caps[2] { demand[0] - caps[2] } else { 0 }
+    let upper_x = if demand[0] < caps[0] { demand[0] } else { caps[0] }
+    let lower_y = if demand[1] > caps[3] { demand[1] - caps[3] } else { 0 }
+    let upper_y = if demand[1] < caps[1] { demand[1] } else { caps[1] }
+    if lower_x > upper_x || lower_y > upper_y { return -1 }
+    for xi in lower_x.to_u64()..=upper_x.to_u64() {
+        let x = xi.to_i64()
+        let need_y = demand[0] + demand[1] - supply[1] - x
+        let available_y = supply[0] - x
+        let min_y = if need_y > lower_y { need_y } else { lower_y }
+        let max_y = if available_y < upper_y { available_y } else { upper_y }
+        if min_y > max_y { continue }
+        let y = if costs[1] < costs[3] { max_y } else { min_y }
+        let value = costs[0] * x + costs[1] * y + costs[2] * (demand[0] - x) + costs[3] * (demand[1] - y)
+        if best < 0 || value < best { best = value }
+    }
+    best
+}

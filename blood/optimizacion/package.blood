@@ -1,5 +1,5 @@
 Package {
     name: "libro_optimizacion"
     version: "0.1.0"
-    ffi: Ffi { symbols: ["matrix_products", "solve_lp2", "solve_integer2"] }
+    ffi: Ffi { symbols: ["matrix_products", "solve_lp2", "solve_integer2", "assignment_min", "tour_cost", "transport_min"] }
 }
