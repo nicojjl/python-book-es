@@ -73,3 +73,28 @@ for (const [name, run] of [["JavaScript buscador", baseline], ["Blood buscador",
   console.log(name, times[2].toFixed(3), "ms por consulta de ranking");
 }
 console.log("WASM buscador:", searchBinary.length, "bytes");
+
+const { createAnkiKernel } = await import("../ingles/js/anki-blood.mjs");
+const { default: scheduler } = await import("../ingles/js/anki-scheduler.js");
+const ankiBinary = fs.readFileSync(new URL("../ingles/assets/anki-blood.wasm", import.meta.url));
+const { instance: ankiInstance } = await WebAssembly.instantiate(ankiBinary);
+const pick = createAnkiKernel(ankiInstance);
+const now = Date.UTC(2026, 11, 23, 12);
+for (const count of [100, 850]) {
+  const cards = Array.from({ length: count }, (_, id) => ({ id: String(id), deckId: "a" }));
+  const states = new Map(cards.map((card, i) => [card.id, { state: i % 3 ? "learning" : "review", due: now - (i * 13) % 777 }]));
+  for (const [name, kernel] of [["JavaScript Anki", undefined], ["Blood Anki", pick]]) {
+    scheduler.setPickKernel(kernel);
+    const run = () => scheduler.pickNextCard(cards, states, null, { newPerDay: 100, reviewPerDay: 100 }, now);
+    for (let i = 0; i < 100; i++) run();
+    const times = [];
+    for (let trial = 0; trial < 5; trial++) {
+      const start = performance.now();
+      for (let i = 0; i < 1000; i++) run();
+      times.push(performance.now() - start);
+    }
+    times.sort((a, b) => a - b);
+    console.log(name, count, "tarjetas:", times[2].toFixed(2), "ms por 1000 selecciones");
+  }
+}
+scheduler.setPickKernel(undefined);

@@ -101,6 +101,9 @@ export function computeSwPayload({ extraHashSalt = "" } = {}) {
     .update(fs.readFileSync(path.join(ROOT, "ingles/css/speaking.css")))
     .update(fs.readFileSync(path.join(ROOT, "ingles/css/anki.css")))
     .update(fs.readFileSync(path.join(ROOT, "ingles/js/anki-ui.js")))
+    .update(fs.readFileSync(path.join(ROOT, "ingles/js/anki-scheduler.js")))
+    .update(fs.readFileSync(path.join(ROOT, "ingles/js/anki-blood.mjs")))
+    .update(fs.readFileSync(path.join(ROOT, "ingles/assets/anki-blood.wasm")))
     .update(JSON.stringify(["lectura.css", "lectura-inline.css", "reading-closing.css", "listening.css"].map(file =>
       fs.readFileSync(path.join(ROOT, "ingles/css", file), "utf8"))))
     .update(renderSwSource({ cacheVersion: "", precacheShell: [], offlineEnglishAssets: [], offlineDataAssets: [] }))

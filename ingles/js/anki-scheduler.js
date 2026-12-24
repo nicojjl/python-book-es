@@ -9,7 +9,20 @@
     module.exports = factory(require("./vendor/ts-fsrs.umd.js"));
   } else {
     const ReadBook = (root.ReadBook = root.ReadBook || {});
-    ReadBook.ankiScheduler = factory(root.FSRS);
+    const scheduler = factory(root.FSRS);
+    ReadBook.ankiScheduler = scheduler;
+    const source = root.document?.currentScript?.src;
+    if (root.PyBook && source && root.WebAssembly) {
+      scheduler.bloodReady = import(new URL("./anki-blood.mjs", source).href)
+        .then(async ({ createAnkiKernel }) => {
+          const response = await fetch(new URL("../assets/anki-blood.wasm", source));
+          if (!response.ok) throw new Error("No se pudo cargar Blood");
+          const { instance } = await WebAssembly.instantiate(await response.arrayBuffer());
+          scheduler.setPickKernel(createAnkiKernel(instance));
+          return true;
+        })
+        .catch(() => false);
+    }
   }
 })(typeof self !== "undefined" ? self : this, function (FSRS) {
   "use strict";
@@ -293,31 +306,55 @@
     };
   }
 
+  let pickKernel;
+  function setPickKernel(kernel) {
+    pickKernel = kernel;
+  }
+
+  function newReviewState(card, nowMs) {
+    return {
+      cardId: card.id,
+      deckId: card.deckId,
+      state: "new",
+      due: nowMs,
+      stability: 0,
+      difficulty: 0,
+      elapsedDays: 0,
+      scheduledDays: 0,
+      learningSteps: 0,
+      reps: 0,
+      lapses: 0,
+      lastReview: null,
+    };
+  }
+
   function pickNextCard(cards, statesMap, dailyTracker, limitsInput, now, dayOpts = {}) {
     const nowMs = normalizeNow(now);
     const limits = normalizeLimits(limitsInput);
     const tracker = normalizeDailyTracker(dailyTracker, nowMs, { ...dayOpts, resetHour: limits.resetHour });
     const map = statesMap instanceof Map ? statesMap : new Map(Object.entries(statesMap || {}));
 
+    if (pickKernel) {
+      try {
+        const selected = pickKernel(cards, map, nowMs, limits.reviewPerDay > tracker.reviewDone, limits.newPerDay > tracker.newDone);
+        if (selected === -1) return null;
+        if (Number.isInteger(selected) && selected >= 0 && selected < cards.length) {
+          const card = cards[selected];
+          const reviewState = map.get(card.id) || newReviewState(card, nowMs);
+          const bucket = reviewState.state === "relearning" ? "learning" : reviewState.state;
+          return { card, reviewState, bucket };
+        }
+      } catch {
+        pickKernel = undefined;
+      }
+    }
+
     const learningList = [];
     const reviewList = [];
     const newList = [];
 
     for (const card of cards || []) {
-      const st = map.get(card.id) || {
-        cardId: card.id,
-        deckId: card.deckId,
-        state: "new",
-        due: nowMs,
-        stability: 0,
-        difficulty: 0,
-        elapsedDays: 0,
-        scheduledDays: 0,
-        learningSteps: 0,
-        reps: 0,
-        lapses: 0,
-        lastReview: null,
-      };
+      const st = map.get(card.id) || newReviewState(card, nowMs);
       if (st.state === "learning" || st.state === "relearning") {
         if ((Number(st.due) || 0) <= nowMs) learningList.push({ card, reviewState: st });
       } else if (st.state === "review") {
@@ -391,6 +428,7 @@
     normalizeLimits,
     getDeckCounts,
     pickNextCard,
+    setPickKernel,
     pushUndoEntry,
     undoLastReview,
   };

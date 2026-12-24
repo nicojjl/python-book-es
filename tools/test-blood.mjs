@@ -124,3 +124,26 @@ for (let i = 0; i < 500; i++) {
   assert.equal(kernels.solveInteger2(model)?.value, expected, JSON.stringify(model));
 }
 console.log("Blood/PLE2: 500 instancias comparadas con búsqueda exhaustiva.");
+
+const { createAnkiKernel } = await import("../ingles/js/anki-blood.mjs");
+const { default: scheduler } = await import("../ingles/js/anki-scheduler.js");
+const ankiModule = new WebAssembly.Module(fs.readFileSync(new URL("../ingles/assets/anki-blood.wasm", import.meta.url)));
+assert.deepEqual(WebAssembly.Module.imports(ankiModule), []);
+const pick = createAnkiKernel(new WebAssembly.Instance(ankiModule));
+const now = Date.UTC(2026, 11, 23, 12);
+const stateTypes = ["new", "learning", "relearning", "review", "suspended"];
+for (let trial = 0; trial < 500; trial++) {
+  const cards = Array.from({ length: trial % 80 }, (_, i) => ({ id: String(i), deckId: "deck" }));
+  const states = new Map();
+  for (const card of cards) {
+    const random = Math.abs(next() * 8);
+    if (random % 7) states.set(card.id, { state: stateTypes[random % stateTypes.length], due: now + random % 7 - 3 });
+  }
+  const limits = { newPerDay: trial % 2, reviewPerDay: trial % 3 };
+  scheduler.setPickKernel(undefined);
+  const expected = scheduler.pickNextCard(cards, states, null, limits, now);
+  scheduler.setPickKernel(pick);
+  assert.deepEqual(scheduler.pickNextCard(cards, states, null, limits, now), expected);
+}
+scheduler.setPickKernel(undefined);
+console.log("Blood/Anki: 500 mazos, prioridades, empates y límites comprobados.");

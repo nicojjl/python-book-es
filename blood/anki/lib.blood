@@ -1,0 +1,21 @@
+@export("pick_next")
+pub fn pick_next(cards: [f64], now: f64, review_allowed: i32, new_allowed: i32) -> i32 {
+    if cards.len() % 2 != 0 || cards.len() > 200000 { return -2 }
+    let selected: i32 = -1
+    let selected_bucket: f64 = 4.0
+    let selected_due: f64 = 0.0
+    for i in 0..cards.len() / 2 {
+        let bucket = cards[2 * i]
+        let due = cards[2 * i + 1]
+        if bucket == 3.0 || (bucket == 1.0 && review_allowed == 0) ||
+            (bucket == 2.0 && new_allowed == 0) || (bucket < 2.0 && due > now) {
+            continue
+        }
+        if bucket < selected_bucket || (bucket == selected_bucket && bucket < 2.0 && due < selected_due) {
+            selected = i.to_i32()
+            selected_bucket = bucket
+            selected_due = due
+        }
+    }
+    selected
+}

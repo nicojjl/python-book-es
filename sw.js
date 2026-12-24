@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "edd668c2f0";
+const CACHE_VERSION = "88e1dcb7a9";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -151,6 +151,7 @@ const OFFLINE_ENGLISH_ASSETS = [
   "ingles/a2/u9-l2.html",
   "ingles/a2/u9-l3.html",
   "ingles/anki/index.html",
+  "ingles/assets/anki-blood.wasm",
   "ingles/assets/fonts/noto-color-emoji-flags.woff2",
   "ingles/assets/speaking-blood.wasm",
   "ingles/b1/evaluacion-a.html",
@@ -341,6 +342,7 @@ const OFFLINE_ENGLISH_ASSETS = [
   "ingles/examenes/index.html",
   "ingles/index.html",
   "ingles/js/anki-apkg.js",
+  "ingles/js/anki-blood.mjs",
   "ingles/js/anki-db.js",
   "ingles/js/anki-listening.js",
   "ingles/js/anki-sanitizer.js",

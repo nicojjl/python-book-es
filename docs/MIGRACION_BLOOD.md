@@ -11,8 +11,8 @@ Blood 0.0.22 (pre-alpha, compilador bf91a928). La migración se centra en compon
 | B05 | Evaluar grafos, transporte y asignación | Pendiente |
 | B06 | Comparar el PL bidimensional con HiGHS y verificar certificados | ✅ |
 | B07 | Evaluar validación de certámenes y datos | Pendiente |
-| B08 | Evaluar cálculo de repaso de Anki | Pendiente |
-| B09 | Integrar los componentes que mejoren el rendimiento con pruebas de paridad y recuperación | Parcial: Speaking y PL2 activos |
+| B08 | Acelerar selección de tarjetas de Anki conservando FSRS | ✅ |
+| B09 | Integrar los componentes que mejoren el rendimiento con pruebas de paridad y recuperación | Parcial: Speaking, PL2/PLE2 y Anki activos |
 | B10 | Verificar CSP, operación offline, móvil y suite completa | Pendiente |
 
 ## B01 · evidencia reproducible
@@ -53,3 +53,10 @@ Blood 0.0.22 (pre-alpha, compilador bf91a928). La migración se centra en compon
 
 - Extensión de la ruta O11 a variables ambas enteras con las mismas restricciones de tamaño y acotación. Blood enumera una variable y calcula el extremo factible de la segunda. JavaScript comprueba la factibilidad y la cota de todas las alternativas de la primera variable. Los modelos mixtos o fuera del dominio usan HiGHS.
 - 500 instancias contrastadas con búsqueda exhaustiva y 150 con SciPy/HiGHS MILP; los cuatro recorridos de Chromium pasaron. El ejemplo entero del laboratorio obtiene −11 con Blood.
+
+
+## B08 · Anki
+
+- La selección de tarjeta compara vencimientos y prioridad de aprendizaje, repaso y nuevas en una pasada en Blood. Mantiene el orden original en empates, límites diarios, estado almacenado y el algoritmo FSRS existente. Cuando el módulo no está disponible o un dato requiere el comportamiento anterior, se usa JavaScript.
+- 500 mazos simulados contrastados con el planificador previo. Suite Anki y cuatro recorridos Chromium aprobados.
+- Mediana de cinco rondas de 1.000 selecciones, incluyendo preparación de estados: con 100 tarjetas, JavaScript 5,42 ms y Blood 1,96 ms; con 850, 52,93 ms y 16,77 ms. Son tiempos del selector, sin incluir almacenamiento ni audio.
