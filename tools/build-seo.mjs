@@ -1,6 +1,5 @@
 import fs from "node:fs";
 import path from "node:path";
-import { execSync } from "node:child_process";
 import { loadAllBookData } from "./load-book.mjs";
 import { readCertamenCatalog } from "./validate-certamenes.mjs";
 import { fileURLToPath } from "node:url";
@@ -32,21 +31,8 @@ function stripTags(html) {
     .trim();
 }
 
-function getLastModDate() {
-  try {
-    const out = execSync("git log -1 --format=%cs -- data/", {
-      cwd: ROOT,
-      stdio: ["ignore", "pipe", "ignore"],
-    })
-      .toString("utf8")
-      .trim();
-    return /^\d{4}-\d{2}-\d{2}$/.test(out) ? out : null;
-  } catch {
-    return null;
-  }
-}
-
-const lastMod = getLastModDate();
+// Omitimos lastmod para que el sitemap sea reproducible en clones locales y CI.
+const lastMod = null;
 const leccionesDir = path.join(ROOT, "lecciones");
 const certamenPages = readCertamenCatalog().map(exam => ({
   id: `certamen-${exam.moduleId}`, title: exam.titulo,
