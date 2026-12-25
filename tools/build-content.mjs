@@ -38,7 +38,8 @@ const htmlByChapterId = new Map();
 for (const ch of chapters) {
   const fp = path.join(ROOT, "content", ch.moduleId || "misc", `${ch.id}.html`);
   if (fs.existsSync(fp)) {
-    htmlByChapterId.set(ch.id, fs.readFileSync(fp, "utf8"));
+    // Mantén la representación generada igual en Windows y Linux.
+    htmlByChapterId.set(ch.id, fs.readFileSync(fp, "utf8").replace(/\r\n/g, "\n"));
   }
 }
 
