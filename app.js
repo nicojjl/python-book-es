@@ -14,40 +14,41 @@
         }))
       : []);
 
+  const $ = (id) => document.getElementById(id);
   const els = {
-    sidebar: document.getElementById("sidebar"),
-    main: document.getElementById("contenido") || document.getElementById("main-content"),
-    announcer: document.getElementById("a11y-announcer"),
-    nav: document.getElementById("chapter-nav"),
-    article: document.getElementById("chapter-article"),
-    topbarTitle: document.getElementById("topbar-title"),
-    prevLink: document.getElementById("prev-chapter"),
-    prevTitle: document.getElementById("prev-title"),
-    nextLink: document.getElementById("next-chapter"),
-    nextTitle: document.getElementById("next-title"),
-    sidebarToggle: document.getElementById("sidebar-toggle"),
-    sidebarClose: document.getElementById("sidebar-close"),
-    sidebarOverlay: document.getElementById("sidebar-overlay"),
-    themeToggle: document.getElementById("theme-toggle"),
-    themeMenu: document.getElementById("theme-menu"),
-    fovToggle: document.getElementById("fov-toggle"),
-    fovMenu: document.getElementById("fov-menu"),
-    fovSlider: document.getElementById("fov-slider"),
-    fovValue: document.getElementById("fov-value"),
-    fovPill: document.getElementById("fov-pill"),
-    searchToggle: document.getElementById("search-toggle"),
-    searchBar: document.getElementById("search-bar"),
-    searchInput: document.getElementById("search-input"),
-    searchStatus: document.getElementById("search-status"),
-    searchResults: document.getElementById("search-results"),
-    markCompleteBtn: document.getElementById("mark-complete-btn"),
-    progressSummary: document.getElementById("progress-summary"),
-    inglesProgressSummary: document.getElementById("ingles-progress-summary"),
-    progressBar: document.getElementById("progress-bar"),
-    resetProgressBtn: document.getElementById("reset-progress-btn"),
-    inglesProgressBar: document.getElementById("ingles-progress-bar"),
-    optProgressSummary: document.getElementById("opt-progress-summary"),
-    optProgressBar: document.getElementById("opt-progress-bar")
+    sidebar: $("sidebar"),
+    main: $("contenido") || $("main-content"),
+    announcer: $("a11y-announcer"),
+    nav: $("chapter-nav"),
+    article: $("chapter-article"),
+    topbarTitle: $("topbar-title"),
+    prevLink: $("prev-chapter"),
+    prevTitle: $("prev-title"),
+    nextLink: $("next-chapter"),
+    nextTitle: $("next-title"),
+    sidebarToggle: $("sidebar-toggle"),
+    sidebarClose: $("sidebar-close"),
+    sidebarOverlay: $("sidebar-overlay"),
+    themeToggle: $("theme-toggle"),
+    themeMenu: $("theme-menu"),
+    fovToggle: $("fov-toggle"),
+    fovMenu: $("fov-menu"),
+    fovSlider: $("fov-slider"),
+    fovValue: $("fov-value"),
+    fovPill: $("fov-pill"),
+    searchToggle: $("search-toggle"),
+    searchBar: $("search-bar"),
+    searchInput: $("search-input"),
+    searchStatus: $("search-status"),
+    searchResults: $("search-results"),
+    markCompleteBtn: $("mark-complete-btn"),
+    progressSummary: $("progress-summary"),
+    inglesProgressSummary: $("ingles-progress-summary"),
+    progressBar: $("progress-bar"),
+    resetProgressBtn: $("reset-progress-btn"),
+    inglesProgressBar: $("ingles-progress-bar"),
+    optProgressSummary: $("opt-progress-summary"),
+    optProgressBar: $("opt-progress-bar")
   };
 
   const ctx = (PyBook._ctx = {
@@ -180,17 +181,17 @@
     }
     initPomodoroLazy();
     const baseRenderChapter = PyBook.render.renderChapter;
-    PyBook.render.renderChapter = async function (chapterId, ...rest) {
-      if (typeof chapterId === "string" && (chapterId === "optimizacion-bienvenida" || chapterId.startsWith("opt-"))) {
-        const myToken = ++ctx.activeRenderToken;
-        if (ctx.activeRenderController) ctx.activeRenderController.abort();
+    PyBook.render.renderChapter = async function (id, ...rest) {
+      const k = typeof id === "string" && (/^(optimizacion-bienvenida|opt-)/.test(id) ? "Optimizacion" : /^tel335-/.test(id) ? "Tel335" : "");
+      if (k) {
+        const t = ++ctx.activeRenderToken;
+        ctx.activeRenderController?.abort();
         ctx.activeRenderController = new AbortController();
-        await PyBook.ensureOptimizacionRoute();
-        if (myToken !== ctx.activeRenderToken) return;
-        await PyBook._renderOptimizacionRoute(chapterId, myToken);
+        await PyBook[`ensure${k}Route`]();
+        if (t === ctx.activeRenderToken) await PyBook[`_render${k}Route`](id, t);
         return;
       }
-      return baseRenderChapter(chapterId, ...rest);
+      return baseRenderChapter(id, ...rest);
     };
     PyBook.nav.renderSidebar();
     PyBook.progress.updateProgressUI();
@@ -213,7 +214,7 @@
           PyBook.announce(willBeDone ? "Lección de inglés marcada como completada" : "Lección de inglés desmarcada");
           return;
         }
-        if (PyBook._toggleOptComplete?.()) return;
+        if (PyBook._toggleOptComplete?.() || PyBook._toggleTel335Complete?.()) return;
         const completed = PyBook.progress.getCompletedSet();
         const willBeDone = !completed.has(ctx.currentChapterId);
         if (willBeDone) completed.add(ctx.currentChapterId);

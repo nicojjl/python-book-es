@@ -5102,6 +5102,289 @@ body[data-course="optimizacion"] math[display="block"] {
   outline-offset: 3px;
 }
 
+/* === Curso TEL-335 (Piloto) === */
+.tel335-data-note {
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+  color: var(--fg-muted);
+}
+
+.tel335-planned-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.35rem 1.25rem;
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.tel335-table-wrap {
+  overflow-x: auto;
+  margin: 1rem 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.tel335-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+}
+
+.tel335-table caption {
+  text-align: left;
+  font-weight: 600;
+  padding: 0.7rem 0.9rem;
+  background: var(--callout-bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.tel335-table th,
+.tel335-table td {
+  padding: 0.6rem 0.85rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.tel335-table tbody tr:last-child th,
+.tel335-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.tel335-diagram-figure {
+  margin: 1rem 0;
+  padding: 1rem;
+  background: var(--code-card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.tel335-diagram-scroll {
+  overflow-x: auto;
+}
+
+.tel335-diagram-svg {
+  display: block;
+  width: 100%;
+  min-width: 680px;
+  height: auto;
+}
+
+.tel335-diagram-figure figcaption {
+  margin-top: 0.65rem;
+  font-size: 0.88rem;
+  color: var(--fg-muted);
+}
+
+.tel335-zone {
+  fill: var(--callout-bg);
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.tel335-zone-label {
+  fill: var(--fg-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.tel335-svg-node {
+  cursor: pointer;
+}
+
+.tel335-svg-node rect {
+  fill: var(--bg);
+  stroke: var(--border);
+  stroke-width: 1.5;
+}
+
+.tel335-svg-node.is-active rect,
+.tel335-svg-node:focus-visible rect {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  fill: var(--callout-bg);
+}
+
+.tel335-svg-num {
+  fill: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.tel335-svg-title {
+  fill: var(--fg);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.tel335-svg-sub {
+  fill: var(--fg-muted);
+  font-size: 9.5px;
+}
+
+.tel335-svg-arrow {
+  stroke: var(--fg-muted);
+  stroke-width: 1.8;
+}
+
+.tel335-svg-arrowhead {
+  fill: var(--fg-muted);
+}
+
+.tel335-fragment-arc {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+
+.tel335-fragment-label {
+  fill: var(--accent);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.tel335-stepper-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.8rem 0;
+}
+
+.tel335-step-btn {
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--fg);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.tel335-step-btn[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.tel335-step-panel p:last-child {
+  margin-bottom: 0;
+}
+
+.tel335-details {
+  margin: 0.85rem 0;
+  padding: 0.75rem 0.95rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--callout-bg);
+}
+
+.tel335-details summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.tel335-alt-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin: 0.7rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.tel335-case-card h3 {
+  margin-top: 0;
+}
+
+.tel335-order-list {
+  list-style: none;
+  margin: 0.75rem 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.tel335-order-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.65rem 0.85rem;
+  background: var(--code-card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.tel335-order-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.tel335-order-mark {
+  font-weight: 700;
+  min-width: 1.2rem;
+  text-align: center;
+}
+
+.tel335-quiz-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin: 0.85rem 0;
+}
+
+.tel335-quiz-card {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--code-card-bg);
+}
+
+.tel335-quiz-card legend {
+  font-weight: 600;
+  padding: 0 0.25rem;
+}
+
+.tel335-quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: 0.5rem;
+}
+
+.tel335-quiz-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.tel335-quiz-feedback {
+  min-height: 1.25rem;
+  margin: 0.55rem 0 0;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.tel335-quiz-feedback.is-ok {
+  color: var(--ok, #1b6b3a);
+}
+
+.tel335-quiz-feedback.is-err {
+  color: var(--err, #9b2226);
+}
+
+.tel335-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0.9rem 0;
+}
+
 /* ==========================================================================
    Widgets interactivos del Módulo 2 (Listas)
    ========================================================================== */

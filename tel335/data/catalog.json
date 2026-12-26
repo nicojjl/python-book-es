@@ -1,0 +1,54 @@
+{
+  "course": {
+    "code": "TEL-335",
+    "title": "Desarrollo Web, APIs y Clientes Móviles",
+    "subtitle": "Piloto remoto · Recorrido de una petición web",
+    "pilot": true,
+    "status": "piloto",
+    "plannedModules": [
+      "Web y HTTP",
+      "HTML, CSS y accesibilidad",
+      "JavaScript",
+      "Node, REST y JSON",
+      "MongoDB",
+      "Android Java/XML",
+      "Clientes offline",
+      "Git y Scrum",
+      "Pruebas",
+      "Seguridad defensiva",
+      "Despliegue",
+      "Comercialización"
+    ]
+  },
+  "welcomeId": "tel335-bienvenida",
+  "modules": [
+    {
+      "id": "tel335-m01",
+      "code": "M01",
+      "title": "M01 · Web y HTTP",
+      "description": "Piloto inicial de una clase de 25 minutos sobre el recorrido completo de una petición web.",
+      "lessons": [
+        {
+          "id": "tel335-m01-l1",
+          "code": "M01 · C1",
+          "shortTitle": "C1 · De la URL a la respuesta (25 min)",
+          "rawTitle": "El recorrido de una petición web: desde la URL hasta la respuesta",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "fictionalExample": {
+            "student": "Camila Rojas (ficticia)",
+            "service": "Biblioteca Faro Norte (ficticia)",
+            "url": "https://biblio.faronorte.example:443/catalogo?q=redes&page=2#resultados",
+            "ip": "203.0.113.42",
+            "ticket": "BFN-204"
+          }
+        }
+      ]
+    }
+  ]
+}

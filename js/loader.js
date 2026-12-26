@@ -192,6 +192,7 @@
   PyBook.ensureCertamen = () => (PyBook._renderCertamenRoute && PyBook.certamenAccess && PyBook.certamenSession && PyBook.certamenGrade ? Promise.resolve() : ensureGroup("ce", ["js/certamen-access.js", "js/certamen-session.js", "js/certamen-grade.js", "js/certamen-route.js"]));
   PyBook.ensureInglesRoute = () => (PyBook._renderInglesChapter ? Promise.resolve() : ensureGroup("ir", ["js/ingles-route.js"]));
   PyBook.ensureOptimizacionRoute = () => (PyBook._renderOptimizacionRoute ? Promise.resolve() : ensureGroup("opt", ["js/eval.js", ...["math","templates","o0","o1-1","o1-2-3","o2","o3","o4","o5","o6","o7","o8","o9","o10","o11","o12","options","prep","controles","proyectos","validator","certamen","repaso","solver","minilab","variantes","metricas","visualizaciones","route"].map((s)=>`js/optimizacion-${s}.js`)]));
+  PyBook.ensureTel335Route=()=>PyBook._renderTel335Route?Promise.resolve():ensureGroup("t3",["js/tel335-route.js"]);
   PyBook.ensureBackup = () => {
     const ctrl = PyBook._ctx?.backupCtrl;
     if (ctrl) return Promise.resolve(ctrl);

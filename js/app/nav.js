@@ -295,6 +295,7 @@
     const listeningHtml = renderInglesOutline(ctx.listeningManifest, "ingles-listening");
     const speakingHtml = renderInglesOutline(ctx.speakingManifest, "ingles-speaking");
     const optHtml = PyBook._renderOptimizacionOutline ? PyBook._renderOptimizacionOutline(ctx.optCatalog) : raw("");
+    const telHtml = PyBook._renderTel335Outline ? PyBook._renderTel335Outline(ctx.tel335Catalog) : raw("");
     const inglesBody = html`
       ${renderInglesTrack("ingles-track-texto", "Inglés · Texto (A1–C2)", textoHtml.value ? textoHtml : syllabusMessage("ingles", "Todavía no hay lecciones de Texto."), { icon: "book" })}
       ${renderInglesTrack("ingles-track-listening", "Inglés · Listening (A1–C2)", listeningHtml.value ? listeningHtml : syllabusMessage("listening", "Las lecciones de Listening estarán disponibles próximamente."), { icon: "speaker" })}
@@ -305,7 +306,7 @@
 
     PyBook.setSafeHtml(
       els.nav,
-      html`<ul class="nav-list">${renderCourseRoot("course-python", "Python", sidebarIcon("python"), tracksHtml)}${renderCourseRoot("course-ingles", "Inglés", sidebarIcon("english"), inglesBody)}${renderCourseRoot("course-optimizacion", "Optimización", sidebarIcon("optimizacion"), optHtml.value ? optHtml : navMessage("Cargando temario..."))}</ul>`
+      html`<ul class="nav-list">${renderCourseRoot("course-python", "Python", sidebarIcon("python"), tracksHtml)}${renderCourseRoot("course-ingles", "Inglés", sidebarIcon("english"), inglesBody)}${renderCourseRoot("course-optimizacion", "Optimización", sidebarIcon("optimizacion"), optHtml.value ? optHtml : navMessage("Cargando temario..."))}${renderCourseRoot("course-tel335", "TEL-335", sidebarIcon("web"), telHtml.value ? telHtml : navMessage("Cargando temario..."))}</ul>`
     );
     void escapeHtml;
   }
@@ -368,11 +369,8 @@
                 ensureManifest(track).then(refreshSidebar, refreshSidebar);
               }
             }
-            if (nodeId === "course-optimizacion" && !PyBook._ctx.optCatalog) {
-              PyBook.ensureOptimizacionRoute?.().then(() => PyBook._ensureOptimizacionCatalog?.()).then(() => {
-                renderSidebar();
-                PyBook.progress.updateProgressUI();
-              });
+            for (const [nid, ck, fn] of [["course-optimizacion","optCatalog","Optimizacion"],["course-tel335","tel335Catalog","Tel335"]]) {
+              if (nodeId === nid && !ctx[ck]) PyBook[`ensure${fn}Route`]?.().then(() => PyBook[`_ensure${fn}Catalog`]?.()).then(refreshSidebar);
             }
             expandedNodes.add(nodeId);
             group.classList.add("is-expanded");

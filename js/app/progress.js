@@ -102,20 +102,22 @@
     const optLessons = ctx.optLessons || [];
     const optTotal = optLessons.length || 29;
     const optCount = optLessons.length ? optLessons.filter((l) => optDoneSet.has(l.id)).length : [...optDoneSet].filter((id) => /^opt-o\d+-\d+$/.test(id)).length;
-    const optPct = Math.round((optCount * 100) / optTotal);
     if (els.optProgressSummary) {
       els.optProgressSummary.textContent = `Optimización: ${optCount}/${optTotal}`;
-      els.optProgressBar.style.width = `${optPct}%`;
+      els.optProgressBar.style.width = `${Math.round((optCount * 100) / optTotal)}%`;
     }
-
-    const inglesMeta = englishLessons.find((l) => l.id === ctx.currentChapterId);
-    const isOptItem = typeof ctx.currentChapterId === "string" && ctx.currentChapterId.startsWith("opt-");
-    const isDone = inglesMeta
-      ? getInglesCompletedSet(inglesMeta.track).has(inglesMeta.lessonId)
-      : isOptItem
-        ? optDoneSet.has(ctx.currentChapterId)
-        : completed.has(ctx.currentChapterId);
-    els.markCompleteBtn.hidden = ["ingles-anki", "ingles-certamenes", "optimizacion-bienvenida"].includes(ctx.currentChapterId);
+    const tDone = new Set(PyBook.storage.get("pybook_tel335_progress_v1", []) || []);
+    const tSum = document.getElementById("tel335-progress-summary");
+    if (tSum) {
+      const tTot = ctx.tel335Lessons?.length || 1;
+      const tCnt = ctx.tel335Lessons?.length ? ctx.tel335Lessons.filter((l) => tDone.has(l.id)).length : +tDone.has("tel335-m01-l1");
+      tSum.textContent = `TEL-335: ${tCnt}/${tTot}`;
+      document.getElementById("tel335-progress-bar").style.width = `${Math.round((tCnt * 100) / tTot)}%`;
+    }
+    const id = ctx.currentChapterId;
+    const inglesMeta = englishLessons.find((l) => l.id === id);
+    const isDone = inglesMeta ? getInglesCompletedSet(inglesMeta.track).has(inglesMeta.lessonId) : typeof id === "string" && id.startsWith("opt-") ? optDoneSet.has(id) : typeof id === "string" && id.startsWith("tel335-") ? tDone.has(id) : completed.has(id);
+    els.markCompleteBtn.hidden = ["ingles-anki", "ingles-certamenes", "optimizacion-bienvenida", "tel335-bienvenida"].includes(id);
     els.markCompleteBtn.classList.toggle("completed", isDone);
     els.markCompleteBtn.setAttribute("aria-pressed", String(isDone));
     setCompletionLabel(els.markCompleteBtn, isDone);

@@ -67,7 +67,9 @@ export function computeSwPayload({ extraHashSalt = "" } = {}) {
   shellSet.add("optimizacion/semiplano.svg");
   shellSet.add("optimizacion/data/encargos.json");
   shellSet.add("optimizacion/data/caso-telematico.json");
-  mathAssets.push("optimizacion/semiplano.svg", "optimizacion/data/encargos.json", "optimizacion/data/caso-telematico.json");
+  shellSet.add("js/tel335-route.js");
+  shellSet.add("tel335/data/catalog.json");
+  mathAssets.push("optimizacion/semiplano.svg", "optimizacion/data/encargos.json", "optimizacion/data/caso-telematico.json", "js/tel335-route.js", "tel335/data/catalog.json");
 
   const assetHashes = manifest.assetHashes || {};
   for (const id of manifest.certamenModules || []) {
