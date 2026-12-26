@@ -33,7 +33,7 @@ test("los controles responden y los paneles animan solo composición", async ({ 
   }
 
   const github = page.getByRole("link", { name: "Repositorio en GitHub" });
-  await expect(github).toHaveAttribute("href", "https://github.com/nicojjl/python-book-es");
+  await expect(github).toHaveAttribute("href", "https://github.com/nicojjl/LibroInteractivo");
   await expect(github).toHaveCSS("transition-property", "none");
 });
 
