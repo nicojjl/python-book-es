@@ -2,14 +2,14 @@
 
 Plataforma gratuita de cursos para estudiar de forma autónoma. Elige un curso, avanza a tu ritmo y comprueba lo aprendido con actividades interactivas y retroalimentación.
 
-[Visitar LibroInteractivo](https://nicojjl.github.io/python-book-es/)
+[Visitar LibroInteractivo](https://nicojjl.github.io/LibroInteractivo/)
 
 ## Cursos disponibles
 
-- [Python 3](https://nicojjl.github.io/python-book-es/#m0-leccion-1) · Desde los fundamentos hasta proyectos y rutas de especialización, con código ejecutable en el navegador y ejercicios autocorregibles.
-- [Inglés (Texto, Listening y Speaking, A1–C2)](https://nicojjl.github.io/python-book-es/#ingles-diagnostico) · Diagnóstico adaptativo, 218 páginas de lectura graduada, 61 lecciones de Listening y 61 lecciones de Speaking con reconocimiento de voz y modos alternativos.
+- [Python 3](https://nicojjl.github.io/LibroInteractivo/#m0-leccion-1) · Desde los fundamentos hasta proyectos y rutas de especialización, con código ejecutable en el navegador y ejercicios autocorregibles.
+- [Inglés (Texto, Listening y Speaking, A1–C2)](https://nicojjl.github.io/LibroInteractivo/#ingles-diagnostico) · Diagnóstico adaptativo, 218 páginas de lectura graduada, 61 lecciones de Listening y 61 lecciones de Speaking con reconocimiento de voz y modos alternativos.
 
-- [Optimización](https://nicojjl.github.io/python-book-es/#optimizacion-bienvenida) · Preparación autónoma para INF30625 con clases, visualizaciones, controles y proyectos. Consulta la [ficha y el recorrido](docs/OPTIMIZACION_FICHA_PUBLICA.md).
+- [Optimización](https://nicojjl.github.io/LibroInteractivo/#optimizacion-bienvenida) · Preparación autónoma para INF30625 con clases, visualizaciones, controles y proyectos. Consulta la [ficha y el recorrido](docs/OPTIMIZACION_FICHA_PUBLICA.md).
 
 ## Plan de estudios de Python (26 módulos: 19 del núcleo + 4 rutas + cierre)
 
@@ -54,7 +54,7 @@ Además de lectura, el curso incluye dos pistas complementarias de **A1 a C2**:
 - **Listening (`61` páginas):** 51 lecciones de unidad, 4 repasos y 6 evaluaciones finales (versiones A y B) con diálogos multipersonaje mediante síntesis de voz (`ingles/data/listening.json`).
 - **Speaking (`61` páginas):** 51 lecciones de unidad, 4 repasos y 6 evaluaciones finales (versiones A y B) alineadas con Listening, léxico fonético de `2572` palabras, evaluación palabra por palabra con `SpeechRecognition` y modos alternativos sin reconocimiento o síntesis de voz (*Graba y compara* en memoria, autoevaluación manual y solo escucha) (`ingles/data/speaking.json`).
 
-[Entrar al curso de inglés](https://nicojjl.github.io/python-book-es/#ingles-diagnostico) · [Catálogo Texto](ingles/data/lessons.json) · [Catálogo Listening](ingles/data/listening.json) · [Catálogo Speaking](ingles/data/speaking.json) · [Ver el plan pedagógico](ingles/PEDAGOGIA.md)
+[Entrar al curso de inglés](https://nicojjl.github.io/LibroInteractivo/#ingles-diagnostico) · [Catálogo Texto](ingles/data/lessons.json) · [Catálogo Listening](ingles/data/listening.json) · [Catálogo Speaking](ingles/data/speaking.json) · [Ver el plan pedagógico](ingles/PEDAGOGIA.md)
 
 ## Funcionalidades del libro de Python
 
@@ -73,8 +73,8 @@ Además de lectura, el curso incluye dos pistas complementarias de **A1 a C2**:
 El sitio es 100 % estático (sin paso de compilación). Requiere servirse por HTTP para que el Web Worker de Pyodide cargue correctamente:
 
 ```bash
-git clone https://github.com/nicojjl/python-book-es.git
-cd python-book-es
+git clone https://github.com/nicojjl/LibroInteractivo.git
+cd LibroInteractivo
 python3 -m http.server 8000
 ```
 
