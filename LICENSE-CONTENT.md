@@ -23,4 +23,4 @@ El contenido educativo de **LibroInteractivo** —incluyendo textos de lecciones
 
 ## Cómo citar / Atribución recomendada
 
-> *LibroInteractivo*, disponible en https://nicojjl.github.io/python-book-es/, bajo licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+> *LibroInteractivo*, disponible en https://nicojjl.github.io/LibroInteractivo/, bajo licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

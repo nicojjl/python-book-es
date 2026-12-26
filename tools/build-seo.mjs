@@ -4,7 +4,7 @@ import { loadAllBookData } from "./load-book.mjs";
 import { readCertamenCatalog } from "./validate-certamenes.mjs";
 import { fileURLToPath } from "node:url";
 
-export const BASE_URL = "https://nicojjl.github.io/python-book-es/";
+export const BASE_URL = "https://nicojjl.github.io/LibroInteractivo/";
 const OG_IMAGE_URL = `${BASE_URL}assets/og-image.png`;
 const OG_IMAGE_ALT = "LibroInteractivo · Cursos para estudiar a tu ritmo";
 

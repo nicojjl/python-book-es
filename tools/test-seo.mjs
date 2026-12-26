@@ -6,7 +6,7 @@ import { readCertamenCatalog } from "./validate-certamenes.mjs";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const BASE_URL = "https://nicojjl.github.io/python-book-es/";
+const BASE_URL = "https://nicojjl.github.io/LibroInteractivo/";
 const { chapters } = loadAllBookData(ROOT);
 const certamenIds = readCertamenCatalog().map(exam => `certamen-${exam.moduleId}`);
 const chapterIds = new Set([...chapters.map(c => c.id), ...certamenIds]);
@@ -17,7 +17,7 @@ console.log("=== TESTS DE SEO, SITEMAP, CANONICALS Y JSON-LD ===");
 const indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 assert.match(indexHtml, new RegExp(`<link rel="canonical" href="${BASE_URL}"`), "index.html debe tener canonical absoluto");
 assert.match(indexHtml, /<meta property="og:site_name" content="LibroInteractivo"/, "index.html debe tener og:site_name");
-assert.match(indexHtml, /<meta property="og:image" content="https:\/\/nicojjl\.github\.io\/python-book-es\/assets\/og-image\.png"/, "index.html debe apuntar og:image a assets/og-image.png");
+assert.match(indexHtml, /<meta property="og:image" content="https:\/\/nicojjl\.github\.io\/LibroInteractivo\/assets\/og-image\.png"/, "index.html debe apuntar og:image a assets/og-image.png");
 assert.match(indexHtml, /<meta property="og:image:alt"/, "index.html debe tener og:image:alt");
 assert.match(indexHtml, /<meta name="twitter:card" content="summary_large_image"/, "index.html debe tener twitter:card");
 assert.match(indexHtml, /<noscript>/, "index.html debe incluir <noscript>");
