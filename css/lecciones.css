@@ -3796,7 +3796,19 @@ body[data-course="optimizacion"] math[display="block"] {
 .tel335-action-row {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.6rem;
   margin: 0.9rem 0;
+}
+
+.tel335-grade-input {
+  width: 4.25rem;
+  padding: 0.3rem 0.45rem;
+  margin-left: 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
 }
 

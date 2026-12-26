@@ -48,11 +48,10 @@
 
   function shuffledIndices(n) {
     if (n <= 1) return [0];
-    const arr = Array.from({ length: n }, (_, i) => i);
-    // Determinista para pruebas y consistencia entre recargas: desplaza y mezcla
-    return arr.map((_, i) => (i * 2 + 1) % n).filter((v, i, a) => a.indexOf(v) === i).concat(
-      arr.filter((v) => !arr.map((_, i) => (i * 2 + 1) % n).includes(v))
-    );
+    const order = [];
+    for (let i = 1; i < n; i += 2) order.push(i);
+    for (let i = 0; i < n; i += 2) order.push(i);
+    return order;
   }
 
   async function ensureTel335Catalog() {
@@ -61,7 +60,10 @@
     const res = await fetch("tel335/data/catalog.json");
     if (!res.ok) throw new Error(`HTTP ${res.status} al cargar tel335/data/catalog.json`);
     const catalog = await res.json();
-    if (ctx) ctx.tel335Catalog = catalog;
+    if (ctx) {
+      ctx.tel335Catalog = catalog;
+      ctx.tel335Lessons = (catalog.modules || []).flatMap((m) => m.lessons || []);
+    }
     return catalog;
   }
 
@@ -126,73 +128,82 @@
 
   function renderTel335Outline(catalog) {
     const ctx = PyBook._ctx;
-    if (!ctx) return "";
-    const { currentChapterId, expandedNodes, html, raw } = ctx;
+    if (!ctx || !catalog) return "";
+    const { expandedNodes, html, raw } = ctx;
     const doneSet = getCompletedSet();
-    const isWelcome = currentChapterId === WELCOME_ID;
+    const isWelcome = ctx.currentChapterId === WELCOME_ID;
 
-    const moduleBlocks = (catalog?.modules || []).map((mod) => {
-      const modLessons = mod.lessons || [];
-      const doneInMod = modLessons.filter((l) => doneSet.has(l.id)).length;
-      const isExpanded = expandedNodes.has(mod.id) || modLessons.some((l) => l.id === currentChapterId);
-      const lessonItems = modLessons.map((l) => {
-        const active = currentChapterId === l.id;
-        const done = doneSet.has(l.id);
+    const parts = [
+      html`
+        <li>
+          <div class="nav-row ${isWelcome ? "active" : ""}" data-chapter-row="${WELCOME_ID}">
+            <span class="nav-caret-spacer" aria-hidden="true"></span>
+            <a href="#${WELCOME_ID}" class="nav-label" data-id="${WELCOME_ID}"${raw(isWelcome ? ' aria-current="page"' : "")}>Programa y calculadora</a>
+            <span class="nav-status-icon" aria-hidden="true"></span>
+          </div>
+        </li>
+      `,
+    ];
+
+    for (const mod of catalog.modules || []) {
+      const lessons = mod.lessons || [];
+      const modExpanded = expandedNodes.has(mod.id) || lessons.some((l) => l.id === ctx.currentChapterId);
+      const modDone = lessons.length > 0 && lessons.every((l) => doneSet.has(l.id));
+      const rows = lessons.map((lesson) => {
+        const isCurrent = lesson.id === ctx.currentChapterId;
+        const mark = doneSet.has(lesson.id) ? "✓" : "";
         return html`
           <li>
-            <a href="#${l.id}" class="nav-lesson${raw(active ? " active" : "")}${raw(done ? " completed" : "")}" data-id="${l.id}"${raw(active ? ' aria-current="page"' : "")}>
-              <span class="lesson-status" aria-hidden="true">${done ? "✓" : "·"}</span>
-              <span class="lesson-title">${l.shortTitle}</span>
-            </a>
+            <div class="nav-row ${isCurrent ? "active" : ""}" data-chapter-row="${lesson.id}">
+              <span class="nav-caret-spacer" aria-hidden="true"></span>
+              <a href="#${lesson.id}" class="nav-label" data-id="${lesson.id}"${raw(isCurrent ? ' aria-current="page"' : "")}>${lesson.shortTitle}</a>
+              <span class="nav-status-icon" aria-hidden="true">${mark}</span>
+            </div>
           </li>
         `;
       });
-      return html`
-        <li class="nav-module${raw(isExpanded ? " expanded" : "")}">
-          <button type="button" class="nav-module-toggle" data-module="${mod.id}" aria-expanded="${String(isExpanded)}">
-            <span class="module-chevron" aria-hidden="true">▸</span>
-            <span class="module-title">${mod.title}</span>
-            <span class="module-badge">${doneInMod}/${modLessons.length}</span>
-          </button>
-          <ul class="nav-lessons${raw(isExpanded ? "" : " hidden")}">${lessonItems}</ul>
+      parts.push(html`
+        <li class="nav-group ${modExpanded ? "is-expanded" : ""}" data-node-id="${mod.id}">
+          <div class="nav-row is-module">
+            <button type="button" class="nav-toggle-caret" aria-expanded="${modExpanded ? "true" : "false"}" aria-controls="nav-children-${mod.id}" aria-label="Expandir o colapsar ${mod.title}">▸</button>
+            <button type="button" class="nav-module-btn" aria-expanded="${modExpanded ? "true" : "false"}" aria-controls="nav-children-${mod.id}">${mod.title}</button>
+            <span class="nav-status-icon" aria-hidden="true">${modDone ? "✓" : ""}</span>
+          </div>
+          <ul id="nav-children-${mod.id}" class="nav-list nav-children">${rows}</ul>
         </li>
-      `;
-    });
+      `);
+    }
 
-    const evals = catalog?.evaluations || [];
-    const evalsExpanded = expandedNodes.has("tel335-evals") || evals.some((e) => e.id === currentChapterId);
-    const evalItems = evals.map((e) => {
-      const active = currentChapterId === e.id;
-      const done = doneSet.has(e.id);
-      return html`
-        <li>
-          <a href="#${e.id}" class="nav-lesson${raw(active ? " active" : "")}${raw(done ? " completed" : "")}" data-id="${e.id}"${raw(active ? ' aria-current="page"' : "")}>
-            <span class="lesson-status" aria-hidden="true">${done ? "✓" : "★"}</span>
-            <span class="lesson-title">${e.shortTitle}</span>
-          </a>
+    const evals = catalog.evaluations || [];
+    if (evals.length) {
+      const evalsExpanded = expandedNodes.has("tel335-evals") || evals.some((e) => e.id === ctx.currentChapterId);
+      const evalsDone = evals.every((e) => doneSet.has(e.id));
+      const evalRows = evals.map((ev) => {
+        const isCurrent = ev.id === ctx.currentChapterId;
+        const mark = doneSet.has(ev.id) ? "✓" : "";
+        return html`
+          <li>
+            <div class="nav-row ${isCurrent ? "active" : ""}" data-chapter-row="${ev.id}">
+              <span class="nav-caret-spacer" aria-hidden="true"></span>
+              <a href="#${ev.id}" class="nav-label" data-id="${ev.id}"${raw(isCurrent ? ' aria-current="page"' : "")}>${ev.shortTitle}</a>
+              <span class="nav-status-icon" aria-hidden="true">${mark}</span>
+            </div>
+          </li>
+        `;
+      });
+      parts.push(html`
+        <li class="nav-group ${evalsExpanded ? "is-expanded" : ""}" data-node-id="tel335-evals">
+          <div class="nav-row is-module">
+            <button type="button" class="nav-toggle-caret" aria-expanded="${evalsExpanded ? "true" : "false"}" aria-controls="nav-children-tel335-evals" aria-label="Expandir o colapsar Certámenes y Proyecto">▸</button>
+            <button type="button" class="nav-module-btn" aria-expanded="${evalsExpanded ? "true" : "false"}" aria-controls="nav-children-tel335-evals">Certámenes y Proyecto</button>
+            <span class="nav-status-icon" aria-hidden="true">${evalsDone ? "✓" : ""}</span>
+          </div>
+          <ul id="nav-children-tel335-evals" class="nav-list nav-children">${evalRows}</ul>
         </li>
-      `;
-    });
+      `);
+    }
 
-    return html`
-      <ul class="nav-module-list">
-        <li>
-          <a href="#${WELCOME_ID}" class="nav-lesson${raw(isWelcome ? " active" : "")}" data-id="${WELCOME_ID}"${raw(isWelcome ? ' aria-current="page"' : "")}>
-            <span class="lesson-status" aria-hidden="true">●</span>
-            <span class="lesson-title">Programa y calculadora</span>
-          </a>
-        </li>
-        ${moduleBlocks}
-        <li class="nav-module${raw(evalsExpanded ? " expanded" : "")}">
-          <button type="button" class="nav-module-toggle" data-module="tel335-evals" aria-expanded="${String(evalsExpanded)}">
-            <span class="module-chevron" aria-hidden="true">▸</span>
-            <span class="module-title">Certámenes y Proyecto</span>
-            <span class="module-badge">${evals.length}</span>
-          </button>
-          <ul class="nav-lessons${raw(evalsExpanded ? "" : " hidden")}">${evalItems}</ul>
-        </li>
-      </ul>
-    `;
+    return html`${parts}`;
   }
 
   function renderWelcome(catalog) {
@@ -203,14 +214,31 @@
     const totalLessons = (catalog.modules || []).reduce((acc, m) => acc + (m.lessons?.length || 0), 0);
     const doneLessons = (catalog.modules || []).flatMap((m) => m.lessons || []).filter((l) => doneSet.has(l.id)).length;
 
-    const cards = (catalog.modules || []).map((mod) => {
+    const moduleCards = (catalog.modules || []).map((mod, idx) => {
       const done = (mod.lessons || []).filter((l) => doneSet.has(l.id)).length;
-      const firstId = mod.lessons?.[0]?.id || WELCOME_ID;
+      const items = (mod.lessons || []).map((lesson) => {
+        const isDone = doneSet.has(lesson.id);
+        return html`
+          <li class="opt-syllabus-item ${isDone ? "is-done" : ""}">
+            <a href="#${lesson.id}" class="opt-syllabus-link">
+              <span class="opt-syllabus-code">${lesson.code}</span>
+              <span class="opt-syllabus-title">${lesson.rawTitle} (${lesson.durationMinutes} min)</span>
+              <span class="opt-syllabus-status" aria-label="${isDone ? "Completada" : "Pendiente"}">${isDone ? "✓" : "→"}</span>
+            </a>
+          </li>
+        `;
+      });
       return html`
-        <article class="callout">
-          <div class="callout-title"><a href="#${firstId}">${mod.title}</a> · ${done}/${mod.lessons.length}</div>
-          <p>${mod.description}</p>
-        </article>
+        <details class="opt-module-card"${PyBook.raw(idx < 2 ? " open" : "")}>
+          <summary class="opt-module-summary">
+            <span class="opt-module-summary-main">
+              <span class="opt-module-title">${mod.title}</span>
+              <span class="opt-module-meta">${mod.description}</span>
+            </span>
+            <span class="opt-badge opt-badge-official">${done}/${mod.lessons.length}</span>
+          </summary>
+          <ul class="opt-syllabus-list">${items}</ul>
+        </details>
       `;
     });
 
@@ -225,46 +253,50 @@
     PyBook.setSafeHtml(
       els.article,
       html`
-        <div class="tel335-lesson">
-          <header class="lesson-header">
-            <span class="module-badge">TEL-335 · Curso completo</span>
+        <section class="opt-welcome tel335-welcome">
+          <header class="opt-hero">
+            <p class="opt-eyebrow">${catalog.course.code} · Curso completo</p>
             <h1>${catalog.course.title}</h1>
-            <p>${catalog.course.subtitle}</p>
-            <p class="tel335-meta">
-              <span>${catalog.course.syllabusRef}</span> ·
-              <span>Progreso: <strong>${doneLessons}/${totalLessons} clases</strong></span> ·
-              <span>Duración planificada: <strong>${catalog.course.totalMinutes} min</strong> (5 + 8 + 7 + 5 min por clase)</span>
-            </p>
-            <div class="tel335-action-row">
+            <p class="opt-lead">${catalog.course.subtitle}</p>
+            <div class="opt-stats-row">
+              <span class="opt-stat-chip"><strong>Módulos:</strong> ${catalog.modules.length}</span>
+              <span class="opt-stat-chip"><strong>Clases:</strong> ${totalLessons} (${catalog.course.totalMinutes} min)</span>
+              <span class="opt-stat-chip"><strong>Progreso:</strong> ${doneLessons}/${totalLessons}</span>
+            </div>
+            <p class="tel335-data-note">${catalog.course.syllabusRef}</p>
+            <div class="opt-hero-actions">
               <a href="#tel335-m01-l1" class="code-btn opt-primary-btn">Comenzar M01 · C1</a>
-              <a href="#tel335-m02-l4" class="code-btn">Ir al piloto (petición web)</a>
-              <a href="#tel335-proyecto" class="code-btn">Ver Proyecto (40%)</a>
+              <a href="#tel335-m02-l4" class="code-btn">Petición web (7 pasos)</a>
+              <a href="#tel335-m08-l4" class="code-btn">Reintentos e idempotencia</a>
+              <a href="#tel335-proyecto" class="code-btn">Proyecto (40%)</a>
             </div>
           </header>
 
-          <section class="callout">
-            <div class="callout-title">Evaluación y calculadora de Promedio Semestral (UTFSM)</div>
+          <section class="callout" aria-labelledby="tel335-eval-heading">
+            <h2 id="tel335-eval-heading">Evaluación y calculadora de Promedio Semestral (UTFSM)</h2>
             <p>Fórmula oficial: <code>PS = C1×0,10 + C2×0,15 + C3×0,20 + T×0,15 + P×0,40</code>. Requisito adicional: promedio de certámenes &gt; 55 y PS ≥ 55.</p>
-            <table class="tel335-table">
-              <thead><tr><th scope="col">Instrumento</th><th scope="col">Peso</th><th scope="col">Alcance</th></tr></thead>
-              <tbody>${evalRows}</tbody>
-            </table>
-            <div class="tel335-action-row" style="margin-top:0.75rem;flex-wrap:wrap;gap:0.5rem;">
-              <label>C1 <input id="tel335-g-c1" type="number" min="0" max="100" value="65" style="width:4rem;" /></label>
-              <label>C2 <input id="tel335-g-c2" type="number" min="0" max="100" value="65" style="width:4rem;" /></label>
-              <label>C3 <input id="tel335-g-c3" type="number" min="0" max="100" value="65" style="width:4rem;" /></label>
-              <label>Talleres <input id="tel335-g-t" type="number" min="0" max="100" value="75" style="width:4rem;" /></label>
-              <label>Proyecto <input id="tel335-g-p" type="number" min="0" max="100" value="75" style="width:4rem;" /></label>
-              <button type="button" id="tel335-g-calc" class="code-btn">Calcular PS</button>
+            <div class="tel335-table-wrap">
+              <table class="tel335-table">
+                <thead><tr><th scope="col">Instrumento</th><th scope="col">Peso</th><th scope="col">Alcance</th></tr></thead>
+                <tbody>${evalRows}</tbody>
+              </table>
+            </div>
+            <div class="tel335-action-row">
+              <label>C1 <input id="tel335-g-c1" type="number" min="0" max="100" value="65" class="tel335-grade-input" /></label>
+              <label>C2 <input id="tel335-g-c2" type="number" min="0" max="100" value="65" class="tel335-grade-input" /></label>
+              <label>C3 <input id="tel335-g-c3" type="number" min="0" max="100" value="65" class="tel335-grade-input" /></label>
+              <label>Talleres <input id="tel335-g-t" type="number" min="0" max="100" value="75" class="tel335-grade-input" /></label>
+              <label>Proyecto <input id="tel335-g-p" type="number" min="0" max="100" value="75" class="tel335-grade-input" /></label>
+              <button type="button" id="tel335-g-calc" class="code-btn opt-primary-btn">Calcular PS</button>
             </div>
             <p id="tel335-g-out" class="tel335-quiz-feedback" role="status" aria-live="polite"></p>
           </section>
 
-          <section>
-            <h2>Mapa de los 14 módulos (56 clases)</h2>
-            ${cards}
+          <section aria-labelledby="tel335-mapa-heading">
+            <h2 id="tel335-mapa-heading">Mapa de los 14 módulos (56 clases)</h2>
+            <div class="opt-syllabus-grid">${moduleCards}</div>
           </section>
-        </div>
+        </section>
       `
     );
 
@@ -290,32 +322,41 @@
     const { html, raw } = PyBook;
     const steps = diagram.steps || [];
     const n = Math.max(1, steps.length);
-    const boxW = n <= 5 ? 140 : 104;
+    const boxW = n <= 5 ? 132 : 106;
     const gap = n <= 5 ? 24 : 18;
     const totalW = n * boxW + (n - 1) * gap + 40;
     const nodes = steps.map((s, idx) => {
       const x = 20 + idx * (boxW + gap);
+      const ax1 = x + boxW + 2;
+      const ax2 = x + boxW + gap - 4;
       const arrow = idx < n - 1
-        ? html`<line x1="${x + boxW + 2}" y1="68" x2="${x + boxW + gap - 4}" y2="68" stroke="currentColor" stroke-width="2" />`
+        ? html`
+            <line x1="${ax1}" y1="68" x2="${ax2}" y2="68" class="tel335-svg-arrow" />
+            <polygon points="${ax2 - 4},63 ${ax2 + 2},68 ${ax2 - 4},73" class="tel335-svg-arrowhead" />
+          `
         : "";
       return html`
         <g class="tel335-svg-node${raw(idx === 0 ? " is-active" : "")}" data-step="${s.num}" role="button" tabindex="0" aria-label="Paso ${s.num}: ${s.title}">
-          <rect x="${x}" y="30" width="${boxW}" height="76" rx="10" fill="var(--bg-surface, #fff)" stroke="var(--accent, #b8561c)" stroke-width="2" />
-          <text x="${x + boxW / 2}" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Paso ${s.num}</text>
-          <text x="${x + boxW / 2}" y="80" text-anchor="middle" font-size="12" fill="currentColor">${s.short}</text>
+          <rect x="${x}" y="28" width="${boxW}" height="80" rx="10" />
+          <text x="${x + boxW / 2}" y="54" text-anchor="middle" class="tel335-svg-num">PASO ${s.num}</text>
+          <text x="${x + boxW / 2}" y="76" text-anchor="middle" class="tel335-svg-title">${s.short}</text>
+          <text x="${x + boxW / 2}" y="95" text-anchor="middle" class="tel335-svg-sub">${s.layer.length > 16 ? s.layer.slice(0, 15) + "…" : s.layer}</text>
         </g>
         ${arrow}
       `;
     });
 
     return html`
-      <div class="tel335-svg-wrap" style="overflow-x:auto;">
-        <svg viewBox="0 0 ${totalW} 136" width="100%" style="max-width:${totalW}px;height:auto;display:block;" role="img" aria-labelledby="tel335-svg-title tel335-svg-desc">
-          <title id="tel335-svg-title">${diagram.title}</title>
-          <desc id="tel335-svg-desc">${diagram.desc}</desc>
-          ${nodes}
-        </svg>
-      </div>
+      <figure class="tel335-diagram-figure">
+        <div class="tel335-diagram-scroll">
+          <svg class="tel335-diagram-svg" viewBox="0 0 ${totalW} 136" role="img" aria-labelledby="tel335-svg-title tel335-svg-desc">
+            <title id="tel335-svg-title">${diagram.title}</title>
+            <desc id="tel335-svg-desc">${diagram.desc}</desc>
+            ${nodes}
+          </svg>
+        </div>
+        <figcaption>${diagram.title} — ${diagram.desc} Selecciona un nodo o botón para inspeccionar cada paso.</figcaption>
+      </figure>
     `;
   }
 
@@ -329,7 +370,7 @@
     const done = getCompletedSet().has(lesson.id);
 
     const stepBtns = steps.map((s) => html`
-      <button type="button" class="code-btn tel335-step-btn" data-step-select="${s.num}" aria-pressed="${String(s.num === 1)}">${s.num}. ${s.short}</button>
+      <button type="button" class="tel335-step-btn" data-step-select="${s.num}" aria-pressed="${String(s.num === 1)}">${s.num}. ${s.short}</button>
     `);
 
     const altList = steps.map((s) => html`
@@ -348,15 +389,15 @@
 
     const quizBlocks = (lesson.practice.quiz || []).map((q) => {
       const opts = q.options.map((o) => html`
-        <label class="tel335-quiz-option" style="display:block;margin:0.35rem 0;">
+        <label class="tel335-quiz-option">
           <input type="radio" name="tel335-${lesson.id}-${q.id}" value="${o.id}" data-quiz-id="${q.id}"${raw(state.answers[q.id] === o.id ? " checked" : "")} />
           <span>${o.text}</span>
         </label>
       `);
       return html`
-        <fieldset class="tel335-quiz-item" style="margin:0.75rem 0;padding:0.75rem;border:1px solid var(--border,#ccc);border-radius:8px;">
-          <legend><strong>${q.prompt}</strong></legend>
-          ${opts}
+        <fieldset class="tel335-quiz-card">
+          <legend>${q.prompt}</legend>
+          <div class="tel335-quiz-options">${opts}</div>
           <p id="tel335-fb-${q.id}" class="tel335-quiz-feedback" role="status" aria-live="polite"></p>
         </fieldset>
       `;
@@ -368,18 +409,18 @@
       els.article,
       html`
         <div class="tel335-lesson">
-          <header class="lesson-header">
-            <span class="module-badge">${mod.title} · ${lesson.code}</span>
+          <header class="opt-hero">
+            <p class="opt-eyebrow">${mod.title} · ${lesson.code}</p>
             <h1>${lesson.rawTitle}</h1>
-            <p>${lesson.summary}</p>
-            <p class="tel335-meta">
-              <span><strong>${lesson.durationMinutes} min:</strong></span>
-              <span>Planteamiento ${ts.planteamiento} min</span> ·
-              <span>Diagrama ${ts.explicacionVisual} min</span> ·
-              <span>Análisis ${ts.analisisCaso} min</span> ·
-              <span>Práctica ${ts.practica} min</span> ·
-              <span>Ticket: <code>${lesson.problem.ticket}</code></span>
-            </p>
+            <p class="opt-lead">${lesson.summary}</p>
+            <div class="opt-stats-row">
+              <span class="opt-stat-chip"><strong>Total:</strong> ${lesson.durationMinutes} min</span>
+              <span class="opt-stat-chip">Planteamiento ${ts.planteamiento} min</span>
+              <span class="opt-stat-chip">Diagrama ${ts.explicacionVisual} min</span>
+              <span class="opt-stat-chip">Análisis ${ts.analisisCaso} min</span>
+              <span class="opt-stat-chip">Práctica ${ts.practica} min</span>
+              <span class="opt-stat-chip">Ticket: <code>${lesson.problem.ticket}</code></span>
+            </div>
           </header>
 
           <section class="callout">
@@ -389,23 +430,24 @@
 
           <section>
             <h2>2 · Explicación visual interactiva (${ts.explicacionVisual} min)</h2>
-            <p>${lesson.diagram.title} — ${lesson.diagram.desc}</p>
             ${buildDiagramSvg(lesson.diagram)}
-            <div class="tel335-action-row" style="flex-wrap:wrap;gap:0.4rem;margin:0.5rem 0;">${stepBtns}</div>
-            <div id="tel335-step-panel" class="callout" role="status" aria-live="polite"></div>
-            <details style="margin-top:0.5rem;">
-              <summary><strong>Alternativa textual equivalente al diagrama (${steps.length} pasos)</strong></summary>
-              <ol>${altList}</ol>
+            <div class="tel335-stepper-controls">${stepBtns}</div>
+            <div id="tel335-step-panel" class="callout tel335-step-panel" role="status" aria-live="polite"></div>
+            <details class="tel335-details">
+              <summary>Alternativa textual equivalente al diagrama (${steps.length} pasos)</summary>
+              <ol class="tel335-alt-list">${altList}</ol>
             </details>
           </section>
 
           <section>
             <h2>3 · Comparativa y ejemplo (${ts.analisisCaso} min)</h2>
             <h3>${lesson.analysis.title}</h3>
-            <table class="tel335-table">
-              <thead><tr>${ths}</tr></thead>
-              <tbody>${trs}</tbody>
-            </table>
+            <div class="tel335-table-wrap">
+              <table class="tel335-table">
+                <thead><tr>${ths}</tr></thead>
+                <tbody>${trs}</tbody>
+              </table>
+            </div>
             ${snippetBlock}
           </section>
 
@@ -534,8 +576,8 @@
             <span class="tel335-order-label"><strong>${pos + 1}.</strong> ${label}</span>
             <span class="tel335-order-actions">
               <span class="tel335-order-mark" aria-hidden="true">${mark}</span>
-              <button type="button" class="code-btn" data-move-dir="-1" data-move-idx="${pos}" aria-label="Subir paso ${pos + 1}"${PyBook.raw(pos === 0 ? " disabled" : "")}>Subir</button>
-              <button type="button" class="code-btn" data-move-dir="1" data-move-idx="${pos}" aria-label="Bajar paso ${pos + 1}"${PyBook.raw(pos === state.order.length - 1 ? " disabled" : "")}>Bajar</button>
+              <button type="button" class="code-btn" data-move-dir="-1" data-move-idx="${pos}" aria-label="Subir paso ${pos + 1}: ${label}"${PyBook.raw(pos === 0 ? " disabled" : "")}>Subir</button>
+              <button type="button" class="code-btn" data-move-dir="1" data-move-idx="${pos}" aria-label="Bajar paso ${pos + 1}: ${label}"${PyBook.raw(pos === state.order.length - 1 ? " disabled" : "")}>Bajar</button>
             </span>
           </li>
         `;
@@ -555,6 +597,8 @@
           renderOrderList();
           renderOrderFeedback();
           updateSummary();
+          const refocused = orderListEl.querySelector(`button[data-move-dir="${dir}"][data-move-idx="${target}"]`);
+          refocused?.focus();
         });
       });
     };
@@ -618,7 +662,7 @@
       <article class="callout">
         <div class="callout-title">${t.title}</div>
         <p>${t.prompt}</p>
-        <details>
+        <details class="tel335-details">
           <summary>Pauta de corrección y ejemplo de respuesta parcial</summary>
           <p><strong>Criterio completo:</strong> ${t.rubric}</p>
           <p><em>${t.partialExample}</em></p>
@@ -630,10 +674,10 @@
       els.article,
       html`
         <div class="tel335-lesson">
-          <header class="lesson-header">
-            <span class="module-badge">TEL-335 · ${ev.code} (${ev.weightPercent}%)</span>
+          <header class="opt-hero">
+            <p class="opt-eyebrow">TEL-335 · ${ev.code} (${ev.weightPercent}%)</p>
             <h1>${ev.rawTitle}</h1>
-            <p>${ev.scope}</p>
+            <p class="opt-lead">${ev.scope}</p>
           </header>
           <section class="callout">
             <div class="callout-title">${ev.caseTitle}</div>

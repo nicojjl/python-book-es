@@ -141,11 +141,17 @@ sb.PyBook.progress = { updateProgressUI() {} };
 sb.PyBook.announce = () => {};
 vm.runInNewContext(read("js/tel335-route.js"), sb, { filename: "js/tel335-route.js" });
 
-// Bienvenida
+// Bienvenida y outline lateral compatible con nav.js
 await sb.PyBook._renderTel335Route("tel335-bienvenida", 1);
 assert.match(article.innerHTML, /Diseño de Aplicaciones Web y Móviles/);
 assert.match(article.innerHTML, /PS = C1×0,10/);
+assert.equal(sb.PyBook._ctx.tel335Lessons.length, 56, "ctx.tel335Lessons debe contener las 56 clases para progress.js");
 assert.equal(byId.get("tel335-progress-summary").textContent, "TEL-335: 0/56");
+const outline = String(sb.PyBook._renderTel335Outline(catalog));
+assert.ok(!outline.trimStart().startsWith("<ul"), "renderTel335Outline debe devolver <li> directos para nav.js");
+assert.match(outline, /class="nav-group[^"]*" data-node-id="tel335-m01"/);
+assert.match(outline, /class="nav-group[^"]*" data-node-id="tel335-evals"/);
+assert.match(outline, /class="nav-module-btn"/);
 
 // Todas las 56 clases
 for (const lid of allLessonIds) {
