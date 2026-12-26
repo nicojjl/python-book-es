@@ -3,126 +3,1118 @@
     {
       "id": "tel335-certamen-1",
       "code": "C1 · 10%",
-      "shortTitle": "Certamen 1 · M01–M04 (10%)",
-      "rawTitle": "Certamen 1 · Fundamentos, Web, UX y JavaScript",
+      "kind": "exam",
+      "duracionMin": 90,
+      "totalPoints": 100,
       "weightPercent": 10,
-      "scope": "Módulos 01–04 (16 clases)",
-      "caseTitle": "Caso nuevo · Clínica Dental Costa Verde (.example)",
-      "caseBrief": "Un centro dental local quiere reemplazar reservas por teléfono. El prototipo web funciona en escritorio, pero falla en móviles de 390 px, devuelve 200 OK cuando el horario está ocupado y su formulario usa <div onclick> sin labels ni verificación de res.ok.",
-      "tasks": [
+      "shortTitle": "Certamen 1 · M01–M04 (90 min · 10%)",
+      "rawTitle": "Certamen 1 · Fundamentos, Web, UX y JavaScript",
+      "scope": "Módulos 01–04 (16 clases) · 90 minutos · Formas A y B · 3 intentos",
+      "timeBreakdown": [
         {
-          "id": "t1",
-          "title": "1. Requisitos y alcance MVP (25%)",
-          "prompt": "Redacta 2 criterios de aceptación verificables (Dado/Cuando/Entonces) y justifica 2 funcionalidades que dejarías fuera del MVP.",
-          "rubric": "Nivel completo: 2 criterios con precondición, acción y código/resultado observable + 2 exclusiones justificadas por tiempo/riesgo.",
-          "partialExample": "Respuesta parcial (12/25): «Debe permitir reservar rápido y evitar errores». Falta condición concreta y resultado medible."
+          "apartado": "Parte I · Selección con evidencia (4 ítems)",
+          "minutos": 25,
+          "puntaje": 40
         },
         {
-          "id": "t2",
-          "title": "2. Diagnóstico web y HTTP (25%)",
-          "prompt": "Interpreta un fallo NXDOMAIN vs. certificado TLS vencido vs. 404 Not Found y corrige la respuesta 200 OK ante horario ocupado.",
-          "rubric": "Nivel completo: ubica exactamente la capa que falló en cada caso y propone 409 Conflict con cuerpo JSON estructurado.",
-          "partialExample": "Respuesta parcial (13/25): identifica 404 pero asume que NXDOMAIN también llegó al servidor HTTP."
-        },
-        {
-          "id": "t3",
-          "title": "3. Frontend, accesibilidad y arte multimedial (25%)",
-          "prompt": "Propón 3 correcciones concretas al formulario HTML/CSS/SVG para cumplir navegación por teclado, móvil 390 px y bajo peso de descarga.",
-          "rubric": "Nivel completo: <label for>, <button type=\"submit\">, :focus-visible, Grid fluido, SVG accesible (<title>/<desc>).",
-          "partialExample": "Respuesta parcial (14/25): menciona «hacerlo responsive» sin indicar medidas, etiquetas ni accesibilidad por teclado."
-        },
-        {
-          "id": "t4",
-          "title": "4. JavaScript seguro y fetch (25%)",
-          "prompt": "Corrige el uso de innerHTML con datos de usuario y el manejo de fetch() sin revisar res.ok, indicando qué prueba mínima exigirías.",
-          "rubric": "Nivel completo: textContent/escape contra XSS, verificación if (!res.ok), estado error con Reintentar y prueba con payload XSS + 500 simulado.",
-          "partialExample": "Respuesta parcial (15/25): agrega try/catch pero omite comprobar res.ok ante códigos 4xx/5xx."
+          "apartado": "Parte II · Desarrollo con rúbrica (3 casos)",
+          "minutos": 65,
+          "puntaje": 60
         }
-      ]
+      ],
+      "versions": {
+        "A": {
+          "label": "Forma A",
+          "caseTitle": "Caso Forma A · Clínica Dental Costa Verde (.example)",
+          "caseBrief": "Un centro dental local reemplaza reservas telefónicas por una web en reservas.costaverde.example. En producción: (1) el formulario usa <div onclick> sin labels; (2) cuando un bloque ya está ocupado la API devuelve HTTP 200 OK con {\"error\":\"ocupado\"}; (3) en móviles de 390 px la tabla genera scroll horizontal; (4) el cliente llama a fetch('/api/slots') y hace res.json() sin comprobar res.ok, insertando nombres con innerHTML.",
+          "mcQuestions": [
+            {
+              "id": "c1a-q1",
+              "prompt": "1. Un paciente intenta abrir https://reservas.costaverde.example/agendar#confirmacion y el resolver DNS devuelve NXDOMAIN. ¿Qué ocurrió?",
+              "points": 10,
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Falló el paso DNS antes de abrir TCP o enviar HTTP; el servidor nunca recibió la petición.",
+                  "ok": true,
+                  "fb": "Correcto. Sin IP no se inicia TCP, TLS ni HTTP."
+                },
+                {
+                  "id": "b",
+                  "text": "El servidor devolvió 404 porque #confirmacion no existe.",
+                  "ok": false,
+                  "fb": "Incorrecto. El fragmento #confirmacion ni siquiera viaja al servidor y NXDOMAIN ocurre en DNS."
+                },
+                {
+                  "id": "c",
+                  "text": "El certificado TLS venció y detuvo el formulario.",
+                  "ok": false,
+                  "fb": "Incorrecto. TLS ocurre después de DNS y TCP."
+                },
+                {
+                  "id": "d",
+                  "text": "Falló CSS Grid en 390 px.",
+                  "ok": false,
+                  "fb": "Incorrecto. Es un error de resolución de nombres."
+                }
+              ]
+            },
+            {
+              "id": "c1a-q2",
+              "prompt": "2. ¿Qué código HTTP debe devolver POST /api/appointments cuando el bloque solicitado ya está ocupado?",
+              "points": 10,
+              "options": [
+                {
+                  "id": "a",
+                  "text": "200 OK con campo error en JSON.",
+                  "ok": false,
+                  "fb": "Incorrecto. Engaña a clientes y monitores."
+                },
+                {
+                  "id": "b",
+                  "text": "409 Conflict con código y mensaje JSON estructurado.",
+                  "ok": true,
+                  "fb": "Correcto. Expresa conflicto con el estado actual del recurso."
+                },
+                {
+                  "id": "c",
+                  "text": "302 Found hacia la portada.",
+                  "ok": false,
+                  "fb": "Incorrecto. No es una redirección."
+                },
+                {
+                  "id": "d",
+                  "text": "500 Internal Server Error.",
+                  "ok": false,
+                  "fb": "Incorrecto. Es un conflicto de negocio esperado, no una caída."
+                }
+              ]
+            },
+            {
+              "id": "c1a-q3",
+              "prompt": "3. Un paciente escribe <img src=x onerror=alert(1)> en el campo Nombre y se ejecuta script en recepción. ¿Qué corrección lo bloquea en el cliente?",
+              "points": 10,
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Ocultar el campo con CSS en móvil.",
+                  "ok": false,
+                  "fb": "Incorrecto. No evita inyección HTML."
+                },
+                {
+                  "id": "b",
+                  "text": "Usar textContent (o escaping estricto) en lugar de innerHTML directo.",
+                  "ok": true,
+                  "fb": "Correcto. Impide que el navegador interprete datos de usuario como HTML ejecutable."
+                },
+                {
+                  "id": "c",
+                  "text": "Cambiar POST por GET.",
+                  "ok": false,
+                  "fb": "Incorrecto. Empeora el diseño HTTP y no frena XSS."
+                },
+                {
+                  "id": "d",
+                  "text": "Eliminar el atributo name del input.",
+                  "ok": false,
+                  "fb": "Incorrecto. No evita XSS."
+                }
+              ]
+            },
+            {
+              "id": "c1a-q4",
+              "prompt": "4. Si /api/slots responde HTTP 500, ¿qué hace await fetch('/api/slots')?",
+              "points": 10,
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Rechaza automáticamente la promesa y entra al bloque catch.",
+                  "ok": false,
+                  "fb": "Incorrecto. fetch solo rechaza por fallos de red o aborto."
+                },
+                {
+                  "id": "b",
+                  "text": "Resuelve la promesa con res.ok === false; debe validarse explícitamente antes de parsear.",
+                  "ok": true,
+                  "fb": "Correcto. Siempre verifica if (!res.ok) throw ..."
+                },
+                {
+                  "id": "c",
+                  "text": "Reintenta tres veces por defecto.",
+                  "ok": false,
+                  "fb": "Incorrecto. fetch no reintenta automáticamente."
+                },
+                {
+                  "id": "d",
+                  "text": "Convierte el 500 en arreglo vacío [].",
+                  "ok": false,
+                  "fb": "Incorrecto. No transforma respuestas."
+                }
+              ]
+            }
+          ],
+          "devTasks": [
+            {
+              "id": "c1a-d1",
+              "title": "Desarrollo 1 · Requisitos y alcance MVP (20 pts)",
+              "points": 20,
+              "prompt": "Redacta 2 criterios de aceptación verificables (Dado/Cuando/Entonces) para agendar y evitar dobles reservas en la clínica, y justifica 2 funcionalidades que dejarías fuera del MVP inicial.",
+              "rubric": "Completo (20/20): 2 escenarios Dado/Cuando/Entonces con precondición, acción y resultado observable (ej. 201 y 409) + 2 exclusiones concretas justificadas por plazo/riesgo.",
+              "partialExample": "Parcial (10/20): «El sistema debe ser rápido y evitar errores». Carece de condición verificable y resultado observable.",
+              "minKeywords": [
+                "dado",
+                "cuando",
+                "entonces",
+                "409"
+              ]
+            },
+            {
+              "id": "c1a-d2",
+              "title": "Desarrollo 2 · Accesibilidad, responsive y arte multimedial (20 pts)",
+              "points": 20,
+              "prompt": "Propón al menos 4 mejoras concretas al formulario HTML/CSS/SVG de reservas.costaverde.example para garantizar navegación por teclado, viewport de 390 px sin scroll horizontal y bajo peso de descarga.",
+              "rubric": "Completo (20/20): <label for>, <button type=\"submit\">, :focus-visible, Grid fluido/max-width (sin ancho fijo), SVG con <title>/<desc> y contraste >= 4.5:1.",
+              "partialExample": "Parcial (11/20): «Hacerlo más bonito y responsive». Omite etiquetas HTML semánticas, teclado y peso multimedial.",
+              "minKeywords": [
+                "label",
+                "button",
+                "grid",
+                "svg"
+              ]
+            },
+            {
+              "id": "c1a-d3",
+              "title": "Desarrollo 3 · JavaScript seguro, fetch y prueba mínima (20 pts)",
+              "points": 20,
+              "prompt": "Explica cómo corregirías el manejo de fetch('/api/slots') y el renderizado del nombre de paciente, e indica 2 pruebas verificables antes de aceptar la entrega.",
+              "rubric": "Completo (20/20): comprobar res.ok, estados loading/error/empty con botón Reintentar, textContent/escape contra XSS y 2 pruebas (payload XSS que no se ejecuta + HTTP 500 simulado).",
+              "partialExample": "Parcial (12/20): agrega try/catch pero olvida res.ok o no define pruebas concretas.",
+              "minKeywords": [
+                "res.ok",
+                "textcontent",
+                "xss",
+                "500"
+              ]
+            }
+          ]
+        },
+        "B": {
+          "label": "Forma B",
+          "caseTitle": "Caso Forma B · Veterinaria Bahía Sur (.example)",
+          "caseBrief": "Una clínica veterinaria publica agenda.bahiasur.example. Reportan tres incidencias: (1) al cambiar de servidor, la mitad de clientes sigue entrando a la IP antigua; (2) el formulario usa solo placeholder en lugar de <label> y quita outline con outline:none; (3) el filtro de mascotas muta el arreglo original con .splice() y al limpiar la búsqueda desaparecen los resultados.",
+          "mcQuestions": [
+            {
+              "id": "c1b-q1",
+              "prompt": "1. ¿Por qué la mitad de usuarios sigue viendo la IP antigua tras migrar agenda.bahiasur.example?",
+              "points": 10,
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Sus cachés DNS conservan el registro anterior hasta que expire el TTL.",
+                  "ok": true,
+                  "fb": "Correcto. Reducir TTL antes de migrar acelera la propagación."
+                },
+                {
+                  "id": "b",
+                  "text": "Porque HTTP/1.1 prohíbe cambiar de servidor.",
+                  "ok": false,
+                  "fb": "Incorrecto. Es un comportamiento normal de DNS."
+                },
+                {
+                  "id": "c",
+                  "text": "Porque los archivos CSS almacenan la IP.",
+                  "ok": false,
+                  "fb": "Incorrecto. CSS no guarda DNS."
+                },
+                {
+                  "id": "d",
+                  "text": "Porque JSON no soporta IPv4.",
+                  "ok": false,
+                  "fb": "Incorrecto. No está relacionado."
+                }
+              ]
+            },
+            {
+              "id": "c1b-q2",
+              "prompt": "2. ¿Qué riesgo provoca poner outline: none sin un reemplazo :focus-visible?",
+              "points": 10,
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Quien navega con teclado no sabe qué botón o campo tiene el foco.",
+                  "ok": true,
+                  "fb": "Correcto. Rompe la operabilidad WCAG 2.2 AA."
+                },
+                {
+                  "id": "b",
+                  "text": "Desactiva HTTPS en el sitio.",
+                  "ok": false,
+                  "fb": "Incorrecto. Es un problema de accesibilidad."
+                },
+                {
+                  "id": "c",
+                  "text": "Duplica las reservas en el servidor.",
+                  "ok": false,
+                  "fb": "Incorrecto. No afecta el backend."
+                },
+                {
+                  "id": "d",
+                  "text": "Impide leer JSON.",
+                  "ok": false,
+                  "fb": "Incorrecto. No está relacionado."
+                }
+              ]
+            },
+            {
+              "id": "c1b-q3",
+              "prompt": "3. ¿Qué método de arreglo debe reemplazar a .splice() para filtrar sin destruir la lista maestra?",
+              "points": 10,
+              "options": [
+                {
+                  "id": "a",
+                  "text": ".filter(), que devuelve un arreglo nuevo sin mutar el original.",
+                  "ok": true,
+                  "fb": "Correcto. Mantiene intacta la fuente de verdad."
+                },
+                {
+                  "id": "b",
+                  "text": ".pop(), porque borra menos elementos.",
+                  "ok": false,
+                  "fb": "Incorrecto. .pop() también muta el arreglo."
+                },
+                {
+                  "id": "c",
+                  "text": ".reverse() antes de renderizar.",
+                  "ok": false,
+                  "fb": "Incorrecto. .reverse() muta en sitio y no filtra."
+                },
+                {
+                  "id": "d",
+                  "text": ".shift(), que elimina el primero.",
+                  "ok": false,
+                  "fb": "Incorrecto. .shift() muta el arreglo."
+                }
+              ]
+            },
+            {
+              "id": "c1b-q4",
+              "prompt": "4. ¿Cuál atributo de cookie impide que JavaScript la lea con document.cookie?",
+              "points": 10,
+              "options": [
+                {
+                  "id": "a",
+                  "text": "HttpOnly.",
+                  "ok": true,
+                  "fb": "Correcto. Mitiga el robo directo de cookie ante un XSS."
+                },
+                {
+                  "id": "b",
+                  "text": "Max-Age.",
+                  "ok": false,
+                  "fb": "Incorrecto. Solo define expiración."
+                },
+                {
+                  "id": "c",
+                  "text": "Path=/.",
+                  "ok": false,
+                  "fb": "Incorrecto. Solo acota la ruta."
+                },
+                {
+                  "id": "d",
+                  "text": "Domain.",
+                  "ok": false,
+                  "fb": "Incorrecto. Solo define el host."
+                }
+              ]
+            }
+          ],
+          "devTasks": [
+            {
+              "id": "c1b-d1",
+              "title": "Desarrollo 1 · Migración DNS y cookies seguras (20 pts)",
+              "points": 20,
+              "prompt": "Propón un plan corto para migrar agenda.bahiasur.example minimizando usuarios en la IP vieja y endurece la cabecera Set-Cookie de la sesión.",
+              "rubric": "Completo (20/20): bajar TTL con anticipación, verificar HTTPS/certificado en nueva IP, monitorear ambos nodos y configurar Set-Cookie con HttpOnly; Secure; SameSite=Lax.",
+              "partialExample": "Parcial (11/20): solo pide «cambiar el registro A» o no incluye los tres atributos críticos de la cookie.",
+              "minKeywords": [
+                "ttl",
+                "httponly",
+                "secure",
+                "samesite"
+              ]
+            },
+            {
+              "id": "c1b-d2",
+              "title": "Desarrollo 2 · Accesibilidad de formulario y teclado (20 pts)",
+              "points": 20,
+              "prompt": "Corrige el formulario con placeholders y outline:none para que cumpla WCAG 2.2 AA en escritorio y móvil de 390 px.",
+              "rubric": "Completo (20/20): <label for>, <fieldset>/<legend>, :focus-visible de alto contraste, áreas táctiles >=44 px, estados no solo por color y aria-live en errores.",
+              "partialExample": "Parcial (11/20): solo agrega border a los inputs sin labels ni foco visible.",
+              "minKeywords": [
+                "label",
+                "focus-visible",
+                "aria-live"
+              ]
+            },
+            {
+              "id": "c1b-d3",
+              "title": "Desarrollo 3 · Filtro puro e inmutabilidad (20 pts)",
+              "points": 20,
+              "prompt": "Explica cómo reescribir el filtro de mascotas sin .splice(), qué mostrar cuando hay 0 coincidencias y qué prueba unitaria ejecutarías.",
+              "rubric": "Completo (20/20): función pura filterPets(list, q) usando filter(), estado vacío guiado con botón limpiar y prueba que comprueba que el arreglo original conserva su longitud al limpiar.",
+              "partialExample": "Parcial (12/20): reemplaza splice pero no considera estado vacío ni prueba de no-mutación.",
+              "minKeywords": [
+                "filter",
+                "inmutab",
+                "vacío"
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "id": "tel335-certamen-2",
       "code": "C2 · 15%",
-      "shortTitle": "Certamen 2 · M05–M08 (15%)",
-      "rawTitle": "Certamen 2 · Backend REST, MongoDB, Android y Clientes Offline",
+      "kind": "exam",
+      "duracionMin": 90,
+      "totalPoints": 100,
       "weightPercent": 15,
-      "scope": "Módulos 05–08 (16 clases)",
-      "caseTitle": "Caso transversal · Gimnasio Puerto Azul (.example)",
-      "caseBrief": "La app Android nativa (Java/XML) consume una API Node.js + MongoDB para reservar clases. En hora punta se producen dobles reservas, un cliente pudo cancelar la reserva de otro cambiando el ID en la URL, y al perder señal en el subterráneo un usuario reintentó y duplicó su cupo.",
-      "tasks": [
+      "shortTitle": "Certamen 2 · M05–M08 (90 min · 15%)",
+      "rawTitle": "Certamen 2 · Backend REST, MongoDB, Android y Clientes Offline",
+      "scope": "Módulos 05–08 (16 clases) · 90 minutos · Formas A y B · 3 intentos",
+      "timeBreakdown": [
         {
-          "id": "t1",
-          "title": "1. Contrato REST y autorización (25%)",
-          "prompt": "Define el endpoint, validaciones y chequeos 401/403 para crear y cancelar reservas sin permitir IDOR ni mass assignment.",
-          "rubric": "Nivel completo: POST/DELETE REST, lista blanca de campos, 401 si no hay sesión, 403 si ownerId no coincide y no es admin.",
-          "partialExample": "Respuesta parcial (12/25): exige login (401) pero olvida validar propiedad del recurso (403)."
+          "apartado": "Parte I · Selección con evidencia (4 ítems)",
+          "minutos": 25,
+          "puntaje": 40
         },
         {
-          "id": "t2",
-          "title": "2. Modelo MongoDB e índice único (25%)",
-          "prompt": "Diseña el documento reservation y el índice compuesto único parcial que evita dobles reservas activas bajo concurrencia.",
-          "rubric": "Nivel completo: esquema con roomId/classId, startAt UTC, status, totalSnapshot + índice único parcial (status CONFIRMED) + mapeo E11000 → 409.",
-          "partialExample": "Respuesta parcial (14/25): propone findOne() + insertOne() sin restricción atómica en base de datos."
-        },
-        {
-          "id": "t3",
-          "title": "3. Cliente Android Java/XML y ciclo de vida (25%)",
-          "prompt": "Explica cómo estructurar el modelo, el layout XML (dp/sp, TalkBack) y evitar que rotar la pantalla repita el POST.",
-          "rubric": "Nivel completo: POO con Repository, hilo de fondo con timeout, dp/sp/contentDescription y no ejecutar mutaciones en onCreate().",
-          "partialExample": "Respuesta parcial (13/25): mejora el XML pero deja la petición HTTP en el hilo principal."
-        },
-        {
-          "id": "t4",
-          "title": "4. Offline, reintentos e idempotencia (25%)",
-          "prompt": "Detalla qué debe hacer la interfaz, qué debe garantizar la API y qué prueba exigirías para impedir duplicados tras un timeout.",
-          "rubric": "Nivel completo: botón bloqueado + misma Idempotency-Key + almacenamiento atómico en servidor + test de 2 POST con igual clave resultando en 1 reserva.",
-          "partialExample": "Respuesta parcial (15/25): sugiere deshabilitar el botón en UI sin protección en servidor ni prueba de timeout."
+          "apartado": "Parte II · Desarrollo con rúbrica (3 casos)",
+          "minutos": 65,
+          "puntaje": 60
         }
-      ]
+      ],
+      "versions": {
+        "A": {
+          "label": "Forma A",
+          "caseTitle": "Caso Forma A · Gimnasio Puerto Azul (.example)",
+          "caseBrief": "La app Android nativa (Java/XML) consume una API Node.js + MongoDB en api.puertoazul.example. En hora punta: (1) findOne() + insertOne() genera dobles reservas; (2) DELETE /api/reservations/:id no comprueba si el dueño coincide con req.user.id; (3) girar el teléfono ejecuta otra vez el POST en onCreate(); (4) tras un timeout de 10 s, reintentar crea una reserva duplicada.",
+          "mcQuestions": [
+            {
+              "id": "c2a-q1",
+              "prompt": "1. Un usuario autenticado logra cancelar la reserva de otro cambiando el ID en la URL. ¿Qué fallo es y qué código debe devolver la API?",
+              "points": 10,
+              "options": [
+                {
+                  "id": "a",
+                  "text": "IDOR / BOLA (autorización rota); debe responder 403 Forbidden.",
+                  "ok": true,
+                  "fb": "Correcto. 401 es falta de identidad; 403 es falta de permiso sobre el recurso."
+                },
+                {
+                  "id": "b",
+                  "text": "Error de DNS; debe responder 404.",
+                  "ok": false,
+                  "fb": "Incorrecto. La petición sí llegó y se procesó."
+                },
+                {
+                  "id": "c",
+                  "text": "CORS bloqueado; debe responder 200 OK.",
+                  "ok": false,
+                  "fb": "Incorrecto. No tiene relación con CORS."
+                },
+                {
+                  "id": "d",
+                  "text": "Timeout TCP; debe responder 502.",
+                  "ok": false,
+                  "fb": "Incorrecto. Es un fallo de autorización."
+                }
+              ]
+            },
+            {
+              "id": "c2a-q2",
+              "prompt": "2. ¿Qué garantía en MongoDB cierra la condición de carrera de findOne() + insertOne()?",
+              "points": 10,
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Índice compuesto único parcial para status CONFIRMED y mapear E11000 a HTTP 409.",
+                  "ok": true,
+                  "fb": "Correcto. La base asegura atomicidad aunque entren dos POST simultáneos."
+                },
+                {
+                  "id": "b",
+                  "text": "Agregar setTimeout(100) antes de insertOne().",
+                  "ok": false,
+                  "fb": "Incorrecto. Solo cambia la ventana temporal."
+                },
+                {
+                  "id": "c",
+                  "text": "Deshabilitar índices para escribir más rápido.",
+                  "ok": false,
+                  "fb": "Incorrecto. Elimina la protección y degrada lecturas."
+                },
+                {
+                  "id": "d",
+                  "text": "Validar solo en JavaScript de la web.",
+                  "ok": false,
+                  "fb": "Incorrecto. El cliente no protege contra concurrencia ni peticiones directas."
+                }
+              ]
+            },
+            {
+              "id": "c2a-q3",
+              "prompt": "3. ¿Por qué no debes lanzar un POST de reserva dentro de onCreate() en Android?",
+              "points": 10,
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Porque al rotar la pantalla Android recrea la Activity y puede duplicar la operación.",
+                  "ok": true,
+                  "fb": "Correcto. Las mutaciones responden a acción explícita y usan idempotencia."
+                },
+                {
+                  "id": "b",
+                  "text": "Porque onCreate() no permite texto XML.",
+                  "ok": false,
+                  "fb": "Incorrecto. Allí se infla el layout."
+                },
+                {
+                  "id": "c",
+                  "text": "Porque invalida el archivo strings.xml.",
+                  "ok": false,
+                  "fb": "Incorrecto. No está relacionado."
+                },
+                {
+                  "id": "d",
+                  "text": "Porque borra la base MongoDB.",
+                  "ok": false,
+                  "fb": "Incorrecto. No está relacionado."
+                }
+              ]
+            },
+            {
+              "id": "c2a-q4",
+              "prompt": "4. Si el cliente sufre un timeout esperando un POST de reserva, ¿qué estrategia evita duplicados al reintentar?",
+              "points": 10,
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Generar una Idempotency-Key nueva en cada reintento.",
+                  "ok": false,
+                  "fb": "Incorrecto. Eso rompe la deduplicación."
+                },
+                {
+                  "id": "b",
+                  "text": "Reintentar con la MISMA Idempotency-Key ligada a la intención, mientras el servidor la reconoce y devuelve la reserva original.",
+                  "ok": true,
+                  "fb": "Correcto. Protege en la frontera cliente–API–DB."
+                },
+                {
+                  "id": "c",
+                  "text": "Omitir el timeout y esperar para siempre.",
+                  "ok": false,
+                  "fb": "Incorrecto. Congela la experiencia de usuario."
+                },
+                {
+                  "id": "d",
+                  "text": "Usar GET para crear reservas.",
+                  "ok": false,
+                  "fb": "Incorrecto. Viola semántica HTTP."
+                }
+              ]
+            }
+          ],
+          "devTasks": [
+            {
+              "id": "c2a-d1",
+              "title": "Desarrollo 1 · Contrato REST, validación y RBAC (20 pts)",
+              "points": 20,
+              "prompt": "Especifica los endpoints POST /api/reservations y DELETE /api/reservations/:id indicando lista blanca de campos, validaciones, recálculo de precio y verificaciones 401/403/404/409.",
+              "rubric": "Completo (20/20): ignora price/status enviados por cliente, valida startAt<endAt, comprueba 401 sin sesión, 404 inexistente, 403 si ownerId != req.user.id y no es admin, y 409 en conflicto.",
+              "partialExample": "Parcial (12/20): exige sesión (401) pero acepta req.body completo o no valida ownership (403).",
+              "minKeywords": [
+                "401",
+                "403",
+                "409"
+              ]
+            },
+            {
+              "id": "c2a-d2",
+              "title": "Desarrollo 2 · Modelo MongoDB e índice único parcial (20 pts)",
+              "points": 20,
+              "prompt": "Diseña un documento reservation (con snapshot de precio y fechas UTC) y el índice único parcial que libera el cupo cuando una reserva pasa a CANCELLED.",
+              "rubric": "Completo (20/20): campos tipados (roomId/classId, userId, startAt UTC, status, totalClpSnapshot), índice {roomId:1,startAt:1} unique + partialFilterExpression:{status:'CONFIRMED'} y captura E11000→409.",
+              "partialExample": "Parcial (12/20): propone índice único sin filtro parcial (una cancelada bloquearía el horario) o sin mapear E11000.",
+              "minKeywords": [
+                "unique",
+                "partial",
+                "e11000"
+              ]
+            },
+            {
+              "id": "c2a-d3",
+              "title": "Desarrollo 3 · Android resiliencia, offline e idempotencia (20 pts)",
+              "points": 20,
+              "prompt": "Describe qué hace la interfaz Android, qué garantiza la API y qué prueba automatizada exigirías antes de aceptar la solución ante respuestas lentas.",
+              "rubric": "Completo (20/20): hilo de fondo con timeout, estados loading/empty/error/offline, botón bloqueado + misma Idempotency-Key + cola PENDING_SYNC y prueba de 2 POST con igual clave que deja 1 sola reserva.",
+              "partialExample": "Parcial (12/20): solo deshabilita el botón en UI sin Idempotency-Key en API ni prueba de duplicados.",
+              "minKeywords": [
+                "idempotency",
+                "timeout",
+                "1"
+              ]
+            }
+          ]
+        },
+        "B": {
+          "label": "Forma B",
+          "caseTitle": "Caso Forma B · Canchas Valparaíso Norte (.example)",
+          "caseBrief": "La app Android muestra NetworkOnMainThreadException al listar canchas, usa px y textos duros en XML, muestra pantalla blanca cuando no hay reservas y guarda contraseñas en caché local para modo offline.",
+          "mcQuestions": [
+            {
+              "id": "c2b-q1",
+              "prompt": "1. ¿Qué causa NetworkOnMainThreadException en Android?",
+              "points": 10,
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Ejecutar peticiones HTTP directamente en el hilo de UI.",
+                  "ok": true,
+                  "fb": "Correcto. La red debe ejecutarse en un hilo de fondo y volver al hilo UI."
+                },
+                {
+                  "id": "b",
+                  "text": "Usar ConstraintLayout con dp.",
+                  "ok": false,
+                  "fb": "Incorrecto. Es una buena práctica."
+                },
+                {
+                  "id": "c",
+                  "text": "Tener más de 5 strings en strings.xml.",
+                  "ok": false,
+                  "fb": "Incorrecto. No está relacionado."
+                },
+                {
+                  "id": "d",
+                  "text": "Recibir HTTP 200 OK.",
+                  "ok": false,
+                  "fb": "Incorrecto. El error ocurre por el hilo de ejecución."
+                }
+              ]
+            },
+            {
+              "id": "c2b-q2",
+              "prompt": "2. ¿Qué unidad XML debe usarse para texto en Android?",
+              "points": 10,
+              "options": [
+                {
+                  "id": "a",
+                  "text": "sp, porque respeta la preferencia de escala de fuente del usuario.",
+                  "ok": true,
+                  "fb": "Correcto. dp para dimensiones/márgenes y sp para texto."
+                },
+                {
+                  "id": "b",
+                  "text": "px fijos.",
+                  "ok": false,
+                  "fb": "Incorrecto. No escala correctamente entre densidades."
+                },
+                {
+                  "id": "c",
+                  "text": "cm.",
+                  "ok": false,
+                  "fb": "Incorrecto. No es la unidad estándar."
+                },
+                {
+                  "id": "d",
+                  "text": "rem.",
+                  "ok": false,
+                  "fb": "Incorrecto. rem es de CSS, no de XML Android."
+                }
+              ]
+            },
+            {
+              "id": "c2b-q3",
+              "prompt": "3. ¿Qué debe mostrar la pantalla cuando GET /api/reservations devuelve 200 OK con []?",
+              "points": 10,
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Un estado vacío guiado explicando que aún no hay reservas y cómo crear la primera.",
+                  "ok": true,
+                  "fb": "Correcto. Diferencia vacío de error y pantalla rota."
+                },
+                {
+                  "id": "b",
+                  "text": "Una pantalla completamente blanca.",
+                  "ok": false,
+                  "fb": "Incorrecto. Confunde al usuario."
+                },
+                {
+                  "id": "c",
+                  "text": "Un spinner infinito.",
+                  "ok": false,
+                  "fb": "Incorrecto. El fetch ya terminó."
+                },
+                {
+                  "id": "d",
+                  "text": "Cerrar la aplicación.",
+                  "ok": false,
+                  "fb": "Incorrecto. Nunca."
+                }
+              ]
+            },
+            {
+              "id": "c2b-q4",
+              "prompt": "4. ¿Qué dato NUNCA debe guardarse en caché local sin protección?",
+              "points": 10,
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Contraseñas en texto plano.",
+                  "ok": true,
+                  "fb": "Correcto. Solo guarda datos mínimos y tokens adecuados."
+                },
+                {
+                  "id": "b",
+                  "text": "Horarios públicos de canchas.",
+                  "ok": false,
+                  "fb": "Incorrecto. Sí pueden cachearse."
+                },
+                {
+                  "id": "c",
+                  "text": "Preferencia de tema claro/oscuro.",
+                  "ok": false,
+                  "fb": "Incorrecto. Es inocua."
+                },
+                {
+                  "id": "d",
+                  "text": "Fecha de última actualización.",
+                  "ok": false,
+                  "fb": "Incorrecto. Es útil para mostrar antigüedad de caché."
+                }
+              ]
+            }
+          ],
+          "devTasks": [
+            {
+              "id": "c2b-d1",
+              "title": "Desarrollo 1 · Separación POO y XML accesible (20 pts)",
+              "points": 20,
+              "prompt": "Propón cómo desacoplar MainActivity usando Reservation/Repository y qué cambios harías en XML para TalkBack y pantallas pequeñas.",
+              "rubric": "Completo (20/20): modelo con enum, interfaz Repository, red en hilo de fondo con timeout, ConstraintLayout con dp/sp, strings.xml, minHeight 48dp y contentDescription.",
+              "partialExample": "Parcial (12/20): menciona strings.xml pero deja red y JSON dentro de MainActivity.",
+              "minKeywords": [
+                "repository",
+                "sp",
+                "contentdescription"
+              ]
+            },
+            {
+              "id": "c2b-d2",
+              "title": "Desarrollo 2 · Estados de UI conectada y cola outbox (20 pts)",
+              "points": 20,
+              "prompt": "Modela los 4 estados de la vista de reservas y explica cómo funciona una cola PENDING_SYNC cuando el usuario reserva en zona sin cobertura.",
+              "rubric": "Completo (20/20): loading, content (con sello de actualización), empty guiado y error recuperable con Reintentar; outbox local persistente que solo marca SYNCED tras 2xx del servidor.",
+              "partialExample": "Parcial (11/20): muestra «Confirmado» antes de recibir respuesta del servidor.",
+              "minKeywords": [
+                "loading",
+                "empty",
+                "pending"
+              ]
+            },
+            {
+              "id": "c2b-d3",
+              "title": "Desarrollo 3 · Migración Expand–Migrate–Contract (20 pts)",
+              "points": 20,
+              "prompt": "Las reservas antiguas usan `hora` y las nuevas `startAt`. Diseña una migración sin caída y un respaldo verificable.",
+              "rubric": "Completo (20/20): respaldo externo previo, escribir startAt manteniendo lectura compatible, backfill idempotente, verificar conteos/restore en entorno limpio y retirar hora al final.",
+              "partialExample": "Parcial (12/20): renombra el campo de golpe sin respaldo ni prueba de restauración.",
+              "minKeywords": [
+                "respaldo",
+                "idempot",
+                "restaur"
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "id": "tel335-certamen-3",
       "code": "C3 · 20%",
-      "shortTitle": "Certamen 3 · M09–M14 (20%)",
-      "rawTitle": "Certamen 3 · Git, Scrum, IA, Pruebas, Seguridad, Operación y Negocio",
+      "kind": "exam",
+      "duracionMin": 90,
+      "totalPoints": 100,
       "weightPercent": 20,
-      "scope": "Módulos 09–14 (24 clases)",
-      "caseTitle": "Caso integral · Taller de Bicicletas Ruta Sur (.example)",
-      "caseBrief": "Antes del lanzamiento, una IA generó un endpoint rápido que dejó una cadena de conexión en el código, no tiene pruebas de integración ni alertas y el equipo planea cobrar $10.000/mes con soporte ilimitado 24/7.",
-      "tasks": [
+      "shortTitle": "Certamen 3 · M09–M14 (90 min · 20%)",
+      "rawTitle": "Certamen 3 · Git, Scrum, IA, Pruebas, Seguridad, Operación y Negocio",
+      "scope": "Módulos 09–14 (24 clases) · 90 minutos · Formas A y B · 3 intentos",
+      "timeBreakdown": [
         {
-          "id": "t1",
-          "title": "1. Git, Scrum y delegación a IA (25%)",
-          "prompt": "Diseña una checklist de revisión para aceptar el cambio generado por IA y define su Definition of Done en Scrum.",
-          "rubric": "Nivel completo: rama/diff acotado, sin secretos, bordes 401/403/409, pruebas ejecutadas, revisión independiente y DoD verificable.",
-          "partialExample": "Respuesta parcial (13/25): revisa solo que el código compile en el camino feliz."
+          "apartado": "Parte I · Selección con evidencia (4 ítems)",
+          "minutos": 25,
+          "puntaje": 40
         },
         {
-          "id": "t2",
-          "title": "2. Seguridad y privacidad (25%)",
-          "prompt": "Indica el orden correcto de acción ante la credencial filtrada en Git y qué controles aplicarías a logs y datos personales.",
-          "rubric": "Nivel completo: revocar/rotar de inmediato, revisar logs, variables de entorno fuera de Git, logs sin PII/tokens y minimización de formulario.",
-          "partialExample": "Respuesta parcial (12/25): propone solo borrar la línea en un commit nuevo sin rotar la clave."
-        },
-        {
-          "id": "t3",
-          "title": "3. Operación, rendimiento y respaldo (25%)",
-          "prompt": "Propón un presupuesto básico de carga, métricas de observabilidad y plan de rollback/restore probado.",
-          "rubric": "Nivel completo: presupuesto JS/shell, p95 y tasa 5xx con requestId, backup externo restaurado en prueba y rollback a commit previo.",
-          "partialExample": "Respuesta parcial (14/25): menciona «tener backups» sin definir restauración probada ni rollback."
-        },
-        {
-          "id": "t4",
-          "title": "4. Modelo comercial y métricas (25%)",
-          "prompt": "Evalúa la viabilidad de cobrar $10.000/mes con soporte ilimitado 24/7, calcula punto de equilibrio ilustrativo y define 2 métricas accionables.",
-          "rubric": "Nivel completo: identifica riesgo de margen negativo por soporte, propone precio/SLA acotado, costos fijos/variables y métricas de activación/retención.",
-          "partialExample": "Respuesta parcial (13/25): solo cuenta el costo del servidor e ignora horas de soporte humano."
+          "apartado": "Parte II · Desarrollo con rúbrica (3 casos)",
+          "minutos": 65,
+          "puntaje": 60
         }
-      ]
+      ],
+      "versions": {
+        "A": {
+          "label": "Forma A",
+          "caseTitle": "Caso Forma A · Taller de Bicicletas Ruta Sur (.example)",
+          "caseBrief": "Antes de lanzar, un agente de IA generó un endpoint que incluyó una cadena real de MongoDB en el código, no tiene pruebas de integración ni alertas 5xx, usa la misma base en dev y prod, y planean cobrar $10.000 CLP/mes con soporte humano ilimitado 24/7.",
+          "mcQuestions": [
+            {
+              "id": "c3a-q1",
+              "prompt": "1. Si una clave real de MongoDB se subió por error a GitHub público, ¿cuál es el PRIMER paso obligatorio?",
+              "points": 10,
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Revocar y rotar la credencial de inmediato y revisar accesos.",
+                  "ok": true,
+                  "fb": "Correcto. Borrar la línea en otro commit no elimina el historial ni a terceros que la copiaron."
+                },
+                {
+                  "id": "b",
+                  "text": "Borrar la línea en un nuevo commit y continuar.",
+                  "ok": false,
+                  "fb": "Incorrecto. La clave sigue activa y comprometida."
+                },
+                {
+                  "id": "c",
+                  "text": "Poner un comentario «no usar» arriba.",
+                  "ok": false,
+                  "fb": "Incorrecto. No mitiga el incidente."
+                },
+                {
+                  "id": "d",
+                  "text": "Cambiar el color del README.",
+                  "ok": false,
+                  "fb": "Incorrecto. Irrelevante."
+                }
+              ]
+            },
+            {
+              "id": "c3a-q2",
+              "prompt": "2. ¿Qué mide el p95 de latencia que el promedio suele esconder?",
+              "points": 10,
+              "options": [
+                {
+                  "id": "a",
+                  "text": "El tiempo que experimenta el 5% más lento de las peticiones.",
+                  "ok": true,
+                  "fb": "Correcto. Detecta degradaciones en la cola que el promedio promedia."
+                },
+                {
+                  "id": "b",
+                  "text": "El peso del archivo CSS en bytes.",
+                  "ok": false,
+                  "fb": "Incorrecto. Mide latencia, no tamaño CSS."
+                },
+                {
+                  "id": "c",
+                  "text": "El costo del dominio anual.",
+                  "ok": false,
+                  "fb": "Incorrecto. Es una métrica de rendimiento."
+                },
+                {
+                  "id": "d",
+                  "text": "El porcentaje de descargas.",
+                  "ok": false,
+                  "fb": "Incorrecto. No mide adquisición."
+                }
+              ]
+            },
+            {
+              "id": "c3a-q3",
+              "prompt": "3. ¿Cuál es una métrica accionable de negocio (no de vanidad)?",
+              "points": 10,
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Porcentaje de talleres que siguen registrando reservas activas a los 30 días.",
+                  "ok": true,
+                  "fb": "Correcto. Mide retención y valor real."
+                },
+                {
+                  "id": "b",
+                  "text": "Cantidad de veces que se recargó la portada.",
+                  "ok": false,
+                  "fb": "Incorrecto. Métrica de vanidad."
+                },
+                {
+                  "id": "c",
+                  "text": "Número de líneas de código escritas.",
+                  "ok": false,
+                  "fb": "Incorrecto. No indica valor ni calidad."
+                },
+                {
+                  "id": "d",
+                  "text": "Likes en una foto de redes sociales.",
+                  "ok": false,
+                  "fb": "Incorrecto. No prueba uso ni pago."
+                }
+              ]
+            },
+            {
+              "id": "c3a-q4",
+              "prompt": "4. ¿Qué evidencia mínima hace creíble una entrega generada con ayuda de IA?",
+              "points": 10,
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Commit/diff acotado, salida real de pruebas ejecutadas, riesgos pendientes y revisión independiente.",
+                  "ok": true,
+                  "fb": "Correcto. Reemplaza el «la IA dijo que funciona»."
+                },
+                {
+                  "id": "b",
+                  "text": "Un mensaje diciendo «listo, parece bien».",
+                  "ok": false,
+                  "fb": "Incorrecto. Carece de evidencia verificable."
+                },
+                {
+                  "id": "c",
+                  "text": "Aprobar el PR en 5 segundos sin leerlo.",
+                  "ok": false,
+                  "fb": "Incorrecto. Deja pasar regresiones y fallos."
+                },
+                {
+                  "id": "d",
+                  "text": "Borrar las pruebas que fallan.",
+                  "ok": false,
+                  "fb": "Incorrecto. Oculta defectos reales."
+                }
+              ]
+            }
+          ],
+          "devTasks": [
+            {
+              "id": "c3a-d1",
+              "title": "Desarrollo 1 · Checklist de delegación IA y DoD Scrum (20 pts)",
+              "points": 20,
+              "prompt": "Redacta la checklist de revisión antes de aceptar el commit generado por IA y define una Definition of Done verificable para el sprint.",
+              "rubric": "Completo (20/20): diff acotado, sin secretos, bordes 401/403/409, pruebas unitarias + integración + E2E ejecutadas, revisión independiente (ej. Codex) y DoD compartida.",
+              "partialExample": "Parcial (12/20): solo revisa que el camino feliz compile sin errores de sintaxis.",
+              "minKeywords": [
+                "diff",
+                "pruebas",
+                "dod"
+              ]
+            },
+            {
+              "id": "c3a-d2",
+              "title": "Desarrollo 2 · Seguridad, operación y respaldo probado (20 pts)",
+              "points": 20,
+              "prompt": "Planifica: (a) contención del secreto filtrado; (b) separación dev/staging/prod; (c) observabilidad con requestId; (d) respaldo y rollback probados.",
+              "rubric": "Completo (20/20): rotación inmediata, variables de entorno fuera de Git, logs JSON sin PII/tokens, alertas 5xx/p95, restore probado en limpio y rollback a release previo.",
+              "partialExample": "Parcial (12/20): sugiere tener backups sin definir prueba de restauración ni rotación de secreto.",
+              "minKeywords": [
+                "rotar",
+                "requestid",
+                "rollback"
+              ]
+            },
+            {
+              "id": "c3a-d3",
+              "title": "Desarrollo 3 · Precio, margen y defensa comercial (20 pts)",
+              "points": 20,
+              "prompt": "Evalúa si cobrar $10.000/mes con soporte 24/7 ilimitado es sostenible. Presenta un ejemplo ilustrativo de costos fijos/variables, margen, punto de equilibrio y SLA.",
+              "rubric": "Completo (20/20): detecta margen negativo por soporte humano, propone plan/SLA acotado, incluye hosting+DB+soporte valorizado y métricas de activación/retención.",
+              "partialExample": "Parcial (11/20): solo considera el valor del hosting y omite el costo del tiempo de soporte.",
+              "minKeywords": [
+                "soporte",
+                "margen",
+                "equilibrio"
+              ]
+            }
+          ]
+        },
+        "B": {
+          "label": "Forma B",
+          "caseTitle": "Caso Forma B · Estudio Fotográfico Miramar (.example)",
+          "caseBrief": "Un estudio fotográfico quiere lanzar reservas.miramar.example. Su app tarda 6 s en cargar en 4G por un bundle de 1.9 MB, no tiene logs estructurados, pregunta «¿te gustaría mi app?» en sus entrevistas y su defensa técnica omite por qué eligió MongoDB en vez de SQL.",
+          "mcQuestions": [
+            {
+              "id": "c3b-q1",
+              "prompt": "1. ¿Por qué «¿te gustaría usar mi app?» produce falsos positivos en entrevistas?",
+              "points": 10,
+              "options": [
+                {
+                  "id": "a",
+                  "text": "La gente responde sí por cortesía; hay que preguntar hechos pasados y pérdidas reales.",
+                  "ok": true,
+                  "fb": "Correcto. La evidencia pasada pesa más que la intención hipotética."
+                },
+                {
+                  "id": "b",
+                  "text": "Porque viola CORS.",
+                  "ok": false,
+                  "fb": "Incorrecto. Es un sesgo de validación de mercado."
+                },
+                {
+                  "id": "c",
+                  "text": "Porque requiere usar XML.",
+                  "ok": false,
+                  "fb": "Incorrecto. No está relacionado."
+                },
+                {
+                  "id": "d",
+                  "text": "Porque invalida TLS.",
+                  "ok": false,
+                  "fb": "Incorrecto. No está relacionado."
+                }
+              ]
+            },
+            {
+              "id": "c3b-q2",
+              "prompt": "2. ¿Qué práctica evita que un bundle JS vuelva a crecer sin control?",
+              "points": 10,
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Carga bajo demanda (lazy) y un test automático de presupuesto como test:budget.",
+                  "ok": true,
+                  "fb": "Correcto. Detecta regresiones de peso en cada cambio."
+                },
+                {
+                  "id": "b",
+                  "text": "Eliminar los comentarios HTML solamente.",
+                  "ok": false,
+                  "fb": "Incorrecto. No frena el crecimiento de dependencias."
+                },
+                {
+                  "id": "c",
+                  "text": "Quitar pruebas de accesibilidad.",
+                  "ok": false,
+                  "fb": "Incorrecto. Empeora calidad."
+                },
+                {
+                  "id": "d",
+                  "text": "Subir imágenes sin comprimir.",
+                  "ok": false,
+                  "fb": "Incorrecto. Empeora la carga."
+                }
+              ]
+            },
+            {
+              "id": "c3b-q3",
+              "prompt": "3. ¿Qué incluye un registro de decisión de arquitectura (ADR) sólido?",
+              "points": 10,
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Contexto, alternativas evaluadas, decisión y trade-offs asumidos con mitigaciones.",
+                  "ok": true,
+                  "fb": "Correcto. Permite defender elecciones con honestidad."
+                },
+                {
+                  "id": "b",
+                  "text": "Afirmar que la tecnología elegida no tiene defectos.",
+                  "ok": false,
+                  "fb": "Incorrecto. Toda opción tiene compromisos."
+                },
+                {
+                  "id": "c",
+                  "text": "Pegar contraseñas de producción.",
+                  "ok": false,
+                  "fb": "Incorrecto. Nunca secretos."
+                },
+                {
+                  "id": "d",
+                  "text": "Solo el logo del proyecto.",
+                  "ok": false,
+                  "fb": "Incorrecto. Falta rigor técnico."
+                }
+              ]
+            },
+            {
+              "id": "c3b-q4",
+              "prompt": "4. ¿Qué dato NO debe aparecer en logs estructurados de producción?",
+              "points": 10,
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Tokens de sesión o contraseñas.",
+                  "ok": true,
+                  "fb": "Correcto. Protege seguridad y privacidad."
+                },
+                {
+                  "id": "b",
+                  "text": "requestId.",
+                  "ok": false,
+                  "fb": "Incorrecto. Es clave para correlacionar fallos."
+                },
+                {
+                  "id": "c",
+                  "text": "Código HTTP.",
+                  "ok": false,
+                  "fb": "Incorrecto. Es necesario para métricas 5xx."
+                },
+                {
+                  "id": "d",
+                  "text": "Duración en ms.",
+                  "ok": false,
+                  "fb": "Incorrecto. Necesaria para medir p95."
+                }
+              ]
+            }
+          ],
+          "devTasks": [
+            {
+              "id": "c3b-d1",
+              "title": "Desarrollo 1 · Presupuesto de carga y observabilidad (20 pts)",
+              "points": 20,
+              "prompt": "Propón un plan para bajar el bundle de 1.9 MB en 4G y define el formato mínimo de log estructurado y alertas para la API.",
+              "rubric": "Completo (20/20): medir primero, dividir rutas con lazy loading, fijar budget verificable en CI, logs JSON con timestamp/status/ms/requestId sin PII y alertas accionables de 5xx/p95.",
+              "partialExample": "Parcial (12/20): dice «optimizar código» sin presupuesto ni métricas concretas.",
+              "minKeywords": [
+                "lazy",
+                "budget",
+                "requestid"
+              ]
+            },
+            {
+              "id": "c3b-d2",
+              "title": "Desarrollo 2 · Validación de mercado y propuesta de valor (20 pts)",
+              "points": 20,
+              "prompt": "Reemplaza las preguntas hipotéticas por 3 preguntas de hechos pasados y redacta la propuesta de valor en lenguaje del dueño del estudio.",
+              "rubric": "Completo (20/20): 3 preguntas sobre comportamiento/costo real pasado, comparación con WhatsApp/cuaderno y propuesta centrada en beneficio medible (sin jerga técnica).",
+              "partialExample": "Parcial (11/20): usa frases como «innovadora app con MongoDB y Node.js».",
+              "minKeywords": [
+                "pasad",
+                "whatsapp",
+                "valor"
+              ]
+            },
+            {
+              "id": "c3b-d3",
+              "title": "Desarrollo 3 · ADR y guion de defensa final (20 pts)",
+              "points": 20,
+              "prompt": "Escribe un mini-ADR comparando MongoDB vs. SQL para el estudio y el guion de demo de 8 minutos incluyendo un caso de error controlado y plan B.",
+              "rubric": "Completo (20/20): ADR con pros/contras y condición de revisión + demo desde el problema, flujo web/Android, caso 409 controlado, evidencia de pruebas y video/datos semilla de respaldo.",
+              "partialExample": "Parcial (12/20): defiende MongoDB solo diciendo «es más moderno» y omite plan B.",
+              "minKeywords": [
+                "sql",
+                "trade",
+                "409"
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "id": "tel335-proyecto",
       "code": "PROY · 40%",
+      "kind": "project",
       "shortTitle": "Proyecto Guiado · ReservaFácil (40%)",
       "rawTitle": "Proyecto Semestral · Sistema de Reservas para un Negocio Local",
       "weightPercent": 40,

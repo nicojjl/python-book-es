@@ -8,6 +8,49 @@
 
   const moduleCache = new Map();
   let evalsCache = null;
+  let activeExamTimerId = null;
+
+  const EXAM_ATTEMPTS_KEY = "pybook_tel335_certamen_v1";
+  const EXAM_REVIEW_KEY = "pybook_tel335_self_review_v1";
+
+  function clearExamTimer() {
+    if (activeExamTimerId) {
+      clearInterval(activeExamTimerId);
+      activeExamTimerId = null;
+    }
+  }
+
+  function formatMMSS(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+  }
+
+  function parseExamDraft(raw) {
+    try {
+      const obj = JSON.parse(raw || "{}");
+      return obj && typeof obj === "object" ? obj : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function examStorageAdapter() {
+    return {
+      KEYS: { CERTAMEN_ATTEMPTS: { key: EXAM_ATTEMPTS_KEY } },
+      get(key, fallback) {
+        return PyBook.storage?.get(key, fallback) ?? fallback;
+      },
+      set(key, val) {
+        PyBook.storage?.set(key, val);
+        return true;
+      },
+    };
+  }
+
+  function countKeywordHits(text, keywords) {
+    const norm = String(text || "").toLowerCase();
+    return (keywords || []).filter((kw) => norm.includes(String(kw).toLowerCase()));
+  }
 
   function getCompletedSet() {
     const raw = PyBook.storage?.get(PROGRESS_KEY, []);
@@ -652,7 +695,314 @@
     updateSummary();
   }
 
+  function renderExamView(catalog, ev, prevRoute, nextRoute) {
+    const els = PyBook._ctx?.els;
+    if (!els?.article) return ev.rawTitle;
+    const { html, raw } = PyBook;
+    const storage = examStorageAdapter();
+    let activeVersion = "A";
+    let reviewAttemptId = null;
+
+    function buildExamObj(ver) {
+      const vData = ev.versions?.[ver] || ev.versions?.A || { mcQuestions: [], devTasks: [] };
+      const problemCount = (vData.mcQuestions?.length || 0) + (vData.devTasks?.length || 0);
+      return {
+        duracion: ev.duracionMin || 90,
+        revision: ver === "B" ? 2 : 1,
+        problemas: Array.from({ length: Math.max(1, problemCount) }, () => ({
+          codigoInicial: JSON.stringify({ v: ver, choice: "", text: "" }),
+        })),
+      };
+    }
+
+    function getSession(ver) {
+      const exam = buildExamObj(ver);
+      return {
+        exam,
+        session: PyBook.certamenSession.createSession({
+          storage,
+          moduleId: ev.id,
+          exam,
+        }),
+      };
+    }
+
+    function draw() {
+      clearExamTimer();
+      const { session } = getSession(activeVersion);
+      const attempts = session.attempts();
+      const activeAttempt = attempts.find((a) => a.estado === "en_curso") || null;
+      const shownAttempt = reviewAttemptId
+        ? attempts.find((a) => a.id === reviewAttemptId) || activeAttempt
+        : activeAttempt || attempts[attempts.length - 1] || null;
+
+      const effectiveVer = shownAttempt?.revision === 2 ? "B" : shownAttempt?.revision === 1 ? "A" : activeVersion;
+      const verData = ev.versions?.[effectiveVer] || ev.versions?.A || { mcQuestions: [], devTasks: [] };
+      const mcQs = verData.mcQuestions || [];
+      const devTs = verData.devTasks || [];
+      const isRunning = Boolean(shownAttempt && shownAttempt.estado === "en_curso");
+      const isReviewed = Boolean(shownAttempt && shownAttempt.estado === "entregado");
+      const remainingSec = isRunning ? PyBook.certamenSession.remaining(shownAttempt, Date.now()) : 0;
+
+      const allReviews = storage.get(EXAM_REVIEW_KEY, {}) || {};
+      const selfScores = (shownAttempt && allReviews[shownAttempt.id]) || {};
+
+      const readDraft = (idx) => parseExamDraft(shownAttempt?.codigos?.[idx]);
+
+      const breakdownHtml = (ev.timeBreakdown || []).map(
+        (t) => html`<li><strong>${t.apartado}</strong>: ${t.minutos} min · ${t.puntaje} pts</li>`
+      );
+
+      const attemptBtns = attempts.map((a, i) => {
+        const verLabel = a.revision === 2 ? "B" : "A";
+        const statusLabel = a.estado === "en_curso" ? "en curso" : `entregado · ${a.total ?? 0}/40 auto`;
+        return html`
+          <button type="button" class="code-btn" data-t35-attempt="${a.id}" aria-pressed="${String(shownAttempt?.id === a.id)}">
+            Intento ${i + 1} (Forma ${verLabel} · ${statusLabel})
+          </button>
+        `;
+      });
+
+      const mcBlocks = mcQs.map((q, qIdx) => {
+        const draft = readDraft(qIdx);
+        const picked = q.options.find((o) => o.id === draft.choice);
+        const opts = q.options.map((o) => html`
+          <label class="tel335-quiz-option">
+            <input type="radio" name="t35-${ev.id}-${q.id}" value="${o.id}" data-t35-mc="${qIdx}"${raw(draft.choice === o.id ? " checked" : "")}${raw(!isRunning ? " disabled" : "")} />
+            <span>${o.text}</span>
+          </label>
+        `);
+        const fbHtml = isReviewed
+          ? html`<p class="tel335-quiz-feedback ${picked?.ok ? "is-ok" : "is-err"}">${picked ? `${picked.ok ? "+10 pts" : "0 pts"} · ${picked.fb}` : "0 pts · Sin respuesta seleccionada."}</p>`
+          : "";
+        return html`
+          <fieldset class="tel335-quiz-card">
+            <legend>${q.prompt} (${q.points || 10} pts)</legend>
+            <div class="tel335-quiz-options">${opts}</div>
+            ${fbHtml}
+          </fieldset>
+        `;
+      });
+
+      const devBlocks = devTs.map((t, dIdx) => {
+        const slotIdx = mcQs.length + dIdx;
+        const draft = readDraft(slotIdx);
+        const kwHits = countKeywordHits(draft.text, t.minKeywords);
+        const selectedPts = Number(selfScores[t.id] ?? 0);
+        const rubricHtml = isReviewed
+          ? html`
+              <details class="tel335-details" open>
+                <summary>Pauta de corrección y autoevaluación (${t.points} pts)</summary>
+                <p><strong>Criterio completo:</strong> ${t.rubric}</p>
+                <p><em>${t.partialExample}</em></p>
+                <p><strong>Pista léxica automática (solo referencia):</strong> ${kwHits.length}/${(t.minKeywords || []).length} conceptos clave mencionados.</p>
+                <label>Puntaje autoevaluado:
+                  <select class="tel335-rubric-select" data-t35-self="${t.id}">
+                    <option value="0"${raw(selectedPts === 0 ? " selected" : "")}>0 pts · No logrado</option>
+                    <option value="${Math.round(t.points / 2)}"${raw(selectedPts === Math.round(t.points / 2) ? " selected" : "")}>${Math.round(t.points / 2)} pts · Parcial</option>
+                    <option value="${t.points}"${raw(selectedPts === t.points ? " selected" : "")}>${t.points} pts · Completo</option>
+                  </select>
+                </label>
+              </details>
+            `
+          : "";
+        return html`
+          <article class="callout">
+            <div class="callout-title">${t.title}</div>
+            <p>${t.prompt}</p>
+            <label for="t35-dev-${t.id}"><strong>Tu respuesta de desarrollo:</strong></label>
+            <textarea id="t35-dev-${t.id}" class="tel335-textarea" data-t35-dev="${slotIdx}" placeholder="Escribe tu diagnóstico, diseño, criterios o prueba verificable..."${raw(!isRunning ? " disabled" : "")}>${draft.text || ""}</textarea>
+            ${rubricHtml}
+          </article>
+        `;
+      });
+
+      const autoPts = isReviewed ? Number(shownAttempt.total || 0) : 0;
+      const devPts = isReviewed ? devTs.reduce((sum, t) => sum + Number(selfScores[t.id] ?? 0), 0) : 0;
+      const totalPts = autoPts + devPts;
+      const passed = totalPts >= 55;
+
+      const summaryHtml = isReviewed
+        ? html`
+            <section class="callout" role="status" aria-live="polite">
+              <div class="callout-title">Resultado del intento · Forma ${effectiveVer}</div>
+              <p>
+                <strong>Parte I (auto-corregida):</strong> ${autoPts}/40 pts ·
+                <strong>Parte II (rúbrica autoevaluada):</strong> ${devPts}/60 pts ·
+                <strong>Total:</strong> ${totalPts}/100 pts →
+                <strong class="${passed ? "tel335-quiz-feedback is-ok" : "tel335-quiz-feedback is-err"}">${passed ? "Sobre exigencia UTFSM (≥ 55)" : "Bajo exigencia UTFSM (< 55)"}</strong>
+              </p>
+            </section>
+          `
+        : "";
+
+      const timerBar = isRunning
+        ? html`
+            <div class="tel335-exam-bar">
+              <div class="certamen-clock">
+                <span>Tiempo restante: </span>
+                <time id="t35-exam-timer" role="timer" aria-label="Tiempo restante">${formatMMSS(remainingSec)}</time>
+              </div>
+              <span id="t35-save-status" role="status" aria-live="polite">Guardado automáticamente</span>
+              <button type="button" id="t35-submit-exam" class="code-btn opt-primary-btn">Entregar y corregir</button>
+            </div>
+          `
+        : "";
+
+      PyBook.setSafeHtml(
+        els.article,
+        html`
+          <article class="opt-lesson-shell tel335-lesson" data-tel335-certamen="${ev.id}">
+            <header class="opt-hero">
+              <p class="opt-eyebrow">TEL-335 · ${ev.code} (${ev.weightPercent}% del curso)</p>
+              <h1>${ev.rawTitle}</h1>
+              <p class="opt-lead">${ev.scope}</p>
+            </header>
+
+            <section class="opt-meta-grid">
+              <div class="opt-meta-card">
+                <h2>Desglose de tiempo (${ev.duracionMin} min · 100 pts)</h2>
+                <ul>${breakdownHtml}</ul>
+              </div>
+              <div class="opt-meta-card">
+                <h2>Control del certamen (${attempts.length}/3 intentos)</h2>
+                <div class="tel335-action-row">
+                  ${!activeAttempt
+                    ? html`
+                        <button type="button" class="code-btn ${activeVersion === "A" ? "opt-primary-btn" : ""}" data-t35-ver="A" aria-pressed="${String(activeVersion === "A")}">Forma A</button>
+                        <button type="button" class="code-btn ${activeVersion === "B" ? "opt-primary-btn" : ""}" data-t35-ver="B" aria-pressed="${String(activeVersion === "B")}">Forma B</button>
+                      `
+                    : ""}
+                  <button type="button" id="t35-start-exam" class="code-btn opt-primary-btn"${raw(attempts.length >= 3 && !activeAttempt ? " disabled" : "")}>
+                    ${activeAttempt ? "Reanudar certamen en curso" : `Iniciar certamen (${ev.duracionMin} min)`}
+                  </button>
+                </div>
+                ${attempts.length ? html`<div class="tel335-action-row">${attemptBtns}</div>` : ""}
+              </div>
+            </section>
+
+            ${timerBar}
+            ${summaryHtml}
+
+            <section class="callout">
+              <div class="callout-title">${verData.caseTitle}</div>
+              <p>${verData.caseBrief}</p>
+            </section>
+
+            <section>
+              <h2>Parte I · Selección múltiple con evidencia (40 pts · 25 min)</h2>
+              <div class="tel335-quiz-list">${mcBlocks}</div>
+            </section>
+
+            <section>
+              <h2>Parte II · Desarrollo estructurado con rúbrica (60 pts · 65 min)</h2>
+              ${devBlocks}
+            </section>
+
+            <div class="tel335-action-row">
+              <a href="#${WELCOME_ID}" class="code-btn">Volver al programa TEL-335</a>
+            </div>
+          </article>
+        `
+      );
+
+      // Enlazar selectores de forma / intento
+      els.article.querySelectorAll("button[data-t35-ver]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeVersion = btn.dataset.t35Ver;
+          reviewAttemptId = null;
+          draw();
+        });
+      });
+
+      els.article.querySelectorAll("button[data-t35-attempt]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          reviewAttemptId = btn.dataset.t35Attempt;
+          draw();
+        });
+      });
+
+      els.article.querySelector("#t35-start-exam")?.addEventListener("click", () => {
+        const s = getSession(activeVersion).session;
+        const started = s.start();
+        reviewAttemptId = started.id;
+        PyBook.announce?.(`Certamen ${ev.code} iniciado (${ev.duracionMin} minutos).`);
+        draw();
+      });
+
+      if (isRunning && shownAttempt) {
+        const currentCodes = shownAttempt.codigos.slice();
+        const statusEl = els.article.querySelector("#t35-save-status");
+        const persistCode = (slotIdx, patch) => {
+          const prev = parseExamDraft(currentCodes[slotIdx]);
+          currentCodes[slotIdx] = JSON.stringify({ ...prev, ...patch });
+          session.save(shownAttempt.id, currentCodes);
+          if (statusEl) statusEl.textContent = "Guardado ✓";
+        };
+
+        els.article.querySelectorAll("input[data-t35-mc]").forEach((inp) => {
+          inp.addEventListener("change", () => persistCode(Number(inp.dataset.t35Mc), { choice: inp.value }));
+        });
+        els.article.querySelectorAll("textarea[data-t35-dev]").forEach((ta) => {
+          ta.addEventListener("input", () => persistCode(Number(ta.dataset.t35Dev), { text: ta.value }));
+        });
+
+        const submitExam = () => {
+          clearExamTimer();
+          const frozen = session.freeze(shownAttempt.id, currentCodes);
+          const scores = mcQs.map((q, qIdx) => {
+            const d = parseExamDraft(frozen.codigos[qIdx]);
+            const ok = Boolean(q.options.find((o) => o.id === d.choice)?.ok);
+            return ok ? (q.points || 10) : 0;
+          });
+          session.recordGrade(shownAttempt.id, scores);
+          const doneSet = getCompletedSet();
+          doneSet.add(ev.id);
+          saveCompletedSet(doneSet);
+          updateSidebarStats(catalog);
+          reviewAttemptId = shownAttempt.id;
+          PyBook.announce?.("Certamen entregado y corregido.");
+          draw();
+        };
+
+        els.article.querySelector("#t35-submit-exam")?.addEventListener("click", submitExam);
+
+        const timerEl = els.article.querySelector("#t35-exam-timer");
+        const warned = new Set();
+        activeExamTimerId = setInterval(() => {
+          const rem = PyBook.certamenSession.remaining(shownAttempt, Date.now());
+          if (timerEl) timerEl.textContent = formatMMSS(rem);
+          for (const mark of [1800, 600, 300, 60]) {
+            if (rem <= mark && rem > mark - 2 && !warned.has(mark)) {
+              warned.add(mark);
+              PyBook.announce?.(`Quedan ${Math.round(mark / 60)} minutos en el certamen.`);
+            }
+          }
+          if (rem <= 0) submitExam();
+        }, 1000);
+      }
+
+      if (isReviewed && shownAttempt) {
+        els.article.querySelectorAll("select[data-t35-self]").forEach((sel) => {
+          sel.addEventListener("change", () => {
+            const all = storage.get(EXAM_REVIEW_KEY, {}) || {};
+            const cur = { ...(all[shownAttempt.id] || {}), [sel.dataset.t35Self]: Number(sel.value) };
+            storage.set(EXAM_REVIEW_KEY, { ...all, [shownAttempt.id]: cur });
+            draw();
+          });
+        });
+      }
+    }
+
+    draw();
+    setPrevNext(prevRoute, nextRoute);
+    return `TEL-335 · ${ev.code} · ${ev.rawTitle}`;
+  }
+
   function renderEvaluationView(catalog, ev, prevRoute, nextRoute) {
+    if (ev.kind === "exam" && ev.versions) {
+      return renderExamView(catalog, ev, prevRoute, nextRoute);
+    }
     const els = PyBook._ctx?.els;
     if (!els?.article) return ev.rawTitle;
     const { html } = PyBook;
@@ -708,6 +1058,7 @@
   async function renderTel335Route(chapterId, myToken) {
     const ctx = PyBook._ctx;
     if (!ctx) return false;
+    clearExamTimer();
     const { els, expandedNodes } = ctx;
     const catalog = await ensureTel335Catalog();
     if (myToken !== undefined && myToken !== ctx.activeRenderToken) return false;
@@ -734,6 +1085,9 @@
         if (lessonData) pageTitle = renderLessonView(catalog, modData, lessonData, prev, next);
       } else {
         expandedNodes.add("tel335-evals");
+        if (typeof PyBook.ensureCertamen === "function" && !PyBook.certamenSession) {
+          await PyBook.ensureCertamen();
+        }
         const evals = await ensureEvaluations(catalog);
         if (myToken !== undefined && myToken !== ctx.activeRenderToken) return false;
         const evData = evals.find((e) => e.id === entry.id);

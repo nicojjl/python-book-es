@@ -936,26 +936,29 @@
     {
       "id": "tel335-certamen-1",
       "code": "C1 · 10%",
-      "shortTitle": "Certamen 1 · M01–M04 (10%)",
+      "shortTitle": "Certamen 1 · M01–M04 (90 min · 10%)",
       "rawTitle": "Certamen 1 · Fundamentos, Web, UX y JavaScript",
       "weightPercent": 10,
-      "scope": "Módulos 01–04 (16 clases)"
+      "scope": "Módulos 01–04 (16 clases) · 90 minutos · Formas A y B · 3 intentos",
+      "duracionMin": 90
     },
     {
       "id": "tel335-certamen-2",
       "code": "C2 · 15%",
-      "shortTitle": "Certamen 2 · M05–M08 (15%)",
+      "shortTitle": "Certamen 2 · M05–M08 (90 min · 15%)",
       "rawTitle": "Certamen 2 · Backend REST, MongoDB, Android y Clientes Offline",
       "weightPercent": 15,
-      "scope": "Módulos 05–08 (16 clases)"
+      "scope": "Módulos 05–08 (16 clases) · 90 minutos · Formas A y B · 3 intentos",
+      "duracionMin": 90
     },
     {
       "id": "tel335-certamen-3",
       "code": "C3 · 20%",
-      "shortTitle": "Certamen 3 · M09–M14 (20%)",
+      "shortTitle": "Certamen 3 · M09–M14 (90 min · 20%)",
       "rawTitle": "Certamen 3 · Git, Scrum, IA, Pruebas, Seguridad, Operación y Negocio",
       "weightPercent": 20,
-      "scope": "Módulos 09–14 (24 clases)"
+      "scope": "Módulos 09–14 (24 clases) · 90 minutos · Formas A y B · 3 intentos",
+      "duracionMin": 90
     },
     {
       "id": "tel335-proyecto",
@@ -963,7 +966,8 @@
       "shortTitle": "Proyecto Guiado · ReservaFácil (40%)",
       "rawTitle": "Proyecto Semestral · Sistema de Reservas para un Negocio Local",
       "weightPercent": 40,
-      "scope": "Integración M01–M14 (web + Android + REST + MongoDB + Scrum + negocio)"
+      "scope": "Integración M01–M14 (web + Android + REST + MongoDB + Scrum + negocio)",
+      "duracionMin": null
     }
   ]
 }

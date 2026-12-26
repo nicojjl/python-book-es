@@ -61,12 +61,31 @@ assert.equal(weights["tel335-certamen-2"], 15);
 assert.equal(weights["tel335-certamen-3"], 20);
 assert.equal(weights["tel335-proyecto"], 40);
 for (const ev of evalJson.evaluations) {
-  assert.ok(ev.tasks.length >= 4, `${ev.id} debe tener consignas`);
-  for (const t of ev.tasks) {
-    assert.ok(t.rubric && t.partialExample, `${ev.id}.${t.id} requiere rúbrica y ejemplo parcial`);
+  if (ev.kind === "exam") {
+    assert.equal(ev.duracionMin, 90, `${ev.id} debe durar 90 min`);
+    assert.equal(ev.totalPoints, 100, `${ev.id} debe sumar 100 pts`);
+    assert.ok(ev.versions?.A && ev.versions?.B, `${ev.id} debe tener Forma A y Forma B`);
+    for (const ver of ["A", "B"]) {
+      const v = ev.versions[ver];
+      const mcSum = v.mcQuestions.reduce((s, q) => s + q.points, 0);
+      const devSum = v.devTasks.reduce((s, t) => s + t.points, 0);
+      assert.equal(mcSum, 40, `${ev.id}.${ver} MC debe sumar 40 pts`);
+      assert.equal(devSum, 60, `${ev.id}.${ver} desarrollo debe sumar 60 pts`);
+      for (const q of v.mcQuestions) {
+        assert.equal(q.options.filter((o) => o.ok).length, 1, `${ev.id}.${ver}.${q.id} 1 correcta`);
+      }
+      for (const t of v.devTasks) {
+        assert.ok(t.rubric && t.partialExample, `${ev.id}.${ver}.${t.id} requiere rúbrica y ejemplo parcial`);
+      }
+    }
+  } else {
+    assert.ok(ev.tasks.length >= 4, `${ev.id} debe tener consignas`);
+    for (const t of ev.tasks) {
+      assert.ok(t.rubric && t.partialExample, `${ev.id}.${t.id} requiere rúbrica y ejemplo parcial`);
+    }
   }
 }
-console.log("  ✅ 3 certámenes (10/15/20%) y proyecto (40%) verificados con rúbrica y ejemplos parciales");
+console.log("  ✅ 3 certámenes 90 min (Formas A/B, 40+60=100 pts) y proyecto (40%) verificados");
 
 // 3. Puntos de integración en LibroInteractivo
 assert.match(read("content/intro/portada.html"), /href="#tel335-bienvenida"/);
@@ -108,7 +127,10 @@ const article = makeEl("chapter-article");
 article.querySelector = (sel) => (sel.startsWith("#") ? byId.get(sel.slice(1)) || null : null);
 
 const sb = {
-  console, Promise, Set, Map, Array, Object, Number, String, Boolean, JSON, Math,
+  console, Promise, Set, Map, Array, Object, Number, String, Boolean, JSON, Math, Date,
+  setInterval: () => 1,
+  clearInterval: () => {},
+  crypto: { randomUUID: () => "test-uuid-1" },
   fetch: async (url) => {
     if (url === "tel335/data/catalog.json") return { ok: true, json: async () => catalog };
     if (url === "tel335/data/evaluaciones.json") return { ok: true, json: async () => evalJson };
@@ -126,6 +148,7 @@ const sb = {
 sb.window = sb;
 vm.runInNewContext(read("js/app/html.js"), sb, { filename: "js/app/html.js" });
 vm.runInNewContext(read("js/storage.js"), sb, { filename: "js/storage.js" });
+vm.runInNewContext(read("js/certamen-session.js"), sb, { filename: "js/certamen-session.js" });
 sb.PyBook._ctx = {
   els: {
     article, topbarTitle: makeEl("topbar-title"),
@@ -167,10 +190,17 @@ for (const lid of allLessonIds) {
   for (const lvl of levels.slice(1)) { assert.ok(lvl <= prev + 1, `${lid} salto h${prev}->h${lvl}`); prev = lvl; }
 }
 
-// Las 4 evaluaciones
+// Las 4 evaluaciones (3 certámenes 90 min + proyecto)
 for (const ev of evalJson.evaluations) {
   await sb.PyBook._renderTel335Route(ev.id, 1);
-  assert.match(article.innerHTML, /Pauta de corrección y ejemplo de respuesta parcial/);
+  if (ev.kind === "exam") {
+    assert.match(article.innerHTML, /90 min/);
+    assert.match(article.innerHTML, /Forma A/);
+    assert.match(article.innerHTML, /Forma B/);
+    assert.match(article.innerHTML, /Iniciar certamen \(90 min\)/);
+  } else {
+    assert.match(article.innerHTML, /Pauta de corrección y ejemplo de respuesta parcial/);
+  }
 }
 
 // Toggle completado
