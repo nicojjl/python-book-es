@@ -76,7 +76,7 @@
     const count = chapters.filter((c) => completed.has(c.id)).length;
     const pct = total ? Math.round((count / total) * 100) : 0;
 
-    els.progressSummary.textContent = `Python: ${count} / ${total} (${pct}%)`;
+    els.progressSummary.textContent = `Python: ${count} / ${total}`;
     const englishLessons = [...(ctx.inglesLessons || []), ...(ctx.listeningLessons || []), ...(ctx.speakingLessons || [])];
     window.ReadBookListening?.refreshProgress?.();
     const lessonIds = manifest?.englishLessonIds || {
@@ -94,7 +94,6 @@
       }
       const percentage = ingTotal ? Math.round(ingCount * 100 / ingTotal) : 0;
       els.inglesProgressSummary.textContent = `Inglés: ${ingCount}/${ingTotal}`;
-      els.inglesProgressPercent.textContent = `${percentage}%`;
       els.inglesProgressBar.style.width = `${percentage}%`;
     }
     els.progressBar.style.width = `${pct}%`;
@@ -106,7 +105,6 @@
     const optPct = Math.round((optCount * 100) / optTotal);
     if (els.optProgressSummary) {
       els.optProgressSummary.textContent = `Optimización: ${optCount}/${optTotal}`;
-      els.optProgressPercent.textContent = `${optPct}%`;
       els.optProgressBar.style.width = `${optPct}%`;
     }
 

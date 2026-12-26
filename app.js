@@ -45,10 +45,8 @@
     inglesProgressSummary: document.getElementById("ingles-progress-summary"),
     progressBar: document.getElementById("progress-bar"),
     resetProgressBtn: document.getElementById("reset-progress-btn"),
-    inglesProgressPercent: document.getElementById("ingles-progress-percent"),
     inglesProgressBar: document.getElementById("ingles-progress-bar"),
     optProgressSummary: document.getElementById("opt-progress-summary"),
-    optProgressPercent: document.getElementById("opt-progress-percent"),
     optProgressBar: document.getElementById("opt-progress-bar")
   };
 
