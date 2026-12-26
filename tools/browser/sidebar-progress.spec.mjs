@@ -15,14 +15,14 @@ test("reiniciar exige tres acciones independientes y se puede cancelar", async (
   const reset = page.locator("#reset-progress-btn");
   const status = page.locator("#reset-progress-status");
   const progress = page.locator("#progress-summary");
-  await expect(progress).toHaveText("Python: 1 / 165 (1%)");
+  await expect(progress).toHaveText("Python: 1 / 165");
   const english = page.locator("#ingles-progress-summary");
   await expect(english).toHaveText(/^Inglés: [1-9]/);
   await reset.dblclick();
   await expect(reset).toHaveAttribute("data-confirming", "1");
   await expect(reset).toHaveCSS("background-color", "rgb(130, 31, 37)");
   await expect(status).toContainText("¿Estás seguro?");
-  await expect(progress).toHaveText("Python: 1 / 165 (1%)");
+  await expect(progress).toHaveText("Python: 1 / 165");
 
   await reset.press("Escape");
   await expect(reset).toHaveAccessibleName("Reiniciar progreso");
@@ -30,9 +30,9 @@ test("reiniciar exige tres acciones independientes y se puede cancelar", async (
   await reset.press("Enter");
   await expect(reset).toHaveAttribute("data-confirming", "2");
   await expect(status).toContainText("¿Seguro de nuevo?");
-  await expect(progress).toHaveText("Python: 1 / 165 (1%)");
+  await expect(progress).toHaveText("Python: 1 / 165");
   await reset.press("Enter");
-  await expect(progress).toHaveText("Python: 0 / 165 (0%)");
+  await expect(progress).toHaveText("Python: 0 / 165");
   await expect(reset).toHaveAccessibleName("Reiniciar progreso");
   await expect(english).toHaveText(/^Inglés: 0\//);
   const englishData = await page.evaluate(() => Object.fromEntries(

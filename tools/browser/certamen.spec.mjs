@@ -111,7 +111,7 @@ test("Certamen: acceso con 0 lecciones, Rendir de todas formas, cancelación, re
 
   // Módulo figura como completado (check) aunque queden lecciones pendientes, y el avance de lecciones sigue separado
   await expect(page.locator('[data-module-status="mod-1"] svg path')).toHaveCount(1);
-  await expect(page.locator("#progress-summary")).toHaveText("Python: 0 / 165 (0%)");
+  await expect(page.locator("#progress-summary")).toHaveText("Python: 0 / 165");
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
 
