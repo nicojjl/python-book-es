@@ -1,0 +1,716 @@
+{
+  "id": "tel335-m03",
+  "code": "M03",
+  "title": "M03 · Frontend y experiencia de usuario",
+  "description": "HTML semántico y formularios, CSS adaptable, accesibilidad y navegación por teclado, prototipos y arte multimedial.",
+  "lessons": [
+    {
+      "id": "tel335-m03-l1",
+      "code": "M03 · C1",
+      "shortTitle": "C1 · HTML semántico y formularios (25 min)",
+      "rawTitle": "HTML semántico, estructura de documento y formularios claros",
+      "summary": "Usar landmarks, encabezados en orden y formularios con etiquetas explícitas para usuarios, buscadores y tecnologías de asistencia.",
+      "durationMinutes": 25,
+      "timeSplit": {
+        "planteamiento": 5,
+        "explicacionVisual": 8,
+        "analisisCaso": 7,
+        "practica": 5
+      },
+      "problem": {
+        "title": "Un formulario hecho solo con <div> confunde a lectores de pantalla y móviles",
+        "body": "El botón «Reservar» es un <div onclick> que no responde a Enter ni a Tab, y los campos usan solo placeholder en lugar de <label>.",
+        "ticket": "UX-301 · Formulario de reserva"
+      },
+      "diagram": {
+        "type": "architecture",
+        "title": "Árbol semántico de una página de reservas",
+        "desc": "Jerarquía de regiones header, nav, main, section, form y footer con un único h1.",
+        "steps": [
+          {
+            "num": 1,
+            "short": "Landmarks",
+            "title": "Regiones semánticas",
+            "layer": "Estructura",
+            "detail": "header, nav, main y footer permiten saltar secciones rápido.",
+            "failure": "Anidar todo en divs sin significado."
+          },
+          {
+            "num": 2,
+            "short": "Títulos",
+            "title": "Jerarquía h1–h3",
+            "layer": "Navegación",
+            "detail": "Un h1 por vista y subtítulos sin saltos.",
+            "failure": "Usar h4 solo por tamaño de letra."
+          },
+          {
+            "num": 3,
+            "short": "Labels",
+            "title": "Etiquetas asociadas",
+            "layer": "Formulario",
+            "detail": "Cada input lleva <label for=\"...\"> y name claro.",
+            "failure": "Depender solo de placeholder que desaparece al escribir."
+          },
+          {
+            "num": 4,
+            "short": "Tipos",
+            "title": "Tipos de entrada",
+            "layer": "Móvil",
+            "detail": "type=\"email\", date, number muestran el teclado adecuado.",
+            "failure": "Dejar todo en type=\"text\"."
+          },
+          {
+            "num": 5,
+            "short": "Botón",
+            "title": "Acción nativa",
+            "layer": "Teclado",
+            "detail": "<button type=\"submit\"> funciona con ratón, táctil y Enter.",
+            "failure": "Usar <div onclick> inaccesible por teclado."
+          }
+        ]
+      },
+      "analysis": {
+        "title": "Divs genéricos vs. HTML semántico",
+        "headers": [
+          "Elemento",
+          "Práctica deficiente",
+          "Práctica semántica"
+        ],
+        "rows": [
+          [
+            "Acción principal",
+            "<div onclick=\"save()\">Guardar</div>",
+            "<button type=\"submit\">Guardar</button>"
+          ],
+          [
+            "Campo de correo",
+            "<input placeholder=\"Correo\">",
+            "<label for=\"mail\">Correo</label><input id=\"mail\" type=\"email\" required>"
+          ],
+          [
+            "Bloque principal",
+            "<div class=\"content\">",
+            "<main id=\"contenido\">"
+          ]
+        ],
+        "snippetLabel": null,
+        "snippet": null
+      },
+      "practice": {
+        "orderTitle": "Ordena la construcción de un formulario accesible",
+        "orderItems": [
+          "Definir el landmark <main> y el encabezado <h1>",
+          "Agrupar campos relacionados con <fieldset> y <legend>",
+          "Asociar cada <input> con su <label for>",
+          "Configurar type, autocomplete y validación nativa",
+          "Usar <button type=\"submit\"> y mensajes aria-live para errores"
+        ],
+        "quiz": [
+          {
+            "id": "q1",
+            "prompt": "1. ¿Por qué no basta usar placeholder como etiqueta de un campo?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Desaparece al escribir y no reemplaza un <label> asociado.",
+                "ok": true,
+                "fb": "Correcto. Afecta memoria, usabilidad y lectores de pantalla."
+              },
+              {
+                "id": "b",
+                "text": "Porque bloquea la tecla Enter.",
+                "ok": false,
+                "fb": "Incorrecto. El problema es accesibilidad y claridad."
+              },
+              {
+                "id": "c",
+                "text": "Porque HTML5 no soporta placeholder.",
+                "ok": false,
+                "fb": "Incorrecto. Sí lo soporta, como pista complementaria."
+              }
+            ]
+          },
+          {
+            "id": "q2",
+            "prompt": "2. ¿Qué ventaja entrega <button type=\"submit\"> frente a un <div>?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Foco nativo por Tab, activación con Enter/Espacio y rol semántico automático.",
+                "ok": true,
+                "fb": "Correcto. Los controles nativos resuelven accesibilidad base."
+              },
+              {
+                "id": "b",
+                "text": "Cambia la IP del servidor.",
+                "ok": false,
+                "fb": "Incorrecto. Solo mejora la semántica e interacción."
+              },
+              {
+                "id": "c",
+                "text": "Evita usar CSS.",
+                "ok": false,
+                "fb": "Incorrecto. El botón nativo se estiliza libremente con CSS."
+              }
+            ]
+          },
+          {
+            "id": "q3",
+            "prompt": "3. ¿Qué tipo de input abre el teclado adecuado para correo en móviles?",
+            "options": [
+              {
+                "id": "a",
+                "text": "type=\"email\".",
+                "ok": true,
+                "fb": "Correcto. También habilita validación básica de formato."
+              },
+              {
+                "id": "b",
+                "text": "type=\"hidden\".",
+                "ok": false,
+                "fb": "Incorrecto. hidden no es visible."
+              },
+              {
+                "id": "c",
+                "text": "type=\"range\".",
+                "ok": false,
+                "fb": "Incorrecto. range es un deslizador numérico."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tel335-m03-l2",
+      "code": "M03 · C2",
+      "shortTitle": "C2 · CSS y diseño adaptable (25 min)",
+      "rawTitle": "CSS moderno, maquetación flexible y diseño adaptable",
+      "summary": "Construir interfaces fluidas desde móvil (390 px) hasta escritorio usando variables CSS, Flexbox, Grid y media queries.",
+      "durationMinutes": 25,
+      "timeSplit": {
+        "planteamiento": 5,
+        "explicacionVisual": 8,
+        "analisisCaso": 7,
+        "practica": 5
+      },
+      "problem": {
+        "title": "La tabla de horarios provoca scroll horizontal en teléfonos",
+        "body": "Los anchos fijos en píxeles (width: 980px) obligan a hacer zoom horizontal en pantallas de 390 px y tapan el botón de reservar.",
+        "ticket": "UX-302 · Vista móvil 390 px"
+      },
+      "diagram": {
+        "type": "flow",
+        "title": "Estrategia mobile-first con Flexbox y Grid",
+        "desc": "Progresión desde una columna fluida en móvil hasta rejilla adaptable en tablet y escritorio.",
+        "steps": [
+          {
+            "num": 1,
+            "short": "Tokens",
+            "title": "Variables de diseño",
+            "layer": "Sistema",
+            "detail": "Colores, espaciados y radios centralizados en :root.",
+            "failure": "Repetir valores mágicos en cada regla."
+          },
+          {
+            "num": 2,
+            "short": "Fluido",
+            "title": "Base móvil fluida",
+            "layer": "390 px",
+            "detail": "Una columna, width: 100%, max-width y box-sizing: border-box.",
+            "failure": "Usar anchos fijos de escritorio."
+          },
+          {
+            "num": 3,
+            "short": "Flex",
+            "title": "Flexbox para ejes 1D",
+            "layer": "Componentes",
+            "detail": "Barras de botones, tarjetas y alineaciones con gap y flex-wrap.",
+            "failure": "Usar floats o márgenes negativos."
+          },
+          {
+            "num": 4,
+            "short": "Grid",
+            "title": "CSS Grid para 2D",
+            "layer": "Rejilla",
+            "detail": "repeat(auto-fit, minmax(220px, 1fr)) adapta columnas automáticamente.",
+            "failure": "Crear 12 media queries manuales."
+          },
+          {
+            "num": 5,
+            "short": "Breakpoints",
+            "title": "Ajustes por espacio",
+            "layer": "Media query",
+            "detail": "Cambiar layout solo donde el contenido lo pide.",
+            "failure": "Ocultar funciones esenciales en móvil."
+          }
+        ]
+      },
+      "analysis": {
+        "title": "Flexbox vs. CSS Grid",
+        "headers": [
+          "Criterio",
+          "Flexbox",
+          "CSS Grid"
+        ],
+        "rows": [
+          [
+            "Dimensiones",
+            "Una dimensión (fila o columna)",
+            "Dos dimensiones (filas y columnas)"
+          ],
+          [
+            "Caso ideal",
+            "Barras de navegación, acciones, chips",
+            "Catálogos, calendarios, paneles"
+          ],
+          [
+            "Envolvimiento",
+            "flex-wrap: wrap",
+            "auto-fit / minmax()"
+          ]
+        ],
+        "snippetLabel": "Rejilla adaptable sin desbordamiento",
+        "snippet": ".slots-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));\n  gap: 0.75rem;\n}"
+      },
+      "practice": {
+        "orderTitle": "Ordena un flujo CSS mobile-first",
+        "orderItems": [
+          "Definir tokens de color, fuente y espacio en :root",
+          "Maquetar el flujo base para 390 px en una columna",
+          "Usar flex-wrap y gap en controles internos",
+          "Aplicar Grid con minmax() para catálogos",
+          "Verificar zoom 200% y ausencia de scroll horizontal"
+        ],
+        "quiz": [
+          {
+            "id": "q1",
+            "prompt": "1. ¿Qué propiedad evita que un ancho fijo de 980 px rompa un móvil de 390 px?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Usar width: 100% y max-width en lugar de width fijo.",
+                "ok": true,
+                "fb": "Correcto. Así el contenedor se adapta al viewport."
+              },
+              {
+                "id": "b",
+                "text": "Eliminar el viewport meta tag.",
+                "ok": false,
+                "fb": "Incorrecto. Sin viewport el móvil reduce todo el texto."
+              },
+              {
+                "id": "c",
+                "text": "Poner overflow: hidden en body.",
+                "ok": false,
+                "fb": "Incorrecto. Eso recortaría contenido útil en vez de adaptarlo."
+              }
+            ]
+          },
+          {
+            "id": "q2",
+            "prompt": "2. ¿Para qué caso encaja mejor CSS Grid que Flexbox?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Una rejilla bidimensional de horarios y salas.",
+                "ok": true,
+                "fb": "Correcto. Grid controla filas y columnas a la vez."
+              },
+              {
+                "id": "b",
+                "text": "Un único botón con ícono y texto.",
+                "ok": false,
+                "fb": "Incorrecto. Un eje simple es ideal para Flexbox."
+              },
+              {
+                "id": "c",
+                "text": "Cambiar el idioma de la página.",
+                "ok": false,
+                "fb": "Incorrecto. Es un atributo HTML (lang)."
+              }
+            ]
+          },
+          {
+            "id": "q3",
+            "prompt": "3. ¿Qué ventaja dan las variables CSS en :root?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Mantener coherencia visual y facilitar temas como claro/oscuro.",
+                "ok": true,
+                "fb": "Correcto. Un cambio en el token actualiza todo el sistema."
+              },
+              {
+                "id": "b",
+                "text": "Reemplazan HTTPS.",
+                "ok": false,
+                "fb": "Incorrecto. No guardan relación con seguridad de transporte."
+              },
+              {
+                "id": "c",
+                "text": "Aceleran consultas MongoDB.",
+                "ok": false,
+                "fb": "Incorrecto. Solo aplican en presentación."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tel335-m03-l3",
+      "code": "M03 · C3",
+      "shortTitle": "C3 · Accesibilidad y teclado (25 min)",
+      "rawTitle": "Accesibilidad (WCAG 2.2 AA) y navegación por teclado",
+      "summary": "Asegurar contraste, foco visible, tamaño táctil, movimiento reducido y anuncios ARIA comprensibles sin depender solo del color.",
+      "durationMinutes": 25,
+      "timeSplit": {
+        "planteamiento": 5,
+        "explicacionVisual": 8,
+        "analisisCaso": 7,
+        "practica": 5
+      },
+      "problem": {
+        "title": "Un usuario con teclado no sabe en qué botón está ni puede cerrar el modal",
+        "body": "El CSS tenía outline: none en todos los botones y el estado «ocupado» se indicaba únicamente con un círculo rojo sin texto.",
+        "ticket": "UX-303 · Auditoría WCAG"
+      },
+      "diagram": {
+        "type": "flow",
+        "title": "Principios POUR aplicados a una interfaz interactiva",
+        "desc": "Perceptible, Operable, Comprensible y Robusto con ejemplos verificables de ReservaFácil.",
+        "steps": [
+          {
+            "num": 1,
+            "short": "Perceptible",
+            "title": "Contraste y texto",
+            "layer": "P",
+            "detail": "Contraste >=4.5:1, alt en imágenes y no comunicar estado solo con color.",
+            "failure": "Texto gris claro sobre fondo blanco."
+          },
+          {
+            "num": 2,
+            "short": "Operable",
+            "title": "Teclado y tacto",
+            "layer": "O",
+            "detail": "Tab lógico, :focus-visible claro, Escape para cerrar y targets >=44 px.",
+            "failure": "Quitar outline sin reemplazo visible."
+          },
+          {
+            "num": 3,
+            "short": "Comprensible",
+            "title": "Errores claros",
+            "layer": "U",
+            "detail": "Explicar qué falló y cómo corregirlo en lenguaje simple.",
+            "failure": "Mostrar solo «Error 17»."
+          },
+          {
+            "num": 4,
+            "short": "Robusto",
+            "title": "ARIA y semántica",
+            "layer": "R",
+            "detail": "aria-live=\"polite\" para feedback dinámico y roles nativos.",
+            "failure": "Abusar de ARIA donde bastaba un <button>."
+          },
+          {
+            "num": 5,
+            "short": "Movimiento",
+            "title": "Preferencia usuario",
+            "layer": "Respeto",
+            "detail": "Respetar prefers-reduced-motion en transiciones.",
+            "failure": "Forzar animaciones intensas."
+          }
+        ]
+      },
+      "analysis": {
+        "title": "Defecto común vs. corrección accesible",
+        "headers": [
+          "Defecto",
+          "Impacto",
+          "Corrección"
+        ],
+        "rows": [
+          [
+            "outline: none",
+            "Usuario de teclado se pierde",
+            ":focus-visible con borde de alto contraste"
+          ],
+          [
+            "Solo punto rojo/verde",
+            "Inaccesible para daltonismo",
+            "Ícono + texto («Ocupado» / «Libre»)"
+          ],
+          [
+            "Botón de 20×20 px",
+            "Difícil en móvil",
+            "Área táctil mínima de 44×44 px"
+          ]
+        ],
+        "snippetLabel": null,
+        "snippet": null
+      },
+      "practice": {
+        "orderTitle": "Ordena una revisión rápida de accesibilidad",
+        "orderItems": [
+          "Recorrer toda la vista solo con Tab, Shift+Tab y Enter",
+          "Confirmar contraste >=4.5:1 en texto y controles",
+          "Comprobar que ningún estado dependa solo del color",
+          "Verificar anuncios aria-live en mensajes de error/éxito",
+          "Respetar prefers-reduced-motion y zoom al 200%"
+        ],
+        "quiz": [
+          {
+            "id": "q1",
+            "prompt": "1. ¿Por qué no debe eliminarse el indicador de foco sin reemplazo?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Impide saber qué elemento recibirá Enter o Espacio al navegar con teclado.",
+                "ok": true,
+                "fb": "Correcto. Usa :focus-visible para un foco claro y limpio."
+              },
+              {
+                "id": "b",
+                "text": "Porque el navegador deja de cargar JavaScript.",
+                "ok": false,
+                "fb": "Incorrecto. Es un problema de operabilidad."
+              },
+              {
+                "id": "c",
+                "text": "Porque impide el envío de cookies.",
+                "ok": false,
+                "fb": "Incorrecto. No afecta la red."
+              }
+            ]
+          },
+          {
+            "id": "q2",
+            "prompt": "2. ¿Cómo mejorar un indicador de sala que solo usa color verde/rojo?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Agregar etiqueta textual o símbolo claro («Libre» / «Ocupado»).",
+                "ok": true,
+                "fb": "Correcto. Así también se entiende sin percibir el matiz."
+              },
+              {
+                "id": "b",
+                "text": "Hacer el círculo más pequeño.",
+                "ok": false,
+                "fb": "Incorrecto. Empeora la legibilidad."
+              },
+              {
+                "id": "c",
+                "text": "Quitar la leyenda.",
+                "ok": false,
+                "fb": "Incorrecto. Aumenta la ambigüedad."
+              }
+            ]
+          },
+          {
+            "id": "q3",
+            "prompt": "3. ¿Qué regla CSS respeta a usuarios sensibles al movimiento?",
+            "options": [
+              {
+                "id": "a",
+                "text": "@media (prefers-reduced-motion: reduce).",
+                "ok": true,
+                "fb": "Correcto. Permite suavizar o desactivar animaciones."
+              },
+              {
+                "id": "b",
+                "text": "@media (orientation: landscape).",
+                "ok": false,
+                "fb": "Incorrecto. Solo detecta orientación."
+              },
+              {
+                "id": "c",
+                "text": "display: none.",
+                "ok": false,
+                "fb": "Incorrecto. Ocultaría el contenido."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tel335-m03-l4",
+      "code": "M03 · C4",
+      "shortTitle": "C4 · Prototipos, diseño visual y arte multimedial (25 min)",
+      "rawTitle": "Prototipos, jerarquía visual y arte multimedial ligero",
+      "summary": "Conectar el contenido de arte multimedial del programa TEL-335 con prototipos rápidos, SVG ligeros, tipografía y peso de descarga.",
+      "durationMinutes": 25,
+      "timeSplit": {
+        "planteamiento": 5,
+        "explicacionVisual": 8,
+        "analisisCaso": 7,
+        "practica": 5
+      },
+      "problem": {
+        "title": "Un banner de 6 MB arruina la carga en datos móviles",
+        "body": "El diseñador entregó una portada con tres PNG gigantes sin comprimir y una paleta de 9 colores brillantes que compiten con el botón «Confirmar reserva».",
+        "ticket": "UX-304 · Identidad visual Mirador"
+      },
+      "diagram": {
+        "type": "flow",
+        "title": "Del boceto en papel al asset multimedial optimizado",
+        "desc": "Etapas de wireframe, prototipo interactivo, sistema visual y optimización de SVG/WebP/audio.",
+        "steps": [
+          {
+            "num": 1,
+            "short": "Wireframe",
+            "title": "Boceto de baja fidelidad",
+            "layer": "Estructura",
+            "detail": "Valida el flujo de reserva antes de discutir tipografías.",
+            "failure": "Pulir sombras antes de saber qué pantallas existen."
+          },
+          {
+            "num": 2,
+            "short": "Jerarquía",
+            "title": "Jerarquía visual",
+            "layer": "Lectura",
+            "detail": "Un acento principal para la acción primaria, mucho espacio en blanco y escala tipográfica clara.",
+            "failure": "Poner todos los botones en rojo brillante."
+          },
+          {
+            "num": 3,
+            "short": "Vector",
+            "title": "SVG para íconos/diagramas",
+            "layer": "Gráficos",
+            "detail": "Nitidez en cualquier DPI, peso mínimo y accesibilidad con <title>/<desc>.",
+            "failure": "Exportar íconos simples como PNG de 500 KB."
+          },
+          {
+            "num": 4,
+            "short": "Raster",
+            "title": "Fotos en WebP/AVIF",
+            "layer": "Medios",
+            "detail": "Dimensiones acordes al contenedor y loading=\"lazy\" fuera de portada.",
+            "failure": "Servir una foto de 4000 px en un recuadro de 200 px."
+          },
+          {
+            "num": 5,
+            "short": "Licencia",
+            "title": "Atribución y licencias",
+            "layer": "Legal",
+            "detail": "Documentar autoría y licencias de fuentes, íconos y audio.",
+            "failure": "Usar recursos con derechos sin permiso."
+          }
+        ]
+      },
+      "analysis": {
+        "title": "Selección de formato multimedial",
+        "headers": [
+          "Tipo de recurso",
+          "Formato recomendado",
+          "Por qué"
+        ],
+        "rows": [
+          [
+            "Íconos, logotipos, diagramas",
+            "SVG inline o sprite",
+            "Escala sin pixelarse y pesa muy pocos KB"
+          ],
+          [
+            "Fotografías de salas",
+            "WebP / AVIF optimizado",
+            "Alta compresión con buena calidad visual"
+          ],
+          [
+            "Video o demostración breve",
+            "MP4/WebM corto sin autoplay ruidoso",
+            "Respeta datos móviles y accesibilidad"
+          ]
+        ],
+        "snippetLabel": null,
+        "snippet": null
+      },
+      "practice": {
+        "orderTitle": "Ordena el flujo de diseño y arte multimedial",
+        "orderItems": [
+          "Bocetar wireframe y validar flujo de tareas",
+          "Definir jerarquía tipográfica y un color de acento principal",
+          "Diseñar íconos y diagramas en SVG accesible",
+          "Optimizar imágenes fotográficas al tamaño real de uso",
+          "Verificar licencias y presupuesto de carga en móvil"
+        ],
+        "quiz": [
+          {
+            "id": "q1",
+            "prompt": "1. ¿Qué formato conviene para un diagrama técnico interactivo?",
+            "options": [
+              {
+                "id": "a",
+                "text": "SVG con <title> y <desc>.",
+                "ok": true,
+                "fb": "Correcto. Es ligero, nítido y accesible."
+              },
+              {
+                "id": "b",
+                "text": "BMP sin compresión.",
+                "ok": false,
+                "fb": "Incorrecto. Es enorme y no escala bien."
+              },
+              {
+                "id": "c",
+                "text": "Captura JPEG dentro de un div.",
+                "ok": false,
+                "fb": "Incorrecto. Pierde nitidez e interactividad."
+              }
+            ]
+          },
+          {
+            "id": "q2",
+            "prompt": "2. ¿Qué principio mejora la jerarquía de una pantalla de reserva?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Destacar una sola acción primaria y mantener buen espacio en blanco.",
+                "ok": true,
+                "fb": "Correcto. Guía la vista del usuario sin ruido."
+              },
+              {
+                "id": "b",
+                "text": "Poner cinco tipografías distintas en el mismo bloque.",
+                "ok": false,
+                "fb": "Incorrecto. Genera desorden visual."
+              },
+              {
+                "id": "c",
+                "text": "Usar texto de 9 px para ahorrar altura.",
+                "ok": false,
+                "fb": "Incorrecto. Perjudica la legibilidad."
+              }
+            ]
+          },
+          {
+            "id": "q3",
+            "prompt": "3. ¿Qué debes revisar antes de publicar una fuente o ilustración?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Su licencia y atribución requerida.",
+                "ok": true,
+                "fb": "Correcto. Evita problemas legales y mantiene trazabilidad."
+              },
+              {
+                "id": "b",
+                "text": "Solo que se vea bonita.",
+                "ok": false,
+                "fb": "Incorrecto. Las licencias también importan en entregas reales."
+              },
+              {
+                "id": "c",
+                "text": "Que pese más de 5 MB.",
+                "ok": false,
+                "fb": "Incorrecto. El peso debe optimizarse."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

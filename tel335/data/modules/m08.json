@@ -1,0 +1,721 @@
+{
+  "id": "tel335-m08",
+  "code": "M08",
+  "title": "M08 · Clientes conectados y sin conexión",
+  "description": "Android consumiendo API REST, estados de carga/error/vacío, persistencia local y sincronización, conflictos, reintentos y operaciones duplicadas.",
+  "lessons": [
+    {
+      "id": "tel335-m08-l1",
+      "code": "M08 · C1",
+      "shortTitle": "C1 · Android consumiendo la API REST (25 min)",
+      "rawTitle": "Android consumiendo una API REST fuera del hilo principal",
+      "summary": "Ejecutar peticiones HTTP en segundo plano, parsear JSON con seguridad y volver al hilo de UI para actualizar las vistas.",
+      "durationMinutes": 25,
+      "timeSplit": {
+        "planteamiento": 5,
+        "explicacionVisual": 8,
+        "analisisCaso": 7,
+        "practica": 5
+      },
+      "problem": {
+        "title": "La app muestra NetworkOnMainThreadException o se congela al consultar salas",
+        "body": "El cliente HTTP corría en el hilo de UI. En redes móviles lentas, Android bloquea la pantalla o lanza excepción.",
+        "ticket": "MOB-801 · ANR en pantalla de salas"
+      },
+      "diagram": {
+        "type": "sequence",
+        "title": "Petición REST segura en Android",
+        "desc": "Hilo UI inicia carga → Executor/hilo de fondo llama HTTPS → parsea JSON → publica resultado en hilo UI.",
+        "steps": [
+          {
+            "num": 1,
+            "short": "UI thread",
+            "title": "Iniciar estado loading",
+            "layer": "Hilo UI",
+            "detail": "Mostrar progreso y bloquear doble toque.",
+            "failure": "Hacer red en el hilo principal."
+          },
+          {
+            "num": 2,
+            "short": "Worker",
+            "title": "Hilo de fondo",
+            "layer": "Concurrencia",
+            "detail": "Ejecutar HTTP con timeouts de conexión y lectura.",
+            "failure": "Esperar infinitamente sin timeout."
+          },
+          {
+            "num": 3,
+            "short": "HTTP",
+            "title": "Validar código HTTP",
+            "layer": "Red",
+            "detail": "Distinguir 2xx, 4xx (cliente/permiso) y 5xx (servidor).",
+            "failure": "Parsear un HTML 502 como JSON."
+          },
+          {
+            "num": 4,
+            "short": "Mapper",
+            "title": "Parseo defensivo",
+            "layer": "Datos",
+            "detail": "Convertir JSON a objetos Reservation manejando campos ausentes.",
+            "failure": "Dejar que un campo extra o nulo tumbe la app."
+          },
+          {
+            "num": 5,
+            "short": "Callback",
+            "title": "Volver al hilo UI",
+            "layer": "Hilo UI",
+            "detail": "Actualizar vistas con runOnUiThread/LiveData si la Activity sigue viva.",
+            "failure": "Tocar vistas destruidas tras rotar."
+          }
+        ]
+      },
+      "analysis": {
+        "title": "Sin timeout ni hilo de fondo vs. cliente resiliente",
+        "headers": [
+          "Aspecto",
+          "Llamada ingenua",
+          "Cliente REST robusto"
+        ],
+        "rows": [
+          [
+            "Hilo de ejecución",
+            "Hilo UI (excepción / ANR)",
+            "Hilo de fondo + retorno a UI"
+          ],
+          [
+            "Timeout",
+            "Indefinido",
+            "Acotado (ej. 10 s conexión / 15 s lectura)"
+          ],
+          [
+            "Error 401/409/500",
+            "Mensaje genérico o crash",
+            "Manejo específico y recuperable"
+          ]
+        ],
+        "snippetLabel": null,
+        "snippet": null
+      },
+      "practice": {
+        "orderTitle": "Ordena una llamada REST segura desde Android",
+        "orderItems": [
+          "Mostrar indicador de carga en el hilo UI",
+          "Despachar petición HTTPS con timeouts a un hilo de fondo",
+          "Comprobar código de estado HTTP antes de parsear",
+          "Mapear JSON a modelos Java validando nulos",
+          "Volver al hilo UI para mostrar datos o error accionable"
+        ],
+        "quiz": [
+          {
+            "id": "q1",
+            "prompt": "1. ¿Por qué Android prohíbe peticiones de red en el hilo principal?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Porque bloquearía el dibujo y respuesta táctil, causando congelamiento (ANR).",
+                "ok": true,
+                "fb": "Correcto. La red siempre se ejecuta en segundo plano."
+              },
+              {
+                "id": "b",
+                "text": "Porque el hilo principal no soporta JSON.",
+                "ok": false,
+                "fb": "Incorrecto. Es una restricción de capacidad de respuesta UI."
+              },
+              {
+                "id": "c",
+                "text": "Porque impide usar XML.",
+                "ok": false,
+                "fb": "Incorrecto. No está relacionado."
+              }
+            ]
+          },
+          {
+            "id": "q2",
+            "prompt": "2. ¿Para qué sirven los timeouts de conexión y lectura?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Evitar que la app espere eternamente si el servidor o la señal se cuelgan.",
+                "ok": true,
+                "fb": "Correcto. Permiten informar el fallo y ofrecer reintento."
+              },
+              {
+                "id": "b",
+                "text": "Aumentar el brillo de la pantalla.",
+                "ok": false,
+                "fb": "Incorrecto. Solo acotan espera de red."
+              },
+              {
+                "id": "c",
+                "text": "Omitir TLS.",
+                "ok": false,
+                "fb": "Incorrecto. TLS sigue activo."
+              }
+            ]
+          },
+          {
+            "id": "q3",
+            "prompt": "3. ¿Qué debe verificar la app antes de parsear el cuerpo como JSON?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Que el código HTTP y Content-Type sean los esperados.",
+                "ok": true,
+                "fb": "Correcto. Evita fallos ante respuestas HTML 502/503."
+              },
+              {
+                "id": "b",
+                "text": "Que el tema sea claro.",
+                "ok": false,
+                "fb": "Incorrecto. No afecta el parseo."
+              },
+              {
+                "id": "c",
+                "text": "Que no haya espacio en el disco.",
+                "ok": false,
+                "fb": "Incorrecto. No es el chequeo del response."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tel335-m08-l2",
+      "code": "M08 · C2",
+      "shortTitle": "C2 · Estados de carga, error y vacío (25 min)",
+      "rawTitle": "Diseñar explícitamente estados de carga, éxito, vacío y error",
+      "summary": "Evitar pantallas en blanco o spinners eternos modelando los cuatro estados posibles de toda vista conectada.",
+      "durationMinutes": 25,
+      "timeSplit": {
+        "planteamiento": 5,
+        "explicacionVisual": 8,
+        "analisisCaso": 7,
+        "practica": 5
+      },
+      "problem": {
+        "title": "Un usuario nuevo ve una pantalla totalmente blanca y cree que la app está rota",
+        "body": "No tenía reservas aún, pero la app no distinguía «sin datos todavía» (vacío) de «aún cargando» ni de «falló la conexión».",
+        "ticket": "MOB-802 · Pantalla en blanco"
+      },
+      "diagram": {
+        "type": "state",
+        "title": "Máquina de estados de una pantalla conectada",
+        "desc": "Loading → Content / Empty / Error (con botón Reintentar) y aviso offline cuando se muestran datos cacheados.",
+        "steps": [
+          {
+            "num": 1,
+            "short": "Loading",
+            "title": "Cargando",
+            "layer": "Estado",
+            "detail": "Indicador breve + texto accesible «Cargando reservas…».",
+            "failure": "Dejar la pantalla vacía mientras espera."
+          },
+          {
+            "num": 2,
+            "short": "Content",
+            "title": "Contenido",
+            "layer": "Estado",
+            "detail": "Lista con datos y sello «Actualizado hace 1 min» si conviene.",
+            "failure": "Ocultar si los datos provienen de caché."
+          },
+          {
+            "num": 3,
+            "short": "Empty",
+            "title": "Vacío guiado",
+            "layer": "Estado",
+            "detail": "Explica que aún no hay reservas y ofrece acción «Crear primera reserva».",
+            "failure": "Mostrar pantalla blanca sin guía."
+          },
+          {
+            "num": 4,
+            "short": "Error",
+            "title": "Error recuperable",
+            "layer": "Estado",
+            "detail": "Diferencia «Sin conexión» de «Error del servidor» e incluye Reintentar.",
+            "failure": "Mostrar códigos crudos sin acción posible."
+          },
+          {
+            "num": 5,
+            "short": "Offline",
+            "title": "Caché con aviso",
+            "layer": "Resiliencia",
+            "detail": "Si hay datos guardados, mostrarlos con banner «Sin conexión · solo lectura».",
+            "failure": "Borrar la lista útil apenas cae el Wi-Fi."
+          }
+        ]
+      },
+      "analysis": {
+        "title": "Los 4 estados obligatorios de UI conectada",
+        "headers": [
+          "Estado",
+          "Qué ve el usuario",
+          "Acción disponible"
+        ],
+        "rows": [
+          [
+            "Cargando",
+            "Progreso o esqueleto",
+            "Esperar sin doble envío"
+          ],
+          [
+            "Vacío",
+            "«Aún no tienes reservas»",
+            "Ir a reservar"
+          ],
+          [
+            "Error",
+            "Motivo claro en español",
+            "Reintentar"
+          ],
+          [
+            "Caché offline",
+            "Últimos datos + banner",
+            "Ver / actualizar al volver red"
+          ]
+        ],
+        "snippetLabel": null,
+        "snippet": null
+      },
+      "practice": {
+        "orderTitle": "Ordena las transiciones al abrir «Mis reservas»",
+        "orderItems": [
+          "Entrar en estado loading (mostrando caché si existe)",
+          "Consultar GET /api/reservations con timeout",
+          "Si falla la red, pasar a error con botón Reintentar",
+          "Si responde 200 con [], mostrar estado vacío guiado",
+          "Si responde 200 con datos, renderizar lista actualizada"
+        ],
+        "quiz": [
+          {
+            "id": "q1",
+            "prompt": "1. ¿En qué se diferencia el estado «vacío» del estado «error»?",
+            "options": [
+              {
+                "id": "a",
+                "text": "En vacío la consulta funcionó y no hay registros; en error no se pudo obtener la información.",
+                "ok": true,
+                "fb": "Correcto. Cada uno necesita mensaje y acción distinta."
+              },
+              {
+                "id": "b",
+                "text": "Son idénticos: ambos muestran pantalla blanca.",
+                "ok": false,
+                "fb": "Incorrecto. Ninguno debe mostrar pantalla blanca."
+              },
+              {
+                "id": "c",
+                "text": "El error solo existe en Android.",
+                "ok": false,
+                "fb": "Incorrecto. Aplica a web y móvil."
+              }
+            ]
+          },
+          {
+            "id": "q2",
+            "prompt": "2. ¿Qué mejora la experiencia si ya había reservas cacheadas y cae el Wi-Fi?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Mostrar la lista guardada con un aviso claro de que está sin conexión.",
+                "ok": true,
+                "fb": "Correcto. Permite seguir consultando horarios."
+              },
+              {
+                "id": "b",
+                "text": "Borrar todo el almacenamiento local.",
+                "ok": false,
+                "fb": "Incorrecto. Quita información útil."
+              },
+              {
+                "id": "c",
+                "text": "Cerrar la sesión del usuario.",
+                "ok": false,
+                "fb": "Incorrecto. No es un fallo de autenticación."
+              }
+            ]
+          },
+          {
+            "id": "q3",
+            "prompt": "3. ¿Qué botón no debería faltar en una vista de error de red?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Reintentar.",
+                "ok": true,
+                "fb": "Correcto. Da recuperación inmediata al usuario."
+              },
+              {
+                "id": "b",
+                "text": "Desinstalar app.",
+                "ok": false,
+                "fb": "Incorrecto. No resuelve un corte de red."
+              },
+              {
+                "id": "c",
+                "text": "Borrar base de datos.",
+                "ok": false,
+                "fb": "Incorrecto. Nunca debe exponerse."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tel335-m08-l3",
+      "code": "M08 · C3",
+      "shortTitle": "C3 · Persistencia local y sincronización (25 min)",
+      "rawTitle": "Persistencia local (Room/SQLite, localStorage) y cola de sincronización",
+      "summary": "Guardar lecturas para consulta offline, encolar acciones pendientes y marcar claramente qué está sincronizado y qué está pendiente.",
+      "durationMinutes": 25,
+      "timeSplit": {
+        "planteamiento": 5,
+        "explicacionVisual": 8,
+        "analisisCaso": 7,
+        "practica": 5
+      },
+      "problem": {
+        "title": "Un técnico en subterráneo pierde los cambios al volver a tener señal",
+        "body": "La app decía «Guardado» cuando solo había escrito en memoria RAM. Al cerrar la app o entrar a un túnel, se perdía el cambio.",
+        "ticket": "MOB-803 · Borrador perdido en metro"
+      },
+      "diagram": {
+        "type": "flow",
+        "title": "Arquitectura offline-first con cola de salida (outbox)",
+        "desc": "UI escribe en almacenamiento local con estado PENDING_SYNC → Worker sincroniza al recuperar red → servidor confirma SYNCED.",
+        "steps": [
+          {
+            "num": 1,
+            "short": "Local",
+            "title": "Caché persistente",
+            "layer": "Dispositivo",
+            "detail": "SQLite/Room (Android) o IndexedDB/localStorage (web) sobreviven a reinicios.",
+            "failure": "Guardar solo en variables en RAM."
+          },
+          {
+            "num": 2,
+            "short": "Outbox",
+            "title": "Cola de pendientes",
+            "layer": "Sincronización",
+            "detail": "Cada acción offline guarda id, payload, clientRequestId y createdAt.",
+            "failure": "Reintentar sin distinguir qué operación es."
+          },
+          {
+            "num": 3,
+            "short": "Estado UX",
+            "title": "Sincronía visible",
+            "layer": "UI",
+            "detail": "Mostrar «Pendiente de envío» vs. «Confirmado por servidor».",
+            "failure": "Mentir mostrando «Confirmado» sin respuesta del servidor."
+          },
+          {
+            "num": 4,
+            "short": "Sync",
+            "title": "Envío al recuperar red",
+            "layer": "Worker",
+            "detail": "Reenviar en orden cuando hay conectividad estable.",
+            "failure": "Vaciar toda la cola aunque la API respondió 500."
+          },
+          {
+            "num": 5,
+            "short": "Seguridad",
+            "title": "No guardar secretos",
+            "layer": "Privacidad",
+            "detail": "Nunca persistir contraseñas en texto plano en caché local.",
+            "failure": "Volcar datos personales de terceros sin protección."
+          }
+        ]
+      },
+      "analysis": {
+        "title": "Solo RAM vs. caché persistente + outbox",
+        "headers": [
+          "Criterio",
+          "Solo memoria",
+          "Caché + cola outbox"
+        ],
+        "rows": [
+          [
+            "Si se cierra la app",
+            "Se pierden cambios",
+            "Sobreviven en disco local"
+          ],
+          [
+            "Estado al usuario",
+            "Engañoso",
+            "Honesto: pendiente vs. confirmado"
+          ],
+          [
+            "Al volver conexión",
+            "Usuario debe rehacer todo",
+            "Se sincroniza con control"
+          ]
+        ],
+        "snippetLabel": null,
+        "snippet": null
+      },
+      "practice": {
+        "orderTitle": "Ordena el ciclo de una acción offline",
+        "orderItems": [
+          "Guardar el cambio en la base local con estado PENDING_SYNC",
+          "Mostrar al usuario que está pendiente de confirmación",
+          "Detectar recuperación de conectividad",
+          "Enviar la operación con su clientRequestId único",
+          "Marcar SYNCED solo al recibir confirmación del servidor"
+        ],
+        "quiz": [
+          {
+            "id": "q1",
+            "prompt": "1. ¿Por qué no debes mostrar «Reserva confirmada» mientras solo está en cola local?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Porque otro usuario podría haber tomado ese bloque antes de que llegue al servidor.",
+                "ok": true,
+                "fb": "Correcto. Debe mostrarse «Pendiente de confirmación»."
+              },
+              {
+                "id": "b",
+                "text": "Porque SQLite no guarda texto.",
+                "ok": false,
+                "fb": "Incorrecto. Es un problema de verdad de estado."
+              },
+              {
+                "id": "c",
+                "text": "Porque impide usar SVG.",
+                "ok": false,
+                "fb": "Incorrecto. No está relacionado."
+              }
+            ]
+          },
+          {
+            "id": "q2",
+            "prompt": "2. ¿Qué ocurre si borras una tarea de la cola outbox antes de recibir 2xx?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Se pierde el cambio si la petición falla en camino.",
+                "ok": true,
+                "fb": "Correcto. Elimina o marca enviada solo tras confirmación."
+              },
+              {
+                "id": "b",
+                "text": "Se duplica en MongoDB.",
+                "ok": false,
+                "fb": "Incorrecto. El riesgo ahí es la pérdida silenciosa."
+              },
+              {
+                "id": "c",
+                "text": "Mejora el TLS.",
+                "ok": false,
+                "fb": "Incorrecto. No está relacionado."
+              }
+            ]
+          },
+          {
+            "id": "q3",
+            "prompt": "3. ¿Qué dato no debe guardarse en caché local sin protección?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Contraseñas en texto plano.",
+                "ok": true,
+                "fb": "Correcto. Solo guarda tokens adecuados y datos mínimos."
+              },
+              {
+                "id": "b",
+                "text": "El catálogo público de horarios.",
+                "ok": false,
+                "fb": "Incorrecto. Los horarios públicos sí pueden cachearse."
+              },
+              {
+                "id": "c",
+                "text": "La preferencia de tema oscuro.",
+                "ok": false,
+                "fb": "Incorrecto. Es inocua."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tel335-m08-l4",
+      "code": "M08 · C4",
+      "shortTitle": "C4 · Conflictos, reintentos y operaciones duplicadas (25 min)",
+      "rawTitle": "Conflictos, reintentos seguros e idempotencia (caso reserva lenta)",
+      "summary": "Seguir una reserva cuyo servidor responde tarde, detectar dónde se duplica y combinar control de UI, Idempotency-Key e índice único.",
+      "durationMinutes": 25,
+      "timeSplit": {
+        "planteamiento": 5,
+        "explicacionVisual": 8,
+        "analisisCaso": 7,
+        "practica": 5
+      },
+      "problem": {
+        "title": "Una reserva tarda en responder, el usuario reintenta y se crean dos reservas",
+        "body": "El servidor procesó la reserva #1 y la guardó en MongoDB, pero la respuesta 201 tardó más que el timeout del cliente (10 s). El cliente muestra error, el usuario pulsa «Reintentar» y el servidor crea una reserva duplicada.",
+        "ticket": "MOB-804 · Reserva duplicada por timeout"
+      },
+      "diagram": {
+        "type": "sequence",
+        "title": "Dónde se duplica una reserva lenta y cómo lo frena Idempotency-Key",
+        "desc": "Secuencia completa: primer POST sí persiste en servidor, timeout en red, segundo POST con la misma Idempotency-Key devuelve la reserva original sin duplicar.",
+        "steps": [
+          {
+            "num": 1,
+            "short": "Intento 1",
+            "title": "POST con Idempotency-Key",
+            "layer": "Cliente",
+            "detail": "Antes de enviar, el cliente genera un UUID único (ej. key-9a2f) para esa intención de reserva.",
+            "failure": "Generar una clave nueva en cada reintento."
+          },
+          {
+            "num": 2,
+            "short": "Persiste",
+            "title": "Servidor guarda reserva #1",
+            "layer": "API + DB",
+            "detail": "MongoDB guarda la reserva y registra key-9a2f en colección de idempotencia.",
+            "failure": "No guardar la clave junto con la operación."
+          },
+          {
+            "num": 3,
+            "short": "Timeout",
+            "title": "Respuesta lenta se pierde",
+            "layer": "Red",
+            "detail": "El cliente vence su timeout de 10 s: NO sabe si el servidor guardó o no.",
+            "failure": "Asumir que timeout = operación no ejecutada."
+          },
+          {
+            "num": 4,
+            "short": "Reintento",
+            "title": "Reenvío con la MISMA clave",
+            "layer": "Cliente",
+            "detail": "La UI mantiene el botón bloqueado durante el envío y al reintentar usa key-9a2f.",
+            "failure": "Permitir doble clic sin clave."
+          },
+          {
+            "num": 5,
+            "short": "Deduplica",
+            "title": "Respuesta segura sin duplicar",
+            "layer": "Servidor",
+            "detail": "El servidor detecta key-9a2f ya procesada y devuelve la reserva #1 original (200/201) sin crear una segunda.",
+            "failure": "Crear dos reservas o cobrar dos veces."
+          }
+        ]
+      },
+      "analysis": {
+        "title": "¿Qué debe hacer cada capa y qué prueba exigir?",
+        "headers": [
+          "Capa",
+          "Responsabilidad concreta",
+          "Prueba obligatoria antes de aceptar"
+        ],
+        "rows": [
+          [
+            "Interfaz (Web/Android)",
+            "Deshabilitar botón mientras carga y conservar la misma Idempotency-Key al reintentar",
+            "Doble clic rápido envía 1 sola intención"
+          ],
+          [
+            "API (Node.js)",
+            "Reconocer Idempotency-Key repetida y devolver el resultado previo",
+            "2 POST con igual clave → 1 solo recurso"
+          ],
+          [
+            "Base de datos (MongoDB)",
+            "Índice único en clave de idempotencia y en (roomId, startAt)",
+            "2 POST concurrentes → 1 éxito y 1 conflicto/reuso"
+          ]
+        ],
+        "snippetLabel": "Cabecera de idempotencia en el POST de reserva",
+        "snippet": "POST /api/reservations HTTP/1.1\nContent-Type: application/json\nIdempotency-Key: 9a2f7c10-4b8e-4d12-9f0a-7c5e1a2b3c4d\n\n{ \"roomId\": \"B2\", \"startAt\": \"2026-12-28T15:00:00Z\" }"
+      },
+      "practice": {
+        "orderTitle": "Ordena el flujo seguro ante una respuesta lenta",
+        "orderItems": [
+          "Generar una Idempotency-Key única para la intención de reserva",
+          "Deshabilitar el botón mientras el intento está en vuelo",
+          "El servidor persiste reserva y clave de forma atómica",
+          "Ante timeout, reintentar con la MISMA Idempotency-Key",
+          "El servidor reconoce la clave y devuelve la reserva original sin duplicar"
+        ],
+        "quiz": [
+          {
+            "id": "q1",
+            "prompt": "1. Si el cliente sufre un timeout esperando respuesta de un POST, ¿qué sabe realmente?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Desconoce si el servidor ya procesó la reserva o no.",
+                "ok": true,
+                "fb": "Correcto. Un timeout no garantiza que la escritura haya fallado."
+              },
+              {
+                "id": "b",
+                "text": "Que la reserva nunca se guardó.",
+                "ok": false,
+                "fb": "Incorrecto. La petición pudo completarse y perderse la respuesta."
+              },
+              {
+                "id": "c",
+                "text": "Que la sala fue eliminada.",
+                "ok": false,
+                "fb": "Incorrecto. No hay evidencia de eso."
+              }
+            ]
+          },
+          {
+            "id": "q2",
+            "prompt": "2. ¿Qué ocurre si el cliente genera una Idempotency-Key distinta en cada reintento?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Pierde la protección: el servidor las trata como reservas nuevas distintas.",
+                "ok": true,
+                "fb": "Correcto. La clave debe ligarse a la intención, no al intento."
+              },
+              {
+                "id": "b",
+                "text": "Acelera la base de datos.",
+                "ok": false,
+                "fb": "Incorrecto. Aumenta riesgo de duplicados."
+              },
+              {
+                "id": "c",
+                "text": "Cifra el cuerpo JSON.",
+                "ok": false,
+                "fb": "Incorrecto. No es su función."
+              }
+            ]
+          },
+          {
+            "id": "q3",
+            "prompt": "3. ¿Cuál prueba demuestra que la protección contra duplicados funciona de verdad?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Enviar dos POST idénticos (con la misma clave) tras simular timeout y comprobar que existe exactamente 1 reserva.",
+                "ok": true,
+                "fb": "Correcto. Prueba directa de idempotencia extremo-a-extremo."
+              },
+              {
+                "id": "b",
+                "text": "Revisar que el botón sea azul.",
+                "ok": false,
+                "fb": "Incorrecto. No prueba concurrencia ni idempotencia."
+              },
+              {
+                "id": "c",
+                "text": "Hacer solo un GET /api/rooms.",
+                "ok": false,
+                "fb": "Incorrecto. GET no ejercita el camino de escritura."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,716 @@
+{
+  "id": "tel335-m12",
+  "code": "M12",
+  "title": "M12 · Lanzamiento y operación",
+  "description": "Hosting, entornos y despliegue; rendimiento y presupuestos de carga; observabilidad y diagnóstico; costos, respaldo y reversión.",
+  "lessons": [
+    {
+      "id": "tel335-m12-l1",
+      "code": "M12 · C1",
+      "shortTitle": "C1 · Hosting, entornos y despliegue (25 min)",
+      "rawTitle": "Entornos separados (dev, staging, prod) y despliegue reproducible",
+      "summary": "Separar desarrollo, pruebas y producción, automatizar builds y verificar salud tras cada despliegue.",
+      "durationMinutes": 25,
+      "timeSplit": {
+        "planteamiento": 5,
+        "explicacionVisual": 8,
+        "analisisCaso": 7,
+        "practica": 5
+      },
+      "problem": {
+        "title": "Un cambio de prueba borra las reservas reales de los clientes del viernes",
+        "body": "El equipo usaba la misma base de datos y las mismas variables tanto en sus laptops como en el servidor público.",
+        "ticket": "OPS-1201 · Prueba hecha en producción"
+      },
+      "diagram": {
+        "type": "deploy",
+        "title": "Flujo de despliegue entre entornos",
+        "desc": "Local (dev) → Pull Request / CI → Staging (validación) → Producción con smoke test.",
+        "steps": [
+          {
+            "num": 1,
+            "short": "Dev",
+            "title": "Desarrollo local",
+            "layer": "Entorno",
+            "detail": "Base local con datos ficticios .example.",
+            "failure": "Apuntar laptop a DB de producción."
+          },
+          {
+            "num": 2,
+            "short": "CI",
+            "title": "Build y pruebas",
+            "layer": "Automatización",
+            "detail": "Pruebas, lint y empaquetado automáticos en cada cambio.",
+            "failure": "Desplegar archivos sueltos por FTP manual."
+          },
+          {
+            "num": 3,
+            "short": "Staging",
+            "title": "Preproducción",
+            "layer": "Validación",
+            "detail": "Replica configuración de producción para probar antes de abrir.",
+            "failure": "Saltarse staging en cambios grandes."
+          },
+          {
+            "num": 4,
+            "short": "Prod",
+            "title": "Producción",
+            "layer": "Operación",
+            "detail": "HTTPS, secretos aislados, monitoreo y respaldos.",
+            "failure": "Configurar variables distintas sin documentar."
+          },
+          {
+            "num": 5,
+            "short": "Smoke",
+            "title": "Verificación post-deploy",
+            "layer": "Cierre",
+            "detail": "Probar /health y flujo crítico apenas se publica.",
+            "failure": "Cerrar el laptop sin comprobar si el sitio responde."
+          }
+        ]
+      },
+      "analysis": {
+        "title": "Subida manual vs. despliegue por pipeline",
+        "headers": [
+          "Criterio",
+          "Manual ad-hoc",
+          "Automatizado reproducible"
+        ],
+        "rows": [
+          [
+            "Riesgo de error humano",
+            "Alto",
+            "Bajo"
+          ],
+          [
+            "Pruebas antes de publicar",
+            "A menudo olvidadas",
+            "Obligatorias en CI"
+          ],
+          [
+            "Reversión",
+            "Improvisada",
+            "Volver al artefacto/commit previo"
+          ]
+        ],
+        "snippetLabel": null,
+        "snippet": null
+      },
+      "practice": {
+        "orderTitle": "Ordena un despliegue seguro",
+        "orderItems": [
+          "Integrar cambio aprobado en rama principal",
+          "Ejecutar build y pruebas automáticas en CI",
+          "Desplegar en staging y validar flujo",
+          "Publicar en producción con variables de entorno propias",
+          "Ejecutar smoke test y vigilar métricas iniciales"
+        ],
+        "quiz": [
+          {
+            "id": "q1",
+            "prompt": "1. ¿Por qué separar las bases de datos de desarrollo y producción?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Evita que pruebas o errores locales destruyan o filtren datos reales.",
+                "ok": true,
+                "fb": "Correcto. Es una regla básica de operación."
+              },
+              {
+                "id": "b",
+                "text": "Porque MongoDB no permite dos tablas.",
+                "ok": false,
+                "fb": "Incorrecto. Es una medida de seguridad operativa."
+              },
+              {
+                "id": "c",
+                "text": "Para ahorrar CSS.",
+                "ok": false,
+                "fb": "Incorrecto. No está relacionado."
+              }
+            ]
+          },
+          {
+            "id": "q2",
+            "prompt": "2. ¿Qué verifica un endpoint /health tras desplegar?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Que el servicio está activo y puede responder correctamente.",
+                "ok": true,
+                "fb": "Correcto. Facilita smoke tests y alertas."
+              },
+              {
+                "id": "b",
+                "text": "La calidad del diseño gráfico.",
+                "ok": false,
+                "fb": "Incorrecto. Solo verifica salud operativa."
+              },
+              {
+                "id": "c",
+                "text": "Las contraseñas de los usuarios.",
+                "ok": false,
+                "fb": "Incorrecto. Nunca debe exponer secretos."
+              }
+            ]
+          },
+          {
+            "id": "q3",
+            "prompt": "3. ¿Qué ventaja da desplegar desde un commit etiquetado?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Reproducibilidad: sabes exactamente qué versión corre en producción.",
+                "ok": true,
+                "fb": "Correcto. Simplifica diagnóstico y reversión."
+              },
+              {
+                "id": "b",
+                "text": "Elimina necesidad de pruebas.",
+                "ok": false,
+                "fb": "Incorrecto. Siguen siendo esenciales."
+              },
+              {
+                "id": "c",
+                "text": "Aumenta la latencia DNS.",
+                "ok": false,
+                "fb": "Incorrecto. No está relacionado."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tel335-m12-l2",
+      "code": "M12 · C2",
+      "shortTitle": "C2 · Rendimiento y presupuestos de carga (25 min)",
+      "rawTitle": "Presupuestos de carga (JS, shell, imágenes) y latencia p95",
+      "summary": "Medir antes de optimizar, fijar límites concretos como los de LibroInteractivo (120 KB núcleo JS, 1.5 MB shell) y vigilar p95.",
+      "durationMinutes": 25,
+      "timeSplit": {
+        "planteamiento": 5,
+        "explicacionVisual": 8,
+        "analisisCaso": 7,
+        "practica": 5
+      },
+      "problem": {
+        "title": "Un script de 1.8 MB bloquea la portada durante 6 segundos en teléfonos modestos",
+        "body": "Sin presupuesto de peso, cada nueva función engordó el bundle inicial hasta degradar la primera carga.",
+        "ticket": "OPS-1202 · App lenta en red 3G/4G"
+      },
+      "diagram": {
+        "type": "flow",
+        "title": "Estrategia de presupuesto de rendimiento",
+        "desc": "Medir carga inicial → fijar límite (budget) → carga bajo demanda (lazy) → verificar automáticamente en tests.",
+        "steps": [
+          {
+            "num": 1,
+            "short": "Métrica",
+            "title": "Promedio vs. p95",
+            "layer": "Medición",
+            "detail": "El p95 revela la experiencia real de los usuarios más lentos.",
+            "failure": "Confiar solo en el promedio."
+          },
+          {
+            "num": 2,
+            "short": "Budget",
+            "title": "Tope verificable",
+            "layer": "Regla",
+            "detail": "Ej.: núcleo JS <= 120 KB, shell precacheado <= 1.5 MB.",
+            "failure": "Dejar crecer el bundle sin alarma."
+          },
+          {
+            "num": 3,
+            "short": "Lazy",
+            "title": "Carga bajo demanda",
+            "layer": "Diseño",
+            "detail": "Cargar módulos pesados (JSON de cursos, audio) solo cuando el usuario entra.",
+            "failure": "Descargar todo en la portada."
+          },
+          {
+            "num": 4,
+            "short": "Caché",
+            "title": "Versionado de assets",
+            "layer": "Red",
+            "detail": "Cache-Control y hashes (?v=...) evitan redescargas innecesarias.",
+            "failure": "Servir archivos viejos tras un despliegue."
+          },
+          {
+            "num": 5,
+            "short": "Test",
+            "title": "Guardia automática",
+            "layer": "CI",
+            "detail": "Fallar test:budget si un PR sobrepasa el límite.",
+            "failure": "Medir solo una vez al año."
+          }
+        ]
+      },
+      "analysis": {
+        "title": "Carga monolítica vs. presupuestos + lazy loading",
+        "headers": [
+          "Criterio",
+          "Todo en portada",
+          "Presupuesto + bajo demanda"
+        ],
+        "rows": [
+          [
+            "Tiempo a interactivo",
+            "Lento en móviles",
+            "Rápido"
+          ],
+          [
+            "Regresión de peso",
+            "Nadie la nota",
+            "test:budget alerta de inmediato"
+          ],
+          [
+            "Datos móviles",
+            "Alto consumo",
+            "Solo descarga lo que se visita"
+          ]
+        ],
+        "snippetLabel": null,
+        "snippet": null
+      },
+      "practice": {
+        "orderTitle": "Ordena la optimización responsable",
+        "orderItems": [
+          "Medir peso y latencia real (p95)",
+          "Identificar el mayor cuello de botella",
+          "Separar contenido pesado con carga bajo demanda",
+          "Fijar un test automático de presupuesto",
+          "Volver a medir para confirmar la mejora"
+        ],
+        "quiz": [
+          {
+            "id": "q1",
+            "prompt": "1. ¿Por qué observar p95 además del promedio de latencia?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Porque el promedio puede esconder demoras graves sufridas por el 5% más lento.",
+                "ok": true,
+                "fb": "Correcto. Los percentiles muestran la cola real."
+              },
+              {
+                "id": "b",
+                "text": "Porque el promedio siempre da 0.",
+                "ok": false,
+                "fb": "Incorrecto. Es cuestión de sensibilidad a outliers."
+              },
+              {
+                "id": "c",
+                "text": "Porque p95 solo mide CSS.",
+                "ok": false,
+                "fb": "Incorrecto. Aplica a tiempos de respuesta."
+              }
+            ]
+          },
+          {
+            "id": "q2",
+            "prompt": "2. ¿Qué beneficio da un test automático como test:budget?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Detecta al instante si un cambio supera el límite de tamaño definido.",
+                "ok": true,
+                "fb": "Correcto. Mantiene la app liviana en el tiempo."
+              },
+              {
+                "id": "b",
+                "text": "Reemplaza el servidor.",
+                "ok": false,
+                "fb": "Incorrecto. Es un chequeo en CI/local."
+              },
+              {
+                "id": "c",
+                "text": "Aumenta el peso permitido automáticamente.",
+                "ok": false,
+                "fb": "Incorrecto. Impone la restricción."
+              }
+            ]
+          },
+          {
+            "id": "q3",
+            "prompt": "3. ¿Cuál es el primer paso antes de optimizar un sistema?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Medir para ubicar el cuello de botella real.",
+                "ok": true,
+                "fb": "Correcto. Evita optimizar a ciegas."
+              },
+              {
+                "id": "b",
+                "text": "Reescribir todo en otro lenguaje.",
+                "ok": false,
+                "fb": "Incorrecto. Costoso e innecesario sin datos."
+              },
+              {
+                "id": "c",
+                "text": "Quitar validaciones de seguridad.",
+                "ok": false,
+                "fb": "Incorrecto. Nunca sacrifiques seguridad."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tel335-m12-l3",
+      "code": "M12 · C3",
+      "shortTitle": "C3 · Observabilidad y diagnóstico (25 min)",
+      "rawTitle": "Logs estructurados, métricas, trazas y alertas útiles",
+      "summary": "Detectar problemas antes que los usuarios combinando logs con requestId, métricas de tasa de error y alertas accionables.",
+      "durationMinutes": 25,
+      "timeSplit": {
+        "planteamiento": 5,
+        "explicacionVisual": 8,
+        "analisisCaso": 7,
+        "practica": 5
+      },
+      "problem": {
+        "title": "La API devolvió 500 durante 20 minutos y el equipo se enteró por redes sociales",
+        "body": "No había alertas ni logs estructurados; solo mensajes `console.log('falló')` imposibles de relacionar con una petición concreta.",
+        "ticket": "OPS-1203 · Error silencioso en viernes punta"
+      },
+      "diagram": {
+        "type": "architecture",
+        "title": "Los tres pilares de observabilidad",
+        "desc": "Logs estructurados (qué pasó), métricas (cuánto y cuán rápido) y alertas accionables (cuándo actuar).",
+        "steps": [
+          {
+            "num": 1,
+            "short": "Logs",
+            "title": "Logs estructurados",
+            "layer": "Detalle",
+            "detail": "JSON con timestamp, nivel, ruta, status, duración y requestId (sin PII).",
+            "failure": "Mensajes sueltos tipo «error aquí»."
+          },
+          {
+            "num": 2,
+            "short": "RequestId",
+            "title": "Correlación",
+            "layer": "Traza",
+            "detail": "Un mismo ID enlaza cliente, API y consulta DB para diagnosticar rápido.",
+            "failure": "No saber qué usuario vio qué fallo."
+          },
+          {
+            "num": 3,
+            "short": "Métricas",
+            "title": "Señales doradas",
+            "layer": "Salud",
+            "detail": "Latencia, tráfico, tasa de errores (5xx) y saturación (CPU/RAM/DB).",
+            "failure": "Mirar solo si el servidor enciende."
+          },
+          {
+            "num": 4,
+            "short": "Alertas",
+            "title": "Alertas accionables",
+            "layer": "Respuesta",
+            "detail": "Avisar cuando la tasa de error supere umbral sostenido.",
+            "failure": "Generar 500 alertas irrelevantes al día (fatiga)."
+          },
+          {
+            "num": 5,
+            "short": "Postmortem",
+            "title": "Aprendizaje sin culpa",
+            "layer": "Mejora",
+            "detail": "Documentar causa, tiempo de respuesta y acción preventiva.",
+            "failure": "Olvidar el incidente al día siguiente."
+          }
+        ]
+      },
+      "analysis": {
+        "title": "Sin observabilidad vs. observabilidad básica",
+        "headers": [
+          "Pregunta",
+          "Sin logs/métricas",
+          "Con observabilidad"
+        ],
+        "rows": [
+          [
+            "¿Está fallando ahora?",
+            "Te avisa un cliente",
+            "Alerta automática en minutos"
+          ],
+          [
+            "¿Qué endpoint falla?",
+            "Adivinar",
+            "Tasa 5xx por ruta"
+          ],
+          [
+            "¿Por qué falló esta reserva?",
+            "Imposible saber",
+            "Buscar por requestId"
+          ]
+        ],
+        "snippetLabel": null,
+        "snippet": null
+      },
+      "practice": {
+        "orderTitle": "Ordena una investigación de incidente en producción",
+        "orderItems": [
+          "Recibir alerta de aumento de errores 5xx",
+          "Revisar métricas para acotar hora y endpoint",
+          "Filtrar logs estructurados por requestId",
+          "Mitigar (reversión o fix) para restaurar servicio",
+          "Escribir postmortem breve con acción preventiva"
+        ],
+        "quiz": [
+          {
+            "id": "q1",
+            "prompt": "1. ¿Para qué sirve incluir un requestId en logs y respuestas de error?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Permite correlacionar exactamente la petición fallida del usuario con el log del servidor.",
+                "ok": true,
+                "fb": "Correcto. Acorta drásticamente el diagnóstico."
+              },
+              {
+                "id": "b",
+                "text": "Reemplaza el cifrado TLS.",
+                "ok": false,
+                "fb": "Incorrecto. No está relacionado."
+              },
+              {
+                "id": "c",
+                "text": "Evita usar MongoDB.",
+                "ok": false,
+                "fb": "Incorrecto. No afecta persistencia."
+              }
+            ]
+          },
+          {
+            "id": "q2",
+            "prompt": "2. ¿Qué problema causa la fatiga de alertas?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Demasiadas alertas falsas hacen que el equipo ignore las críticas reales.",
+                "ok": true,
+                "fb": "Correcto. Alerta solo sobre síntomas que requieren acción."
+              },
+              {
+                "id": "b",
+                "text": "Acelera la API.",
+                "ok": false,
+                "fb": "Incorrecto. Degrada la respuesta operativa."
+              },
+              {
+                "id": "c",
+                "text": "Elimina errores 404.",
+                "ok": false,
+                "fb": "Incorrecto. No está relacionado."
+              }
+            ]
+          },
+          {
+            "id": "q3",
+            "prompt": "3. ¿Qué dato NO debe aparecer jamás en un log estructurado?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Contraseñas o tokens secretos.",
+                "ok": true,
+                "fb": "Correcto. Protege credenciales y privacidad."
+              },
+              {
+                "id": "b",
+                "text": "Código HTTP de respuesta.",
+                "ok": false,
+                "fb": "Incorrecto. Es esencial para métricas."
+              },
+              {
+                "id": "c",
+                "text": "Duración en milisegundos.",
+                "ok": false,
+                "fb": "Incorrecto. Es clave para medir latencia."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tel335-m12-l4",
+      "code": "M12 · C4",
+      "shortTitle": "C4 · Costos de infraestructura, respaldo y reversión (25 min)",
+      "rawTitle": "Control de costos en la nube, respaldo y plan de reversión (rollback)",
+      "summary": "Estimar costos mensuales reales, fijar alertas de presupuesto y saber volver atrás en minutos si un despliegue sale mal.",
+      "durationMinutes": 25,
+      "timeSplit": {
+        "planteamiento": 5,
+        "explicacionVisual": 8,
+        "analisisCaso": 7,
+        "practica": 5
+      },
+      "problem": {
+        "title": "Un despliegue introduce errores y el equipo tarda 3 horas en improvisar una vuelta atrás",
+        "body": "Además, una instancia mal dimensionada generó un cobro inesperado que supera los ingresos del negocio local.",
+        "ticket": "OPS-1204 · Plan de rollback inexistente"
+      },
+      "diagram": {
+        "type": "deploy",
+        "title": "Operación sostenible: costo, backup y reversión",
+        "desc": "Dimensionar por tráfico real → alerta de gasto → backup verificado → rollback en minutos.",
+        "steps": [
+          {
+            "num": 1,
+            "short": "Costo",
+            "title": "Dimensionar para el tráfico",
+            "layer": "FinOps",
+            "detail": "Un negocio local no necesita un clúster de 10 nodos; partir simple y medir.",
+            "failure": "Sobre-aprovisionar «por si nos volvemos virales mañana»."
+          },
+          {
+            "num": 2,
+            "short": "Alerta",
+            "title": "Tope de presupuesto",
+            "layer": "Control",
+            "detail": "Configurar alertas de facturación al 50%, 80% y 100%.",
+            "failure": "Enterarse del costo a fin de mes."
+          },
+          {
+            "num": 3,
+            "short": "Backup",
+            "title": "Copia externa",
+            "layer": "Resiliencia",
+            "detail": "RPO (cuánto dato aceptas perder) y RTO (cuánto tardas en volver).",
+            "failure": "No definir metas de recuperación."
+          },
+          {
+            "num": 4,
+            "short": "Rollback",
+            "title": "Reversión rápida",
+            "layer": "Despliegue",
+            "detail": "Conservar el artefacto/commit previo y migraciones compatibles.",
+            "failure": "Cambios destructivos irreversibles."
+          },
+          {
+            "num": 5,
+            "short": "Runbook",
+            "title": "Guía corta de operación",
+            "layer": "Equipo",
+            "detail": "Pasos claros para reiniciar, restaurar o revertir sin improvisar.",
+            "failure": "Todo el conocimiento en la cabeza de una persona."
+          }
+        ]
+      },
+      "analysis": {
+        "title": "Improvisación vs. plan operativo básico",
+        "headers": [
+          "Escenario",
+          "Sin plan",
+          "Con plan"
+        ],
+        "rows": [
+          [
+            "Deploy fallido",
+            "Horas de pánico",
+            "Rollback al release previo en minutos"
+          ],
+          [
+            "Cobro sorpresa",
+            "Se descubre en la factura",
+            "Alerta de gasto preventiva"
+          ],
+          [
+            "Pérdida de DB",
+            "Cierre del negocio",
+            "Restauración desde backup probado"
+          ]
+        ],
+        "snippetLabel": null,
+        "snippet": null
+      },
+      "practice": {
+        "orderTitle": "Ordena un plan de salida a producción",
+        "orderItems": [
+          "Estimar costo mensual según tráfico esperado",
+          "Configurar alertas de presupuesto en el proveedor",
+          "Programar respaldo automático y probar su restauración",
+          "Documentar pasos exactos de rollback",
+          "Verificar salud tras el lanzamiento"
+        ],
+        "quiz": [
+          {
+            "id": "q1",
+            "prompt": "1. ¿Qué mide el RTO (Recovery Time Objective)?",
+            "options": [
+              {
+                "id": "a",
+                "text": "El tiempo máximo aceptable para restaurar el servicio tras una caída.",
+                "ok": true,
+                "fb": "Correcto. RPO mide pérdida máxima de datos; RTO mide tiempo de recuperación."
+              },
+              {
+                "id": "b",
+                "text": "El precio del dominio anual.",
+                "ok": false,
+                "fb": "Incorrecto. Es una métrica de continuidad."
+              },
+              {
+                "id": "c",
+                "text": "El tamaño del archivo CSS.",
+                "ok": false,
+                "fb": "Incorrecto. No está relacionado."
+              }
+            ]
+          },
+          {
+            "id": "q2",
+            "prompt": "2. ¿Qué práctica evita facturas sorpresa en la nube?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Dimensionar según uso real y activar alertas de presupuesto.",
+                "ok": true,
+                "fb": "Correcto. Permite reaccionar antes de exceder el margen."
+              },
+              {
+                "id": "b",
+                "text": "No revisar el panel de facturación.",
+                "ok": false,
+                "fb": "Incorrecto. Empeora el riesgo."
+              },
+              {
+                "id": "c",
+                "text": "Dejar entornos de prueba gigantes encendidos 24/7.",
+                "ok": false,
+                "fb": "Incorrecto. Desperdicia presupuesto."
+              }
+            ]
+          },
+          {
+            "id": "q3",
+            "prompt": "3. ¿Qué facilita hacer un rollback rápido?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Mantener releases versionados y migraciones de datos compatibles.",
+                "ok": true,
+                "fb": "Correcto. Permite volver al código anterior sin romper la base."
+              },
+              {
+                "id": "b",
+                "text": "Usar un único commit sin historial.",
+                "ok": false,
+                "fb": "Incorrecto. Dificulta la reversión."
+              },
+              {
+                "id": "c",
+                "text": "Borrar los respaldos antes de desplegar.",
+                "ok": false,
+                "fb": "Incorrecto. Aumenta riesgo crítico."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

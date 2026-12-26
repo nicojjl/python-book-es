@@ -1,0 +1,171 @@
+{
+  "evaluations": [
+    {
+      "id": "tel335-certamen-1",
+      "code": "C1 · 10%",
+      "shortTitle": "Certamen 1 · M01–M04 (10%)",
+      "rawTitle": "Certamen 1 · Fundamentos, Web, UX y JavaScript",
+      "weightPercent": 10,
+      "scope": "Módulos 01–04 (16 clases)",
+      "caseTitle": "Caso nuevo · Clínica Dental Costa Verde (.example)",
+      "caseBrief": "Un centro dental local quiere reemplazar reservas por teléfono. El prototipo web funciona en escritorio, pero falla en móviles de 390 px, devuelve 200 OK cuando el horario está ocupado y su formulario usa <div onclick> sin labels ni verificación de res.ok.",
+      "tasks": [
+        {
+          "id": "t1",
+          "title": "1. Requisitos y alcance MVP (25%)",
+          "prompt": "Redacta 2 criterios de aceptación verificables (Dado/Cuando/Entonces) y justifica 2 funcionalidades que dejarías fuera del MVP.",
+          "rubric": "Nivel completo: 2 criterios con precondición, acción y código/resultado observable + 2 exclusiones justificadas por tiempo/riesgo.",
+          "partialExample": "Respuesta parcial (12/25): «Debe permitir reservar rápido y evitar errores». Falta condición concreta y resultado medible."
+        },
+        {
+          "id": "t2",
+          "title": "2. Diagnóstico web y HTTP (25%)",
+          "prompt": "Interpreta un fallo NXDOMAIN vs. certificado TLS vencido vs. 404 Not Found y corrige la respuesta 200 OK ante horario ocupado.",
+          "rubric": "Nivel completo: ubica exactamente la capa que falló en cada caso y propone 409 Conflict con cuerpo JSON estructurado.",
+          "partialExample": "Respuesta parcial (13/25): identifica 404 pero asume que NXDOMAIN también llegó al servidor HTTP."
+        },
+        {
+          "id": "t3",
+          "title": "3. Frontend, accesibilidad y arte multimedial (25%)",
+          "prompt": "Propón 3 correcciones concretas al formulario HTML/CSS/SVG para cumplir navegación por teclado, móvil 390 px y bajo peso de descarga.",
+          "rubric": "Nivel completo: <label for>, <button type=\"submit\">, :focus-visible, Grid fluido, SVG accesible (<title>/<desc>).",
+          "partialExample": "Respuesta parcial (14/25): menciona «hacerlo responsive» sin indicar medidas, etiquetas ni accesibilidad por teclado."
+        },
+        {
+          "id": "t4",
+          "title": "4. JavaScript seguro y fetch (25%)",
+          "prompt": "Corrige el uso de innerHTML con datos de usuario y el manejo de fetch() sin revisar res.ok, indicando qué prueba mínima exigirías.",
+          "rubric": "Nivel completo: textContent/escape contra XSS, verificación if (!res.ok), estado error con Reintentar y prueba con payload XSS + 500 simulado.",
+          "partialExample": "Respuesta parcial (15/25): agrega try/catch pero omite comprobar res.ok ante códigos 4xx/5xx."
+        }
+      ]
+    },
+    {
+      "id": "tel335-certamen-2",
+      "code": "C2 · 15%",
+      "shortTitle": "Certamen 2 · M05–M08 (15%)",
+      "rawTitle": "Certamen 2 · Backend REST, MongoDB, Android y Clientes Offline",
+      "weightPercent": 15,
+      "scope": "Módulos 05–08 (16 clases)",
+      "caseTitle": "Caso transversal · Gimnasio Puerto Azul (.example)",
+      "caseBrief": "La app Android nativa (Java/XML) consume una API Node.js + MongoDB para reservar clases. En hora punta se producen dobles reservas, un cliente pudo cancelar la reserva de otro cambiando el ID en la URL, y al perder señal en el subterráneo un usuario reintentó y duplicó su cupo.",
+      "tasks": [
+        {
+          "id": "t1",
+          "title": "1. Contrato REST y autorización (25%)",
+          "prompt": "Define el endpoint, validaciones y chequeos 401/403 para crear y cancelar reservas sin permitir IDOR ni mass assignment.",
+          "rubric": "Nivel completo: POST/DELETE REST, lista blanca de campos, 401 si no hay sesión, 403 si ownerId no coincide y no es admin.",
+          "partialExample": "Respuesta parcial (12/25): exige login (401) pero olvida validar propiedad del recurso (403)."
+        },
+        {
+          "id": "t2",
+          "title": "2. Modelo MongoDB e índice único (25%)",
+          "prompt": "Diseña el documento reservation y el índice compuesto único parcial que evita dobles reservas activas bajo concurrencia.",
+          "rubric": "Nivel completo: esquema con roomId/classId, startAt UTC, status, totalSnapshot + índice único parcial (status CONFIRMED) + mapeo E11000 → 409.",
+          "partialExample": "Respuesta parcial (14/25): propone findOne() + insertOne() sin restricción atómica en base de datos."
+        },
+        {
+          "id": "t3",
+          "title": "3. Cliente Android Java/XML y ciclo de vida (25%)",
+          "prompt": "Explica cómo estructurar el modelo, el layout XML (dp/sp, TalkBack) y evitar que rotar la pantalla repita el POST.",
+          "rubric": "Nivel completo: POO con Repository, hilo de fondo con timeout, dp/sp/contentDescription y no ejecutar mutaciones en onCreate().",
+          "partialExample": "Respuesta parcial (13/25): mejora el XML pero deja la petición HTTP en el hilo principal."
+        },
+        {
+          "id": "t4",
+          "title": "4. Offline, reintentos e idempotencia (25%)",
+          "prompt": "Detalla qué debe hacer la interfaz, qué debe garantizar la API y qué prueba exigirías para impedir duplicados tras un timeout.",
+          "rubric": "Nivel completo: botón bloqueado + misma Idempotency-Key + almacenamiento atómico en servidor + test de 2 POST con igual clave resultando en 1 reserva.",
+          "partialExample": "Respuesta parcial (15/25): sugiere deshabilitar el botón en UI sin protección en servidor ni prueba de timeout."
+        }
+      ]
+    },
+    {
+      "id": "tel335-certamen-3",
+      "code": "C3 · 20%",
+      "shortTitle": "Certamen 3 · M09–M14 (20%)",
+      "rawTitle": "Certamen 3 · Git, Scrum, IA, Pruebas, Seguridad, Operación y Negocio",
+      "weightPercent": 20,
+      "scope": "Módulos 09–14 (24 clases)",
+      "caseTitle": "Caso integral · Taller de Bicicletas Ruta Sur (.example)",
+      "caseBrief": "Antes del lanzamiento, una IA generó un endpoint rápido que dejó una cadena de conexión en el código, no tiene pruebas de integración ni alertas y el equipo planea cobrar $10.000/mes con soporte ilimitado 24/7.",
+      "tasks": [
+        {
+          "id": "t1",
+          "title": "1. Git, Scrum y delegación a IA (25%)",
+          "prompt": "Diseña una checklist de revisión para aceptar el cambio generado por IA y define su Definition of Done en Scrum.",
+          "rubric": "Nivel completo: rama/diff acotado, sin secretos, bordes 401/403/409, pruebas ejecutadas, revisión independiente y DoD verificable.",
+          "partialExample": "Respuesta parcial (13/25): revisa solo que el código compile en el camino feliz."
+        },
+        {
+          "id": "t2",
+          "title": "2. Seguridad y privacidad (25%)",
+          "prompt": "Indica el orden correcto de acción ante la credencial filtrada en Git y qué controles aplicarías a logs y datos personales.",
+          "rubric": "Nivel completo: revocar/rotar de inmediato, revisar logs, variables de entorno fuera de Git, logs sin PII/tokens y minimización de formulario.",
+          "partialExample": "Respuesta parcial (12/25): propone solo borrar la línea en un commit nuevo sin rotar la clave."
+        },
+        {
+          "id": "t3",
+          "title": "3. Operación, rendimiento y respaldo (25%)",
+          "prompt": "Propón un presupuesto básico de carga, métricas de observabilidad y plan de rollback/restore probado.",
+          "rubric": "Nivel completo: presupuesto JS/shell, p95 y tasa 5xx con requestId, backup externo restaurado en prueba y rollback a commit previo.",
+          "partialExample": "Respuesta parcial (14/25): menciona «tener backups» sin definir restauración probada ni rollback."
+        },
+        {
+          "id": "t4",
+          "title": "4. Modelo comercial y métricas (25%)",
+          "prompt": "Evalúa la viabilidad de cobrar $10.000/mes con soporte ilimitado 24/7, calcula punto de equilibrio ilustrativo y define 2 métricas accionables.",
+          "rubric": "Nivel completo: identifica riesgo de margen negativo por soporte, propone precio/SLA acotado, costos fijos/variables y métricas de activación/retención.",
+          "partialExample": "Respuesta parcial (13/25): solo cuenta el costo del servidor e ignora horas de soporte humano."
+        }
+      ]
+    },
+    {
+      "id": "tel335-proyecto",
+      "code": "PROY · 40%",
+      "shortTitle": "Proyecto Guiado · ReservaFácil (40%)",
+      "rawTitle": "Proyecto Semestral · Sistema de Reservas para un Negocio Local",
+      "weightPercent": 40,
+      "scope": "Integración M01–M14 (web + Android + REST + MongoDB + Scrum + negocio)",
+      "caseTitle": "Encargo · ReservaFácil (negocio local con datos ficticios .example)",
+      "caseBrief": "Diseña, implementa, verifica y defiende un sistema de reservas extremo-a-extremo para un negocio local: flujo web adaptable y contraparte Android (Java/XML), API REST en Node.js + MongoDB, planificación Scrum, revisión de una contribución generada por IA y propuesta comercial sostenible.",
+      "tasks": [
+        {
+          "id": "p1",
+          "title": "Entregable 1 · Flujo web y Android accesible (20%)",
+          "prompt": "Prototipo/app con estados loading, empty, error y caché offline; HTML/CSS adaptable o XML con dp/sp y TalkBack.",
+          "rubric": "Rúbrica: 20 pts (flujos completos, 390 px sin overflow, accesibilidad teclado/TalkBack y estados explícitos).",
+          "partialExample": "Parcial (11/20): muestra solo el camino feliz en escritorio sin estados de error ni móvil."
+        },
+        {
+          "id": "p2",
+          "title": "Entregable 2 · Contrato REST y modelo MongoDB (20%)",
+          "prompt": "Endpoints REST consistentes, validación estricta, 401/403, índice único parcial contra dobles reservas e idempotencia.",
+          "rubric": "Rúbrica: 20 pts (contrato JSON claro, invariantes en servidor, E11000→409 e Idempotency-Key verificada).",
+          "partialExample": "Parcial (12/20): CRUD básico funcional pero sin autorización por propiedad ni índice único."
+        },
+        {
+          "id": "p3",
+          "title": "Entregable 3 · Scrum, Git y revisión de IA (20%)",
+          "prompt": "Backlog priorizado, estimación realista, historial Git limpio y revisión documentada de un diff generado por IA con sus pruebas.",
+          "rubric": "Rúbrica: 20 pts (commits atómicos, evidencia de pruebas ejecutadas, hallazgos corregidos y DoD cumplida).",
+          "partialExample": "Parcial (12/20): incluye commits grandes sin evidencia de revisión ni pruebas de regresión."
+        },
+        {
+          "id": "p4",
+          "title": "Entregable 4 · Seguridad, operación y respaldo (20%)",
+          "prompt": "Secretos en variables de entorno, logs sin PII, presupuesto de carga, despliegue separado y restauración de respaldo probada.",
+          "rubric": "Rúbrica: 20 pts (sin secretos en Git, smoke test /health, métricas p95/5xx y plan de rollback).",
+          "partialExample": "Parcial (11/20): menciona despliegue pero sin plan de respaldo ni manejo de errores en logs."
+        },
+        {
+          "id": "p5",
+          "title": "Entregable 5 · Propuesta comercial y defensa (20%)",
+          "prompt": "Segmento validado, propuesta de valor, precio, costos de operación/soporte, margen, métricas de retención y defensa ante preguntas.",
+          "rubric": "Rúbrica: 20 pts (números coherentes, trade-offs honestos en ADR y respuesta directa respaldada con evidencia).",
+          "partialExample": "Parcial (12/20): presenta solo features técnicas sin análisis de costos ni métricas de retención."
+        }
+      ]
+    }
+  ]
+}

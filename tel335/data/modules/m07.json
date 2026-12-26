@@ -1,0 +1,716 @@
+{
+  "id": "tel335-m07",
+  "code": "M07",
+  "title": "M07 · Desarrollo móvil nativo",
+  "description": "Web móvil, PWA y Android nativo; Java y POO aplicada; interfaces con XML y controladores; navegación, ciclo de vida y permisos.",
+  "lessons": [
+    {
+      "id": "tel335-m07-l1",
+      "code": "M07 · C1",
+      "shortTitle": "C1 · Web móvil, PWA y Android nativo (25 min)",
+      "rawTitle": "Web móvil, PWA y Android nativo: elegir la plataforma correcta",
+      "summary": "Comparar alcance, costo de mantenimiento, acceso al hardware y experiencia offline entre web responsive, PWA y Android nativo.",
+      "durationMinutes": 25,
+      "timeSplit": {
+        "planteamiento": 5,
+        "explicacionVisual": 8,
+        "analisisCaso": 7,
+        "practica": 5
+      },
+      "problem": {
+        "title": "El negocio duda entre una PWA y una app Android nativa",
+        "body": "El cliente tiene presupuesto limitado y atiende tanto a usuarios Android como iOS. Evaluar qué ofrece cada enfoque antes de duplicar esfuerzos.",
+        "ticket": "AND-701 · Estrategia móvil"
+      },
+      "diagram": {
+        "type": "architecture",
+        "title": "Tres caminos para llegar al teléfono del usuario",
+        "desc": "Web adaptable, PWA instalable y app Android nativa compartiendo la misma API REST.",
+        "steps": [
+          {
+            "num": 1,
+            "short": "Web móvil",
+            "title": "Web adaptable",
+            "layer": "Alcance",
+            "detail": "Un enlace abre al instante sin instalación en cualquier SO.",
+            "failure": "Requerir permisos nativos profundos imposibles en navegador."
+          },
+          {
+            "num": 2,
+            "short": "PWA",
+            "title": "Progressive Web App",
+            "layer": "Puente",
+            "detail": "Manifest + Service Worker añaden icono y caché offline ligera.",
+            "failure": "Ignorar diferencias de soporte entre navegadores."
+          },
+          {
+            "num": 3,
+            "short": "Android",
+            "title": "Android nativo (Java/XML)",
+            "layer": "Plataforma",
+            "detail": "Máximo rendimiento, Room/SQLite local, notificaciones nativas y hardware.",
+            "failure": "Mantener dos bases de código sin equipo suficiente."
+          },
+          {
+            "num": 4,
+            "short": "API",
+            "title": "Backend compartido",
+            "layer": "Núcleo",
+            "detail": "Node.js + MongoDB sirven a todos los clientes por igual.",
+            "failure": "Reescribir lógica de negocio dentro de cada cliente."
+          },
+          {
+            "num": 5,
+            "short": "Decisión",
+            "title": "Elegir por necesidad",
+            "layer": "Estrategia",
+            "detail": "Combinar web para reserva rápida y Android para operación frecuente/offline.",
+            "failure": "Elegir nativo solo por prestigio."
+          }
+        ]
+      },
+      "analysis": {
+        "title": "Web móvil vs. PWA vs. Android nativo",
+        "headers": [
+          "Criterio",
+          "Web móvil / PWA",
+          "Android nativo (Java/XML)"
+        ],
+        "rows": [
+          [
+            "Distribución",
+            "URL directa, sin tienda",
+            "APK / Google Play"
+          ],
+          [
+            "Acceso a hardware/OS",
+            "Limitado por navegador",
+            "Completo (permisos nativos)"
+          ],
+          [
+            "Mantenimiento",
+            "Un código base",
+            "Código propio Android"
+          ]
+        ],
+        "snippetLabel": null,
+        "snippet": null
+      },
+      "practice": {
+        "orderTitle": "Ordena cómo decidir la plataforma móvil",
+        "orderItems": [
+          "Identificar frecuencia de uso y si se requiere tienda",
+          "Listar funciones de hardware y modo offline necesarias",
+          "Estimar capacidad real de mantenimiento del equipo",
+          "Evaluar compartir la misma API REST entre clientes",
+          "Documentar la decisión y su costo total"
+        ],
+        "quiz": [
+          {
+            "id": "q1",
+            "prompt": "1. ¿Qué ventaja principal ofrece una app web móvil/PWA para clientes ocasionales?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Se abre desde un enlace sin obligar a instalar una app.",
+                "ok": true,
+                "fb": "Correcto. Reduce fricción para primera reserva."
+              },
+              {
+                "id": "b",
+                "text": "Tiene acceso irrestricto al sistema operativo.",
+                "ok": false,
+                "fb": "Incorrecto. El navegador aplica un sandbox."
+              },
+              {
+                "id": "c",
+                "text": "No necesita HTML ni CSS.",
+                "ok": false,
+                "fb": "Incorrecto. Se construye con tecnologías web."
+              }
+            ]
+          },
+          {
+            "id": "q2",
+            "prompt": "2. ¿Qué aporta Android nativo cuando el personal opera todo el día en campo?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Integración profunda con el SO, almacenamiento local robusto y fluidez nativa.",
+                "ok": true,
+                "fb": "Correcto. Muy útil para apps de operación diaria y offline."
+              },
+              {
+                "id": "b",
+                "text": "Funciona automáticamente en iOS sin reescribir.",
+                "ok": false,
+                "fb": "Incorrecto. Android nativo solo corre en Android."
+              },
+              {
+                "id": "c",
+                "text": "Elimina la necesidad de API REST.",
+                "ok": false,
+                "fb": "Incorrecto. Sigue consumiendo la API."
+              }
+            ]
+          },
+          {
+            "id": "q3",
+            "prompt": "3. ¿Qué componente pueden compartir web y Android sin duplicarlo?",
+            "options": [
+              {
+                "id": "a",
+                "text": "La API REST y sus reglas de negocio en servidor.",
+                "ok": true,
+                "fb": "Correcto. Garantiza coherencia entre canales."
+              },
+              {
+                "id": "b",
+                "text": "El archivo AndroidManifest.xml.",
+                "ok": false,
+                "fb": "Incorrecto. Es exclusivo de Android."
+              },
+              {
+                "id": "c",
+                "text": "Las vistas XML de Activity.",
+                "ok": false,
+                "fb": "Incorrecto. La web usa HTML/CSS."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tel335-m07-l2",
+      "code": "M07 · C2",
+      "shortTitle": "C2 · Java y orientación a objetos aplicada (25 min)",
+      "rawTitle": "Java en Android: modelos, encapsulación, interfaces y estado",
+      "summary": "Modelar reservas, estados y contratos de repositorio en Java aplicando encapsulación y separación de responsabilidades.",
+      "durationMinutes": 25,
+      "timeSplit": {
+        "planteamiento": 5,
+        "explicacionVisual": 8,
+        "analisisCaso": 7,
+        "practica": 5
+      },
+      "problem": {
+        "title": "Un Activity de 900 líneas mezcla red, validación, JSON y UI",
+        "body": "Toda la app vive dentro de `MainActivity.java`. Cuando cambia un campo del JSON, hay que editar 14 lugares y no se puede probar la lógica sin emulador.",
+        "ticket": "AND-702 · Modelo Reservation.java"
+      },
+      "diagram": {
+        "type": "architecture",
+        "title": "Separación POO en Android (Java)",
+        "desc": "Modelo Reservation, interfaz ReservationRepository, implementación HTTP y Activity/Controller delgado.",
+        "steps": [
+          {
+            "num": 1,
+            "short": "Modelo",
+            "title": "Clase Reservation",
+            "layer": "Dominio",
+            "detail": "Campos privados, getters claros y enum ReservationStatus.",
+            "failure": "Exponer campos públicos mutables en toda la app."
+          },
+          {
+            "num": 2,
+            "short": "Enum",
+            "title": "Estados válidos",
+            "layer": "Seguridad",
+            "detail": "PENDING, CONFIRMED, CANCELLED evitan errores de tipeo.",
+            "failure": "Usar strings libres como \"confimado\"."
+          },
+          {
+            "num": 3,
+            "short": "Interfaz",
+            "title": "Contrato Repository",
+            "layer": "Abstracción",
+            "detail": "Permite cambiar API real por doble de prueba (fake) en tests.",
+            "failure": "Acoplar la Activity directo al cliente HTTP."
+          },
+          {
+            "num": 4,
+            "short": "Controller",
+            "title": "Activity ligera",
+            "layer": "UI",
+            "detail": "Coordina vistas XML y delega trabajo al repositorio.",
+            "failure": "Meter parseo JSON y reglas de tarifa en onCreate()."
+          },
+          {
+            "num": 5,
+            "short": "Nulos",
+            "title": "Manejo de null",
+            "layer": "Estabilidad",
+            "detail": "Validar campos opcionales para evitar NullPointerException.",
+            "failure": "Asumir que la API siempre trae todos los campos."
+          }
+        ]
+      },
+      "analysis": {
+        "title": "Activity monolítica vs. POO modular",
+        "headers": [
+          "Aspecto",
+          "Todo en MainActivity",
+          "Modelo + Repository + UI"
+        ],
+        "rows": [
+          [
+            "Pruebas unitarias",
+            "Requieren emulador",
+            "Lógica probada en JVM en milisegundos"
+          ],
+          [
+            "Cambio de contrato JSON",
+            "Impacta toda la app",
+            "Aislado en el mapper/DTO"
+          ],
+          [
+            "Legibilidad",
+            "Difícil de mantener",
+            "Responsabilidades claras"
+          ]
+        ],
+        "snippetLabel": "Modelo y enum inmutable en Java",
+        "snippet": "public enum ReservationStatus { PENDING, CONFIRMED, CANCELLED }\n\npublic final class Reservation {\n  private final String id;\n  private final String roomId;\n  private final ReservationStatus status;\n\n  public Reservation(String id, String roomId, ReservationStatus status) {\n    this.id = id;\n    this.roomId = roomId;\n    this.status = status;\n  }\n  public String getId() { return id; }\n  public String getRoomId() { return roomId; }\n  public ReservationStatus getStatus() { return status; }\n}"
+      },
+      "practice": {
+        "orderTitle": "Ordena la refactorización POO en Android",
+        "orderItems": [
+          "Extraer modelos y enums del dominio (Reservation)",
+          "Definir una interfaz ReservationRepository",
+          "Aislar parseo JSON y red en una clase dedicada",
+          "Dejar la Activity enfocada solo en vistas y eventos",
+          "Probar reglas de dominio con JUnit sin emulador"
+        ],
+        "quiz": [
+          {
+            "id": "q1",
+            "prompt": "1. ¿Qué error evita usar un enum ReservationStatus en vez de strings libres?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Errores tipográficos silenciosos como \"confimado\" en tiempo de compilación.",
+                "ok": true,
+                "fb": "Correcto. El compilador restringe los valores posibles."
+              },
+              {
+                "id": "b",
+                "text": "Errores de DNS.",
+                "ok": false,
+                "fb": "Incorrecto. Es una mejora de modelado Java."
+              },
+              {
+                "id": "c",
+                "text": "Falta de memoria en MongoDB.",
+                "ok": false,
+                "fb": "Incorrecto. No está relacionado."
+              }
+            ]
+          },
+          {
+            "id": "q2",
+            "prompt": "2. ¿Qué ventaja entrega una interfaz ReservationRepository?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Permite sustituir la red real por un fake en pruebas unitarias.",
+                "ok": true,
+                "fb": "Correcto. Desacopla UI y fuente de datos."
+              },
+              {
+                "id": "b",
+                "text": "Evita crear layouts XML.",
+                "ok": false,
+                "fb": "Incorrecto. Los layouts siguen existiendo."
+              },
+              {
+                "id": "c",
+                "text": "Reemplaza el certificado TLS.",
+                "ok": false,
+                "fb": "Incorrecto. No afecta red."
+              }
+            ]
+          },
+          {
+            "id": "q3",
+            "prompt": "3. ¿Qué provoca típicamente un NullPointerException al consumir JSON?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Acceder a un método de un campo opcional que llegó ausente o null.",
+                "ok": true,
+                "fb": "Correcto. Valida nulos antes de usarlos."
+              },
+              {
+                "id": "b",
+                "text": "Usar final en campos obligatorios.",
+                "ok": false,
+                "fb": "Incorrecto. final ayuda a asegurar inmutabilidad."
+              },
+              {
+                "id": "c",
+                "text": "Definir contentDescription en XML.",
+                "ok": false,
+                "fb": "Incorrecto. Eso mejora accesibilidad."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tel335-m07-l3",
+      "code": "M07 · C3",
+      "shortTitle": "C3 · Interfaces con XML y controladores (25 min)",
+      "rawTitle": "Layouts XML en Android, recursos y enlace con controladores Java",
+      "summary": "Diseñar pantallas adaptables y accesibles en XML usando ConstraintLayout, strings.xml, tamaños dp/sp y controladores limpios.",
+      "durationMinutes": 25,
+      "timeSplit": {
+        "planteamiento": 5,
+        "explicacionVisual": 8,
+        "analisisCaso": 7,
+        "practica": 5
+      },
+      "problem": {
+        "title": "Un layout XML con textos fijos y medidas en px se recorta en pantallas pequeñas",
+        "body": "El archivo `activity_booking.xml` fija textos en duro, usa `px` en lugar de `dp`/`sp` y omite `contentDescription` en los botones con ícono.",
+        "ticket": "AND-703 · Pantalla de reserva XML"
+      },
+      "diagram": {
+        "type": "architecture",
+        "title": "Relación entre XML, recursos y Activity Java",
+        "desc": "res/layout/*.xml define la estructura, res/values/strings.xml textos y colores, y Activity conecta eventos.",
+        "steps": [
+          {
+            "num": 1,
+            "short": "Layout",
+            "title": "ConstraintLayout",
+            "layer": "XML",
+            "detail": "Jerarquía plana y adaptable a distintos tamaños de pantalla.",
+            "failure": "Anidar 8 LinearLayout pesados."
+          },
+          {
+            "num": 2,
+            "short": "dp / sp",
+            "title": "Unidades independientes",
+            "layer": "Escala",
+            "detail": "dp para tamaños y márgenes; sp para texto (respeta tamaño de fuente del usuario).",
+            "failure": "Usar px fijos."
+          },
+          {
+            "num": 3,
+            "short": "strings",
+            "title": "Recursos strings.xml",
+            "layer": "i18n",
+            "detail": "Centraliza textos, etiquetas y mensajes reutilizables.",
+            "failure": "Escribir textos en duro dentro del Java y XML."
+          },
+          {
+            "num": 4,
+            "short": "A11y",
+            "title": "Accesibilidad TalkBack",
+            "layer": "UX",
+            "detail": "contentDescription en íconos y touch target >=48 dp.",
+            "failure": "Botones de ícono mudos para lectores de pantalla."
+          },
+          {
+            "num": 5,
+            "short": "Binding",
+            "title": "Conexión segura",
+            "layer": "Java",
+            "detail": "ViewBinding o findViewById organizado para enlazar listeners.",
+            "failure": "Referenciar IDs de otro layout causando null."
+          }
+        ]
+      },
+      "analysis": {
+        "title": "px / texto duro vs. recursos Android correctos",
+        "headers": [
+          "Elemento",
+          "Práctica frágil",
+          "Práctica recomendada"
+        ],
+        "rows": [
+          [
+            "Tamaño de fuente",
+            "14px",
+            "16sp"
+          ],
+          [
+            "Margen/botón",
+            "40px",
+            "48dp mínimo táctil"
+          ],
+          [
+            "Texto de botón",
+            "android:text=\"Reservar\"",
+            "android:text=\"@string/btn_book\""
+          ]
+        ],
+        "snippetLabel": "Botón accesible en layout XML",
+        "snippet": "<Button\n    android:id=\"@+id/btn_confirm_booking\"\n    android:layout_width=\"0dp\"\n    android:layout_height=\"wrap_content\"\n    android:minHeight=\"48dp\"\n    android:text=\"@string/btn_confirm_booking\"\n    app:layout_constraintStart_toStartOf=\"parent\"\n    app:layout_constraintEnd_toEndOf=\"parent\" />"
+      },
+      "practice": {
+        "orderTitle": "Ordena la creación de una pantalla Android en XML",
+        "orderItems": [
+          "Definir textos y colores en res/values/",
+          "Construir layout con ConstraintLayout usando dp y sp",
+          "Añadir contentDescription y mínimo táctil de 48 dp",
+          "Enlazar controles en el controlador Java",
+          "Probar en pantalla pequeña y con fuente aumentada"
+        ],
+        "quiz": [
+          {
+            "id": "q1",
+            "prompt": "1. ¿Qué unidad XML debe usarse para tamaños de texto en Android?",
+            "options": [
+              {
+                "id": "a",
+                "text": "sp (scale-independent pixels).",
+                "ok": true,
+                "fb": "Correcto. Respeta las preferencias de tamaño de fuente del usuario."
+              },
+              {
+                "id": "b",
+                "text": "px (píxeles físicos).",
+                "ok": false,
+                "fb": "Incorrecto. Se ve distinto según densidad de pantalla."
+              },
+              {
+                "id": "c",
+                "text": "cm.",
+                "ok": false,
+                "fb": "Incorrecto. No es la unidad estándar de UI Android."
+              }
+            ]
+          },
+          {
+            "id": "q2",
+            "prompt": "2. ¿Qué atributo hace comprensible un ImageButton para TalkBack?",
+            "options": [
+              {
+                "id": "a",
+                "text": "android:contentDescription.",
+                "ok": true,
+                "fb": "Correcto. Describe la acción del botón a lectores de pantalla."
+              },
+              {
+                "id": "b",
+                "text": "android:visibility.",
+                "ok": false,
+                "fb": "Incorrecto. Solo controla si se muestra o no."
+              },
+              {
+                "id": "c",
+                "text": "android:elevation.",
+                "ok": false,
+                "fb": "Incorrecto. Controla la sombra."
+              }
+            ]
+          },
+          {
+            "id": "q3",
+            "prompt": "3. ¿Por qué centralizar textos en res/values/strings.xml?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Facilita mantenimiento, consistencia y futura traducción.",
+                "ok": true,
+                "fb": "Correcto. Evita textos duplicados en XML y Java."
+              },
+              {
+                "id": "b",
+                "text": "Reduce la latencia de DNS.",
+                "ok": false,
+                "fb": "Incorrecto. No afecta la red."
+              },
+              {
+                "id": "c",
+                "text": "Obliga a usar MongoDB.",
+                "ok": false,
+                "fb": "Incorrecto. No guarda relación."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tel335-m07-l4",
+      "code": "M07 · C4",
+      "shortTitle": "C4 · Navegación, ciclo de vida y permisos (25 min)",
+      "rawTitle": "Ciclo de vida de Activity, navegación segura y permisos en tiempo de ejecución",
+      "summary": "Sobrevivir a rotaciones de pantalla, liberar recursos al pausar y pedir permisos solo cuando el usuario los necesita.",
+      "durationMinutes": 25,
+      "timeSplit": {
+        "planteamiento": 5,
+        "explicacionVisual": 8,
+        "analisisCaso": 7,
+        "practica": 5
+      },
+      "problem": {
+        "title": "Al girar el teléfono se pierde el formulario y se dispara otra reserva",
+        "body": "Android destruye y recrea la Activity al rotar la pantalla. Como el formulario no guardaba estado y la llamada POST estaba en `onCreate()`, girar el móvil repetía la petición.",
+        "ticket": "AND-704 · Estado perdido al rotar"
+      },
+      "diagram": {
+        "type": "state",
+        "title": "Ciclo de vida simplificado de una Activity",
+        "desc": "Transiciones onCreate → onStart → onResume → onPause → onStop → onDestroy con puntos de guardado.",
+        "steps": [
+          {
+            "num": 1,
+            "short": "onCreate",
+            "title": "onCreate()",
+            "layer": "Inicio",
+            "detail": "Infla XML, restaura savedInstanceState y conecta UI.",
+            "failure": "Disparar POST mutativos sin control en onCreate()."
+          },
+          {
+            "num": 2,
+            "short": "onResume",
+            "title": "onStart / onResume",
+            "layer": "Activa",
+            "detail": "Pantalla visible e interactiva para el usuario.",
+            "failure": "Asumir que onCreate siempre precede a volver de fondo."
+          },
+          {
+            "num": 3,
+            "short": "onPause",
+            "title": "onPause / onStop",
+            "layer": "Pausa",
+            "detail": "Detener animaciones/sensores costosos y guardar borrador.",
+            "failure": "Dejar listeners o cámara abiertos consumiendo batería."
+          },
+          {
+            "num": 4,
+            "short": "Estado",
+            "title": "Restaurar estado",
+            "layer": "Rotación",
+            "detail": "Usar onSaveInstanceState o ViewModel para no perder lo escrito.",
+            "failure": "Borrar el formulario al girar la pantalla."
+          },
+          {
+            "num": 5,
+            "short": "Permisos",
+            "title": "Permisos mínimos",
+            "layer": "Privacidad",
+            "detail": "Pedir cámara/notificaciones solo en el momento de uso y manejar rechazo.",
+            "failure": "Cerrar la app con crash si el usuario niega el permiso."
+          }
+        ]
+      },
+      "analysis": {
+        "title": "Sin manejo de ciclo de vida vs. robusto",
+        "headers": [
+          "Evento",
+          "App frágil",
+          "App robusta"
+        ],
+        "rows": [
+          [
+            "Rotar pantalla",
+            "Pierde datos y repite POST",
+            "Conserva estado y no reenvía"
+          ],
+          [
+            "Ir a segundo plano",
+            "Sigue consumiendo GPS/batería",
+            "Pausa recursos en onStop()"
+          ],
+          [
+            "Permiso denegado",
+            "Crash o bloqueo total",
+            "Mensaje claro y flujo alternativo"
+          ]
+        ],
+        "snippetLabel": null,
+        "snippet": null
+      },
+      "practice": {
+        "orderTitle": "Ordena el manejo correcto de un permiso en Android",
+        "orderItems": [
+          "Verificar si el permiso ya fue concedido",
+          "Explicar al usuario por qué se necesita justo al usar la función",
+          "Solicitar el permiso en tiempo de ejecución",
+          "Ejecutar la acción si fue aceptado",
+          "Ofrecer alternativa limpia si fue rechazado"
+        ],
+        "quiz": [
+          {
+            "id": "q1",
+            "prompt": "1. ¿Por qué es arriesgado lanzar un POST de reserva dentro de onCreate()?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Android recrea la Activity al rotar la pantalla y puede duplicar la operación.",
+                "ok": true,
+                "fb": "Correcto. Las mutaciones se disparan por acción explícita y con idempotencia."
+              },
+              {
+                "id": "b",
+                "text": "Porque onCreate() no admite Internet.",
+                "ok": false,
+                "fb": "Incorrecto. El riesgo es la repetición por recreación."
+              },
+              {
+                "id": "c",
+                "text": "Porque borra strings.xml.",
+                "ok": false,
+                "fb": "Incorrecto. No afecta recursos."
+              }
+            ]
+          },
+          {
+            "id": "q2",
+            "prompt": "2. ¿Cuándo conviene pedir un permiso como cámara o notificaciones?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Justo cuando el usuario activa la función que lo requiere.",
+                "ok": true,
+                "fb": "Correcto. Mejora confianza y tasa de aceptación."
+              },
+              {
+                "id": "b",
+                "text": "Todos juntos en el primer segundo antes de explicar nada.",
+                "ok": false,
+                "fb": "Incorrecto. Genera rechazo y desconfianza."
+              },
+              {
+                "id": "c",
+                "text": "Nunca declararlos en AndroidManifest.xml.",
+                "ok": false,
+                "fb": "Incorrecto. Los permisos requeridos deben declararse."
+              }
+            ]
+          },
+          {
+            "id": "q3",
+            "prompt": "3. ¿Qué debe hacer la app si el usuario deniega un permiso opcional?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Continuar funcionando con un aviso claro y sin cerrarse.",
+                "ok": true,
+                "fb": "Correcto. Degrada con elegancia."
+              },
+              {
+                "id": "b",
+                "text": "Lanzar una excepción fatal.",
+                "ok": false,
+                "fb": "Incorrecto. Nunca provoques un crash."
+              },
+              {
+                "id": "c",
+                "text": "Pedirlo en un bucle infinito.",
+                "ok": false,
+                "fb": "Incorrecto. Viola las guías de UX."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

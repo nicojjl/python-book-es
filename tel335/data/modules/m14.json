@@ -1,0 +1,706 @@
+{
+  "id": "tel335-m14",
+  "code": "M14",
+  "title": "M14 · Proyecto y defensa",
+  "description": "Del encargo a un plan entregable, decisiones de arquitectura y alcance, revisión y demo al cliente, y defensa técnica y comercial.",
+  "lessons": [
+    {
+      "id": "tel335-m14-l1",
+      "code": "M14 · C1",
+      "shortTitle": "C1 · Del encargo a un plan entregable (25 min)",
+      "rawTitle": "Convertir un encargo abierto en un plan por hitos verificables",
+      "summary": "Estructurar el proyecto de sistema de reservas en hitos con entregas observables, riesgos y responsables.",
+      "durationMinutes": 25,
+      "timeSplit": {
+        "planteamiento": 5,
+        "explicacionVisual": 8,
+        "analisisCaso": 7,
+        "practica": 5
+      },
+      "problem": {
+        "title": "Un equipo entrega un documento de 20 páginas sin fechas, riesgos ni criterios",
+        "body": "El cliente no sabe qué verá en 2 semanas ni qué se considera una entrega aprobada.",
+        "ticket": "PRJ-1401 · Plan de Proyecto ReservaFácil"
+      },
+      "diagram": {
+        "type": "flow",
+        "title": "Hoja de ruta de 4 hitos para el proyecto TEL-335",
+        "desc": "H1 Alcance/contrato → H2 Backend+DB → H3 Web+Android → H4 Pruebas, deploy y propuesta comercial.",
+        "steps": [
+          {
+            "num": 1,
+            "short": "H1",
+            "title": "Alcance y diseño",
+            "layer": "Semanas 1–2",
+            "detail": "Necesidades, MVP, contrato REST y modelo MongoDB.",
+            "failure": "Programar antes de acordar el contrato."
+          },
+          {
+            "num": 2,
+            "short": "H2",
+            "title": "Backend y datos",
+            "layer": "Semanas 3–4",
+            "detail": "API Node.js, validación, auth, índices únicos e idempotencia.",
+            "failure": "Dejar seguridad para el último día."
+          },
+          {
+            "num": 3,
+            "short": "H3",
+            "title": "Web y Android",
+            "layer": "Semanas 5–6",
+            "detail": "Flujos web y Android Java/XML consumiendo la misma API.",
+            "failure": "Inventar endpoints distintos para cada cliente."
+          },
+          {
+            "num": 4,
+            "short": "H4",
+            "title": "Calidad y negocio",
+            "layer": "Semana 7–8",
+            "detail": "Pruebas, deploy, respaldo, costos y propuesta comercial.",
+            "failure": "Llegar sin demo ni métricas."
+          },
+          {
+            "num": 5,
+            "short": "Riesgos",
+            "title": "Registro de riesgos",
+            "layer": "Control",
+            "detail": "Listar los 3 riesgos principales y su mitigación.",
+            "failure": "Suponer que nada se atrasará."
+          }
+        ]
+      },
+      "analysis": {
+        "title": "Plan vago vs. plan entregable",
+        "headers": [
+          "Elemento",
+          "Vago",
+          "Entregable"
+        ],
+        "rows": [
+          [
+            "Hitos",
+            "«Programar en mayo»",
+            "H2: API con 201/409/401/403 probados"
+          ],
+          [
+            "Riesgos",
+            "Omitidos",
+            "Top 3 con mitigación y dueño"
+          ],
+          [
+            "Cierre",
+            "«A criterio»",
+            "Rúbrica y evidencia verificable"
+          ]
+        ],
+        "snippetLabel": null,
+        "snippet": null
+      },
+      "practice": {
+        "orderTitle": "Ordena los hitos del proyecto de reservas",
+        "orderItems": [
+          "Acordar alcance MVP, contrato REST y modelo de datos",
+          "Implementar API Node.js + MongoDB con índices y auth",
+          "Construir clientes web y Android con estados de red",
+          "Ejecutar pruebas, seguridad básica y despliegue",
+          "Preparar demo y propuesta comercial"
+        ],
+        "quiz": [
+          {
+            "id": "q1",
+            "prompt": "1. ¿Qué debe definir cada hito de un plan entregable?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Un resultado observable, fecha estimada y criterio de verificación.",
+                "ok": true,
+                "fb": "Correcto. Permite seguir el avance real."
+              },
+              {
+                "id": "b",
+                "text": "Solo una palabra general como «avanzar».",
+                "ok": false,
+                "fb": "Incorrecto. No es verificable."
+              },
+              {
+                "id": "c",
+                "text": "Solo el nombre del editor de código.",
+                "ok": false,
+                "fb": "Incorrecto. No define entrega."
+              }
+            ]
+          },
+          {
+            "id": "q2",
+            "prompt": "2. ¿Por qué registrar riesgos desde el inicio?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Permite mitigar atrasos y dependencias antes de que bloqueen la entrega.",
+                "ok": true,
+                "fb": "Correcto. Gestión proactiva."
+              },
+              {
+                "id": "b",
+                "text": "Para rendirse antes de empezar.",
+                "ok": false,
+                "fb": "Incorrecto. Permite prepararse."
+              },
+              {
+                "id": "c",
+                "text": "Porque MongoDB lo exige.",
+                "ok": false,
+                "fb": "Incorrecto. No está relacionado."
+              }
+            ]
+          },
+          {
+            "id": "q3",
+            "prompt": "3. ¿Qué ventaja da acordar el contrato REST en H1?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Web y Android pueden avanzar en paralelo sin esperar el backend completo.",
+                "ok": true,
+                "fb": "Correcto. Reduce bloqueos entre integrantes."
+              },
+              {
+                "id": "b",
+                "text": "Elimina necesidad de pruebas.",
+                "ok": false,
+                "fb": "Incorrecto. Luego se prueba contra el contrato."
+              },
+              {
+                "id": "c",
+                "text": "Reduce el contraste CSS.",
+                "ok": false,
+                "fb": "Incorrecto. No está relacionado."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tel335-m14-l2",
+      "code": "M14 · C2",
+      "shortTitle": "C2 · Decisiones de arquitectura y alcance (25 min)",
+      "rawTitle": "Registros de decisión de arquitectura (ADR) y trade-offs honestos",
+      "summary": "Documentar por qué se eligió cada tecnología (SQL vs MongoDB, PWA vs Android, JS modular vs framework) con sus beneficios y costos.",
+      "durationMinutes": 25,
+      "timeSplit": {
+        "planteamiento": 5,
+        "explicacionVisual": 8,
+        "analisisCaso": 7,
+        "practica": 5
+      },
+      "problem": {
+        "title": "En la defensa preguntan «¿por qué usaron MongoDB y no PostgreSQL?» y hay silencio",
+        "body": "Un ingeniero defiende sus decisiones explicando contexto, alternativas evaluadas, elección y desventajas aceptadas.",
+        "ticket": "PRJ-1402 · ADR del proyecto"
+      },
+      "diagram": {
+        "type": "architecture",
+        "title": "Estructura de un ADR en 1 página",
+        "desc": "Contexto → Opciones evaluadas → Decisión elegida → Consecuencias (pros y contras asumidos).",
+        "steps": [
+          {
+            "num": 1,
+            "short": "Contexto",
+            "title": "Problema y restricciones",
+            "layer": "Base",
+            "detail": "Tamaño del equipo, plazo, tráfico y requisitos TEL-335.",
+            "failure": "Decir «porque es mejor en general»."
+          },
+          {
+            "num": 2,
+            "short": "Opciones",
+            "title": "Al menos 2 alternativas",
+            "layer": "Análisis",
+            "detail": "Comparar con criterios explícitos (costo, curva, integridad).",
+            "failure": "Presentar una sola opción sin contraste."
+          },
+          {
+            "num": 3,
+            "short": "Decisión",
+            "title": "Elección clara",
+            "layer": "Compromiso",
+            "detail": "Qué se eligió y qué parte quedó fuera.",
+            "failure": "Ambivalencia sin decisión."
+          },
+          {
+            "num": 4,
+            "short": "Contras",
+            "title": "Trade-offs asumidos",
+            "layer": "Honestidad",
+            "detail": "Nombrar las desventajas reales y cómo se mitigan.",
+            "failure": "Fingir que la opción no tiene contras."
+          },
+          {
+            "num": 5,
+            "short": "Revisión",
+            "title": "Cuándo reconsiderar",
+            "layer": "Futuro",
+            "detail": "Condición que motivaría cambiar (ej. 10x tráfico o reportes contables complejos).",
+            "failure": "Creer que la arquitectura es eterna."
+          }
+        ]
+      },
+      "analysis": {
+        "title": "Respuesta débil vs. respuesta ADR",
+        "headers": [
+          "Pregunta",
+          "Débil",
+          "Basada en ADR"
+        ],
+        "rows": [
+          [
+            "¿Por qué no usaron X?",
+            "«No nos gustó»",
+            "«Por plazo e integración JSON elegimos MongoDB; mitigamos integridad con índices únicos»"
+          ]
+        ],
+        "snippetLabel": null,
+        "snippet": null
+      },
+      "practice": {
+        "orderTitle": "Ordena un registro de decisión (ADR)",
+        "orderItems": [
+          "Describir el contexto y restricciones reales",
+          "Listar al menos dos alternativas viables",
+          "Compararlas con criterios objetivos",
+          "Declarar la decisión elegida y sus trade-offs",
+          "Indicar qué condición motivaría revisarla"
+        ],
+        "quiz": [
+          {
+            "id": "q1",
+            "prompt": "1. ¿Qué demuestra que una decisión de arquitectura está bien pensada?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Explicar tanto los beneficios como las desventajas asumidas y cómo se mitigan.",
+                "ok": true,
+                "fb": "Correcto. Toda arquitectura implica compromisos."
+              },
+              {
+                "id": "b",
+                "text": "Afirmar que no tiene ningún defecto.",
+                "ok": false,
+                "fb": "Incorrecto. Ninguna tecnología es perfecta para todo."
+              },
+              {
+                "id": "c",
+                "text": "Usar solo frases de marketing.",
+                "ok": false,
+                "fb": "Incorrecto. Falta rigor técnico."
+              }
+            ]
+          },
+          {
+            "id": "q2",
+            "prompt": "2. ¿Qué tamaño conviene para un ADR de proyecto?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Breve y concreto (aprox. 1 página por decisión clave).",
+                "ok": true,
+                "fb": "Correcto. Fácil de leer y mantener en Git."
+              },
+              {
+                "id": "b",
+                "text": "150 páginas copiadas de documentación.",
+                "ok": false,
+                "fb": "Incorrecto. Nadie lo consulta."
+              },
+              {
+                "id": "c",
+                "text": "Cero documentación.",
+                "ok": false,
+                "fb": "Incorrecto. Se pierde el porqué."
+              }
+            ]
+          },
+          {
+            "id": "q3",
+            "prompt": "3. ¿Qué incluye la sección de «Consecuencias»?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Impactos positivos, costos/limitaciones y mitigaciones.",
+                "ok": true,
+                "fb": "Correcto. Da transparencia técnica."
+              },
+              {
+                "id": "b",
+                "text": "Solo agradecimientos.",
+                "ok": false,
+                "fb": "Incorrecto. No corresponde a un ADR."
+              },
+              {
+                "id": "c",
+                "text": "La contraseña de producción.",
+                "ok": false,
+                "fb": "Incorrecto. Nunca secretos."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tel335-m14-l3",
+      "code": "M14 · C3",
+      "shortTitle": "C3 · Revisión, demostración y entrega al cliente (25 min)",
+      "rawTitle": "Preparar una demo en vivo confiable y el traspaso al cliente",
+      "summary": "Demostrar el flujo de negocio real (éxito y manejo de error), entregar documentación operativa y tener plan B si falla el Wi-Fi.",
+      "durationMinutes": 25,
+      "timeSplit": {
+        "planteamiento": 5,
+        "explicacionVisual": 8,
+        "analisisCaso": 7,
+        "practica": 5
+      },
+      "problem": {
+        "title": "La demo falla porque la sala no tiene Wi-Fi y no había datos ni video de respaldo",
+        "body": "Un cierre profesional muestra tanto el camino feliz como un caso de conflicto (409) y entrega una guía de uso clara.",
+        "ticket": "PRJ-1403 · Demo final al cliente"
+      },
+      "diagram": {
+        "type": "flow",
+        "title": "Guion de una demostración efectiva (8–10 min)",
+        "desc": "Contexto (1 min) → Flujo real web+Android (4 min) → Caso borde/error (2 min) → Evidencia técnica/negocio (2 min) → Preguntas.",
+        "steps": [
+          {
+            "num": 1,
+            "short": "Guion",
+            "title": "Abrir con el problema",
+            "layer": "Valor",
+            "detail": "Recordar al cliente qué dolor resuelve la solución.",
+            "failure": "Empezar mostrando 10 archivos de código."
+          },
+          {
+            "num": 2,
+            "short": "Camino feliz",
+            "title": "Reserva extremo-a-extremo",
+            "layer": "Demo",
+            "detail": "Web/Android crean reserva, se confirma y persiste al recargar.",
+            "failure": "Mostrar solo capturas estáticas."
+          },
+          {
+            "num": 3,
+            "short": "Error real",
+            "title": "Probar caso borde",
+            "layer": "Rigor",
+            "detail": "Demostrar bloqueo de doble reserva (409) o reintento seguro.",
+            "failure": "Esconder el manejo de errores."
+          },
+          {
+            "num": 4,
+            "short": "Plan B",
+            "title": "Respaldo de demo",
+            "layer": "Seguridad",
+            "detail": "Datos semilla limpios y grabación breve por si cae la red.",
+            "failure": "Depender 100% de un Wi-Fi inestable."
+          },
+          {
+            "num": 5,
+            "short": "Traspaso",
+            "title": "Entrega operativa",
+            "layer": "Cliente",
+            "detail": "Manual breve, variables de entorno documentadas y respaldo.",
+            "failure": "Irse sin explicar cómo operar el sistema."
+          }
+        ]
+      },
+      "analysis": {
+        "title": "Demo improvisada vs. demo profesional",
+        "headers": [
+          "Aspecto",
+          "Improvisada",
+          "Profesional"
+        ],
+        "rows": [
+          [
+            "Orden",
+            "Clics al azar",
+            "Historia clara desde el problema"
+          ],
+          [
+            "Errores",
+            "Se evitan",
+            "Se demuestra 409 / validación / offline"
+          ],
+          [
+            "Traspaso",
+            "Solo el link",
+            "Guía, pruebas y pendientes honestos"
+          ]
+        ],
+        "snippetLabel": null,
+        "snippet": null
+      },
+      "practice": {
+        "orderTitle": "Ordena la preparación de la demo final",
+        "orderItems": [
+          "Preparar entorno limpio con datos ficticios",
+          "Probar el guion completo (camino feliz + error 409)",
+          "Grabar respaldo breve ante posible caída de red",
+          "Alistar documento de arquitectura, pruebas y costos",
+          "Ejecutar demo en tiempo y responder con evidencia"
+        ],
+        "quiz": [
+          {
+            "id": "q1",
+            "prompt": "1. ¿Por qué conviene incluir un caso de error (ej. 409) en la demo?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Demuestra madurez técnica y que la regla crítica realmente protege al negocio.",
+                "ok": true,
+                "fb": "Correcto. Da mucha más confianza que solo el camino feliz."
+              },
+              {
+                "id": "b",
+                "text": "Para arruinar la presentación.",
+                "ok": false,
+                "fb": "Incorrecto. Es un caso controlado y esperado."
+              },
+              {
+                "id": "c",
+                "text": "Porque es obligatorio fallar el servidor.",
+                "ok": false,
+                "fb": "Incorrecto. 409 es comportamiento correcto."
+              }
+            ]
+          },
+          {
+            "id": "q2",
+            "prompt": "2. ¿Qué incluye un buen traspaso al cliente?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Guía de operación, variables requeridas (sin secretos), respaldos y pendientes.",
+                "ok": true,
+                "fb": "Correcto. Permite continuidad."
+              },
+              {
+                "id": "b",
+                "text": "Solo una diapositiva con el logo.",
+                "ok": false,
+                "fb": "Incorrecto. Es insuficiente."
+              },
+              {
+                "id": "c",
+                "text": "Enviar claves por chat público.",
+                "ok": false,
+                "fb": "Incorrecto. Inseguro."
+              }
+            ]
+          },
+          {
+            "id": "q3",
+            "prompt": "3. ¿Qué es un buen plan B durante una demo en vivo?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Tener datos semilla listos y un video corto de respaldo si falla la red.",
+                "ok": true,
+                "fb": "Correcto. Evita perder la evaluación por imprevistos externos."
+              },
+              {
+                "id": "b",
+                "text": "No ensayar nunca.",
+                "ok": false,
+                "fb": "Incorrecto. Aumenta riesgo de fallo."
+              },
+              {
+                "id": "c",
+                "text": "Improvisar código frente al cliente.",
+                "ok": false,
+                "fb": "Incorrecto. Riesgoso e innecesario."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tel335-m14-l4",
+      "code": "M14 · C4",
+      "shortTitle": "C4 · Defensa técnica y comercial (25 min)",
+      "rawTitle": "Defensa integral: responder preguntas de arquitectura, calidad, IA y negocio",
+      "summary": "Sustentar el proyecto completo con evidencia ante preguntas técnicas y comerciales de seguimiento.",
+      "durationMinutes": 25,
+      "timeSplit": {
+        "planteamiento": 5,
+        "explicacionVisual": 8,
+        "analisisCaso": 7,
+        "practica": 5
+      },
+      "problem": {
+        "title": "El jurado pregunta por concurrencia, seguridad, costo y retorno en 5 minutos",
+        "body": "Entrenar respuestas breves, honestas y basadas en evidencia para cerrar con éxito la evaluación final de TEL-335.",
+        "ticket": "PRJ-1404 · Preguntas del jurado"
+      },
+      "diagram": {
+        "type": "architecture",
+        "title": "Los 4 frentes de la defensa final",
+        "desc": "Técnica (API/DB/Android) · Calidad (pruebas/revisión IA) · Operación (deploy/seguridad/backup) · Negocio (precio/margen/métricas).",
+        "steps": [
+          {
+            "num": 1,
+            "short": "Técnica",
+            "title": "Arquitectura y datos",
+            "layer": "Frente 1",
+            "detail": "Justificar REST, índices únicos, idempotencia y Android Java/XML.",
+            "failure": "No saber dónde se valida una regla."
+          },
+          {
+            "num": 2,
+            "short": "Calidad",
+            "title": "Pruebas e IA",
+            "layer": "Frente 2",
+            "detail": "Mostrar qué pruebas corrieron y cómo se revisó el aporte de IA.",
+            "failure": "Decir «la IA lo hizo y funcionó»."
+          },
+          {
+            "num": 3,
+            "short": "Operación",
+            "title": "Seguridad y costos",
+            "layer": "Frente 3",
+            "detail": "Explicar 401/403, secretos, respaldo probado y costo mensual.",
+            "failure": "Desconocer cuánto cuesta mantenerlo."
+          },
+          {
+            "num": 4,
+            "short": "Negocio",
+            "title": "Valor y métricas",
+            "layer": "Frente 4",
+            "detail": "Precio, margen, punto de equilibrio y métrica de retención.",
+            "failure": "Vender solo características técnicas."
+          },
+          {
+            "num": 5,
+            "short": "Límites",
+            "title": "Honestidad técnica",
+            "layer": "Cierre",
+            "detail": "Si algo quedó pendiente, decirlo con claridad y plan de solución.",
+            "failure": "Inventar respuestas ante el jurado."
+          }
+        ]
+      },
+      "analysis": {
+        "title": "Ejemplo de preguntas de seguimiento y qué evalúan",
+        "headers": [
+          "Pregunta",
+          "Qué busca confirmar",
+          "Clave de una gran respuesta"
+        ],
+        "rows": [
+          [
+            "«¿Qué pasa si 2 reservan a la vez?»",
+            "Concurrencia",
+            "Índice único + 409 + prueba"
+          ],
+          [
+            "«¿Qué harías si cae tu servidor?»",
+            "Operación",
+            "Backup probado, rollback y RTO"
+          ],
+          [
+            "«¿Cuándo recuperas la inversión?»",
+            "Negocio",
+            "Margen unitario y punto de equilibrio"
+          ]
+        ],
+        "snippetLabel": null,
+        "snippet": null
+      },
+      "practice": {
+        "orderTitle": "Ordena una respuesta sólida ante pregunta difícil",
+        "orderItems": [
+          "Escuchar la pregunta completa sin interrumpir",
+          "Responder directo la conclusión en 1 frase",
+          "Respaldar con evidencia técnica o métrica concreta",
+          "Reconocer límites o trade-offs con honestidad",
+          "Indicar el siguiente paso si requiere mejora"
+        ],
+        "quiz": [
+          {
+            "id": "q1",
+            "prompt": "1. ¿Qué es lo mejor si el jurado pregunta algo que tu proyecto aún no implementa?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Reconocerlo con honestidad y explicar cómo lo implementarías y probarías.",
+                "ok": true,
+                "fb": "Correcto. La honestidad técnica suma credibilidad."
+              },
+              {
+                "id": "b",
+                "text": "Inventar que sí está hecho.",
+                "ok": false,
+                "fb": "Incorrecto. Se descubre rápido y perjudica la evaluación."
+              },
+              {
+                "id": "c",
+                "text": "Cambiar de tema sin responder.",
+                "ok": false,
+                "fb": "Incorrecto. Evade la pregunta."
+              }
+            ]
+          },
+          {
+            "id": "q2",
+            "prompt": "2. ¿Qué conecta mejor la parte técnica con la comercial en una defensa?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Explicar cómo decisiones como caché, índices o soporte acotado protegen costo, margen y confianza del cliente.",
+                "ok": true,
+                "fb": "Correcto. Visión completa de ingeniería."
+              },
+              {
+                "id": "b",
+                "text": "Separar ambos mundos como si no se relacionaran.",
+                "ok": false,
+                "fb": "Incorrecto. Pierde coherencia."
+              },
+              {
+                "id": "c",
+                "text": "Ignorar el presupuesto.",
+                "ok": false,
+                "fb": "Incorrecto. Todo proyecto real tiene restricciones."
+              }
+            ]
+          },
+          {
+            "id": "q3",
+            "prompt": "3. ¿Qué evalúa el proyecto final (40%) en TEL-335?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Comprensión técnica extremo-a-extremo, dirección/revisión del trabajo y defensa comercial.",
+                "ok": true,
+                "fb": "Correcto. Integra los resultados de aprendizaje del curso."
+              },
+              {
+                "id": "b",
+                "text": "Solo diseño de logotipo.",
+                "ok": false,
+                "fb": "Incorrecto. Es mucho más amplio."
+              },
+              {
+                "id": "c",
+                "text": "Memorizar siglas sin aplicarlas.",
+                "ok": false,
+                "fb": "Incorrecto. Se evalúa con evidencia y defensa."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

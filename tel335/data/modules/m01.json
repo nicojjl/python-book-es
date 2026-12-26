@@ -1,0 +1,716 @@
+{
+  "id": "tel335-m01",
+  "code": "M01",
+  "title": "M01 · De la idea al sistema",
+  "description": "Del problema real y las necesidades de usuario a requisitos verificables, arquitectura cliente-servidor y un MVP acotado.",
+  "lessons": [
+    {
+      "id": "tel335-m01-l1",
+      "code": "M01 · C1",
+      "shortTitle": "C1 · Problema, usuarios y necesidades (25 min)",
+      "rawTitle": "Problema, usuarios y necesidades reales",
+      "summary": "Distinguir el problema raíz de una solución prematura identificando actores, fricciones y evidencia observable.",
+      "durationMinutes": 25,
+      "timeSplit": {
+        "planteamiento": 5,
+        "explicacionVisual": 8,
+        "analisisCaso": 7,
+        "practica": 5
+      },
+      "problem": {
+        "title": "Un negocio local pide «una app como Uber» para sus reservas",
+        "body": "El dueño del Estudio Mirador (cafetería y salas de estudio en mirador.example) pierde el 25% de sus reservas por mensajes de WhatsApp sin confirmar. Antes de programar pantallas Android o una API, el equipo debe separar la necesidad real (evitar dobles reservas y reducir olvidos) de las funciones imaginadas.",
+        "ticket": "RF-101 · Estudio Mirador (.example)"
+      },
+      "diagram": {
+        "type": "flow",
+        "title": "Del síntoma reportado a una necesidad verificable",
+        "desc": "Flujo de 5 etapas desde el síntoma inicial hasta la hipótesis de valor priorizada.",
+        "steps": [
+          {
+            "num": 1,
+            "short": "Síntoma",
+            "title": "Síntoma observable",
+            "layer": "Negocio",
+            "detail": "Se registran dobles reservas los viernes y clientes que no llegan (no-show).",
+            "failure": "Confundir el síntoma con falta de una app."
+          },
+          {
+            "num": 2,
+            "short": "Actores",
+            "title": "Actores afectados",
+            "layer": "Usuarios",
+            "detail": "Cliente (reserva rápido), recepción (valida cupo) y administración (mide ocupación).",
+            "failure": "Diseñar solo para quien paga el desarrollo."
+          },
+          {
+            "num": 3,
+            "short": "Fricción",
+            "title": "Punto de fricción",
+            "layer": "Proceso",
+            "detail": "Confirmación manual por chat tarda 40 min en hora punta y no actualiza un calendario único.",
+            "failure": "Digitalizar un proceso desordenado sin simplificarlo."
+          },
+          {
+            "num": 4,
+            "short": "Objetivo",
+            "title": "Objetivo medible",
+            "layer": "Producto",
+            "detail": "Bajar dobles reservas a 0 y confirmar en menos de 10 segundos.",
+            "failure": "Escribir metas vagas como «mejorar la experiencia»."
+          },
+          {
+            "num": 5,
+            "short": "Hipótesis",
+            "title": "Hipótesis de valor",
+            "layer": "Alcance",
+            "detail": "Un registro único con estados (pendiente, confirmada, cancelada) resuelve el núcleo.",
+            "failure": "Añadir pagos, chat y fidelización antes de validar."
+          }
+        ]
+      },
+      "analysis": {
+        "title": "Síntoma vs. solución prematura vs. necesidad formulada",
+        "headers": [
+          "Enfoque",
+          "Ejemplo",
+          "Riesgo principal"
+        ],
+        "rows": [
+          [
+            "Solución prematura",
+            "«Haremos una app con mapa 3D y chat»",
+            "Gastar semanas sin eliminar las dobles reservas."
+          ],
+          [
+            "Síntoma aislado",
+            "«Los clientes son despistados»",
+            "Culpar al usuario sin mejorar el flujo."
+          ],
+          [
+            "Necesidad verificable",
+            "«Confirmar cupo disponible en <10 s desde móvil»",
+            "Requiere medir antes y después con datos reales."
+          ]
+        ],
+        "snippetLabel": null,
+        "snippet": null
+      },
+      "practice": {
+        "orderTitle": "Ordena el descubrimiento de producto",
+        "orderItems": [
+          "Documentar el síntoma con evidencia observable",
+          "Identificar actores y sus objetivos distintos",
+          "Ubicar el cuello de botella en el proceso actual",
+          "Definir una meta medible de éxito",
+          "Proponer la solución mínima verificable"
+        ],
+        "quiz": [
+          {
+            "id": "q1",
+            "prompt": "1. ¿Cuál enunciado describe mejor una necesidad verificable?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Crear una app Android nativa con tema oscuro.",
+                "ok": false,
+                "fb": "Incorrecto. Describe una solución técnica, no el problema ni su impacto."
+              },
+              {
+                "id": "b",
+                "text": "Permitir que un cliente verifique y reserve una sala libre en menos de 30 segundos.",
+                "ok": true,
+                "fb": "Correcto. Define actor, tarea y criterio medible."
+              },
+              {
+                "id": "c",
+                "text": "Agregar inteligencia artificial al chat del local.",
+                "ok": false,
+                "fb": "Incorrecto. No aclara qué dolor resuelve ni cómo se medirá."
+              }
+            ]
+          },
+          {
+            "id": "q2",
+            "prompt": "2. ¿Qué actor suele olvidarse en un sistema de reservas local?",
+            "options": [
+              {
+                "id": "a",
+                "text": "El personal de recepción que atiende cambios y cancelaciones.",
+                "ok": true,
+                "fb": "Correcto. Si recepción no ve el estado en tiempo real, vuelven las dobles reservas."
+              },
+              {
+                "id": "b",
+                "text": "El usuario que navega por la portada.",
+                "ok": false,
+                "fb": "Incorrecto. El cliente final suele ser el primero en considerarse."
+              },
+              {
+                "id": "c",
+                "text": "Ninguno: basta con entrevistar al dueño.",
+                "ok": false,
+                "fb": "Incorrecto. La operación diaria revela excepciones que el dueño no siempre ve."
+              }
+            ]
+          },
+          {
+            "id": "q3",
+            "prompt": "3. ¿Qué error comete un equipo que salta directo a codificar pantallas?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Elegir bien la base de datos.",
+                "ok": false,
+                "fb": "Incorrecto. La elección de datos depende de los requisitos reales."
+              },
+              {
+                "id": "b",
+                "text": "Construir funciones costosas que no resuelven el problema raíz.",
+                "ok": true,
+                "fb": "Correcto. Descubrir el problema primero reduce retrabajo y alcance innecesario."
+              },
+              {
+                "id": "c",
+                "text": "Escribir demasiadas pruebas unitarias.",
+                "ok": false,
+                "fb": "Incorrecto. El problema es validar la necesidad antes de invertir en desarrollo."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tel335-m01-l2",
+      "code": "M01 · C2",
+      "shortTitle": "C2 · Requisitos y criterios de aceptación (25 min)",
+      "rawTitle": "Requisitos y criterios de aceptación comprobables",
+      "summary": "Traducir necesidades a requisitos funcionales, no funcionales y criterios Dado/Cuando/Entonces verificables.",
+      "durationMinutes": 25,
+      "timeSplit": {
+        "planteamiento": 5,
+        "explicacionVisual": 8,
+        "analisisCaso": 7,
+        "practica": 5
+      },
+      "problem": {
+        "title": "«El sistema debe ser rápido, seguro e intuitivo» no se puede probar",
+        "body": "El backlog inicial de reservas.mirador.example contiene frases ambiguas. El equipo de desarrollo y el cliente discuten si una reserva se da por terminada cuando se envía el formulario o cuando la API responde 201 Created.",
+        "ticket": "RF-102 · Estudio Mirador (.example)"
+      },
+      "diagram": {
+        "type": "architecture",
+        "title": "De la historia de usuario al criterio de aceptación",
+        "desc": "Relación entre historia de usuario, requisito funcional, restricción no funcional y criterio Dado/Cuando/Entonces.",
+        "steps": [
+          {
+            "num": 1,
+            "short": "Historia",
+            "title": "Historia de usuario",
+            "layer": "Valor",
+            "detail": "Como cliente, quiero reservar un bloque libre para asegurar mi sala.",
+            "failure": "Omitir quién o para qué necesita la función."
+          },
+          {
+            "num": 2,
+            "short": "RF",
+            "title": "Requisito funcional",
+            "layer": "Comportamiento",
+            "detail": "El sistema impide dos reservas confirmadas para la misma sala y horario.",
+            "failure": "Dejar ambigua la regla ante empates."
+          },
+          {
+            "num": 3,
+            "short": "RNF",
+            "title": "Requisito no funcional",
+            "layer": "Calidad",
+            "detail": "p95 de respuesta API < 400 ms con 50 usuarios concurrentes; accesible por teclado.",
+            "failure": "Escribir solo «rápido» o «bonito»."
+          },
+          {
+            "num": 4,
+            "short": "Gherkin",
+            "title": "Criterio Dado/Cuando/Entonces",
+            "layer": "Verificación",
+            "detail": "Dado un bloque ya reservado, cuando llega otra solicitud, entonces responde 409 Conflict.",
+            "failure": "No cubrir el caso de error o borde."
+          },
+          {
+            "num": 5,
+            "short": "Evidencia",
+            "title": "Prueba asociada",
+            "layer": "Entrega",
+            "detail": "Una prueba automatizada valida el código 409 y que no se cree un segundo registro.",
+            "failure": "Aceptar la entrega solo por capturas felices."
+          }
+        ]
+      },
+      "analysis": {
+        "title": "Ambiguo vs. verificable",
+        "headers": [
+          "Tipo",
+          "Redacción ambigua",
+          "Redacción aceptable en TEL-335"
+        ],
+        "rows": [
+          [
+            "Funcional",
+            "«Permitir cancelar reservas»",
+            "«Cancelar antes de 2 h libera el bloque y cambia estado a CANCELADA»"
+          ],
+          [
+            "Rendimiento",
+            "«Debe cargar rápido»",
+            "«GET /api/slots responde en <400 ms (p95) bajo 50 req/s»"
+          ],
+          [
+            "Accesibilidad",
+            "«Fácil de usar en celular»",
+            "«Controles táctiles >=44 px y foco visible en teclado»"
+          ]
+        ],
+        "snippetLabel": "Ejemplo de criterios Dado / Cuando / Entonces",
+        "snippet": "Escenario: Bloque ocupado rechazado\n  Dado que la sala \"B2\" ya tiene reserva confirmada de 15:00 a 16:00\n  Cuando otro cliente envía POST /api/reservations para \"B2\" 15:00-16:00\n  Entonces la API responde HTTP 409 Conflict\n  Y la colección reservations mantiene exactamente 1 documento activo"
+      },
+      "practice": {
+        "orderTitle": "Ordena cómo especificar un requisito",
+        "orderItems": [
+          "Redactar la historia de usuario (actor, acción, valor)",
+          "Precisar la regla de negocio (requisito funcional)",
+          "Agregar restricciones medibles (RNF)",
+          "Escribir escenarios de éxito y error (Dado/Cuando/Entonces)",
+          "Asociar una prueba automatizada o manual verificable"
+        ],
+        "quiz": [
+          {
+            "id": "q1",
+            "prompt": "1. ¿Qué distingue a un requisito no funcional (RNF)?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Define una cualidad o restricción como latencia, seguridad o accesibilidad.",
+                "ok": true,
+                "fb": "Correcto. Los RNF acotan cómo debe comportarse el sistema."
+              },
+              {
+                "id": "b",
+                "text": "Describe únicamente colores de botones.",
+                "ok": false,
+                "fb": "Incorrecto. Los RNF abarcan rendimiento, confiabilidad, privacidad, accesibilidad, etc."
+              },
+              {
+                "id": "c",
+                "text": "Solo aplica cuando no hay base de datos.",
+                "ok": false,
+                "fb": "Incorrecto. Todo sistema tiene requisitos de calidad."
+              }
+            ]
+          },
+          {
+            "id": "q2",
+            "prompt": "2. ¿Cuál criterio de aceptación permite probar el caso de borde de doble reserva?",
+            "options": [
+              {
+                "id": "a",
+                "text": "«El formulario se ve ordenado.»",
+                "ok": false,
+                "fb": "Incorrecto. No verifica la regla de unicidad de horario."
+              },
+              {
+                "id": "b",
+                "text": "«Si la sala ya está reservada, la API responde 409 Conflict y no duplica el registro.»",
+                "ok": true,
+                "fb": "Correcto. Especifica precondición, acción y resultado comprobable."
+              },
+              {
+                "id": "c",
+                "text": "«El sistema evita errores.»",
+                "ok": false,
+                "fb": "Incorrecto. Es demasiado vago para escribir una prueba."
+              }
+            ]
+          },
+          {
+            "id": "q3",
+            "prompt": "3. ¿Por qué se escriben criterios de aceptación antes de programar?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Para eliminar toda necesidad de pruebas.",
+                "ok": false,
+                "fb": "Incorrecto. Sirven precisamente para diseñar las pruebas."
+              },
+              {
+                "id": "b",
+                "text": "Para alinear expectativas entre cliente, desarrollo y QA sobre qué significa «terminado».",
+                "ok": true,
+                "fb": "Correcto. Evita malentendidos y retrabajo al cierre del sprint."
+              },
+              {
+                "id": "c",
+                "text": "Porque Scrum prohíbe cambiar el alcance después.",
+                "ok": false,
+                "fb": "Incorrecto. Scrum permite repriorizar, pero cada ítem necesita claridad."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tel335-m01-l3",
+      "code": "M01 · C3",
+      "shortTitle": "C3 · Arquitectura cliente-servidor (25 min)",
+      "rawTitle": "Arquitectura cliente-servidor y separación de responsabilidades",
+      "summary": "Comprender cómo colaboran clientes web y Android con un servidor REST y una base de datos sin duplicar reglas críticas.",
+      "durationMinutes": 25,
+      "timeSplit": {
+        "planteamiento": 5,
+        "explicacionVisual": 8,
+        "analisisCaso": 7,
+        "practica": 5
+      },
+      "problem": {
+        "title": "Un cliente web y una app Android muestran precios distintos",
+        "body": "Para salir rápido, el cálculo de descuentos se puso en JavaScript en la web y en Java dentro de Android. Cuando cambia la tarifa, ambos clientes cobran montos diferentes y el servidor confía ciegamente en el total enviado por el cliente.",
+        "ticket": "RF-103 · Estudio Mirador (.example)"
+      },
+      "diagram": {
+        "type": "architecture",
+        "title": "Arquitectura de 3 capas para web y móvil",
+        "desc": "Clientes web y Android se comunican por HTTPS/JSON con la API Node.js, única responsable de reglas de negocio y acceso a MongoDB.",
+        "steps": [
+          {
+            "num": 1,
+            "short": "Web",
+            "title": "Cliente web",
+            "layer": "Presentación",
+            "detail": "Renderiza HTML/CSS/JS, captura datos y valida formato básico para feedback rápido.",
+            "failure": "Confiar en que la validación JS impide peticiones alteradas."
+          },
+          {
+            "num": 2,
+            "short": "Android",
+            "title": "Cliente Android (Java/XML)",
+            "layer": "Presentación",
+            "detail": "Ofrece experiencia nativa, permisos de cámara/notificaciones y caché local.",
+            "failure": "Duplicar reglas de precio o stock dentro de la app."
+          },
+          {
+            "num": 3,
+            "short": "HTTPS/JSON",
+            "title": "Contrato REST",
+            "layer": "Transporte",
+            "detail": "Única frontera pública entre clientes y servidor usando JSON y códigos HTTP.",
+            "failure": "Cambiar campos sin versionar ni avisar a los clientes."
+          },
+          {
+            "num": 4,
+            "short": "API",
+            "title": "Servidor Node.js",
+            "layer": "Negocio",
+            "detail": "Autoriza, valida entrada, calcula tarifas y decide si una reserva procede.",
+            "failure": "Aceptar el precio calculado por el navegador."
+          },
+          {
+            "num": 5,
+            "short": "DB",
+            "title": "Base de datos MongoDB",
+            "layer": "Persistencia",
+            "detail": "Guarda el estado duradero e índices únicos que protegen contra colisiones.",
+            "failure": "Permitir acceso directo de clientes a la base de datos."
+          }
+        ]
+      },
+      "analysis": {
+        "title": "¿Dónde vive cada responsabilidad?",
+        "headers": [
+          "Responsabilidad",
+          "Cliente (Web / Android)",
+          "Servidor (API + DB)"
+        ],
+        "rows": [
+          [
+            "Validación de experiencia",
+            "Sí (campos vacíos, formato inmediato)",
+            "Sí, obligatoria como fuente de verdad"
+          ],
+          [
+            "Cálculo de precios y permisos",
+            "Solo vista previa orientativa",
+            "Sí, autoridad final antes de persistir"
+          ],
+          [
+            "Credenciales de base de datos",
+            "Nunca",
+            "Sí, aisladas en variables de entorno"
+          ]
+        ],
+        "snippetLabel": null,
+        "snippet": null
+      },
+      "practice": {
+        "orderTitle": "Ordena el recorrido de una reserva desde Android",
+        "orderItems": [
+          "El usuario completa el formulario en XML/Java",
+          "La app valida campos básicos y envía HTTPS POST JSON",
+          "Node.js autentica, valida reglas y calcula tarifa",
+          "MongoDB persiste la reserva con índice único",
+          "La API devuelve 201 Created y la app actualiza su UI"
+        ],
+        "quiz": [
+          {
+            "id": "q1",
+            "prompt": "1. ¿Por qué el servidor debe recalcular el precio aunque la web ya lo muestre?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Porque cualquier usuario puede modificar una petición HTTP antes de enviarla.",
+                "ok": true,
+                "fb": "Correcto. El cliente no es una frontera de confianza para reglas de negocio."
+              },
+              {
+                "id": "b",
+                "text": "Porque JavaScript no sabe multiplicar decimales.",
+                "ok": false,
+                "fb": "Incorrecto. El riesgo es de seguridad e integridad de negocio."
+              },
+              {
+                "id": "c",
+                "text": "Porque HTTPS borra los números decimales.",
+                "ok": false,
+                "fb": "Incorrecto. HTTPS protege el transporte, no la honestidad del cliente."
+              }
+            ]
+          },
+          {
+            "id": "q2",
+            "prompt": "2. ¿Qué ventaja ofrece compartir una API REST entre web y Android?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Evita diseñar pantallas para cada plataforma.",
+                "ok": false,
+                "fb": "Incorrecto. Cada cliente conserva su interfaz adecuada."
+              },
+              {
+                "id": "b",
+                "text": "Centraliza reglas de negocio, autenticación y persistencia en un solo lugar.",
+                "ok": true,
+                "fb": "Correcto. Ambos clientes consumen la misma fuente de verdad."
+              },
+              {
+                "id": "c",
+                "text": "Elimina la necesidad de manejar errores de red.",
+                "ok": false,
+                "fb": "Incorrecto. Ambos clientes siguen necesitando estados de carga y error."
+              }
+            ]
+          },
+          {
+            "id": "q3",
+            "prompt": "3. ¿Debe una app Android conectarse directo a MongoDB con una contraseña embebida?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Sí, reduce un salto de red.",
+                "ok": false,
+                "fb": "Incorrecto. Cualquiera podría extraer la credencial del APK y comprometer toda la base."
+              },
+              {
+                "id": "b",
+                "text": "No: debe comunicarse exclusivamente mediante la API autenticada.",
+                "ok": true,
+                "fb": "Correcto. La API controla permisos, validación y auditoría."
+              },
+              {
+                "id": "c",
+                "text": "Solo si usa tema claro.",
+                "ok": false,
+                "fb": "Incorrecto. Nunca se incrustan credenciales de base de datos en clientes."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tel335-m01-l4",
+      "code": "M01 · C4",
+      "shortTitle": "C4 · Alcance, restricciones y MVP (25 min)",
+      "rawTitle": "Alcance, restricciones reales y definición del MVP",
+      "summary": "Recortar un sistema a su producto mínimo viable manteniendo valor extremo-a-extremo y controlando riesgos de tiempo y costo.",
+      "durationMinutes": 25,
+      "timeSplit": {
+        "planteamiento": 5,
+        "explicacionVisual": 8,
+        "analisisCaso": 7,
+        "practica": 5
+      },
+      "problem": {
+        "title": "Tienes 6 semanas de semestre y una lista de 22 funcionalidades",
+        "body": "El cliente sueña con cupones, reseñas, pagos en 3 monedas, chat en vivo y analítica predictiva. El equipo solo cuenta con 3 personas, 1 servidor pequeño y la fecha fija de entrega del curso TEL-335.",
+        "ticket": "RF-104 · Estudio Mirador (.example)"
+      },
+      "diagram": {
+        "type": "flow",
+        "title": "Priorización MoSCoW para un MVP entregable",
+        "desc": "Clasificación de funcionalidades en Imprescindible (Must), Debería (Should), Podría (Could) y Fuera de alcance (Won't).",
+        "steps": [
+          {
+            "num": 1,
+            "short": "Restricciones",
+            "title": "Fijar restricciones",
+            "layer": "Planificación",
+            "detail": "Fecha fija, equipo de 3, presupuesto acotado y requisitos obligatorios de curso.",
+            "failure": "Planificar como si el tiempo fuera infinito."
+          },
+          {
+            "num": 2,
+            "short": "Must",
+            "title": "Must-have (núcleo)",
+            "layer": "MVP",
+            "detail": "Ver disponibilidad, crear reserva, evitar duplicados y cancelar.",
+            "failure": "Meter funciones secundarias en Must."
+          },
+          {
+            "num": 3,
+            "short": "Should",
+            "title": "Should-have",
+            "layer": "Iteración 2",
+            "detail": "Recordatorio por correo, panel simple de ocupación y caché offline de lectura.",
+            "failure": "Bloquear el lanzamiento por extras."
+          },
+          {
+            "num": 4,
+            "short": "Could",
+            "title": "Could-have",
+            "layer": "Futuro",
+            "detail": "Cupón de descuento o exportación CSV avanzada.",
+            "failure": "Desviar horas del núcleo a detalles estéticos."
+          },
+          {
+            "num": 5,
+            "short": "Won't",
+            "title": "Fuera de alcance",
+            "layer": "Límite",
+            "detail": "Pasarela internacional multimoneda y chat en tiempo real quedan explícitamente excluidos.",
+            "failure": "Dejar promesas ambiguas que generan conflictos."
+          }
+        ]
+      },
+      "analysis": {
+        "title": "Alcance inflado vs. MVP vertical",
+        "headers": [
+          "Criterio",
+          "Lista de deseos completa",
+          "MVP vertical (ReservaFácil)"
+        ],
+        "rows": [
+          [
+            "Tiempo a primera demo",
+            "10+ semanas (riesgo alto)",
+            "2 semanas con flujo completo"
+          ],
+          [
+            "Validación con usuarios",
+            "Solo al final",
+            "Desde el primer sprint"
+          ],
+          [
+            "Valor si falta tiempo",
+            "Módulos a medias sin usar",
+            "Sistema básico operable y probado"
+          ]
+        ],
+        "snippetLabel": null,
+        "snippet": null
+      },
+      "practice": {
+        "orderTitle": "Ordena cómo definir el MVP",
+        "orderItems": [
+          "Registrar restricciones de tiempo, equipo y costo",
+          "Identificar el flujo mínimo que resuelve el problema principal",
+          "Clasificar cada historia con MoSCoW",
+          "Documentar explícitamente qué queda fuera de alcance",
+          "Validar el plan de entrega con el cliente antes de codificar"
+        ],
+        "quiz": [
+          {
+            "id": "q1",
+            "prompt": "1. ¿Qué caracteriza a un buen MVP?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Tener la mayor cantidad de pantallas aunque no guarden datos.",
+                "ok": false,
+                "fb": "Incorrecto. Un cascarón visual no entrega valor real."
+              },
+              {
+                "id": "b",
+                "text": "Completar un flujo útil extremo-a-extremo que permita aprender con usuarios reales.",
+                "ok": true,
+                "fb": "Correcto. Conecta UI, API y persistencia en el caso más valioso."
+              },
+              {
+                "id": "c",
+                "text": "Omitir pruebas y seguridad por falta de tiempo.",
+                "ok": false,
+                "fb": "Incorrecto. Un MVP mínimo sigue siendo funcional, seguro y verificable."
+              }
+            ]
+          },
+          {
+            "id": "q2",
+            "prompt": "2. ¿Por qué conviene escribir una sección de «Fuera de alcance»?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Para gestionar expectativas y evitar crecimiento descontrolado (scope creep).",
+                "ok": true,
+                "fb": "Correcto. Aclara qué no se entregará en la primera versión."
+              },
+              {
+                "id": "b",
+                "text": "Para no escuchar nunca más al cliente.",
+                "ok": false,
+                "fb": "Incorrecto. Las ideas excluidas pasan al backlog futuro."
+              },
+              {
+                "id": "c",
+                "text": "Porque Git lo exige.",
+                "ok": false,
+                "fb": "Incorrecto. Es una práctica de dirección de producto."
+              }
+            ]
+          },
+          {
+            "id": "q3",
+            "prompt": "3. ¿Qué ítem pertenece a Must-have en un sistema de reservas?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Impedir dos reservas confirmadas en el mismo horario.",
+                "ok": true,
+                "fb": "Correcto. Sin esa regla el producto no cumple su propósito."
+              },
+              {
+                "id": "b",
+                "text": "Animación 3D de confeti al reservar.",
+                "ok": false,
+                "fb": "Incorrecto. Es un detalle opcional (Could/Won't)."
+              },
+              {
+                "id": "c",
+                "text": "Sistema de logros y medallas.",
+                "ok": false,
+                "fb": "Incorrecto. No es indispensable para validar el servicio."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,716 @@
+{
+  "id": "tel335-m05",
+  "code": "M05",
+  "title": "M05 · Backend y contratos de API",
+  "description": "Node.js y responsabilidades del servidor, REST, recursos y JSON, validación y contratos, autenticación, autorización y roles.",
+  "lessons": [
+    {
+      "id": "tel335-m05-l1",
+      "code": "M05 · C1",
+      "shortTitle": "C1 · Node.js y responsabilidades del servidor (25 min)",
+      "rawTitle": "Node.js, event loop y arquitectura por capas en el servidor",
+      "summary": "Organizar rutas, controladores, servicios y repositorios en Node.js sin bloquear el event loop ni filtrar errores internos.",
+      "durationMinutes": 25,
+      "timeSplit": {
+        "planteamiento": 5,
+        "explicacionVisual": 8,
+        "analisisCaso": 7,
+        "practica": 5
+      },
+      "problem": {
+        "title": "Un cálculo síncrono pesado congela las peticiones de todos los usuarios",
+        "body": "Un endpoint de reportes ejecuta un bucle bloqueante de 4 segundos en el hilo principal de Node.js. Mientras tanto, ningún cliente web o Android logra reservar salas.",
+        "ticket": "API-501 · ReservaFácil Node.js"
+      },
+      "diagram": {
+        "type": "architecture",
+        "title": "Capas limpias de un backend Node.js",
+        "desc": "Separación de rutas HTTP, middlewares, servicios de negocio y repositorio MongoDB.",
+        "steps": [
+          {
+            "num": 1,
+            "short": "Router",
+            "title": "Enrutador HTTP",
+            "layer": "Entrada",
+            "detail": "Asocia método + ruta con el controlador adecuado.",
+            "failure": "Poner SQL/MongoDB directo en el callback de ruta."
+          },
+          {
+            "num": 2,
+            "short": "Middleware",
+            "title": "Middlewares",
+            "layer": "Transversal",
+            "detail": "Auth, validación de esquema, rate limit y logging estructurado.",
+            "failure": "Omitir manejo centralizado de errores."
+          },
+          {
+            "num": 3,
+            "short": "Servicio",
+            "title": "Capa de negocio",
+            "layer": "Dominio",
+            "detail": "Verifica disponibilidad, calcula tarifas y aplica reglas de cancelación.",
+            "failure": "Mezclar req/res con lógica de dominio."
+          },
+          {
+            "num": 4,
+            "short": "Repo",
+            "title": "Repositorio de datos",
+            "layer": "Persistencia",
+            "detail": "Encapsula consultas e índices de MongoDB.",
+            "failure": "Repetir queries complejas en diez archivos."
+          },
+          {
+            "num": 5,
+            "short": "Event loop",
+            "title": "I/O no bloqueante",
+            "layer": "Runtime",
+            "detail": "Promesas/async para red y disco mantienen alta concurrencia.",
+            "failure": "Usar fs.readFileSync o bucles pesados en rutas activas."
+          }
+        ]
+      },
+      "analysis": {
+        "title": "Operación bloqueante vs. no bloqueante en Node.js",
+        "headers": [
+          "Patrón",
+          "Impacto en concurrencia",
+          "Uso adecuado"
+        ],
+        "rows": [
+          [
+            "I/O síncrono en ruta",
+            "Congela a todos los usuarios",
+            "Solo scripts CLI o arranque"
+          ],
+          [
+            "async/await en I/O",
+            "Atiende otras solicitudes mientras espera",
+            "Estándar para APIs REST"
+          ],
+          [
+            "CPU intensivo en worker",
+            "No detiene el hilo HTTP",
+            "Exportaciones/procesamiento pesado"
+          ]
+        ],
+        "snippetLabel": null,
+        "snippet": null
+      },
+      "practice": {
+        "orderTitle": "Ordena el recorrido de una petición en Node.js",
+        "orderItems": [
+          "Middleware registra la petición y valida token",
+          "Router resuelve POST /api/reservations",
+          "Controlador valida el cuerpo JSON de entrada",
+          "Servicio aplica reglas de negocio y llama al repositorio",
+          "Middleware de respuesta devuelve JSON o error controlado"
+        ],
+        "quiz": [
+          {
+            "id": "q1",
+            "prompt": "1. ¿Por qué no conviene bloquear el event loop de Node.js en un endpoint?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Detiene la atención de otras peticiones concurrentes.",
+                "ok": true,
+                "fb": "Correcto. Node.js atiende múltiples I/O en un solo hilo de eventos."
+              },
+              {
+                "id": "b",
+                "text": "Borra la colección de MongoDB.",
+                "ok": false,
+                "fb": "Incorrecto. Afecta latencia y disponibilidad."
+              },
+              {
+                "id": "c",
+                "text": "Desactiva HTTPS.",
+                "ok": false,
+                "fb": "Incorrecto. No afecta TLS."
+              }
+            ]
+          },
+          {
+            "id": "q2",
+            "prompt": "2. ¿Qué ventaja da separar servicio y controlador HTTP?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Permite probar las reglas de negocio sin simular objetos req/res.",
+                "ok": true,
+                "fb": "Correcto. Además facilita reutilizar lógica."
+              },
+              {
+                "id": "b",
+                "text": "Evita usar JSON.",
+                "ok": false,
+                "fb": "Incorrecto. El controlador sigue usando JSON."
+              },
+              {
+                "id": "c",
+                "text": "Impide el uso de Git.",
+                "ok": false,
+                "fb": "Incorrecto. Mejora la claridad de los diffs."
+              }
+            ]
+          },
+          {
+            "id": "q3",
+            "prompt": "3. ¿Qué debe devolver un manejador global ante una excepción inesperada?",
+            "options": [
+              {
+                "id": "a",
+                "text": "500 con un mensaje genérico y un requestId, registrando el detalle en logs privados.",
+                "ok": true,
+                "fb": "Correcto. Evita exponer trazas, rutas o secretos internos."
+              },
+              {
+                "id": "b",
+                "text": "El stack trace completo con variables de entorno.",
+                "ok": false,
+                "fb": "Incorrecto. Filtra información sensible."
+              },
+              {
+                "id": "c",
+                "text": "HTTP 200 OK vacío.",
+                "ok": false,
+                "fb": "Incorrecto. Oculta el fallo."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tel335-m05-l2",
+      "code": "M05 · C2",
+      "shortTitle": "C2 · REST, recursos y JSON (25 min)",
+      "rawTitle": "Diseño REST, recursos coherentes y contratos JSON",
+      "summary": "Modelar endpoints orientados a sustantivos, nombres consistentes y documentos JSON claros para web y Android.",
+      "durationMinutes": 25,
+      "timeSplit": {
+        "planteamiento": 5,
+        "explicacionVisual": 8,
+        "analisisCaso": 7,
+        "practica": 5
+      },
+      "problem": {
+        "title": "La API mezcla /crearReserva, /get_salas y /borrar?id=9",
+        "body": "El equipo Android no recuerda qué verbo usar ni en qué formato llegan las fechas. Un endpoint devuelve `hora`, otro `startTime` y otro `inicio_ts`.",
+        "ticket": "API-502 · Contrato ReservaFácil"
+      },
+      "diagram": {
+        "type": "architecture",
+        "title": "Mapa de recursos REST de ReservaFácil",
+        "desc": "Colecciones /rooms y /reservations con métodos HTTP estándar e identificadores estables.",
+        "steps": [
+          {
+            "num": 1,
+            "short": "Recursos",
+            "title": "Sustantivos plurales",
+            "layer": "Diseño",
+            "detail": "/api/rooms, /api/reservations, /api/reservations/{id}.",
+            "failure": "Poner verbos como /crearReserva o /getData."
+          },
+          {
+            "num": 2,
+            "short": "Verbos",
+            "title": "Métodos HTTP",
+            "layer": "Semántica",
+            "detail": "GET lista/lee, POST crea, PATCH actualiza, DELETE cancela.",
+            "failure": "Usar GET para modificar datos."
+          },
+          {
+            "num": 3,
+            "short": "JSON",
+            "title": "Formato consistente",
+            "layer": "Contrato",
+            "detail": "camelCase uniforme, fechas ISO-8601 UTC y moneda explícita.",
+            "failure": "Mezclar formatos de fecha entre endpoints."
+          },
+          {
+            "num": 4,
+            "short": "Paginación",
+            "title": "Listas acotadas",
+            "layer": "Escala",
+            "detail": "?limit=20&page=1 evita respuestas gigantes.",
+            "failure": "Devolver 50.000 registros en un solo GET."
+          },
+          {
+            "num": 5,
+            "short": "Versión",
+            "title": "Evolución compatible",
+            "layer": "Ciclo",
+            "detail": "No romper campos consumidos por apps Android antiguas.",
+            "failure": "Renombrar un campo en producción sin transición."
+          }
+        ]
+      },
+      "analysis": {
+        "title": "Endpoint ad-hoc vs. REST consistente",
+        "headers": [
+          "Operación",
+          "Inconsistente",
+          "REST recomendado"
+        ],
+        "rows": [
+          [
+            "Listar salas",
+            "GET /get_salas_ok",
+            "GET /api/rooms"
+          ],
+          [
+            "Crear reserva",
+            "GET /crearReserva?sala=B2",
+            "POST /api/reservations"
+          ],
+          [
+            "Cancelar reserva",
+            "POST /borrarReserva",
+            "PATCH /api/reservations/:id o DELETE"
+          ]
+        ],
+        "snippetLabel": "Contrato JSON de una reserva",
+        "snippet": "{\n  \"id\": \"res_01J9M4\",\n  \"roomId\": \"B2\",\n  \"startAt\": \"2026-12-28T15:00:00Z\",\n  \"endAt\": \"2026-12-28T16:00:00Z\",\n  \"status\": \"CONFIRMED\",\n  \"totalClp\": 8500\n}"
+      },
+      "practice": {
+        "orderTitle": "Ordena cómo diseñar un contrato REST",
+        "orderItems": [
+          "Identificar recursos clave del dominio (rooms, reservations)",
+          "Asignar verbos HTTP y códigos de estado por operación",
+          "Acordar esquema JSON, tipos y fechas ISO-8601 UTC",
+          "Definir paginación y formato estándar de errores",
+          "Compartir ejemplos reales con web y Android antes de programar"
+        ],
+        "quiz": [
+          {
+            "id": "q1",
+            "prompt": "1. ¿Qué formato de fecha evita ambigüedades de zona horaria en JSON?",
+            "options": [
+              {
+                "id": "a",
+                "text": "ISO-8601 en UTC (ej. 2026-12-28T15:00:00Z).",
+                "ok": true,
+                "fb": "Correcto. Los clientes convierten a hora local al mostrar."
+              },
+              {
+                "id": "b",
+                "text": "«mañana tipo 3 de la tarde».",
+                "ok": false,
+                "fb": "Incorrecto. No es parseable por máquina."
+              },
+              {
+                "id": "c",
+                "text": "03/04/26 sin zona horaria.",
+                "ok": false,
+                "fb": "Incorrecto. Puede confundir día y mes."
+              }
+            ]
+          },
+          {
+            "id": "q2",
+            "prompt": "2. ¿Qué ruta sigue mejor las convenciones REST?",
+            "options": [
+              {
+                "id": "a",
+                "text": "POST /api/reservations",
+                "ok": true,
+                "fb": "Correcto. Sustantivo plural y verbo HTTP apropiado."
+              },
+              {
+                "id": "b",
+                "text": "GET /api/makeNewReservationNow",
+                "ok": false,
+                "fb": "Incorrecto. Usa verbo en ruta y GET para crear."
+              },
+              {
+                "id": "c",
+                "text": "POST /api/doAction?type=1",
+                "ok": false,
+                "fb": "Incorrecto. Oculta el recurso detrás de un comando opaco."
+              }
+            ]
+          },
+          {
+            "id": "q3",
+            "prompt": "3. ¿Por qué no renombrar un campo JSON sin transición?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Puede romper clientes Android ya instalados que esperan el nombre previo.",
+                "ok": true,
+                "fb": "Correcto. Mantener compatibilidad evita caídas masivas."
+              },
+              {
+                "id": "b",
+                "text": "Porque JSON no permite letras mayúsculas.",
+                "ok": false,
+                "fb": "Incorrecto. Sí las permite."
+              },
+              {
+                "id": "c",
+                "text": "Porque invalida el certificado TLS.",
+                "ok": false,
+                "fb": "Incorrecto. No guarda relación."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tel335-m05-l3",
+      "code": "M05 · C3",
+      "shortTitle": "C3 · Validación, errores y contratos (25 min)",
+      "rawTitle": "Validación estricta de entrada y respuestas de error estructuradas",
+      "summary": "Rechazar payloads inválidos en la frontera con 400/422, evitar campos inesperados y devolver errores predecibles.",
+      "durationMinutes": 25,
+      "timeSplit": {
+        "planteamiento": 5,
+        "explicacionVisual": 8,
+        "analisisCaso": 7,
+        "practica": 5
+      },
+      "problem": {
+        "title": "Una petición creó una reserva con endAt anterior a startAt y totalClp = -5000",
+        "body": "El controlador insertaba `req.body` directo en MongoDB sin validar tipos, rangos ni reglas de negocio, permitiendo precios negativos y campos arbitrarios (mass assignment).",
+        "ticket": "API-503 · Datos corruptos en POST"
+      },
+      "diagram": {
+        "type": "flow",
+        "title": "Pipeline de validación en la API",
+        "desc": "Parseo seguro → lista blanca de campos → tipos/rangos → reglas de negocio → persistencia.",
+        "steps": [
+          {
+            "num": 1,
+            "short": "Tamaño",
+            "title": "Límite de cuerpo",
+            "layer": "Entrada",
+            "detail": "Acotar tamaño JSON (ej. 100 KB) para evitar abusos.",
+            "failure": "Aceptar payloads de cientos de MB."
+          },
+          {
+            "num": 2,
+            "short": "Whitelist",
+            "title": "Campos permitidos",
+            "layer": "Esquema",
+            "detail": "Tomar solo roomId, startAt, endAt; ignorar/rechazar role o status enviados por el cliente.",
+            "failure": "Pasar req.body directo a insertOne()."
+          },
+          {
+            "num": 3,
+            "short": "Tipos",
+            "title": "Tipos y formatos",
+            "layer": "Esquema",
+            "detail": "Validar fechas válidas, strings acotados e IDs esperados.",
+            "failure": "Guardar null o arrays donde va un string."
+          },
+          {
+            "num": 4,
+            "short": "Reglas",
+            "title": "Invariantes de negocio",
+            "layer": "Servicio",
+            "detail": "endAt > startAt, duración máxima, horario hábil y recálculo de totalClp.",
+            "failure": "Confiar en que el cliente ya lo revisó."
+          },
+          {
+            "num": 5,
+            "short": "Error",
+            "title": "Formato estable",
+            "layer": "Salida",
+            "detail": "Devolver 400/422 con code, message y lista fields[].",
+            "failure": "Responder texto plano distinto en cada ruta."
+          }
+        ]
+      },
+      "analysis": {
+        "title": "Sin validación vs. contrato validado",
+        "headers": [
+          "Entrada recibida",
+          "Sin validación",
+          "Con validación estricta"
+        ],
+        "rows": [
+          [
+            "{ totalClp: -5000 }",
+            "Se guarda precio negativo",
+            "Servidor ignora totalClp y lo recalcula"
+          ],
+          [
+            "{ endAt < startAt }",
+            "Reserva imposible en DB",
+            "422 Unprocessable Entity con detalle"
+          ],
+          [
+            "{ role: 'admin' }",
+            "Posible escalada de privilegios",
+            "Campo ignorado/rechazado"
+          ]
+        ],
+        "snippetLabel": null,
+        "snippet": null
+      },
+      "practice": {
+        "orderTitle": "Ordena la defensa contra datos inválidos en la API",
+        "orderItems": [
+          "Limitar tamaño máximo del body JSON",
+          "Extraer solo los campos permitidos (lista blanca)",
+          "Validar tipos, formatos y rangos obligatorios",
+          "Verificar invariantes de negocio y recalcular precios",
+          "Responder 400/422 estructurado ante cualquier incumplimiento"
+        ],
+        "quiz": [
+          {
+            "id": "q1",
+            "prompt": "1. ¿Por qué es peligroso ejecutar insertOne(req.body) directamente?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Permite inyectar campos no autorizados (como role o status) y datos corruptos.",
+                "ok": true,
+                "fb": "Correcto. Siempre filtra y valida antes de persistir."
+              },
+              {
+                "id": "b",
+                "text": "Porque MongoDB rechaza objetos JSON.",
+                "ok": false,
+                "fb": "Incorrecto. Los acepta, justo por eso hace falta validar."
+              },
+              {
+                "id": "c",
+                "text": "Porque elimina HTTPS.",
+                "ok": false,
+                "fb": "Incorrecto. Es un problema de validación e integridad."
+              }
+            ]
+          },
+          {
+            "id": "q2",
+            "prompt": "2. ¿Qué código HTTP es apropiado cuando el JSON es válido pero endAt es anterior a startAt?",
+            "options": [
+              {
+                "id": "a",
+                "text": "400 Bad Request o 422 Unprocessable Entity.",
+                "ok": true,
+                "fb": "Correcto. Ambos indican error en los datos enviados por el cliente."
+              },
+              {
+                "id": "b",
+                "text": "201 Created.",
+                "ok": false,
+                "fb": "Incorrecto. No se debe crear la reserva."
+              },
+              {
+                "id": "c",
+                "text": "302 Found.",
+                "ok": false,
+                "fb": "Incorrecto. No es una redirección."
+              }
+            ]
+          },
+          {
+            "id": "q3",
+            "prompt": "3. ¿Qué ventaja da devolver { code, message, fields } en todos los errores?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Web y Android muestran mensajes útiles sin adivinar formatos distintos.",
+                "ok": true,
+                "fb": "Correcto. Facilita tanto la UI como las pruebas de contrato."
+              },
+              {
+                "id": "b",
+                "text": "Aumenta el riesgo de XSS.",
+                "ok": false,
+                "fb": "Incorrecto. El cliente debe renderizar el mensaje con textContent."
+              },
+              {
+                "id": "c",
+                "text": "Elimina la necesidad de logs.",
+                "ok": false,
+                "fb": "Incorrecto. Los logs privados siguen siendo esenciales."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tel335-m05-l4",
+      "code": "M05 · C4",
+      "shortTitle": "C4 · Autenticación, autorización y roles (25 min)",
+      "rawTitle": "Autenticación, autorización por recurso y roles (RBAC)",
+      "summary": "Distinguir quién eres (autenticación) de qué puedes hacer (autorización) y prevenir accesos horizontales (IDOR/BOLA).",
+      "durationMinutes": 25,
+      "timeSplit": {
+        "planteamiento": 5,
+        "explicacionVisual": 8,
+        "analisisCaso": 7,
+        "practica": 5
+      },
+      "problem": {
+        "title": "Un usuario autenticado cancela la reserva de otra persona cambiando el ID",
+        "body": "El endpoint `DELETE /api/reservations/res_02` verificaba que el usuario tuviera sesión válida, pero no comprobaba si `res_02` pertenecía a ese usuario o a un administrador.",
+        "ticket": "API-504 · Reserva ajena leída por ID"
+      },
+      "diagram": {
+        "type": "flow",
+        "title": "Chequeo de autenticación y autorización en cada ruta",
+        "desc": "401 si no hay identidad válida; 403 si el rol o propietario no coincide; 200 solo si pasa ambas barreras.",
+        "steps": [
+          {
+            "num": 1,
+            "short": "401 AuthN",
+            "title": "Autenticación (¿quién eres?)",
+            "layer": "Identidad",
+            "detail": "Verifica sesión o token firmado y vigente.",
+            "failure": "Confundir 401 (no autenticado) con 403."
+          },
+          {
+            "num": 2,
+            "short": "Rol",
+            "title": "Rol (RBAC)",
+            "layer": "Política",
+            "detail": "Ej.: client solo gestiona sus reservas; admin gestiona salas y reportes.",
+            "failure": "Confiar en un botón oculto en la UI."
+          },
+          {
+            "num": 3,
+            "short": "Owner",
+            "title": "Propiedad del recurso",
+            "layer": "Recurso",
+            "detail": "Comparar reservation.ownerId === req.user.id antes de leer o borrar.",
+            "failure": "Permitir acceso por simple conocimiento del ID (BOLA/IDOR)."
+          },
+          {
+            "num": 4,
+            "short": "403 AuthZ",
+            "title": "Rechazo por defecto",
+            "layer": "Decisión",
+            "detail": "Si no cumple rol ni propiedad, responder 403 Forbidden.",
+            "failure": "Olvidar el middleware en un endpoint secundario."
+          },
+          {
+            "num": 5,
+            "short": "Auditoría",
+            "title": "Registro de eventos",
+            "layer": "Control",
+            "detail": "Registrar cambios de rol y cancelaciones administrativas.",
+            "failure": "No saber quién modificó una reserva."
+          }
+        ]
+      },
+      "analysis": {
+        "title": "Autenticación vs. Autorización",
+        "headers": [
+          "Concepto",
+          "Pregunta",
+          "Código si falla"
+        ],
+        "rows": [
+          [
+            "Autenticación (AuthN)",
+            "¿Quién eres?",
+            "401 Unauthorized"
+          ],
+          [
+            "Autorización (AuthZ)",
+            "¿Puedes tocar este recurso?",
+            "403 Forbidden"
+          ],
+          [
+            "Ocultar botón en UI",
+            "Solo UX, no seguridad",
+            "Bypass directo vía curl/Postman"
+          ]
+        ],
+        "snippetLabel": null,
+        "snippet": null
+      },
+      "practice": {
+        "orderTitle": "Ordena las verificaciones en DELETE /api/reservations/:id",
+        "orderItems": [
+          "Comprobar sesión/token válido (si falla → 401)",
+          "Buscar la reserva por :id (si no existe → 404)",
+          "Verificar que req.user sea dueño o admin (si falla → 403)",
+          "Aplicar la cancelación y registrar auditoría",
+          "Responder 200 OK o 204 No Content"
+        ],
+        "quiz": [
+          {
+            "id": "q1",
+            "prompt": "1. ¿Qué vulnerabilidad ocurre si un cliente cancela la reserva de otro cambiando el ID en la URL?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Falta de autorización a nivel de objeto (IDOR / BOLA).",
+                "ok": true,
+                "fb": "Correcto. Siempre valida propiedad o rol en el servidor."
+              },
+              {
+                "id": "b",
+                "text": "Error de sintaxis CSS.",
+                "ok": false,
+                "fb": "Incorrecto. Es un fallo grave de control de acceso."
+              },
+              {
+                "id": "c",
+                "text": "Caché DNS obsoleta.",
+                "ok": false,
+                "fb": "Incorrecto. Ocurre dentro de la API."
+              }
+            ]
+          },
+          {
+            "id": "q2",
+            "prompt": "2. ¿Qué código HTTP corresponde cuando el usuario sí inició sesión pero no tiene permiso?",
+            "options": [
+              {
+                "id": "a",
+                "text": "403 Forbidden.",
+                "ok": true,
+                "fb": "Correcto. 401 es falta de autenticación; 403 es falta de permiso."
+              },
+              {
+                "id": "b",
+                "text": "200 OK.",
+                "ok": false,
+                "fb": "Incorrecto. Nunca concedas acceso."
+              },
+              {
+                "id": "c",
+                "text": "502 Bad Gateway.",
+                "ok": false,
+                "fb": "Incorrecto. No es un error de proxy."
+              }
+            ]
+          },
+          {
+            "id": "q3",
+            "prompt": "3. ¿Es suficiente ocultar el botón «Panel Admin» en Android para proteger /api/admin/reports?",
+            "options": [
+              {
+                "id": "a",
+                "text": "No: la API debe exigir rol admin en cada petición.",
+                "ok": true,
+                "fb": "Correcto. Cualquiera puede llamar al endpoint fuera de la app."
+              },
+              {
+                "id": "b",
+                "text": "Sí, nadie puede adivinar una URL.",
+                "ok": false,
+                "fb": "Incorrecto. La seguridad por oscuridad no protege."
+              },
+              {
+                "id": "c",
+                "text": "Solo si la app está en modo oscuro.",
+                "ok": false,
+                "fb": "Incorrecto. El color no afecta seguridad."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

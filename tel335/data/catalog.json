@@ -1,38 +1,38 @@
 {
   "course": {
     "code": "TEL-335",
-    "title": "Desarrollo Web, APIs y Clientes Móviles",
-    "subtitle": "Piloto remoto · Recorrido de una petición web",
-    "pilot": true,
-    "status": "piloto",
-    "plannedModules": [
-      "Web y HTTP",
-      "HTML, CSS y accesibilidad",
-      "JavaScript",
-      "Node, REST y JSON",
-      "MongoDB",
-      "Android Java/XML",
-      "Clientes offline",
-      "Git y Scrum",
-      "Pruebas",
-      "Seguridad defensiva",
-      "Despliegue",
-      "Comercialización"
-    ]
+    "title": "Diseño de Aplicaciones Web y Móviles",
+    "subtitle": "Curso completo · 14 módulos · 56 clases (25 min c/u) · 3 certámenes + proyecto",
+    "pilot": false,
+    "status": "completo",
+    "syllabusRef": "UTFSM TEL-335 · Acuerdo 022/2020 · 3 créd. UTFSM / 5 SCT · 152 h",
+    "totalLessons": 56,
+    "totalMinutes": 1400,
+    "grading": {
+      "c1": 0.1,
+      "c2": 0.15,
+      "c3": 0.2,
+      "talleres": 0.15,
+      "proyecto": 0.4,
+      "minExamAvg": 55,
+      "minFinal": 55
+    }
   },
   "welcomeId": "tel335-bienvenida",
+  "evaluationsFile": "tel335/data/evaluaciones.json",
   "modules": [
     {
       "id": "tel335-m01",
       "code": "M01",
-      "title": "M01 · Web y HTTP",
-      "description": "Piloto inicial de una clase de 25 minutos sobre el recorrido completo de una petición web.",
+      "title": "M01 · De la idea al sistema",
+      "description": "Del problema real y las necesidades de usuario a requisitos verificables, arquitectura cliente-servidor y un MVP acotado.",
+      "dataFile": "tel335/data/modules/m01.json",
       "lessons": [
         {
           "id": "tel335-m01-l1",
           "code": "M01 · C1",
-          "shortTitle": "C1 · De la URL a la respuesta (25 min)",
-          "rawTitle": "El recorrido de una petición web: desde la URL hasta la respuesta",
+          "shortTitle": "C1 · Problema, usuarios y necesidades (25 min)",
+          "rawTitle": "Problema, usuarios y necesidades reales",
           "durationMinutes": 25,
           "timeSplit": {
             "planteamiento": 5,
@@ -40,15 +40,930 @@
             "analisisCaso": 7,
             "practica": 5
           },
-          "fictionalExample": {
-            "student": "Camila Rojas (ficticia)",
-            "service": "Biblioteca Faro Norte (ficticia)",
-            "url": "https://biblio.faronorte.example:443/catalogo?q=redes&page=2#resultados",
-            "ip": "203.0.113.42",
-            "ticket": "BFN-204"
-          }
+          "diagramType": "flow"
+        },
+        {
+          "id": "tel335-m01-l2",
+          "code": "M01 · C2",
+          "shortTitle": "C2 · Requisitos y criterios de aceptación (25 min)",
+          "rawTitle": "Requisitos y criterios de aceptación comprobables",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "architecture"
+        },
+        {
+          "id": "tel335-m01-l3",
+          "code": "M01 · C3",
+          "shortTitle": "C3 · Arquitectura cliente-servidor (25 min)",
+          "rawTitle": "Arquitectura cliente-servidor y separación de responsabilidades",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "architecture"
+        },
+        {
+          "id": "tel335-m01-l4",
+          "code": "M01 · C4",
+          "shortTitle": "C4 · Alcance, restricciones y MVP (25 min)",
+          "rawTitle": "Alcance, restricciones reales y definición del MVP",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "flow"
         }
       ]
+    },
+    {
+      "id": "tel335-m02",
+      "code": "M02",
+      "title": "M02 · Cómo funciona la web",
+      "description": "Dominios, DNS, HTTP, métodos y códigos de estado, HTTPS, cookies, sesiones, caché y el recorrido completo de una petición.",
+      "dataFile": "tel335/data/modules/m02.json",
+      "lessons": [
+        {
+          "id": "tel335-m02-l1",
+          "code": "M02 · C1",
+          "shortTitle": "C1 · Dominios y DNS (25 min)",
+          "rawTitle": "Dominios, jerarquía DNS y resolución de nombres",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "sequence"
+        },
+        {
+          "id": "tel335-m02-l2",
+          "code": "M02 · C2",
+          "shortTitle": "C2 · HTTP, métodos y estados (25 min)",
+          "rawTitle": "HTTP, semántica de métodos y códigos de estado",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "sequence"
+        },
+        {
+          "id": "tel335-m02-l3",
+          "code": "M02 · C3",
+          "shortTitle": "C3 · HTTPS, cookies y sesiones (25 min)",
+          "rawTitle": "HTTPS, cookies, sesiones y protección básica del estado",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "sequence"
+        },
+        {
+          "id": "tel335-m02-l4",
+          "code": "M02 · C4",
+          "shortTitle": "C4 · Navegador, caché y recorrido completo (25 min)",
+          "rawTitle": "Navegador, caché y el recorrido completo de una petición web",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "sequence"
+        }
+      ]
+    },
+    {
+      "id": "tel335-m03",
+      "code": "M03",
+      "title": "M03 · Frontend y experiencia de usuario",
+      "description": "HTML semántico y formularios, CSS adaptable, accesibilidad y navegación por teclado, prototipos y arte multimedial.",
+      "dataFile": "tel335/data/modules/m03.json",
+      "lessons": [
+        {
+          "id": "tel335-m03-l1",
+          "code": "M03 · C1",
+          "shortTitle": "C1 · HTML semántico y formularios (25 min)",
+          "rawTitle": "HTML semántico, estructura de documento y formularios claros",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "architecture"
+        },
+        {
+          "id": "tel335-m03-l2",
+          "code": "M03 · C2",
+          "shortTitle": "C2 · CSS y diseño adaptable (25 min)",
+          "rawTitle": "CSS moderno, maquetación flexible y diseño adaptable",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "flow"
+        },
+        {
+          "id": "tel335-m03-l3",
+          "code": "M03 · C3",
+          "shortTitle": "C3 · Accesibilidad y teclado (25 min)",
+          "rawTitle": "Accesibilidad (WCAG 2.2 AA) y navegación por teclado",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "flow"
+        },
+        {
+          "id": "tel335-m03-l4",
+          "code": "M03 · C4",
+          "shortTitle": "C4 · Prototipos, diseño visual y arte multimedial (25 min)",
+          "rawTitle": "Prototipos, jerarquía visual y arte multimedial ligero",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "flow"
+        }
+      ]
+    },
+    {
+      "id": "tel335-m04",
+      "code": "M04",
+      "title": "M04 · JavaScript para entender interfaces",
+      "description": "Datos, funciones y eventos; manipulación del DOM y estado; promesas, fetch y errores; componentes, rutas y cuándo usar un framework.",
+      "dataFile": "tel335/data/modules/m04.json",
+      "lessons": [
+        {
+          "id": "tel335-m04-l1",
+          "code": "M04 · C1",
+          "shortTitle": "C1 · Datos, funciones y eventos (25 min)",
+          "rawTitle": "Datos, funciones puras y eventos en JavaScript",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "flow"
+        },
+        {
+          "id": "tel335-m04-l2",
+          "code": "M04 · C2",
+          "shortTitle": "C2 · DOM y estado de la interfaz (25 min)",
+          "rawTitle": "DOM, estado único y renderizado seguro sin XSS",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "flow"
+        },
+        {
+          "id": "tel335-m04-l3",
+          "code": "M04 · C3",
+          "shortTitle": "C3 · Promesas, fetch y errores (25 min)",
+          "rawTitle": "Promesas, async/await, fetch y manejo explícito de errores",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "state"
+        },
+        {
+          "id": "tel335-m04-l4",
+          "code": "M04 · C4",
+          "shortTitle": "C4 · Componentes, rutas y cuándo usar un framework (25 min)",
+          "rawTitle": "Componentes, enrutamiento y cuándo sí (o no) usar un framework",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "flow"
+        }
+      ]
+    },
+    {
+      "id": "tel335-m05",
+      "code": "M05",
+      "title": "M05 · Backend y contratos de API",
+      "description": "Node.js y responsabilidades del servidor, REST, recursos y JSON, validación y contratos, autenticación, autorización y roles.",
+      "dataFile": "tel335/data/modules/m05.json",
+      "lessons": [
+        {
+          "id": "tel335-m05-l1",
+          "code": "M05 · C1",
+          "shortTitle": "C1 · Node.js y responsabilidades del servidor (25 min)",
+          "rawTitle": "Node.js, event loop y arquitectura por capas en el servidor",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "architecture"
+        },
+        {
+          "id": "tel335-m05-l2",
+          "code": "M05 · C2",
+          "shortTitle": "C2 · REST, recursos y JSON (25 min)",
+          "rawTitle": "Diseño REST, recursos coherentes y contratos JSON",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "architecture"
+        },
+        {
+          "id": "tel335-m05-l3",
+          "code": "M05 · C3",
+          "shortTitle": "C3 · Validación, errores y contratos (25 min)",
+          "rawTitle": "Validación estricta de entrada y respuestas de error estructuradas",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "flow"
+        },
+        {
+          "id": "tel335-m05-l4",
+          "code": "M05 · C4",
+          "shortTitle": "C4 · Autenticación, autorización y roles (25 min)",
+          "rawTitle": "Autenticación, autorización por recurso y roles (RBAC)",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "flow"
+        }
+      ]
+    },
+    {
+      "id": "tel335-m06",
+      "code": "M06",
+      "title": "M06 · Datos y persistencia",
+      "description": "Entidades y relaciones, SQL vs. documentos, MongoDB con consultas e índices, consistencia, migraciones y recuperación.",
+      "dataFile": "tel335/data/modules/m06.json",
+      "lessons": [
+        {
+          "id": "tel335-m06-l1",
+          "code": "M06 · C1",
+          "shortTitle": "C1 · Entidades y relaciones (25 min)",
+          "rawTitle": "Modelado de entidades, relaciones y reglas de negocio",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "data-model"
+        },
+        {
+          "id": "tel335-m06-l2",
+          "code": "M06 · C2",
+          "shortTitle": "C2 · Cuándo usar SQL o documentos (25 min)",
+          "rawTitle": "Comparativa práctica: bases relacionales (SQL) vs. documentos (NoSQL)",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "data-model"
+        },
+        {
+          "id": "tel335-m06-l3",
+          "code": "M06 · C3",
+          "shortTitle": "C3 · MongoDB, consultas e índices (25 min)",
+          "rawTitle": "MongoDB: colecciones, consultas, proyección e índices únicos",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "data-model"
+        },
+        {
+          "id": "tel335-m06-l4",
+          "code": "M06 · C4",
+          "shortTitle": "C4 · Consistencia, migraciones y recuperación (25 min)",
+          "rawTitle": "Consistencia, evolución de esquema, respaldos y restauración probada",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "flow"
+        }
+      ]
+    },
+    {
+      "id": "tel335-m07",
+      "code": "M07",
+      "title": "M07 · Desarrollo móvil nativo",
+      "description": "Web móvil, PWA y Android nativo; Java y POO aplicada; interfaces con XML y controladores; navegación, ciclo de vida y permisos.",
+      "dataFile": "tel335/data/modules/m07.json",
+      "lessons": [
+        {
+          "id": "tel335-m07-l1",
+          "code": "M07 · C1",
+          "shortTitle": "C1 · Web móvil, PWA y Android nativo (25 min)",
+          "rawTitle": "Web móvil, PWA y Android nativo: elegir la plataforma correcta",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "architecture"
+        },
+        {
+          "id": "tel335-m07-l2",
+          "code": "M07 · C2",
+          "shortTitle": "C2 · Java y orientación a objetos aplicada (25 min)",
+          "rawTitle": "Java en Android: modelos, encapsulación, interfaces y estado",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "architecture"
+        },
+        {
+          "id": "tel335-m07-l3",
+          "code": "M07 · C3",
+          "shortTitle": "C3 · Interfaces con XML y controladores (25 min)",
+          "rawTitle": "Layouts XML en Android, recursos y enlace con controladores Java",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "architecture"
+        },
+        {
+          "id": "tel335-m07-l4",
+          "code": "M07 · C4",
+          "shortTitle": "C4 · Navegación, ciclo de vida y permisos (25 min)",
+          "rawTitle": "Ciclo de vida de Activity, navegación segura y permisos en tiempo de ejecución",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "state"
+        }
+      ]
+    },
+    {
+      "id": "tel335-m08",
+      "code": "M08",
+      "title": "M08 · Clientes conectados y sin conexión",
+      "description": "Android consumiendo API REST, estados de carga/error/vacío, persistencia local y sincronización, conflictos, reintentos y operaciones duplicadas.",
+      "dataFile": "tel335/data/modules/m08.json",
+      "lessons": [
+        {
+          "id": "tel335-m08-l1",
+          "code": "M08 · C1",
+          "shortTitle": "C1 · Android consumiendo la API REST (25 min)",
+          "rawTitle": "Android consumiendo una API REST fuera del hilo principal",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "sequence"
+        },
+        {
+          "id": "tel335-m08-l2",
+          "code": "M08 · C2",
+          "shortTitle": "C2 · Estados de carga, error y vacío (25 min)",
+          "rawTitle": "Diseñar explícitamente estados de carga, éxito, vacío y error",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "state"
+        },
+        {
+          "id": "tel335-m08-l3",
+          "code": "M08 · C3",
+          "shortTitle": "C3 · Persistencia local y sincronización (25 min)",
+          "rawTitle": "Persistencia local (Room/SQLite, localStorage) y cola de sincronización",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "flow"
+        },
+        {
+          "id": "tel335-m08-l4",
+          "code": "M08 · C4",
+          "shortTitle": "C4 · Conflictos, reintentos y operaciones duplicadas (25 min)",
+          "rawTitle": "Conflictos, reintentos seguros e idempotencia (caso reserva lenta)",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "sequence"
+        }
+      ]
+    },
+    {
+      "id": "tel335-m09",
+      "code": "M09",
+      "title": "M09 · Git y dirección técnica",
+      "description": "Historial, ramas y diffs; integración y revisión de código; Scrum, backlog y estimación; delegar a una IA con requisitos y pruebas.",
+      "dataFile": "tel335/data/modules/m09.json",
+      "lessons": [
+        {
+          "id": "tel335-m09-l1",
+          "code": "M09 · C1",
+          "shortTitle": "C1 · Historial, ramas y diffs (25 min)",
+          "rawTitle": "Git: historial limpio, ramas por tarea y lectura de diffs",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "flow"
+        },
+        {
+          "id": "tel335-m09-l2",
+          "code": "M09 · C2",
+          "shortTitle": "C2 · Integración y revisión de código (25 min)",
+          "rawTitle": "Pull Requests, revisión de código constructiva y merge seguro",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "flow"
+        },
+        {
+          "id": "tel335-m09-l3",
+          "code": "M09 · C3",
+          "shortTitle": "C3 · Scrum, backlog y estimación (25 min)",
+          "rawTitle": "Scrum práctico: backlog priorizado, sprints, Definition of Done y estimación",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "flow"
+        },
+        {
+          "id": "tel335-m09-l4",
+          "code": "M09 · C4",
+          "shortTitle": "C4 · Delegar a una IA con requisitos y pruebas (25 min)",
+          "rawTitle": "Dirección técnica de agentes de IA: prompts acotados, diff y verificación",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "flow"
+        }
+      ]
+    },
+    {
+      "id": "tel335-m10",
+      "code": "M10",
+      "title": "M10 · Pruebas y calidad de entrega",
+      "description": "Pruebas unitarias e integración, contratos y recorridos de navegador, depuración y diagnóstico, criterios de aceptación y evidencia.",
+      "dataFile": "tel335/data/modules/m10.json",
+      "lessons": [
+        {
+          "id": "tel335-m10-l1",
+          "code": "M10 · C1",
+          "shortTitle": "C1 · Pruebas unitarias e integración (25 min)",
+          "rawTitle": "Pirámide de pruebas: unitarias rápidas e integración real",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "architecture"
+        },
+        {
+          "id": "tel335-m10-l2",
+          "code": "M10 · C2",
+          "shortTitle": "C2 · Contratos y recorridos de navegador (25 min)",
+          "rawTitle": "Pruebas de contrato API y recorridos E2E en Chromium",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "flow"
+        },
+        {
+          "id": "tel335-m10-l3",
+          "code": "M10 · C3",
+          "shortTitle": "C3 · Depuración y diagnóstico (25 min)",
+          "rawTitle": "Depuración sistemática: reproducir, aislar, medir y confirmar",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "flow"
+        },
+        {
+          "id": "tel335-m10-l4",
+          "code": "M10 · C4",
+          "shortTitle": "C4 · Criterios de aceptación y evidencia de entrega (25 min)",
+          "rawTitle": "Checklist de entrega: evidencia reproducible frente al «en mi PC funciona»",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "flow"
+        }
+      ]
+    },
+    {
+      "id": "tel335-m11",
+      "code": "M11",
+      "title": "M11 · Seguridad, privacidad y confianza",
+      "description": "Límites de confianza y flujos de datos, permisos y protección de sesiones, datos personales y retención, dependencias y respuesta a incidentes.",
+      "dataFile": "tel335/data/modules/m11.json",
+      "lessons": [
+        {
+          "id": "tel335-m11-l1",
+          "code": "M11 · C1",
+          "shortTitle": "C1 · Límites de confianza y flujos de datos (25 min)",
+          "rawTitle": "Modelado simple de amenazas: fronteras de confianza y superficies",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "architecture"
+        },
+        {
+          "id": "tel335-m11-l2",
+          "code": "M11 · C2",
+          "shortTitle": "C2 · Permisos y protección de sesiones (25 min)",
+          "rawTitle": "Hashing de contraseñas, sesiones seguras y mínimo privilegio",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "flow"
+        },
+        {
+          "id": "tel335-m11-l3",
+          "code": "M11 · C3",
+          "shortTitle": "C3 · Datos personales, acceso y retención (25 min)",
+          "rawTitle": "Privacidad por diseño: minimización, acceso y retención de datos",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "flow"
+        },
+        {
+          "id": "tel335-m11-l4",
+          "code": "M11 · C4",
+          "shortTitle": "C4 · Dependencias, secretos y respuesta a incidentes (25 min)",
+          "rawTitle": "Gestión de secretos, auditoría de dependencias y qué hacer ante un incidente",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "flow"
+        }
+      ]
+    },
+    {
+      "id": "tel335-m12",
+      "code": "M12",
+      "title": "M12 · Lanzamiento y operación",
+      "description": "Hosting, entornos y despliegue; rendimiento y presupuestos de carga; observabilidad y diagnóstico; costos, respaldo y reversión.",
+      "dataFile": "tel335/data/modules/m12.json",
+      "lessons": [
+        {
+          "id": "tel335-m12-l1",
+          "code": "M12 · C1",
+          "shortTitle": "C1 · Hosting, entornos y despliegue (25 min)",
+          "rawTitle": "Entornos separados (dev, staging, prod) y despliegue reproducible",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "deploy"
+        },
+        {
+          "id": "tel335-m12-l2",
+          "code": "M12 · C2",
+          "shortTitle": "C2 · Rendimiento y presupuestos de carga (25 min)",
+          "rawTitle": "Presupuestos de carga (JS, shell, imágenes) y latencia p95",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "flow"
+        },
+        {
+          "id": "tel335-m12-l3",
+          "code": "M12 · C3",
+          "shortTitle": "C3 · Observabilidad y diagnóstico (25 min)",
+          "rawTitle": "Logs estructurados, métricas, trazas y alertas útiles",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "architecture"
+        },
+        {
+          "id": "tel335-m12-l4",
+          "code": "M12 · C4",
+          "shortTitle": "C4 · Costos de infraestructura, respaldo y reversión (25 min)",
+          "rawTitle": "Control de costos en la nube, respaldo y plan de reversión (rollback)",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "deploy"
+        }
+      ]
+    },
+    {
+      "id": "tel335-m13",
+      "code": "M13",
+      "title": "M13 · Comercialización",
+      "description": "Segmentos, entrevistas y validación; propuesta de valor y competencia; precio, margen y costo de soporte; adopción, retención y métricas.",
+      "dataFile": "tel335/data/modules/m13.json",
+      "lessons": [
+        {
+          "id": "tel335-m13-l1",
+          "code": "M13 · C1",
+          "shortTitle": "C1 · Segmentos, entrevistas y validación (25 min)",
+          "rawTitle": "Segmentos de clientes, entrevistas reales y validación de demanda",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "flow"
+        },
+        {
+          "id": "tel335-m13-l2",
+          "code": "M13 · C2",
+          "shortTitle": "C2 · Propuesta de valor y competencia (25 min)",
+          "rawTitle": "Propuesta de valor clara, diferenciación y análisis competitivo",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "flow"
+        },
+        {
+          "id": "tel335-m13-l3",
+          "code": "M13 · C3",
+          "shortTitle": "C3 · Precio, margen y costo de soporte (25 min)",
+          "rawTitle": "Modelo de precios, costos de infraestructura, soporte y margen real",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "flow"
+        },
+        {
+          "id": "tel335-m13-l4",
+          "code": "M13 · C4",
+          "shortTitle": "C4 · Adopción, retención y métricas de negocio (25 min)",
+          "rawTitle": "Métricas de adopción, activación, retención y salud del producto",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "flow"
+        }
+      ]
+    },
+    {
+      "id": "tel335-m14",
+      "code": "M14",
+      "title": "M14 · Proyecto y defensa",
+      "description": "Del encargo a un plan entregable, decisiones de arquitectura y alcance, revisión y demo al cliente, y defensa técnica y comercial.",
+      "dataFile": "tel335/data/modules/m14.json",
+      "lessons": [
+        {
+          "id": "tel335-m14-l1",
+          "code": "M14 · C1",
+          "shortTitle": "C1 · Del encargo a un plan entregable (25 min)",
+          "rawTitle": "Convertir un encargo abierto en un plan por hitos verificables",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "flow"
+        },
+        {
+          "id": "tel335-m14-l2",
+          "code": "M14 · C2",
+          "shortTitle": "C2 · Decisiones de arquitectura y alcance (25 min)",
+          "rawTitle": "Registros de decisión de arquitectura (ADR) y trade-offs honestos",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "architecture"
+        },
+        {
+          "id": "tel335-m14-l3",
+          "code": "M14 · C3",
+          "shortTitle": "C3 · Revisión, demostración y entrega al cliente (25 min)",
+          "rawTitle": "Preparar una demo en vivo confiable y el traspaso al cliente",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "flow"
+        },
+        {
+          "id": "tel335-m14-l4",
+          "code": "M14 · C4",
+          "shortTitle": "C4 · Defensa técnica y comercial (25 min)",
+          "rawTitle": "Defensa integral: responder preguntas de arquitectura, calidad, IA y negocio",
+          "durationMinutes": 25,
+          "timeSplit": {
+            "planteamiento": 5,
+            "explicacionVisual": 8,
+            "analisisCaso": 7,
+            "practica": 5
+          },
+          "diagramType": "architecture"
+        }
+      ]
+    }
+  ],
+  "evaluations": [
+    {
+      "id": "tel335-certamen-1",
+      "code": "C1 · 10%",
+      "shortTitle": "Certamen 1 · M01–M04 (10%)",
+      "rawTitle": "Certamen 1 · Fundamentos, Web, UX y JavaScript",
+      "weightPercent": 10,
+      "scope": "Módulos 01–04 (16 clases)"
+    },
+    {
+      "id": "tel335-certamen-2",
+      "code": "C2 · 15%",
+      "shortTitle": "Certamen 2 · M05–M08 (15%)",
+      "rawTitle": "Certamen 2 · Backend REST, MongoDB, Android y Clientes Offline",
+      "weightPercent": 15,
+      "scope": "Módulos 05–08 (16 clases)"
+    },
+    {
+      "id": "tel335-certamen-3",
+      "code": "C3 · 20%",
+      "shortTitle": "Certamen 3 · M09–M14 (20%)",
+      "rawTitle": "Certamen 3 · Git, Scrum, IA, Pruebas, Seguridad, Operación y Negocio",
+      "weightPercent": 20,
+      "scope": "Módulos 09–14 (24 clases)"
+    },
+    {
+      "id": "tel335-proyecto",
+      "code": "PROY · 40%",
+      "shortTitle": "Proyecto Guiado · ReservaFácil (40%)",
+      "rawTitle": "Proyecto Semestral · Sistema de Reservas para un Negocio Local",
+      "weightPercent": 40,
+      "scope": "Integración M01–M14 (web + Android + REST + MongoDB + Scrum + negocio)"
     }
   ]
 }
