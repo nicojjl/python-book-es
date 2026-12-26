@@ -101,10 +101,8 @@ const els = {
   progressSummary: makeEl("progress-summary"),
   progressBar: makeEl("progress-bar"),
   inglesProgressSummary: makeEl("ingles-progress-summary"),
-  inglesProgressPercent: makeEl("ingles-progress-percent"),
   inglesProgressBar: makeEl("ingles-progress-bar"),
   optProgressSummary: makeEl("opt-progress-summary"),
-  optProgressPercent: makeEl("opt-progress-percent"),
   optProgressBar: makeEl("opt-progress-bar"),
   sidebarToggle: makeEl("sidebar-toggle"),
   sidebarClose: makeEl("sidebar-close"),
@@ -224,7 +222,6 @@ console.log("  ✅ Enlaces directos a controles (#opt-c3) y proyectos (#opt-p2) 
 PyBook.progress.saveOptCompletedSet(new Set(["opt-o4-2", "opt-o0-1"]));
 PyBook.progress.updateProgressUI();
 assert.equal(els.optProgressSummary.textContent, "Optimización: 2/29");
-assert.equal(els.optProgressPercent.textContent, "7%");
 assert.equal(els.optProgressBar.style.width, "7%");
 
 const storage = PyBook.storage;
